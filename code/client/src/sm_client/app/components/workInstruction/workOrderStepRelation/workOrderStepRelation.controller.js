@@ -1,14 +1,14 @@
-// LINT_TAG 634F90CE5181A37489C23BEDD89410171C18594EFDBA3D83CCEE0300FEF9ABEE
+// LINT_TAG 37A5F568AE61BC324AAAB5B424C13A88F0BEB29C11DEF9629F7A5DB70BFD0D77
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
-import MasterDataController from '../../masterData/masterData.controller';
+import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
-class WOOpStepRelController extends MasterDataController {
-    constructor(workOrderStepRelationService, dataService, $state, workinstructiondomain, $stateParams, $q, $scope, $location, $timeout) {
-        super('workOrderStepRelation', dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $location);
+class WOOpStepRelController extends WorkInstructionController {
+    constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $location, $timeout) {
+        super(  dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout );
         this.scope = $scope;
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -18,7 +18,7 @@ class WOOpStepRelController extends MasterDataController {
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
 
-        this.domain.workInstructions.header.approvalStatus = "";
+        //this.domain.workInstructions.header.approvalStatus = "";
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -46,8 +46,6 @@ class WOOpStepRelController extends MasterDataController {
         //         angular.element('#generalRoutingOpWarningModal').modal('show');
         //     }
         //  })
-
-        this.gridListConfig = this.getListGridConfigs(this);
 
         this.stepOrderAttachSettings = {
             "isViewOnly":          false,
@@ -78,6 +76,215 @@ class WOOpStepRelController extends MasterDataController {
         });
 
         this.activate();
+    }
+
+    getListGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center', //can edit
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
+            },
+            {
+                "alignment": 'center', //can edit
+                "dataField": 'stepOrderDesc',
+                "caption":   lang.STEP_ORDER_DESCRIPTION
+            },
+            {
+                "alignment": 'center', //can edit
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
+            },
+            {
+                "alignment": 'center',  //can edit
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE,
+                "cssClass":  'uppercase'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'operationDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',  //can edit
+                "dataField": 'operationStatus',
+                "caption":   lang.OPERATION_STATUS
+            },
+            {
+                "alignment": 'center',  //can edit
+                "dataField": 'launchExternalType',
+                "caption":   lang.OPERATION_METHOD
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'qtyAccepted',
+                "allowEditing": false,
+                "caption":      lang.ACCEPTED_QTY,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'qtyScrap',
+                "allowEditing": false,
+                "caption":      lang.SCRAPPED_QTY,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'qtyNcr',
+                "allowEditing": false,
+                "caption":      lang.NCR_QTY,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'qtyMfg',
+                "allowEditing": false,
+                "caption":      lang.MFG_COMPLETION_QTY,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'opControlInspection',
+                "caption":   lang.INSPECTION,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'opControlManufacturing',
+                "caption":   lang.MANUFACTURING,
+                "cssClass":  'readonly'
+            },
+            {
+                "alignment": 'center',   //can edit
+                "dataField": 'opControlOsp',
+                "caption":   lang.OSP
+                // dataType: 'boolean',
+            },
+            {
+                "alignment": 'center',  //can edit
+                "dataField": 'deptCode',
+                "caption":   lang.DEPARTMENT_CODE
+            },
+            {
+                "alignment": 'center',  //can edit
+                "dataField": 'workCenter',
+                "caption":   lang.WORK_CENTER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'reworkStep', //can edit
+                "caption":   lang.REWORK_STEP
+                //dataType: 'boolean',
+            },
+            {
+                "alignment": 'center',  //can edit
+                "dataField": 'reworkType',
+                "caption":   lang.REWORK_TYPE
+            },
+            {
+                "alignment": 'center',  //can edit
+                "dataField": 'operationHours',
+                "caption":   lang.OPERATION_HOURS
+            },
+            {
+                "alignment": 'center',  //can edit
+                "dataField": 'altOperation',
+                "caption":   lang.ALTERNATE_OPERATION
+            },
+            {
+                "alignment": 'center',  //can edit
+                "dataField": 'priorityOverrideType',
+                "caption":   lang.PRIORITY_OVERRIDE_TYPE
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'preventIfPriorInComplete',
+                "caption":            lang.PREVENT_PROCESSING_IF_PRIOR_OPERATIONS_ARE_INCOMPLETE,
+                "allowEditing":       false,
+                "cssClass":           'readonly',
+                "dataType":           'boolean',
+                "width":              190,
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.preventIfPriorInComplete == 'T' || data.preventIfPriorInComplete == true) ? true : false;
+                    return cellvalue;
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'opcodeRevision',
+                "caption":      lang.OPERATION_CODE_REVISION,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'fromHost',
+                "caption":      lang.FROM_HOST,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'hostMrpType',
+                "caption":      lang.HOST_MRP_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'hostOrganization',
+                "caption":      lang.HOST_ORG,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'hostLastImportDate',
+                "caption":      lang.HOST_IMPORT_DATE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'routeNumber',
+            //     caption: lang.ROUTING_NUMBER,
+            //     allowEditing: false,
+            //     cssClass:     'readonly'
+            // },
+            // {
+            //     alignment: 'center',
+            //     dataField: 'routingSequenceId',
+            //     allowEditing: false,
+            //     caption: lang.ROUTE_SEQ_ID,
+            //     cssClass:     'readonly'
+            // },
+            {
+                "alignment":    'center',
+                "dataField":    'businessUnit',
+                "allowEditing": false,
+                "caption":      lang.BUSINESS_UNIT,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'whoModifiedStep',
+                "allowEditing": false,
+                "caption":      lang.REVISED_BY,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'dateModifiedStep',
+                "allowEditing": false,
+                "caption":      lang.DATE_REVISED,
+                "cssClass":     'readonly'
+            },
+        ];
+        return columns;
     }
 
     activate() {
@@ -154,7 +361,7 @@ class WOOpStepRelController extends MasterDataController {
         let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedStepIndex);
 
-        this.domain.workInstructions.header.approvalStatus = 'NEW';
+        // this.domain.workInstructions.header.approvalStatus = 'NEW';
     }
 
     RowValidation(data) {
@@ -209,10 +416,10 @@ class WOOpStepRelController extends MasterDataController {
             this.updateSaveStepsList(this.selectedStep);
 
             // row edited. set approval status to NEW if PLAN NUMBER is populated
-            console.log(this.domain.workInstructions.selectedWo);
+            /*console.log(this.domain.workInstructions.selectedWo);
             if (this.domain.workInstructions.selectedWo.planNumber) {
                 this.domain.workInstructions.header.approvalStatus = "NEW";
-            }
+            }*/
         }
     }
 
@@ -368,10 +575,10 @@ class WOOpStepRelController extends MasterDataController {
         this.activate();
     }
 
-    getListGridConfigs() {
+    woGetListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.workOrderStepRelationService.getListGridColumns(this.vari[0]);
+        gridConfig.columns = this.getListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -385,6 +592,7 @@ class WOOpStepRelController extends MasterDataController {
                 e.component.selectRowsByIndexes(0);
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                this.getSpecificInstructionList(this.selectedStep);
             } else {
                 e.component.selectRowsByIndexes(self.newRec);
             }
@@ -401,6 +609,11 @@ class WOOpStepRelController extends MasterDataController {
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
+            if (gridDoubleClick(e)) {
+                this.getSpecificInstructionList(self.selectedStep, true);
+            } else {
+                this.getSpecificInstructionList(self.selectedStep, true);
+            }
         };
 
         gridConfig.onRowPrepared = (e) => {
@@ -556,6 +769,7 @@ class WOOpStepRelController extends MasterDataController {
                 angular.element('#generalRoutingOpWarningModal').modal('show');
             } else {
                 this.operationCodes = data.data.operationList;
+                this.gridListConfig = this.woGetListGridConfigs(this);
             }
         });
     }
@@ -580,8 +794,52 @@ class WOOpStepRelController extends MasterDataController {
         //         });
         // }
 
-        this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
-        this.operationNotes = data.text;
+        //this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
+        //this.operationNotes = data.text;
+    }
+    
+    convertDatesForServer( elem ) {
+        let newElem = angular.copy(elem);
+        if ( newElem.adddate ) {
+            newElem.adddate = this.dateToFrmtDate(newElem.adddate);
+        }
+        if ( newElem.jobdate ) {
+            newElem.jobdate = this.dateToFrmtDate(newElem.jobdate);
+        }
+        if ( newElem.schCompleteDate ) {
+            newElem.schCompleteDate = this.dateToFrmtDate(newElem.schCompleteDate);
+        }
+        if ( newElem.configEffDate ) {
+            newElem.configEffDate = this.dateToFrmtDate(newElem.configEffDate);
+        }
+        if ( newElem.dateModifiedRouting ) {
+            newElem.dateModifiedRouting = this.dateToFrmtDate(newElem.dateModifiedRouting);
+        }
+        if ( newElem.hostLastImportDate ) {
+            newElem.hostLastImportDate = this.dateToFrmtDate(newElem.hostLastImportDate);
+        }
+        return newElem;
+    }
+
+    convertDates( elem ) {
+        if ( elem.adddate ) {
+            elem.adddate = new Date(elem.adddate);
+        }
+        if ( elem.jobdate ) {
+            elem.jobdate = new Date(elem.jobdate);
+        }
+        if ( elem.schCompleteDate ) {
+            elem.schCompleteDate = new Date(elem.schCompleteDate);
+        }
+        if ( elem.configEffDate ) {
+            elem.configEffDate = new Date(elem.configEffDate);
+        }
+        if ( elem.dateModifiedRouting ) {
+            elem.dateModifiedRouting = new Date(elem.dateModifiedRouting);
+        }
+        if ( elem.hostLastImportDate ) {
+            elem.hostLastImportDate = new Date(elem.hostLastImportDate);
+        }
     }
 
     updateText() {
