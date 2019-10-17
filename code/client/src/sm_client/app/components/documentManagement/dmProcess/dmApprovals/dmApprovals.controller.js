@@ -1,4 +1,4 @@
-// LINT_TAG E7766C60F9FB14EAA65710A19C1D05CD650368844089E9134E73F8E1BC9B0370
+// LINT_TAG F8CBF7EFA9E3AE05FF9E2C70DDE71C870BAD56DA6A8BB35180BF033C01B65083
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -296,7 +296,7 @@ class DmApprovalsController extends dmProcessController {
             disable = true;
         }
         if (this.selectedRowData) {
-            if (this.selectedRowData.approvalStatus ) {
+            if (this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
         } else {
@@ -315,7 +315,7 @@ class DmApprovalsController extends dmProcessController {
             disable = true;
         }
         if (this.selectedRowData) {
-            if ( this.selectedRowData.approvalStatus ) {
+            if ( this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
         } else {
@@ -334,7 +334,7 @@ class DmApprovalsController extends dmProcessController {
             disable = true;
         }
         if (this.selectedRowData) {
-            if (this.selectedRowData.approvalStatus) {
+            if (this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
         } else {
