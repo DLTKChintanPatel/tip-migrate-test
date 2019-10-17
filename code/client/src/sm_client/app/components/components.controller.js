@@ -1,4 +1,4 @@
-// LINT_TAG 70151D2E8985B030F72B3BDD8895D63470324514E545288C627EF0928229E80D
+// LINT_TAG 4FDF71A30B715BEC0F40314A97A5577954D9CAEEA4D388B649805EE4ABA6F5D1
 /**
  * Base controller class
  */
@@ -60,6 +60,8 @@ class ComponentController {
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
             self.buChanged = true;
+            var api = fromState.view ? "" : "login";
+            this.dataService.updateLoggedInUsers(api);
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
