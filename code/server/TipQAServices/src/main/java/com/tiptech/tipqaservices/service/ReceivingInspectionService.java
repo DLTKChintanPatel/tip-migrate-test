@@ -1,4 +1,4 @@
-// LINT_TAG 9637EFDC10CEB68D146A41271849EE4E26228850CC43B1DAD095D0E4203C71EB
+// LINT_TAG 548322EDFFFFA4E4C4CA2B5A2B2B1A917FB415A6D59D83FE528B7BBC5B4083CD
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1453,10 +1453,10 @@ public class ReceivingInspectionService {
             riMaster.setPartNumber(rimastRequest.getPartNumber());
             riMaster.setBusinessUnit(rimastRequest.getBusinessUnit());
             riMaster.setPartRevision(!isNull(rimastRequest.getPartRevision()) ? rimastRequest.getPartRevision() : "N/A");
-            riMaster.setPartFamily(rimastRequest.getPartFamily());
-            riMaster.setManufacturer(rimastRequest.getManufacturer());
-            riMaster.setSupplier(rimastRequest.getSupplier());
-            riMaster.setSiteCode(rimastRequest.getSiteCode());
+            riMaster.setPartFamily(!isNull(rimastRequest.getPartFamily()) ? rimastRequest.getPartFamily() : "N/A");
+            riMaster.setManufacturer(!isNull(rimastRequest.getManufacturer()) ? rimastRequest.getManufacturer() : "N/A");
+            riMaster.setSupplier(!isNull(rimastRequest.getSupplier()) ? rimastRequest.getSupplier() : "N/A");
+            riMaster.setSiteCode(!isNull(rimastRequest.getSiteCode()) ? rimastRequest.getSiteCode() : "N/A");
             riMaster.setUseAsSkipLot("T");
             riMaster.setUseAsFirstRcpt("F");
             
@@ -5312,6 +5312,7 @@ public class ReceivingInspectionService {
 
         saveObjectList.add(inventoryToSave);
         saveObjectList.add(riTransactExt);
+        riTransactDAO.updateHistForTransactExt(inventoryToSave.getInventoryItemNumber(), savedRiTransact.getRiTransactPk());
         return saveObjectList;
     }
     

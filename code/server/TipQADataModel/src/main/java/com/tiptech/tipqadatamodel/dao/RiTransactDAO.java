@@ -1,4 +1,4 @@
-// LINT_TAG 3C85DC6E45954288E3D2AA1D79D19EEDDB0DF9DBF59F552A4657DF80B18125A3
+// LINT_TAG FD9CA8C376BF8233103BD9FED367A1B02EE4DA8DE95A4801B96B9AE9D4365D93
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -506,4 +507,29 @@ public class RiTransactDAO extends BaseDAO {
 
         return cnt;
     }
+    @Transactional
+    public void updateHistForTransactExt(String inventoryItemNumber, long riTransactPk){
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
+        tx.setTimeout(10000);
+        try {
+            StringBuilder sql = new StringBuilder(500);
+            sql.append("UPDATE RI_TRANSACT_HIST SET INVENTORY_ITEM_NUMBER = :INVENTORY_ITEM_NUMBER\n" +
+                        "where RI_TRANSACT_HIST_PK =(select max(RI_TRANSACT_HIST_PK) from RI_TRANSACT_HIST where RI_TRANSACT_PK = :RI_TRANSACT_PK)");
+            SQLQuery query = session.createSQLQuery(sql.toString());
+
+            query.setParameter("INVENTORY_ITEM_NUMBER",inventoryItemNumber);
+            query.setParameter("RI_TRANSACT_PK", riTransactPk);
+            query.executeUpdate();
+            tx.commit();
+        } catch( Exception e){
+            tx.rollback();
+            throw e;
+        }
+	return;
+    }
+    
+  
+    
+    
 }

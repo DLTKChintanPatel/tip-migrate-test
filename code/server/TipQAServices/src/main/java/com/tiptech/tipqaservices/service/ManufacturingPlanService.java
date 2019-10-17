@@ -1,4 +1,4 @@
-// LINT_TAG 6692762F9E1A1474538C922E10529F29C32717CFCD08B1FFE5F25F9C16A34180
+// LINT_TAG F3B57B584D74D9A70E61451DA28FF27EF893A638A60DB977EBD74F8D930CA941
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -452,13 +452,13 @@ public class ManufacturingPlanService {
                 oldOperationList.add(oldOperation);
                 step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
-                step.setPlanNumber(gOp.getPlanNumber());
-                step.setPlanRevision(gOp.getPlanRevision());
                 if(gOperationByPlanCheck == null) {
                     operationList.add(gOp);
                     captureList.add(customRecords);
                 }
             }
+            step.setPlanNumber(req.getPlanNumber());
+            step.setPlanRevision(req.getPlanRevision());
         }
 
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
@@ -583,12 +583,12 @@ public class ManufacturingPlanService {
 
                 step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
-                step.setPlanNumber(gOp.getPlanNumber());
-                step.setPlanRevision(gOp.getPlanRevision());
 
                 operationList.add(gOp);
                 captureList.add(customRecords);
             }
+            step.setPlanNumber(req.getPlanNumber());
+            step.setPlanRevision(req.getPlanRevision());
         }
         long oldPlanNumber = routeCode.getPlanNumber();
         long oldPlanRevision = routeCode.getPlanRevision();
@@ -649,7 +649,7 @@ public class ManufacturingPlanService {
         }
         List<GOperation> oldOperationList = new ArrayList<>();
         List<GOperation> operationList = new ArrayList<>();
-        
+        long decrementRevision = (fromUpdatePlan ? 1 : 0);
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
                 req.getRouteCode().getRouteCode(),
                 req.getRouteCode().getRouteRev(),
@@ -657,7 +657,7 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 req.getRouteCode().getRouteNumber(),
                 req.getRouteCode().getPlanNumber(),
-                req.getRouteCode().getPlanRevision());
+                req.getRouteCode().getPlanRevision()- decrementRevision);
         if(fromUpdatePlan) {
             opSteps = steps.stream().map(step -> step).collect(Collectors.toList());
             steps.clear();
@@ -714,8 +714,8 @@ public class ManufacturingPlanService {
                     
                     step.setOperationCode(gOp.getOperationCode());
                     step.setOpcodeRevision(gOp.getRevision());
-                    step.setPlanNumber(gOp.getPlanNumber());
-                    step.setPlanRevision(gOp.getPlanRevision());
+                    step.setPlanNumber(req.getPlanNumber());
+                    step.setPlanRevision(req.getPlanRevision());
                     
                     step.setGRouteOperationStepsPk(0); // not necessary
                     
@@ -724,6 +724,8 @@ public class ManufacturingPlanService {
                     captureList.add(customRecords);
                 } else {
                     step.setGRouteOperationStepsPk(0); // not necessary
+                    step.setPlanNumber(req.getPlanNumber());
+                    step.setPlanRevision(req.getPlanRevision());
                     steps.add(step);
                 }
             }
@@ -735,7 +737,7 @@ public class ManufacturingPlanService {
         applyReqDto.setRouteCode(req.getRouteCode());
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
         GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false,
-                req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision());
+                req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision()-decrementRevision);
         
         if (!operationList.isEmpty()) {
             saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "O", "NEW"));

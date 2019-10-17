@@ -1,4 +1,4 @@
-// LINT_TAG 3B92F03433A5D0396E5BAADB9D28B03CDAD3677C0D8F4A0E7F5BDC0A9EF1B42C
+// LINT_TAG 6B711B3D730CB8783EEB06A558249F433B2E6541BD1E71E4D84CA04D12A0161
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -58,6 +58,7 @@ public class RiTransactHist  extends DomainBase {
      @JsonSerialize(using=JsonDateDetailedSerializer.class)
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date shelfLifeExpire;
+     private String inventoryItemNumber;
 
     public RiTransactHist() {
         super();
@@ -315,6 +316,14 @@ public class RiTransactHist  extends DomainBase {
 
     public void setShelfLifeExpire(Date shelfLifeExpire) {
         this.shelfLifeExpire = shelfLifeExpire;
+    }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
     }
 }
 
