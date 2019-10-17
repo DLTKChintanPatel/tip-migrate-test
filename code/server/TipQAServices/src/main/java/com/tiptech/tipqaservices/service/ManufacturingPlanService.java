@@ -1,4 +1,4 @@
-// LINT_TAG 1C927E32DFCC09B84923C9F287AC1F8BAE4F6A1C6548E610004F9B515A9FD5F9
+// LINT_TAG F3B57B584D74D9A70E61451DA28FF27EF893A638A60DB977EBD74F8D930CA941
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -452,13 +452,13 @@ public class ManufacturingPlanService {
                 oldOperationList.add(oldOperation);
                 step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
-                step.setPlanNumber(gOp.getPlanNumber());
-                step.setPlanRevision(gOp.getPlanRevision());
                 if(gOperationByPlanCheck == null) {
                     operationList.add(gOp);
                     captureList.add(customRecords);
                 }
             }
+            step.setPlanNumber(req.getPlanNumber());
+            step.setPlanRevision(req.getPlanRevision());
         }
 
         RoutingUpdateRequestDTO applyReqDto = new RoutingUpdateRequestDTO();
@@ -583,12 +583,12 @@ public class ManufacturingPlanService {
 
                 step.setOperationCode(gOp.getOperationCode());
                 step.setOpcodeRevision(gOp.getRevision());
-                step.setPlanNumber(gOp.getPlanNumber());
-                step.setPlanRevision(gOp.getPlanRevision());
 
                 operationList.add(gOp);
                 captureList.add(customRecords);
             }
+            step.setPlanNumber(req.getPlanNumber());
+            step.setPlanRevision(req.getPlanRevision());
         }
         long oldPlanNumber = routeCode.getPlanNumber();
         long oldPlanRevision = routeCode.getPlanRevision();
@@ -714,8 +714,8 @@ public class ManufacturingPlanService {
                     
                     step.setOperationCode(gOp.getOperationCode());
                     step.setOpcodeRevision(gOp.getRevision());
-                    step.setPlanNumber(gOp.getPlanNumber());
-                    step.setPlanRevision(gOp.getPlanRevision());
+                    step.setPlanNumber(req.getPlanNumber());
+                    step.setPlanRevision(req.getPlanRevision());
                     
                     step.setGRouteOperationStepsPk(0); // not necessary
                     
@@ -724,6 +724,8 @@ public class ManufacturingPlanService {
                     captureList.add(customRecords);
                 } else {
                     step.setGRouteOperationStepsPk(0); // not necessary
+                    step.setPlanNumber(req.getPlanNumber());
+                    step.setPlanRevision(req.getPlanRevision());
                     steps.add(step);
                 }
             }

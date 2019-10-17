@@ -1,4 +1,4 @@
-// LINT_TAG 7D90877F58916D1C91AE78D7B25CEE0D002F4C342171BBB6C0EBEF97ED6D432C
+// LINT_TAG 4F8A9AEA11843864A1FBA8254DE0FB4E2E5365287333C802BDFA1F08126F82DD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1144,6 +1144,9 @@ public class OperationDAO extends BaseDAO {
         }
         GOperation gOp = new GOperation();
         GOperation gOperationCode = getOperation(opStep.getOperationCode(), opStep.getPlanNumber(), opStep.getPlanRevision(), businessUnitList);
+        if(gOperationCode == null) {
+            gOperationCode = getOperation(opStep.getOperationCode(), 0L, 0L, businessUnitList);
+        }
         boolean isRequiredWithPlan = false;
         
         
