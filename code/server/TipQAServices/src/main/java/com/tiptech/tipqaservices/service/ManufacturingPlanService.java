@@ -1,4 +1,4 @@
-// LINT_TAG 6692762F9E1A1474538C922E10529F29C32717CFCD08B1FFE5F25F9C16A34180
+// LINT_TAG 1C927E32DFCC09B84923C9F287AC1F8BAE4F6A1C6548E610004F9B515A9FD5F9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -649,7 +649,7 @@ public class ManufacturingPlanService {
         }
         List<GOperation> oldOperationList = new ArrayList<>();
         List<GOperation> operationList = new ArrayList<>();
-        
+        long decrementRevision = (fromUpdatePlan ? 1 : 0);
         List<GRouteOperationSteps> steps = gRouteCodeDAO.getRouteOperationDetail(
                 req.getRouteCode().getRouteCode(),
                 req.getRouteCode().getRouteRev(),
@@ -657,7 +657,7 @@ public class ManufacturingPlanService {
                 businessUnitList,
                 req.getRouteCode().getRouteNumber(),
                 req.getRouteCode().getPlanNumber(),
-                req.getRouteCode().getPlanRevision());
+                req.getRouteCode().getPlanRevision()- decrementRevision);
         if(fromUpdatePlan) {
             opSteps = steps.stream().map(step -> step).collect(Collectors.toList());
             steps.clear();
@@ -735,7 +735,7 @@ public class ManufacturingPlanService {
         applyReqDto.setRouteCode(req.getRouteCode());
         applyReqDto.setBusinessUnit(req.getBusinessUnit());
         GRouteCode routeNew = routingCodeService.getSaveObjectListForApplyRouteUpdates(applyReqDto, saveObjectList, false,
-                req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision());
+                req.getRouteCode().getPlanNumber(), req.getRouteCode().getPlanRevision()-decrementRevision);
         
         if (!operationList.isEmpty()) {
             saveObjectList.add(updateChangeEventForAll(req.getPlanNumber(), req.getPlanRevision(), businessUnitList, "O", "NEW"));
