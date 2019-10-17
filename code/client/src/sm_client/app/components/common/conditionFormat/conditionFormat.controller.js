@@ -1,4 +1,4 @@
-// LINT_TAG 903A5CC97D4E6CF4352B0F1BC8E63267FDB3C7178BE96B4CA20A68FC2F7EAB35
+// LINT_TAG DD43A12533010DE4F68D38CDC18AB6536E3DEEBEFDD6AC6C93F2DE254D3AA070
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -1236,7 +1236,7 @@ class ConditionFormatController extends ComponentController {
 
     textColor() {
         let cw = $("#color-box-text").dxColorBox("instance");
-        if (!this.textOn) {
+        if (this.textOn) {
             cw.option("disabled", false);
             this.currCF.textColor = "#000000";
         } else {
