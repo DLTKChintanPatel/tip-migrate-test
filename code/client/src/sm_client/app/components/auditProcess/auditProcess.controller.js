@@ -49,11 +49,6 @@ class AuditProcessController extends ComponentController {
         this.loadAndPopulateCodesInDomain();
         this.setPwadmin(self);
 
-        this.isAmSchedulingDisabled = true;
-        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
-            this.isAmSchedulingDisabled = false;
-        }
-
         $log.info("this.$state: ", this.$state);
     }
 
@@ -98,6 +93,10 @@ class AuditProcessController extends ComponentController {
                     self.$state.go('error', { "data": data.data.message });
                 } else {
                     self.domain.setAmPwadmin(data.data.pwadmin);
+                    self.isAmSchedulingDisabled = true;
+                    if (self.domain.getAmPwadmin() && self.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
+                        self.isAmSchedulingDisabled = false;
+                    }
                 }
             });
         } else {
