@@ -1,5 +1,5 @@
-// LINT_TAG 696BCD5C5D50B5A63B47F26EB086E5C948EC896E7CFC00354AF11B9CCEBAEE1F
-// LINT_TAG F39960925AB6612D12EEED9130EBDD436D4B21A86D9336470C4705A7E6E0A2EC
+// LINT_TAG 87D835E70A1D16F1084152CA53C7063CD42CBDF80A5A8C118141B7EA14F3446D
+// LINT_TAG 12DC58E1752874D5495C1A52F56D172A74DC03F9CC035D85531178FB5AB9D36A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1314,8 +1314,8 @@ public class DMDocumentService {
         //check process to next state
 
         //check process to next state
-        int count = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), true);
-        int count1 = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), false);
+        int count = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), true, req.getDocRev());
+        int count1 = dmDocumentDAO.processToWR(req.getDmsn(), req.getBusinessUnit(), false, req.getDocRev());
         if(count==count1){
             //use process method
 //            DmDocumentRequestDTO processRequest = new DmDocumentRequestDTO(dmDocument.getBusinessUnit(), dmDocument.getDmsn(), dmDocument.getDmStatus());
@@ -1602,7 +1602,7 @@ public class DMDocumentService {
         String response = null;
         List<DmAppr> apprList = dmDocumentDAO.getDmApprovalsList(dmDocument.getBusinessUnit(), dmDocument.getDmsn());
         for(DmAppr tempAppr : apprList){
-            if(isNullorEmpty(tempAppr.getApprovalStatus())){
+            if(isNullorEmpty(tempAppr.getApprovalStatus()) && dmDocument.getDocRev().equals(tempAppr.getDocRev())){
                 response = "ALL_RECORDS_MUST_BE_APPROVED";
                 return response;
             }
