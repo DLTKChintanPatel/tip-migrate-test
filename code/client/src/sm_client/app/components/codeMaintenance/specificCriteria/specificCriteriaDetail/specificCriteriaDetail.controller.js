@@ -1,4 +1,4 @@
-// LINT_TAG 493CD1D97932213D4CCCD53398826A621464EDE94A9CF260688895AED4DA09EC
+// LINT_TAG B0773F586C4D09D062A1EAF7E6B82CF8BF94B2C12A79FB57DCAD227582104784
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -285,7 +285,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.methodChanged();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
-            } 
+            }
             this.updateHeaderInfo(this.critRecord);
             this.getRequiredToolsGridList(this.critRecord);
         }

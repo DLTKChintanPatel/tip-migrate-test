@@ -1,4 +1,4 @@
-// LINT_TAG CF407A6AFA5736170064F4667E0469C7899DE7BB103DA3E2CB5B1706C7AB6737
+// LINT_TAG C3FEDFF71DA3AE87A8746BB8C186C240875A8B13593A3CE0E81311D267D562B0
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -197,6 +197,9 @@ class WorkInstructionController extends ComponentController {
             "stepOrderSub":  selectedOpStep.stepOrderSub,
             "routeCode":     selectedRecord.routeCode,
             "routeNumber":   selectedRecord.routingNumber,
+            'planNumber':    selectedRecord ? selectedRecord.planNumber : null,
+            'planRevision':  selectedRecord ? selectedRecord.planRevision : null,
+
         };
         this.dataService.getWorkInstructionList( params )
             .then( data => {
@@ -389,6 +392,9 @@ class WorkInstructionController extends ComponentController {
 
     setWorkOrderApprovalStatus(status) {
         this.domain.workInstructions.header.approvalStatus = status;
+        if (status === "NEW") {
+            this.domain.planningApprovalType = "TEST";
+        }
         if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0) {
             this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex].planApprovalStatus =  status;
             this.domain.workInstructions.selectedWo.planApprovalStatus =  status;

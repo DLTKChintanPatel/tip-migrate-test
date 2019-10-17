@@ -1,4 +1,4 @@
-// LINT_TAG 2BD8E18E342B8BD2024796F321E8351044B38AFFE7C7A64670121FF393D76489
+// LINT_TAG B1565A7E35E957EE728BA6C537055AA26E6368826D2A2AA4F4199869F02A65C9
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1095,6 +1095,10 @@ class DmParentDocumentController extends dmEvaluationController {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
     }
 
+    allowPrintReportHeader() {
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord);
+    }
+
     viewDocFamily() {
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -2149,21 +2153,21 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
-            {
-                "id":                      11,
-                "elementType":             "checkbox",
-                "displayLabelID":          "PARENT_DOCUMENT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSourceName":          "domain.dmData.dmRecord",
-                "ngChangeEventName":       "dataUpdated",
-                "bindValue":               "parentDocument",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
+            // {
+            //     "id":                      11,
+            //     "elementType":             "checkbox",
+            //     "displayLabelID":          "PARENT_DOCUMENT",
+            //     "isVisible":               true,
+            //     "isReadOnly":              false,
+            //     "dataSourceName":          "domain.dmData.dmRecord",
+            //     "ngChangeEventName":       "dataUpdated",
+            //     "bindValue":               "parentDocument",
+            //     "isLockIconVisible":       false,
+            //     "isRequiredIconVisible":   false,
+            //     "isLookupIconVisible":     false,
+            //     "isNullIconVisible":       false,
+            //     "isValidationIconVisible": false
+            // },
             {
                 "id":                      17,
                 "elementType":             "checkbox",
@@ -2668,6 +2672,32 @@ class DmParentDocumentController extends dmEvaluationController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    printReportHeader() {
+        if (!this.domain.dmData.dmType.rptHeader) {
+            this.clickDownload();
+            return;
+        }
+        let self = this;
+        let params = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "pageHeader":   this.domain.dmData.dmType.rptHeader,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.dmPrintReportHeader(params)
+            .then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                this.clickDownload();
+            });
     }
 }
 

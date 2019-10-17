@@ -1,4 +1,4 @@
-// LINT_TAG 109000F78D1C93D3F17C52141F806E0BF359803522285987D1888D6F70BC9720
+// LINT_TAG BC2143828B1DFFFEFF5D48D657A2AA79885EC6713BB2AC7F11E03574CA97E21D
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -108,7 +108,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
-                        self.$state.go( 'error', { "data": data.message } );
+                        this.$state.go( 'error', { "data": data.message } );
                     } else {
                         this.instructionData = data;
                         if (this.instructionData.instructionData.length > 1) {

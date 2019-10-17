@@ -1,4 +1,4 @@
-// LINT_TAG AC45EE36528DC88463A51DC5633F296F90E7F29F3612272233787EDED2594BDA
+// LINT_TAG 77917F64F53EC4F7AA34D4CD8DA2FDB36BD8EBFC7C862A8B0AAF33AAEF7C5172
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8280,6 +8280,10 @@ class DataService {
 
     checkForPrintableWOTravelerReports(params) {
         return this.doPut("checkForPrintableWorkOrderTravelerReports", params);
+    }
+
+    dmPrintReportHeader(params) {
+        return this.doPut("dm/printReportHeader", params);
     }
 
     static factory($q, $http, restService) {

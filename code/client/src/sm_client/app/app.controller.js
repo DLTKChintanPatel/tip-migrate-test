@@ -1,4 +1,4 @@
-// LINT_TAG 27FE0CA4246FB1DCB0B119BEC428776A2F53953CFACD08383FD8499193FE7715
+// LINT_TAG 334B0008E0FA7806853301CA858E0173B9539F210133A747AA2ED1309895F7B8
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3068,7 +3068,7 @@ class AppController extends ComponentController {
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('NCfrmNcType372') && this.userData.businessUnitObj.buIsMasterBu == 'F',
-                                        "name":       lang.NC_TYPE_SETUP,
+                                        "name":       lang.NC_TYPE,
                                         "url":        "app.nctypesetup.nctypesetupnctypelist",
                                         "parentName": "app.nctypesetup",
                                         "accessType": this.userData.menuAccessMap.NCfrmNcType372 ? this.userData.menuAccessMap.NCfrmNcType372.accessType : "N"
