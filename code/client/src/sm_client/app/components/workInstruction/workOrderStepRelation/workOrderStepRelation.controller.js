@@ -1,4 +1,4 @@
-// LINT_TAG 634F90CE5181A37489C23BEDD89410171C18594EFDBA3D83CCEE0300FEF9ABEE
+// LINT_TAG 2F04E25483632D344AA4CC070CF1B543B7CC433EC182D2DCA3CD1D504394DB95
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -18,7 +18,7 @@ class WOOpStepRelController extends MasterDataController {
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
 
-        this.domain.workInstructions.header.approvalStatus = "";
+        //this.domain.workInstructions.header.approvalStatus = "";
 
         if (!this.vari) {
             this.initLanguage($timeout);

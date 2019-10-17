@@ -1,4 +1,4 @@
-// LINT_TAG CF407A6AFA5736170064F4667E0469C7899DE7BB103DA3E2CB5B1706C7AB6737
+// LINT_TAG F285DCC2BB809A23E19D132A2CFEC53C0B00C0324664B348EDC46BB2CEFC6F1F
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -389,6 +389,9 @@ class WorkInstructionController extends ComponentController {
 
     setWorkOrderApprovalStatus(status) {
         this.domain.workInstructions.header.approvalStatus = status;
+        if (status === "NEW") {
+            this.domain.planningApprovalType = "TEST";
+        }
         if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0) {
             this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex].planApprovalStatus =  status;
             this.domain.workInstructions.selectedWo.planApprovalStatus =  status;
