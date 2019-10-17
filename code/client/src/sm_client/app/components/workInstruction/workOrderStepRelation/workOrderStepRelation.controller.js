@@ -1,4 +1,4 @@
-// LINT_TAG 37A5F568AE61BC324AAAB5B424C13A88F0BEB29C11DEF9629F7A5DB70BFD0D77
+// LINT_TAG C3962CC5AD052E55D9F8DC650F8D0E899BE268ECF6A6576197898879BF20389F
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -17,6 +17,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.workOrderStepRelationService = workOrderStepRelationService;
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
+        this.deletedStepRelationList = [];
 
         //this.domain.workInstructions.header.approvalStatus = "";
 
@@ -471,6 +472,7 @@ class WOOpStepRelController extends WorkInstructionController {
     deleteStepRelation() {
         this.domain.recordEdited = true;
         this.selectedStep.RStatus = 'I';
+        this.deletedStepRelationList.push(this.selectedStep);
         this.updateSaveStepsList(this.selectedStep);
         this.opStepListGridData.splice(this.selectedStepIndex, 1);
         if (this.opStepListGridData.length > 0) {
@@ -505,7 +507,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 "businessUnit":         this.userData.businessUnit,
                 "isNew":                false,
                 "workOrderRecord":      this.convertDatesForServer(this.domain.workInstructions.selectedWo),
-                "woOperationStepsList": this.updatedOpSteps,
+                "woOperationStepsList": [ ...this.opStepListGridData, ...this.deletedStepRelationList ],
                 //skip adding a template
                 "skipSpecificRouting":  true,
             };
@@ -572,6 +574,7 @@ class WOOpStepRelController extends WorkInstructionController {
         this.opRecordedEdited = false;
         this.opStepListGridData = [];
         this.domain.workInstructions.header.approvalStatus = "APPROVED";
+        this.deletedStepRelationList = [];
         this.activate();
     }
 
@@ -610,8 +613,6 @@ class WOOpStepRelController extends WorkInstructionController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
-                this.getSpecificInstructionList(self.selectedStep, true);
-            } else {
                 this.getSpecificInstructionList(self.selectedStep, true);
             }
         };
@@ -797,7 +798,7 @@ class WOOpStepRelController extends WorkInstructionController {
         //this.stepOrderAttachSettings.attachmentGrp = data.stepOrderAttachmentGrp;
         //this.operationNotes = data.text;
     }
-    
+
     convertDatesForServer( elem ) {
         let newElem = angular.copy(elem);
         if ( newElem.adddate ) {

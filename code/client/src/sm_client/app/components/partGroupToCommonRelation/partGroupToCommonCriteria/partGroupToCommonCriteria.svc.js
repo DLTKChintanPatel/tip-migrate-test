@@ -1,4 +1,4 @@
-// LINT_TAG B861142C53B24176C1ABE9C193DBCCE1C7479106B9671B21BF0B1A47BD2B5681
+// LINT_TAG B47461377E56644A19BEDBFD28A4F1718E6E1E606DD7E1F9D6C8856CC83B8CCB
 'use strict';
 import $log from 'hlog';
 
@@ -34,10 +34,10 @@ class PartGroupToCommonCriteriaService {
                 "dataField":    'criteriaCode',
                 "allowEditing": false,
                 "caption":      lang.COMMON_CRITERIA_CODE,
-                "cellTemplate": (container, options) => {
-                    container.addClass('uppercase');
-                    container[0].innerText = options.data.criteriaCode ? options.data.criteriaCode.toUpperCase() : options.data.criteriaCode;
-                },
+                // "cellTemplate": (container, options) => {
+                //     container.addClass('uppercase');
+                //     container[0].innerText = options.data.criteriaCode ? options.data.criteriaCode.toUpperCase() : options.data.criteriaCode;
+                // },
             },
             {
                 "alignment":    'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 16FC001AD6FDD6E589F26556D477991F665CA220CC5B0DF62642109E64C32761
+// LINT_TAG 8D3D4920EF6B84DBF26E3BE68D33DECD57448956585E909CAC134A7A7F105D10
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -49,11 +49,6 @@ class AuditProcessController extends ComponentController {
         this.loadAndPopulateCodesInDomain();
         this.setPwadmin(self);
 
-        this.isAmSchedulingDisabled = true;
-        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
-            this.isAmSchedulingDisabled = false;
-        }
-
         $log.info("this.$state: ", this.$state);
     }
 
@@ -98,6 +93,10 @@ class AuditProcessController extends ComponentController {
                     self.$state.go('error', { "data": data.data.message });
                 } else {
                     self.domain.setAmPwadmin(data.data.pwadmin);
+                    self.isAmSchedulingDisabled = true;
+                    if (self.domain.getAmPwadmin() && self.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
+                        self.isAmSchedulingDisabled = false;
+                    }
                 }
             });
         } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 25426054BA732D6B5281C8586640D7092DB0538CB17DC00D96BBFBBD001C85D3
+// LINT_TAG 191CA888866E96ECCA4B39B2D165872F468A7A27F31B29F5CF919A68F10D7772
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -377,6 +377,18 @@ class dmReleaseController extends dmProcessController {
                         if (this.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isStatusViewOnly" ng-click="vm.openDmCategoryFormView(${options.rowIndex})"></i>`)(self.dmScope));
                         }
+                    };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        cellElement.append(self.$compile(`<i style="margin-top:4px;margin-right:5px" class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isStatusViewOnly" ng-click="vm.openDmCategoryFormView(${cellInfo.rowIndex})"></i>`)(self.dmScope));
+                        $("<div class='cell-findform-editbox'>")
+                            .dxTextBox({
+                                "value":          cellInfo.data.approvalGroup,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value);
+                                    self.notificationEdited = true;
+                                },
+                            })
+                            .appendTo(cellElement);
                     };
                 }
             } );

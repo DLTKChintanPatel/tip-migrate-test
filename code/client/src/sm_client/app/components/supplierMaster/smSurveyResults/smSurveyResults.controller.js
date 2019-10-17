@@ -1,4 +1,4 @@
-// LINT_TAG 428E6EDD1250E4608C326A378BADE3340AFE4A8C088971E3159FD0683BBE868
+// LINT_TAG 41338127FE4C65E667DD3F50988BFB58FEB298ADDAAD5384EDB9851B3D977E06
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -321,7 +321,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "elementType":       "number",
                 "displayLabelID":    "SEQUENCE_NUMBER",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
@@ -333,7 +333,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "elementType":       "input",
                 "displayLabelID":    "PERCENT_MAX_WEIGHTED_SCORE",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
@@ -345,7 +345,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "elementType":       "number",
                 "displayLabelID":    "PERCENT_QUANTITY_PASSED",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",

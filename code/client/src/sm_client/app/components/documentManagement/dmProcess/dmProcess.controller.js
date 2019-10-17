@@ -1,4 +1,4 @@
-// LINT_TAG A1812207595005EE2322066DAFFFC9D57D695A2AA6555D0A78F83BBF92731BBE
+// LINT_TAG 4103A2C855EEE91281F090F8635F8D6D437354DAC441751A3105399B018C299F
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -59,9 +59,10 @@ class dmProcessController extends ComponentController {
 
         let self = this;
         //sets warning message
-        $scope.$on('PROCESS_DM', function (event, data) {
-            self.processDm();
-        });
+
+        // $scope.$on('PROCESS_DM', function (event, data) {
+        //     self.processDm();
+        // });
 
         $scope.$on('DM_Record_Selected', function (event, data, nav) {
             self.listGridSelect(data, nav);
@@ -794,6 +795,9 @@ class dmProcessController extends ComponentController {
                 if (data.data.dmApprGroup && data.data.dmApprGroup.length > 0) {
                     this.domain.dmData.approvals = data.data.dmApprGroup;
                 }
+                if (data.data.dmNotifications && data.data.dmNotifications.length > 0) {
+                    this.domain.dmData.dmNotoficationsList = data.data.dmNotifications;
+                }
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
                 if (this.domain.dmData.dmRecord) {
@@ -841,7 +845,7 @@ class dmProcessController extends ComponentController {
                     disable = true;
                 }
                 for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
-                    if (this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") {
+                    if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
                         disable = true;
                     }
                 }
