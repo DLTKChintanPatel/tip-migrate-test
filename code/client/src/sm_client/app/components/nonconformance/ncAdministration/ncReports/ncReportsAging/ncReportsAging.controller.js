@@ -1,4 +1,4 @@
-// LINT_TAG DEB14453A7B61269EE0BBB33084CC43196D37C762FD9A9E6D9C4C123494B552
+// LINT_TAG B947839CC0C5D1228DFBA835B7CA20F2C3AC00228B7B4FFFEB121D59DA790C9A
 
 'use strict';
 import $log from 'hlog';
@@ -60,18 +60,18 @@ class ncReportsAgingController extends ncReportsController {
             } );
     }
 
-    monthDiff(d1, d2) {
-        var months;
-        months = (d2.getFullYear() - d1.getFullYear()) * 12;
-        months -= d1.getMonth() + 1;
-        months += d2.getMonth();
-        return months <= 0 ? 0 : months;
+    validateDates(a, b) {
+        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+        const utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+        const utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+
+        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 
     triggerReport() {
-        let month = this.monthDiff(this.record.dateCreatedFrom, this.record.dateCreatedTo);
-        console.log(month);
-        if (month >= 0) {
+        let dateDifference = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
+        console.log(dateDifference);
+        if (dateDifference >= 0) {
             this.downloadReport();
         } else {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
