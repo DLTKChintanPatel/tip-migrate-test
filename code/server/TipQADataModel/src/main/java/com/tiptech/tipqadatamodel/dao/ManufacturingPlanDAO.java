@@ -1,4 +1,4 @@
-// LINT_TAG A3824B1CD7FF7E52DD4100127DB2970BA03E18610274C36FEC5F3971A0C53146
+// LINT_TAG BE3173095C33329997AE53EA1F7ACA00E0D0F9A6DA071BF3674744FD9C4DA780
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1074,5 +1074,29 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_ITEM_MASTER.MSDS_NUMBER,");
         sql.append(" G_ROUTE_CODE.ROUTE_CODE,");
         sql.append(" G_ROUTE_CODE.ROUTE_NUMBER");
+    }
+    
+   public List<SnSpecInstructions> getSpecificInstructionsByOperationCodeAndPlanNumber(String operationCode, Long planNumber, Long PlanRevision, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("    SELECT DISTINCT SI.*\n");
+        sql.append("    FROM SN_SPEC_INSTRUCTIONS AS SI\n");
+        sql.append("    JOIN SN_SPEC_INSTRUCTIONS_EXT AS SIE ON SI.SPEC_INST_SN = SIE.SPEC_INST_SN\n");
+        sql.append("    JOIN G_ROUTE_OPERATION_STEPS AS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
+        sql.append("    AND OPS.PLAN_NUMBER = SIE.PLAN_NUMBER\n");
+        sql.append("    AND OPS.PLAN_REVISION = SIE.PLAN_REVISION\n");
+        sql.append("    WHERE OPS.OPERATION_CODE = :operationCode\n");
+        sql.append("    AND OPS.PLAN_NUMBER = :planNumber\n");
+        sql.append("    AND OPS.PLAN_REVISION = :planRevision\n");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", PlanRevision);
+        query.setParameter("operationCode", operationCode);
+        
+        List<SnSpecInstructions> snSpecInstructions = query.list();
+        
+        return snSpecInstructions;       
     }
 }

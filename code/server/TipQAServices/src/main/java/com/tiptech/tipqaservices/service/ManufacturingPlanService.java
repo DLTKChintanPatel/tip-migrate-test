@@ -1,4 +1,4 @@
-// LINT_TAG 8C9AC2D6C576D69BC34534360094B144B147DF4A8938D1AAEFE66F06F28E7946
+// LINT_TAG 6692762F9E1A1474538C922E10529F29C32717CFCD08B1FFE5F25F9C16A34180
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -558,8 +558,14 @@ public class ManufacturingPlanService {
                 oldOperation.setRevision(gOp.getRevision());
                 oldOperationList.add(oldOperation);
                 
-                List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstructionsForOperationCode(step.getOperationCode(),
-                            plan.getPartNumber(), plan.getPartRevision(), businessUnitList);
+//                List<SnSpecInstructions> instructions = gRouteCodeDAO.getSnSpecInstructionsForOperationCode(step.getOperationCode(),
+//                            plan.getPa,
+//                            planToBeCopiedFrom != null ? planToBeCopiedFrom.getPartRevision() : null,
+//                            businessUnitList);
+                List <SnSpecInstructions> instructions = manufacturingPlanDAO.getSpecificInstructionsByOperationCodeAndPlanNumber(step.getOperationCode(),
+                        step.getPlanNumber(),
+                        step.getPlanRevision(),
+                        businessUnitList);
                     for(SnSpecInstructions instruction:instructions) {
                         instruction.setOperationCode(gOp.getOperationCode());
                         
