@@ -1,4 +1,4 @@
-// LINT_TAG CA5627C39FA796AAE823FD06842E389FC394EE3822B057B506E866E6D0FC1097
+// LINT_TAG F4D15DEC7A4C43445E73CB185FAA8A9366230DE3170190BB05491F52A495A414
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1093,6 +1093,10 @@ class DmParentDocumentController extends dmEvaluationController {
 
     allowTaskPlanning() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
+    }
+
+    allowPrintReportHeader() {
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord);
     }
 
     viewDocFamily() {
@@ -2668,6 +2672,32 @@ class DmParentDocumentController extends dmEvaluationController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    printReportHeader() {
+        if (!this.domain.dmData.dmType.rptHeader) {
+            this.clickDownload();
+            return;
+        }
+        let self = this;
+        let params = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "pageHeader":   this.domain.dmData.dmType.rptHeader,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.dmPrintReportHeader(params)
+            .then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                this.clickDownload();
+            });
     }
 }
 
