@@ -1462,7 +1462,7 @@ LOTS_SKIPPED=Lots Skipped
 PREVENTIVE_ACTION_DESCRIPTION=Preventive Action Description
 OUT_STOCK_ROOM_LOCATION=Out Stock Room Location
 NO_DEFAULT_CONTACT=No Default Contact found.
-AM_PASS_FAIL_CODES=AM Pass or Fail Codes
+PASS_FAIL_CODES=Pass or Fail Codes
 NCTYPE_ALW_CHARGE_SUPPLIER_CAUSE_CODE=Allow "Charge Supplier With Failure" Cause Code to be Used Without a Supplier Entered on the Identification Screen
 SITE_CODE=Site Code
 TOTAL_CA_PENALTY=Total CA Penalty
@@ -9321,5 +9321,6 @@ PRIORITY = Priority
 ENTER_PRIORITY = Please enter a valid Priority before continuing
 ENTER_PRIORITY_SEQ = Please enter a Non-Zero Priority Sequence
 DUPLICATE_WORK_ORDER_PRIORITY = A duplicate Work Order Priority already exists.
-
+ASSOCIATED_CHILD_DOCUMENTS=Associated Child Documents
+THIS_DOCUMENT_MUST_BE_FLAGGED_AS_A_PARENT_DOCUMENT_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS=Note\: This document must be flagged as a Parent Document to add Associated Child Documents
 
