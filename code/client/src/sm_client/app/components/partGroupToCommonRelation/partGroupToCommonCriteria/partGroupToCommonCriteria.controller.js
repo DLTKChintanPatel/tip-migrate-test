@@ -1,4 +1,4 @@
-// LINT_TAG ECF69CDC84FBDE7BD2184ECB9B33DDBE0FC2CCD890D005B96611061BE7E0DA3C
+// LINT_TAG FA1A043C9750064B6DBBAF2893CE949F4E255D9840F1A0C36CA4106521792663
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -447,7 +447,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
 
     selectOperationFind ( rowData ) {
         angular.element( '#OperationFind' ).modal( 'hide' );
-        if (this.isNewRow) { 
+        if (this.isNewRow) {
             let gi = getGridInstance(this.partGroupToCommonCriteriaGridContainer);
             gi.cellValue(this.rowIndex, 'operationCode', rowData[0].operationCode);
         } else {

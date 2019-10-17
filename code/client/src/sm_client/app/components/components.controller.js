@@ -992,7 +992,7 @@ class ComponentController {
             return null;
         }
     }
-    
+
     //Convert date object into yyyy-mm-dd
     dateToFrmtDateYyyyMmDd(dateObj) {
         if (dateObj) {
