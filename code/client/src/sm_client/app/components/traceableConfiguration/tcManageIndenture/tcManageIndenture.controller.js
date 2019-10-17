@@ -1,4 +1,4 @@
-// LINT_TAG 2B6E92975EC32344D5EB7574ADCDBCA479109EAB0A91BB8CEE7A00395D9529E8
+// LINT_TAG 88AD6842173ED1C1ABE25B96FB708DF11A606866D0C8061830C4342EAD2CA0FB
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -228,7 +228,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
             .then(result => {
                 var contentDispositionHeader = result.headers('Content-Disposition');
                 var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-                var file = new Blob([ result.data ], { "type": 'application/zip' });
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
                 let dllink = document.createElement('a');
                 dllink.href = window.URL.createObjectURL(file);
                 // fileName = "traceableConfigReports/"+fileName;

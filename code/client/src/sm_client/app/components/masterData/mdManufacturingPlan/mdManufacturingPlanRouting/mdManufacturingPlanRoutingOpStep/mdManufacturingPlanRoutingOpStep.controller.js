@@ -1,11 +1,10 @@
-// LINT_TAG 41568A36FC2FDAEC10FD73E239C252A648CDD64C509BFFE8762097AE11713A03
+// LINT_TAG 4DFF5D35814018CA40AAC3DF12FB0CA5AAEB8D9AFAAFA8DA8E2BA731D4FA635D
 'use strict';
-import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
-import GridController from '../../../../grid/grid.controller';
-import { gridAddRow, getGridInstance } from '../../../../grid/grid.controller';
-import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
 import $log from 'hlog';
 import lodash from 'lodash';
+import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
+import GridController, { getGridInstance } from '../../../../grid/grid.controller';
+import MdManufacturingPlanRoutingController from '../mdManufacturingPlanRouting.controller';
 
 class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRoutingController {
     constructor(dataService, mdManufacturingPlanDomain, mdManufacturingPlanService, mdManufacturingPlanRoutingService, mdManufacturingPlanRoutingOpStepService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
@@ -22,6 +21,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
         this.opStepListGenericName = 'mfgRoutingStepGridListGenericName';
         if (this.domain.routingData && this.domain.routingData.operationSteps) {
             this.opStepListGridData = this.domain.routingData.operationSteps;
+            this.fillOpCodeDesc();
         }
         this.opRecordedEdited = false;
         this.recordEdited = false;
@@ -39,6 +39,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
             self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.fillOpCodeDesc();
             if (self.opStepListGridData && self.opStepListGridData.length > 0) {
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
@@ -78,6 +79,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             });
             return row;
         });
+        this.fillOpCodeDesc();
     }
 
     // getOperationCodeDetailsListForMfg() {
@@ -311,6 +313,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         this.domain.clonedRoutingData = angular.copy(this.domain.routingData);
                         // this.getOperationCodeDetailsListForMfg();
                         this.opStepListGridData = data.data.operationSteps;
+                        this.fillOpCodeDesc();
                         this.domain.newRouteRecord = false;
                         this.domain.routeRecordEdited = false;
                         this.recordEdited = false;
@@ -800,6 +803,20 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
             this.opRecordedEdited = true;
+        }
+    }
+
+    fillOpCodeDesc() {
+        if (this.opStepListGridData) {
+            for (let i = 0; i < this.opStepListGridData.length ; i++) {
+                innerLoop:
+                for (let j = 0; j < this.operationCodes.length ; j++) {
+                    if (this.opStepListGridData[i].operationCode == this.operationCodes[j].operationCode) {
+                        this.opStepListGridData[i].operationDesc = this.operationCodes[j].operationDesc;
+                        break innerLoop;
+                    }
+                }
+            }
         }
     }
 }
