@@ -1,4 +1,4 @@
-// LINT_TAG E03D28C51D5C714A0B9C3BC82DB59CA7C460F377932FE305F8B9C816AB79364D
+// LINT_TAG ABA47B0103451CCD96F8ADA1F67D0935EB120BCAB306B1860C473B9AD69883B7
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -184,6 +184,8 @@ class AmLoginIdRelationController extends ApprovalGroupController {
                 for (let i = 0; i < data.length; i++) {
                     let params = this.initDefaultRow();
                     params.loginid = data[i].loginId;
+                    params.firstName = data[i].firstName;
+                    params.lastName = data[i].lastName;
                     newRows.push(params);
                 }
                 this.relationNewRecord = true;
@@ -193,6 +195,8 @@ class AmLoginIdRelationController extends ApprovalGroupController {
             //For Single
             if ( data && data[0] ) {
                 this.gridKey.loginid = data[0].loginId;
+                this.gridKey.firstName = data[0].firstName;
+                this.gridKey.lastName = data[0].lastName;
                 this.gridKey.businessUnit = this.userData.businessUnit;
                 this.relationDataEdited = true;
                 this.relationNewRecord = true;

@@ -1,4 +1,4 @@
-// LINT_TAG E1FC77F1A997A3F2502A9D65182D7235DC0AF8F06F71E727FAF361EDD79EE878
+// LINT_TAG D3DF4FD3DCBDBBAEA00B33AC20ED3D9F9678ABBB335F3E9DF67F74693B03C4E8
 'use strict';
 import controller from './messageDialogBox.controller';
 import template from './messageDialogBox.html!text';
@@ -15,6 +15,9 @@ class MessageDialogBoxService {
         var deferred = this.q.defer();
 
         let message = key.trim();
+        if (!this.vari || this.vari.length <= 0) {
+            this.vari = this.dataService.returnLanguage();
+        }
         if (this.vari[0][message]) {
             message = this.vari[0][message];
         }

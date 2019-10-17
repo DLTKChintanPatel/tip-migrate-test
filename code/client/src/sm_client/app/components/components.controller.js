@@ -1,4 +1,4 @@
-// LINT_TAG 70151D2E8985B030F72B3BDD8895D63470324514E545288C627EF0928229E80D
+// LINT_TAG E631F1445C7FC850CC32A2C141876162354306C9021EC12CCB5A9F56E76ECB3
 /**
  * Base controller class
  */
@@ -60,6 +60,8 @@ class ComponentController {
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
             self.buChanged = true;
+            var api = fromState.view ? "" : "login";
+            this.dataService.updateLoggedInUsers(api);
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
@@ -989,7 +991,7 @@ class ComponentController {
             return null;
         }
     }
-    
+
     //Convert date object into yyyy-mm-dd
     dateToFrmtDateYyyyMmDd(dateObj) {
         if (dateObj) {

@@ -1,17 +1,17 @@
-// LINT_TAG C3ECF5FDDA6D04F52885922F6A4FCC93D8D9BB6E9D1855A619895895DF7D7191
+// LINT_TAG 5B6D9120D4F79A02EACE98B8F2B67BEB88919B2CCABB67DAD7934960246B117E
 'use strict';
 import template from './dmAssociatedChildDocument.html!text';
 import controller from './dmAssociatedChildDocument.controller';
 
-let dmAssociatedChildDocumentComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let dmAssociatedChildDocumentComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default dmAssociatedChildDocumentComponent;

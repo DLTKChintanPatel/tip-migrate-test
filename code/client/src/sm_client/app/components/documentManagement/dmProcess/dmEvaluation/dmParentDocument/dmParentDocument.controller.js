@@ -1,4 +1,4 @@
-// LINT_TAG 2BD8E18E342B8BD2024796F321E8351044B38AFFE7C7A64670121FF393D76489
+// LINT_TAG CA5627C39FA796AAE823FD06842E389FC394EE3822B057B506E866E6D0FC1097
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -2149,21 +2149,21 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
-            {
-                "id":                      11,
-                "elementType":             "checkbox",
-                "displayLabelID":          "PARENT_DOCUMENT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSourceName":          "domain.dmData.dmRecord",
-                "ngChangeEventName":       "dataUpdated",
-                "bindValue":               "parentDocument",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
+            // {
+            //     "id":                      11,
+            //     "elementType":             "checkbox",
+            //     "displayLabelID":          "PARENT_DOCUMENT",
+            //     "isVisible":               true,
+            //     "isReadOnly":              false,
+            //     "dataSourceName":          "domain.dmData.dmRecord",
+            //     "ngChangeEventName":       "dataUpdated",
+            //     "bindValue":               "parentDocument",
+            //     "isLockIconVisible":       false,
+            //     "isRequiredIconVisible":   false,
+            //     "isLookupIconVisible":     false,
+            //     "isNullIconVisible":       false,
+            //     "isValidationIconVisible": false
+            // },
             {
                 "id":                      17,
                 "elementType":             "checkbox",

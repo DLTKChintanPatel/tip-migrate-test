@@ -1,4 +1,4 @@
-// LINT_TAG D6936AAC4D0BCE4E366600D9AEF78F45BBE480320D07F85C6AC9355FAF4E88BA
+// LINT_TAG 72FEFCD56D05BB89C68D40C6C9C5A8F612CD7F79E7BC5C50861FF6C6926B9104
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2838,10 +2838,11 @@ class ncDiscrepancyController extends NonconformanceController {
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
                             }
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || self.ncRecord.ncQtyNc == 1)) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
+                                self.ncRecord.notUpdateViews = false;
                                 this.insertNcSerialCreate ( this.moveData );
                                 self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
                                 self.ncSerialMasterListBasedOnLetterForTrace = [];
@@ -2888,7 +2889,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 if ( data.message ) {
                     //blank
                 } else {
-                    this.getAllocatedBasedOnLetter( true );
+                    this.getAllocatedBasedOnLetter(  );
                     this.moveData = [];
                     if (this.autoAssignSerial) {
                         this.closeAllocateDeallocate();

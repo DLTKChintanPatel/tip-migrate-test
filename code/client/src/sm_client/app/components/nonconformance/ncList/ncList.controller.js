@@ -1,4 +1,4 @@
-// LINT_TAG 13A9BFFB205CC4852B0CC99AA388508F935F6D7309AB00653D567DE348C9B19A
+// LINT_TAG EC763BBDDE490CB208B15670FA15667847F289FA0857156F05A2ED4F7ABE1C84
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -457,11 +457,14 @@ class NcListController extends NonconformanceController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
-                self.listGridSelect(e.data, true);
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    self.listGridSelect(e.data, true);
+                }
             } else {
                 this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                    self.listGridSelect(e.data, false, true);
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                        self.listGridSelect(e.data, false, true);
+                    }
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
