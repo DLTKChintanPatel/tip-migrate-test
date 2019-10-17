@@ -1,4 +1,4 @@
-// LINT_TAG CA5627C39FA796AAE823FD06842E389FC394EE3822B057B506E866E6D0FC1097
+// LINT_TAG B1565A7E35E957EE728BA6C537055AA26E6368826D2A2AA4F4199869F02A65C9
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -29,7 +29,7 @@ import { openLinkedNcCreationPrompt } from '../../../../common/linkedNcCreationP
 import { openFracasIdentifierFindForm } from '../../../../common/fracasIdentifierFindForm/fracasIdentifierFindForm.controller';
 
 class DmParentDocumentController extends dmEvaluationController {
-    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window, dmtypedomain ) {
+    constructor(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, dmtypedomain, messageDialogBoxService, $http, $window ) {
         super(dmParentDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window);
         this.stateName = $state.current.name;
         this.name = 'dmParentDocument';
@@ -1093,6 +1093,10 @@ class DmParentDocumentController extends dmEvaluationController {
 
     allowTaskPlanning() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
+    }
+
+    allowPrintReportHeader() {
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord);
     }
 
     viewDocFamily() {
@@ -2668,6 +2672,32 @@ class DmParentDocumentController extends dmEvaluationController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    printReportHeader() {
+        if (!this.domain.dmData.dmType.rptHeader) {
+            this.clickDownload();
+            return;
+        }
+        let self = this;
+        let params = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "pageHeader":   this.domain.dmData.dmType.rptHeader,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.dmPrintReportHeader(params)
+            .then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                this.clickDownload();
+            });
     }
 }
 

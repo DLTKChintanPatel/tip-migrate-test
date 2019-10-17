@@ -1,4 +1,4 @@
-// LINT_TAG 47030F7D1D63F05016DE21A5FD5C7FBC774D62D847C52CB16FE9CEFE74982916
+// LINT_TAG CC4628B6B0BB20F6E16890E4BBDE26AB08F68531EF6C617033AE09534FB80EA8
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -64,6 +64,7 @@ class CommodityToCommonQueryController extends IpCommodityToCommonRelationContro
                 }
                 this.domain.newQueryExecuted = true;
                 this.domain.currentSelectedCommodityRecord = null;
+                this.domain.currentCommodityRecordIndex = 0;
                 this.$state.go("app.ipcommoditytocommonrelation.commoditytocommonlist");
             }
         });

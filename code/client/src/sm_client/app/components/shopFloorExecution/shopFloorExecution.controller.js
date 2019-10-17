@@ -1,4 +1,4 @@
-// LINT_TAG D0861AF0EEB475AA7DE919E38534C443792496B8D6DA2666992054C1DFEA514C
+// LINT_TAG 1FDF74CC2BD83CD700FADAC8A3EE21B4A323A8A44DA9038DCE21969CB7B9A79C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -314,14 +314,17 @@ class ShopFloorExecutionController extends ComponentController {
                     if (data.forApprStatus) {
                         this.domain.selectedWorkOrderData.routeRev = data.routingRev;
                     }
-                    this.refreshCurrentData();
+                    this.refreshCurrentData(!data.forApprStatus);
+                    if (!data.forApprStatus) {
+                        var steps = data.operationStep && data.operationStep.split(", ");
+                        this.stepsToColor = this.stepsToColor.concat(steps);
+                    }
                 });
             }
         }
     }
 
     setCurrentWorkOrderReadOnly(data) {
-        this.isCurrentWOUpdated = data.forWOInst;
         this.enableCompletion(this, false);
     }
 
@@ -509,6 +512,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     qeQueryBegin() {
         $log.info("qeQueryBegin");
+        this.isCurrentWOUpdated = false;
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
         this.QEValue = this.QEValue.toUpperCase().trim();
@@ -766,6 +770,12 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
         };
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == "data" && this.stepsToColor.includes(e.data.stepOrder + '')) {
+                e.rowElement.css('background-color', '#b76e79');
+            }
+        };
         gridConfig.stateStoring = initGridStateStoring(this, this.domain.opGridController, self.domain.sfeOperationsListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
@@ -990,19 +1000,21 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    refreshCurrentData() {
-        this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, this, false, this.domain.current.recordIndex);
+    refreshCurrentData(fromNotification) {
+        this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, this, false, this.domain.current.recordIndex, fromNotification);
         this.domain.refreshData = false;
     }
 
-    setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning, rowIndex) {
+    setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning, rowIndex, fromNotification) {
         var deferred = this.$q.defer();
         $log.info("setSelectedWorkOrderData enter");
         let self = thisScope;
+        self.isCurrentWOUpdated = fromNotification && self.domain.selectedWorkOrderData.workOrder == rowData.workOrder;
         self.domain.current.recordIndex = rowIndex;
         self.domain.selectedWorkOrderData = rowData;
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
+        self.stepsToColor = [];
 
         self.sfeViewOnly = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
             rowData.planApprovalStatus != 'APPROVED');
@@ -2670,6 +2682,13 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
             this.setCurrentOperation(selectedRow, this);
             this.changeSelectedOpRow(selectedRow);
+        };
+
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == "data" && this.stepsToColor && this.stepsToColor.includes(e.data.stepOrder + '')) {
+                e.rowElement.css('background-color', '#b76e79');
+            }
         };
 
         //gridConfig['selection'] = false;

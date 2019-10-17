@@ -59,7 +59,7 @@ class ApprovalGroupController extends ComponentController {
             $log.info("updateApprovalGroup:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
+                angular.element("#warningModal").modal("show");
             } else {
                 done = data.data.success;
                 if (done) {
