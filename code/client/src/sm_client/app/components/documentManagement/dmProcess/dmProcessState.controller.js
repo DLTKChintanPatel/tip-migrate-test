@@ -1,17 +1,22 @@
-// LINT_TAG 2E8994C7C3337BA82C387A1069678AC2BAB70B56D7890D6EBE92DBAC417F53D3
+// LINT_TAG 76FA71E081EC7F3D7DB6765E965C9A99C2A6DBBBD662349CC51E3F101D48CF29
 'use strict';
 import $log from 'hlog';
 import dmProcessController from './dmProcess.controller';
 
-    class DmProcessStateController extends dmProcessController{
-      constructor( dataService, dmprocessdomain, dmProcessService, $state, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ){
+class DmProcessStateController extends dmProcessController {
+    constructor( dataService, dmprocessdomain, dmProcessService, $state, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http ) {
         super('dmProcess', dmProcessService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http);
         this.scope = $scope;
         this.activate();
-    }   
-    activate() {      
-        super.activate();        
-    }    
+
+        let self = this;
+        $scope.$on('PROCESS_DM', function (event, data) {
+            self.processDm();
+        });
+    }
+    activate() {
+        super.activate();
+    }
 }
 
 export default DmProcessStateController;

@@ -1,4 +1,4 @@
-// LINT_TAG C758F957A9A8BE424056BD9D9C4B9657521EA7C13A3541C0A4C8366C9A67A7C3
+// LINT_TAG 5332A3FB1468DD5E2290DE29913F1669E78A6A999CD935E80CEFB327F9884625
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -59,9 +59,10 @@ class dmProcessController extends ComponentController {
 
         let self = this;
         //sets warning message
-        $scope.$on('PROCESS_DM', function (event, data) {
-            self.processDm();
-        });
+
+        // $scope.$on('PROCESS_DM', function (event, data) {
+        //     self.processDm();
+        // });
 
         $scope.$on('DM_Record_Selected', function (event, data, nav) {
             self.listGridSelect(data, nav);
@@ -793,6 +794,9 @@ class dmProcessController extends ComponentController {
                 //set approvals if processing to WA
                 if (data.data.dmApprGroup && data.data.dmApprGroup.length > 0) {
                     this.domain.dmData.approvals = data.data.dmApprGroup;
+                }
+                if (data.data.dmNotifications && data.data.dmNotifications.length > 0) {
+                    this.domain.dmData.dmNotoficationsList = data.data.dmNotifications;
                 }
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
