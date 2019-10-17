@@ -1,5 +1,5 @@
-// LINT_TAG 87D835E70A1D16F1084152CA53C7063CD42CBDF80A5A8C118141B7EA14F3446D
-// LINT_TAG 12DC58E1752874D5495C1A52F56D172A74DC03F9CC035D85531178FB5AB9D36A
+// LINT_TAG 698FCAEE7FA050B3BE950325D99CC61798B0456024968397FCDB3C1D8AE36D9B
+// LINT_TAG 256CBAB6356F8CEB702DE18088947C10A2DDA4CC3C446F5B5398CBEBF0445701
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
 import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
+import com.tiptech.tipqadatamodel.dao.GDepartmentToAprovalsDAO;
 import com.tiptech.tipqadatamodel.dao.KeywordDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.PurchasingDetailDAO;
@@ -104,6 +105,7 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GDepartmentToAprovalRelationsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
@@ -275,6 +277,9 @@ public class DMDocumentService {
     
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
+    
+    @Autowired
+    private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
         
     public List<DmDocumentResultDTO> getDmDocumentList ( DMDocumentQueryRequestDTO req ) throws Exception {
 
@@ -1445,6 +1450,22 @@ public class DMDocumentService {
                 dmDocument.setRevision(dmDocument.getRevision() + 1);  
                 dmDocument.setNextEscDate(setDmEscDate("WR",dmDocument.getDmTypeCode(),req.getBusinessUnit()));
                 dmDocument.setRevSupersedesPreRev(dmType.getForcePriorRevSuperseded());
+                //check department approval relation
+                if(!isNullorEmpty(dmDocument.getDeptNumber())){
+                    List<GDepartmentToAprovalRelationsDetailsDTO> deptToApp = gDepartmentToAprovalsDAO.getGDepartmentToApprovalList(dmDocument.getDeptNumber(), businessUnits);
+                    for(GDepartmentToAprovalRelationsDetailsDTO tempDepToApp : deptToApp){
+                        if("T".equals(tempDepToApp.getNotification())) {
+                            DmNotifications dmNotification = new DmNotifications(0, req.getDmsn(), tempDepToApp.getApprovalGroup(), req.getBusinessUnit(), 1L, null, null, null, dmDocument.getDocRev(), null, "T");
+                            DmNotifications exst = dmNotificationsDAO.getDmNotifications(dmNotification.getDmsn(), dmNotification.getApprovalGroup(), businessUnits);
+                            if(isNull(exst)) {
+                                dmNotificationsDAO.saveOrUpdateDmNotifications(dmNotification);
+                            }
+                        }
+                    }
+                }
+                
+                response.setDmNotifications(dmNotificationsDAO.getDmNotifications(businessUnits, req.getDmsn()));
+
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
                 getNcRecordForDm(dmDocument);
