@@ -1,4 +1,4 @@
-// LINT_TAG 23D52727711B904FE8438A70B1AE96D5E77CBE907363080378580F1D64BEF73B
+// LINT_TAG 5E126755615C859627E0025A6CA253C5FC181E4FA719B99524B3319A23BDA1B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1683,6 +1683,7 @@ class ncDispositionController extends NonconformanceController {
                 this.dataService.tempNcData = this.ncData;
                 this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                 this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                this.dataService.tempNcData.lineQty = this.ncLineItem.lineQty;
                 this.dataService.childNcCreating = true;
                 this.dataService.priviousState = this.$state.current.name;
                 this.navigateToIdentification( null, true);

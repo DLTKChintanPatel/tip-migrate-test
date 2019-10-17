@@ -1,4 +1,4 @@
-// LINT_TAG 5E8BA9707B6CA5B387F5E104FDB0C5E4D759DCC05D617AC520EA6DC4F69F60D0
+// LINT_TAG 6EE993D99E9D746647F5ABC33F3FE626D0951F55CDB3A5171152589B27342FB1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -360,7 +360,7 @@ class OperationCodeController extends ComponentController {
         || this.objectIsEmpty(this.mdManufacturingPlanDomain)
         || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         ||  this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
-        || this.domain.currentSelectedOperationRecord.planNumber != null
+        || this.domain.currentSelectedOperationRecord.planNumber != 0
         || this.domain.currentSelectedOperationRecord.commonOperation == "T";
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7A48C9DA323BEDD6A9D8E52C99ED689397AAEA30F71C3C777158BFFD696716DE
+// LINT_TAG 5B6D9120D4F79A02EACE98B8F2B67BEB88919B2CCABB67DAD7934960246B117E
 'use strict';
 import template from './dmAssociatedChildDocument.html!text';
 import controller from './dmAssociatedChildDocument.controller';

@@ -1,4 +1,4 @@
-// LINT_TAG 3FB8CA63B6487C9CAEEE9CC3CC54D2A879C2B144B1F8D85AD85583FA712CD4B2
+// LINT_TAG CCE7D9A1E6C7E403B3C87B7A15424003F94CDD21E6E91C9E208308FA797AFADB
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -91,6 +91,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.domain.showSfeHeader = true;
 
+        this.isCurrentWOUpdated = false;
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
@@ -309,11 +310,22 @@ class ShopFloorExecutionController extends ComponentController {
                 message = message.replace('%lname%', data.lastName);
 
                 this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.domain.selectedWorkOrderData.routeRev = data.routingRev;
-                    this.refreshCurrentData();
+                    this.setCurrentWorkOrderReadOnly(data);
+                    if (data.forApprStatus) {
+                        this.domain.selectedWorkOrderData.routeRev = data.routingRev;
+                    }
+                    this.refreshCurrentData(!data.forApprStatus);
+                    if (!data.forApprStatus) {
+                        var steps = data.operationStep && data.operationStep.split(", ");
+                        this.stepsToColor = this.stepsToColor.concat(steps);
+                    } 
                 });
             }
         }
+    }
+
+    setCurrentWorkOrderReadOnly(data) {
+        this.enableCompletion(this, false);
     }
 
     cleanup(eventType, event) {
@@ -500,6 +512,7 @@ class ShopFloorExecutionController extends ComponentController {
 
     qeQueryBegin() {
         $log.info("qeQueryBegin");
+        this.isCurrentWOUpdated = false;
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
         this.QEValue = this.QEValue.toUpperCase().trim();
@@ -757,6 +770,12 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
         };
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == "data" && this.stepsToColor.includes(e.data.stepOrder + '')) {
+                e.rowElement.css('background-color', '#b76e79');
+            }
+        };
         gridConfig.stateStoring = initGridStateStoring(this, this.domain.opGridController, self.domain.sfeOperationsListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
@@ -981,19 +1000,21 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    refreshCurrentData() {
-        this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, this, false, this.domain.current.recordIndex);
+    refreshCurrentData(fromNotification) {
+        this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, this, false, this.domain.current.recordIndex, fromNotification);
         this.domain.refreshData = false;
     }
 
-    setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning, rowIndex) {
+    setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning, rowIndex, fromNotification) {
         var deferred = this.$q.defer();
         $log.info("setSelectedWorkOrderData enter");
         let self = thisScope;
+        self.isCurrentWOUpdated = fromNotification && self.domain.selectedWorkOrderData.workOrder == rowData.workOrder;
         self.domain.current.recordIndex = rowIndex;
         self.domain.selectedWorkOrderData = rowData;
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
+        self.stepsToColor = [];
 
         self.sfeViewOnly = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
             rowData.planApprovalStatus != 'APPROVED');
@@ -1980,7 +2001,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.isCurrentWOUpdated;
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelTransactionTypeList = [];
@@ -2661,6 +2682,13 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
             this.setCurrentOperation(selectedRow, this);
             this.changeSelectedOpRow(selectedRow);
+        };
+
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == "data" && this.stepsToColor && this.stepsToColor.includes(e.data.stepOrder + '')) {
+                e.rowElement.css('background-color', '#b76e79');
+            }
         };
 
         //gridConfig['selection'] = false;
@@ -3681,6 +3709,17 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessAuthenticated = false;
         angular.element("#witnessModal").modal("show");
     }
+
+    disableWitness() {
+        return !this.domain.selectedWorkOrderData ||
+            !this.domain.selectedWorkOrderData.workOrder ||
+            ( this.domain.currentOperationInfo &&
+              this.domain.currentOperationInfo.woOperationStepRecord && (
+                this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'N' ||
+              this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null')) ||
+            this.isCurrentWOUpdated;
+    }
+
     checkWitnessLogin() {
         if (this.witnessLoginId == this.userData.loginId) {
             angular.element("#witnessSameUserPrevModal").modal("show");
@@ -6287,7 +6326,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isRecordSelected() {
-        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? true : false);
+        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? !this.isCurrentWOUpdated : false);
     }
 
     //get SN PwAdmin Data
