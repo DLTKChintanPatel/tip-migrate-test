@@ -1,4 +1,4 @@
-// LINT_TAG CD09E294F905DE62E33E9EF43859A22C7B2CF3083EEF6A39752A6581A258CB08
+// LINT_TAG 9936112C36D4C75997C75F820A0F373AD1066D1936972C63BEDE8716BC884EB1
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -44,8 +44,9 @@ class mdRoutingOpStepController extends mdRoutingController {
         }
 
         var self = this;
-
+        self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
+            self.forceNavigateToRouteTab = true;
             self.navigateToRouteTab();
         });
 
@@ -63,7 +64,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
-            if (self.domain.recordEdited) {
+            if (self.domain.recordEdited && !self.forceNavigateToRouteTab) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#generalRoutingOpWarningModal').modal('show');
