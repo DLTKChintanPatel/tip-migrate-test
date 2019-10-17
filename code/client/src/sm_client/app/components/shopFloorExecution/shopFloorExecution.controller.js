@@ -1,4 +1,4 @@
-// LINT_TAG 3FB8CA63B6487C9CAEEE9CC3CC54D2A879C2B144B1F8D85AD85583FA712CD4B2
+// LINT_TAG D0861AF0EEB475AA7DE919E38534C443792496B8D6DA2666992054C1DFEA514C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -91,6 +91,7 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.domain.showSfeHeader = true;
 
+        this.isCurrentWOUpdated = false;
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
@@ -309,11 +310,19 @@ class ShopFloorExecutionController extends ComponentController {
                 message = message.replace('%lname%', data.lastName);
 
                 this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.domain.selectedWorkOrderData.routeRev = data.routingRev;
+                    this.setCurrentWorkOrderReadOnly(data);
+                    if (data.forApprStatus) {
+                        this.domain.selectedWorkOrderData.routeRev = data.routingRev;
+                    }
                     this.refreshCurrentData();
                 });
             }
         }
+    }
+
+    setCurrentWorkOrderReadOnly(data) {
+        this.isCurrentWOUpdated = data.forWOInst;
+        this.enableCompletion(this, false);
     }
 
     cleanup(eventType, event) {
@@ -1980,7 +1989,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.isCurrentWOUpdated;
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelTransactionTypeList = [];
@@ -3681,6 +3690,17 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessAuthenticated = false;
         angular.element("#witnessModal").modal("show");
     }
+
+    disableWitness() {
+        return !this.domain.selectedWorkOrderData ||
+            !this.domain.selectedWorkOrderData.workOrder ||
+            ( this.domain.currentOperationInfo &&
+              this.domain.currentOperationInfo.woOperationStepRecord && (
+                this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'N' ||
+              this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null')) ||
+            this.isCurrentWOUpdated;
+    }
+
     checkWitnessLogin() {
         if (this.witnessLoginId == this.userData.loginId) {
             angular.element("#witnessSameUserPrevModal").modal("show");
@@ -6287,7 +6307,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isRecordSelected() {
-        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? true : false);
+        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? !this.isCurrentWOUpdated : false);
     }
 
     //get SN PwAdmin Data

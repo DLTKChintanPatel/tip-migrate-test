@@ -1,4 +1,4 @@
-// LINT_TAG A1812207595005EE2322066DAFFFC9D57D695A2AA6555D0A78F83BBF92731BBE
+// LINT_TAG C758F957A9A8BE424056BD9D9C4B9657521EA7C13A3541C0A4C8366C9A67A7C3
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -841,7 +841,7 @@ class dmProcessController extends ComponentController {
                     disable = true;
                 }
                 for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
-                    if (this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") {
+                    if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
                         disable = true;
                     }
                 }

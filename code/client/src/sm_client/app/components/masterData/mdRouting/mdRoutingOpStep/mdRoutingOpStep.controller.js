@@ -1,4 +1,4 @@
-// LINT_TAG 9936112C36D4C75997C75F820A0F373AD1066D1936972C63BEDE8716BC884EB1
+// LINT_TAG 3953ACF1AE9A086A8B8D0C32CE0FCD5CA5145A689D70FDA2556BE563D1895506
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -89,7 +89,7 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     addStepRelation() {
-        if (this.saveStepRelation()) {
+        if (this.selectedStep == null || this.saveStepRelation()) {
             var self = this;
             //this.domain.recordEdited = true;
             this.opRecordedEdited = true;

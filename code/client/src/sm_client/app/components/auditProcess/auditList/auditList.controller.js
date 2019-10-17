@@ -1,4 +1,4 @@
-// LINT_TAG 6919FDD14160C1FA55A55071EF6D286811A66BA2158DBF401AAC644EFAB7AA7
+// LINT_TAG D20AE7FF339E4371A72ECB70079953B4400CD61C3A2BA51BC85661896003B6A2
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -100,7 +100,7 @@ class AuditListController extends AuditProcessController {
         if (this.userData.menuAccessMap.AMfrmAMAudit384) {
             if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
                 this.domain.isAuditReadOnly = false;
-    }
+            }
         }
     }
 
