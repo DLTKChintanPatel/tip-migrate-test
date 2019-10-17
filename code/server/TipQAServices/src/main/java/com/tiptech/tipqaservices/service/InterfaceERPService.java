@@ -1,4 +1,4 @@
-// LINT_TAG C7CD83B021E741D699DB66A962674027072C3C9320482C81CBDD1CF0D4D805AA
+// LINT_TAG 8AA3A613495B33CCD8D2D493B18CAD3FE18979C0B43E43A8D34E2ECCFA3E8571
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -228,7 +228,7 @@ public class InterfaceERPService extends BaseBackgroundService {
                 return false;
             }
             if (!licenseVerification(agentInfo)) {
-                return false;
+                //return false;
             }
 
             status.setLastRunTime(new Date());

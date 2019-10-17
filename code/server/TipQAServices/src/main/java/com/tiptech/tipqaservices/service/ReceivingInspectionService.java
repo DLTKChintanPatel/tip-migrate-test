@@ -78,7 +78,6 @@ import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
-import com.tiptech.tipqadatamodel.domain.RiRecordExt;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -5244,7 +5243,6 @@ public class ReceivingInspectionService {
     
     public void updateInventoryOnInspectionComplete(RiRecord ri, List<RiTransact> transactList, String businessUnit) {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        RiRecordExt ext = tcmInventoryDAO.getRiRecordExt(ri.getRiRecordPk());
         List<TcmInventory> inventoryList = new ArrayList<>();
         for(RiTransact transact: transactList) {
             TcmInventory inventory = tcmInventoryDAO.getAssociatedInventoryForTransact(transact.getRiTransactPk(), businessUnitList);
@@ -5253,9 +5251,6 @@ public class ReceivingInspectionService {
                 inventory.setDateReceiverCompleted(ri.getDateCompleted());
                 inventory.setInspectedBy(ri.getInspBy());
                 inventory.setReceiverDisposition(transact.getAction());
-                if(ext!= null && ext.getCertNum() != null ) {
-                    inventory.setCertificateNumber(ext.getCertNum());
-                }
                 inventoryList.add(inventory);
             }
         }
