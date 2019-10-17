@@ -467,6 +467,11 @@ class RiAuditTrailService {
                 dataField: 'uidConfirmed',
                 caption: lang.UID_CONFIRMED
             },
+            {
+                alignment: 'center',
+                dataField: 'inventoryItemNumber',
+                caption: lang.INVENTORY_ITEM_NUMBER
+            },
         ];
         return columns;
     }
