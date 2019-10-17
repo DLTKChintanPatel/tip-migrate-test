@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.dao.DMRepositoryDAO;
 import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.DmApprDAO;
 import com.tiptech.tipqadatamodel.dao.DmNotificationDAO;
+import com.tiptech.tipqadatamodel.dao.DmProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.DmReleasedDAO;
 import com.tiptech.tipqadatamodel.dao.EmailDAO;
 import com.tiptech.tipqadatamodel.dao.GApprovalGroupsDAO;
@@ -42,6 +43,7 @@ import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmDocumentToKeyword;
 import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.domain.DmNotificationsHist;
+import com.tiptech.tipqadatamodel.domain.DmProcessReport;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmReleased;
 import com.tiptech.tipqadatamodel.domain.DmRepository;
@@ -76,6 +78,7 @@ import com.tiptech.tipqadatamodel.dto.DmTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.dmPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmApprRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmApprovalForReportHeaderDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmCreateAttachmentDTO;
@@ -94,6 +97,7 @@ import com.tiptech.tipqadatamodel.dto.DmItemDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmReportHeaderPrintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmSubscriptionDTO;
 import com.tiptech.tipqadatamodel.dto.DmSupplierDTO;
 import com.tiptech.tipqadatamodel.dto.DmTypeListRequestDTO;
@@ -105,6 +109,7 @@ import com.tiptech.tipqadatamodel.dto.DocumentFamilyNodeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyTreeView;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DocumentFamilyViewResponseDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormLoginIdDTO;
 import com.tiptech.tipqadatamodel.dto.GDepartmentToAprovalRelationsDetailsDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
@@ -133,14 +138,17 @@ import com.tiptech.tipqaservices.dto.DmTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.GEscalationResponseDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListRequestDTO;
 import com.tiptech.tipqaservices.dto.GetDmEscalationListResponseDTO;
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignDmResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateDmEscalationResponseDTO;
 import com.tiptech.tipqaservices.util.DebugUtility;
 import com.tiptech.tipqaservices.util.NextDateInRange;
+import java.io.File;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.Blob;
 import java.sql.SQLException;
@@ -152,6 +160,13 @@ import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.HashMap;
+import javax.servlet.ServletContext;
+import net.sf.jasperreports.engine.JREmptyDataSource;
+import net.sf.jasperreports.engine.JRException; 
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.lang.StringUtils;
 import org.apache.logging.log4j.LogManager;
@@ -278,6 +293,15 @@ public class DMDocumentService {
     @Autowired
     private GApprovalGroupsDAO gApprovalGroupsDAO;
     
+    @Autowired
+    private DmProcessReportDAO dmProcessReportDAO;
+    
+    @Autowired
+    private ServletContext context;
+    
+    @Autowired
+    private ReportService reportService;
+        
     @Autowired
     private GDepartmentToAprovalsDAO gDepartmentToAprovalsDAO;
         
@@ -2383,5 +2407,179 @@ public class DMDocumentService {
         }
         
         return response;
+    }
+    
+    public ReportResponseDTO generateDmHeaderReport(DmReportHeaderPrintRequestDTO request) throws JRException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"dmReportHeader" + File.separator + "DmReportHeader.jasper";
+        response = this.fillDmHeaderReport(compiledReportFilePath, request);
+        return response;
+}
+    
+    public ReportResponseDTO fillDmHeaderReport(String compiledReportFilePath, DmReportHeaderPrintRequestDTO request) throws Exception { 
+        DmDocumentResultDTO dmDocument = dmDocumentDAO.getDmDocument(request.getDmsn(), request.getBusinessUnit());
+        DmProcessReport dmProcessReport = dmProcessReportDAO.getDmProcessReport(request.getBusinessUnit(), request.getPageHeader());
+        
+        
+        
+        Map parameters = new HashMap();
+        List<DmApprovalForReportHeaderDTO> approvalListForReportHeader = new ArrayList<>();
+        if (!isNull(dmDocument) && !isNull(dmProcessReport)) {
+            if ("T".equals(dmProcessReport.getShowApprovals())) {
+                List<DmAppr> approvalList = dmDocumentDAO.getDmApprovalsList(request.getBusinessUnit(), request.getDmsn());
+                for (DmAppr approval : approvalList) {
+                    DmApprovalForReportHeaderDTO approvalForReportHeader = new DmApprovalForReportHeaderDTO();
+                    List <String> businessUnitList = new ArrayList<>();
+                    businessUnitList.add(request.getBusinessUnit());
+                    FindFormLoginIdDTO userInfo = userDAO.getLoginIdDetails(approval.getApprovedBy(), businessUnitList);
+                    approvalForReportHeader.setApprovalFirstName(userInfo.getFirstName());
+                    approvalForReportHeader.setApprovalLastName(userInfo.getLastName());
+                    approvalForReportHeader.setApprovalStatus(approval.getApprovalStatus());
+                    approvalForReportHeader.setRevision(approval.getDocRev());
+                    approvalForReportHeader.setTitle(userInfo.getPersonnelTitle());
+                    approvalForReportHeader.setTransactedBy(approval.getApprovedBy());
+                    approvalForReportHeader.setTransactionCompleted(approval.getDatetimeAppr());
+                    approvalListForReportHeader.add(approvalForReportHeader);
+                }
+            }
+            if ("T".equals(dmProcessReport.getAddPageHeader())) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+                memoRequestDTO.setModuleType("DM");
+                memoRequestDTO.setBusinessUnit(request.getBusinessUnit());
+                memoRequestDTO.setrStatus("A");
+                memoRequestDTO.setMtsn(dmProcessReport.getPageHeaderMtsn());
+                String headerText = memoService.getMemoText( memoRequestDTO, request.getBusinessUnit(), false ).getText();
+                parameters.put("headerText", headerText);
+            } 
+            else {
+                parameters.put("headerText", null);
+            }
+            String titleText = null;
+            if ("T".equals(dmProcessReport.getShowTitle())) {
+                parameters.put("titleText", dmProcessReport.getReportTitle());
+            }
+            else {
+                parameters.put("titleText", null);
+            }
+            parameters.put("dmsn", dmDocument.getDmsn());
+            parameters.put("businessUnit", dmDocument.getBusinessUnit());
+            if ("T".equals(dmProcessReport.getShowTitle())) {
+                parameters.put("title", dmDocument.getDocTitle());
+            }
+            else {
+                parameters.put("title", null);
+            }
+            if ("T".equals(dmProcessReport.getShowAuthor())) {
+                parameters.put("author", dmDocument.getDocAuthor());
+            }
+            else {
+                parameters.put("author", null);
+            }
+            if ("T".equals(dmProcessReport.getShowOwner())) {
+                parameters.put("owner", dmDocument.getOwner());
+            }
+            else {
+                parameters.put("owner", null);
+            }
+            if ("T".equals(dmProcessReport.getShowType())) {
+                parameters.put("typeCode", dmDocument.getDmTypeCode());
+            }
+            else {
+                parameters.put("typeCode", null);
+            }
+            if ("T".equals(dmProcessReport.getShowCategory())) {
+                parameters.put("dmCategoryCode", dmDocument.getDmCategory());
+            }
+            else {
+                parameters.put("dmCategoryCode", null);
+            }
+            if ("T".equals(dmProcessReport.getShowDepartment())) {
+                parameters.put("departmentNumber", dmDocument.getDeptNumber());
+            }
+            else {
+                parameters.put("departmentNumber", null);
+            }
+            if ("T".equals(dmProcessReport.getShowRevision())) {
+                parameters.put("documentRevision", dmDocument.getRevision());
+            }
+            else {
+                parameters.put("documentRevision", null);
+            }
+            if ("T".equals(dmProcessReport.getShowDateReleased())) {
+                parameters.put("dateLastReleased", dmDocument.getDateReleased());
+            }
+            else {
+                parameters.put("dateLastReleased", null);
+            }
+            if ("T".equals(dmProcessReport.getShowProject())) {
+                parameters.put("project", dmDocument.getProject());
+            }
+            else {
+                parameters.put("project", null);
+            }
+            if ("T".equals(dmProcessReport.getShowDmRevision())) {
+                parameters.put("dmRevision", dmDocument.getDocRev());
+            }
+            else {
+                parameters.put("dmRevision", null);
+            }
+            if ("T".equals(dmProcessReport.getShowChkoutinDetails())) {
+                parameters.put("dateCheckedOut", dmDocument.getDateCheckedout());
+                parameters.put("checkedOutBy", dmDocument.getCheckedoutBy());
+                parameters.put("dateCheckedIn", dmDocument.getDateCheckedin());
+                parameters.put("checkedInBy", dmDocument.getCheckedinBy());
+            }
+            else {
+                parameters.put("dateCheckedOut", null);
+                parameters.put("checkedOutBy", null);
+                parameters.put("dateCheckedIn", null);
+                parameters.put("checkedInBy", null);
+            }
+            if ("T".equals(dmProcessReport.getAddPageFooter())) {
+                MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
+                memoRequestDTO.setModuleType("DM");
+                memoRequestDTO.setBusinessUnit(request.getBusinessUnit());
+                memoRequestDTO.setrStatus("A");
+                memoRequestDTO.setMtsn(dmProcessReport.getPageFooterMtsn());
+                String footerText = memoService.getMemoText( memoRequestDTO, request.getBusinessUnit(), false ).getText();
+                parameters.put("footerText", footerText);
+            }
+            else {
+                parameters.put("footerText", null);
+            }
+            String blankLines = "";
+//            if (!isNull(dmProcessReport.getDfltLinesHeader())) {
+//                for (int i = 0; i < dmProcessReport.getDfltLinesHeader(); i++) {
+//                    blankLines += "\n";
+//                }
+//            }
+            parameters.put("blankLinesHeader", blankLines);
+//            blankLines = "";
+//            if (!isNull(dmProcessReport.getDfltLinesBody())) {
+//                for (int i = 0; i < dmProcessReport.getDfltLinesBody(); i++) {
+//                    blankLines += "\n";
+//                }
+//            }
+            parameters.put("blankLinesBody", blankLines);
+            blankLines = "";
+//            if (!isNull(dmProcessReport.getDfltLinesFooter())) {
+//                for (int i = 0; i < dmProcessReport.getDfltLinesFooter(); i++) {
+//                    blankLines += "\n";
+//                }
+//            }
+            parameters.put("blankLinesFooter", blankLines);
+        }
+        
+        JRBeanCollectionDataSource approvalListDataSource = new JRBeanCollectionDataSource(approvalListForReportHeader);
+        parameters.put("approvalDataSource", approvalListDataSource);
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Header_Page.pdf");
+        response.setFilename("Header_Page.pdf");
+        return response;
+   
     }
 }
