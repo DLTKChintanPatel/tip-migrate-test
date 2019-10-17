@@ -1,4 +1,4 @@
-// LINT_TAG 63BD0217DAB43E74A8EE953F100B8171764570C81B18A6931F55108B2596649E
+// LINT_TAG E1C0C7046FBCCD5DBB5C9835D9A505066724A43AD1248E6E3660DDCD1E954905
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -60,6 +60,7 @@ class PartGroupToCommonQueryController extends PartGroupToCommonRelationControll
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedPartGroupRecord = {};
+                this.domain.currentRecordIndex = 0;
                 this.$state.go( "app.partgrouptocommonrelation.partgrouptocommonlist" );
             }
         } );

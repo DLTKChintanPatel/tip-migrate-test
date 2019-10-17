@@ -1,4 +1,4 @@
-// LINT_TAG CCE7D9A1E6C7E403B3C87B7A15424003F94CDD21E6E91C9E208308FA797AFADB
+// LINT_TAG 1FDF74CC2BD83CD700FADAC8A3EE21B4A323A8A44DA9038DCE21969CB7B9A79C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -318,7 +318,7 @@ class ShopFloorExecutionController extends ComponentController {
                     if (!data.forApprStatus) {
                         var steps = data.operationStep && data.operationStep.split(", ");
                         this.stepsToColor = this.stepsToColor.concat(steps);
-                    } 
+                    }
                 });
             }
         }
