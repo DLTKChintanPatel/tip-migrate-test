@@ -1,11 +1,10 @@
 <div role="tabpanel" class="tab-pane active" id="tab_audit_list">
     <div id="" class="white-bk">
         <div class="row ">
-            <div class="col-md-8 col-xs-12">
+            <div class="col-md-8">
                 <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.isScreenReadOnly || vm.relationDataEdited" ng-click="vm.openCommonCritQueryModal()">{{vm.vari[0].INSERT_MULTIPLE}}</button>
             </div>
             <div class="col-md-4">
-                <div class="pull-right">
                     <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.getCurrentPartGroupData() || vm.relationDataEdited || vm.isScreenReadOnly)"
                         ng-click="vm.addPartGroupCommonCrit()">
                         <i class="glyphicon glyphicon-plus noMargin"></i>
