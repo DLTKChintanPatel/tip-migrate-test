@@ -4,8 +4,12 @@
             <button type="button" class="btn btn-primary" ng-click="vm.viewDocFamily()" ng-attr-title="{{vm.vari[0].VIEW_DOC_FAMILY}}">
                 <span class="fa fa-file-o"></span> {{vm.vari[0].VIEW_DOC_FAMILY}}</button>
         </div>
-        <div class="col-lg-9 col-md-8 col-sm-12">
+        <div class="col-lg-6 col-md-6 col-sm-12">
             <p>{{vm.vari[0].DOUBLE_CLICK_TO_VIEW_DOC}}</p>
+        </div>
+        <div class="col-lg-3 col-md-4 col-sm-12">
+            <button class="btn btn-sm btn-primary" type="button" name="button" 
+                        ng-click="vm.printReportHeader()">{{vm.vari[0].PRINT}}</button>
         </div>
     </div>
     <br />
