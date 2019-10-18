@@ -1,4 +1,4 @@
-// LINT_TAG D1BEFEA9764CC573830A5175BF4B6019F8C6DE581506F7670D5C3754A86C6FC2
+// LINT_TAG 4F8A9AEA11843864A1FBA8254DE0FB4E2E5365287333C802BDFA1F08126F82DD
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1144,6 +1144,9 @@ public class OperationDAO extends BaseDAO {
         }
         GOperation gOp = new GOperation();
         GOperation gOperationCode = getOperation(opStep.getOperationCode(), opStep.getPlanNumber(), opStep.getPlanRevision(), businessUnitList);
+        if(gOperationCode == null) {
+            gOperationCode = getOperation(opStep.getOperationCode(), 0L, 0L, businessUnitList);
+        }
         boolean isRequiredWithPlan = false;
         
         
@@ -1180,6 +1183,7 @@ public class OperationDAO extends BaseDAO {
         }
 
         Long oldOpPk = gOp.getGOperationPk();
+        Long oldRevision = gOp.getRevision();
         // If the operation is already added to the planNumber(comes as parameter in this funciton), then we donot need to add this operation to plan (it will violates unique constraint)
         if(gOp.getOperationCode() != null && (cloneCommon == true || !"T".equals(gOp.getCommonOperation())) && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
             if(!isRequiredWithPlan){
@@ -1231,17 +1235,12 @@ public class OperationDAO extends BaseDAO {
                     newDefect.setGOperationToSnDefectPk(0);
                     saveObjectList.add(newDefect);
                 });
-                
-                List<Long> operationPkList = new ArrayList<>();
-                operationPkList.add(oldOpPk);
-                List<GUiCustomRecords> customRecords = new ArrayList<>();
-                customRecords = customElementDao.getCustomRecordsByList(operationPkList, "SN");
-                for(GUiCustomRecords customRecord: customRecords) {
-                    GUiCustomRecords newCustomeRecord = new GUiCustomRecords();
-                    BeanUtils.copyProperties(customRecord, newCustomeRecord);
-                    newCustomeRecord.setGUiCustomRecordsPk(0);
-                    captureList.add(newCustomeRecord);
-                }
+                // mocking to reuse the previous parameter to reduce changes
+                // cloning data segment will be handled in different function
+                GUiCustomRecords customRecord = new GUiCustomRecords();
+                customRecord.setModuleFk(oldOpPk);
+                customRecord.setModuleRev(oldRevision);
+                captureList.add(customRecord);
             }
             gOp = newOp;
         } else {
@@ -1283,16 +1282,16 @@ public class OperationDAO extends BaseDAO {
                 
                 session.save(ext);
                 session.save(hist);
-                
-                if(captureList != null){
-                    List<GUiCustomRecords> customRecords = captureList.get(i);
-                    if(customRecords != null) {
-                        for(GUiCustomRecords capture: customRecords) {
-                            capture.setModuleFk(gOp.getGOperationPk());
-                            session.save(capture);
-                        }
-                    }
-                }
+                // process of clone data capture has been changed.
+//                if(captureList != null){
+//                    List<GUiCustomRecords> customRecords = captureList.get(i);
+//                    if(customRecords != null) {
+//                        for(GUiCustomRecords capture: customRecords) {
+//                            capture.setModuleFk(gOp.getGOperationPk());
+//                            session.save(capture);
+//                        }
+//                    }
+//                }
             }
             if(instructions != null && !instructions.isEmpty()) {
                 for(SnSpecInstructions instruction: instructions) {

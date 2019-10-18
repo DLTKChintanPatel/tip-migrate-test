@@ -1,4 +1,4 @@
-// LINT_TAG 6DDC216FC808BB3711D3D339C981362F75DD1D9C966B82A77F485016CEC8EC80
+// LINT_TAG 2544E63D5D69A2F775911F3ED107F2241DFB695AC7F489CBC8FD63E7639E0F3A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1397,6 +1397,30 @@ public class DMDocumentDAO extends BaseDAO {
            query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DMSN", dmsn);
         count = (Integer) query.uniqueResult();
+        
+        }
+       return count;
+    }
+    
+    public Integer processToWR(long dmsn,String  businessUnit,boolean succes, String docRev) {
+        Session session = sessionFactory.getCurrentSession();
+        int count = 0;
+        if(succes){
+            String sql = "select COUNT(1) as cnt from DM_APPR "
+                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND DOC_REV =:DOCREV";
+            SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("DMSN", dmsn);
+            query.setParameter("DOCREV", docRev);
+            count = (Integer) query.uniqueResult();
+        }else{
+            String sql = "select COUNT(1) as cnt from DM_APPR "
+                + "WHERE BUSINESS_UNIT = :BUSINESS_UNIT AND DMSN =:DMSN AND DOC_REV =:DOCREV AND approval_status is not null ";
+            SQLQuery query = session.createSQLQuery(sql).addScalar("CNT", IntegerType.INSTANCE);
+            query.setParameter("BUSINESS_UNIT", businessUnit);
+            query.setParameter("DMSN", dmsn);
+            query.setParameter("DOCREV", docRev);
+            count = (Integer) query.uniqueResult();
         
         }
        return count;

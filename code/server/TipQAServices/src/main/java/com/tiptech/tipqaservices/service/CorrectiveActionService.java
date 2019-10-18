@@ -1550,7 +1550,7 @@ public class CorrectiveActionService extends BaseDAO {
                 setDeafultValuesCalineCaCo(calineCaCoUpdate);
             } else {
                 updatesCalineCaCo.setRevision(fetchedCalineCaCo.getRevision());
-                String[] excludedProperties = {"calineCaCoPk", "revisedDate", "dateRcaDefined", "datePcaDefined", "firstPassApprovalDate", "causeDescription", "correctiveActionDescription", "preventiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isPaAttachmentRevised"};
+                String[] excludedProperties = {"calineCaCoPk", "revisedDate", "dateRcaDefined", "datePcaDefined", "causeDescription", "correctiveActionDescription", "preventiveActionDescription", "isCauseAttachmentRevised", "isCaAttachmentRevised", "isPaAttachmentRevised"};
                 canSave = PropertyHelper.isModified(fetchedCalineCaCo, updatesCalineCaCo, false, excludedProperties)
                         || ("T".equalsIgnoreCase(calineCaCo.getIsCauseTextRevised()))
                         || ("T".equalsIgnoreCase(calineCaCo.getIsCaTextRevised()))

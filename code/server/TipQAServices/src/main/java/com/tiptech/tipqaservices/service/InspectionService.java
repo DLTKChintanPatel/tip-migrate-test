@@ -1,4 +1,4 @@
-// LINT_TAG A21A72B8244358D4CA4B0DBC466062B04B0090568D6DC6C078328365300ADC2
+// LINT_TAG 29981E748407CE914178255537465ADCFF6F432910FAD6CCF4CF9FEF6A488014
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -197,7 +197,6 @@ import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
 import java.io.File;
 import java.io.IOException;
@@ -333,8 +332,8 @@ public class InspectionService {
     @Autowired
     private AttachmentsService attachmentService;
     
-    @Autowired
-    private HtmlToRtfConverter htmlToRtfConverter;
+//    @Autowired
+//    private HtmlToRtfConverter htmlToRtfConverter;
     
     @Autowired
     private SpcService spcService;
@@ -3136,6 +3135,7 @@ public class InspectionService {
         InspectionCriteriaDTO dto = new InspectionCriteriaDTO();
         copyProperties(crit, dto);
         dto.setCritSN(0L);
+        dto.setInstructionsMTSN(crit.getInstMtsn());
         dto.setCritType( ipResult.getCritType() );
         
         dto.setSampleSize(sampleSize.longValue());
