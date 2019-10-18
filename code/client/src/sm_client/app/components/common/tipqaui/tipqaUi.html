@@ -489,7 +489,7 @@
 			</div>
 			<div class="row">
 				<div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="option in vm.element.radioGroupOptions">
-					<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" ng-value="option" ng-disabled="vm.element.isReadOnly"/>{{option}}
+					<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" ng-value="option.displayKey || option" ng-disabled="vm.element.isReadOnly"/>{{option.displayValue || option}}
 				</div>
 			</div>
 		</div>
@@ -560,7 +560,7 @@
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 			<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
-			<input id="{{vm.element.id}}" type="date"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			<input id="{{vm.element.id}}" type="date"  max="{{vm.element.max || 2999-12-31}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
 		</div>
 	</div>
 </div>

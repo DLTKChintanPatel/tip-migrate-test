@@ -1,4 +1,4 @@
-// LINT_TAG 20C8010731255C7448FF849B327E7D78AD5104D44F5D12450D2A86835ED2D542
+// LINT_TAG CD2DB6EA70C4C207FF2EB04E1EAC0CB819DFEC3C7C23DD96B7B35A42F27A2868
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -13,6 +13,7 @@ import {
 } from '../../../grid/grid.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
+import lodash from 'lodash';
 
 class NonTraceableResultController extends RIResultController {
     constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile) {
@@ -659,10 +660,12 @@ class NonTraceableResultController extends RIResultController {
                 // this.smPartStatusGridData = data.data;
                     this.smPartStatusData = data.data;
                     // countOfRecords += 1;
-                    if (this.domain.queryCheckBoxData.completedInspection ||
+                    let associatedRows = lodash.get(this, "domain.riAssociatedSubTierSuppliersGridData", [])
+                        .filter(row => row.associatedToReceipt == true);
+                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
                         this.smPartStatusData.usesSubTierSuppliers == 'F' ||
                         (this.domain.riSetup.activateSubTierSupplier == "R" &&
-                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
+                        associatedRows.length == 0)) {
                         let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
                         msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
                         this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);

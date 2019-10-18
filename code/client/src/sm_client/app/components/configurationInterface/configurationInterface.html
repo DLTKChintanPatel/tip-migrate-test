@@ -36,7 +36,7 @@
                 </li>
             </ul>
         </fieldset>
-        <fieldset style="padding: 0 !important; margin-top:10px !important;">
+        <fieldset style="padding: 0 !important; margin-top:10px !important;" ng-if="vm.domain.originalGridDataFromInterface.mrpType != 'TIPQA'">
             <legend class="scheduler-border" style="margin-left:10px" ng-attr-title="{{vm.vari[0].OUTBOUND_AGENTS}}">
                 {{vm.vari[0].OUTBOUND_AGENTS}}</legend>
             <ul style="list-style-type:none; margin: 0; padding: 0;" ng-if="vm.domain.originalGridData">

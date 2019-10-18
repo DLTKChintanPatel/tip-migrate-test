@@ -1,4 +1,4 @@
-// LINT_TAG 7276B959249F2D1CEA70388DF9538F3C0CCB5515C810A79E53D2863559BD50B0
+// LINT_TAG 5F380859558B255DCE07126295CA2F8CC567050CA21A1EA84C35EA83E5F90C6D
 'use strict';
 import $log from 'hlog';
 
@@ -394,8 +394,6 @@ class ipInspectInspectService {
                             } else {
                                 container.css('background-color', 'red');
                             }
-                        } else {
-                            container.css('background-color', 'yellow');
                         }
                     }
                 }
@@ -413,8 +411,6 @@ class ipInspectInspectService {
                             container.css('background-color', '#01FF33');
                         } else if (options.data.attribute == 'FAIL') {
                             container.css('background-color', 'red');
-                        } else {
-                            container.css('background-color', 'yellow');
                         }
                     }
                 }
