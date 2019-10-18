@@ -875,7 +875,7 @@ class CorrectiveActionController extends ComponentController {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#reassignModel' ).modal( 'show' );
-                    openReassignModal( this.caType, this, "CA" );
+                    openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T');
                 }, 0);
             }
         } else {
@@ -884,7 +884,7 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    reassignCa ( newWhoResp, reassignComntText ) {
+    reassignCa ( newWhoResp, reassignComntText, ccLoginId) {
         let caRecord = this.domain.getCaRecord();
         if ( !this.isNullOrEmpty( caRecord.casn ) && caRecord.casn != 0 ) {
             let params = {
@@ -893,7 +893,8 @@ class CorrectiveActionController extends ComponentController {
                 "casn":              caRecord.casn,
                 "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newCaWhoResp":      newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false
+                "isSupplier":        this.userData.restrictSupplier ? true : false,
+                "ccLoginId":         ccLoginId ? ccLoginId : ""
             };
             let self = this;
             this.dataService.reassignCa( params ).then( data =>{
