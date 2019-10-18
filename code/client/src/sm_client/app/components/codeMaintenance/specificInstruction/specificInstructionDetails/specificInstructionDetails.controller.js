@@ -1,4 +1,4 @@
-// LINT_TAG 7EBF245125CA1C77D8C7233A4E3E17644AB6F80CC9FF73F3D4C60E39719E119F
+// LINT_TAG 456C9817C68C5CDCD3BF758A9C4C4927EEDDF7EBF74AE5573913B39BF90AC93D
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -228,7 +228,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 || this.userData.menuAccessMap.SNfrmSnSpecInstruct218.accessType == "V"
                 || this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
                 || this.isNullOrEmpty(this.domain.currentSelectedSpecificInstructionRecord.operationCode)
-                || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan)
+                || (this.domain.currentSelectedSpecificInstructionRecord.planNumber != null && !this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber > 0)
                 || (this.isFromMfgPlan && this.domain.currentSelectedSpecificInstructionRecord.planNumber != this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber);
             $('#specificInstructionsText').attr('contenteditable', !this.screenIsViewOnly);
             this.domain.deleteDisable = this.screenIsViewOnly;
