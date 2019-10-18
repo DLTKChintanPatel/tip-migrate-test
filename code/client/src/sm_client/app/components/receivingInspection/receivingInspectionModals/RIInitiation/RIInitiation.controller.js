@@ -1,4 +1,4 @@
-// LINT_TAG 2BBF6A59BBE6BA56C37C735B931733CF3C1E83E5C465ADE8B7761458C4C3A5E1
+// LINT_TAG 5CF2F38BECB0CDF552031ED9D8F714D10CBAF0BAD69F2D6B73E1FEE7EF417BA8
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -52,12 +52,8 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        this.saveRiRecord().then(success => {
-            if (success) {
-                this.domain.initiationData = angular.copy(this.inspectionParams);
-                this.parentscope[this.okfunction]();
-            }
-        });
+        this.domain.initiationData = angular.copy(this.inspectionParams);
+        this.parentscope[this.okfunction]();
     }
 
     clickCancel() {
@@ -396,6 +392,7 @@ class RIInitiationController extends ReceivingInspectionController {
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
             angular.element('#riserialnumber').modal('hide');
+            this.saveRiRecord();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riserialnumber').modal('hide');
@@ -423,6 +420,7 @@ class RIInitiationController extends ReceivingInspectionController {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');
+            this.saveRiRecord();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riTraceabilityModal').modal('hide');
@@ -438,7 +436,7 @@ class RIInitiationController extends ReceivingInspectionController {
         params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
         return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
             if (data.message) {
-                return this.messageDialogBoxService.show(this.getVariMessage('UNABLE_TO_SAVE_PRIOR_TO_INITIATION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
+                return this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
             } else {
                 this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
                 return true;
