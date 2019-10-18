@@ -772,6 +772,8 @@ class AuditProcessController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.amTypeDomain.recordEdited = true;
+                    this.amTypeDomain.saveDataDisable = false;
                 }
             }
         }

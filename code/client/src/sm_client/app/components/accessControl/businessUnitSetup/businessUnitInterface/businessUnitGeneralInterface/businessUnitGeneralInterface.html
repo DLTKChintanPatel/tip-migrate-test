@@ -240,7 +240,7 @@
                         </button>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_VERSION}}">{{vm.vari[0].INTERFACE_VERSION}}</label>
                     </div>
@@ -250,7 +250,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>
                     </div>
@@ -260,7 +260,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].CONNECTION_URL}}">{{vm.vari[0].CONNECTION_URL}}</label>
                     </div>
@@ -268,7 +268,7 @@
                         <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.dbConnUrl"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].SCHEMA_NAME}}</label>
                     </div>
@@ -276,7 +276,7 @@
                         <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.schemaName" name="none" autocomplete="off">
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
                     </div>
