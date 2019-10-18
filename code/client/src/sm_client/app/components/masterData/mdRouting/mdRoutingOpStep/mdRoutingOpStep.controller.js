@@ -1,4 +1,4 @@
-// LINT_TAG 5FF781FC6D6B7F9A63DD8273F30F0A1C0D2BBBDD8597B25583E545F8AA53B049
+// LINT_TAG 581B502E1939265040B5B7B92A831F230D867981ECC9A4AD12DCD3911D20E645
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -838,7 +838,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.opControlInspection = rows[0].opControlInspection;
             this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
             this.gridKey.opControlOsp = rows[0].opControlOsp;
-            this.gridKey.opcodeRevision = rows[0].opcodeRevision;
+            this.gridKey.opcodeRevision = rows[0].revision;
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.businessUnit = rows[0].businessUnit;
             this.opRecordedEdited = true;
