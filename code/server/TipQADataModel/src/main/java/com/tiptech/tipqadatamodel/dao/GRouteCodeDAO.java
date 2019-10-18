@@ -1,4 +1,4 @@
-// LINT_TAG EEDC288A90F13872B9471032438450A6A8ACAB595BDE6912E9BBAAFBA7AE6FE2
+// LINT_TAG F78C98586154C610704DCE53B6F5420DF12AFCD4B2F8108F259939FAF2BD1D5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -963,8 +963,16 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" gmp.PART_NUMBER, ");
         sql.append(" gmp.PART_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");
-        sql.append(" INNER JOIN ( SELECT ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE group by ROUTE_CODE) rd ");
-        sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
+        if (req.getParentPlanNumber() != -1) {
+            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
+            sql.append(" group by ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION) rd ");
+            sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev AND rc.PLAN_NUMBER = rd.PLAN_NUMBER AND rc.PLAN_REVISION = rd.PLAN_REVISION  ");
+        }
+        else {
+            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
+            sql.append(" group by ROUTE_CODE) rd ");
+            sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
+        }
         sql.append(" LEFT JOIN G_MANUFACTURING_PLAN gmp ON gmp.PLAN_NUMBER = rc.PLAN_NUMBER AND gmp.PLAN_REVISION = rc.PLAN_REVISION AND gmp.BUSINESS_UNIT = rc.BUSINESS_UNIT ");
         sql.append(" WHERE rc.BUSINESS_UNIT IN (:businessUnitList) ");
         sql.append(" AND rc.R_STATUS = 'A' ");
@@ -1058,6 +1066,10 @@ public class GRouteCodeDAO extends BaseDAO{
             sql.append(" AND rc.PLAN_REVISION = :planRevision ");
         }
         
+        if (req.getParentPlanNumber() != -1) {
+            sql.append(" AND rc.PLAN_NUMBER <> :parentPlanNumber ");
+        }
+        
         if(!StringHelper.isNullorEmpty(req.getPartNumber())){
             if(req.getPartNumber().contains("%") || req.getPartNumber().contains("_")){
                 sql.append(" AND gmp.PART_NUMBER LIKE :partNumber ");
@@ -1137,6 +1149,10 @@ public class GRouteCodeDAO extends BaseDAO{
         
         if(!StringHelper.isNullorEmpty(req.getPartRevision())){
             query.setParameter("partRevision", req.getPartRevision());
+        }
+        
+        if (req.getParentPlanNumber() != -1) {
+            query.setParameter("parentPlanNumber", req.getParentPlanNumber());
         }
 
         List<Object[]> queryResult = query.list();

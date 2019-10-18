@@ -1,4 +1,4 @@
-// LINT_TAG EAFB192733DD741BDE872533BD005C8032EC7C071D451436B0F577A86D650882
+// LINT_TAG 3F44670B997948D9D2B7D3DCF73E20ECBAD5D83CB0AD7659CBE482C6BE7AF097
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -94,7 +94,13 @@ public class RoutingCodeService {
     public RoutingDataResponseDTO getRoutingData(RoutingDataRequestDTO req){
        RoutingDataResponseDTO response = new RoutingDataResponseDTO();
        List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
-       GRouteCode gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, req.getrStatus(), req.getRouteNumber());
+       GRouteCode gRouteCode = null;
+       if (!Long.valueOf(0L).equals(req.getPlanNumber()) && !Long.valueOf(0L).equals(req.getPlanRevision())) {
+           gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, req.getrStatus(), req.getPlanNumber(), req.getPlanRevision());
+       }
+       else{
+           gRouteCode = routeCodeDAO.getRouteCodeDetail(req.getRouteCode(), req.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, req.getrStatus(), req.getRouteNumber());
+       }
        response.setRouteCode(gRouteCode);
        if(gRouteCode != null) {
            List<String> buForRoutings = new ArrayList<>();

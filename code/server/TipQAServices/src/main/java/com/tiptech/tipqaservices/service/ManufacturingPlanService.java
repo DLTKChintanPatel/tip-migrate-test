@@ -1,4 +1,4 @@
-// LINT_TAG 1FF9501627530CEBE18A80869488955C04C9D0088029B81C0BBC7BEE4A24480A
+// LINT_TAG 9F19E719136A96B837D69B2668499B36E65AFC95EA76599269800048A1BD119
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -777,8 +777,7 @@ public class ManufacturingPlanService {
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
         long oldPlanNumber = routeCode.getPlanNumber();
         long oldPlanRevision = routeCode.getPlanRevision();
-        routeCode.setPlanNumber(0);
-        routeCode.setPlanRevision(0);
+        routeCode.setRStatus("I");
         List<GOperation> operationList = operationDAO.getOperationCodeListByPlanNumber(null,businessUnitList,req.getPlanNumber(), req.getPlanRevision());
         for(GOperation op: operationList) {
             op.setRStatus("I");
