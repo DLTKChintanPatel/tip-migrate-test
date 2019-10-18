@@ -9326,9 +9326,13 @@ ASSOCIATED_CHILD_DOCUMENTS=Associated Child Documents
 THIS_DOCUMENT_MUST_BE_FLAGGED_AS_A_PARENT_DOCUMENT_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS=Note\: This document must be flagged as a Parent Document to add Associated Child Documents
 THIS_AGENT_IS_NOT_AVAILABLE = This is agent is not available
 INSPECTION = Inspection
-
 CANNOT_FORCE_LOGINID_TO_BE_USED = Cannot Force Login ID to be used when reassigning to this Approval Group untill it has been entered into the relation tab of the Security Group Maintenance screen.
-
 NOTIFICATION=Notification
 APPROVAL_GROUP_LOGIN_ID=Approval Group Login ID
+DATE_CREATED_FROM=Date Created From
+DATE_CREATED_TO= To
+DATE_CLOSED_FROM=Date Closed From
+DATE_CLOSED_TO= To
+DATE_MODIFIED_FROM=Date Modified From
+DATE_MODIFIED_TO= To
 

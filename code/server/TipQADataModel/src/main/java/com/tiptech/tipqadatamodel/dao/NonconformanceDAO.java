@@ -2424,12 +2424,42 @@ public class NonconformanceDAO extends BaseDAO {
         if(req.getDateCreated() != null) {
             sql.append("AND NONCONFORM.NC_DATE_CREAT = :dateCreate" );
         }
+        
+        if(req.getDateCreatedFrom() != null) {
+            sql.append(" AND NONCONFORM.NC_DATE_CREAT  >= :dateCreatedFrom \n");
+            if(req.getDateCreatedTo() != null){
+                sql.append(" AND NONCONFORM.NC_DATE_CREAT  <= :dateCreatedTo \n");
+            } else {
+                sql.append(" AND NONCONFORM.NC_DATE_CREAT  <= :dateCreatedFrom \n");
+            }
+        }
+   
         if(req.getDateClosed() != null) {
             sql.append("AND NONCONFORM.NC_DATE_CLS = :dateCls" );
         }
+        
+        if(req.getDateClosedFrom() != null) {
+            sql.append(" AND NONCONFORM.NC_DATE_CLS  >= :dateClosedFrom \n");
+            if(req.getDateClosedTo() != null){
+                sql.append(" AND NONCONFORM.NC_DATE_CLS  <= :dateClosedTo \n");
+            } else {
+                sql.append(" AND NONCONFORM.NC_DATE_CLS  <= :dateClosedFrom \n");
+            }
+        }
+        
         if(req.getDateModified() != null) {
             sql.append("AND NONCONFORM.DATE_MODIFIED = :dateMod" );
         }
+        
+        if(req.getDateModifiedFrom() != null) {
+            sql.append(" AND NONCONFORM.DATE_MODIFIED  >= :dateModifiedFrom \n");
+            if(req.getDateModifiedTo() != null){
+                sql.append(" AND NONCONFORM.DATE_MODIFIED  <= :dateModifiedTo \n");
+            } else {
+                sql.append(" AND NONCONFORM.DATE_MODIFIED  <= :dateModifiedFrom \n");
+            }
+        }
+        
         if(!StringHelper.isNullorEmpty(req.getProject())) {
             if(req.getProject().contains("%") || req.getProject().contains("_")) {
                 sql.append("AND NONCONFORM.NC_PROJECT like '" + req.getProject() + "'");
@@ -2464,11 +2494,31 @@ public class NonconformanceDAO extends BaseDAO {
         if(req.getDateCreated() != null) {
             query.setParameter("dateCreate", req.getDateCreated());
         }
+        if(req.getDateCreatedFrom() != null) {
+            query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());
+        }
+        if(req.getDateCreatedTo() != null) {
+            query.setParameter("dateCreatedTo", dateUtils.addDay(req.getDateCreatedTo(), 1));
+        }
+        
         if(req.getDateClosed() != null) {
             query.setParameter("dateCls", req.getDateClosed());
         }
+        if(req.getDateClosedFrom() != null) {
+            query.setParameter("dateClosedFrom", req.getDateClosedFrom());
+        }
+        if(req.getDateClosedTo() != null) {
+            query.setParameter("dateClosedTo", dateUtils.addDay(req.getDateClosedTo(), 1));
+        }
+        
         if(req.getDateModified() != null) {
             query.setParameter("dateMod", req.getDateModified());
+        }
+        if(req.getDateModifiedFrom() != null) {
+            query.setParameter("dateModifiedFrom", req.getDateModifiedFrom());
+        }
+        if(req.getDateModifiedTo() != null) {
+            query.setParameter("dateModifiedTo", dateUtils.addDay(req.getDateModifiedTo(), 1));
         }
 
         List<Object[]> queryList = query.list();

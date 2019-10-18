@@ -35,10 +35,28 @@ public class FindFormNCRequestDTO extends BaseRequestDTO{
     private Date dateCreated;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCreatedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateCreatedTo;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateClosed;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateClosedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateClosedTo;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModifiedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateModifiedTo;
     private String project;
     private String programCode;
     private String partCriticalityCode;
@@ -165,6 +183,22 @@ public class FindFormNCRequestDTO extends BaseRequestDTO{
     public void setDateCreated(Date dateCreated) {
         this.dateCreated = dateCreated;
     }
+    
+    public Date getDateCreatedFrom() {
+        return dateCreatedFrom;
+    }
+    
+    public void setDateCreatedFrom(Date dateCreatedFrom) {
+        this.dateCreatedFrom = dateCreatedFrom;
+    }
+    
+    public Date getDateCreatedTo() {
+        return dateCreatedTo;
+    }
+    
+    public void setDateCreatedTo(Date dateCreatedTo) {
+        this.dateCreatedTo = dateCreatedTo;
+    }
 
     public Date getDateClosed() {
         return dateClosed;
@@ -173,11 +207,43 @@ public class FindFormNCRequestDTO extends BaseRequestDTO{
     public void setDateClosed(Date dateClosed) {
         this.dateClosed = dateClosed;
     }
+    
+    public Date getDateClosedFrom() {
+        return dateClosedFrom;
+    }
+
+    public void setDateClosedFrom(Date dateClosedFrom) {
+        this.dateClosedFrom = dateClosedFrom;
+    }
+    
+    public Date getDateClosedTo() {
+        return dateClosedTo;
+    }
+
+    public void setDateClosedTo(Date dateClosedTo) {
+        this.dateClosedTo = dateClosedTo;
+    }
 
     public Date getDateModified() {
         return dateModified;
     }
 
+    public Date getDateModifiedFrom() {
+        return dateModifiedFrom;
+    }
+
+    public void setDateModifiedFrom(Date dateModifiedFrom) {
+        this.dateModifiedFrom = dateModifiedFrom;
+    }
+    
+    public Date getDateModifiedTo() {
+        return dateModifiedTo;
+    }
+
+    public void setDateModifiedTo(Date dateModifiedTo) {
+        this.dateModifiedTo = dateModifiedTo;
+    }
+    
     public void setDateModified(Date dateModified) {
         this.dateModified = dateModified;
     }
