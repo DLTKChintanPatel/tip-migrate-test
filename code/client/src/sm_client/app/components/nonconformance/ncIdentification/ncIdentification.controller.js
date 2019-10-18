@@ -1,4 +1,4 @@
-// LINT_TAG C9E2965D88F17A9BAD99A5069F5531EA598FD3E2C7F637AAFDC2566B5159E482
+// LINT_TAG 2E3B5FA31B89D17480F86A0BA83B88E8631929AC2A941A580233BE60B687857F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1875,7 +1875,7 @@ class NcIdentificationController extends NonconformanceController {
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
         this.setElementState("ncPnDesc", "T", this.ncType.pnValidate, "F");
-        this.setElementState("ncPnRev", "T", this.ncType.pnValidate, this.ncType.forcePartRevision);
+        this.setElementState("ncPnRev", this.ncType.lockPnRevFldGen, this.ncType.pnValidate, this.ncType.forcePartRevision);
         this.setElementState("ncModelNumber", "T", this.ncType.pnValidate, "F");
 
         this.setElementState("ncCommodity", this.ncType.lockCommodity, this.ncType.commodityValidate, "F");
@@ -1979,6 +1979,7 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.poValidate = self.lookUpUIElementById.ncLn.validationType;
         self.ncType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
         self.ncType.lockPnFldGen = self.lookUpUIElementById.ncPn.isLocked ? "T" : "F";
+        self.ncType.lockPnRevFldGen = self.lookUpUIElementById.ncPnRev.isLocked ? "T" : "F";
         self.ncType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
         self.ncType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
         self.ncType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
@@ -2637,7 +2638,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              true, // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncPnRev",
-            "isLockIconVisible":       false,
+            "isLockIconVisible":       true,
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
