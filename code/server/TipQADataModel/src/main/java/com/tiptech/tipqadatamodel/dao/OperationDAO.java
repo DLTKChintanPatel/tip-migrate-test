@@ -1,4 +1,4 @@
-// LINT_TAG 4F8A9AEA11843864A1FBA8254DE0FB4E2E5365287333C802BDFA1F08126F82DD
+// LINT_TAG 3F73E803AE291540F2617B8EF9B250C5171E87EDB1C69301C4D17E7E6F784D45
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -634,13 +634,7 @@ public class OperationDAO extends BaseDAO {
         
         if(request.getPlanNumber() != null){
             operations = operations.stream()
-                .filter(item -> {
-                    if(item.getPlanNumber() == 0){
-                        return false;
-                    } else {
-                        return request.getPlanNumber().equals(item.getPlanNumber());
-                    }
-                })
+                .filter(item -> { return request.getPlanNumber().equals(item.getPlanNumber()); })
                 .collect(Collectors.toList());
         }
         if(request.getCommonOperation() != null){
