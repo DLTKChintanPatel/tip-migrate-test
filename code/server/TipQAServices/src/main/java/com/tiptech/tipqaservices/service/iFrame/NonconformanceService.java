@@ -742,7 +742,7 @@ public class NonconformanceService {
                                         null, loginId, fetched.getBusinessUnit());
             }
 
-            if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
+            if (!"CLS".equals(fetched.getNcStatus())) {
                 createNcEmail(fetched, loginId, previousStatus, notificationType);
             }
             
