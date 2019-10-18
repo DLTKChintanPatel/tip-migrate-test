@@ -1,4 +1,4 @@
-// LINT_TAG 2D051947FB2A7914A62B384BE69825A906D3396CA1C329DFFA71B5EF7FEE9D7E
+// LINT_TAG AE8D631D10848CEC4D7AB34DD1C9B159CCC0CEB0FD3F452D3D6EB8F365A628E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -875,14 +875,15 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":      "ncWhoResp"
             },
             {
-                "id":             "childNcsn",
-                "elementType":    "input",
-                "displayLabelID": "CHILD_NC",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "dataSourceName": "ncLineItem",
-                "bindValue":      "childDocNcsn"
+                "id":                    "childNcsn",
+                "elementType":           "input",
+                "displayLabelID":        "CHILD_NC",
+                "isVisible":             true,
+                "isReadOnly":            true,
+                "isRequired":            false,
+                "dataSourceName":        "ncLineItem",
+                "bindValue":             "childDocNcsn",
+                "externalLinkEventName": "navigateToChildNc"
             },
             {
                 "id":             "splitToNcnumber",
@@ -2170,6 +2171,12 @@ class ncDispositionController extends NonconformanceController {
             });
         } else {
             self.addLetter();
+        }
+    }
+
+    navigateToChildNc() {
+        if (this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
         }
     }
 
