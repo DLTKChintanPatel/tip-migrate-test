@@ -95,6 +95,7 @@ import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmItemDTO;
 import com.tiptech.tipqadatamodel.dto.DmNotificationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DmPageHeaderDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmRecordGetResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DmReportHeaderPrintRequestDTO;
@@ -2478,7 +2479,9 @@ public class DMDocumentService {
         
         
         Map parameters = new HashMap();
-        List<DmApprovalForReportHeaderDTO> approvalListForReportHeader = new ArrayList<>();
+        ArrayList<DmPageHeaderDTO> dmPageHeaderDataList = new ArrayList<>();
+        ArrayList<DmApprovalForReportHeaderDTO> approvalListForReportHeader = new ArrayList<>();
+        DmPageHeaderDTO dmPageHeaderData = new DmPageHeaderDTO();
         if (!isNull(dmDocument) && !isNull(dmProcessReport)) {
             if ("T".equals(dmProcessReport.getShowApprovals())) {
                 List<DmAppr> approvalList = dmDocumentDAO.getDmApprovalsList(request.getBusinessUnit(), request.getDmsn());
@@ -2504,91 +2507,91 @@ public class DMDocumentService {
                 memoRequestDTO.setrStatus("A");
                 memoRequestDTO.setMtsn(dmProcessReport.getPageHeaderMtsn());
                 String headerText = memoService.getMemoText( memoRequestDTO, request.getBusinessUnit(), false ).getText();
-                parameters.put("headerText", headerText);
+                dmPageHeaderData.setHeaderText(headerText);
             } 
             else {
-                parameters.put("headerText", null);
+                dmPageHeaderData.setHeaderText(null);
             }
 //            String titleText = null;
             if ("T".equals(dmProcessReport.getShowTitle())) {
-                parameters.put("titleText", dmProcessReport.getReportTitle());
+                dmPageHeaderData.setTitleText(dmProcessReport.getReportTitle());
             }
             else {
-                parameters.put("titleText", null);
+                dmPageHeaderData.setTitleText(null);
             }
-            parameters.put("dmsn", dmDocument.getDmsn());
-            parameters.put("businessUnit", dmDocument.getBusinessUnit());
+            dmPageHeaderData.setDmsn(dmDocument.getDmsn());
+            dmPageHeaderData.setBusinessUnit(dmDocument.getBusinessUnit());
             if ("T".equals(dmProcessReport.getShowTitle())) {
-                parameters.put("title", dmDocument.getDocTitle());
+                dmPageHeaderData.setTitle(dmDocument.getDocTitle());
             }
             else {
-                parameters.put("title", null);
+                dmPageHeaderData.setTitle(null);
             }
             if ("T".equals(dmProcessReport.getShowAuthor())) {
-                parameters.put("author", dmDocument.getDocAuthor());
+                dmPageHeaderData.setAuthor(dmDocument.getDocAuthor());
             }
             else {
-                parameters.put("author", null);
+                dmPageHeaderData.setAuthor(null);
             }
             if ("T".equals(dmProcessReport.getShowOwner())) {
-                parameters.put("owner", dmDocument.getOwner());
+                dmPageHeaderData.setOwner(dmDocument.getOwner());
             }
             else {
-                parameters.put("owner", null);
+                dmPageHeaderData.setOwner(null);
             }
             if ("T".equals(dmProcessReport.getShowType())) {
-                parameters.put("typeCode", dmDocument.getDmTypeCode());
+                dmPageHeaderData.setTypeCode(dmDocument.getDmTypeCode());
             }
             else {
-                parameters.put("typeCode", null);
+                dmPageHeaderData.setTypeCode(null);
             }
             if ("T".equals(dmProcessReport.getShowCategory())) {
-                parameters.put("dmCategoryCode", dmDocument.getDmCategory());
+                dmPageHeaderData.setDmCategoryCode(dmDocument.getDmCategory());
             }
             else {
-                parameters.put("dmCategoryCode", null);
+                dmPageHeaderData.setDmCategoryCode(null);
             }
             if ("T".equals(dmProcessReport.getShowDepartment())) {
-                parameters.put("departmentNumber", dmDocument.getDeptNumber());
+                dmPageHeaderData.setDepartmentNumber(dmDocument.getDeptNumber());
             }
             else {
-                parameters.put("departmentNumber", null);
+                dmPageHeaderData.setDepartmentNumber(null);
             }
             if ("T".equals(dmProcessReport.getShowRevision())) {
-                parameters.put("documentRevision", dmDocument.getRevision());
+                dmPageHeaderData.setDocumentRevision(dmDocument.getRevision());
             }
             else {
-                parameters.put("documentRevision", null);
+                dmPageHeaderData.setDocumentRevision(null);
             }
             if ("T".equals(dmProcessReport.getShowDateReleased())) {
-                parameters.put("dateLastReleased", dmDocument.getDateReleased());
+                dmPageHeaderData.setDateLastReleased(dmDocument.getDateReleased());
             }
             else {
-                parameters.put("dateLastReleased", null);
+                dmPageHeaderData.setDateLastReleased(null);
             }
             if ("T".equals(dmProcessReport.getShowProject())) {
-                parameters.put("project", dmDocument.getProject());
+                dmPageHeaderData.setProject(dmDocument.getProject());
             }
             else {
-                parameters.put("project", null);
+                dmPageHeaderData.setProject(null);
             }
             if ("T".equals(dmProcessReport.getShowDmRevision())) {
-                parameters.put("dmRevision", dmDocument.getDocRev());
+                dmPageHeaderData.setDmRevision(dmDocument.getDocRev());
             }
             else {
-                parameters.put("dmRevision", null);
+                dmPageHeaderData.setDmRevision(null);
             }
             if ("T".equals(dmProcessReport.getShowChkoutinDetails())) {
-                parameters.put("dateCheckedOut", dmDocument.getDateCheckedout());
-                parameters.put("checkedOutBy", dmDocument.getCheckedoutBy());
-                parameters.put("dateCheckedIn", dmDocument.getDateCheckedin());
-                parameters.put("checkedInBy", dmDocument.getCheckedinBy());
+                dmPageHeaderData.setDateCheckedIn(dmDocument.getDateCheckedin());
+                dmPageHeaderData.setDateCheckedOut(dmDocument.getDateCheckedout());
+                dmPageHeaderData.setCheckedInBy(dmDocument.getCheckedinBy());
+                dmPageHeaderData.setCheckedOutBy(dmDocument.getCheckedoutBy());
             }
             else {
-                parameters.put("dateCheckedOut", null);
-                parameters.put("checkedOutBy", null);
-                parameters.put("dateCheckedIn", null);
-                parameters.put("checkedInBy", null);
+                dmPageHeaderData.setDateCheckedIn(null);
+                dmPageHeaderData.setDateCheckedOut(null);
+                dmPageHeaderData.setCheckedInBy(null);
+                dmPageHeaderData.setCheckedOutBy(null);
             }
             if ("T".equals(dmProcessReport.getAddPageFooter())) {
                 MemoRequestDTO memoRequestDTO = new MemoRequestDTO();
@@ -2597,38 +2600,39 @@ public class DMDocumentService {
                 memoRequestDTO.setrStatus("A");
                 memoRequestDTO.setMtsn(dmProcessReport.getPageFooterMtsn());
                 String footerText = memoService.getMemoText( memoRequestDTO, request.getBusinessUnit(), false ).getText();
-                parameters.put("footerText", footerText);
+                dmPageHeaderData.setFooterText(footerText);
             }
             else {
-                parameters.put("footerText", null);
+                dmPageHeaderData.setFooterText(null);
             }
             String blankLines = "";
-//            if (!isNull(dmProcessReport.getDfltLinesHeader())) {
-//                for (int i = 0; i < dmProcessReport.getDfltLinesHeader(); i++) {
-//                    blankLines += "\n";
-//                }
-//            }
-            parameters.put("blankLinesHeader", blankLines);
-//            blankLines = "";
-//            if (!isNull(dmProcessReport.getDfltLinesBody())) {
-//                for (int i = 0; i < dmProcessReport.getDfltLinesBody(); i++) {
-//                    blankLines += "\n";
-//                }
-//            }
-            parameters.put("blankLinesBody", blankLines);
+            if (!isNull(dmProcessReport.getDfltLinesHeader())) {
+                for (int i = 0; i < dmProcessReport.getDfltLinesHeader(); i++) {
+                    blankLines += "\n";
+                }
+            }
+            dmPageHeaderData.setBlankLinesHeader(blankLines);
             blankLines = "";
-//            if (!isNull(dmProcessReport.getDfltLinesFooter())) {
-//                for (int i = 0; i < dmProcessReport.getDfltLinesFooter(); i++) {
-//                    blankLines += "\n";
-//                }
-//            }
-            parameters.put("blankLinesFooter", blankLines);
+            if (!isNull(dmProcessReport.getDfltLinesBody())) {
+                for (int i = 0; i < dmProcessReport.getDfltLinesBody(); i++) {
+                    blankLines += "\n";
+                }
+            }
+            dmPageHeaderData.setBlankLinesBody(blankLines);
+            blankLines = "";
+            if (!isNull(dmProcessReport.getDfltLinesFooter())) {
+                for (int i = 0; i < dmProcessReport.getDfltLinesFooter(); i++) {
+                    blankLines += "\n";
+                }
+            }
+            dmPageHeaderData.setBlankLinesFooter(blankLines);
         }
         
-        JRBeanCollectionDataSource approvalListDataSource = new JRBeanCollectionDataSource(approvalListForReportHeader);
-        parameters.put("approvalDataSource", approvalListDataSource);
+        dmPageHeaderData.setApprovalList(approvalListForReportHeader);
+        dmPageHeaderDataList.add(dmPageHeaderData);
+        JRBeanCollectionDataSource dmReportHeaderDataSource = new JRBeanCollectionDataSource(dmPageHeaderDataList);
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, dmReportHeaderDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "Header_Page.pdf");
