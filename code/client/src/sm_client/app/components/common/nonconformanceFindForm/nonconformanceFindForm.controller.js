@@ -3,6 +3,10 @@
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 var parentScope = {};
 
 class NonconformanceFindFormController {
@@ -211,13 +215,105 @@ class NonconformanceFindFormController {
     }
 
     nonconformanceGridClickOK() {
+        angular.element('#nonconformanceQueryTab').modal('hide');
         parentScope.nonconformanceFindFormGridClickOK(this.nonconformanceRowData);
     }
 
     nonconformanceGridClickCancel() {
+        angular.element('#nonconformanceQueryTab').modal('hide');
         this.clearFields();
     }
 
+    queryPartNumber() {
+        this.handleQuery('partNumberQuery');
+        openPartNumberFindForm(this, true);
+    }
+
+    queryReveiverNumber() {
+        this.handleQuery('receiverQuery');
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#receiverQuery').modal('show');
+            openReceiverFindForm(this);
+        }, 0);
+    }
+
+    queryWorkOrder() {
+        this.handleQuery('WorkOrderQuery');
+        openWorkOrderFindForm(this, true);
+    }
+
+    querySupplier() {
+        this.handleQuery('supplierQuery');
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK (rowsData) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.findForm.partNumber = rowsData[0].partNumber;
+        this.handleOK('partNumberQuery');
+    }
+
+    selectWorkOrderFind(selectedRow) {
+        angular.element('#WorkOrderQuery').modal('hide');
+        this.findForm.workOrder = selectedRow.workOrder;
+        this.handleOK('WorkOrderQuery');
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) {
+        angular.element('#supplierQuery').modal('hide');
+        this.findForm.supplierNumber = supplierRowData.supplierNumber;
+        this.handleOK('supplierQuery');
+    }
+
+    receiverFindFormGridClickOK(row) {
+        angular.element('#receiverQuery').modal('hide');
+        this.findForm.receiverNumber = row.receiverNum;
+        this.handleOK('receiverQuery');
+    }
+
+    partNumberFindFormClickCancel() {
+        angular.element('#partNumberQuery').modal('hide');
+        this.handleCancel('partNumberQuery');
+    }
+
+    workOrderFindFormClickCancel() {
+        angular.element('#WorkOrderQuery').modal('hide');
+        this.handleCancel('WorkOrderQuery');
+    }
+
+    supplierFindFormClickCancel() {
+        angular.element('#supplierQuery').modal('hide');
+        this.handleCancel('supplierQuery');
+    }
+
+    receiverFindFormClickCancel() {
+        angular.element('#receiverQuery').modal('hide');
+        this.handleCancel('receiverQuery');
+    }
+
+    handleQuery(id) {
+        angular.element(`#${id}`).modal('show');
+    }
+
+    handleOK(id) {
+        angular.element(`#${id}`).modal('hide');
+        setTimeout(() => {
+            angular.element('#nonconformanceQueryTab').modal('show');
+            angular.element('#findNonconformanceQueryTab').trigger('click');
+        }, 1);
+    }
+
+    handleCancel(id) {
+        angular.element(`#${id}`).modal('hide');
+        setTimeout(() => {
+            angular.element('#nonconformanceQueryTab').modal('hide');
+            angular.element('#findNonconformanceQueryTab').trigger('click');
+        }, 1);
+    }
+    
     clearFields() {
         this.findForm = {};
         this.findForm.routingReleased = true;
@@ -226,6 +322,7 @@ class NonconformanceFindFormController {
 }
 
 export function openNonconformanceFindForm(pageScope) {
+    angular.element('#nonconformanceQuery').modal('show');
     angular.element('#nonconformanceQueryTab').trigger('click');
     parentScope = pageScope;
 }
