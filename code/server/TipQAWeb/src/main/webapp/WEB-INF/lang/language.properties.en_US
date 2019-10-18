@@ -9331,4 +9331,4 @@ CANNOT_FORCE_LOGINID_TO_BE_USED = Cannot Force Login ID to be used when reassign
 
 NOTIFICATION=Notification
 APPROVAL_GROUP_LOGIN_ID=Approval Group Login ID
-
+CC_EMAIL_LOGINID = CC... Email Login ID

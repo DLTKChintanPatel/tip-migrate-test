@@ -15,6 +15,7 @@ public class ReassignNcRequestDTO extends NcBaseDTO{
     private String reassignComntText;
     private String newNcWhoResp;
     private boolean isSupplier;
+    private String ccLoginId;
 
     public String getSupplierNumber() {
         return supplierNumber;
@@ -47,6 +48,16 @@ public class ReassignNcRequestDTO extends NcBaseDTO{
     public void setIsSupplier(boolean isSupplier) {
         this.isSupplier = isSupplier;
     }
+
+    public String getCcLoginId() {
+        return ccLoginId;
+    }
+
+    public void setCcLoginId(String ccLoginId) {
+        this.ccLoginId = ccLoginId;
+    }
+    
+    
 
     @Override
     public String toString() {

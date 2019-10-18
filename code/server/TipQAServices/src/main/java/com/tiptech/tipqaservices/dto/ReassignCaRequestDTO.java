@@ -16,6 +16,7 @@ public class ReassignCaRequestDTO {
     private String reassignComntText;
     private String newCaWhoResp;
     private boolean isSupplier;
+    private String ccLoginId;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -64,6 +65,16 @@ public class ReassignCaRequestDTO {
     public void setIsSupplier(boolean isSupplier) {
         this.isSupplier = isSupplier;
     }
+
+    public String getCcLoginId() {
+        return ccLoginId;
+    }
+
+    public void setCcLoginId(String ccLoginId) {
+        this.ccLoginId = ccLoginId;
+    }
+    
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
