@@ -1,4 +1,4 @@
-// LINT_TAG C3FEDFF71DA3AE87A8746BB8C186C240875A8B13593A3CE0E81311D267D562B0
+// LINT_TAG E764B57502C92D7B1F5AC0C9BF47CA421E2442B3ACCFF5AD8778BC28BD164363
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -101,7 +101,7 @@ class WorkInstructionController extends ComponentController {
                     this.domain.workInstructions.header.planNumber = angular.copy(this.domain.workInstructions.selectedWo.planNumber);
                     this.domain.workInstructions.header.planRevision = angular.copy(this.domain.workInstructions.selectedWo.planRevision);
                     this.domain.workInstructions.header.approvalStatus = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus);
-                    this.domain.planningApprovalType = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' ? this.domain.workInstructions.selectedWo.planningApprovalType : this.domain.workInstructions.selectedWo.woplanningApprovalType);
+                    this.domain.planningApprovalType = angular.copy( (this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' || !this.domain.workInstructions.selectedWo.woplanningApprovalType) ? this.domain.workInstructions.selectedWo.planningApprovalType : this.domain.workInstructions.selectedWo.woplanningApprovalType);
                 }
                 break;
             default:

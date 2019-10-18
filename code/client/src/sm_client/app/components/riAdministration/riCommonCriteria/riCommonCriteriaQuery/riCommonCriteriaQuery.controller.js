@@ -1,8 +1,9 @@
-// LINT_TAG CDA7A2A4411F48097A7F699C2FD5633FC4B046930C5F2535159865DAFEC3F161
+// LINT_TAG 49414B24370F84D1D97A091DF86B1C453F5ABFDF2FE18C1FBE4FB83829C47B3D
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
 import GridController from '../../../grid/grid.controller';
+import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openCriteriaClassCodeFindForm } from '../../../common/criteriaClassCodeFindForm/criteriaClassCodeFindForm.controller';
@@ -115,6 +116,18 @@ class RiCommonCriteriaQueryController extends RiCommonCriteriaController {
     //     angular.element( '#operationQuery' ).modal( 'hide' );
     //     this.domain.queryObject.operationCode = rowData[0].operationCode;
     // }
+
+    openCommonCriteriaFindForm () {
+        angular.element( '#commonCriteriaQuery' ).modal( 'show' );
+        openCommonCriteriaFindForm(this, 'RI', false);
+    }
+
+    commonCriteriaFindFormGridClickOK ( selectedRowData ) {
+        angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
+        if (selectedRowData && selectedRowData[0] && selectedRowData[0].critCode) {
+            this.domain.queryObject.critCode = selectedRowData[0].critCode;
+        }
+    }
 
     openLoginIdFindFormModal () {
         angular.element( '#loginIdQuery' ).modal( 'show' );

@@ -1,4 +1,4 @@
-// LINT_TAG 1FDF74CC2BD83CD700FADAC8A3EE21B4A323A8A44DA9038DCE21969CB7B9A79C
+// LINT_TAG C5C1426BCF2363A099E54A005F5536F27CAD121CBB566E23E63BC3137AA244A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -91,7 +91,6 @@ class ShopFloorExecutionController extends ComponentController {
         }
         this.domain.showSfeHeader = true;
 
-        this.isCurrentWOUpdated = false;
         this.domain.sfeViewOnly = this.hasViewOnlyAccess();
         this.sfeIPAccess = this.userCanViewPage(this.userData.menuAccessMap.IPfrmIpInspect4);
         this.sfeNCAccess = this.userCanViewPage(this.userData.menuAccessMap.NCfrmNcProcess65);
@@ -313,6 +312,9 @@ class ShopFloorExecutionController extends ComponentController {
                     this.setCurrentWorkOrderReadOnly(data);
                     if (data.forApprStatus) {
                         this.domain.selectedWorkOrderData.routeRev = data.routingRev;
+                        this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
+                    } else {
+                        this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
                     }
                     this.refreshCurrentData(!data.forApprStatus);
                     if (!data.forApprStatus) {
@@ -512,7 +514,6 @@ class ShopFloorExecutionController extends ComponentController {
 
     qeQueryBegin() {
         $log.info("qeQueryBegin");
-        this.isCurrentWOUpdated = false;
         this.setQuickQueryEntry(true);
         this.domain.selectedWorkOrderData = {};
         this.QEValue = this.QEValue.toUpperCase().trim();
@@ -1009,7 +1010,6 @@ class ShopFloorExecutionController extends ComponentController {
         var deferred = this.$q.defer();
         $log.info("setSelectedWorkOrderData enter");
         let self = thisScope;
-        self.isCurrentWOUpdated = fromNotification && self.domain.selectedWorkOrderData.workOrder == rowData.workOrder;
         self.domain.current.recordIndex = rowIndex;
         self.domain.selectedWorkOrderData = rowData;
         self.domain.currentOperationInfo = {};
@@ -2001,7 +2001,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.isCurrentWOUpdated;
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly;
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelTransactionTypeList = [];
@@ -3717,7 +3717,7 @@ class ShopFloorExecutionController extends ComponentController {
               this.domain.currentOperationInfo.woOperationStepRecord && (
                 this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'N' ||
               this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null')) ||
-            this.isCurrentWOUpdated;
+            this.sfeViewOnly;
     }
 
     checkWitnessLogin() {
@@ -6326,7 +6326,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isRecordSelected() {
-        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? !this.isCurrentWOUpdated : false);
+        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? !this.sfeViewOnly : false);
     }
 
     //get SN PwAdmin Data

@@ -1,4 +1,4 @@
-// LINT_TAG 3D9D353F95BA689B795C62246F365BC46AA9BBB1E4759EC6402A05AE8549C28
+// LINT_TAG BF4002DB27A36F5A80065457D1DD37410B4891C2FBB416DD6791415A2270AC02
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -393,13 +393,13 @@ class MdManufacturingPlanController extends masterDataController {
                     }
                     let routingData = data.data;
                     let findForm = {
-                        "partNumber":            this.domain.currentSelectedRecord.partNumber,
-                        "disablePartNumber":     true,
-                        "partRevision":          this.domain.currentSelectedRecord.partRevision,
-                        "disablePartRevision":   true,
-                        "alternate":             this.domain.currentSelectedRecord.alternate,
-                        "templateRouteCodeUsed": routingData.gRouteCode ? routingData.gRouteCode.routeCode : null,
-                        "disableRouteCodeUsed":  true
+                        "partNumber":          this.domain.currentSelectedRecord.partNumber,
+                        "disablePartNumber":   true,
+                        "partRevision":        this.domain.currentSelectedRecord.partRevision,
+                        "disablePartRevision": true,
+                        "alternate":           this.domain.currentSelectedRecord.alternate,
+                        // "templateRouteCodeUsed": routingData.gRouteCode ? routingData.gRouteCode.routeCode : null,
+                        // "disableRouteCodeUsed":  true
                     };
                     openWorkOrderFindForm(this, null, null, null, true, findForm, true);
                     angular.element('WorkOrderFind').modal('show');
