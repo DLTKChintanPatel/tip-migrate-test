@@ -1,4 +1,4 @@
-// LINT_TAG 373972F1D251E84C44858BA6DE46DCDF2E277E2BACA92A0284C193233811FEC0
+// LINT_TAG 1D6261E58FBF083693D32DE98407C8CD33ABDB1DD4DBBA78063F3F343BA9C1A1
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -44,6 +44,8 @@ class mdRoutingOpStepController extends mdRoutingController {
         }
 
         var self = this;
+
+        self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
         self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
             self.forceNavigateToRouteTab = true;
@@ -51,6 +53,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
             if (self.opStepListGridData.length > 0) {
@@ -530,6 +533,14 @@ class mdRoutingOpStepController extends mdRoutingController {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
+                } else  {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value);
                         self.opRecordedEdited = true;
                     };
                 }

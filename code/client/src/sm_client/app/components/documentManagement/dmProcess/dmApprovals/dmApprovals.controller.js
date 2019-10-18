@@ -1,4 +1,4 @@
-// LINT_TAG 371A1ED3888C4A1C3C8EA302EDB7FD9ED9CDFA85527FB2A50987377E058276F8
+// LINT_TAG 7849EFB02893FD8286189577C37C050141E91FA0FFDDB6043510CFD4AAF86EF5
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -253,6 +253,7 @@ class DmApprovalsController extends dmProcessController {
                     this.noApprAction = () => {
                         angular.element('#warningMessYesNoDmAppr').modal('hide');
                     };
+                    angular.element('#warningMessYesNoDmAppr').modal('show');
                 } else if (data.data.message === "PROCESS_TO_NEXT_STATE") {
                     this.domain.dmData.approvals = data.data.dmApprGroup;
                     //reset domain copy
@@ -399,7 +400,7 @@ class DmApprovalsController extends dmProcessController {
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
                         this.yesApprAction = () => {
                             angular.element('#warningMessYesNoDmAppr').modal('hide');
-                            this.markAsApproved(this.selectedRowData.presp);
+                            this.markAsApproved(this.userData.loginId);
                         };
                         this.noApprAction = () => {
                             angular.element('#warningMessYesNoDmAppr').modal('hide');
@@ -435,7 +436,7 @@ class DmApprovalsController extends dmProcessController {
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
                         this.yesApprAction = () => {
                             angular.element('#warningMessYesNoDmAppr').modal('hide');
-                            this.markAsReject(this.selectedRowData.presp);
+                            this.markAsReject(this.userData.loginId);
                         };
                         this.noApprAction = () => {
                             angular.element('#warningMessYesNoDmAppr').modal('hide');
@@ -631,6 +632,20 @@ class DmApprovalsController extends dmProcessController {
         editorConfig.bindingOptions = {
             "value":    'vm.descriptionText',
             "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorModelConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.descriptionTextUpdate',
+            "readOnly": 'false',
             "disabled": 'false'
         };
         return editorConfig;
