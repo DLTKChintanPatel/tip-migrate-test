@@ -23,6 +23,9 @@
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 			<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
+			<span ng-hide="!vm.element.externalLinkEventName || !vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" ng-class="{'icon-position-2': vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch, 'icon-position-1': vm.element.showSearch != undefined && vm.element.showSearch != null && !vm.element.showSearch}">
+				<i class="fa fa-external-link"></i>
+			</span>
 		</div>
 	</div>
 </div>
@@ -35,6 +38,9 @@
 			<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
 			<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
 			<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
+			<span ng-hide="!vm.element.externalLinkEventName || !vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.externalLinkEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback" ng-class="{'icon-position-2': vm.element.showSearch === undefined || vm.element.showSearch === null || vm.element.showSearch, 'icon-position-1': vm.element.showSearch != undefined && vm.element.showSearch != null && !vm.element.showSearch}">
+				<i class="fa fa-external-link"></i>
+			</span>
 		</div>
 	</div>
 </div>
