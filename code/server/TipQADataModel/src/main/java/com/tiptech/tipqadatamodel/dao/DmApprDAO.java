@@ -1,4 +1,4 @@
-// LINT_TAG 1B675F8F8BE81C21F24EAA4FF06C8761B24893DE413539A555D42CA5F758242F
+// LINT_TAG E520F0688EB38D7A44B04704579B76770AD9F57B6DDB8AB51B21CD5D75D84251
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,6 +51,18 @@ public class DmApprDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(DmAppr.class);
         cr.add(Restrictions.eq("dmsn", dmsn));
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        //cr.add(Restrictions.eq("RStatus", "A"));
+        DmAppr response = (DmAppr) cr.uniqueResult();
+        return response;
+    }
+    
+    public DmAppr getDmAppr(long dmsn, String presp, String docRev, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(DmAppr.class);
+        cr.add(Restrictions.eq("dmsn", dmsn));
+        cr.add(Restrictions.eq("presp", presp));
+        cr.add(Restrictions.eq("docRev", docRev));
         cr.add(Restrictions.in("businessUnit", businessUnits));
         //cr.add(Restrictions.eq("RStatus", "A"));
         DmAppr response = (DmAppr) cr.uniqueResult();
