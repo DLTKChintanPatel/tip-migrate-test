@@ -1,4 +1,4 @@
-// LINT_TAG 2F3928BF66277A71B4C46A90C0D498A79B102568AD5B62C242D173AD81AAFE33
+// LINT_TAG AFB531DEDDB15F99B43F1A1BF98ADC96C602981C1759E248988FA41518E2AC82
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -666,7 +666,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    G_VENDOR.V_NAME, \n");
         sql.append("    RI_PO_LINE_ITEM.CONTRACT_HEADER, \n");
         sql.append("    RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");
-        sql.append("    RI_PO_LINE_ITEM.PRIORITY_RATING \n");
+        sql.append("    RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
+        sql.append("    G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER \n");
         sql.append("FROM RI_RECORD \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = RI_RECORD.PART_CRITICALITY_CODE AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n");
@@ -701,7 +702,7 @@ public class ReceivingDAO extends BaseDAO {
                 response.setContractLineItem(((BigDecimal)item[7]).longValue());
             }
             response.setPriorityRating((String)item[8]);
-
+            response.setTraceBySerialNumber((String)item[9]);
         }
 
         return response;
