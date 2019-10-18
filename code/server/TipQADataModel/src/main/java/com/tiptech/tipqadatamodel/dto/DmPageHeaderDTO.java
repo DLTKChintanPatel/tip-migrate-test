@@ -1,7 +1,8 @@
+// LINT_TAG 7BEF09C0EA171CF7811D2F5B7B7726D2DF606057970C430C71BC7AEE49663D11
 
 package com.tiptech.tipqadatamodel.dto;
 
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Date;
 
 public class DmPageHeaderDTO {
@@ -27,7 +28,7 @@ public class DmPageHeaderDTO {
     private String blankLinesHeader;
     private String blankLinesBody;
     private String blankLinesFooter;
-    private ArrayList<DmApprovalForReportHeaderDTO> approvalList;
+    private List<DmApprovalForReportHeaderDTO> approvalList;
 
     public String getHeaderText() {
         return headerText;
@@ -165,11 +166,11 @@ public class DmPageHeaderDTO {
         this.footerText = footerText;
     }
 
-    public ArrayList<DmApprovalForReportHeaderDTO> getApprovalList() {
+    public List<DmApprovalForReportHeaderDTO> getApprovalList() {
         return approvalList;
     }
 
-    public void setApprovalList(ArrayList<DmApprovalForReportHeaderDTO> approvalList) {
+    public void setApprovalList(List<DmApprovalForReportHeaderDTO> approvalList) {
         this.approvalList = approvalList;
     }  
 
