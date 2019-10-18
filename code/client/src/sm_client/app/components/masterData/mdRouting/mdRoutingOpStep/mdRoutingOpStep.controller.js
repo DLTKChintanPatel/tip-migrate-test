@@ -1,4 +1,4 @@
-// LINT_TAG 581B502E1939265040B5B7B92A831F230D867981ECC9A4AD12DCD3911D20E645
+// LINT_TAG 1D6261E58FBF083693D32DE98407C8CD33ABDB1DD4DBBA78063F3F343BA9C1A1
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -44,6 +44,8 @@ class mdRoutingOpStepController extends mdRoutingController {
         }
 
         var self = this;
+
+        self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
         self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
             self.forceNavigateToRouteTab = true;
@@ -51,6 +53,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
             if (self.opStepListGridData.length > 0) {
@@ -419,7 +422,7 @@ class mdRoutingOpStepController extends mdRoutingController {
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-
+            e.editorOptions.readOnly = self.domain.isRouteReadOnly;
             if ( e.dataField == "operationCode" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
@@ -541,6 +544,14 @@ class mdRoutingOpStepController extends mdRoutingController {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
+                } else  {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value);
                         self.opRecordedEdited = true;
                     };
                 }
