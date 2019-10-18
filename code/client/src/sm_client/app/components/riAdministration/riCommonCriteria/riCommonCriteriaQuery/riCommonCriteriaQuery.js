@@ -1,4 +1,4 @@
-// LINT_TAG FEC51FBDCB60BF275E751AB88B9A0E9F6BC018CEE55232A963E4072B99FC0D1
+// LINT_TAG CA09E0ECBDEB64B0317F8445738D27991B5F9822F9290149869FA430870B3CE6
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,6 +9,7 @@ import * as dx from 'DevExpress';
 import Grid from '../../../grid/grid';
 import riCommonCriteriaQueryComponent from './riCommonCriteriaQuery.component';
 import riCommonCriteriaQueryService from './riCommonCriteriaQuery.svc';
+import commonCriteriaFindForm from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm';
 import loginIdFindForm from '../../../common/loginIdFindForm/loginIdFindForm';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
 import criteriaClassCodeFindForm from '../../../common/criteriaClassCodeFindForm/criteriaClassCodeFindForm';
@@ -18,6 +19,7 @@ let riCommonCriteriaQuery = angular.module('riCommonCriteriaQuery', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     'loginidfindform',
     'skilllevelfindform',
+    commonCriteriaFindForm.name,
     criteriaClassCodeFindForm.name
     // 'partnumberfindform',
 ])
