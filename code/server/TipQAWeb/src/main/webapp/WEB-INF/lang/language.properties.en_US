@@ -9322,4 +9322,5 @@ ENTER_PRIORITY_SEQ = Please enter a Non-Zero Priority Sequence
 DUPLICATE_WORK_ORDER_PRIORITY = A duplicate Work Order Priority already exists.
 ASSOCIATED_CHILD_DOCUMENTS=Associated Child Documents
 THIS_DOCUMENT_MUST_BE_FLAGGED_AS_A_PARENT_DOCUMENT_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS=Note\: This document must be flagged as a Parent Document to add Associated Child Documents
+THIS_AGENT_IS_NOT_AVAILABLE = This is agent is not available
 
