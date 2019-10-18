@@ -1,4 +1,4 @@
-// LINT_TAG 3F73E803AE291540F2617B8EF9B250C5171E87EDB1C69301C4D17E7E6F784D45
+// LINT_TAG BC009D123D528DBB769751D02D5999DD7A9E09FA456E0465047E66FFD9040832
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -1151,7 +1151,7 @@ public class OperationDAO extends BaseDAO {
             if(cloneCommon && "T".equals(gOperationByPlanCheck.getCommonOperation())) {
                 gOperationByPlanCheck.setCommonOperation("F");
             }
-            gOperationByPlanCheck.setRevision(gOperationByPlanCheck.getRevision() + 1);
+            gOperationByPlanCheck.setRevision(1);
             return gOperationByPlanCheck;
         }
 
@@ -1183,7 +1183,7 @@ public class OperationDAO extends BaseDAO {
             if(!isRequiredWithPlan){
                 GOperation existingOp = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
                 if(existingOp != null) {
-                    existingOp.setRevision(existingOp.getRevision() + 1);
+                    existingOp.setRevision(1);
                     BeanUtils.copyProperties(existingOp, gOp);
                     gOp.setWhoModified(whoModified);
                     gOp.setDateModified(dateUtils.getCurrentDBDate());
@@ -1195,7 +1195,7 @@ public class OperationDAO extends BaseDAO {
                 gOp.setCommonOperation("F");
                 gOp.setRevision(1);
             }else{
-                gOp.setRevision(gOp.getRevision() + 1);
+                gOp.setRevision(1);
             }
             gOp.setPlanNumber(planNumber);
             gOp.setPlanRevision(planRevision);

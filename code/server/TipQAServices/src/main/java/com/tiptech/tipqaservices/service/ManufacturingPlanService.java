@@ -1,4 +1,4 @@
-// LINT_TAG F3B57B584D74D9A70E61451DA28FF27EF893A638A60DB977EBD74F8D930CA941
+// LINT_TAG 30EB37FF1C62CE3A5C86772EA718BC83D78C302459BD02057191DCCE725C4345
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -777,8 +777,7 @@ public class ManufacturingPlanService {
         GRouteCode routeCode = gRouteCodeDAO.getRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
         long oldPlanNumber = routeCode.getPlanNumber();
         long oldPlanRevision = routeCode.getPlanRevision();
-        routeCode.setPlanNumber(0);
-        routeCode.setPlanRevision(0);
+        routeCode.setRStatus("I");
         List<GOperation> operationList = operationDAO.getOperationCodeListByPlanNumber(null,businessUnitList,req.getPlanNumber(), req.getPlanRevision());
         for(GOperation op: operationList) {
             op.setRStatus("I");
@@ -1456,6 +1455,9 @@ public class ManufacturingPlanService {
                 sortPlanApprovals(sortReqDto); // fixing the display order
             }
             response.setApprovalList(items); // So that client can know the plan item is approved or not along with the revision
+            if(items.stream().anyMatch(x -> "APPROVED".equals(x.getPlanApprovalStatus()))) {
+                response.setPlanApprovalStatus("APPROVED");
+            }
         }
         return response;
     }
