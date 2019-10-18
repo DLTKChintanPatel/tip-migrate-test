@@ -1,4 +1,4 @@
-// LINT_TAG 4E63B03AD4FAC2258339FCEFF6E5F90DD993D52CE503A170BB6696D03DFF0119
+// LINT_TAG C05B20697482ABA94745A1C7C6907D1416ABD2B31FB722A563C0F6030D97C8B4
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -320,7 +320,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": self.domain.active == false || self.domain.isRouteReadOnly ? false : true,
+            "allowUpdating": self.domain.active == false ? false : true,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -422,7 +422,7 @@ class mdRoutingOpStepController extends mdRoutingController {
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-
+            e.editorOptions.readOnly = self.domain.isRouteReadOnly;
             if ( e.dataField == "operationCode" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
