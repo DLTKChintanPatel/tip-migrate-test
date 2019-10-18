@@ -1,4 +1,4 @@
-// LINT_TAG 72B1F7718510B330646F10A4A7B563922387C010C0FA142808034381514B7451
+// LINT_TAG 9D9D07F70EA87D98AE677BF32B3AF225B9FEABCC33A6C8773282BDC2B35969F7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -740,17 +740,18 @@ public class CustomDataCaptureService {
             boolean success = customElementDao.createOrUpdateCustomRecord(customRecord);
             //Copy custom_records to elements relations
             if(success){
-                List<Long> allElementsPk = oldElements.stream().map(CustomElementDTO::getGUiElementsPk).collect(Collectors.toList());
+                // Since GUiRecordsToElements Element PK is actually Element ID; for reference see: getElementsByCustomRecord funciton in this class
+                List<Long> allElementsPk = oldElements.stream().map(CustomElementDTO::getElementId).collect(Collectors.toList());
                 Map<Long, GUiRecordsToElements> elementsMap = new HashMap<>();
                 for(CustomElementDTO elementDto : oldElements){
                     GUiRecordsToElements elementProp = new GUiRecordsToElements();
                     elementProp.setIsRequired(elementDto.getIsRequired());
                     elementProp.setScreenName(elementDto.getScreenName());
-                    elementsMap.put(elementDto.getGUiElementsPk(), elementProp);
+                    elementsMap.put(elementDto.getElementId(), elementProp);
                 }
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(long elmentPk: allElementsPk) {
-                    long maxRev = customElementDao.getUiElementByPk(elmentPk).getRevision();
+                    long maxRev = customElementDao.getUiElementByElementId(elmentPk).getRevision();
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementsMap.get(elmentPk).getIsRequired(), elementsMap.get(elmentPk).getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
                 }
