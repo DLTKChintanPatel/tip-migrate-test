@@ -1,4 +1,4 @@
-// LINT_TAG 4103A2C855EEE91281F090F8635F8D6D437354DAC441751A3105399B018C299F
+// LINT_TAG 48616701EC0ACF3199C642C5ED4522C24DE489DA34755721B7B93101209132B5
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -809,7 +809,7 @@ class dmProcessController extends ComponentController {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
                         for (var i = 0;i < data.data.childDocsFailures.length; i++) {
-                            childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                            childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
                         }
                         this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
                         this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
