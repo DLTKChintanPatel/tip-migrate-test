@@ -1,4 +1,4 @@
-// LINT_TAG C3962CC5AD052E55D9F8DC650F8D0E899BE268ECF6A6576197898879BF20389F
+// LINT_TAG 620B6FBE8B692E6CD2BE7BE2D0F7E96D94C77AC94514C9B542CE15FE97DDB71B
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -606,6 +606,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
                 self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
+                this.getSpecificInstructionList(self.selectedStep, false);
             } else {
                 e.component.selectRowsByIndexes(self.selectedStepIndex);
             }
@@ -614,6 +615,8 @@ class WOOpStepRelController extends WorkInstructionController {
             $log.info('onRowClick', e);
             if (gridDoubleClick(e)) {
                 this.getSpecificInstructionList(self.selectedStep, true);
+            } else {
+                this.getSpecificInstructionList(self.selectedStep, false);
             }
         };
 
