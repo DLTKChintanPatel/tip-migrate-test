@@ -1,4 +1,4 @@
-// LINT_TAG 581B502E1939265040B5B7B92A831F230D867981ECC9A4AD12DCD3911D20E645
+// LINT_TAG 4E63B03AD4FAC2258339FCEFF6E5F90DD993D52CE503A170BB6696D03DFF0119
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -44,6 +44,8 @@ class mdRoutingOpStepController extends mdRoutingController {
         }
 
         var self = this;
+
+        self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
         self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
             self.forceNavigateToRouteTab = true;
@@ -51,6 +53,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
             if (self.opStepListGridData.length > 0) {
@@ -317,7 +320,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode":          'cell',
-            "allowUpdating": self.domain.active == false ? false : true,
+            "allowUpdating": self.domain.active == false || self.domain.isRouteReadOnly ? false : true,
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
