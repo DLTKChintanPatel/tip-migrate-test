@@ -217,6 +217,19 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        $("<div class='cell-findform-editbox'>")
+                            .dxNumberBox({
+                                "value":          cellInfo.data.childDmsn,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value);
+                                    self.domain.relationDataEdited = true;
+                                },
+                            })
+                            .appendTo(cellElement);
+
+                        cellElement.append(self.$compile(`<i style="position:relative; top:-18px; right:6px" class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
+                    };
                 }
             });
         };
