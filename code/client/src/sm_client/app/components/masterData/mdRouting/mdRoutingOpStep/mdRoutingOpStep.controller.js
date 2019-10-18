@@ -1,4 +1,4 @@
-// LINT_TAG C05B20697482ABA94745A1C7C6907D1416ABD2B31FB722A563C0F6030D97C8B4
+// LINT_TAG 1D6261E58FBF083693D32DE98407C8CD33ABDB1DD4DBBA78063F3F343BA9C1A1
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -544,6 +544,14 @@ class mdRoutingOpStepController extends mdRoutingController {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
+                } else  {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value);
                         self.opRecordedEdited = true;
                     };
                 }
