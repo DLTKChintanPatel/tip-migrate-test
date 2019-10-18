@@ -1,4 +1,4 @@
-// LINT_TAG 2F3FD4548C020204DBE3EDFA304C2D14F05315F63A2B3E5F7328CF3C44DDBBB2
+// LINT_TAG AB77338F78609F60B889F29D2EB59EE418F8A3B7D9613FF3CA32AF3596432D72
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -35,6 +35,17 @@ class NonconformanceFindFormController {
 
     findNonconformance() {
         angular.element('#nonconformanceListTab').trigger('click');
+        if (this.findForm.dateCreatedFrom && !this.findForm.dateCreatedTo) {
+            this.findForm.dateCreatedTo = this.findForm.dateCreatedFrom;
+        }
+
+        if (this.findForm.dateClosedFrom && !this.findForm.dateClosedTo) {
+            this.findForm.dateClosedTo = this.findForm.dateClosedFrom;
+        }
+
+        if (this.findForm.dateModifiedFrom && !this.findForm.dateModifiedTo) {
+            this.findForm.dateModifiedTo = this.findForm.dateModifiedFrom;
+        }
 
         this.nonconformanceListGridData = [];
         let params = {
@@ -50,9 +61,12 @@ class NonconformanceFindFormController {
             "customer":            this.findForm.customer,
             "processCode":         this.findForm.processCode,
             "workCenter":          this.findForm.workCenter,
-            "dateCreated":         this.findForm.dateCreated,
-            "dateClosed":          this.findForm.dateClosed,
-            "dateModified":        this.findForm.dateModified,
+            "dateCreatedFrom":     this.findForm.dateCreatedFrom ? this.dateToFrmtDate(this.findForm.dateCreatedFrom) : null,
+            "dateCreatedTo":       this.findForm.dateCreatedTo ? this.dateToFrmtDate(this.findForm.dateCreatedTo) : null,
+            "dateClosedFrom":      this.findForm.dateClosedFrom ? this.dateToFrmtDate(this.findForm.dateClosedFrom) : null,
+            "dateClosedTo":        this.findForm.dateClosedTo ? this.dateToFrmtDate(this.findForm.dateClosedTo) : null,
+            "dateModifiedFrom":    this.findForm.dateModifiedFrom ? this.dateToFrmtDate(this.findForm.dateModifiedFrom) : null,
+            "dateModifiedTo":      this.findForm.dateModifiedTo ? this.dateToFrmtDate(this.findForm.dateModifiedTo) : null,
             "project":             this.findForm.project,
             "programCode":         this.findForm.programCode,
             "partCriticalityCode": this.findForm.partCriticalityCode,
@@ -214,6 +228,24 @@ class NonconformanceFindFormController {
         return this.columns;
     }
 
+    dateToFrmtDate ( dateObj ) {
+        if ( dateObj ) {
+            let date = new Date( dateObj );
+            let str = "" + ( date.getMonth() + 1 );
+            let pad = "00";
+            let month = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getDate();
+            let day = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring( 0, pad.length - str.length ) + str;
+            let frmtDate = ( month + '/' + day + '/' + year );
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
     nonconformanceGridClickOK() {
         angular.element('#nonconformanceQueryTab').modal('hide');
         parentScope.nonconformanceFindFormGridClickOK(this.nonconformanceRowData);
@@ -313,7 +345,7 @@ class NonconformanceFindFormController {
             angular.element('#findNonconformanceQueryTab').trigger('click');
         }, 1);
     }
-    
+
     clearFields() {
         this.findForm = {};
         this.findForm.routingReleased = true;
@@ -322,7 +354,6 @@ class NonconformanceFindFormController {
 }
 
 export function openNonconformanceFindForm(pageScope) {
-    angular.element('#nonconformanceQuery').modal('show');
     angular.element('#nonconformanceQueryTab').trigger('click');
     parentScope = pageScope;
 }

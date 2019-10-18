@@ -1,4 +1,4 @@
-// LINT_TAG 6F2A5657634B9E1BA3C21C8FD1BC4902A50A05F45DBC1C0063FC91272DF34A60
+// LINT_TAG A8B9D7860FACC841535E79C241BFA856A9215628C637FC5717908111666F04A5
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -463,7 +463,7 @@ class SmReportSetupController extends SupplierMasterController {
         } else {
             this.smRecord.destByPrinter = 'T';
         }
-        
+
         this.domain.dataEdited = true;
     }
 
@@ -473,7 +473,7 @@ class SmReportSetupController extends SupplierMasterController {
         } else {
             this.smRecord.destByEmail = 'T';
         }
-        
+
         this.domain.dataEdited = true;
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 8C3318717BB503E7197A6E0C8D35F4473531F150B5B826CB711A2826335B21AF
+// LINT_TAG 5C1070675B5615DB414CF0A72B748D11341BC4A180D943BED044187E83099E9F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1049,13 +1049,13 @@ class NonconformanceController extends ComponentController {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
-                    openReassignModal(this.ncType, this, "NC");
+                    openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
                 }, 0);
             }
         }
     }
 
-    reassignNc(newWhoResp, reassignComntText) {
+    reassignNc(newWhoResp, reassignComntText, ccLoginId) {
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
@@ -1063,7 +1063,8 @@ class NonconformanceController extends ComponentController {
                 "ncsn":              this.ncRecord.ncsn,
                 "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newNcWhoResp":      newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false
+                "isSupplier":        this.userData.restrictSupplier ? true : false,
+                "ccLoginId":         ccLoginId ? ccLoginId : ""
             };
             this.dataService.reassignNc(params).then(data => {
                 if (data.data.message) {
@@ -1074,6 +1075,7 @@ class NonconformanceController extends ComponentController {
                     this.domain.ncData.ncRecord = data.data.ncRecord;
                     this.setHeaderInfo(data.data.ncRecord, this);
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
+                    angular.element( '#warningMessNc' ).modal( 'show' );
                     this.ncscope.$broadcast('NC_RECORD_CHANGED');
                 }
             });

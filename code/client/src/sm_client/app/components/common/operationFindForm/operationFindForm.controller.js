@@ -1,4 +1,4 @@
-// LINT_TAG 99F27EEEDE645AF12931A86453BB13DE3C7747E83E689CC4F9F572EB2D4037A5
+// LINT_TAG D0B5295A5C1DF7502FCB7D2CC53C0A491C92C036ED91AD4ECAFEDD53AECDD94E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -83,7 +83,7 @@ class OperationFindFormController extends ComponentController {
         this.findForm.opControlInspection = undefined;
         this.findForm.opControlManufacturing = undefined;
         this.findForm.opControlOsp = undefined;
-        this.nullPlanNumber = lookupParams.nullPlanNumber;
+        this.fixedPlanNumber = lookupParams.fixedPlanNumber;
     }
 
     findOperation () {
