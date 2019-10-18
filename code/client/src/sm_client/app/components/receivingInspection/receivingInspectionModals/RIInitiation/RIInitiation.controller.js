@@ -1,23 +1,11 @@
-// LINT_TAG 2BBF6A59BBE6BA56C37C735B931733CF3C1E83E5C465ADE8B7761458C4C3A5E1
+// LINT_TAG 1C8A5600DB346285FE6E951059B9E3CAFA933613923B386AB68C8689F05BA673
 'use strict';
 import $log from 'hlog';
+import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import ReceivingInspectionController from '../../receivingInspection.controller';
-import {
-    openFactoryFindForm
-} from '../../../common/factoryFindForm/factoryFindForm.controller';
-
-import {
-    openLocationFindForm
-} from '../../../common/locationFindForm/locationFindForm.controller';
-
-import {
-    openManufacturerFindForm
-}
-    from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
-
-import {
-    showInfoDrilldown
-} from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openRISerialNumberModal } from '../RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
@@ -52,12 +40,8 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        this.saveRiRecord().then(success => {
-            if (success) {
-                this.domain.initiationData = angular.copy(this.inspectionParams);
-                this.parentscope[this.okfunction]();
-            }
-        });
+        this.domain.initiationData = angular.copy(this.inspectionParams);
+        this.parentscope[this.okfunction]();
     }
 
     clickCancel() {
@@ -396,6 +380,7 @@ class RIInitiationController extends ReceivingInspectionController {
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
             angular.element('#riserialnumber').modal('hide');
+            this.saveRiRecord();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riserialnumber').modal('hide');
@@ -423,6 +408,7 @@ class RIInitiationController extends ReceivingInspectionController {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');
+            this.saveRiRecord();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riTraceabilityModal').modal('hide');
@@ -438,7 +424,7 @@ class RIInitiationController extends ReceivingInspectionController {
         params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
         return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
             if (data.message) {
-                return this.messageDialogBoxService.show(this.getVariMessage('UNABLE_TO_SAVE_PRIOR_TO_INITIATION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
+                return this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
             } else {
                 this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
                 return true;
@@ -447,7 +433,7 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     canAddOrRemoveTraceability() {
-        return this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length;
+        return ((this.domain.riIdentRec && this.domain.riIdentRec.traceBySerialNumber == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
     }
 
     openRIAssociatedSubTierModal() {

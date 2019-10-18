@@ -1,4 +1,4 @@
-// LINT_TAG 5FF781FC6D6B7F9A63DD8273F30F0A1C0D2BBBDD8597B25583E545F8AA53B049
+// LINT_TAG 1D6261E58FBF083693D32DE98407C8CD33ABDB1DD4DBBA78063F3F343BA9C1A1
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -44,6 +44,8 @@ class mdRoutingOpStepController extends mdRoutingController {
         }
 
         var self = this;
+
+        self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
         self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
             self.forceNavigateToRouteTab = true;
@@ -51,6 +53,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         });
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
             self.opStepListGridData = self.domain.routingData.operationSteps;
             self.fillOpCodeDesc();
             if (self.opStepListGridData.length > 0) {
@@ -419,7 +422,7 @@ class mdRoutingOpStepController extends mdRoutingController {
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-
+            e.editorOptions.readOnly = self.domain.isRouteReadOnly;
             if ( e.dataField == "operationCode" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );
@@ -541,6 +544,14 @@ class mdRoutingOpStepController extends mdRoutingController {
                             self.selectedStepCopy = angular.copy(self.selectedStep);
                         }
                         e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
+                } else  {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value);
                         self.opRecordedEdited = true;
                     };
                 }
@@ -838,7 +849,7 @@ class mdRoutingOpStepController extends mdRoutingController {
             this.gridKey.opControlInspection = rows[0].opControlInspection;
             this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
             this.gridKey.opControlOsp = rows[0].opControlOsp;
-            this.gridKey.opcodeRevision = rows[0].opcodeRevision;
+            this.gridKey.opcodeRevision = rows[0].revision;
             this.gridKey.operationDesc = rows[0].operationDesc;
             this.gridKey.businessUnit = rows[0].businessUnit;
             this.opRecordedEdited = true;

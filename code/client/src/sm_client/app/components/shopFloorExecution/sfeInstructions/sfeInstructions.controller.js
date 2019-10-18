@@ -1,4 +1,4 @@
-// LINT_TAG BC2143828B1DFFFEFF5D48D657A2AA79885EC6713BB2AC7F11E03574CA97E21D
+// LINT_TAG C829F4497278429572DCAF75EAC95495110C5BAFF55EFC750A2BDB53469144D2
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -108,7 +108,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
-                        this.$state.go( 'error', { "data": data.message } );
+                        // this.$state.go( 'error', { "data": data.message } );
                     } else {
                         this.instructionData = data;
                         if (this.instructionData.instructionData.length > 1) {
@@ -139,7 +139,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.instructionImage = this.instructionData.instructionConcatenated.visableAttatchment;
                 this.instructionAttachSettings.attachmentGrp = 0;
                 this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
-                this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
+                this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
                 //$("#instructionsMemo").html(this.memoText);
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
@@ -162,8 +162,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                     }
                     this.memoText = thisInstruction.memoText;
                     //$("#instructionsMemo").html(this.memoText);
-                    this.instructionAttachSettings.attachmentGrpList = 0;
-                    this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
+                    this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
+                    this.instructionAttachSettings.attachmentGrp = 0;
                     this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
                     $("#panelTest").css("height", 820);
                     $("#ShopFloorSplitter").css("height", 820);
