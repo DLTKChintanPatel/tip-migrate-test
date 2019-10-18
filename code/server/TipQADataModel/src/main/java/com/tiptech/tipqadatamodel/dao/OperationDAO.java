@@ -634,13 +634,7 @@ public class OperationDAO extends BaseDAO {
         
         if(request.getPlanNumber() != null){
             operations = operations.stream()
-                .filter(item -> {
-                    if(item.getPlanNumber() == 0){
-                        return false;
-                    } else {
-                        return request.getPlanNumber().equals(item.getPlanNumber());
-                    }
-                })
+                .filter(item -> { return request.getPlanNumber().equals(item.getPlanNumber()); })
                 .collect(Collectors.toList());
         }
         if(request.getCommonOperation() != null){

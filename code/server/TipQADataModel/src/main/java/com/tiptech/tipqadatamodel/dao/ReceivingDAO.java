@@ -1,4 +1,4 @@
-// LINT_TAG AFB531DEDDB15F99B43F1A1BF98ADC96C602981C1759E248988FA41518E2AC82
+// LINT_TAG B4BE9A7324D1BD66D617665E44EEA0CE4E1D6120B3A7C2FD5411DA8B90DCF223
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,9 +57,11 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -1427,12 +1429,20 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         List<Object[]> queryResponse = query.list();
+        Set<Long> risnSet = new HashSet<Long>();
         Date d = dateUtils.getCurrentDBDate();
         for(Object item[] : queryResponse) {
             ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
 
             dto.setReceiverNum((String)item[0]);
             dto.setRisn(((BigDecimal)item[1]).longValue());
+            
+            if(risnSet.contains(dto.getRisn())) {
+                continue;
+            }
+            
+            risnSet.add(dto.getRisn());
+            
             dto.setInspOrigin((String)item[2]);
             dto.setInspStatus((String)item[3]);
             dto.setInspPriority((String)item[4]);

@@ -328,7 +328,7 @@ public class NotificationTemplateService {
         return response;
     }
 
-    public void writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments, boolean escalation) throws Exception {
+    public void writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments, boolean escalation, String ccLoginId) throws Exception {
         if (ncRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default NC Escalation Template" : "Default NC Notification Template";
@@ -349,6 +349,7 @@ public class NotificationTemplateService {
                 List<String> toEmails = new ArrayList<>();
                 toEmails.add(acIds.getEmail());
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+                emailMsg.setCcLogins(ccLoginId);
 
                 sendEmailAndInsertLogEmail(emailMsg,
                         today,
@@ -457,7 +458,7 @@ public class NotificationTemplateService {
         return str == null ? "" : str;
     }
 
-    public void writeEmailRecordForCa(Correct caRecord, String templateDescription, boolean escalation) throws Exception {
+    public void writeEmailRecordForCa(Correct caRecord, String templateDescription, boolean escalation, String ccLoginId) throws Exception {
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default CA Escalation Template" : "Default CA Notification Template";
@@ -478,7 +479,7 @@ public class NotificationTemplateService {
                 List<String> toEmails = new ArrayList<>();
                 toEmails.add(acIds.getEmail());
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
-
+                emailMsg.setCcLogins(ccLoginId);
                 sendEmailAndInsertLogEmail(emailMsg,
                         today,
                         getEmailErrorTextHeader(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),
