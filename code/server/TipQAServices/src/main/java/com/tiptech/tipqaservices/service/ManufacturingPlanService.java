@@ -1,4 +1,4 @@
-// LINT_TAG F3B57B584D74D9A70E61451DA28FF27EF893A638A60DB977EBD74F8D930CA941
+// LINT_TAG 1FF9501627530CEBE18A80869488955C04C9D0088029B81C0BBC7BEE4A24480A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1456,6 +1456,9 @@ public class ManufacturingPlanService {
                 sortPlanApprovals(sortReqDto); // fixing the display order
             }
             response.setApprovalList(items); // So that client can know the plan item is approved or not along with the revision
+            if(items.stream().anyMatch(x -> "APPROVED".equals(x.getPlanApprovalStatus()))) {
+                response.setPlanApprovalStatus("APPROVED");
+            }
         }
         return response;
     }
