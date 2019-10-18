@@ -1,4 +1,4 @@
-// LINT_TAG 1C8A5600DB346285FE6E951059B9E3CAFA933613923B386AB68C8689F05BA673
+// LINT_TAG 3854AF27A430AA64F2A0D6EFAE21A84AEE0F3EE38B80B163070AFE7B9D9F624A
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';

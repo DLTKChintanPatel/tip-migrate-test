@@ -1,4 +1,4 @@
-// LINT_TAG 2F3FD4548C020204DBE3EDFA304C2D14F05315F63A2B3E5F7328CF3C44DDBBB2
+// LINT_TAG AB77338F78609F60B889F29D2EB59EE418F8A3B7D9613FF3CA32AF3596432D72
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -345,7 +345,7 @@ class NonconformanceFindFormController {
             angular.element('#findNonconformanceQueryTab').trigger('click');
         }, 1);
     }
-    
+
     clearFields() {
         this.findForm = {};
         this.findForm.routingReleased = true;

@@ -1,4 +1,4 @@
-// LINT_TAG E01A4BC45D663748E0E5FB57225D0D4A2AD9E8B980762E59BEB799CF6EDF1201
+// LINT_TAG A8B9D7860FACC841535E79C241BFA856A9215628C637FC5717908111666F04A5
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -18,6 +18,7 @@ class SmReportSetupController extends SupplierMasterController {
         this.initUISortingOptions();
         this.loadSMReportSetupData();
         this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         if (!this.domain.accessMap.tsReportSetup7) {
             // should never get here as this tab should have been hidden
@@ -387,7 +388,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "smRecord",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "destinationPrinterModified",
                 "bindValue":         "destByPrinter",
             },
             {
@@ -397,7 +398,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "smRecord",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "destinationEmailModified",
                 "bindValue":         "destByEmail",
             },
         ];
@@ -456,6 +457,26 @@ class SmReportSetupController extends SupplierMasterController {
         this.standardView = [];
     }
 
+    destinationPrinterModified() {
+        if (this.smRecord.destByPrinter == 'T') {
+            this.smRecord.destByEmail = 'F';
+        } else {
+            this.smRecord.destByPrinter = 'T';
+        }
+
+        this.domain.dataEdited = true;
+    }
+
+    destinationEmailModified() {
+        if (this.smRecord.destByEmail == 'T') {
+            this.smRecord.destByPrinter = 'F';
+        } else {
+            this.smRecord.destByEmail = 'T';
+        }
+
+        this.domain.dataEdited = true;
+    }
+
     dataModified() {
         this.domain.dataEdited = true;
     }
@@ -483,7 +504,7 @@ class SmReportSetupController extends SupplierMasterController {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.domain.getSupplierBusinessUnit();
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
-            smRecordParams.siteCode = this.domain.getCurrentSiteCode();
+            smRecordParams.siteCode = this.activateBySiteCode == true ? this.domain.getCurrentSiteCode() : "N/A";
             smRecordParams.rstatus = 'A';
             var self = this;
             this.dataService.saveReportSetupRecord(smRecordParams)
