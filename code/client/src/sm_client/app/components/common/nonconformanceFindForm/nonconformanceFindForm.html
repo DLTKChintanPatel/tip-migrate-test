@@ -133,26 +133,44 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="nonconformance">{{vm.vari[0].DATE_CREATED}}</label>
+                            <label for="nonconformance">{{vm.vari[0].DATE_CREATED_FROM }}</label>
                         </div>
-                        <div class="col-sm-9">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCreated" />
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCreatedFrom" />
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label for="nonconformance">{{vm.vari[0].DATE_CLOSED}}</label>
+                        <div class="col-sm-1">
+                            <label for="nonconformance">{{vm.vari[0].DATE_CREATED_TO }}</label>
                         </div>
-                        <div class="col-sm-9">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateClosed" />
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCreatedTo" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="nonconformance">{{vm.vari[0].DATE_MODIFIED}}</label>
+                            <label for="nonconformance">{{vm.vari[0].DATE_CLOSED_FROM }}</label>
                         </div>
-                        <div class="col-sm-9">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateModified" />
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateClosedFrom" />
+                        </div>
+                        <div class="col-sm-1">
+                            <label for="nonconformance">{{vm.vari[0].DATE_CLOSED_TO }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateClosedTo" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="nonconformance">{{vm.vari[0].DATE_MODIFIED_FROM }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateModifiedFrom" />
+                        </div>
+                        <div class="col-sm-1">
+                            <label for="nonconformance">{{vm.vari[0].DATE_MODIFIED_TO }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateModifiedTo" />
                         </div>
                     </div>
                     <div class="row">

@@ -922,7 +922,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     this.smDocumentsSubmittalGridData.shift();
-                    if ( this.smDocumentsSubmittalGridData.length == 0 ) {
+                    if ( this.smDocumentsSubmittalGridData.length == 0 || !this.smDocumentsSubmittalGridData[0].supplier) {
                         //clear all field, close model and update Associated Doc grid
                         this.clearDocumentSubmitData();
                         angular.element( '#submitDocument' ).modal( 'hide' );
