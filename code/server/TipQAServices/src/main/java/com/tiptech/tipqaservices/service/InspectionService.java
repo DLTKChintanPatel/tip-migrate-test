@@ -1,4 +1,4 @@
-// LINT_TAG 29981E748407CE914178255537465ADCFF6F432910FAD6CCF4CF9FEF6A488014
+// LINT_TAG B7599A9571E5FAFFF88FB563BF1AB567787CC8C29E953D6D667050D571866C5F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3106,12 +3106,22 @@ public class InspectionService {
         String inspectLevel = this.getInspectionLevel(session, crit.getPlanCode(), currentLevel, req.getBusinessUnit(), crit.getInspectionLevel());
         BigDecimal sampleSize = this.getSampleSizeByCalulation(session, crit.getPlanCode(), currentLevel, inspectLevel, crit.getAql(), req.getBusinessUnit(), crit.getPercentQty(), crit.getMeasurementType(), ipRec.getLotQty());
         
+        List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
+        
+        for(IpResult result : ipResultList) {
+            if(result.getCritCode().equals(crit.getCritCode()) && result.getCritSn() == crit.getCritSn() && result.getCritType().equals("I")) {
+                response.setMessage("DUPLICATE_COMMON_CRITERIA");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        
         IpResult ipResult = new IpResult();
         copyProperties( crit, ipResult );
         
         ipResult.setRevision( 1L );
         ipResult.setBlankInstMtsn( 0L );
-        ipResult.setCritSn( 0L );
+        ipResult.setCritSn( crit.getCritSn() );
         ipResult.setIpsn( ipRec.getIpsn() );
         ipResult.setBusinessUnit( ipRec.getBusinessUnit() );
         ipResult.setOriginatingBusinessUnit(crit.getBusinessUnit());
@@ -3135,6 +3145,7 @@ public class InspectionService {
         InspectionCriteriaDTO dto = new InspectionCriteriaDTO();
         copyProperties(crit, dto);
         dto.setCritSN(0L);
+        dto.setPk(ipResult.getIpResultPk());
         dto.setInstructionsMTSN(crit.getInstMtsn());
         dto.setCritType( ipResult.getCritType() );
         
