@@ -1,4 +1,4 @@
-// LINT_TAG B8F5C1CB55A6331D5A59CD91E1957D3C78BE756726F301D063FF71D1343EB561
+// LINT_TAG 32B1DB4E833C641CA1D97D306D157F2B6E1019808786ADC59BD4B2CA549C99C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -726,32 +726,34 @@ public class TCMInventoryMasterService {
         if(!validationResult.isSuccessful) {
             throw new Exception("INVALID_LOGIN_ID");
         }
-        List<String> businessUnitList = new ArrayList<>();
-        businessUnitList.add(request.getBusinessUnit());
-        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getRequalificationRecord().getPartNumber(), request.getRequalificationRecord().getInventoryItemNumber(), null);
-        inventory.setShelfLifeExpirationDate(request.getRequalificationRecord().getNewShelfLifeExpirationDate());
-        inventory.setRemainingRoomMinutes(request.getRequalificationRecord().getNewRemainingRoomMinutes());
-        inventory.setRevisedBy(request.getRequalificationRecord().getRequalifiedBy());
-        inventory.setRevision(inventory.getRevision() + 1);
-        inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
-        inventory.setDateRevised(new Date());
-        inventory.setShelfLifeWipExpirationDate(request.getRequalificationRecord().getNewShelfLifeWipExpirationDate());
-        tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
-            
-        TcmInventoryHist inventoryHist = new TcmInventoryHist();
-        BeanUtils.copyProperties(inventory, inventoryHist);
-        inventoryHist.setTcmInventoryPk(inventory.getTcmInventoryPk());
-        
-        TcmInventoryRequalification requalification = request.getRequalificationRecord();
-        if(request.isCommentUpdated()) {
-            requalification.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), request.getCommentText(), 0L));;
-        }
-        
-        List<Object> saveObjectList = new ArrayList<>();
-        saveObjectList.add(inventoryHist);
-        saveObjectList.add(requalification);
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventory(request.getRequalificationRecord().getTcmInventoryPk());
+        if(inventory != null) {
+            inventory.setShelfLifeExpirationDate(request.getRequalificationRecord().getNewShelfLifeExpirationDate());
+            inventory.setRemainingRoomMinutes(request.getRequalificationRecord().getNewRemainingRoomMinutes());
+            inventory.setRevisedBy(request.getRequalificationRecord().getRequalifiedBy());
+            inventory.setRevision(inventory.getRevision() + 1);
+            inventory.setRequalificationPerformed(inventory.getRequalificationPerformed() + 1);
+            inventory.setDateRevised(new Date());
+            inventory.setShelfLifeWipExpirationDate(request.getNewShelfLifeWipExpirationDate());
+            tcmInventoryDAO.saveOrUpdateInventory(inventory, false);
 
-        tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);
+            TcmInventoryHist inventoryHist = new TcmInventoryHist();
+            BeanUtils.copyProperties(inventory, inventoryHist);
+            inventoryHist.setTcmInventoryPk(inventory.getTcmInventoryPk());
+
+            TcmInventoryRequalification requalification = request.getRequalificationRecord();
+            if(request.isCommentUpdated()) {
+                requalification.setCommentMtsn(memoService.saveMemo("TCM", request.getBusinessUnit(), request.getCommentText(), 0L));;
+            }
+
+            List<Object> saveObjectList = new ArrayList<>();
+            saveObjectList.add(inventoryHist);
+            saveObjectList.add(requalification);
+
+            tcmInventoryDAO.saveOrUpdateObjects(saveObjectList);  
+        } else {
+            throw new Exception("INVENTORY_NOT_FOUND");
+        }
     }
 
     public ImSetup getImSetup(BaseRequestDTO request) {

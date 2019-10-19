@@ -1,4 +1,4 @@
-// LINT_TAG E9DBFA4E464992AB5EA65D31665BABFE1DBEC2C7E509BD90A7406D53F6EE9859
+// LINT_TAG F902C3C8CD73A246156565F0EE3260DE171D0BE9233CBE4926675781C55FFE25
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.RiResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AuditTrailColumnDTO;
@@ -191,6 +192,9 @@ public class AuditTrailService {
         //TCM audit trail config
         Map tcmInventoryHistTables = new LinkedHashMap();
         tcmInventoryHistTables.put(TcmInventoryHist.class, "tcmInventoryPk");
+        addMemoAttach(TcmInventoryHist.class.getSimpleName(), "COMMENTS", "commentMtsn", "attachmentGrp");
+        tcmInventoryHistTables.put(TcmInventoryRequalification.class, "tcmInventoryPk");
+        addMemoAttach(TcmInventoryRequalification.class.getSimpleName(), "REQUALIFICATION_COMMENTS", "commentMtsn", "attachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.TCM.toString(), tcmInventoryHistTables);
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 4319610B73E84D4AAB9DC1A8F227B5922F9075C3C62FC9F6775C2743259FE421
+// LINT_TAG 1618DC061ABDB0653E3844ED5F28BC76CB3EB8CCD9B9923BD6D3ED1221A84A1D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,7 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -20,4 +25,16 @@ public class TcmRequalificationRequestDTO extends BaseRequestDTO {
     private TcmInventoryRequalification requalificationRecord;
     private String commentText;
     private boolean commentUpdated;
+    
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date newShelfLifeWipExpirationDate;
+    
+    public Date getNewShelfLifeWipExpirationDate() {
+        return newShelfLifeWipExpirationDate;
+    }
+
+    public void setNewShelfLifeWipExpirationDate(Date newShelfLifeWipExpirationDate) {
+        this.newShelfLifeWipExpirationDate = newShelfLifeWipExpirationDate;
+    }
 }
