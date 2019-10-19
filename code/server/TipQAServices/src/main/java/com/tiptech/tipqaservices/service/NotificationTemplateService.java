@@ -1,5 +1,5 @@
 
-// LINT_TAG E22229D52F8F76A090B26B0B193D56DADE834E6E1C213F98A9C4564E2B3B1BB0
+// LINT_TAG B6BE110ED1257022E8BD2B41AE2070364FE10A963EB8D17D0DA4F7F40CB4F1C0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -328,7 +328,7 @@ public class NotificationTemplateService {
         return response;
     }
 
-    public void writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments, boolean escalation) throws Exception {
+    public void writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments, boolean escalation, String ccLoginId) throws Exception {
         if (ncRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default NC Escalation Template" : "Default NC Notification Template";
@@ -349,6 +349,7 @@ public class NotificationTemplateService {
                 List<String> toEmails = new ArrayList<>();
                 toEmails.add(acIds.getEmail());
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
+                emailMsg.setCcLogins(ccLoginId);
 
                 sendEmailAndInsertLogEmail(emailMsg,
                         today,
@@ -457,7 +458,7 @@ public class NotificationTemplateService {
         return str == null ? "" : str;
     }
 
-    public void writeEmailRecordForCa(Correct caRecord, String templateDescription, boolean escalation) throws Exception {
+    public void writeEmailRecordForCa(Correct caRecord, String templateDescription, boolean escalation, String ccLoginId) throws Exception {
         if (caRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = escalation ? "Default CA Escalation Template" : "Default CA Notification Template";
@@ -478,7 +479,7 @@ public class NotificationTemplateService {
                 List<String> toEmails = new ArrayList<>();
                 toEmails.add(acIds.getEmail());
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
-
+                emailMsg.setCcLogins(ccLoginId);
                 sendEmailAndInsertLogEmail(emailMsg,
                         today,
                         getEmailErrorTextHeader(templateDescription, "Corrective Action", caRecord.getCanumber(), caRecord.getCaWhoResp()),

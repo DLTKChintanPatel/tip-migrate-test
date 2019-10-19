@@ -9330,3 +9330,14 @@ CANNOT_FORCE_LOGINID_TO_BE_USED = Cannot Force Login ID to be used when reassign
 NOTIFICATION=Notification
 APPROVAL_GROUP_LOGIN_ID=Approval Group Login ID
 DUPLICATE_COMMON_CRITERIA=The selected Common Criteria already exists in the inspection. Please select another one.
+TCMINVENTORYHIST = Inventory Master
+TCMINVENTORYREQUALIFICATION = Inventory Requalification
+INVENTORY_NOT_FOUND = Inventory record not found.
+DATE_CREATED_FROM=Date Created From
+DATE_CREATED_TO= To
+DATE_CLOSED_FROM=Date Closed From
+DATE_CLOSED_TO= To
+DATE_MODIFIED_FROM=Date Modified From
+DATE_MODIFIED_TO= To
+CC_EMAIL_LOGINID = CC... Email Login ID
+

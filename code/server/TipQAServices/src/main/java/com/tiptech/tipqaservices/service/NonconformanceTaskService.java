@@ -1,4 +1,4 @@
-// LINT_TAG 5E05F1BC32C9E57C3500A9406C5E02FB53634BABD4F455D357439A7E71D21426
+// LINT_TAG 9AB3A98BA1ED95A9FF781AD180ADDB8FE06690B75AE1E70371FD050EA72371D4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -217,10 +217,10 @@ public class NonconformanceTaskService {
                 ncTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
                 nonconformanceTaskDAO.saveNcTaskPlan(ncTaskPlan);
                 if(assignedToNewUser && "T".equals(ncTypeHistObj.getSendTaskEmailAssigned())) {
-                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, true);
+                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, true, "");
                 }
                 if(taskPlanCompleted && "T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
-                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, true);
+                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, true, "");
                 }
                 // send email
             }
@@ -284,7 +284,7 @@ public class NonconformanceTaskService {
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS");                        
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "");                        
                         // TODO: send email for NC Approved
                     }
 // rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
@@ -297,12 +297,12 @@ public class NonconformanceTaskService {
 //                    }
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "REASSIGN");
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "REASSIGN", "");
                     }
                 }
             } else if (!isNullorEmpty(whoResp)) {
                 ncRecord.setNcWhoResp(whoResp);
-                ncResponse = nonconformanceService.updateNc(ncRecord, null, true, "REASSIGN");                
+                ncResponse = nonconformanceService.updateNc(ncRecord, null, true, "REASSIGN", "");                
             }
         }
         

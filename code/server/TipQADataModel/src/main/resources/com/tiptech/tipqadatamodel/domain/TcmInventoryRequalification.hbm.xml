@@ -13,9 +13,6 @@ and open the template in the editor.
           <param name="sequence">TCM_INV_REQUALIFICATION_SEQ</param>
       </generator>
     </id>
-    <property name="inventoryItemNumber" type="string">
-      <column name="INVENTORY_ITEM_NUMBER" length="100" not-null="true"/>
-    </property>
     <property name="dateOfRequalification" type="timestamp">
       <column name="DATE_OF_REQUALIFICATION" length="8"/>
     </property>
@@ -48,6 +45,9 @@ and open the template in the editor.
     </property>
     <property name="businessUnit" type="string">
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+    </property>
+    <property name="tcmInventoryPk" type="long">
+        <column name="TCM_INVENTORY_PK" precision="10" scale="0" not-null="true"/>
     </property>
   </class>
 </hibernate-mapping>

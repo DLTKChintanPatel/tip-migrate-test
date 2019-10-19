@@ -1,4 +1,4 @@
-// LINT_TAG 8ED55694D34E5AB8E8AC954C629566D827A5D4CBC9D35C238D6FCA939B7E113D
+// LINT_TAG D703F60125CEAB29A08EA4DAFABB371C703F6D9F8DCC890864D06AF87247D3D1
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -905,7 +905,7 @@ public class NonconformanceService {
                             nonconformance.getNcWhoResp(), nonconformance.getNcDeptResp(), nonconformance.getNcRev(),
                             null, userInfo.getLoginId(), nonconformance.getBusinessUnit());
 
-        createNcEmail(nonconformance, null, null, null);
+        createNcEmail(nonconformance, null, null, null, "");
 
 //        aRequest.setNcsn(nonconformance.getNcsn());
 //        aRequest.setNcnumber(nonconformance.getNcnumber());
@@ -1032,7 +1032,7 @@ public class NonconformanceService {
             }
 
             if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
-                createNcEmail(fetched, null, previousStatus, subscriptionNotificationType);
+                createNcEmail(fetched, null, previousStatus, subscriptionNotificationType, "");
             }
         }
 
@@ -1284,7 +1284,7 @@ public class NonconformanceService {
         return aNonconformance;
     }
 
-    private void createNcEmail(Nonconform aNonconformance, String agingMemo, String previousStatus, String subscriptionNotificationType) throws Exception{
+    private void createNcEmail(Nonconform aNonconformance, String agingMemo, String previousStatus, String subscriptionNotificationType, String ccLoginId) throws Exception{
         String customEmailValue = "";
 
         if (!isNullorEmpty(aNonconformance.getNcPn())) {
@@ -1310,9 +1310,10 @@ public class NonconformanceService {
         if (!isNullorEmpty(aNonconformance.getCustomerNumber())) {
             customEmailValue = " Customer: " + aNonconformance.getCustomerNumber();
         }
-
+        List<String> ccUsers = new ArrayList<>();
+        ccUsers.add(ccLoginId);
         emailService.createEmailRecord(null, aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(),
-                                        userInfo.getLoginId(), aNonconformance.getBusinessUnit(), agingMemo, null, customEmailValue, aNonconformance.getNcsn(),
+                                        userInfo.getLoginId(), aNonconformance.getBusinessUnit(), agingMemo, ccUsers, customEmailValue, aNonconformance.getNcsn(),
                                         0, aNonconformance.getNcQtyNc(), null, null, null, false, false, "", "", "", aNonconformance.getNcSummary(), previousStatus, subscriptionNotificationType);
 
     }
@@ -2721,7 +2722,7 @@ public class NonconformanceService {
         agingService.saveAgingInfo("NC", fetched.getNcsn(), previousStatus, fetched.getNcStatus(),
                                 fetched.getNcWhoResp(), fetched.getNcDeptResp(), fetched.getNcRev(),
                                 req.getComments(), userInfo.getLoginId(), fetched.getBusinessUnit());
-        createNcEmail(fetched, req.getComments(), previousStatus, "REVERSE");
+        createNcEmail(fetched, req.getComments(), previousStatus, "REVERSE", "");
         //mwi 6/6/2016 #31965 - updateRelation the NC Escalation data
         setNCEscalationInfo(null, ncType, fetched);
 
@@ -3663,7 +3664,7 @@ public class NonconformanceService {
         }
 
         if(isNullorEmpty(response.getMessage()) && doSave){
-            Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS");
+            Nonconform nonconformRes = updateNc(nonconformObj , null, true, "PROCESS", "");
 
             if (NonconformanceStatus.NEW.equals(originalStatus)) { // rjw 4/30/18: WR-II-35481-0169.07
                 doMrbUploadHold(nonconformRes);   //JPC 12/27/15
@@ -3691,7 +3692,7 @@ public class NonconformanceService {
                 }
                 NcTypeExtHist ncTypeExt = ncTypeHistObj.getNcTypeExtHist();
                 if("T".equals(ncTypeHistObj.getSendTaskEmailApproved())) {
-                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeExt.getNotiTempltApproved(), null, true);
+                    notificationTemplateService.writeEmailRecordForNc(nonconformRes, ncTypeExt.getNotiTempltApproved(), null, true, "");
                 }
             }
 
@@ -3712,7 +3713,7 @@ public class NonconformanceService {
         return isValid;
     }
 
-    public Nonconform updateNc(Nonconform updates, String agingMemo, boolean updateEscalation, String subscriptionNotificationType) throws Exception {
+    public Nonconform updateNc(Nonconform updates, String agingMemo, boolean updateEscalation, String subscriptionNotificationType, String ccLoginId) throws Exception {
 
         Nonconform fetched = nonconformanceDAO.getNonconformance(updates.getNcsn(), updates.getBusinessUnit());
         updates.setRevision(fetched.getRevision()); //lgh: trust the database over what was passed in. Set before we compare values.
@@ -3751,7 +3752,7 @@ public class NonconformanceService {
         }
 
 //        if (!"CLS".equals(fetched.getNcStatus()) && !previousResp.equals(fetched.getNcWhoResp())) {
-            createNcEmail(fetched, agingMemo, previousStatus, subscriptionNotificationType);
+            createNcEmail(fetched, agingMemo, previousStatus, subscriptionNotificationType, ccLoginId);
 //        }
         return fetched;
     }
@@ -4759,7 +4760,7 @@ public class NonconformanceService {
             reassignNc(null, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, req.getNewNcWhoResp(), req.getReassignComntText());
         }
 
-        updateNc(ncRecord, req.getReassignComntText(), true, "REASSIGN");
+        updateNc(ncRecord, req.getReassignComntText(), true, "REASSIGN", req.getCcLoginId());
         Nonconform nonconform = nonconformanceDAO.getNonconformance(req.getNcsn(), req.getBusinessUnit());
         response.setNcRecord(nonconform);
         NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistForBu(nonconform.getNcType(), nonconform.getNcTypeRev(), nonconform.getBusinessUnit());
@@ -4768,7 +4769,7 @@ public class NonconformanceService {
             ncTypeHistObj.setUseEmailForNc(gBusinessUnit.getUseEmailForNc());
         }
         if("T".equals(ncTypeHistObj.getUseEmailForNc())) {
-            notificationTemplateService.writeEmailRecordForNc(nonconform, ncTypeHistObj.getNotiTempltReassigned(), req.getReassignComntText(), false);
+            notificationTemplateService.writeEmailRecordForNc(nonconform, ncTypeHistObj.getNotiTempltReassigned(), req.getReassignComntText(), false, req.getCcLoginId());
         }
         return response;
 
@@ -5258,11 +5259,11 @@ public class NonconformanceService {
                 }  
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 //nonconform.setNcWhoResp(req.getApprGroup());
-                this.updateNc(nonconform, "", true, "REASSIGN");
+                this.updateNc(nonconform, "", true, "REASSIGN", "");
             }else if(!isNullorEmpty(req.getApprGroup())) {
                 nonconformanceDAO.saveNcAppr(ncAppr);
                 nonconform.setNcWhoResp(req.getApprGroup());
-                this.updateNc(nonconform, "", true, "REASSIGN");
+                this.updateNc(nonconform, "", true, "REASSIGN", "");
             }
         }
         
@@ -6108,7 +6109,7 @@ public class NonconformanceService {
             if((!isNullorEmpty(ncRecord.getNcWhoResp()) && !isNullorEmpty(ncRecInfo.getNcWhoResp()) && !ncRecord.getNcWhoResp().equals(ncRecInfo.getNcWhoResp())) || (isNullorEmpty(ncRecord.getNcWhoResp()) && !isNullorEmpty(ncRecInfo.getNcWhoResp()))){
                 NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
                 reassignNc(null, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, ncRecInfo.getNcWhoResp(), "");
-                updateNc(ncRecord, request.getActionHistText(), true, "REASSIGN");
+                updateNc(ncRecord, request.getActionHistText(), true, "REASSIGN", "");
             }
             else{
                 if(!isNullorEmpty(request.getActionHistText())){
