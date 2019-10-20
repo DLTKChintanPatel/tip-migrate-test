@@ -47,6 +47,16 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
             self1.loadData();
         } );
 
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self1.relationDataEdited ) {
+                event.preventDefault();
+                self1.$scope.$emit("SET_WARNING_MESS",self1.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
+        } );
+
         $scope.$on( 'tip:logout', () => {
             $log.info( "pgrpToCommonCriteria tip:logout" );
             self1.removeOrAddListeners( false );
@@ -424,6 +434,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
             this.operationFindFormRow.operationCode = rowData[0].operationCode;
             this.relationDataRecord = true;
+            this.relationDataEdited = true;
         }
     }
 }
