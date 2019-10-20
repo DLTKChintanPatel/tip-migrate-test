@@ -166,7 +166,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
                     e.component.columnOption("criteriaCode", "allowEditing", false);
                 } else {
-                    e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                    e.cellElement.append(self.$compile(`<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
                 }
             }
         };
