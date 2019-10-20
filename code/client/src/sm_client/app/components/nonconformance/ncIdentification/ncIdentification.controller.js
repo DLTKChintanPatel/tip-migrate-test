@@ -1,4 +1,4 @@
-// LINT_TAG 2E3B5FA31B89D17480F86A0BA83B88E8631929AC2A941A580233BE60B687857F
+// LINT_TAG B62365A7043D6DBB582CE03C87A65577DBC581B9A3F0BEA40B00FDACEED33790
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1839,6 +1839,11 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
 
+        //TODO - Remove this in future once we support all modules not just parent NC
+        if (this.ncRecord && this.ncRecord.modLinkFrom != 'NC') {
+            this.lookUpUIElementById.modLinkSn.externalLinkEventName = null;
+        }
+
         // let canViewCost = this.userData.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
         this.setElementState("ncPnCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
         this.setElementState("partExtendedCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
@@ -3196,7 +3201,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "externalLinkEventName":   "navigateToChildNc"
         },
         {
             "id":                      "dmDocRev",
@@ -5749,6 +5755,27 @@ class NcIdentificationController extends NonconformanceController {
         this.saveMultiRow(selectedFailedCriteria);
         this.saveRiTransactForTraceable();
         this.getNcRecordInfoAfterDescrpCreation();
+    }
+
+    navigateToParentDoc() {
+        if (this.ncRecord && this.ncRecord.modLinkSn && this.ncRecord.modLinkFrom) {
+            switch (this.ncRecord.modLinkFrom) {
+                case "NC":
+                    this.navigateToChildNc();
+                    break;
+                case "RI"://Or any other module
+                    //TODO
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    navigateToChildNc() {
+        if (this.ncRecord.modLinkSn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncRecord.modLinkSn, "stateToReturn": this.$state.current.name });
+        }
     }
 
     saveRiTransactForTraceable() {

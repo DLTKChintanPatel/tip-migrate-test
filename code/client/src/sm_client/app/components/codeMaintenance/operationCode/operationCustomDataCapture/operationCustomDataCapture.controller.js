@@ -1,4 +1,4 @@
-// LINT_TAG FF3894E3FB3416BD8043A37B097642852F495CE26CD1F15C48F0B8ED4B00C8B6
+// LINT_TAG A271A99CCC3031D55A125D569556BD657BA7513F7762415D86CDF7C396B774AC
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -548,6 +548,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             if (dataSegments.length) {
                 this.getOperationCodes().then( data => {
                     this.operationCodeCollections = data;
+                    this.operationCodeCollections.push({
+                        "operationCodeCollectionPk": this.domain.currentSelectedOperationRecord.goperationPk,
+                        "operationCode":             this.domain.currentSelectedOperationRecord.operationCode
+                    });
                     timeLapseEvent.attributes = dataSegments;
 
                     if ( isNew ) {

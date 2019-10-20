@@ -22,7 +22,7 @@
                     <div class="row">
                         <div class="pull-right">
                             <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()" >{{vm.vari[0].CLEAR }}</button>
-                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.nonconformanceGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL }}</button>
                             <button type="button" class="btn btn-primary" ng-click="vm.findNonconformance()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY }}</button>
                         </div>
                     </div>
@@ -40,7 +40,7 @@
                             <label for="nonconformance">{{vm.vari[0].PART_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.partNumber"  name="none" autocomplete="off"/> <span ng-click="vm.queryPartNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>  
                     <div class="row">
@@ -48,7 +48,7 @@
                             <label for="nonconformance">{{vm.vari[0].RECEIVER_NUMBER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.receiverNumber"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.receiverNumber"  name="none" autocomplete="off"/> <span ng-click="vm.queryReveiverNumber()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div> 
                     <div class="row">
@@ -56,7 +56,7 @@
                             <label for="nonconformance">{{vm.vari[0].WORK_ORDER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.workOrder"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.workOrder"  name="none" autocomplete="off"/> <span ng-click="vm.queryWorkOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                     <div class="row">
@@ -64,7 +64,7 @@
                             <label for="nonconformance">{{vm.vari[0].SUPPLIER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplier"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.supplierNumber"  name="none" autocomplete="off"/> <span ng-click="vm.querySupplier()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div> 
                     <div class="row">
@@ -133,26 +133,44 @@
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="nonconformance">{{vm.vari[0].DATE_CREATED}}</label>
+                            <label for="nonconformance">{{vm.vari[0].DATE_CREATED_FROM }}</label>
                         </div>
-                        <div class="col-sm-9">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCreated" />
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCreatedFrom" />
                         </div>
-                    </div>
-                    <div class="row">
-                        <div class="col-sm-3">
-                            <label for="nonconformance">{{vm.vari[0].DATE_CLOSED}}</label>
+                        <div class="col-sm-1">
+                            <label for="nonconformance">{{vm.vari[0].DATE_CREATED_TO }}</label>
                         </div>
-                        <div class="col-sm-9">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateClosed" />
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateCreatedTo" />
                         </div>
                     </div>
                     <div class="row">
                         <div class="col-sm-3">
-                            <label for="nonconformance">{{vm.vari[0].DATE_MODIFIED}}</label>
+                            <label for="nonconformance">{{vm.vari[0].DATE_CLOSED_FROM }}</label>
                         </div>
-                        <div class="col-sm-9">
-                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateModified" />
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateClosedFrom" />
+                        </div>
+                        <div class="col-sm-1">
+                            <label for="nonconformance">{{vm.vari[0].DATE_CLOSED_TO }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateClosedTo" />
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-3">
+                            <label for="nonconformance">{{vm.vari[0].DATE_MODIFIED_FROM }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateModifiedFrom" />
+                        </div>
+                        <div class="col-sm-1">
+                            <label for="nonconformance">{{vm.vari[0].DATE_MODIFIED_TO }}</label>
+                        </div>
+                        <div class="col-sm-4">
+                            <input type="date" class="form-control input-sm " ng-model="vm.findForm.dateModifiedTo" />
                         </div>
                     </div>
                     <div class="row">
@@ -206,3 +224,7 @@
     </div>
 </div>
 
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ></tipworkorderfindform>
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm' ></tipsupplierfindform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ></tipreceiverfindform>

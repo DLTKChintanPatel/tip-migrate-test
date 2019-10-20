@@ -1,4 +1,4 @@
-// LINT_TAG 212CEAD9F274AD30593319747445458C2DD5565AD05549AE1273A17A7E86A5A4
+// LINT_TAG 9B797BB938AEFAC1652E7CB84ABB6AE530101B2FA009FE8E40C798C497A3B180
 'use strict';
 
 import $log from 'hlog';
@@ -49,6 +49,7 @@ class AssetFamilyQueryController extends AssetFamilyController {
                     if (data.gtToolFamilyResponseList != null) {
                         modifiedData = data.gtToolFamilyResponseList.map(row => {
                             row.dateModifiedValue = this.dateToFrmtDateDetailed(row.dateModified);
+                            row.gtCronRunDateValue = this.dateToFrmtDateDetailed(row.gtCronRunDate);
                             return row;
                         });
                     }
@@ -63,6 +64,7 @@ class AssetFamilyQueryController extends AssetFamilyController {
                         this.domain.headerAssetFamily = null;
                         this.domain.headerAssetFamilyDesc = null;
                     }
+                    this.changeMovementFlags();
                     if (opt) this.$state.go('app.codemaintenance.assetfamily.assetfamilylist');
                 }
             });

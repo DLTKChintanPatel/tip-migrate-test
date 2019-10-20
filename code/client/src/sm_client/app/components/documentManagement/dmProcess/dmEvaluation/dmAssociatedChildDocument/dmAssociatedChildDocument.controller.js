@@ -1,4 +1,4 @@
-// LINT_TAG 88B2C59CDCC6D18D6281962B2EBFE29307E2FE9D4F9B3E486DC8D3EEC3658476
+// LINT_TAG 2F4EC677477A5FE83BE200C1A0F979E9EDCBF27FBEB10F6EA923F7D30A254B28
 'use strict';
 
 import $log from 'hlog';
@@ -216,6 +216,19 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
+                    };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        $("<div class='cell-findform-editbox'>")
+                            .dxNumberBox({
+                                "value":          cellInfo.data.childDmsn,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value);
+                                    self.domain.relationDataEdited = true;
+                                },
+                            })
+                            .appendTo(cellElement);
+
+                        cellElement.append(self.$compile(`<i style="position:relative; top:-18px; right:6px" class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
                     };
                 }
             });

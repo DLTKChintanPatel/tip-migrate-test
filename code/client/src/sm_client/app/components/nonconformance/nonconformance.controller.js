@@ -1,4 +1,4 @@
-// LINT_TAG 73A2A3B147CE9D4EDC717E5A1B35F9C3D0D62B0C4CDB56138C36238BF93E4268
+// LINT_TAG F73FB39117789A60915DA3F3EA81FC68BFE97DD8CC329D2DC675C496CE245616
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1049,13 +1049,13 @@ class NonconformanceController extends ComponentController {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
-                    openReassignModal(this.ncType, this, "NC");
+                    openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
                 }, 0);
             }
         }
     }
 
-    reassignNc(newWhoResp, reassignComntText) {
+    reassignNc(newWhoResp, reassignComntText, ccLoginId) {
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
@@ -1063,7 +1063,8 @@ class NonconformanceController extends ComponentController {
                 "ncsn":              this.ncRecord.ncsn,
                 "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newNcWhoResp":      newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false
+                "isSupplier":        this.userData.restrictSupplier ? true : false,
+                "ccLoginId":         ccLoginId ? ccLoginId : ""
             };
             this.dataService.reassignNc(params).then(data => {
                 if (data.data.message) {
@@ -1074,6 +1075,7 @@ class NonconformanceController extends ComponentController {
                     this.domain.ncData.ncRecord = data.data.ncRecord;
                     this.setHeaderInfo(data.data.ncRecord, this);
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
+                    angular.element( '#warningMessNc' ).modal( 'show' );
                     this.ncscope.$broadcast('NC_RECORD_CHANGED');
                 }
             });
@@ -1753,6 +1755,7 @@ class NonconformanceController extends ComponentController {
             let stateToGo = this.domain.stateToReturn;
             this.$state.go(stateToGo, params);
             this.domain.stateToReturn = null;
+            this.domain.previousState = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
                 let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };

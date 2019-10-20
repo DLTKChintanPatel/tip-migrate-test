@@ -1,23 +1,11 @@
-// LINT_TAG 5CF2F38BECB0CDF552031ED9D8F714D10CBAF0BAD69F2D6B73E1FEE7EF417BA8
+// LINT_TAG 4E210FD2C1F07A01357200D4E99B928B7AA79CAADC747E151CDA18BAFF1F066F
 'use strict';
 import $log from 'hlog';
+import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import ReceivingInspectionController from '../../receivingInspection.controller';
-import {
-    openFactoryFindForm
-} from '../../../common/factoryFindForm/factoryFindForm.controller';
-
-import {
-    openLocationFindForm
-} from '../../../common/locationFindForm/locationFindForm.controller';
-
-import {
-    openManufacturerFindForm
-}
-    from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
-
-import {
-    showInfoDrilldown
-} from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openRISerialNumberModal } from '../RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
@@ -445,7 +433,7 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     canAddOrRemoveTraceability() {
-        return this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length;
+        return ((this.domain.riIdentRec && this.domain.riIdentRec.traceBySerialNumber == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
     }
 
     openRIAssociatedSubTierModal() {
