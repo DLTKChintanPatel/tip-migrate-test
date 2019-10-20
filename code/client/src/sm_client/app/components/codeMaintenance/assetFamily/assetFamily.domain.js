@@ -1,4 +1,4 @@
-// LINT_TAG B4E01959A37BBF347E57E7A13C578D39FD7EA8D03F297B10D83E91606ABAB1CB
+// LINT_TAG 50DBC1A9A54244337EDF92D3637B00262190C0DCE5458E56C34339C0724692C9
 'use strict';
 
 import $log from 'hlog';
@@ -23,6 +23,8 @@ class AssetFamilyDomain {
         this.headerAssetFamily = null;
         this.headerAssetFamilyDesc = null;
         this.currentAssetFamilyGridResults = [];
+        this.canMoveFirst = true;
+        this.canMoveLast = true;
     }
 
     dumpToLog() {
