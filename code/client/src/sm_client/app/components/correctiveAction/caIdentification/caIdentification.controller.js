@@ -1,4 +1,4 @@
-// LINT_TAG EFE8FFF39920B8C1DD359CFF2A18441C6014986D5EF117FB2DA9AE0160A3C762
+// LINT_TAG A651D3BD3EFDBA9AD9BC6E918582EC04FA4469C38549D3CD0F84B173B1B02182
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -24,6 +24,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
     constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, nonconformancedomain, complainthandlingdomain ) {
@@ -461,7 +462,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "supplierDrillDownOpen"
             },
             {
                 "id":                      "siteCode",
@@ -633,7 +636,9 @@ class CaIdentificationController extends CorrectiveActionController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "isDrilldown":             true,
+            "drilldownClickEventName": "partNumberDrillDownOpen"
         },
         {
             "id":                      "partDescription",
@@ -3758,6 +3763,29 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 }
             });
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.caRecord.caSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord.siteCode);
+    }
+
+    partNumberDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 
