@@ -1,4 +1,4 @@
-// LINT_TAG 9B169C03606A03D709D300BD01399D008CAFC3673AD8EBF382EFD3F61C0851FA
+// LINT_TAG C7871A9DBDC6C81916AFC0CE9A978143AC1543F13282684E0DFEE7206C87C7EE
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -906,7 +906,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "businessUnit":    this.userData.businessUnit,
                 "drilldownType":   type
             };
-            this.findFormLoaded.infoDrillDown = true;
+            //this.findFormLoaded.infoDrillDown = true;
             this.timeout(() => {
                 showInfoDrilldown(this, caption, params);
             }, 0);

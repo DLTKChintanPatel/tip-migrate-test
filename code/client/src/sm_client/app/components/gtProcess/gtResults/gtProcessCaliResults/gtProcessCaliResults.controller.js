@@ -1,4 +1,4 @@
-// LINT_TAG 8B5CD02C9531DAA5F53FC3B0479228454080702F0BE9D327915DC7C0D19FEA68
+// LINT_TAG 3A625299467530CB0DB89E98285C90722CB96E82AE04BB02C15B077DC0F7E115
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -1480,7 +1480,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "businessUnit":    this.userData.businessUnit,
                 "drilldownType":   type
             };
-            this.findFormLoaded.infoDrillDown = true;
+            //this.findFormLoaded.infoDrillDown = true;
             this.timeout(() => {
                 showInfoDrilldown(this, caption, params);
             }, 0);
