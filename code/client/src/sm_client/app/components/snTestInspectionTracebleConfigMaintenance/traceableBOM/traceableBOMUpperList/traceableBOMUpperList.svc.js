@@ -31,7 +31,7 @@ class TraceableBOMUpperListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_REVISED
             },
             {
@@ -51,7 +51,7 @@ class TraceableBOMUpperListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bomConfigurationId',
+                "dataField": 'bomConfigId',
                 "caption":   lang.BOM_CONFIGURATION_ID
             },
             {

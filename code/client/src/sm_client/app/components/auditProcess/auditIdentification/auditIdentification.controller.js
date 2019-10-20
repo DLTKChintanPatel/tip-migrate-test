@@ -1,4 +1,4 @@
-// LINT_TAG 1E798EBC45FCF03A28187623E734F02C00DD04798D4A77D9BD5A757D3E2A271B
+// LINT_TAG 1DB6E3DFE7818361E659595FC718FEEE51BFDDFCD8D5C684449B0A9B59688FD5
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -56,6 +56,11 @@ class AuditIdentificationController extends AuditProcessController {
 
             this.setIsStatusViewOnly(true);
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
+        } else {
+            this.commCodeTabVisible = false;
+            this.partGroupTabVisible = false;
+            this.partNumTabVisible = false;
+            this.procCodeTabVisible = false;
         }
 
         //Check if fromState is Ui configuration state, if it is, load data without data
@@ -1102,11 +1107,11 @@ class AuditIdentificationController extends AuditProcessController {
                     "supplier":     this.userData.restrictSupplier,
                     "siteCode":     this.userData.restrictedSupplierSite,
                 },
-                "objCommentText":      "",
-                "commCodeTabVisible":  auditType.showTabCommCode,
-                "partGroupTabVisible": auditType.showTabPartGroup,
-                "partNumTabVisible":   auditType.showTabPartNumber,
-                "procCodeTabVisible":  auditType.showTabProcessCode
+                "objCommentText": "",
+                /*"commCodeTabVisible":  (('T' == auditType.showTabCommCode) ? true : false),
+                "partGroupTabVisible": (('T' == auditType.showTabPartGroup) ? true : false),
+                "partNumTabVisible":   (('T' == auditType.showTabPartNumber) ? true : false),
+                "procCodeTabVisible":  (('T' == auditType.showTabProcessCode) ? true : false)*/
             };
 
             this.bindDataToScreen(data);
@@ -1177,6 +1182,12 @@ class AuditIdentificationController extends AuditProcessController {
         if (!this.objectIsEmpty(this.amTypeData)) {
             this.domain.setAmType(this.amTypeData);
         }
+
+        this.commCodeTabVisible = (('T' == this.amTypeData.showTabCommCode) ? true : false);
+        this.partGroupTabVisible = (('T' == this.amTypeData.showTabPartGroup) ? true : false);
+        this.partNumTabVisible =  (('T' == this.amTypeData.showTabPartNumber) ? true : false);
+        this.procCodeTabVisible = (('T' == this.amTypeData.showTabProcessCode) ? true : false);
+
         this.amRecord = data.amRecord;
         this.amsn = data.amRecord.amsn;
         this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
