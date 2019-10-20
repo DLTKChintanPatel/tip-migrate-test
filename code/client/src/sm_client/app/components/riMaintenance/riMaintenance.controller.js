@@ -1,4 +1,4 @@
-// LINT_TAG ED685DB6A68F5F1ED320A27C317CCB2373E22B27FE63F4B4780ED37F267A34C6
+// LINT_TAG 930F6AF92F22A1ABA330BE13B768C02A911497448A134C14D628BC87A2D6A820
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -46,11 +46,11 @@ class RiMaintenanceController extends ComponentController {
             this.domain.isScreenReadOnly = false;
         }
 
-        if (this.objectIsEmpty(this.domain.riSetup)) {
+        if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
             this.riSetupData();
         }
 
-        if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
+        if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
             this.getPwAdmin();
         }
     }
@@ -165,7 +165,11 @@ class RiMaintenanceController extends ComponentController {
     createRecord() {
         if (!this.domain.isIdentificationTabEdited) {
             this.createInspOrigin = 'R';
-            angular.element('#createRiModal').modal('show');
+            if (this.domain.riSetup.activateSrcInsp == 'T') {
+                angular.element('#createRiModal').modal('show');
+            } else {
+                this.doCreateRecord();
+            }
         }
     }
 

@@ -1,11 +1,11 @@
-// LINT_TAG B4B55FC06E194ECC0531DC8AEE11DC43F554E669D3CCAD4CAD7FAEA0BFB3688B
+// LINT_TAG 8E2609B004D7618DB800B64E9DBD12F293065351FC2516B3B7DDA278AC24031F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
 import moment from 'moment';
 import lodash from 'lodash';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSaveEditData, gridRefresh } from '../../grid/grid.controller';
+import { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, gridSelectRowsByIndexes, gridSaveEditData, gridRefresh } from '../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -84,7 +84,7 @@ class IpInspectInspectController extends IpInspectController {
         $scope.$on( 'IP_RECORD_SAVE', function () {
             let rows = [];
             for (var i = 0; i < self.ipInspectInspectionGridData.length; i++) {
-                if (self.ipInspectInspectionGridData[i].critCode == self.selectedCriteria.critCode) {
+                if (self.ipInspectInspectionGridData[i].pk == self.selectedCriteria.pk) {
                     rows.push(self.ipInspectInspectionGridData[i]);
                 }
                 if (self.isInAutoAcceptMode) {
@@ -171,7 +171,7 @@ class IpInspectInspectController extends IpInspectController {
                         doLogout = false;
                         let rows = [];
                         for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                            if (this.ipInspectInspectionGridData[i].critCode == this.selectedCriteria.critCode) {
+                            if (this.ipInspectInspectionGridData[i].pk == this.selectedCriteria.pk) {
                                 rows.push(this.ipInspectInspectionGridData[i]);
                             }
                         }
@@ -398,6 +398,9 @@ class IpInspectInspectController extends IpInspectController {
                         self.setHasChanged();
                         self.domain.setFlagChange( true );
                         self.checkPieceSerialCombo(e.row.data);
+                        for (let row of this.ipInspectInspectionGridData) {
+                            this.calculatePassFailQty(row);
+                        }
                     }
 
                     if ( e.dataField == "measure" ) {
@@ -405,7 +408,7 @@ class IpInspectInspectController extends IpInspectController {
                         if ( e.row.data.measurementType === 'A' ) {
                             e.cancel = true;
                         }
-                        e.row.data.measure = args.value;
+                        e.row.data.measure = args.value !== '' ? args.value : null;
                         self.setHasChanged();
                         self.domain.setFlagChange( true );
                         self.calculatePassFailQty(e.row.data);
@@ -430,7 +433,7 @@ class IpInspectInspectController extends IpInspectController {
                         self.domain.setFlagChange( true );
                         self.setHasChanged();
                         for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
-                            if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                            if ( self.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
                                 self.ipInspectInspectionGridData[i].passQty = args.value;
                             }
                         }
@@ -441,7 +444,7 @@ class IpInspectInspectController extends IpInspectController {
                         self.domain.setFlagChange( true );
                         self.setHasChanged();
                         for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
-                            if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                            if ( self.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
                                 self.ipInspectInspectionGridData[i].failQty = args.value;
                             }
                         }
@@ -452,7 +455,7 @@ class IpInspectInspectController extends IpInspectController {
                         self.domain.setFlagChange( true );
                         self.setHasChanged();
                         for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
-                            if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                            if ( self.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
                                 self.ipInspectInspectionGridData[i].operationStatus = args.value;
                             }
                         }
@@ -463,7 +466,7 @@ class IpInspectInspectController extends IpInspectController {
                         self.domain.setFlagChange( true );
                         self.setHasChanged();
                         for ( let i = 0; i < self.ipInspectInspectionGridData.length; i++ ) {
-                            if ( self.ipInspectInspectionGridData[i].critCode == e.row.data.critCode ) {
+                            if ( self.ipInspectInspectionGridData[i].pk == e.row.data.pk ) {
                                 self.ipInspectInspectionGridData[i].defectCode = args.value;
                             }
                         }
@@ -549,6 +552,13 @@ class IpInspectInspectController extends IpInspectController {
             $log.info( 'onRowUpdated', e );
             self.domain.setFlagChange( true );
         };
+        gridConfig.onRowRemoved = (e) => {
+            for (let row of self.ipInspectInspectionGridData) {
+                self.calculatePassFailQty(row);
+            }
+            e.component.refresh();
+            e.component.repaint();
+        };
         return gridConfig;
     }
 
@@ -593,10 +603,10 @@ class IpInspectInspectController extends IpInspectController {
             // dxdatagrid.selectRowsByIndexes(this.selectedRowIndex);
             let futureRowIndex = this.ipInspectInspectionGridData.indexOf(selectedRowsData[0]);
             if (futureRowIndex != this.selectedRowIndex) {
-                if (this.selectedCriteria.critCode != this.ipInspectInspectionGridData[futureRowIndex].critCode) {
+                if (this.selectedCriteria.pk != this.ipInspectInspectionGridData[futureRowIndex].pk) {
                     let rows = [];
                     for (var i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                        if (this.ipInspectInspectionGridData[i].critCode == this.selectedCriteria.critCode) {
+                        if (this.ipInspectInspectionGridData[i].pk == this.selectedCriteria.pk) {
                             rows.push(this.ipInspectInspectionGridData[i]);
                         }
                     }
@@ -919,7 +929,7 @@ class IpInspectInspectController extends IpInspectController {
                 if ( self.ipInspectInspectionGridData.length > 2 ) {
                     for ( let i = 0; i <= self.ipInspectInspectionGridData.length - 1; i++ ) {
                         for ( let a = 1; a <= self.ipInspectInspectionGridData.length - 1; a++ ) {
-                            if ( self.ipInspectInspectionGridData[i].critCode == self.ipInspectInspectionGridData[a].critCode && i != a) {
+                            if ( self.ipInspectInspectionGridData[i].pk == self.ipInspectInspectionGridData[a].pk && i != a) {
                                 if ( self.ipInspectInspectionGridData[i].serialNumber && self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].serialNumber == self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].piece != self.ipInspectInspectionGridData[a].piece ) {
                                     self.ipInspectInspectWarningData.push( self.ipInspectInspectionGridData[i].serialNumber );
                                 }
@@ -1191,6 +1201,9 @@ class IpInspectInspectController extends IpInspectController {
             } else {
                 this.ipInspectInspectionGridData.splice( this.selectedRowIndex, 1 );
                 this.inspectionData.specificCriteriaDTOList.splice( this.selectedRowIndex, 1 );
+                for (let row of this.ipInspectInspectionGridData) {
+                    this.calculatePassFailQty(row);
+                }
             }
         } );
     }
@@ -1282,7 +1295,7 @@ class IpInspectInspectController extends IpInspectController {
 
     processResultsAttachment ( rowData ) {
         var critList = this.ipInspectInspectionGridData.filter( c =>{
-            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+            return ( c.pk === rowData.pk ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
             e.resultAttachmentGrp = rowData.resultAttachmentGrp;
@@ -1560,6 +1573,7 @@ class IpInspectInspectController extends IpInspectController {
         var newRow = angular.merge( {}, this.ipInspectInspectionGridData[rowIndex] ); //SHALLOW COPY the row.
         this.appendMeasurement( newRow, rowIndex );
         newRow.isNewMeasurement = true;
+        this.calculatePassFailQty(newRow);
         this.saveRow( newRow ).then( ()=> {
             this.recalculateRowOrder();
         } );
@@ -1623,7 +1637,7 @@ class IpInspectInspectController extends IpInspectController {
         let numRows = this.getMeasurementQtyRows( selectedRow ).numRows;
         let measurementRows = 0;
         this.ipInspectInspectionGridData.forEach( c =>{
-            if ( ( c.critCode === selectedRow.critCode ) && ( c.critSN === selectedRow.critSN ) && ( c.critType === selectedRow.critType ) ) {
+            if ( ( c.pk === selectedRow.pk ) && ( c.critSN === selectedRow.critSN ) && ( c.critType === selectedRow.critType ) ) {
                 measurementRows++;
             }
         } );
@@ -1850,7 +1864,7 @@ class IpInspectInspectController extends IpInspectController {
         rowData.isTextRevised = true;
         //set text to all other criteria lines?  Work around for master/detail issue.
         var critList = this.ipInspectInspectionGridData.filter( c =>{
-            return ( c.critCode === rowData.critCode ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+            return ( c.pk === rowData.pk ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
         } );
         critList.forEach( e => {
             e.result = rowData.result;
@@ -1946,7 +1960,7 @@ class IpInspectInspectController extends IpInspectController {
         if (data.measurementType == "V") {
             let dupRows = [];
             for (let i = 0; i < this.ipInspectInspectionGridData.length; i++) {
-                if (this.ipInspectInspectionGridData[i].critCode == data.critCode) {
+                if (this.ipInspectInspectionGridData[i].pk == data.pk) {
                     dupRows.push(this.ipInspectInspectionGridData[i]);
                 }
             }
@@ -2014,7 +2028,7 @@ class IpInspectInspectController extends IpInspectController {
         if (data.measurementType == "A") {
             let dupRows = [];
             for (let i = 0; i < this.ipInspectInspectionGridData.length;i++) {
-                if (this.ipInspectInspectionGridData[i].critCode == data.critCode) {
+                if (this.ipInspectInspectionGridData[i].pk == data.pk) {
                     dupRows.push(this.ipInspectInspectionGridData[i]);
                 }
             }
@@ -2073,11 +2087,22 @@ class IpInspectInspectController extends IpInspectController {
                 }
             }
         }
+        let differ = false;
         for (let c = 0; c < this.ipInspectInspectionGridData.length; c++) {
-            if (this.ipInspectInspectionGridData[c].critCode == data.critCode) {
+            if (this.ipInspectInspectionGridData[c].pk == data.pk) {
+                if (this.ipInspectInspectionGridData[c].passQty != data.passQty) {
+                    differ = true;
+                }
                 this.ipInspectInspectionGridData[c].passQty = data.passQty;
+                if (this.ipInspectInspectionGridData[c].failQty != data.failQty) {
+                    differ = true;
+                }
                 this.ipInspectInspectionGridData[c].failQty = data.failQty;
             }
+        }
+        if (differ) {
+            this.setHasChanged();
+            this.domain.setFlagChange( true );
         }
     }
 
