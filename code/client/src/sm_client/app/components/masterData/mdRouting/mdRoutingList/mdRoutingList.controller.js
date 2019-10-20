@@ -1,4 +1,4 @@
-// LINT_TAG FAC3BCD3D866E8ADA7B97B7CC194D96E42DB8E1314EBF20A0383E883E3F5F693
+// LINT_TAG F12E26E601D2F77368D502CDE5055FED56AC68FFFB77BBA73F84EAF20D61CB1E
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -72,6 +72,7 @@ class mdRoutingListController extends mdRoutingController {
             $log.info( 'onSelectionChanged', e );
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];
+            self.domain.isRouteReadOnly = self.domain.selectedRouting.planNumber > 0;
             self.getRouteCodeData(self.domain.selectedRouting, false);
         };
         gridConfig.onRowClick = ( e ) => {
