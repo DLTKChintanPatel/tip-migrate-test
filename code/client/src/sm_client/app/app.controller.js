@@ -1,4 +1,4 @@
-// LINT_TAG 334B0008E0FA7806853301CA858E0173B9539F210133A747AA2ED1309895F7B8
+// LINT_TAG 48246C573573606D67D6CF5A06929D295E303426BD0C9EC826998E681865BD62
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -184,7 +184,20 @@ class AppController extends ComponentController {
                 self.dataService.forceHideLoadingModal();
                 console.log('Modal closing success');
             } else {
-                console.log('Escape Not Pressed');
+                switch (e.keyCode) {
+                    case 116: //F5 button
+                        e.returnValue = false;
+                        e.keyCode = 0;
+                        return false;
+
+                    case 82: //R button
+                        if (e.ctrlKey) {
+                            e.returnValue = false;
+                            e.keyCode = 0;
+                            return false;
+                        }
+                        break;
+                }
             }
         });
 
