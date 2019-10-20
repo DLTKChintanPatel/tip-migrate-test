@@ -1,4 +1,4 @@
-// LINT_TAG 5325917C96D76124C25556C670FC112662BF26C0758563C92C8E8150E4017C20
+// LINT_TAG 427B29B7567AFC323AF635303826A8C7E3637FC87954CD0853B04FC477CA6BD4
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,6 +11,7 @@ import caReportsPareto from './caReportsPareto/caReportsPareto';
 import caReportsLateLetter from './caReportsLateLetter/caReportsLateLetter';
 import caReportsToAmRelation from './caReportsToAmRelation/caReportsToAmRelation';
 import caReportsToChRelation from './caReportsToChRelation/caReportsToChRelation';
+import caReportsToNcRelation from './caReportsToNcRelation/caReportsToNcRelation';
 import 'angular-ui-sortable';
 
 let caReports = angular.module( 'app.careports', [
@@ -19,7 +20,8 @@ let caReports = angular.module( 'app.careports', [
     caReportsPareto.name,
     caReportsLateLetter.name,
     caReportsToAmRelation.name,
-    caReportsToChRelation.name
+    caReportsToChRelation.name,
+    caReportsToNcRelation.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
