@@ -548,6 +548,10 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             if (dataSegments.length) {
                 this.getOperationCodes().then( data => {
                     this.operationCodeCollections = data;
+                    this.operationCodeCollections.push({
+                        operationCodeCollectionPk: this.domain.currentSelectedOperationRecord.goperationPk,
+                        operationCode: this.domain.currentSelectedOperationRecord.operationCode
+                    });
                     timeLapseEvent.attributes = dataSegments;
 
                     if ( isNew ) {
