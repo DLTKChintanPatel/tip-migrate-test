@@ -123,7 +123,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let selectedRowKeys = e.compoennt.getSelectedRowKeys();
+            let selectedRowKeys = e.component.getSelectedRowKeys();
             if (!selectedRowKeys || selectedRowKeys.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
             }
