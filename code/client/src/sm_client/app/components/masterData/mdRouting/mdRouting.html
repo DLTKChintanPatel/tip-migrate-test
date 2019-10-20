@@ -34,7 +34,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.domain.selectedRouting || !vm.allowDelete() || vm.domain.screenIsViewOnly" ng-click="vm.requestDelete()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.domain.selectedRouting || !vm.allowDelete() || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-click="vm.requestDelete()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.requestSave()">
