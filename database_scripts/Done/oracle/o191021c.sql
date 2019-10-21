@@ -26,6 +26,15 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
+	  'alter table NC_TYPE_EXT add LOCK_PN_REV_FLD_GEN varchar2(1 char)';
+	  
+	  Execute Immediate
+	  'update NC_TYPE_EXT set LOCK_PN_REV_FLD_GEN = ''F''';
+	  
+	  Execute Immediate
+	  'alter table NC_TYPE_EXT modify LOCK_PN_REV_FLD_GEN varchar2(1 char) NOT NULL';
+	  
+	  Execute Immediate
 	  'alter table NC_TYPE_EXT_HIST add LOCK_PN_REV_FLD_GEN varchar2(1 char)';
 	  
 	  Execute Immediate
