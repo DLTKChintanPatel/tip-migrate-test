@@ -4412,10 +4412,7 @@ class AppController extends ComponentController {
                                         "name":       lang.PROJECT_TO_PROGRAM,
                                         "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
                                         "parentName": "app.projecttoprogramrelation",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'E' ? 'E' :
-                                            (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'E' ? 'E' :
-                                                (this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'V' ? 'V' :
-                                                    (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'V' ? 'V' : 'N')))
+                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 ? this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType : "N"
                                     }
                                 ]
                             }

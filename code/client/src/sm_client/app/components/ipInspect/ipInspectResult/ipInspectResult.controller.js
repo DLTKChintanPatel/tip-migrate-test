@@ -1792,6 +1792,9 @@ class IpInspectResultController extends IpInspectController {
                     this.openIpNcCriteriaSelect( "save", null, null, null, "save" );
                 }, 250 );
             }
+        } else {
+            let warningMessage = this.vari[0].NO_FAILED_CRITERIA;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

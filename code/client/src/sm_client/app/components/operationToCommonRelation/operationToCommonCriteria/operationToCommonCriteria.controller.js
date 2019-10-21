@@ -31,11 +31,22 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.loadData();
         this.gridClean = true;
         let self1 = this;
+        self1.relationDataEdited = false;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self1.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
             self1.loadOpCommonCriteriaList();
+        } );
+
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self1.relationDataEdited ) {
+                event.preventDefault();
+                self1.$scope.$emit("SET_WARNING_MESS", self1.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
         } );
 
         $scope.$on( 'tip:logout', () => {
@@ -127,6 +138,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 e.cancel = true;
             } else {
                 e.component.columnOption( "statusCode", "allowEditing", false );
+                this.relationDataEdited = true;
             }
         };
         gridConfig.onRowInserted = ( e ) => {
@@ -144,6 +156,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             this.saveRow( e.key, defer, e );
             e.cancel = defer.promise();
             this.gridClean = false;
+            this.relationDataEdited = false;
         };
         gridConfig.onInitNewRow = ( e ) =>{
             $log.info( 'onInitNewRow', e );
