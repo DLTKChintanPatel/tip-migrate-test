@@ -1,4 +1,4 @@
-// LINT_TAG A166DB9ECEF90A50E060FA638760798AB6691237118779491A068A1C734C8188
+// LINT_TAG 4ED6B4FB7A5CA31ED92C1067B5DD02B7D609CEF460E8E8826CD35080C68FF5C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -549,10 +549,10 @@ public class WorkOrderService {
                             } else if ( ! "T".equals(planWithMaxRevision.getPriorPlanOnHold())) {
                                 Boolean foundPlan = false;
                                 for (WorkOrderManufacturingDTO record : woManufacturingList) {
-                                    if (record.getPlanRevision() > 1 && "APPROVED".equals(record.getPlanApprovalStatus())) {
-                                        // workOrderNew.setPlanNumber(planWithMaxRevision.getPlanNumber());
-                                        // workOrderNew.setPlanRevision(planWithMaxRevision.getPlanRevision());
-                                        // workOrderNew.setAlternate(planWithMaxRevision.getAlternate());
+                                    if (record.getPlanRevision() >= 1 && "APPROVED".equals(record.getPlanApprovalStatus())) {
+                                        workOrderNew.setPlanNumber(record.getPlanNumber());
+                                        workOrderNew.setPlanRevision(record.getPlanRevision());
+                                        workOrderNew.setAlternate(record.getAlternate());
 
                                         response.setWorkOrderManufacturingPlan(record);
                                         IntegrateRoutingWithWo(workOrderNew, record.getPlanNumber(), record.getPlanRevision(), record.getAlternate());
