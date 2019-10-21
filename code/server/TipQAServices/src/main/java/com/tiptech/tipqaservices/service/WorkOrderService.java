@@ -1,4 +1,4 @@
-// LINT_TAG 9F8D8755F2253F618F29FB9F4D8815FE1423995FC1738C5B554D8220148BED88
+// LINT_TAG 31B4E19B961BE69EECB755E2E0C548D8EB4EF254E224C71400AF1827039FE5C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -928,7 +928,7 @@ public class WorkOrderService {
             parameters.put("stepIncludeMsg", isAllStepInclude ? "" : "Not all Operation Steps are Included in this Report");
             parameters.put("partCriticalityCode", workORder.getPartCriticalityCode());
 
-            if (request.isPrintOneReportForEachSerial()) {
+            if (request.isPrintOneReportForEachSerial() && serialNums != null && !serialNums.isEmpty()) {
                 for (String serialNum : serialNums) {
                     List<String> singleSerialList = Arrays.asList(serialNum);
                     parameters.put("serialNums", singleSerialList);

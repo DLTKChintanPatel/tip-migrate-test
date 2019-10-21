@@ -54,9 +54,12 @@ public class NclineD  extends DomainBase {
      private String letterAndLine;
      private String dispDescription;
      private String ncInvestigation;
-     
+  
      //Non DB fields
      private boolean deleteTaskPlans;
+     private String closureComments;
+     private Boolean closureCommentsEdited;
+     private long clsAttachmentGrp; 
 
     public NclineD() {
     }
@@ -391,6 +394,30 @@ public class NclineD  extends DomainBase {
 
     public void setDeleteTaskPlans(boolean deleteTaskPlans) {
         this.deleteTaskPlans = deleteTaskPlans;
+    }
+    
+     public long getClsAttachmentGrp() {
+        return clsAttachmentGrp;
+    }
+
+    public void setClsAttachmentGrp(long clsAttachmentGrp) {
+        this.clsAttachmentGrp = clsAttachmentGrp;
+    }
+
+    public String getClosureComments() {
+        return closureComments;
+    }
+
+    public void setClosureComments(String closureComments) {
+        this.closureComments = closureComments;
+    }
+
+    public Boolean getClosureCommentsEdited() {
+        return closureCommentsEdited;
+    }
+
+    public void setClosureCommentsEdited(Boolean closureCommentsEdited) {
+        this.closureCommentsEdited = closureCommentsEdited;
     }
 
     @Override

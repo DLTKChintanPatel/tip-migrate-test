@@ -134,6 +134,7 @@
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{caApprovalComments}]]></textFieldExpression>
 			</textField>
 			<textField>
