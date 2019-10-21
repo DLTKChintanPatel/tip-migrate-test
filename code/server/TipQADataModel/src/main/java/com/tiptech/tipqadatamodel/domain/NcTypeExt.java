@@ -1,4 +1,4 @@
-// LINT_TAG 8D4E1838E707A79964112B6FC8CE49F471C7828CF236D55920CEB1D686E94902
+// LINT_TAG 7E1C647851CB7370648F185EF2046B1AEE62B8441453D780F3DCF52847F7D56E
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -284,7 +284,7 @@ public class NcTypeExt {
         return lockPnRevFldGen;
     }
 
-    public void setLockPnRevFlgGen(String lockPnRevFldGen) {
+    public void setLockPnRevFldGen(String lockPnRevFldGen) {
         this.lockPnRevFldGen = lockPnRevFldGen;
     }
 
