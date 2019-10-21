@@ -1,4 +1,4 @@
-// LINT_TAG D703F60125CEAB29A08EA4DAFABB371C703F6D9F8DCC890864D06AF87247D3D1
+// LINT_TAG A3FC0337BCB3CE9CE1A462491CEFB9DCB6C9E0A072425199B7A5F93DF2E68740
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -239,9 +239,11 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import java.util.Date;
 import java.util.HashSet;
+import java.util.Iterator;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.logging.Level;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.maven.shared.utils.StringUtils;
@@ -2514,76 +2516,18 @@ public class NonconformanceService {
                 String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
                 int stepOrder = (ncRecord.getStepOrder() != null) ? Math.toIntExact(ncRecord.getStepOrder()) : 0;
                 int stepOrderSub = (ncRecord.getStepOrderSub() != null) ? Math.toIntExact(ncRecord.getStepOrderSub()) : 0;
-                BigDecimal ncQtyToNcr = ncRecord.getNcQtyNc();
                 
-                /*TODO - Complete 37226*/
-                //Get NC_SERIAL_MASTER rows for serial
-//                List<TraceableElementDTO> serialMaster = req.getSerialMaster();
-//                if(!serialMaster.isEmpty()) {
-//                    List<String> serials = serialMaster.stream().map(serialR -> serialR.getSerialNumber()).collect(Collectors.toList());
-//                    List<NcSerialMaster> serialMarsterRecords = nonconformanceDAO.getNcPerSerials(serials, ncRecord.getBusinessUnit());
-//                    //Get NCs by serial
-//                    Map<String, List<Long>> ncsBySerial = new HashMap<>();
-//                    for(int i = 0 ; i<serialMarsterRecords.size(); i++) {
-//                        String sn = serialMarsterRecords.get(i).getSn();
-//                        if(ncsBySerial.get(sn) == null) {
-//                            List newNcList = new ArrayList<>();
-//                            newNcList.add(serialMarsterRecords.get(i).getNcsn());
-//                            ncsBySerial.put(sn, newNcList);
-//                        } else {
-//                            List ncs = ncsBySerial.get(sn);
-//                            ncs.add(serialMarsterRecords.get(i).getNcsn());
-//                            ncsBySerial.put(sn, ncs);
-//                        }
-//                    }
-//                    
-//                    Set<Long> allNcsSet = new HashSet<>();
-//                    for(Map.Entry<String, List<Long>> entry : ncsBySerial.entrySet()) {
-//                        allNcsSet.addAll(entry.getValue());
-//                    }
-//                    List<Long> allNcsList = new ArrayList<>(allNcsSet);
-//                    
-//                    List<Nonconform> ncRecordObjects = nonconformanceDAO.getNonconformList(allNcsList, ncRecord.getBusinessUnit());
-//                    if(!ncRecordObjects.isEmpty()) {
-//                        Map<Long, Boolean> openNcByNcsn = new HashMap<>();
-//                        for(int i =0; i < ncRecordObjects.size(); i++) {
-//                            boolean isOpenNc = ncRecordObjects.get(i).getNcStatus().equals("CLS") || ncRecordObjects.get(i).getNcStatus().equals("VD"); 
-//                            if(openNcByNcsn.get(ncRecordObjects.get(0).getNcsn()) == null) {
-//                                openNcByNcsn.put(ncRecordObjects.get(0).getNcsn(), isOpenNc);
-//                            }
-//                        }
-//                        //For each NCs check the status
-//                        Map<String, Boolean> serialByOpenNcs = new HashMap<>();
-//                        for(Map.Entry<String, List<Long>> entry : ncsBySerial.entrySet()) {
-//                            if(serialByOpenNcs.get(entry.getKey()) == null) {
-//                                serialByOpenNcs.put(entry.getKey(), Boolean.FALSE);
-//                            }
-//                            boolean hasOpenNc = false;
-//                            for (int i =0; i < entry.getValue().size(); i++) {
-//                                if(openNcByNcsn.get(entry.getValue().get(i))) {
-//                                    hasOpenNc = true;
-//                                    break;
-//                                }
-//                            }
-//                            if(hasOpenNc) {
-//                                serialByOpenNcs.put(entry.getKey(), Boolean.TRUE);
-//                            } else {
-//                                serialByOpenNcs.put(entry.getKey(), Boolean.FALSE);
-//                            }
-//                        }
-//                        //If status closed then consider incrementing NCR
-//                        //Else don't increment NCR
-//                        Long serialWithOpenNc = Long.valueOf(0);
-//                        for(Map.Entry<String, Boolean> entry : serialByOpenNcs.entrySet()) {
-//                            if(entry.getValue()) {
-//                                serialWithOpenNc++;
-//                            }
-//                        } 
-//                    }
-//                }
-                /////////////////////////////////////////////////////////////////////////////////////////////////////
-        
-                BigDecimal qtyNcr = ncQtyToNcr.subtract(previousNcQtyNc);
+                BigDecimal qtyNcr = BigDecimal.ZERO;
+                if("T".equals(ncRecord.getNcSerials())) {
+                    //NCR qty updates for Serialized NC
+                    BigDecimal ncQtyToNcr = this.getNcrQtyToUpdate(req.getSerialMaster(), ncRecord, req.isIsNcCreating(), req.isIsNcUpdating());
+                    qtyNcr = ncQtyToNcr;
+                } else {
+                    //NCR qty updates for Nonserialized NC
+                    BigDecimal ncQtyToNcr = ncRecord.getNcQtyNc();
+                    qtyNcr = ncQtyToNcr.subtract(previousNcQtyNc);
+                }
+
                 if ((modLinkFrom.equals(EnumTypes.MODULE_NAME.SFE.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.SN.toString()) || modLinkFrom.equals(EnumTypes.MODULE_NAME.IP.toString())) && !qtyNcr.equals(BigDecimal.ZERO) && !isNullorEmpty(ncRecord.getWorkOrder()) && !("".equals(operationCode)) && stepOrder > 0 && stepOrderSub > 0 ) {
                     Date currentDBDate = dateUtils.getCurrentDBDate();
                     inspectionUtilService.updateWOAndWOOperationStepRecordsForNC(
@@ -2624,6 +2568,151 @@ public class NonconformanceService {
 
         return req;
     }
+    
+    private BigDecimal getNcrQtyToUpdate(List<TraceableElementDTO> serialMaster, Nonconform ncRecord, boolean isCreating, boolean isUpdating) {
+        List<String> serials = serialMaster.stream().map(serialR -> serialR.getSerialNumber()).collect(Collectors.toList());
+        Long ncrQtyToUpdate = 0L;
+        if(isCreating && !isUpdating) {
+            Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRecord);
+            if(serialWithOpenNc > 0) {
+                ncrQtyToUpdate = ncRecord.getNcQtyNc().longValue() - serialWithOpenNc;
+            }
+        }
+        
+        //Handle Adding on NC update
+        List<String> addedSerials = new ArrayList<>();
+        if(!serialMaster.isEmpty() && !isCreating && isUpdating) {
+            for (TraceableElementDTO element: serialMaster) {
+                if(!isNull(element.getSerialNumber()) || !isNull(element.getDateCode()) || !isNull(element.getHeatCode()) || !isNull(element.getLotCode())){
+                    boolean isNew = false;
+                    NcSerialMaster serialRecord = nonconformanceDAO.getNcSerialMaster(element.getTransactSn(), element.getBusinessUnit());
+                    if (isNull(serialRecord)) {
+                        isNew = true;
+                    }
+                    if(isNew) {
+                        addedSerials.add(serialRecord.getSn());
+                    }
+                }
+            }   
+            Long addedSerialWithOpenNc = this.getSerialWithOpenNc(addedSerials, ncRecord);
+            Long addedSerialWithoutOpenNc = addedSerials.size() - addedSerialWithOpenNc;
+            if(addedSerialWithoutOpenNc != 0) {
+                ncrQtyToUpdate = ncrQtyToUpdate + addedSerialWithoutOpenNc;
+            }
+        }
+        
+        //Handle deleting serial on NC update
+        List<String> deletedSerials = new ArrayList<>();
+        if(!isCreating && isUpdating) {
+            boolean serialIsExits = false;
+            List<NcSerialMaster> ncSerialMasters = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+            for (NcSerialMaster ncSerialMaster : ncSerialMasters) {
+                if(serialMaster != null && !serialMaster.isEmpty()) {
+                    for (int i = 0; i < serialMaster.size(); i++) {
+                        if (serialMaster.get(i).getTransactSn() == ncSerialMaster.getNcTransactSn()) {
+                            serialIsExits = true;
+                            break;
+                        } else {
+                            serialIsExits = false;
+                        }
+                    }
+                    if (!serialIsExits) {
+                        deletedSerials.add(ncSerialMaster.getSn());
+                    }
+                } else {
+                    //All serials have been deleted
+                    deletedSerials.add(ncSerialMaster.getSn());
+                }
+            }
+            Long deletedSerialWithOpenNc = this.getSerialWithOpenNc(deletedSerials, ncRecord);
+            Long deletedSerialWithoutOpenNc = deletedSerials.size() - deletedSerialWithOpenNc;
+            if(deletedSerialWithoutOpenNc != 0) {
+                ncrQtyToUpdate = ncrQtyToUpdate - deletedSerialWithoutOpenNc;
+            }
+        }   
+        return new BigDecimal(ncrQtyToUpdate);
+    }
+    
+    private Long getSerialWithOpenNc(List<String> serials, Nonconform ncRecord) {
+        //Get NC_SERIAL_MASTER rows for serial
+        Long serialWithOpenNc = Long.valueOf(0);
+        if(!serials.isEmpty()) {
+            List<NcSerialMaster> serialMarsterRecords = nonconformanceDAO.getNcPerSerials(serials, ncRecord.getBusinessUnit());
+            //Get NCs by serial
+            Map<String, List<Long>> ncsBySerial = new HashMap<>();
+            for(int i = 0 ; i<serialMarsterRecords.size(); i++) {
+                if(!serialMarsterRecords.get(i).getNcsn().equals(ncRecord.getNcsn()) ) {    //Ignor the current NC
+                    String sn = serialMarsterRecords.get(i).getSn();
+                    if(ncsBySerial.get(sn) == null) {
+                        List newNcList = new ArrayList<>();
+                        newNcList.add(serialMarsterRecords.get(i).getNcsn());
+                        ncsBySerial.put(sn, newNcList);
+                    } else {
+                        List ncs = ncsBySerial.get(sn);
+                        ncs.add(serialMarsterRecords.get(i).getNcsn());
+                        ncsBySerial.put(sn, ncs);
+                    }
+                }
+            }
+
+            Set<Long> allNcsSet = new HashSet<>();
+            for(Map.Entry<String, List<Long>> entry : ncsBySerial.entrySet()) {
+                allNcsSet.addAll(entry.getValue());
+            }
+            List<Long> allNcsList = new ArrayList<>(allNcsSet);
+
+            List<Nonconform> ncRecordObjects = nonconformanceDAO.getNonconformList(allNcsList, ncRecord.getBusinessUnit());
+            for(Iterator<Nonconform> iterator = ncRecordObjects.iterator(); iterator.hasNext(); ){            
+                Nonconform nc = iterator.next();
+                if(isNullorEmpty(nc.getOperationCode()) || 
+                        nc.getStepOrder() == null || 
+                        nc.getStepOrderSub() == null || 
+                        !nc.getOperationCode().equals(ncRecord.getOperationCode()) ||
+                        !nc.getStepOrder().equals(ncRecord.getStepOrder()) ||
+                        !nc.getStepOrderSub().equals(ncRecord.getStepOrderSub())){  //Worry about only current opreation step record, ignore all other NCs
+                    iterator.remove();
+                }
+            }
+            if(!ncRecordObjects.isEmpty()) {
+                Map<Long, Boolean> openNcByNcsn = new HashMap<>();
+                for(int i =0; i < ncRecordObjects.size(); i++) {
+                    boolean isOpenNc = !ncRecordObjects.get(i).getNcStatus().equals("CLS") || !ncRecordObjects.get(i).getNcStatus().equals("VD"); 
+                    if(openNcByNcsn.get(ncRecordObjects.get(i).getNcsn()) == null) {
+                        openNcByNcsn.put(ncRecordObjects.get(i).getNcsn(), isOpenNc);
+                    }
+                }
+                //For each NCs check the status
+                Map<String, Boolean> serialByOpenNcs = new HashMap<>();
+                for(Map.Entry<String, List<Long>> entry : ncsBySerial.entrySet()) {
+                    if(serialByOpenNcs.get(entry.getKey()) == null) {
+                        serialByOpenNcs.put(entry.getKey(), Boolean.FALSE);
+                    }
+                    boolean hasOpenNc = false;
+                    for (int i =0; i < entry.getValue().size(); i++) {
+                        if(openNcByNcsn.get(entry.getValue().get(i))) {
+                            hasOpenNc = true;
+                            break;
+                        }
+                    }
+                    if(hasOpenNc) {
+                        serialByOpenNcs.put(entry.getKey(), Boolean.TRUE);
+                    } else {
+                        serialByOpenNcs.put(entry.getKey(), Boolean.FALSE);
+                    }
+                }
+                //If status closed then consider incrementing NCR
+                //Else don't increment NCR
+                for(Map.Entry<String, Boolean> entry : serialByOpenNcs.entrySet()) {
+                    if(entry.getValue()) {
+                        serialWithOpenNc++;
+                    }
+                } 
+            }
+        }
+        return serialWithOpenNc;
+    }
+    
+    
     
     public NcHoldOrReleaseRequestDTO holdOrReleaseNc(NcHoldOrReleaseRequestDTO req) throws InvocationTargetException, SQLException, Exception{
         NcHoldRel request = req.getNcHoldRel();
@@ -4207,8 +4296,20 @@ public class NonconformanceService {
                 }
             }
         }
-        scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));         
-        qtyNcr = qtyNcr.subtract(ncRecord.getNcQtyNc()); 
+        scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));    
+        if("T".equals(ncRecord.getNcSerials())) {
+            //Serial
+            List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+            List<String> serials = serialMaster.stream().map(serialR -> serialR.getSn()).collect(Collectors.toList());
+            if(serials != null && !serials.isEmpty()) {
+                Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRecord);
+                Long ncrToDecrement = serials.size() - serialWithOpenNc;
+                qtyNcr = BigDecimal.valueOf(ncrToDecrement * (-1));
+            }
+        } else {
+            //Lot controlled or nonserial
+            qtyNcr = qtyNcr.subtract(ncRecord.getNcQtyNc()); 
+        }
 
         String modLinkFrom = (!isNullorEmpty(ncRecord.getModLinkFrom())) ? ncRecord.getModLinkFrom() : "";
         String operationCode = (!isNullorEmpty(ncRecord.getOperationCode())) ? ncRecord.getOperationCode() : "";
