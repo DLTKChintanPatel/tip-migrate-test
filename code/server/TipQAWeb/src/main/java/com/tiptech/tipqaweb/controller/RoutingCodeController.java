@@ -1,4 +1,4 @@
-// LINT_TAG 326C372350F646ED35ACCE6EB83288D5FBF55AFDAC961BFA4F9169761DAD61B8
+// LINT_TAG EC712C6EB0EA305877AFAE3E6CB8606805EACA057F96DFD4D38D07B8E7E5FABD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -141,7 +141,7 @@ public class RoutingCodeController {
         RoutingStepRelationResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = routingCodeService.getRoutingStepRelation(req);
+                response = routingCodeService.getRoutingStepRelation(req, false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

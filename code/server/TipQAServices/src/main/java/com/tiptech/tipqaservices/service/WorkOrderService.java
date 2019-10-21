@@ -1,4 +1,4 @@
-// LINT_TAG 99BF28DBFB8ACB46928F08AF4C8839906EED5E930C6D40E8F5DB0098B2D52EE1
+// LINT_TAG 6BE58825BF3508703F137FF4006FB8AFFC3041F9710EDEC487AD15960D734221
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -686,7 +686,7 @@ public class WorkOrderService {
             opStepReqDTO.setRouteNumber(workOrder.getTemplateRouteNumberUsed());
             opStepReqDTO.setPlanNumber(workOrder.getPlanNumber());
             opStepReqDTO.setPlanRevision(workOrder.getPlanRevision());
-            RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO);
+            RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO, true);
             for(GRouteOperationSteps opSp : opStepResponseDTO.getOperationSteps()) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);

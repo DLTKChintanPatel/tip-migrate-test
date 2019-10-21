@@ -1,4 +1,4 @@
-// LINT_TAG C879AA0B8256E5748EFE02B328DC7146EE0137B9857051459C82203DBEDC35C0
+// LINT_TAG DF3C41EE29A201C3DDE28EF82FEDE880A17EC029B32D4B73511857D2F473945
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -328,12 +328,17 @@ public class RoutingCodeService {
        return response;
    }
    
-   public RoutingStepRelationResponseDTO getRoutingStepRelation(RoutingDataRequestDTO req){
+   public RoutingStepRelationResponseDTO getRoutingStepRelation(RoutingDataRequestDTO req, boolean fromPlanSpecific){
        RoutingStepRelationResponseDTO response = new RoutingStepRelationResponseDTO();
        List<String> businessUnitList = new ArrayList<>();
        businessUnitList.add( req.getBusinessUnit() );
-       GRouteCode routeCodeObj = routeCodeDAO.getRouteCode(req.getRouteCode(), businessUnitList, req.getRoutingSequenceId(), req.getRouteNumber(),
-       req.getPlanNumber(), req.getPlanRevision());
+       GRouteCode routeCodeObj;
+       if(fromPlanSpecific) {   
+        routeCodeObj = routeCodeDAO.getLatestRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+       } else {   
+        routeCodeObj = routeCodeDAO.getRouteCode(req.getRouteCode(), businessUnitList, req.getRoutingSequenceId(), req.getRouteNumber(),
+        req.getPlanNumber(), req.getPlanRevision());
+       }
        List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
        if(!isNull(routeCodeObj)){
            gOperationSteps.addAll(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), routeCodeObj.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, routeCodeObj.getRouteNumber(),
