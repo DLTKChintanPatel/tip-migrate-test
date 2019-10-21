@@ -3,7 +3,6 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
-import com.tiptech.tipqadatamodel.domain.RiRecordExt;
 import com.tiptech.tipqadatamodel.domain.RiTransactExt;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
@@ -1178,20 +1177,6 @@ public class TcmInventoryDAO extends BaseDAO{
         criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
         List<RiTransactExt> queryResult = null;
         queryResult = session.createQuery(criteria).getResultList();
-        return queryResult;
-    }
-    
-    @Transactional
-    public RiRecordExt getRiRecordExt(long riRecordPk) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<RiRecordExt> criteria = builder.createQuery(RiRecordExt.class);
-        Root<RiRecordExt> root = criteria.from(RiRecordExt.class);
-        final List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("riRecordPk"), riRecordPk));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        RiRecordExt queryResult = null;
-        queryResult = session.createQuery(criteria).uniqueResult();
         return queryResult;
     }
     

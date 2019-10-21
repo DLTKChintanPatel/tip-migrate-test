@@ -1,4 +1,4 @@
-// LINT_TAG D8DC039551430557BAC2114F33CAE08FD64A5A50AE75E708368264C3F44D3FB3
+// LINT_TAG DEDDAFE4F4F8DCD2673D9D376E3D48515D248A2DC3486BA5A1EC1645E85B167F
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -78,7 +78,6 @@ import com.tiptech.tipqadatamodel.domain.RiPriorityByInspDTO;
 import com.tiptech.tipqadatamodel.domain.RiReceiverClause;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiRecordAudit;
-import com.tiptech.tipqadatamodel.domain.RiRecordExt;
 import com.tiptech.tipqadatamodel.domain.RiResult;
 import com.tiptech.tipqadatamodel.domain.RiSampLevel;
 import com.tiptech.tipqadatamodel.domain.RiSetup;
@@ -5245,7 +5244,6 @@ public class ReceivingInspectionService {
     
     public void updateInventoryOnInspectionComplete(RiRecord ri, List<RiTransact> transactList, String businessUnit) {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
-        RiRecordExt ext = tcmInventoryDAO.getRiRecordExt(ri.getRiRecordPk());
         List<TcmInventory> inventoryList = new ArrayList<>();
         for(RiTransact transact: transactList) {
             TcmInventory inventory = tcmInventoryDAO.getAssociatedInventoryForTransact(transact.getRiTransactPk(), businessUnitList);
@@ -5254,9 +5252,6 @@ public class ReceivingInspectionService {
                 inventory.setDateReceiverCompleted(ri.getDateCompleted());
                 inventory.setInspectedBy(ri.getInspBy());
                 inventory.setReceiverDisposition(transact.getAction());
-                if(ext!= null && ext.getCertNum() != null ) {
-                    inventory.setCertificateNumber(ext.getCertNum());
-                }
                 inventoryList.add(inventory);
             }
         }
@@ -5297,7 +5292,7 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    public List<Object> addInventoryAndRiTransactExt(RiTransact savedRiTransact, List<Object> saveObjectList, String inventoryItemNumber, String certNum, String inspectedBy, List<String> buList) throws SQLException {
+    public List<Object> addInventoryAndRiTransactExt(RiTransact savedRiTransact, List<Object> saveObjectList, String inventoryItemNumber, String inspectedBy, List<String> buList) throws SQLException {
         TcmInventory inventoryToSave = tcmInventoryDAO.getTCMInventoryRecord(buList, inventoryItemNumber, "A");
             
         inventoryToSave.setReceiverNumber(savedRiTransact.getReceiverNum());
@@ -5317,7 +5312,7 @@ public class ReceivingInspectionService {
         return saveObjectList;
     }
     
-    public void splitRiTransactByQtyAndUpdate(RiTransact sourceTransact, List<String> inventoryList, List<String> buList, String certNum, String inspectedBy) throws Exception {
+    public void splitRiTransactByQtyAndUpdate(RiTransact sourceTransact, List<String> inventoryList, List<String> buList, String inspectedBy) throws Exception {
         BigDecimal currentQtySn = sourceTransact.getQtySn();
         int remainingRequired = inventoryList.size();
         
@@ -5333,7 +5328,7 @@ public class ReceivingInspectionService {
             newTransact.setQtySn(BigDecimal.ONE);
             newTransact.setDateTransact(dateUtils.getCurrentDBDate());
             RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
-            saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), certNum, inspectedBy, buList);
+            saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
             
             currentInventoryIndex ++;
             remainingRequired --;
@@ -5345,7 +5340,7 @@ public class ReceivingInspectionService {
                 sourceTransact.setQtySn(currentQtySn);
                 sourceTransact.setRevision(sourceTransact.getRevision() + 1);
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(sourceTransact);
-                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), certNum, inspectedBy, buList);
+                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
                 currentInventoryIndex ++;
             } else {
                 RiTransact newTransact = new RiTransact();
@@ -5354,7 +5349,7 @@ public class ReceivingInspectionService {
                 newTransact.setQtySn(BigDecimal.ONE);
                 newTransact.setDateTransact(dateUtils.getCurrentDBDate());
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
-                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), certNum, inspectedBy, buList);
+                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
                 
                 currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
                 sourceTransact.setQtySn(currentQtySn);
@@ -5374,7 +5369,7 @@ public class ReceivingInspectionService {
             RiTransact sourceTransact = transactInfo.getTransact();
             List<String> inventoryList = transactInfo.getInventoryList();
             if(inventoryList.size() > 0) {
-                splitRiTransactByQtyAndUpdate(sourceTransact, inventoryList, businessUnits, req.getCertNum(), req.getInspectedBy());   
+                splitRiTransactByQtyAndUpdate(sourceTransact, inventoryList, businessUnits, req.getInspectedBy());
             }
         }
         return new BaseDTO();

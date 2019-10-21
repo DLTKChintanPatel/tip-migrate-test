@@ -1,4 +1,4 @@
-// LINT_TAG 57996806E182AEBAF016F3D17356F81CC93981AB0DCF53CB781AB5215F793685
+// LINT_TAG 8895C8D6BA26C10C917EBB4FD8CDCF18A067FC77E0C00CC4657BCD4511FA6CC8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,5 @@ import lombok.Setter;
 @Setter
 public class UpdateAssociatedInventoriesRequestDTO extends BaseRequestDTO{
     private List<RiTransactWithInventoriesDTO> transactList;
-    private String certNum;
     private String inspectedBy;
 }
