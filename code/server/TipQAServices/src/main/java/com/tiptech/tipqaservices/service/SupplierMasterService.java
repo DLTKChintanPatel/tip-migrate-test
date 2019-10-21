@@ -1,4 +1,4 @@
-// LINT_TAG 9CB8A9DA008EC3B2F1DF04EAB3FB5FB9344C93D45F420001F7341A270828784F
+// LINT_TAG 573F023733D7EEFFBA9A5A2AA15074D491A848C18A82B4B8435CEFBF14764DA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -903,7 +903,8 @@ public class SupplierMasterService {
                 if ( isSuccess ) {
                     response.setSmRecord( smRecord );
                     //Create supplier master data for Qalitative Tab
-                    if ( "T".equals( request.getIsSmCreating() ) ) {
+                    GBusinessUnit buObj = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+                    if ( "T".equals( request.getIsSmCreating()) && buObj.getActivateSupplierBySiteCode().equals("T") ) {
                         supplierCategoryService.addQicInSupplierMaster( smRecord.getVNumber(), smRecord.getSiteCode(), request.getSrCategory(), smRecord.getBusinessUnit() );
                     }
                     //Update "Use for reports" flag for other sites
