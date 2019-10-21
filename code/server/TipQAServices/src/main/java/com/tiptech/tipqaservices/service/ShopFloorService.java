@@ -1,4 +1,4 @@
-// LINT_TAG 102CA431E4BF72EDFE9E90F6133015C81AFACEA3B4547375E251B34391CFFAE1
+// LINT_TAG 55EE5A6409A61A29374B2DB8581B4998CD78AC1F7DF21CF0899B787F2E609672
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2496,6 +2496,14 @@ public class ShopFloorService {
             instructions = instructions.stream()                
                 .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
                 .collect(Collectors.toList());
+        }
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
+        if (!instructions.isEmpty()) {
+            List<Long> specInstSnList = instructions.stream().map(SnSpecInstructions::getSpecInstSn).collect(Collectors.toList());
+            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecInstructionExtByInstSnAndPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), specInstSnList, buList);
+            instructions = instructions.stream()                
+            .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent()) 
+            .collect(Collectors.toList());
         }
         //Save SnTransHist to Specific Instruction relation
         for(int i =0; i<instructions.size(); i++){
