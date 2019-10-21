@@ -1,4 +1,4 @@
-// LINT_TAG E9BA5342D4EAE611698F0B301F7FB07FE2E2AF2A25D9A85561D5B21A25D20875
+// LINT_TAG 936ABF9117DCC70B7C0A07C30A88EE28E82D52A756BC8D852FD70E57C8CDF8EE
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -69,7 +69,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self1.relationDataEdited ) {
                 event.preventDefault();
-                self1.$scope.$emit("SET_WARNING_MESS",self1.vari[0].SAVE_DATA_WARNING);
+                self1.$scope.$emit("SET_WARNING_MESS", self1.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with

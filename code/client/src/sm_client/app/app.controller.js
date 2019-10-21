@@ -1,4 +1,4 @@
-// LINT_TAG 334B0008E0FA7806853301CA858E0173B9539F210133A747AA2ED1309895F7B8
+// LINT_TAG 118E935325471C5A0C6DCB4311A6116CCFD18CB4ED15295ACE8C161716CE9E1E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -184,7 +184,21 @@ class AppController extends ComponentController {
                 self.dataService.forceHideLoadingModal();
                 console.log('Modal closing success');
             } else {
-                console.log('Escape Not Pressed');
+                console.log('KeyCode : ' + e.keyCode);
+                switch (e.keyCode) {
+                    case 116: //F5 button
+                        e.returnValue = false;
+                        e.keyCode = 0;
+                        return false;
+
+                    case 82: //R button
+                        if (e.ctrlKey) {
+                            e.returnValue = false;
+                            e.keyCode = 0;
+                            return false;
+                        }
+                        break;
+                }
             }
         });
 
@@ -523,7 +537,7 @@ class AppController extends ComponentController {
                 if (result.data.masterBUList && result.data.masterBUList.length > 0) {
                     let userObject = self.dataService.getUser().getUserData();
                     let defaultBU = userObject.defaultBU;
-
+                    let currentBU = userObject.businessUnit;
                     resultData = result.data.masterBUList;
 
                     // for(var i=0;i<temp.length;i++){
@@ -536,11 +550,19 @@ class AppController extends ComponentController {
                         if (resultData[i].businessUnit == defaultBU/* DEFAULT BU*/) {
                             // console.log(resultData[i].businessUnit);
                             resultData[i].defaultBU = "Yes";
+                            if (resultData[i].businessUnit == currentBU) {
+                                let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
+                                gridInstance.selectRows( resultData[i].businessUnit, false);
+                            }
                             break;
                         } else {
                             for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
                                 if (resultData[i].childBU[j].childBU == defaultBU) {
                                     resultData[i].childBU[j].defaultBU = "Yes";
+                                }
+                                if (resultData[i].businessUnit == currentBU) {
+                                    let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
+                                    gridInstance.selectRows( resultData[i].businessUnit, false);
                                 }
                             }
                         }
@@ -4390,10 +4412,7 @@ class AppController extends ComponentController {
                                         "name":       lang.PROJECT_TO_PROGRAM,
                                         "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
                                         "parentName": "app.projecttoprogramrelation",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'E' ? 'E' :
-                                            (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'E' ? 'E' :
-                                                (this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'V' ? 'V' :
-                                                    (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'V' ? 'V' : 'N')))
+                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 ? this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType : "N"
                                     }
                                 ]
                             }

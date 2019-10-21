@@ -1,4 +1,4 @@
-// LINT_TAG 37F8E6FE2D85B4BDDFE77210037AF16CFA94D29A00F84F7FDCA0D5517D571716
+// LINT_TAG 44ADF146D112CA36692B4D89BDC78CB6F7BB839312A6CD8791D3D63F351116FB
 'use strict';
 
 import $log from 'hlog';
@@ -214,7 +214,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                             container.append(`${""} `);
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.editCellTemplate = (cellElement, cellInfo) => {
@@ -228,7 +228,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                             })
                             .appendTo(cellElement);
 
-                        cellElement.append(self.$compile(`<i style="position:relative; top:-18px; right:6px" class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openDepartmentFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
                     };
                 }
             });

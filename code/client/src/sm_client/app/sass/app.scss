@@ -4669,15 +4669,16 @@ div.camera-modal > div.modal-dialog {
 }
 
 .cell-findform-edit {
-  margin: -0.5em -0.5em -0.5em -0.5em;
-  padding: 12px 17px 10px 10px;
-  display: inline-block;
+  position:relative;
+  top:-20px;
+  padding: 0.0em 0.9em 0.0em 0.5em;
+  margin-bottom: -30px;
   pointer-events: auto;
   cursor: pointer;
 }
 
 .cell-findform-editbox {
-  display: inline-block;
+  position: relative;
 }
 
 .dx-htmleditor {

@@ -1,4 +1,4 @@
-// LINT_TAG 516D2AD78BF41A80FDC0CC27BEC57F70595E2562711787D1DB5E9F5883A5BA9F
+// LINT_TAG 2038A0122935470469ED31E5DA0BE4EB635A08154945FE4A93B145B177DBCCA1
 'use strict';
 
 class woOpStepRelService {
@@ -28,10 +28,11 @@ class woOpStepRelService {
                 "caption":   lang.SUB_STEP_ORDER
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE,
-                "cssClass":  'uppercase'
+                "alignment":     'center', //can edit
+                "dataField":     'operationCode',
+                "caption":       lang.OPERATION_CODE,
+                //"cssClass":  'uppercase'
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
