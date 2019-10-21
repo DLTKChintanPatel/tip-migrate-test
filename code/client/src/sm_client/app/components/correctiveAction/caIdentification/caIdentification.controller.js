@@ -1,4 +1,4 @@
-// LINT_TAG A651D3BD3EFDBA9AD9BC6E918582EC04FA4469C38549D3CD0F84B173B1B02182
+// LINT_TAG B11D45EA1E50A661991976279598BE3A449D9F6614B4E8020C58029EC4EF20B7
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -2816,7 +2816,6 @@ class CaIdentificationController extends CorrectiveActionController {
                             }
                         };
                         col.editCellTemplate = (cellElement, cellInfo) => {
-                            cellElement.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" style="padding-top: 10px;" ng-click="vm.openLinkedDocumentFindForm(${cellInfo.rowIndex})"></i>`)(this.identScope));
                             $("<div class='cell-findform-editbox'>")
                                 .dxTextBox({
                                     "value":          cellInfo.data.modLinkNum,
@@ -2825,6 +2824,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                     },
                                 })
                                 .appendTo(cellElement);
+                            cellElement.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openLinkedDocumentFindForm(${cellInfo.rowIndex})"></i>`)(this.identScope));
                         };
                     }
                 } else if (col.dataField === 'modLinkFrom') {
