@@ -1,4 +1,4 @@
-// LINT_TAG C5C1426BCF2363A099E54A005F5536F27CAD121CBB566E23E63BC3137AA244A7
+// LINT_TAG CB31684C34FC8ADC3C0B51E656BC4401EE226C8AF333149C60068C65AD33EC41
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7419,19 +7419,23 @@ class ShopFloorExecutionController extends ComponentController {
                     this.saveInitCustomElementsData();
                 } else {
                     gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                    this.manipulateCustomGridData(gridData);
                 }
-                for (let i = 0 ;i < gridData.length;i++) {
-                    if (gridData[i].finalChekbox == "T") {
-                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
-                    } else {
-                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
-                    }
-                }
-                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
-                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
-                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
             }
         });
+    }
+
+    manipulateCustomGridData(gridData) {
+        for (let i = 0 ;i < gridData.length;i++) {
+            if (gridData[i].finalChekbox == "T") {
+                gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+            } else {
+                gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+            }
+        }
+        this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+        this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+        this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
     }
 
     customDataCalc() {
@@ -7464,7 +7468,7 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "snsn":         stepSn,
             "gUiElementFk": customCalcElement.guiElementsPk,
-            "opCodePk":     this.domain.currentOperationInfo.operation.goperationPk,
+            "opCodePk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
             "businessUnit": this.userData.businessUnit
 
         };

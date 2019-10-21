@@ -1,4 +1,4 @@
-// LINT_TAG 360855EA202B3BF252C1FEACB8ADA3B72550D7000A2CFD6C8966E11C9D80074F
+// LINT_TAG D8ABE1AB27CBA435D821422FEF05E1E2185014397E46B900719072DCCFD10908
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -34,10 +34,10 @@ class programToNotificationRelationQueryController extends programToNotification
     queryProgram() {
         let params = {
             //deptNumber: this.queryData.programCode,
-            "programCode":       this.queryData.programCode,
-            "programDesc":       this.queryData.description,
-            "businessUnit":      this.userData.businessUnit,
-            "useProgramMrbAppr": 'F'
+            "programCode":  this.queryData.programCode,
+            "programDesc":  this.queryData.description,
+            "businessUnit": this.userData.businessUnit,
+            //"useProgramMrbAppr": 'F'
         };
             //this.dataService.getGDepartmentsQueryList(params)
         this.dataService.getProgramCodeList(params)

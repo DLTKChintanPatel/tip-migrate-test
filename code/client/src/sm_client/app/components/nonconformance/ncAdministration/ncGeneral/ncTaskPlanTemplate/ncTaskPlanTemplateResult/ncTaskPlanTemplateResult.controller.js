@@ -1,4 +1,4 @@
-// LINT_TAG 3C11F80C5203532F5244156C01C2DFA848E7676EF6982279477926E837DE9EE
+// LINT_TAG CEF80F7929BD7B6114B55754332D198B416204234FD920700489A33F2C3D3834
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -472,6 +472,20 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        $("<div class='cell-findform-editbox'>")
+                            .dxTextBox({
+                                "value":          cellInfo.data.taskCode,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value.toUpperCase());
+                                    self.taskCodeDataEdited = true;
+                                    cellInfo.data.taskCode = e.value.toUpperCase();
+                                    self.loadTaskCodeDetails(cellInfo.data);
+                                },
+                            })
+                            .appendTo(cellElement);
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openGridTaskCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -524,8 +538,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             "businessUnit": this.userData.businessUnit,
         };
         let datagrid = getGridInstance(this.gridListContainer);
-        var index = datagrid.indexOf(newRow);
-        this.LocationGridkey = datagrid.getKeyByRowIndex(index);
+        let selectedRows = datagrid.getSelectedRowsData();
+        this.LocationGridkey = selectedRows[0];
+        //var index = datagrid.indexOf(newRow);
+        //this.LocationGridkey = datagrid.getKeyByRowIndex(index);
         //this.gridDataCopyBeforeInserting = angular.copy(this.templateTaskCodeGridData);
         this.oldRecord = this.LocationGridkey;
         this.dataService.findTaskCodeList(params).then(data => {

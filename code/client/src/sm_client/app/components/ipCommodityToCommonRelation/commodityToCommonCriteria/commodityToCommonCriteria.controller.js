@@ -1,4 +1,4 @@
-// LINT_TAG E9BA5342D4EAE611698F0B301F7FB07FE2E2AF2A25D9A85561D5B21A25D20875
+// LINT_TAG 936ABF9117DCC70B7C0A07C30A88EE28E82D52A756BC8D852FD70E57C8CDF8EE
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -62,7 +62,18 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
             self1.vari = self1.dataService.returnLanguage();
         } );
         $scope.$on( 'COMMODITY_RECORD_CHANGED', function ( event, arg ) {
+            self1.ipCommodityToCommonCriteriaGridData = [];
             self1.loadData();
+        } );
+
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self1.relationDataEdited ) {
+                event.preventDefault();
+                self1.$scope.$emit("SET_WARNING_MESS", self1.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
         } );
     }
 
@@ -234,7 +245,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
     }
 
     rowCancelChanges() {
-        this.ipCommodityToCommonCriteriaGridData = angular.copy(this.originalCommodityToCommonCriteriaGridData);
+        this.ipCommodityToCommonCriteriaGridData = angular.copy(this.originalIpCommodityToCommonCriteriaGridData);
         this.relationDataEdited = false;
         this.relationNewRecord = false;
 
@@ -348,6 +359,7 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
             this.gridKey.operationCode = rowData[0].operationCode;
             this.relationDataRecord = true;
+            this.relationDataEdited = true;
         }
     }
 

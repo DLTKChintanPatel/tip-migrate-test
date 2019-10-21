@@ -1,4 +1,4 @@
-// LINT_TAG E7BA2A194AE9544223C101A63B92F922E3C122829BF50E14FE2BCFDC7FDDD60
+// LINT_TAG 69349A7A83BE172282BB067BA16444EC7EBA7CCB5B0A8D3EFBEAF161F05DD469
 'use strict';
 
 class TraceableBOMService {
@@ -41,7 +41,7 @@ class TraceableBOMService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_REVISED
             },
             {

@@ -1,4 +1,4 @@
-// LINT_TAG 3854AF27A430AA64F2A0D6EFAE21A84AEE0F3EE38B80B163070AFE7B9D9F624A
+// LINT_TAG 11274D1ED9CEF8039EF26E294E83E3669F04298F0C781913F04BD3940359B0D4
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -462,6 +462,13 @@ class RIInitiationController extends ReceivingInspectionController {
                             } else {
                                 this.domain.associatedSubtiers = associatedData.data.subtiers;
                                 this.domain.associatedSubtiersIndices = [];
+                                /**
+                                 * Not sure why the team has two calls and two lists here. Adding this so the grid is displayed.
+                                 * As of now, the associatedSubtiers does not get displayed at all once the window is closed.
+                                 */
+                                if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length < 0) {
+                                    this.domain.riAssociatedSubTierSuppliersGridData = this.domain.associatedSubtiers;
+                                }
                                 for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                                     let findIndex = this.domain.associatedSubtiers.findIndex((record) => {
                                         return record.subTierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber;

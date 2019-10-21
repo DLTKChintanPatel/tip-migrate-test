@@ -1,4 +1,4 @@
-// LINT_TAG 47C575BA21CFE65C2726388BA4700C6E50C66E5E6C466CE4E1BA2FAE1A38BC47
+// LINT_TAG 7E080260A50A2605B87315AB413D060A2C86B835B691C967D13779D9A14BE2CE
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -531,7 +531,7 @@ class InventoryMasterController extends ComponentController {
                 "attachmentGrp":                  self.domain.requalificationAttachmentGrp
             },
             // "currentShelfLifeWipExpirationDate": self.domain.currentSelectedIM.shelfLifeWipExpirationDate,
-            "newShelfLifeWipExpirationDate": self.domain.newShelfLifeWipExpirationDate,
+            "newShelfLifeWipExpirationDate": self.dateToFrmtDate(self.domain.newShelfLifeWipExpirationDate),
             "commentText":                   self.requalificationCommentText,
             "commentUpdated":                true,
             "businessUnit":                  self.userData.businessUnit,

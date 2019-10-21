@@ -1,4 +1,4 @@
-// LINT_TAG EEF81ED6A9C9859E7D18F5531CC1CD6BDCA58F1622CE29327C3606A5C645AB9D
+// LINT_TAG 56507E54B87DD76FEFB7E0D84A30956FA52A0FE4E42550DD80017FB78E382390
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -718,6 +718,8 @@ class WOOpStepRelController extends WorkInstructionController {
                             e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
                             e.row.data.businessUnit = self.operationCodes[i].businessUnit;
                             e.row.data.launchExternalType = self.operationCodes[i].launchExternalType;
+                            e.row.data.planNumber = self.operationCodes[i].planNumber;
+                            e.row.data.planRevision = self.operationCodes[i].planRevision;
                         }
                     }
                 } else if (e.dataField == "altOperation") {

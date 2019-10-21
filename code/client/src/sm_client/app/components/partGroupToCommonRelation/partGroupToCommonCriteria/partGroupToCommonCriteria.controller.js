@@ -1,4 +1,4 @@
-// LINT_TAG FA1A043C9750064B6DBBAF2893CE949F4E255D9840F1A0C36CA4106521792663
+// LINT_TAG 8FC3668E7F6FD62D4D2B54846775C064F9D8D9A2D44D4E6F7CF1F078D6E3A421
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -45,6 +45,16 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         $scope.$on( 'PART_GROUP_RECORD_CHANGED', function ( event, arg ) {
             self1.partGroupToCommonCriteriaGridData = [];
             self1.loadData();
+        } );
+
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self1.relationDataEdited ) {
+                event.preventDefault();
+                self1.$scope.$emit("SET_WARNING_MESS", self1.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
         } );
 
         $scope.$on( 'tip:logout', () => {
@@ -123,7 +133,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
-            let selectedRowKeys = e.compoennt.getSelectedRowKeys();
+            let selectedRowKeys = e.component.getSelectedRowKeys();
             if (!selectedRowKeys || selectedRowKeys.length == 0) {
                 e.component.selectRowsByIndexes( 0 );
             }
@@ -424,6 +434,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         if (rowData && rowData.length > 0 && rowData[0] && rowData[0].operationCode) {
             this.operationFindFormRow.operationCode = rowData[0].operationCode;
             this.relationDataRecord = true;
+            this.relationDataEdited = true;
         }
     }
 }
