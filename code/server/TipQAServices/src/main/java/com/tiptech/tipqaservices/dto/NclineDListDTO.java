@@ -7,6 +7,7 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.NclineD;
+import com.tiptech.tipqadatamodel.domain.NclineCls;
 import java.util.List;
 
 /**
@@ -15,6 +16,7 @@ import java.util.List;
  */
 public class NclineDListDTO extends NcBaseDTO{
     private List<NclineD> ncLineDList;
+    private List<NclineCls> ncLineCls;
 
     public List<NclineD> getNcLineDList() {
         return ncLineDList;
@@ -23,7 +25,15 @@ public class NclineDListDTO extends NcBaseDTO{
     public void setNcLineDList(List<NclineD> ncLineDList) {
         this.ncLineDList = ncLineDList;
     }
+    
+    public List<NclineCls> getNcLineCls() {
+        return ncLineCls;
+    }
 
+    public void setNcLineCls(List<NclineCls> ncLineCls) {
+        this.ncLineCls = ncLineCls;
+    }
+    
     @Override
     public String toString() {
         return "NclineDListDTO{" + "ncLineDList=" + ncLineDList + '}';

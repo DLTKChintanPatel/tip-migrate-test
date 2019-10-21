@@ -829,8 +829,17 @@ public class NonconformanceDAO extends BaseDAO {
         List<NclineCls> nclineClsRecords = cr.list();
         return nclineClsRecords;
     }
-
     
+    public NclineCls getNclineClsByLetterA(long ncsn, String businessUnit, String ncLetter,long ncLineNumber ){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineCls.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("lineNumber",ncLineNumber));
+        return (NclineCls)cr.uniqueResult();
+    }
+ 
     public long getMaxNclineClsRevision(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineClsHist.class);

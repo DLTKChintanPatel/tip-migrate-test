@@ -196,6 +196,8 @@ import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
+import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
@@ -3060,6 +3062,13 @@ public class NonconformanceService {
         return ncResponse;
     }
     
+     public NcClsLetterResponseDTO getNcClsLetter(NcClsLetterRequestDTO req) {
+        NcClsLetterResponseDTO response = new NcClsLetterResponseDTO();
+        NclineCls nclineCls = nonconformanceDAO.getNclineClsByLetterA(req.getNcsn(),req.getBusinessUnit(),req.getNcLetter(),req.getLineNumber());
+        response.setNclineCls(nclineCls);
+        return response;
+    }
+     
     public CauseCodeListResponseDTO getCauseCodeByNcType(SimpleCodeRequestDTO request) {
         CauseCodeListResponseDTO response = new CauseCodeListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -4555,6 +4564,10 @@ public class NonconformanceService {
                     nclineDFromDb.setDeleteTaskPlans(true);
                     try {
                         this.deleteTaskIfNotRequiredInNcLineD(nclineDFromDb);
+                        NclineCls nclineCls = nonconformanceDAO.getNclineClsByLetterA(nclineDFromDb.getNcsn(),nclineDFromDb.getBusinessUnit(),nclineDFromDb.getNcLetter(),nclineDFromDb.getLineNumber());
+                        if(!isNull(nclineCls)){
+                            nonconformanceDAO.deleteObject(nclineCls);
+                        }
                     } catch (Exception ex) {
                         java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
                     }
@@ -4590,7 +4603,8 @@ public class NonconformanceService {
                         || ("T".equalsIgnoreCase(nclineD.getIsTextRevised()))
                         || ("T".equalsIgnoreCase(nclineD.getIsAttachmentRevised()))
                         || ("T".equalsIgnoreCase(nclineD.getIsInvestTextRevised()))
-                        || ("T".equalsIgnoreCase(nclineD.getIsInvestAttachmentRevised())));
+                        || ("T".equalsIgnoreCase(nclineD.getIsInvestAttachmentRevised()))
+                        || (nclineD.getClosureCommentsEdited() != null && nclineD.getClosureCommentsEdited()));
                 nclineDUpdate = fetchedNclineD;
             }
             if (!canSave) {
@@ -4637,12 +4651,42 @@ public class NonconformanceService {
             }
             nclineDListResponse.add(nclineDUpdate);
             
+            if(nclineD.getClosureCommentsEdited() != null && nclineD.getClosureCommentsEdited()){
+                //check if nclineCls exists 
+                NclineCls nclineCls = nonconformanceDAO.getNclineClsByLetterA(nclineD.getNcsn(),nclineD.getBusinessUnit(),nclineD.getNcLetter(),nclineD.getLineNumber());
+                if(isNull(nclineCls)){
+                    nclineCls = new NclineCls();
+                    setFildsInNclineCls(nclineCls, nclineD, BigDecimal.ZERO);
+//                    nclineCls.setNcsn(nclineD.getNcsn());
+//                    nclineCls.setNcLetter(nclineD.getNcLetter());
+//                    nclineCls.setBusinessUnit(nclineD.getBusinessUnit());
+//                    nclineCls.setRevision(1);
+//                    setDefaultValuesNclineCls(nclineCls);
+                    nclineCls.setClsCommentsText(nclineD.getClosureComments());
+                    nclineCls.setIsTextRevised("T");
+                    this.updateNclineClsMemoText(nclineCls);
+                    nclineCls.setIsTextRevised("F");
+                    nclineCls.setAttachmentGrp(nclineD.getClsAttachmentGrp());
+                    nonconformanceDAO.saveNcLineCls(nclineCls);
+                } else {
+                    nclineCls.setRevision(nclineCls.getRevision() + 1);
+                    nclineCls.setClsCommentsText(nclineD.getClosureComments());
+                    nclineCls.setIsTextRevised("T");
+                    this.updateNclineClsMemoText(nclineCls);
+                    nclineCls.setIsTextRevised("F");
+                    nclineCls.setAttachmentGrp(nclineD.getClsAttachmentGrp());
+                    nonconformanceDAO.saveOrUpdate(nclineCls);
+                }
+            }
+            
+            
             //Delete the task plan if user choose to not to use task planning for the letter
             this.deleteTaskIfNotRequiredInNcLineD(nclineDUpdate);
         }
         for(NclineD nclineD :nclineDListResponse){
             nclineD.setLetterAndLine(nclineD.getNcLetter()+String.valueOf(nclineD.getLineNumber()));
         }
+        response.setNcLineCls(nonconformanceDAO.getNclinesCls(req.getNcsn(),req.getBusinessUnit()));
         response.setNcLineDList(nclineDListResponse);
         return response;
     }
