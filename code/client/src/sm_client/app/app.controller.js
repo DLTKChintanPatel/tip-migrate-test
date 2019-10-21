@@ -1,4 +1,4 @@
-// LINT_TAG 9EB05CAC442FE154086F6BAA1B0267E9ED6B3C1325FDA2C011AD1C3CB64A20F6
+// LINT_TAG 694AF178BFA01E19A6A715DC19F3D20FA9923B998DB474BC182A1900F514DF72
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3129,6 +3129,13 @@ class AppController extends ComponentController {
                                         "url":        "app.careports.careportslateletter",
                                         "parentName": "app.careports.careportslateletter",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112 ? this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaRespPendRpt112'),
+                                        "name":       lang.CA_RESPONSE_PENDING,
+                                        "url":        "app.careports.caresponsepending",
+                                        "parentName": "app.careports.caresponsepending",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaRespPendRpt112 ? this.userData.menuAccessMap.CAfrmCaRespPendRpt112.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('CAfrmCaRelaCaToAmRpt112'),
