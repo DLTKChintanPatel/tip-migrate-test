@@ -1,4 +1,4 @@
-// LINT_TAG DF07F2E77F600CC2BD349D94B7B6057BE7D347F635B81EDE3182FF2ACDCC2E9A
+// LINT_TAG F6AE3C60BC6F7F6C65FE7C4E10D258AA75550ADD2B358BEFB71EB0A07312AB95
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -14,10 +14,11 @@ import workCenterFindFormModule from '../../../common/workCenterFind/workCenterF
 import processCodeFindForm from '../../../common/processCodeFindForm/processCodeFindForm';
 import assetNumberFindForm from '../../../common/assetNumberFindForm/assetNumberFindForm';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
+import operationFindForm from '../../../common/operationFindForm/operationFindForm';
 
 let woOpStepRel = angular.module('woOpStepRel', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-    departmentFindFormModule.name, workCenterFindFormModule.name, processCodeFindForm.name, assetNumberFindForm.name, skillLevelFindForm.name
+    departmentFindFormModule.name, workCenterFindFormModule.name, processCodeFindForm.name, assetNumberFindForm.name, skillLevelFindForm.name, operationFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

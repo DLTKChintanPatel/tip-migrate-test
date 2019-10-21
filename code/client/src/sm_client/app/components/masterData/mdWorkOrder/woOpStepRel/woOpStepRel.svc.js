@@ -1,4 +1,4 @@
-// LINT_TAG 2038A0122935470469ED31E5DA0BE4EB635A08154945FE4A93B145B177DBCCA1
+// LINT_TAG 5D40F283EA112FC20E24AA487F7FD70F3B869552C86C82736D032C74102FD582
 'use strict';
 
 class woOpStepRelService {
@@ -15,6 +15,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrder',
+                "dataType":  'number',
                 "caption":   lang.STEP_ORDER
             },
             {
@@ -25,6 +26,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrderSub',
+                "dataType":  'number',
                 "caption":   lang.SUB_STEP_ORDER
             },
             {
@@ -54,6 +56,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center',
                 "dataField": 'qtyAccepted',
+                "dataType":  'number',
                 // "allowEditing": false,
                 "caption":   lang.ACCEPTED_QTY,
                 // "cssClass":     'readonly'
@@ -61,6 +64,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center',
                 "dataField": 'qtyScrap',
+                "dataType":  'number',
                 // "allowEditing": false,
                 "caption":   lang.SCRAPPED_QTY,
                 // "cssClass":     'readonly'
@@ -68,6 +72,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center',
                 "dataField": 'qtyNcr',
+                "dataType":  'number',
                 // "allowEditing": false,
                 "caption":   lang.NCR_QTY,
                 // "cssClass":     'readonly'
@@ -75,6 +80,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center',
                 "dataField": 'qtyMfg',
+                "dataType":  'number',
                 // "allowEditing": false,
                 "caption":   lang.MFG_COMPLETION_QTY,
                 // "cssClass":     'readonly'
