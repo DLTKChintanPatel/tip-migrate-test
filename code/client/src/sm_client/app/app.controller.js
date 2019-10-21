@@ -451,6 +451,13 @@ class AppController extends ComponentController {
                     document.getElementById("submitBU").disabled = false;
                     console.log("CliCKED");
                 },
+                "onInitialized": function (e) {
+                    var parentKey = options.key;
+                    var parentGrid = options.component;
+                    if (parentGrid.isRowSelected(parentKey)) {
+                        e.component.selectAll();
+                    }
+                },
                 "columns": [ {
                     "dataField": "businessUnit",
                     "caption":   "Business Unit"

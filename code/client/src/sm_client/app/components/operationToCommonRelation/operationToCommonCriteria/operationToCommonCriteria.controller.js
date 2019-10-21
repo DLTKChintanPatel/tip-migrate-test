@@ -182,6 +182,12 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                     e.cellElement.append(self.$compile(`<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
                 }
             }
+            if ($links) {
+                $links.filter(".dx-link-cancel").on("click", function(args) {
+                    console.log("cancel_clicked");
+                    self.relationDataEdited = false;
+                });
+            }
         };
         gridConfig.onRowInserting = ( e ) => {
             $log.info( 'onRowInserting', e );
