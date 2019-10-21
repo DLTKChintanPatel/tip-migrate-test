@@ -90,5 +90,8 @@
         <property name="useEmailForTaskCompleted" type="string">
             <column name="USE_EMAIL_FOR_TASK_COMPLETED" length="1"/>
         </property>
+        <property name="lockPnRevFldGen" type="string">
+            <column length="1" name="LOCK_PN_REV_FLD_GEN" not-null="true" />
+        </property>
     </class>
 </hibernate-mapping>

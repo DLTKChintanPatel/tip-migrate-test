@@ -1,4 +1,4 @@
-// LINT_TAG BDFD9E483AE34F6353CD8C3D682B4F3CCEF0F68BF73D047A79B15291C5AA45BD
+// LINT_TAG F1AAC215E3E233C3522108F0DA085096F486A236D38DFFE9E0045B604C2A2B8A
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -380,6 +380,7 @@ public class NcTypeExtDTO {
     private String validateOnSubassyAppliesTo;
     // ext only fields
     private String lockCommodity;
+    private String lockPnRevFldGen;
     private String commodityValidate;
     private String endusePartModelValidate;
     private String lockPartFam;
@@ -3494,6 +3495,14 @@ public class NcTypeExtDTO {
 
     public void setUseEmailForNc(String useEmailForNc) {
         this.useEmailForNc = useEmailForNc;
+    }
+
+    public String getLockPnRevFldGen() {
+        return lockPnRevFldGen;
+    }
+
+    public void setLockPnRevFldGen(String lockPnRevFldGen) {
+        this.lockPnRevFldGen = lockPnRevFldGen;
     }
 
 }
