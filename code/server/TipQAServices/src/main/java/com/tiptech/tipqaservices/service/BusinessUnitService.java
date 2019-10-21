@@ -406,12 +406,14 @@ public class BusinessUnitService {
             BusinessUnitDTO buDTO = new BusinessUnitDTO();
             PropertyHelper.copyProperties(buFromDb, buDTO);
             buDTO.setReportHeaderImageFromBlob(buFromDb.getReportHeaderImage());
+            buFromDb.setReportHeaderImage(null);
             if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit())){
                 buDTO.setParentId("0");
             } else{
                 buDTO.setParentId(buDTO.getParentBu());
             }
             response.setBusinessUnitResponseObj(buDTO);
+            response.setBusinessUnitObj(buFromDb);
         }
         return response;        
     }

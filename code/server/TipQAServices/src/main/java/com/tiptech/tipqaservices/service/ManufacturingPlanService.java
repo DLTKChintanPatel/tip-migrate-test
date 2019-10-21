@@ -1,4 +1,4 @@
-// LINT_TAG 30EB37FF1C62CE3A5C86772EA718BC83D78C302459BD02057191DCCE725C4345
+// LINT_TAG 4796A67D88AB184B89E8F0ACF1D993F2BE3A3D3B5AF57A7AE3B6EE2167A4FFFF
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1201,6 +1201,8 @@ public class ManufacturingPlanService {
                     workOrder.setRouteType(priorPlanRouteCode.getRouteType());
                     workOrder.setWhoModifiedRouting(priorPlanRouteCode.getWhoModified());
                     workOrder.setDateModifiedRouting(priorPlanRouteCode.getDateModified());
+                    workOrder.setPlanNumber(priorPlan.getPlanNumber());
+                    workOrder.setPlanRevision(priorPlan.getPlanRevision());
                     
                     objectsToSaveOrUpdate.add(workOrder);
                     
