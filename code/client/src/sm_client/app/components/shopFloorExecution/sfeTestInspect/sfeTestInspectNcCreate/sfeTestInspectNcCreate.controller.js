@@ -282,7 +282,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecordParams.isNcCreating = true;
         this.ncRecordParams.createFromSFE = true;
         if (this.isNcCreating) {
-            this.ncRecordParams.isSerialized = true;
+            this.ncRecordParams.isSerialized = this.isSerialized;
             this.ncRecordParams.isLotControlled = false;
         }
         this.ncRecordParams.serialMaster = [];
