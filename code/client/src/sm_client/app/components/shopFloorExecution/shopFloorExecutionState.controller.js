@@ -1,8 +1,8 @@
-// LINT_TAG 15DC865E3CF0A0D4C49C4379469F60130B9034126E5FBF2AB12BF0EF20904153
+// LINT_TAG DAAFDAF5FE5038BD264AC28C90A0A0299CBE659D0261B6033EB30AC6791891BB
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from './shopFloorExecution.controller';
-
+import { getGridInstance } from '../grid/grid.controller';
 //This controller is used by the shopFloorExecution directive.  It just passes the name to shopFloorExecutionController
 //Place any required functionality for shopFloorExecution state in shopFloorExecutionController, not here.
 class ShopFloorExecutionStateController extends ShopFloorExecutionController {
@@ -15,6 +15,14 @@ class ShopFloorExecutionStateController extends ShopFloorExecutionController {
     }
     activate() {
         super.activate();
+    }
+
+    refreshLeftPane() {
+        //Trying to solved crushed grid issue in left pane
+        var dataGrid = getGridInstance(this.sfeOperationQuickGridContainer);
+        if (dataGrid) {
+            dataGrid.refresh();
+        }
     }
 }
 
