@@ -84,6 +84,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
+                                    ng-attr-title="{{vm.vari[0].PART_STANDARD_COST}}">{{vm.vari[0].PART_STANDARD_COST}}</label>
+                                <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.partStandardCost">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
                                 <input type="text" class="form-control" list="locationMRUList"
                                     ng-model="vm.record.caLocation" capitalize="true" name="none"
@@ -147,6 +154,13 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel"
+                                    ng-attr-title="{{vm.vari[0].SUPPLIER_PART_NUMBER}}">{{vm.vari[0].SUPPLIER_PART_NUMBER}}</label>
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.supplierPartNumber">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-12">
+                                <label class="wrap-lablel"
                                     ng-attr-title="{{vm.vari[0].FACTORY_CODE}}">{{vm.vari[0].FACTORY_CODE}}</label>
                                 <input type="text" class="form-control" list="factoryCodeMRUList"
                                     ng-model="vm.record.caFactoryCode" capitalize="true" name="none"
@@ -186,11 +200,11 @@
                         <div class="row">
                             <div class="col-md-6">
                                 <input type="radio" ng-model="vm.record.reportOptionResponse" value="T" />
-                                <label>{{vm.vari[0].ALL_RESPONSE}}</label>
+                                <label>{{vm.vari[0].ALL_RESPONSES}}</label>
                             </div>
                             <div class="col-md-6">
                                 <input type="radio" ng-model="vm.record.reportOptionResponse" value="F" />
-                                <label>{{vm.vari[0].LATE_RESPONSE}}</label>
+                                <label>{{vm.vari[0].LATE_RESPONSES}}</label>
                             </div>
                         </div>
                     </fieldset>
