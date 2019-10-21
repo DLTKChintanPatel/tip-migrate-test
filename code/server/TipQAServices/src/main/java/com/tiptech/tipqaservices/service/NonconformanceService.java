@@ -1,4 +1,4 @@
-// LINT_TAG 7E0F0B65B69B84542713F834EEED77CA18BE49E2ED6AFF0E0981BE44243A2238
+// LINT_TAG CEBF47DDEFC4379AC66801AE8A72D9A18F759C8932C92E763B190957B039212A
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2671,7 +2671,10 @@ public class NonconformanceService {
             }
             List<Long> allNcsList = new ArrayList<>(allNcsSet);
 
-            List<Nonconform> ncRecordObjects = nonconformanceDAO.getNonconformList(allNcsList, ncRecord.getBusinessUnit());
+            List<Nonconform> ncRecordObjects = new ArrayList<>();
+            if(!allNcsSet.isEmpty()) {
+                ncRecordObjects = nonconformanceDAO.getNonconformList(allNcsList, ncRecord.getBusinessUnit());
+            }
             for(Iterator<Nonconform> iterator = ncRecordObjects.iterator(); iterator.hasNext(); ){            
                 Nonconform nc = iterator.next();
                 if(isNullorEmpty(nc.getOperationCode()) || 
