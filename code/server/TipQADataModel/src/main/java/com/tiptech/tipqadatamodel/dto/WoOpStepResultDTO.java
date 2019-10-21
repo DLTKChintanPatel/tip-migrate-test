@@ -1,4 +1,4 @@
-// LINT_TAG E6A9809334FCE21CBFF140F25234002E8D733E86C11B8116B7ACF24DC77005F5
+// LINT_TAG 53EA49FCD66A63E2D427DE59FC60C97C81F7BA74B524787D6A5BFBBC6B7D9744
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,8 +69,8 @@ public class WoOpStepResultDTO {
     private String preventIfPriorIncomplete;
     //GOperationHist
     private String operationDesc;
-    private Long planNumber;
-    private Long planRevision;
+    private long planNumber;
+    private long planRevision;
     
     public WoOpStepResultDTO () {
         super();
@@ -118,8 +118,8 @@ public class WoOpStepResultDTO {
         this.qtyMfg = ( element[37] != null ) ? (BigDecimal) element[37] : BigDecimal.ZERO;
         this.GWorkOrderOperStepsPk = ( element[38] != null ) ? ( (BigDecimal) element[38] ).longValue() : 0;
         this.opcodeRevision = ( element[39] != null ) ? ( (BigDecimal) element[39] ).longValue() : 0;
-        this.planNumber = element[40] == null ? 0L : ((Number) element[40]).longValue();
-        this.planRevision = element[41] == null ? 0L : ((Number) element[41]).longValue();
+        this.planNumber = element[40] == null ? 0L : ((BigDecimal) element[40]).longValue();
+        this.planRevision = element[41] == null ? 0L : ((BigDecimal) element[41]).longValue();
         this.operationDesc = (String) element[42];
         this.preventIfPriorIncomplete = ((element[43] != null) ? ((String)element[43]) : "F");
     }
@@ -460,21 +460,19 @@ public class WoOpStepResultDTO {
         this.preventIfPriorIncomplete = preventIfPriorIncomplete;
     }
 
-    public Long getPlanNumber() {
-        return (planNumber != null ? planNumber : 0L);
+    public long getPlanNumber() {
+        return planNumber;
     }
 
-    public void setPlanNumber(Long planNumber) {
-        this.planNumber = (planNumber != null ? planNumber : 0L);
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
     }
 
-    public Long getPlanRevision() {
-        return (planRevision != null ? planRevision : 0L);
+    public long getPlanRevision() {
+        return planRevision;
     }
 
-    public void setPlanRevision(Long planRevision) {
-        this.planRevision = (planRevision != null ? planRevision : 0L);
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
     }
-
-      
 }
