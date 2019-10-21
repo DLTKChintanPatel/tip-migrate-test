@@ -1,4 +1,4 @@
-// LINT_TAG CEBF47DDEFC4379AC66801AE8A72D9A18F759C8932C92E763B190957B039212A
+// LINT_TAG A84F0F21C7C5322E14B9881DA0FA6619CA7637015BE5FE532F76141A2CD409B5
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2584,9 +2584,8 @@ public class NonconformanceService {
         Long ncrQtyToUpdate = 0L;
         if(isCreating && !isUpdating) {
             Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRecord);
-            if(serialWithOpenNc > 0) {
-                ncrQtyToUpdate = ncRecord.getNcQtyNc().longValue() - serialWithOpenNc;
-            }
+            Long serialWithoutOpenNc = serials.size() - serialWithOpenNc;
+            ncrQtyToUpdate = ncrQtyToUpdate + serialWithoutOpenNc;
         }
         
         //Handle Adding on NC update
@@ -2689,7 +2688,7 @@ public class NonconformanceService {
             if(!ncRecordObjects.isEmpty()) {
                 Map<Long, Boolean> openNcByNcsn = new HashMap<>();
                 for(int i =0; i < ncRecordObjects.size(); i++) {
-                    boolean isOpenNc = !ncRecordObjects.get(i).getNcStatus().equals("CLS") || !ncRecordObjects.get(i).getNcStatus().equals("VD"); 
+                    boolean isOpenNc = !ncRecordObjects.get(i).getNcStatus().equals("CLS") && !ncRecordObjects.get(i).getNcStatus().equals("VD"); 
                     if(openNcByNcsn.get(ncRecordObjects.get(i).getNcsn()) == null) {
                         openNcByNcsn.put(ncRecordObjects.get(i).getNcsn(), isOpenNc);
                     }
@@ -2702,7 +2701,7 @@ public class NonconformanceService {
                     }
                     boolean hasOpenNc = false;
                     for (int i =0; i < entry.getValue().size(); i++) {
-                        if(openNcByNcsn.get(entry.getValue().get(i))) {
+                        if(openNcByNcsn.get(entry.getValue().get(i)) != null && openNcByNcsn.get(entry.getValue().get(i))) {
                             hasOpenNc = true;
                             break;
                         }
