@@ -1,4 +1,4 @@
-// LINT_TAG 4E31F44EC93BF2CE7F8C30DD6403EFAC3B5A2D7B52E4ED1975BFD483AFD3674
+// LINT_TAG 975A842D9038A49349FF8FFCCAD4E35F0920A1A227DF4FADFEDF5130942029EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,6 +80,8 @@ public class WorkOrderOperationsResponseDTO {
     private String preventIfPriorIncomplete;
     private String reqToolUsage;
     private Long minToolsRequired;
+    private long planNumber;
+    private long planRevision;
     
     public WorkOrderOperationsResponseDTO () {
 
@@ -126,18 +128,20 @@ public class WorkOrderOperationsResponseDTO {
         this.qtyMfg = ( element[37] != null ) ? (BigDecimal) element[37] : BigDecimal.ZERO;
         this.GWorkOrderOperStepsPk = ( element[38] != null ) ? ( (BigDecimal) element[38] ).longValue() : 0;
         this.opcodeRevision = ( element[39] != null ) ? ( (BigDecimal) element[39] ).longValue() : 0;
-        this.operationDesc = (String) element[40];
-        this.workOrderQty = (element[41] != null) ? new BigDecimal(((Number)element[41]).toString()) : BigDecimal.ZERO;
-        this.ipCompletedQty = ( element[42] != null ) ? (BigDecimal) element[42] : BigDecimal.ZERO;
-        this.prevFailedCount = ( element[43] != null ) ? new BigDecimal( ( (Number) element[43] ).toString() ) : BigDecimal.ZERO;
-        this.openNcCount = ( element[44] != null ) ? new BigDecimal( ( (Number) element[44] ).toString() ) : BigDecimal.ZERO;
-        this.closedNcCount = ( element[45] != null ) ? new BigDecimal( ( (Number) element[45] ).toString() ) : BigDecimal.ZERO;
-        this.openFailchainNcCount = ( element[46] != null ) ? new BigDecimal( ( (Number) element[46] ).toString() ) : BigDecimal.ZERO;
-        this.reqSfeWitness = ( element[47] == null ) ? "N" : (String) element[47];
-        this.GOperationPk = ( element[48] != null ) ? ( (BigDecimal) element[48] ).longValue() : 0;
-        this.preventIfPriorIncomplete = ((element[49] != null) ? ((String)element[49]) : "F");
-        this.reqToolUsage = ((element[50] != null) ? ((String)element[50]) : "F");
-        this.minToolsRequired = ( element[51] != null ) ? ( (BigDecimal) element[51] ).longValue() : 0;
+        this.planNumber = element[40] == null ? 0L : ((BigDecimal) element[40]).longValue();
+        this.planRevision = element[41] == null ? 0L : ((BigDecimal) element[41]).longValue();
+        this.operationDesc = (String) element[42];
+        this.workOrderQty = (element[43] != null) ? new BigDecimal(((Number)element[43]).toString()) : BigDecimal.ZERO;
+        this.ipCompletedQty = ( element[44] != null ) ? (BigDecimal) element[44] : BigDecimal.ZERO;
+        this.prevFailedCount = ( element[45] != null ) ? new BigDecimal( ( (Number) element[45] ).toString() ) : BigDecimal.ZERO;
+        this.openNcCount = ( element[46] != null ) ? new BigDecimal( ( (Number) element[46] ).toString() ) : BigDecimal.ZERO;
+        this.closedNcCount = ( element[47] != null ) ? new BigDecimal( ( (Number) element[47] ).toString() ) : BigDecimal.ZERO;
+        this.openFailchainNcCount = ( element[48] != null ) ? new BigDecimal( ( (Number) element[48] ).toString() ) : BigDecimal.ZERO;
+        this.reqSfeWitness = ( element[49] == null ) ? "N" : (String) element[49];
+        this.GOperationPk = ( element[50] != null ) ? ( (BigDecimal) element[50] ).longValue() : 0;
+        this.preventIfPriorIncomplete = ((element[51] != null) ? ((String)element[51]) : "F");
+        this.reqToolUsage = ((element[52] != null) ? ((String)element[52]) : "F");
+        this.minToolsRequired = ( element[53] != null ) ? ( (BigDecimal) element[53] ).longValue() : 0;
     }
 
     public long getGWorkOrderOperStepsPk () {
@@ -586,6 +590,22 @@ public class WorkOrderOperationsResponseDTO {
 
     public void setMinToolsRequired(Long minToolsRequired) {
         this.minToolsRequired = minToolsRequired;
+    }
+
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
     }
 
 }

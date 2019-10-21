@@ -1,4 +1,4 @@
-// LINT_TAG A166DB9ECEF90A50E060FA638760798AB6691237118779491A068A1C734C8188
+// LINT_TAG 31B4E19B961BE69EECB755E2E0C548D8EB4EF254E224C71400AF1827039FE5C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -230,6 +230,8 @@ public class WorkOrderService {
     public WorkOrderOperationsListResponseDTO getWorkOrderOperationsList(WorkOrderOperationRequestDTO request) throws Exception {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        // Update route revision
+        request.setRouteRev(workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit()).getRouteRev().longValue());
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList);
         // for each response
         Map<String, NcTypeExtDTO> tmap = new HashMap<>();
@@ -549,10 +551,10 @@ public class WorkOrderService {
                             } else if ( ! "T".equals(planWithMaxRevision.getPriorPlanOnHold())) {
                                 Boolean foundPlan = false;
                                 for (WorkOrderManufacturingDTO record : woManufacturingList) {
-                                    if (record.getPlanRevision() > 1 && "APPROVED".equals(record.getPlanApprovalStatus())) {
-                                        // workOrderNew.setPlanNumber(planWithMaxRevision.getPlanNumber());
-                                        // workOrderNew.setPlanRevision(planWithMaxRevision.getPlanRevision());
-                                        // workOrderNew.setAlternate(planWithMaxRevision.getAlternate());
+                                    if (record.getPlanRevision() >= 1 && "APPROVED".equals(record.getPlanApprovalStatus())) {
+                                        workOrderNew.setPlanNumber(record.getPlanNumber());
+                                        workOrderNew.setPlanRevision(record.getPlanRevision());
+                                        workOrderNew.setAlternate(record.getAlternate());
 
                                         response.setWorkOrderManufacturingPlan(record);
                                         IntegrateRoutingWithWo(workOrderNew, record.getPlanNumber(), record.getPlanRevision(), record.getAlternate());
@@ -591,7 +593,7 @@ public class WorkOrderService {
                         userInfo.getLoginId(),
                         workOrderNew.getBusinessUnit());
 
-                List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelation(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
+                List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
                 response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
             }
         } else {
@@ -647,7 +649,7 @@ public class WorkOrderService {
                 }
             }
 
-            List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
+            List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
             response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
         }
     }
@@ -684,7 +686,7 @@ public class WorkOrderService {
             opStepReqDTO.setRouteNumber(workOrder.getTemplateRouteNumberUsed());
             opStepReqDTO.setPlanNumber(workOrder.getPlanNumber());
             opStepReqDTO.setPlanRevision(workOrder.getPlanRevision());
-            RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO);
+            RoutingStepRelationResponseDTO opStepResponseDTO = routingCodeService.getRoutingStepRelation(opStepReqDTO, true);
             for(GRouteOperationSteps opSp : opStepResponseDTO.getOperationSteps()) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
@@ -713,11 +715,11 @@ public class WorkOrderService {
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
             }
         } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
-            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWoOpStepRel(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
+            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
             for(WoOpStepResultDTO opSp : woOpStepRelList) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
-                BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
                 BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
+                BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setOperationStatus("W");
                 if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
                     gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
@@ -844,7 +846,7 @@ public class WorkOrderService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if(!isNull(workOrderObj)) {
-            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelation(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
         }
         response.setWoOpStepList(getWoOpStepRelText(WoOpStepRelList));
 
@@ -926,7 +928,7 @@ public class WorkOrderService {
             parameters.put("stepIncludeMsg", isAllStepInclude ? "" : "Not all Operation Steps are Included in this Report");
             parameters.put("partCriticalityCode", workORder.getPartCriticalityCode());
 
-            if (request.isPrintOneReportForEachSerial()) {
+            if (request.isPrintOneReportForEachSerial() && serialNums != null && !serialNums.isEmpty()) {
                 for (String serialNum : serialNums) {
                     List<String> singleSerialList = Arrays.asList(serialNum);
                     parameters.put("serialNums", singleSerialList);

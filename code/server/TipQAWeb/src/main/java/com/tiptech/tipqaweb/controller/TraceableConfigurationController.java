@@ -819,6 +819,7 @@ public class TraceableConfigurationController {
                 response = traceableConfigurationListService.updateTraceableBOM(request);
             }
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             response = new TcBOMResponseDTO();
             response.setMessage(e.getMessage());
