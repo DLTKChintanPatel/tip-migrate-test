@@ -2884,6 +2884,10 @@ class DataService {
         return this.doPut('nc/saveClosure', params);
     }
 
+    getNcClsLetter(params) {
+        return this.doPut('nc/getClsLetter', params);
+    }
+
     unlockNc(params, cleanup) {
         if (cleanup) {
             return this.doSyncPut('Nonconformances/Unlock', params);
