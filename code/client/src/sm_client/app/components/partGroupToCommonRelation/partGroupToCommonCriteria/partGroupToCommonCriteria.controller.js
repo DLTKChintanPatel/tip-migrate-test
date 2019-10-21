@@ -1,4 +1,4 @@
-// LINT_TAG FA1A043C9750064B6DBBAF2893CE949F4E255D9840F1A0C36CA4106521792663
+// LINT_TAG 8FC3668E7F6FD62D4D2B54846775C064F9D8D9A2D44D4E6F7CF1F078D6E3A421
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -50,7 +50,7 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
         $scope.$on( '$stateChangeStart', function ( event ) {
             if ( self1.relationDataEdited ) {
                 event.preventDefault();
-                self1.$scope.$emit("SET_WARNING_MESS",self1.vari[0].SAVE_DATA_WARNING);
+                self1.$scope.$emit("SET_WARNING_MESS", self1.vari[0].SAVE_DATA_WARNING);
                 angular.element('#warningMess').modal('show');
             }
             // transitionTo() promise will be rejected with

@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 
 class RiMaintenanceController extends ComponentController {
     constructor(name, riMaintenanceService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -174,7 +175,22 @@ class RiMaintenanceController extends ComponentController {
     }
 
     doCreateRecord() {
-        this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin });
+        if (this.createInspOrigin != 'S') {
+            this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin });
+        } else {
+            this.findFormLoaded.tipsourcecreate = true;
+            this.timeout(() => {
+                openSourceCreateModal(this);
+            }, 0);
+        }
+    }
+
+    siCreateCallback (data) {
+        this.findFormLoaded.tipsourcecreate = false;
+        this.domain.currentSelectedRI = { "risn": data.risn };
+        this.initializeRiRecord().then(() => {
+            this.$state.go('app.rimaintenance.rimaintenanceidentification', {});
+        });
     }
 
     fillArray(src, dest) {
@@ -310,14 +326,18 @@ class RiMaintenanceController extends ComponentController {
         let params = {};
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
-        this.riMaintenanceService.getRIIdent(params).then(data => {
-            $log.info("getRIIdent results: ", data);
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#warningMessRiIdent').modal('show');
-            } else {
-                this.initializeRiRecordWithData(data);
-            }
+        return this.$q((resolve, reject) => {
+            this.riMaintenanceService.getRIIdent(params).then(data => {
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessRiIdent').modal('show');
+                    reject([]);
+                } else {
+                    this.initializeRiRecordWithData(data);
+                    resolve([]);
+                }
+            });
         });
     }
 
