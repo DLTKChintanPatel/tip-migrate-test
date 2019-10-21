@@ -1,4 +1,4 @@
-// LINT_TAG A99BBFC48FB13F04EC97A889D26917E0430ACFC0A3628CC059616B08468534FF
+// LINT_TAG F713D6205AFBA5E54CA930E07DFCFEAD4B20F5BB32D9AE689FA151A85309B6C5
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -380,6 +380,7 @@ public class NcTypeHistDTO {
     private String validateOnSubassyAppliesTo;
     // from ext
     private String lockCommodity;
+    private String lockPnRevFldGen;
     private String commodityValidate;
     private String endusePartModelValidate;
     private String lockPartFam;
@@ -3492,6 +3493,14 @@ public class NcTypeHistDTO {
 
     public void setNotiTempltReassigned(String notiTempltReassigned) {
         this.notiTempltReassigned = notiTempltReassigned;
+    }
+
+    public String getLockPnRevFldGen() {
+        return lockPnRevFldGen;
+    }
+
+    public void setLockPnRevFldGen(String lockPnRevFldGen) {
+        this.lockPnRevFldGen = lockPnRevFldGen;
     }
     
 }

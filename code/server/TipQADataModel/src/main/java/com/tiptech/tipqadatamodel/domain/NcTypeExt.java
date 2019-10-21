@@ -1,4 +1,4 @@
-// LINT_TAG DA5AFB132DFB4309E026F776FEF08821A4F8CB85289F73F38AC404EDCEA880AD
+// LINT_TAG 8D4E1838E707A79964112B6FC8CE49F471C7828CF236D55920CEB1D686E94902
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -35,12 +35,14 @@ public class NcTypeExt {
     private String useEmailForApproved;
     private String useEmailForTaskCompleted;
     private String notiTempltReassigned;
-
+    private String lockPnRevFldGen;
+            
     @JsonIgnore
     private NcType ncType;
 
     public NcTypeExt() {
         this.lockCommodity = "F";
+        this.lockPnRevFldGen = "F";
         this.commodityValidate = "O";
         this.endusePartModelValidate = "O";
         this.lockPartFam = "F";
@@ -276,6 +278,14 @@ public class NcTypeExt {
 
     public void setNotiTempltReassigned(String notiTempltReassigned) {
         this.notiTempltReassigned = notiTempltReassigned;
+    }
+
+    public String getLockPnRevFldGen() {
+        return lockPnRevFldGen;
+    }
+
+    public void setLockPnRevFlgGen(String lockPnRevFldGen) {
+        this.lockPnRevFldGen = lockPnRevFldGen;
     }
 
 }
