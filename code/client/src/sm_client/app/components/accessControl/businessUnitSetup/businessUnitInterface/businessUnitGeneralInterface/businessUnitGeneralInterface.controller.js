@@ -147,8 +147,9 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             params.dateRevised = new Date();
             params.businessUnit = this.userData.businessUnit;
             if (params.mrpType == 'TIPQA') {
-                params.dbConnUrl = "";
-                params.interfaceDbType = "";
+                params.dbConnUrl = "N/A";
+                params.interfaceDbType = "N/A";
+                params.mrpVersion = "N/A";
             }
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
