@@ -1,4 +1,4 @@
-// LINT_TAG 7D8046D1DCC66DCD648D3580CA3646C378D9DD6C0C67CE39A800E41B700CC908
+// LINT_TAG D6B248639D93B6C4B89BA57EE87875D7D5BD68C849616893BA3E82D235C97A94
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -559,6 +559,8 @@ class WOOpStepRelController extends MasterDataController {
                             // e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
                             e.row.data.businessUnit = self.operationCodes[i].businessUnit;
                             e.row.data.launchExternalType = self.operationCodes[i].launchExternalType;
+                            e.row.data.planNumber = self.operationCodes[i].planNumber;
+                            e.row.data.planRevision = self.operationCodes[i].planRevision;
                         }
                     }
 
