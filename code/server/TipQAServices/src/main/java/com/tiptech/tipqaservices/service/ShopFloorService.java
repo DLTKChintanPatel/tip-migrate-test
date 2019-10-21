@@ -1,4 +1,4 @@
-// LINT_TAG 102CA431E4BF72EDFE9E90F6133015C81AFACEA3B4547375E251B34391CFFAE1
+// LINT_TAG A65C55A8C23C4606CD030CF512B8B0E05F5350AF93FC5920B0D79AB62AEE6AEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2824,7 +2824,7 @@ public class ShopFloorService {
         boolean isPriorOperationIncomplete = true;
         Set<String> compPriorSerial = new HashSet<>();
         if(!isNull(workOrderObj)) {
-            woOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
             List<SnTransCurrAudit> getSnTransCurrHistory = shopFloorDAO.getSnTransCurrHistory(req.getBusinessUnit(), req.getSerialNumbers(), req.getWorkOrder());
             for (int i =0; i< woOpStepRelList.size(); i++) {
                 //We only care about previous operations
@@ -3154,7 +3154,7 @@ public class ShopFloorService {
             workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
             saveObjectList.add(workOrder);
             
-            List<WoOpStepResultDTO> woStepList = workOrderDAO.getWoOpStepRel(workOrder.getWorkOrder(), request.getBusinessUnit(), buList, workOrder.getRouteRev());
+            List<WoOpStepResultDTO> woStepList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrder(), request.getBusinessUnit(), buList, workOrder.getRouteRev());
             for (GRouteOperationSteps routeStep : routeStepList) {
                 WoOpStepResultDTO woStep = isRouteStepInWorkOrderStepList(routeStep, woStepList);
                 if (woStep == null) {

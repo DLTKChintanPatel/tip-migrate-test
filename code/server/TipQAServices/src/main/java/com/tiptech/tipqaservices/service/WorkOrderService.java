@@ -1,4 +1,4 @@
-// LINT_TAG 99BF28DBFB8ACB46928F08AF4C8839906EED5E930C6D40E8F5DB0098B2D52EE1
+// LINT_TAG 9F8D8755F2253F618F29FB9F4D8815FE1423995FC1738C5B554D8220148BED88
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -593,7 +593,7 @@ public class WorkOrderService {
                         userInfo.getLoginId(),
                         workOrderNew.getBusinessUnit());
 
-                List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelation(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
+                List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
                 response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
             }
         } else {
@@ -649,7 +649,7 @@ public class WorkOrderService {
                 }
             }
 
-            List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWoOpStepRel(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
+            List<WoOpStepResultDTO> WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(request.getWorkOrderRecord().getWorkOrder(), request.getBusinessUnit(), businessUnits, workOrderNew.getRouteRev());
             response.setWoOperationStepsList(getWoOpStepRelText(WoOpStepRelList));
         }
     }
@@ -715,11 +715,11 @@ public class WorkOrderService {
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
             }
         } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
-            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWoOpStepRel(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
+            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
             for(WoOpStepResultDTO opSp : woOpStepRelList) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
-                BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
                 BeanUtils.copyProperties(workOrder, gWorkOrderOperationSteps);
+                BeanUtils.copyProperties(opSp, gWorkOrderOperationSteps);
                 gWorkOrderOperationSteps.setOperationStatus("W");
                 if(gWorkOrderOperationSteps.getQtyAccepted() == null) {
                     gWorkOrderOperationSteps.setQtyAccepted(BigDecimal.ZERO);
@@ -846,7 +846,7 @@ public class WorkOrderService {
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         GWorkOrders workOrderObj = workOrderDAO.getGWorkOrder(req.getWorkOrder(), businessUnitList);
         if(!isNull(workOrderObj)) {
-            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelation(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            WoOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
         }
         response.setWoOpStepList(getWoOpStepRelText(WoOpStepRelList));
 

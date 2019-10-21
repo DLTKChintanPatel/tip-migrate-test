@@ -1,4 +1,4 @@
-// LINT_TAG F29D7351FD1FB22A4AB9AE5DD321C9FD1804FDE6477DF27B4927B5C7372A3A29
+// LINT_TAG E6A9809334FCE21CBFF140F25234002E8D733E86C11B8116B7ACF24DC77005F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,8 @@ public class WoOpStepResultDTO {
     private String preventIfPriorIncomplete;
     //GOperationHist
     private String operationDesc;
+    private Long planNumber;
+    private Long planRevision;
     
     public WoOpStepResultDTO () {
         super();
@@ -116,8 +118,10 @@ public class WoOpStepResultDTO {
         this.qtyMfg = ( element[37] != null ) ? (BigDecimal) element[37] : BigDecimal.ZERO;
         this.GWorkOrderOperStepsPk = ( element[38] != null ) ? ( (BigDecimal) element[38] ).longValue() : 0;
         this.opcodeRevision = ( element[39] != null ) ? ( (BigDecimal) element[39] ).longValue() : 0;
-        this.operationDesc = (String) element[40];
-        this.preventIfPriorIncomplete = ((element[41] != null) ? ((String)element[41]) : "F");
+        this.planNumber = element[40] == null ? 0L : ((Number) element[40]).longValue();
+        this.planRevision = element[41] == null ? 0L : ((Number) element[41]).longValue();
+        this.operationDesc = (String) element[42];
+        this.preventIfPriorIncomplete = ((element[43] != null) ? ((String)element[43]) : "F");
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -454,6 +458,22 @@ public class WoOpStepResultDTO {
 
     public void setPreventIfPriorIncomplete(String preventIfPriorIncomplete) {
         this.preventIfPriorIncomplete = preventIfPriorIncomplete;
+    }
+
+    public Long getPlanNumber() {
+        return (planNumber != null ? planNumber : 0L);
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = (planNumber != null ? planNumber : 0L);
+    }
+
+    public Long getPlanRevision() {
+        return (planRevision != null ? planRevision : 0L);
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
       

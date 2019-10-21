@@ -1,4 +1,4 @@
-// LINT_TAG 6F4AFDB821349929575227706CA078E03DDC47BC1A1700791D02E9273364C5F8
+// LINT_TAG B05DD61B7266AF47C6D5AA25ADF511244F09AC1E8327A1D5AB0DAE8430414408
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2083,7 +2083,7 @@ public class InterfaceToTipQaDAO {
                 workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
             }
         } else if(!StringHelper.isNullorEmpty(workOrder.getWoRoutingTemplate())) {
-            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWoOpStepRel(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
+            List<WoOpStepResultDTO> woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWoRoutingTemplate(), workOrder.getBusinessUnit(), businessUnits, workOrder.getWoRoutingTemplateRev());
             for(WoOpStepResultDTO opSp : woOpStepRelList) {
                 GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                 copyProperties(opSp, gWorkOrderOperationSteps);
