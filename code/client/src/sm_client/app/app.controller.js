@@ -552,7 +552,7 @@ class AppController extends ComponentController {
                             resultData[i].defaultBU = "Yes";
                             if (resultData[i].businessUnit == currentBU) {
                                 let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
-                                gridInstance.selectRows([ resultData[i].businessUnit ], false);
+                                gridInstance.selectRows( resultData[i].businessUnit, false);
                             }
                             break;
                         } else {
@@ -562,7 +562,7 @@ class AppController extends ComponentController {
                                 }
                                 if (resultData[i].businessUnit == currentBU) {
                                     let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
-                                    gridInstance.selectRows([ resultData[i].businessUnit ], false);
+                                    gridInstance.selectRows( resultData[i].businessUnit, false);
                                 }
                             }
                         }
