@@ -1,4 +1,4 @@
-// LINT_TAG AC27E0A6B98AF2AC39F66F5E6405CE179A1F3A063F619336D795CC5D137A5A3B
+// LINT_TAG C25EA6F3D99136AC086A12CAA6AA5EAEFB6F5025B302F2D6BFA06B2F8D9294F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1838,6 +1838,16 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add( Restrictions.eq( "planNumber", planNumber) );
         cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
         List<SnSpecInstructionsExt> response = cr.list();
+        return response;
+    }
+    
+    public List<SnSpecInstructionsExt> getSpecInstructionExtByInstSnAndPlan(long planNumber, long planRevision, List<Long> specInstSnList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.IN, "specInstSn", specInstSnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<SnSpecInstructionsExt> response = queryList(SnSpecInstructionsExt.class, conditions);
         return response;
     }
     
