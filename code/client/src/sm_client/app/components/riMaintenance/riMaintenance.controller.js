@@ -1,7 +1,8 @@
-// LINT_TAG 930F6AF92F22A1ABA330BE13B768C02A911497448A134C14D628BC87A2D6A820
+// LINT_TAG 22288859D5F60EB29A3E620852050E419EEF66E4C35468313D76153633E53EB7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 
 class RiMaintenanceController extends ComponentController {
     constructor(name, riMaintenanceService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -174,7 +175,22 @@ class RiMaintenanceController extends ComponentController {
     }
 
     doCreateRecord() {
-        this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin });
+        if (this.createInspOrigin != 'S') {
+            this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin });
+        } else {
+            this.findFormLoaded.tipsourcecreate = true;
+            this.timeout(() => {
+                openSourceCreateModal(this);
+            }, 0);
+        }
+    }
+
+    siCreateCallback (data) {
+        this.findFormLoaded.tipsourcecreate = false;
+        this.domain.currentSelectedRI = { "risn": data.risn };
+        this.initializeRiRecord().then(() => {
+            this.$state.go('app.rimaintenance.rimaintenanceidentification', {});
+        });
     }
 
     fillArray(src, dest) {
@@ -310,14 +326,18 @@ class RiMaintenanceController extends ComponentController {
         let params = {};
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
-        this.riMaintenanceService.getRIIdent(params).then(data => {
-            $log.info("getRIIdent results: ", data);
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#warningMessRiIdent').modal('show');
-            } else {
-                this.initializeRiRecordWithData(data);
-            }
+        return this.$q((resolve, reject) => {
+            this.riMaintenanceService.getRIIdent(params).then(data => {
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessRiIdent').modal('show');
+                    reject([]);
+                } else {
+                    this.initializeRiRecordWithData(data);
+                    resolve([]);
+                }
+            });
         });
     }
 
