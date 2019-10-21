@@ -1,4 +1,4 @@
-// LINT_TAG 5995E26D430196A45C9B0082651BF48B7AA5860F9C939CB416A0DF6529C829B6
+// LINT_TAG A7320A8333BAB99039A9C6BE9C0FF9471C5F0DB2E45D8F96724C322823D1AF40
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4711,6 +4711,11 @@ class DataService {
     deleteRoutingData(params) {
         return this.doPut('deleteRoutingData', params);
     }
+
+    getAllRoutingOpCodes(params) {
+        return this.doPut('getAllRoutingOpCodes', params);
+    }
+
     getRoutingOpCodes(params) {
         return this.doPut('getRoutingOpCodes', params);
     }
