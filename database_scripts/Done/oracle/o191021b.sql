@@ -1,18 +1,19 @@
 /*
    Quality Database Modification SQL Script
    Copyright (C) TIP Technologies, Inc. 1989-2019
-    mods by: Niraj
+    mods by: Enosis
        date: 10/21/2019
-    versions: WEB
-      issue: Adding new field for Part Revision lock parameter
+   versions: WEB
+      issue: 
        desc: 
+ New Fields: PLAN_NUMBER, PLAN_REVISION for G_WORK_ORDER_OPERATION_STEPS table
 */
 
 DECLARE 
   filename varchar(10);
   res NUMBER;
 BEGIN
-  filename := 'm191021c';
+  filename := 'o191012b';
   res := update_begin_step(filename, '10.0.0.06');
   if res = 1 then
     Begin
@@ -26,13 +27,10 @@ BEGIN
 	  --			Put all SQL statements here
 	  -- ----------------------------------------------------------------------
 	  Execute Immediate
-	  'alter table NC_TYPE_EXT_HIST add LOCK_PN_REV_FLD_GEN varchar2(1 char)';
+	  'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_NUMBER number(10,0) default ''0'' not null';
 	  
 	  Execute Immediate
-	  'update NC_TYPE_EXT_HIST set LOCK_PN_REV_FLD_GEN = ''F''';
-	  
-	  Execute Immediate
-	  'alter table NC_TYPE_EXT_HIST modify LOCK_PN_REV_FLD_GEN varchar2(1 char) NOT NULL';
+	  'alter table G_WORK_ORDER_OPERATION_STEPS add PLAN_REVISION number(10,0) default ''0'' not null';
 	  
 	  -- ----------------------------------------------------------------------
 	  -- This EXECUTE MUST be here to prevent this batch from running again
