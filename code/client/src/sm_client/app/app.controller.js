@@ -1,4 +1,4 @@
-// LINT_TAG 48246C573573606D67D6CF5A06929D295E303426BD0C9EC826998E681865BD62
+// LINT_TAG 5A7A1A1E9D20C8FCB3925D062629C00FA6A0518AB7B988C3A0A4F92F84EAC74E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -184,6 +184,7 @@ class AppController extends ComponentController {
                 self.dataService.forceHideLoadingModal();
                 console.log('Modal closing success');
             } else {
+                console.log('KeyCode : ' + e.keyCode);
                 switch (e.keyCode) {
                     case 116: //F5 button
                         e.returnValue = false;
@@ -536,7 +537,7 @@ class AppController extends ComponentController {
                 if (result.data.masterBUList && result.data.masterBUList.length > 0) {
                     let userObject = self.dataService.getUser().getUserData();
                     let defaultBU = userObject.defaultBU;
-
+                    let currentBU = userObject.businessUnit;
                     resultData = result.data.masterBUList;
 
                     // for(var i=0;i<temp.length;i++){
@@ -549,11 +550,19 @@ class AppController extends ComponentController {
                         if (resultData[i].businessUnit == defaultBU/* DEFAULT BU*/) {
                             // console.log(resultData[i].businessUnit);
                             resultData[i].defaultBU = "Yes";
+                            if (resultData[i].businessUnit == currentBU) {
+                                let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
+                                gridInstance.selectRows([ resultData[i].businessUnit ], false);
+                            }
                             break;
                         } else {
                             for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
                                 if (resultData[i].childBU[j].childBU == defaultBU) {
                                     resultData[i].childBU[j].defaultBU = "Yes";
+                                }
+                                if (resultData[i].businessUnit == currentBU) {
+                                    let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
+                                    gridInstance.selectRows([ resultData[i].businessUnit ], false);
                                 }
                             }
                         }
