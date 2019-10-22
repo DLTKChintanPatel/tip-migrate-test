@@ -1,4 +1,4 @@
-// LINT_TAG FF4DD6E7F76088751DDC783049BFD0A6CA5BE201F86EF0DB16604A28F5A5DC90
+// LINT_TAG 53791DC6ADCA6F636776D330D0DA2CF69A6D608774BFAB2FA3BD81BA5154502A
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -103,7 +103,7 @@ class DocumentViewerListController extends DocumentViewerController {
                 return;
             }
             if (this.rowClickCount > 1 && this.temp_dmsn == dmsn) {
-                this.validationBeforeDownload(e, false);
+                this.validationBeforeDownload(e);
                 this.rowClickCount = 0;
             } else {
                 this.temp_dmsn = dmsn;
@@ -116,7 +116,7 @@ class DocumentViewerListController extends DocumentViewerController {
         return gridConfig;
     }
 
-    validationBeforeDownload(e, isReportHeader) {
+    validationBeforeDownload(e) {
         let lang = this.vari[0];
         let params = {
             "businessUnit": e.data.businessUnit,
@@ -161,8 +161,8 @@ class DocumentViewerListController extends DocumentViewerController {
                     this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
                 } else if ((e.data.dmStatus == "REL")) {
-                    rptHeader = isReportHeader ? dmType.rptHeader : null;
-                    this.showDocument(dmDocumentDownloadRequestDTO, isReportHeader);
+                    rptHeader = dmType.rptHeader;
+                    this.showDocument(dmDocumentDownloadRequestDTO, rptHeader);
                 }
             }
         });
@@ -382,7 +382,7 @@ class DocumentViewerListController extends DocumentViewerController {
         if (selectedRows && selectedRows.length > 0) {
             let e = {};
             e.data = selectedRows[0];
-            this.validationBeforeDownload(e, true);
+            this.validationBeforeDownload(e);
         }
     }
 }
