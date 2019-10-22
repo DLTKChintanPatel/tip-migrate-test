@@ -1,4 +1,4 @@
-// LINT_TAG 102CA431E4BF72EDFE9E90F6133015C81AFACEA3B4547375E251B34391CFFAE1
+// LINT_TAG A65C55A8C23C4606CD030CF512B8B0E05F5350AF93FC5920B0D79AB62AEE6AEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2497,6 +2497,14 @@ public class ShopFloorService {
                 .filter(inst -> instructionsExt.stream().filter(ext -> ext.getSpecInstSn() == inst.getSpecInstSn() ).findFirst().isPresent()) 
                 .collect(Collectors.toList());
         }
+        GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(request.getWorkOrderOperationStep().getWorkOrder(), buList);
+        if (!instructions.isEmpty()) {
+            List<Long> specInstSnList = instructions.stream().map(SnSpecInstructions::getSpecInstSn).collect(Collectors.toList());
+            final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecInstructionExtByInstSnAndPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), specInstSnList, buList);
+            instructions = instructions.stream()                
+            .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent()) 
+            .collect(Collectors.toList());
+        }
         //Save SnTransHist to Specific Instruction relation
         for(int i =0; i<instructions.size(); i++){
             for(int j =0; j<transHist.size(); j++){
@@ -2671,6 +2679,8 @@ public class ShopFloorService {
         OpenWOWithWaitingOperationRoutingRecordsUpdateDTO response = new OpenWOWithWaitingOperationRoutingRecordsUpdateDTO();
         for(OpenWOWaitingOperationRoutingRecordResponseDTO record : request.getOpenWOWaitingOperationRoutingList()){
             workOrderDAO.updateWORouteRev(record.getWorkOrder(), record.getRouteRev(), record.getBusinessUnit());
+            GWorkOrders gWO = workOrderDAO.getGWorkOrder(record.getWorkOrder(), record.getBusinessUnit());
+            workOrderDAO.insertGWorkOrdersAudit(gWO);
             GWorkOrderOperationSteps gWorkOrderOperationStepsOld = workOrderOperationStepsDAO.getWOOperationStepsRecord(record.getWorkOrder(), record.getRouteRev(), record.getOperationCode(), record.getStepOrder(), record.getStepOrderSub(), record.getBusinessUnit());
             GWorkOrderOperationSteps gWorkOrderOperationStepsNew = new GWorkOrderOperationSteps();
             BeanUtils.copyProperties(gWorkOrderOperationStepsOld, gWorkOrderOperationStepsNew);
@@ -2824,7 +2834,7 @@ public class ShopFloorService {
         boolean isPriorOperationIncomplete = true;
         Set<String> compPriorSerial = new HashSet<>();
         if(!isNull(workOrderObj)) {
-            woOpStepRelList = workOrderDAO.getWoOpStepRel(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
+            woOpStepRelList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(req.getWorkOrder(), req.getBusinessUnit(), businessUnitList, workOrderObj.getRouteRev());
             List<SnTransCurrAudit> getSnTransCurrHistory = shopFloorDAO.getSnTransCurrHistory(req.getBusinessUnit(), req.getSerialNumbers(), req.getWorkOrder());
             for (int i =0; i< woOpStepRelList.size(); i++) {
                 //We only care about previous operations
@@ -3154,7 +3164,7 @@ public class ShopFloorService {
             workOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
             saveObjectList.add(workOrder);
             
-            List<WoOpStepResultDTO> woStepList = workOrderDAO.getWoOpStepRel(workOrder.getWorkOrder(), request.getBusinessUnit(), buList, workOrder.getRouteRev());
+            List<WoOpStepResultDTO> woStepList = workOrderDAO.getWorkOrderOpStepRelationWithOperationPlan(workOrder.getWorkOrder(), request.getBusinessUnit(), buList, workOrder.getRouteRev());
             for (GRouteOperationSteps routeStep : routeStepList) {
                 WoOpStepResultDTO woStep = isRouteStepInWorkOrderStepList(routeStep, woStepList);
                 if (woStep == null) {

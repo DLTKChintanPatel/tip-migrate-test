@@ -1,4 +1,4 @@
-// LINT_TAG 94E8DA8EF0A16F0483096E4502C3CF5567BFE8AAB434EDAC392A18676AEBEAD1
+// LINT_TAG 6CEBD7E4EE581CC6A5292654DBAE2D4B44DCE130E585F35DD861704BEE7C41A5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -52,6 +52,8 @@ public class GWorkOrderOperationSteps  extends DomainBase {
      private BigDecimal qtyNcr;
      private BigDecimal qtyMfg;
      private long opcodeRevision;
+     private long planNumber;
+     private long planRevision;
 
     public GWorkOrderOperationSteps() {
     }
@@ -478,9 +480,21 @@ public class GWorkOrderOperationSteps  extends DomainBase {
         this.opcodeRevision = opcodeRevision;
     }
 
+    public long getPlanNumber() {
+        return planNumber;
+    }
 
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
 
+    public long getPlanRevision() {
+        return planRevision;
+    }
 
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
 }
 
 

@@ -2322,7 +2322,9 @@ public class TraceableConfigurationListService {
                 bomLowerList.get(i).setCustomerReportable(item.getCustomerReportable());
                 bomLowerList.get(i).setTraceByHeatCode(item.getTraceByHeatCode());
                 bomLowerList.get(i).setItemType(item.getItemType());
-                bomLowerList.get(i).getSnBomLowerExt().setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
+                if(itemExt!= null) {
+                    bomLowerList.get(i).getSnBomLowerExt().setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
+                }
             }
         }
         return isSuccessful;

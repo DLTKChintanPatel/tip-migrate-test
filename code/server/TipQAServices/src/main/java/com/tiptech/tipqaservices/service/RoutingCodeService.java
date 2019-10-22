@@ -1,4 +1,4 @@
-// LINT_TAG C879AA0B8256E5748EFE02B328DC7146EE0137B9857051459C82203DBEDC35C0
+// LINT_TAG EDD128D93FE5B49D35850C66FCBC379C19A5695E460412FA0F716A3212979A2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
@@ -244,6 +245,19 @@ public class RoutingCodeService {
         return response;
    }
    
+   public RoutingOpResponseDTO getAllRoutingOpCodes(BaseRequestDTO req) {
+       RoutingOpResponseDTO response = new RoutingOpResponseDTO();
+       
+       List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+       
+       OperationCodeQueryRequestDTO opCodeReq = new OperationCodeQueryRequestDTO();
+       opCodeReq.setBusinessUnit(req.getBusinessUnit());
+       
+       List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
+       response.setOperationList(operationList);
+       return response;
+   }
+   
    public RoutingOpResponseDTO getRoutingOpCodes(RoutingOpRequestDTO req){
        RoutingOpResponseDTO response = new RoutingOpResponseDTO();
        
@@ -328,12 +342,17 @@ public class RoutingCodeService {
        return response;
    }
    
-   public RoutingStepRelationResponseDTO getRoutingStepRelation(RoutingDataRequestDTO req){
+   public RoutingStepRelationResponseDTO getRoutingStepRelation(RoutingDataRequestDTO req, boolean fromPlanSpecific){
        RoutingStepRelationResponseDTO response = new RoutingStepRelationResponseDTO();
        List<String> businessUnitList = new ArrayList<>();
        businessUnitList.add( req.getBusinessUnit() );
-       GRouteCode routeCodeObj = routeCodeDAO.getRouteCode(req.getRouteCode(), businessUnitList, req.getRoutingSequenceId(), req.getRouteNumber(),
-       req.getPlanNumber(), req.getPlanRevision());
+       GRouteCode routeCodeObj;
+       if(fromPlanSpecific) {   
+        routeCodeObj = routeCodeDAO.getLatestRouteCodeByManufacturingPlan(req.getPlanNumber(), req.getPlanRevision(), businessUnitList);
+       } else {   
+        routeCodeObj = routeCodeDAO.getRouteCode(req.getRouteCode(), businessUnitList, req.getRoutingSequenceId(), req.getRouteNumber(),
+        req.getPlanNumber(), req.getPlanRevision());
+       }
        List<GRouteOperationSteps> gOperationSteps = new ArrayList<>();
        if(!isNull(routeCodeObj)){
            gOperationSteps.addAll(routeCodeDAO.getRouteOperationDetail(req.getRouteCode(), routeCodeObj.getRouteRev(), req.getRoutingSequenceId(), businessUnitList, routeCodeObj.getRouteNumber(),

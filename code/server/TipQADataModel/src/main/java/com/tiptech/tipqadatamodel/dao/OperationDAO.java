@@ -1,4 +1,4 @@
-// LINT_TAG BC009D123D528DBB769751D02D5999DD7A9E09FA456E0465047E66FFD9040832
+// LINT_TAG AACCFF20487CA55D0102E1C34B4BC5418381BEF219891115EEBB0475EAE9E570
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -893,7 +893,7 @@ public class OperationDAO extends BaseDAO {
     public Boolean saveOrUpdateOperationCode(Session session, GOperation operationRecord, boolean isNew) {
         GOperationHist gOperationHist = new GOperationHist();
 
-        GOperationExt extensionProperties = new GOperationExt(operationRecord.getOperationCode(), operationRecord.getBusinessUnit(), operationRecord.getRevision(), operationRecord.getReqSfeWitness());
+        GOperationExt extensionProperties = new GOperationExt();
             
         if(isNew) {
             session.save(operationRecord);
@@ -901,6 +901,7 @@ public class OperationDAO extends BaseDAO {
             session.update(operationRecord);
         }
         BeanUtils.copyProperties(operationRecord, gOperationHist);
+        BeanUtils.copyProperties(operationRecord, extensionProperties);
         session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
         session.save(gOperationHist);
         

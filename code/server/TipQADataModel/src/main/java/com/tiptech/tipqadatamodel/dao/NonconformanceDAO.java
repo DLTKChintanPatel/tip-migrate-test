@@ -1,4 +1,4 @@
-// LINT_TAG 1A8B5E00B7C964682F48E6C358B02E55778CA8D3214AAD4F51763C91AADAFA27
+// LINT_TAG B815DDDB1FBCC92CE7CAF358C2B2BE2512C1107529BC3E16CBFCAA95F68DE4FC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -829,8 +829,17 @@ public class NonconformanceDAO extends BaseDAO {
         List<NclineCls> nclineClsRecords = cr.list();
         return nclineClsRecords;
     }
-
     
+    public NclineCls getNclineClsByLetterA(long ncsn, String businessUnit, String ncLetter,long ncLineNumber ){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NclineCls.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncsn", ncsn));
+        cr.add(Restrictions.eq("ncLetter", ncLetter));
+        cr.add(Restrictions.eq("lineNumber",ncLineNumber));
+        return (NclineCls)cr.uniqueResult();
+    }
+ 
     public long getMaxNclineClsRevision(long ncsn, String businessUnit, String ncLetter, long lineNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineClsHist.class);
@@ -1183,6 +1192,20 @@ public class NonconformanceDAO extends BaseDAO {
         }
         return response;
 
+    }
+
+    public List<NcSerialMaster> getSerialByTransactSn(long ncsn, String businessUnit, List<Long> ncTransactSn) {
+        if(ncTransactSn.isEmpty()) {
+            return new ArrayList<>();
+        } else {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(NcSerialMaster.class);
+            cr.add(Restrictions.eq("ncsn", ncsn));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.in("ncTransactSn", ncTransactSn));
+            List<NcSerialMaster> ncSerialDispList = cr.list();
+            return ncSerialDispList;   
+        }
     }
 
     

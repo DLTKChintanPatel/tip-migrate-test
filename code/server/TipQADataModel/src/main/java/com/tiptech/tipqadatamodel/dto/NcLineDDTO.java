@@ -104,6 +104,5 @@ public class NcLineDDTO{
     public void setCauseCode(String causeCode) {
         this.causeCode = causeCode;
     }
-
     
 }
