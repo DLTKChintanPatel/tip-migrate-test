@@ -1195,13 +1195,17 @@ public class NonconformanceDAO extends BaseDAO {
     }
 
     public List<NcSerialMaster> getSerialByTransactSn(long ncsn, String businessUnit, List<Long> ncTransactSn) {
-        Session session = sessionFactory.getCurrentSession();
-        Criteria cr = session.createCriteria(NcSerialMaster.class);
-        cr.add(Restrictions.eq("ncsn", ncsn));
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.in("ncTransactSn", ncTransactSn));
-        List<NcSerialMaster> ncSerialDispList = cr.list();
-        return ncSerialDispList;
+        if(ncTransactSn.isEmpty()) {
+            return new ArrayList<>();
+        } else {
+            Session session = sessionFactory.getCurrentSession();
+            Criteria cr = session.createCriteria(NcSerialMaster.class);
+            cr.add(Restrictions.eq("ncsn", ncsn));
+            cr.add(Restrictions.eq("businessUnit", businessUnit));
+            cr.add(Restrictions.in("ncTransactSn", ncTransactSn));
+            List<NcSerialMaster> ncSerialDispList = cr.list();
+            return ncSerialDispList;   
+        }
     }
 
     
