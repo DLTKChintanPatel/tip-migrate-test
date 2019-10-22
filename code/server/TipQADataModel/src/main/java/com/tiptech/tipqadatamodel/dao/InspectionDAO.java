@@ -54,6 +54,7 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -2604,12 +2605,14 @@ public class InspectionDAO extends BaseDAO {
             PropertyHelper.copyProperties( ipCriteria, ipResultHist, PropertyHelper.getNullPropertyNames( ipCriteria ) );
             session.saveOrUpdate( ipCriteria );
             session.save( ipResultHist );
-            for(IpCritRequiredTools item: ipCriteria.getRequiredToolsList()){
-                item.setCritCode(ipCriteria.getCritCode());
-                item.setCritSn(ipCriteria.getCritSn());
-                item.setCritRev(ipCriteria.getCritRev());
-                item.setBusinessUnit(ipCriteria.getBusinessUnit());
-                session.save(item);
+            if(!isNull(ipCriteria.getRequiredToolsList())){
+                for(IpCritRequiredTools item: ipCriteria.getRequiredToolsList()){
+                    item.setCritCode(ipCriteria.getCritCode());
+                    item.setCritSn(ipCriteria.getCritSn());
+                    item.setCritRev(ipCriteria.getCritRev());
+                    item.setBusinessUnit(ipCriteria.getBusinessUnit());
+                    session.save(item);
+                }
             }
             tx.commit();
             session.close();
