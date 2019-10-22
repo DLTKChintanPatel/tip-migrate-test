@@ -1,4 +1,4 @@
-// LINT_TAG 1AF0DD4B316F993484EB714B64C60210656D911B81C0DC2982C13C620A7E4014
+// LINT_TAG E2A144ED10FB92586C378F72234A0A1E5A549AB3402CD84EF63CE44D24DE897C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -550,10 +550,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             if (dataSegments.length) {
                 this.getOperationCodes().then( data => {
                     this.operationCodeCollections = data;
-                    this.operationCodeCollections.push({
-                        "operationCodeCollectionPk": this.domain.currentSelectedOperationRecord.goperationPk,
-                        "operationCode":             this.domain.currentSelectedOperationRecord.operationCode
-                    });
+                    if (this.objectIsEmpty(this.mdManufacturingPlanDomain)
+                    || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                        this.operationCodeCollections.push({
+                            "operationCodeCollectionPk": this.domain.currentSelectedOperationRecord.goperationPk,
+                            "operationCode":             this.domain.currentSelectedOperationRecord.operationCode
+                        });
+                    }
                     timeLapseEvent.attributes = dataSegments;
 
                     if ( isNew ) {
@@ -969,8 +972,15 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     getOperationCodes() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
+
+        // get plan related op codes
+        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+        }
 
         return this.dataService.getRoutingOpCodes(params).then(data => {
             $log.info('routingList: ', data);
