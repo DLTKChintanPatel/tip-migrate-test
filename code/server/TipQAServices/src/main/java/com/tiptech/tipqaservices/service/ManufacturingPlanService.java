@@ -1,4 +1,4 @@
-// LINT_TAG D60613A4FC514D316FD3CCF4E494270DB4106F8EDFE1762E088154993A8505FB
+// LINT_TAG B805327F0ECE8B4DB55C2597D918309E5951295586FCDAA607989A1C0333A66A
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -402,6 +402,7 @@ public class ManufacturingPlanService {
                 }
             }
         }
+        customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
     }
 
     public RoutingUpdateResponseDTO applyRoutingOperationSteps(MfgPlanApplyRoutingStepsRequestDTO req) throws SQLException {

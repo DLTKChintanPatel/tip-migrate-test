@@ -1,4 +1,4 @@
-// LINT_TAG 8E21680E045C522256CCB91F97546A98C228AC243D87C9F6137777E18F2935EA
+// LINT_TAG DC7A3813B0C3AF5C958766B21F1A1486DEC52040F38828400158EE689D04B903
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -479,6 +479,12 @@ public class OperationCodeService {
             CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
             if(customElementsForOldOperation.getCustomRecordDetail() != null) {
                 customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
+                // copy operation time lapse Data
+                List<GOperation> oldOperationList = new ArrayList<>();
+                oldOperationList.add(oldOperationRecord);
+                 List<GOperation> newOperationList = new ArrayList<>();
+                oldOperationList.add(newOperationRecord);
+                customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
             }
             response.setOperationRecord(newOperationRecord);
         }
