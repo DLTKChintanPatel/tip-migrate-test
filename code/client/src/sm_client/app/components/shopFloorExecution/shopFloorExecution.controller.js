@@ -1,4 +1,4 @@
-// LINT_TAG CB31684C34FC8ADC3C0B51E656BC4401EE226C8AF333149C60068C65AD33EC41
+// LINT_TAG 9326A6F3DE4FF1AB1A5787ECC9EACA1C39E883FE4EB7AEF7E544FF361B94A7FE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5826,6 +5826,9 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onEditorPrepared = (e) => {
             this.tcDetailService.onEditorPrepared(e);
+            // if (e.parentType == 'dataRow' && e.row.isSelected) {
+            //     e.rowElement.css('background', 'blue');
+            // }
         };
         gridConfig.onRowUpdating = (e) => {
             $log.info('onRowUpdating', e);
