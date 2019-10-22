@@ -2888,6 +2888,9 @@ class DataService {
         return this.doPut('nc/getClsLetter', params);
     }
 
+    getNcCaCoLetter(params) {
+        return this.doPut('nc/getCaCoLetter', params);
+    }
     unlockNc(params, cleanup) {
         if (cleanup) {
             return this.doSyncPut('Nonconformances/Unlock', params);
