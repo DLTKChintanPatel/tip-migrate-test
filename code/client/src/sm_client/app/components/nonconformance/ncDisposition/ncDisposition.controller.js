@@ -82,6 +82,7 @@ class ncDispositionController extends NonconformanceController {
         this.isMultipleWorkOrderAttachedWithNC = false;
         this.isMultiWorkWithZeroSplit = false;
         this.isQtyReadOnly = false;
+        this.isPrefillComment = false;
      
         this.getDefectCodes().then(data => {
             if (data && data.length) {
@@ -260,6 +261,10 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
             });
+        }
+
+        if (this.ncLineItem.lineNumber > 0) {  
+            this.isPrefillComment = true;
         }
 
         this.ncStdDisElement = {
@@ -2266,6 +2271,11 @@ class ncDispositionController extends NonconformanceController {
             this.scope.highestLine = this.getHighestLine();
             let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
             this.setActiveRecord(index);
+
+            if (this.ncLineItem.lineNumber > 0) { 
+                this.isPrefillComment = true;
+            }
+
             if (this.isFirstLoad) {
                 this.determineCanEditThisStatus();
                 this.enableDisableFields();
@@ -2303,6 +2313,11 @@ class ncDispositionController extends NonconformanceController {
             this.updateViews();
             this.saveData(false, false);
             this.enableDisableFields();
+            if (this.ncLineItem.lineNumber > 0) {
+                this.isPrefillComment = true;
+            } else {
+                this.isPrefillComment = false;
+            }
         }
     }
 
