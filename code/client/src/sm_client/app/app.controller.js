@@ -1,4 +1,4 @@
-// LINT_TAG 5A7A1A1E9D20C8FCB3925D062629C00FA6A0518AB7B988C3A0A4F92F84EAC74E
+// LINT_TAG 118E935325471C5A0C6DCB4311A6116CCFD18CB4ED15295ACE8C161716CE9E1E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -451,6 +451,13 @@ class AppController extends ComponentController {
                     document.getElementById("submitBU").disabled = false;
                     console.log("CliCKED");
                 },
+                /*"onInitialized": function (e) {
+                    var parentKey = options.key;
+                    var parentGrid = options.component;
+                    if (parentGrid.isRowSelected(parentKey)) {
+                        e.component.selectAll();
+                    }
+                },*/
                 "columns": [ {
                     "dataField": "businessUnit",
                     "caption":   "Business Unit"
@@ -4412,10 +4419,7 @@ class AppController extends ComponentController {
                                         "name":       lang.PROJECT_TO_PROGRAM,
                                         "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
                                         "parentName": "app.projecttoprogramrelation",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'E' ? 'E' :
-                                            (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'E' ? 'E' :
-                                                (this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'V' ? 'V' :
-                                                    (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'V' ? 'V' : 'N')))
+                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 ? this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType : "N"
                                     }
                                 ]
                             }

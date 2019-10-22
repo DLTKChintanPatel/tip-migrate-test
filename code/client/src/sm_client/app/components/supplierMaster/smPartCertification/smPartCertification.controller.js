@@ -397,9 +397,9 @@ class SmListController extends SupplierMasterController {
     }
     */
     loadSupplierCertification() {
-        if (!this.suppliermasterSelectedRow) {
-            return;
-        }
+        // if (!this.suppliermasterSelectedRow) {
+        //     return;
+        // }
         let params = {
             "loginId":                     this.userData.loginId,
             "supplierNumber":              this.domain.currentSupplierNumber,

@@ -75,6 +75,10 @@ class ncDispositionService {
         return this.dataService.checkModifyNclineD(request).then(result => result.data);
     }
 
+    getNcClsLetter(request) {
+        return this.dataService.getNcClsLetter(request).then(result => result.data);
+    }
+
     getSerialAssignGridColumns(lang) {
         let columns = [
             {

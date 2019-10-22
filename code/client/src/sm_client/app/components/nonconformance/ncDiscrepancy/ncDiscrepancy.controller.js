@@ -21,6 +21,9 @@ class ncDiscrepancyController extends NonconformanceController {
             this.siState = this.domain.getSiStateData();
         } else {
             this.siState = this.$state.previousState.name;
+            if ( this.$state.previousState.name.includes("sfetestinspectnccreate")) {
+                this.domain.stateToReturn = "app.shopfloorexecution.sfetestinspect.sfetestinspectcreate";
+            }
         }
 
         this.screenPermNew = (this.userData.menuAccessMap.NCtsCreatePreNew349 && this.userData.menuAccessMap.NCtsCreatePreNew349.accessType == 'E');
@@ -366,9 +369,35 @@ class ncDiscrepancyController extends NonconformanceController {
             "viewingDoc":          false
         };
 
+        this.causeAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
+        this.caAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
+
         this.setupAttachBars( this.discrepancyAttachSettings );
         this.setupAttachBars( this.standardDispoAttachSettings );
         this.setupAttachBars( this.investigationAttachSettings );
+        this.setupAttachBars( this.causeAttachmentSettings );
+        this.setupAttachBars( this.caAttachmentSettings );
     }
 
     assignViewDataSources ( generalView, subAssyView,  standardView, NCDrawerView ) {
@@ -1547,6 +1576,9 @@ class ncDiscrepancyController extends NonconformanceController {
                                 }
                                 deferred.resolve([]);
                             } else {
+                                if (data.ncLineC) {
+                                    this.ncData.nclinesCaCo = data.ncLineC;
+                                }
                                 self.saveCustomElementsData(self.ncLineItem.ncLetter).then(() => {
                                     self.ncData.nclines = data.ncLineList;
                                     self.ncLineItem = self.getNCLine(self.scope.currentNumber);
@@ -1774,11 +1806,12 @@ class ncDiscrepancyController extends NonconformanceController {
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
             this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
         }
+        // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+        // }
     }
 
     processToNextNcStatus () {
@@ -3708,6 +3741,109 @@ class ncDiscrepancyController extends NonconformanceController {
         editorConfig.bindingOptions = {
             "value":    'vm.standardDispoModalValue',
             "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    openWcaComments() {
+        this.wcaCommentsModel = "";
+        this.causeAttachmentSettings.attachmentGrp = 0;
+        this.caAttachmentSettings.attachmentGrp = 0;
+        angular.element('#wcaCommentModel').modal('show');
+
+        let params = {
+            "businessUnit": this.ncLineItem.businessUnit,
+            "ncsn":         this.ncLineItem.ncsn,
+            "ncLetter":     this.ncLineItem.ncLetter,
+        };
+        this.ncDiscrepancyService.getNcCaCoLetter( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    if (data && data.nclineC) {
+                        this.causeAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCause;
+                        this.caAttachmentSettings.attachmentGrp = data.nclineC.attachGrpCa;
+                        let params1 = {
+                            "moduleType":   "NC",
+                            "rStatus":      "A",
+                            "mtsn":    data.nclineC.causeMtsn,
+                            "businessUnit": data.nclineC.businessUnit
+                        };
+                        if ( params1.mtsn != null && params1.mtsn != 0 ) {
+                            this.ncDiscrepancyService.getMemoText(params1).then(data1 => {
+                                if ( data1.message ) {
+                                    this.$state.go( 'error', { "data": data1.message } );
+                                } else {
+                                    this.causeCommentsModel = data1.text;
+                                }
+                            });
+                        }
+                        let params2 = {
+                            "moduleType":   "NC",
+                            "rStatus":      "A",
+                            "mtsn":  data.nclineC.correctMtsn,
+                            "businessUnit": data.nclineC.businessUnit
+                        };
+                        if ( params2.mtsn != null && params2.mtsn != 0 ) {
+                            this.ncDiscrepancyService.getMemoText(params2).then(data1 => {
+                                if ( data1.message ) {
+                                    this.$state.go( 'error', { "data": data1.message } );
+                                } else {
+                                    this.caCommentsModel = data1.text;
+                                }
+                            });
+                        }
+                    }
+                }
+            } );
+    }
+
+    saveWcaComments() {
+        angular.element('#wcaCommentModel').modal('hide');
+        this.ncLineItem.causeCommentText = this.causeCommentsModel;
+        this.ncLineItem.caCommentText = this.caCommentsModel;
+        this.ncLineItem.wcaCommentsEdited = true;
+        this.ncLineItem.attachGrpCause = this.causeAttachmentSettings.attachmentGrp;
+        this.ncLineItem.attachGrpCa = this.caAttachmentSettings.attachmentGrp;
+        this.saveData();
+    }
+
+    cancelWcaComments() {
+        this.ncLineItem.wcaCommentsEdited = false;
+    }
+
+    saveCauseAttachment(attach) {
+        this.causeAttachmentSettings.attachmentGrp = attach;
+    }
+
+    saveCaAttachment(attach) {
+        this.caAttachmentSettings.attachmentGrp = attach;
+    }
+
+    getEditorConfigCa() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.causeCommentsModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigCo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.caCommentsModel',
+            "readOnly": 'false',
             "disabled": 'false'
         };
         return editorConfig;

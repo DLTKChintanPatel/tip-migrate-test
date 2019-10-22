@@ -78,6 +78,10 @@ class ncDiscrepancyService {
         return this.dataService.checkModifyNcline(request).then(result => result.data);
     }
 
+    getNcCaCoLetter(request) {
+        return this.dataService.getNcCaCoLetter(request).then(result => result.data);
+    }
+
     getNcTypeList ( modLinkFrom, typeSrClass ) {
         let userData = this.dataService.getUser().getUserData();
         let request = {

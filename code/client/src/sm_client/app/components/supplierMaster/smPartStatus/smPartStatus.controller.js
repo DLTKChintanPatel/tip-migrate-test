@@ -20,13 +20,14 @@ class SmPartStatusController extends SupplierMasterController {
         this.srSetup = {};
         this.$scope = $scope;
         this.messageDialogBoxService = messageDialogBoxService;
+
+        let self = this;
         this.$compile = $compile;
         this.loadGVendor().then(data =>{
             $log.info("constructor GVendor");
             if (this.vari) {
                 this.smPartStatusGridConfig = this.getListGridConfig(this.vari, this.srSetup);
             } else {
-                let self = this;
                 $scope.$on('LANGUAGE_READY', function (event, arg) {
                     self.vari = self.dataService.returnLanguage();
                     self.smPartStatusGridConfig = self.getListGridConfig(self.vari, this.srSetup);
@@ -60,7 +61,6 @@ class SmPartStatusController extends SupplierMasterController {
         this.loadSupplierStatusList();
         this.loadHostOrganizationList();
 
-        let self = this;
         this.loadSMPartStatusGrid();
         $scope.$on('SITE_CODE_CHANGED', function (event, arg) {
             //self variable is a workaround to access scope variable in events
@@ -441,13 +441,15 @@ class SmPartStatusController extends SupplierMasterController {
             "srCategory":     this.domain.currentSupplier.srCategory,
             "businessUnit":   this.domain.currentSupplier.businessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode
+            "siteCode":       this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
+        let self = this;
         this.smPartStatusGridData = this.dataService.getPartStatusList(partStatusRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
+                    this.warningMessage = self.vari[0][data.data.message];
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.smPartStatusGridData = data.data.partStatusResponseDTO;

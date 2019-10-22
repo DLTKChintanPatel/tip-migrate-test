@@ -1,4 +1,4 @@
-// LINT_TAG DA4D615865631D8A046B6D3F67750782651513F00A385D6AFED00417F1D316D2
+// LINT_TAG C70E5362EED5C6A08FD0C414003FB41851159D57E401739CF69D783F32F484C9
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -9,12 +9,13 @@ import { openMassUpdateRoute } from './workInstructionModals/massUpdateRoute/mas
 import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class WorkInstructionController extends ComponentController {
-    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
+    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile ) {
         super( 'workInstruction', dataService, $state, $q, $scope, workinstructiondomain );
 
         this.dataService = dataService;
         this.domain = workinstructiondomain;
         this.workInstructionService = workInstructionService;
+        this.timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.workOrderMRUValues = [];

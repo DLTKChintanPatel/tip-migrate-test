@@ -1,4 +1,4 @@
-// LINT_TAG 343E7491FCF6BFD747D92F9E509CA0409208D52C251191F43278D52847FB27A8
+// LINT_TAG 5D6DE085C0DDF55DFF458A22267B6AB38976C0867880EB1114A1779678F7EC6A
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -462,7 +462,23 @@ class RIInitiationController extends ReceivingInspectionController {
                             } else {
                                 this.domain.associatedSubtiers = associatedData.data.subtiers;
                                 this.domain.associatedSubtiersIndices = [];
-                                for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+                                /**
+                                 * Not sure why the team has two calls and two lists here. Adding this so the grid is displayed.
+                                 * As of now, the associatedSubtiers does not get displayed at all once the window is closed.
+                                 */
+                                if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length <= 0) {
+                                    for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
+                                        if (i == 0) {
+                                            this.domain.associatedSubtiers[i].associatedToReceipt = true;
+                                        }
+                                        this.domain.associatedSubtiers[i].supplierNumber = this.domain.associatedSubtiers[i].subTierNumber;
+                                        this.domain.associatedSubtiers[i].supplierName = this.domain.associatedSubtiers[i].subTierName;
+                                        //this.domain.associatedSubtiers[i].businessUnit = this.userData.businessUnit;
+                                        this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
+                                    }
+                                    this.domain.riAssociatedSubTierSuppliersGridData = this.domain.associatedSubtiers;
+                                }
+                                for (let i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                                     let findIndex = this.domain.associatedSubtiers.findIndex((record) => {
                                         return record.subTierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber;
                                     });

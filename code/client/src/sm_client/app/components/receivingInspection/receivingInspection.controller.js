@@ -1,4 +1,4 @@
-// LINT_TAG F14734692D161E9CA2ECA073BC855881BEA0C7F902F3F4DD77B45C6FBD9294BE
+// LINT_TAG C2522504C718703C1446D06CEA953005DA171D400B171350D45E29447D2542D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -54,10 +54,10 @@ class ReceivingInspectionController extends ComponentController {
             this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
         }
 
-        if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
+        if (this.objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         } else {
-            this.canCreateSiModule = ((this.domain.psPwAdmin && this.domain.psPwAdmin.allowCreateSi) == 'T');
+            this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
     }
 
@@ -464,8 +464,8 @@ class ReceivingInspectionController extends ComponentController {
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
-                    this.domain.setPsPwAdmin(data.data.psPwAdmin);
-                    this.canCreateSiModule = ((data.data.psPwAdmin && data.data.psPwAdmin.allowCreateSi) == 'T');
+					this.domain.setPsPwAdmin(data.data.psPwAdmin);
+                    this.canCreateSiModule = (data.data.riPwAdmin && data.data.riPwAdmin.recordSourceInsp == 'T');
                 }
             });
     }

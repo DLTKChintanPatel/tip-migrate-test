@@ -1208,6 +1208,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataChanged();
     }
     saveRequiredToolRecord() {
+        if (!this.customEditField.assetName) {
+            return;
+        }
+
         if (!this.requiredToolsEdit) {
             let NewRecord = {};
             NewRecord.assetName = this.customEditField.assetName;

@@ -1,4 +1,4 @@
-// LINT_TAG B5B2B6A0158E01BC631699EADF9D17AEB78E01318E5E09670A7F4005A83D46B9
+// LINT_TAG A7320A8333BAB99039A9C6BE9C0FF9471C5F0DB2E45D8F96724C322823D1AF40
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2889,6 +2889,13 @@ class DataService {
         return this.doPut('nc/saveClosure', params);
     }
 
+    getNcClsLetter(params) {
+        return this.doPut('nc/getClsLetter', params);
+    }
+
+    getNcCaCoLetter(params) {
+        return this.doPut('nc/getCaCoLetter', params);
+    }
     unlockNc(params, cleanup) {
         if (cleanup) {
             return this.doSyncPut('Nonconformances/Unlock', params);
@@ -4716,6 +4723,11 @@ class DataService {
     deleteRoutingData(params) {
         return this.doPut('deleteRoutingData', params);
     }
+
+    getAllRoutingOpCodes(params) {
+        return this.doPut('getAllRoutingOpCodes', params);
+    }
+
     getRoutingOpCodes(params) {
         return this.doPut('getRoutingOpCodes', params);
     }
