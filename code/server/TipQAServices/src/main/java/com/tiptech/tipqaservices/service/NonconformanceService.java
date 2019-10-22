@@ -4307,7 +4307,7 @@ public class NonconformanceService {
         Set<Long> destroyedSerials = new HashSet<>();
         for(NcLineDataDTO line : ncLines){
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(disp != null && ("S").equals(disp.getMrpDisCode())){
+            if(disp != null && (("S").equals(disp.getMrpDisCode()) || ("D").equals(disp.getMrpDisCode()))){
                 for(NcSerialDisp ncSerialDisp : ncSerialDispList){
                     if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
                         destroyedSerials.add(ncSerialDisp.getNcTransactSn());
