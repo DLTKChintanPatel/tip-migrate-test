@@ -1,4 +1,4 @@
-// LINT_TAG FE1424FA84B78E90C292B25471F123DF86F36217A1AE8CEE3ECB3EDE4E38A3CB
+// LINT_TAG 53EDE4E0373C2CF7B9EFAA7D54A7A8C95D37523EFF58635B685E82E9D1B2A711
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -80,7 +80,7 @@ class SourceCreateController extends ComponentController {
             } else {
                 this.riPwadmin = data.data.riPwAdmin;
                 this.psPwadmin = data.data.psPwAdmin;
-                this.canCreateSiModule = ((this.psPwadmin && this.psPwadmin.allowCreateSi) == 'T');
+                this.canCreateSiModule = ((this.riPwAdmin && this.riPwAdmin.allowCreateSi) == 'T');
             }
         });
     }

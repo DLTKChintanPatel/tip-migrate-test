@@ -260,6 +260,10 @@ class SupplierMasterController extends ComponentController {
             this.domain.dataEdited = true;
             this.$state.go("app.suppliermaster.smgeneral");
         }
+        
+        if ( this.domain.smRecords && this.domain.smRecords.smResults ) {
+            this.domain.smRecords.smResults = null;
+        }
     }
 
     saveChanges() {
