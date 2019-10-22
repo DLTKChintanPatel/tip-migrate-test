@@ -6411,7 +6411,7 @@ IF_NO_ACTIVITY_IN_PERIOD=If No Activity in Period(Activity\=N)
 A_DUPLICATE_RECORD_ALREADY_EXISTS_IN_THE_DATABASE_PLEASE_REENTER=A duplicate record already exists in the database. Please re-enter.
 ALLOW_ABILITY_LINK_DM_TEMPLATES_SPEC_MAINTENANCE=Allow ability to Link DM Templates on specific Maintenance Screens
 LIST=List
-CA_CODE=CA Code
+CA_CODE=Corrective Action Code
 RECEIVER_QUANTITY_TO_NONCONFORMANCE=Receiver Quantity to Nonconformance
 RECORD_UPDATED_SUCCESSFULLY=Record has been updated successfully.
 PROGRAMME_CODE=Programme Code
