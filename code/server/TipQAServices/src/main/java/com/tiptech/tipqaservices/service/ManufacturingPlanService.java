@@ -1,4 +1,4 @@
-// LINT_TAG 4796A67D88AB184B89E8F0ACF1D993F2BE3A3D3B5AF57A7AE3B6EE2167A4FFFF
+// LINT_TAG D60613A4FC514D316FD3CCF4E494270DB4106F8EDFE1762E088154993A8505FB
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -578,6 +578,8 @@ public class ManufacturingPlanService {
                         instruction.setPlanApprovalStatus("NEW");
                         instruction.setWhoModified(userInfo.getLoginId());
                         instruction.setDateModified(dateUtils.getCurrentDBDate());
+                        instruction.setPartNumber(plan.getPartNumber());
+                        instruction.setPartRevision(plan.getPartRevision());
                         instructionList.add(instruction);
                     }
 
