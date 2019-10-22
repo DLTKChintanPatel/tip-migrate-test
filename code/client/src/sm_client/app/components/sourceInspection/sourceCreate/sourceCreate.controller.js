@@ -78,7 +78,7 @@ class SourceCreateController extends ComponentController {
             if (data.data.message) {
                 this.$state.go('error', { "data": this.getVariMessage(data.data.message) });
             } else {
-                this.riPwadmin = data.data.riPwAdmin;
+                this.riPwAdmin = data.data.riPwAdmin;
                 this.psPwadmin = data.data.psPwAdmin;
                 this.canCreateSiModule = (this.riPwAdmin && this.riPwAdmin.recordSourceInsp == 'T');
             }
