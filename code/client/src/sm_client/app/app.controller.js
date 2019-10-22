@@ -1,4 +1,4 @@
-// LINT_TAG 694AF178BFA01E19A6A715DC19F3D20FA9923B998DB474BC182A1900F514DF72
+// LINT_TAG F5721EBA0C9FAD02A2FE8943533995F11AFA38333A1B9B40627A13905F41BC4E
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3173,6 +3173,13 @@ class AppController extends ComponentController {
                         "ul":       [
                             {
                                 "li": [
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaAgingRpt112'),
+                                        "name":       lang.CA_AGING,
+                                        "url":        "app.careports.careportsaging",
+                                        "parentName": "app.careports.careportsaging",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaAgingRpt112 ? this.userData.menuAccessMap.CAfrmCaAgingRpt112.accessType : "N"
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('CAfrmCaParetoRpt112'),
                                         "name":       lang.CA_PARETO,
