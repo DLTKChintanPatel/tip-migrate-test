@@ -1,4 +1,4 @@
-// LINT_TAG FF9A1F64F1754837D3F646C8BFA8A4EFCEBB2D6F2320373CDDF575CF67335883
+// LINT_TAG 27EEFCA493336C7FC85BD2AF1019BAFF0C7B10CD29EAAB83EF65627F519A2EA2
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,14 +7,16 @@ import 'angular-sanitize';
 import caReportsComponent from './caReports.component.js';
 import caReportsDomain from './caReports.domain';
 import caReportsService from './caReports.svc';
-import caReportsPareto from './caReportsPareto/caReportsPareto'
-import caReportsLateLetter from './caReportsLateLetter/caReportsLateLetter'
+import caReportsPareto from './caReportsPareto/caReportsPareto';
+import caReportsHistory from './caReportsHistory/caReportsHistory';
+import caReportsLateLetter from './caReportsLateLetter/caReportsLateLetter';
 import 'angular-ui-sortable';
 
 let caReports = angular.module( 'app.careports', [
     'ui.router',
-    'ui.bootstrap',  
+    'ui.bootstrap',
     caReportsPareto.name,
+    caReportsHistory.name,
     caReportsLateLetter.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{

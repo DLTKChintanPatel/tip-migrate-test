@@ -1,4 +1,4 @@
-// LINT_TAG A1E5F043CD5B6047EB3BCFD010FE8F185A712FD5B2B0D14804307D689DA1CF66
+// LINT_TAG FC43432DF6A2E99F5FBBFAC2D48A72E38E8D1A8FA32523DC70A9E69F3538DE81
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3186,6 +3186,13 @@ class AppController extends ComponentController {
                                         "url":        "app.careports.careportslateletter",
                                         "parentName": "app.careports.careportslateletter",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112 ? this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaHistoryRpt112'),
+                                        "name":       lang.CA_HISTORY,
+                                        "url":        "app.careports.careportshistory",
+                                        "parentName": "app.careports.careportshistory",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaHistoryRpt112 ? this.userData.menuAccessMap.CAfrmCaHistoryRpt112.accessType : "N"
                                     },
                                 ]
                             }
