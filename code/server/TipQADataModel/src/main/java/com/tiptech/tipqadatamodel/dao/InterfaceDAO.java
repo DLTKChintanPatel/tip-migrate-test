@@ -434,7 +434,7 @@ public class InterfaceDAO {
             sql.append(" from G_AGENT_STATUS_V V");
             sql.append(" WHERE AGENT_SERVER = :agentServer ");
         } else if ( mrpType == null){
-            sql.append("select DISTINCT V.*, P.MRP_VERSION");
+            sql.append("select V.*, P.MRP_VERSION");
             sql.append(" from G_AGENT_STATUS_V V");
             sql.append(" LEFT JOIN G_INTERFACE_PROFILE P");
             sql.append(" ON V.SERVICE_TYPE = P.MRP_TYPE");
