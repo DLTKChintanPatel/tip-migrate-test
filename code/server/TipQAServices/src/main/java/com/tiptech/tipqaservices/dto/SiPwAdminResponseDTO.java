@@ -1,3 +1,4 @@
+// LINT_TAG DE27D6BE9407A359D61470EA394E8CFC13A7169682984A26181E000665A07A76
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5,7 +6,6 @@
  */
 package com.tiptech.tipqaservices.dto;
 
-import com.tiptech.tipqadatamodel.domain.PsPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiPwadmin;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
@@ -14,16 +14,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
  * @author Anand
  */
 public class SiPwAdminResponseDTO extends BaseDTO{
-    private PsPwadmin psPwAdmin;
     private RiPwadmin riPwAdmin;
-
-    public PsPwadmin getPsPwAdmin() {
-        return psPwAdmin;
-    }
-
-    public void setPsPwAdmin(PsPwadmin psPwAdmin) {
-        this.psPwAdmin = psPwAdmin;
-    }
 
     public RiPwadmin getRiPwAdmin() {
         return riPwAdmin;
@@ -35,7 +26,7 @@ public class SiPwAdminResponseDTO extends BaseDTO{
 
     @Override
     public String toString() {
-        return "SiPwAdminResponseDTO{" + "psPwAdmin=" + psPwAdmin + ", riPwAdmin=" + riPwAdmin + '}';
+        return "SiPwAdminResponseDTO{" + " riPwAdmin=" + riPwAdmin + '}';
     }
     
 }
