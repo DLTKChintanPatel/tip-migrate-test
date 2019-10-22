@@ -1,4 +1,4 @@
-// LINT_TAG F2E9CF0F18680CD8F502E44EFFAC4F0A18C1EF8FD69764ADCFE8F5E157B584CD
+// LINT_TAG C70E5362EED5C6A08FD0C414003FB41851159D57E401739CF69D783F32F484C9
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -15,6 +15,7 @@ class WorkInstructionController extends ComponentController {
         this.dataService = dataService;
         this.domain = workinstructiondomain;
         this.workInstructionService = workInstructionService;
+        this.timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.workOrderMRUValues = [];
