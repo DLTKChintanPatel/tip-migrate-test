@@ -407,31 +407,34 @@ class AppController extends ComponentController {
         };
 
         this.newBUSubmit = () => {
-            let buObj = { "businessUnit": this.newBU };
-            this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
-                console.log("NEW User Data", result.data);
-                if (result.data.message) {
-                    angular.element("#selectBU").modal("hide");
-                    angular.element("#buChangeFailed").modal("hide");
-                } else {
-                    this.dataService.getUser().setUserData(result.data);
-                    console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
-                    this.openedModules = [];
-                    this.userData = this.dataService.getUser().getUserData();
-                    super.updateUserData(this.newBU);
-                    angular.element("#selectBU").modal("hide");
-                    document.getElementById("defaultBUBtn").disabled = true;
-                    document.getElementById("submitBU").disabled = true;
-                    this.openItemsArray = [];
-                    this.$state.go("app.dashboard");
-                }
-            });
-            $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
-            $('#dashboard').addClass('active');
-            $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
+            if (this.newBU !== this.userData.businessUnit) {
+                let buObj = { "businessUnit": this.newBU };
+                this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
+                    console.log("NEW User Data", result.data);
+                    if (result.data.message) {
+                        angular.element("#selectBU").modal("hide");
+                        angular.element("#buChangeFailed").modal("hide");
+                    } else {
+                        this.dataService.getUser().setUserData(result.data);
+                        console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
+                        this.openedModules = [];
+                        this.userData = this.dataService.getUser().getUserData();
+                        super.updateUserData(this.newBU);
+                        angular.element("#selectBU").modal("hide");
+                        document.getElementById("defaultBUBtn").disabled = true;
+                        document.getElementById("submitBU").disabled = true;
+                        this.openItemsArray = [];
+                        this.$state.go("app.dashboard");
+                    }
+                });
+                $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
+                $('#dashboard').addClass('active');
+                $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
+            }
         };
 
         this.changeBU = () => {
+            self.updateBU(self.userData.businessUnit);
             var gridConfig = new GridController().getGridDefaultConfig();
             var customGridConfig = {
                 "dataSource": {
@@ -446,10 +449,15 @@ class AppController extends ComponentController {
                 "headerFilter":    { "visible": false },
                 "wordWrapEnabled": false,
                 "onRowClick":      (info) => {
-                    self.updateBU(info.data.businessUnit);
-                    document.getElementById("defaultBUBtn").disabled = false;
-                    document.getElementById("submitBU").disabled = false;
-                    console.log("CliCKED");
+                    if (info.isSelected) {
+                        self.updateBU(info.data.businessUnit);
+                        let detailGrids = $("#gridContainerBU").find(".internal-grid");
+                        for (let i = 0; i < detailGrids.length; i++) {
+                            let grid = $(detailGrids[i]).dxDataGrid('instance');
+                            grid.clearSelection();
+                        }
+                        console.log("CliCKED");
+                    }
                 },
                 /*"onInitialized": function (e) {
                     var parentKey = options.key;
@@ -479,6 +487,10 @@ class AppController extends ComponentController {
                     "caption":   "Default BU ?"
                 }
                 ],
+                "onContentReady": (e) => {
+                    $log.info("onContentReady up: ", e);
+                    e.component.selectRows(self.userData.businessUnit);
+                },
                 "masterDetail": {
                     "enabled":  true,
                     "template": function (container, options) {
@@ -502,12 +514,14 @@ class AppController extends ComponentController {
                                 "columnAutoWidth": true,
                                 "onRowClick":      (info) => {
                                     self.updateBU(info.data.childBU);
-                                    document.getElementById("defaultBUBtn").disabled = false;
-                                    document.getElementById("submitBU").disabled = false;
                                     console.log(" CHILD CliCKED");
                                     // this.isSelectedBU = true;
-                                    $('#submitBU,#defaultBUBtn').removeClass("disabled");
+                                    $("#gridContainerBU").dxDataGrid('instance').clearSelection();
                                     info.jQueryEvent.stopPropagation();
+                                },
+                                "onInitialized": (e) => {
+                                    $log.info("onInitialized in: ", e);
+                                    e.component.selectRows(self.userData.businessUnit, false);
                                 },
                                 "columns": [ {
                                     "dataField": "childBU",
@@ -530,7 +544,13 @@ class AppController extends ComponentController {
                                     "caption":   "Default BU?"
                                 }
                                 ],
-                                "dataSource": ChildData.childBU
+                                "dataSource": {
+                                    "store": {
+                                        "type": "array",
+                                        "key":  "childBU",
+                                        "data": ChildData.childBU
+                                    }
+                                }
                             }).appendTo(container);
                     }
                 }
@@ -557,20 +577,13 @@ class AppController extends ComponentController {
                         if (resultData[i].businessUnit == defaultBU/* DEFAULT BU*/) {
                             // console.log(resultData[i].businessUnit);
                             resultData[i].defaultBU = "Yes";
-                            if (resultData[i].businessUnit == currentBU) {
-                                let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
-                                gridInstance.selectRows( resultData[i].businessUnit, false);
+                        }
+                        for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
+                            if (resultData[i].childBU[j].childBU == defaultBU) {
+                                resultData[i].childBU[j].defaultBU = "Yes";
                             }
-                            break;
-                        } else {
-                            for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
-                                if (resultData[i].childBU[j].childBU == defaultBU) {
-                                    resultData[i].childBU[j].defaultBU = "Yes";
-                                }
-                                if (resultData[i].businessUnit == currentBU) {
-                                    let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
-                                    gridInstance.selectRows( resultData[i].businessUnit, false);
-                                }
+                            if (resultData[i].childBU[j].childBU == currentBU) {
+                                $("#gridContainerBU").dxDataGrid('instance').expandRow(resultData[i].businessUnit);
                             }
                         }
                     }
@@ -961,6 +974,13 @@ class AppController extends ComponentController {
     updateBU(BU) {
         this.newBU = BU;
         console.log("NEW BU", this.newBU);
+        if (this.newBU == this.userData.businessUnit) {
+            document.getElementById("defaultBUBtn").disabled = true;
+            document.getElementById("submitBU").disabled = true;
+        } else {
+            document.getElementById("defaultBUBtn").disabled = false;
+            document.getElementById("submitBU").disabled = false;
+        }
     }
 
     activate() {
