@@ -1,4 +1,4 @@
-// LINT_TAG 193A7D224E240A625635B6E01C32A2D4644AD3E643C37E6DA7326CB1B8EA9F64
+// LINT_TAG 34A309882CB740A40B00DFE4624D4F58FD5C3DB662CBA4CB4E91729F41362688
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -12,6 +12,7 @@ class MasterDataController extends ComponentController {
         this.domain = masterdatadomain;
         this.Scope = $scope.vm;
         this.$stateParams = $stateParams;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.masterDataService = masterdataservice;

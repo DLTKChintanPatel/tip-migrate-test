@@ -1,4 +1,4 @@
-// LINT_TAG 501795555B0E7FD826F5F99659CCDFD9DE789406DA67BC1C4964720C7D4966AC
+// LINT_TAG F2E9CF0F18680CD8F502E44EFFAC4F0A18C1EF8FD69764ADCFE8F5E157B584CD
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -9,7 +9,7 @@ import { openMassUpdateRoute } from './workInstructionModals/massUpdateRoute/mas
 import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class WorkInstructionController extends ComponentController {
-    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
+    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile ) {
         super( 'workInstruction', dataService, $state, $q, $scope, workinstructiondomain );
 
         this.dataService = dataService;
