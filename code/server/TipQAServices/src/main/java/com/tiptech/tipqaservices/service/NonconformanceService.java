@@ -1,4 +1,4 @@
-// LINT_TAG A84F0F21C7C5322E14B9881DA0FA6619CA7637015BE5FE532F76141A2CD409B5
+// LINT_TAG 553DA8EA87841959274E739210DF4BDC9DAF102AA3B60098D88A190762B493CA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -104,6 +104,8 @@ import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
+import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
 import com.tiptech.tipqadatamodel.dto.SecGroupLoginRelDTO;
 import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
@@ -249,6 +251,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -3563,6 +3566,10 @@ public class NonconformanceService {
                     nclineFromDb.setDeleteTaskPlans(true);
                     try {
                         this.deleteTaskIfNotRequiredInNcLine(nclineFromDb);
+                        NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(nclineFromDb.getNcsn(), nclineFromDb.getBusinessUnit(), nclineFromDb.getNcLetter());
+                        if(!isNull(nclineCaCo)){
+                            nonconformanceDAO.deleteObject(nclineCaCo);
+                        }
                     } catch (Exception ex) {
                         java.util.logging.Logger.getLogger(NonconformanceService.class.getName()).log(Level.SEVERE, null, ex);
                     }
@@ -3601,7 +3608,8 @@ public class NonconformanceService {
                             || ("T".equalsIgnoreCase(ncline.getIsTextRevised()))
                             || ("T".equalsIgnoreCase(ncline.getIsAttachmentRevised()))
                             || ("T".equalsIgnoreCase(ncline.getIsInvestTextRevised()))
-                            || ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised())));
+                            || ("T".equalsIgnoreCase(ncline.getIsInvestAttachmentRevised()))
+                             || (ncline.getWcaCommentsEdited() != null && ncline.getWcaCommentsEdited()));
                     nclineUpdate = fetchedNcline;
                 }
                 if (!canSave) {
@@ -3637,12 +3645,52 @@ public class NonconformanceService {
                 }
                 nclineListResponse.add(nclineUpdate);
                 
+                if(ncline.getWcaCommentsEdited() != null && ncline.getWcaCommentsEdited()){
+                //check if nclineCls exists 
+                 NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(ncline.getNcsn(), ncline.getBusinessUnit(), ncline.getNcLetter());
+                if(isNull(nclineCaCo)){
+                    nclineCaCo = new NclineC();
+                    setFildsInNclineC(nclineCaCo, ncline);
+                    nclineCaCo.setCauseDescription(ncline.getCauseCommentText());
+                    nclineCaCo.setCorrectiveActionDescription(ncline.getCaCommentText());
+                    nclineCaCo.setIsCaTextRevised("T");
+                    nclineCaCo.setIsCauseTextRevised("T");
+                    this.updateNclineCMemoText(nclineCaCo);
+                    nclineCaCo.setIsCauseTextRevised("F");
+                    nclineCaCo.setIsCaTextRevised("F");
+                    nclineCaCo.setAttachGrpCa(ncline.getAttachGrpCa());
+                    nclineCaCo.setAttachGrpCause(ncline.getAttachGrpCause());
+                    nonconformanceDAO.saveNcLineCaCo(nclineCaCo);
+                } else {
+                    nclineCaCo.setRevision(nclineCaCo.getRevision() + 1);
+                    nclineCaCo.setCauseDescription(ncline.getCauseCommentText());
+                    nclineCaCo.setCorrectiveActionDescription(ncline.getCaCommentText());
+                    nclineCaCo.setIsCaTextRevised("T");
+                    nclineCaCo.setIsCauseTextRevised("T");
+                    this.updateNclineCMemoText(nclineCaCo);
+                    nclineCaCo.setIsCaTextRevised("F");
+                    nclineCaCo.setIsCauseTextRevised("F");
+                    nclineCaCo.setAttachGrpCa(ncline.getAttachGrpCa());
+                    nclineCaCo.setAttachGrpCause(ncline.getAttachGrpCause());
+                    nonconformanceDAO.saveOrUpdate(nclineCaCo);
+                }
+            }
+                
                 //Delete the task plan if user choose to not to use task planning for the letter
                 this.deleteTaskIfNotRequiredInNcLine(nclineUpdate);
             }
         }
-
+        
+        
+        response.setNcLineC(nonconformanceDAO.getNclinesCaCo(req.getNcsn(), req.getBusinessUnit()));
         response.setNcLineList(nclineListResponse);
+        return response;
+    }
+    
+    public NcCaCoLetterResponseDTO getNcCaCoLetter(NcCaCoLetterRequestDTO req) {
+        NcCaCoLetterResponseDTO response = new NcCaCoLetterResponseDTO();
+        NclineC nclineCaCo = nonconformanceDAO.getNclineCaCo(req.getNcsn(), req.getBusinessUnit(), req.getNcLetter());
+        response.setNclineC(nclineCaCo);
         return response;
     }
 
@@ -4305,21 +4353,41 @@ public class NonconformanceService {
         BigDecimal qtyNcr = BigDecimal.ZERO;
         List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         Set<Long> destroyedSerials = new HashSet<>();
+        List<Long> mrbTransactSn = new ArrayList<>();
         for(NcLineDataDTO line : ncLines){
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(disp != null && ("S").equals(disp.getMrpDisCode())){
+            if(disp != null && (("S").equals(disp.getMrpDisCode()) || ("D").equals(disp.getMrpDisCode()))){ //Scrap/Destroyed in test
                 for(NcSerialDisp ncSerialDisp : ncSerialDispList){
                     if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
                         destroyedSerials.add(ncSerialDisp.getNcTransactSn());
                     }
                 }
+            } else if(disp != null && ("M").equals(disp.getMrpDisCode())) {
+                //MRB
+                for(NcSerialDisp ncSerialDisp : ncSerialDispList){
+                    if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
+                        mrbTransactSn.add(ncSerialDisp.getNcTransactSn());
+                    }
+                }
             }
         }
+        
+        List<NcSerialMaster> mrbSerialMaster = nonconformanceDAO.getSerialByTransactSn(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), mrbTransactSn);
+        Map<String, NcSerialMaster> mrbSerialMasterBySerial = mrbSerialMaster.stream().collect(Collectors.toMap(NcSerialMaster::getSn, Function.identity()));
+        
         scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));    
         if("T".equals(ncRecord.getNcSerials())) {
             //Serial
             List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
             List<String> serials = serialMaster.stream().map(serialR -> serialR.getSn()).collect(Collectors.toList());
+            if(!mrbSerialMaster.isEmpty() && serials != null && !serials.isEmpty()) {
+                for(Iterator<String> iterator = serials.iterator(); iterator.hasNext(); ){            
+                    String serialNum = iterator.next();
+                    if(mrbSerialMasterBySerial.get(serialNum) != null) {
+                        iterator.remove();
+                    }
+                }
+            }
             if(serials != null && !serials.isEmpty()) {
                 Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRecord);
                 Long ncrToDecrement = serials.size() - serialWithOpenNc;
