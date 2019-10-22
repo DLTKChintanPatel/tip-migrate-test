@@ -394,6 +394,9 @@ public class SourceInspectionService {
                 errorMessage = siConfig.getDfltContact1();
             }
             if(!siConfig.getDfltContact2().equals("")){
+                if(errorMessage.length() > 0) {
+                    errorMessage = errorMessage.concat(" ");
+                }
                 errorMessage = errorMessage.concat( siConfig.getDfltContact2());
                         
             }

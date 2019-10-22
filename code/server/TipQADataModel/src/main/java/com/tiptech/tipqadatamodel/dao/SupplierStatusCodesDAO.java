@@ -156,8 +156,8 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         sql.append(" FROM SR_STAT_CHANGE SC ");
         sql.append(" LEFT JOIN SR_VALID_STATUS VS ON ");
         sql.append(" VS.SUPPLIER_STATUS = SC.SUPPLIER_STATUS AND ");
-        sql.append(" VS.BUSINESS_UNIT IN :BUSINESS_UNIT_LIST WHERE ");
-        sql.append(" SC.BUSINESS_UNIT = :BUSINESS_UNIT AND ");
+        sql.append(" VS.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) WHERE ");
+        sql.append(" SC.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) AND ");
         sql.append(" SC.V_NUMBER = :SUPPLIER ");
         if ( !StringUtils.isEmpty(siteCode) ) {
             sql.append("AND SC.SITE_CODE = :SITE_CODE ");
