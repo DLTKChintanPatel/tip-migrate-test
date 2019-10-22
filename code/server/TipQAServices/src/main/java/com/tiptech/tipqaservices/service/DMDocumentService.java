@@ -1,5 +1,5 @@
-// LINT_TAG 130EA5A392AC1C86F07DDF18DC7E741F21465F4E4E31B59D9F56B28B64C83ED0
-// LINT_TAG E6F3F711A169D2E9262CFADDD047CD7364FF9281805C383355EFC91171E596F9
+// LINT_TAG 51B6B08A656844F4B9AEBFDD431474194D90830DEE4153CAD8B12D7EAB3BF50C
+// LINT_TAG A497B1EA0772559437F7658AC15089B68050A364089628B435483C2FB6648DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2506,7 +2506,7 @@ public class DMDocumentService {
                 memoRequestDTO.setBusinessUnit(request.getBusinessUnit());
                 memoRequestDTO.setrStatus("A");
                 memoRequestDTO.setMtsn(dmProcessReport.getPageHeaderMtsn());
-                String headerText = memoService.getMemoText( memoRequestDTO, request.getBusinessUnit(), false ).getText();
+                String headerText = memoService.getMemoText( memoRequestDTO, request.getBusinessUnit(), false ).getMemoHtml();
                 dmPageHeaderData.setHeaderText(headerText);
             } 
             else {
@@ -2599,7 +2599,7 @@ public class DMDocumentService {
                 memoRequestDTO.setBusinessUnit(request.getBusinessUnit());
                 memoRequestDTO.setrStatus("A");
                 memoRequestDTO.setMtsn(dmProcessReport.getPageFooterMtsn());
-                String footerText = memoService.getMemoText( memoRequestDTO, request.getBusinessUnit(), false ).getText();
+                String footerText = memoService.getMemoText( memoRequestDTO, request.getBusinessUnit(), false ).getMemoHtml();
                 dmPageHeaderData.setFooterText(footerText);
             }
             else {
