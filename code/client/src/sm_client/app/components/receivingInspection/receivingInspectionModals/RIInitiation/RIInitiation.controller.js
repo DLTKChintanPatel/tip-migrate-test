@@ -1,4 +1,4 @@
-// LINT_TAG 11274D1ED9CEF8039EF26E294E83E3669F04298F0C781913F04BD3940359B0D4
+// LINT_TAG 5D6DE085C0DDF55DFF458A22267B6AB38976C0867880EB1114A1779678F7EC6A
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -467,9 +467,18 @@ class RIInitiationController extends ReceivingInspectionController {
                                  * As of now, the associatedSubtiers does not get displayed at all once the window is closed.
                                  */
                                 if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length <= 0) {
+                                    for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
+                                        if (i == 0) {
+                                            this.domain.associatedSubtiers[i].associatedToReceipt = true;
+                                        }
+                                        this.domain.associatedSubtiers[i].supplierNumber = this.domain.associatedSubtiers[i].subTierNumber;
+                                        this.domain.associatedSubtiers[i].supplierName = this.domain.associatedSubtiers[i].subTierName;
+                                        //this.domain.associatedSubtiers[i].businessUnit = this.userData.businessUnit;
+                                        this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
+                                    }
                                     this.domain.riAssociatedSubTierSuppliersGridData = this.domain.associatedSubtiers;
                                 }
-                                for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+                                for (let i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                                     let findIndex = this.domain.associatedSubtiers.findIndex((record) => {
                                         return record.subTierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber;
                                     });
