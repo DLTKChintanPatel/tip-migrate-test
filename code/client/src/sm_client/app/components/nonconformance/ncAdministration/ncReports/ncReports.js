@@ -1,4 +1,4 @@
-// LINT_TAG B749BBB3E28EEF5910CD827BF059B519F1C0E8C62BCAF896CA4D48ACD83B7C3C
+// LINT_TAG DB68272288E87B196524F19F61D3B568F696D9D66A1058233B228D22635EBA6A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -7,15 +7,23 @@ import 'angular-sanitize';
 import ncReportsComponent from './ncReports.component.js';
 import ncReportsDomain from './ncReports.domain';
 import ncReportsService from './ncReports.svc';
-import ncReportsPareto from './ncReportsPareto/ncReportsPareto'
-import ncDailyActivityLog from './ncDailyActivityLog/ncDailyActivityLog'
+import ncReportsPareto from './ncReportsPareto/ncReportsPareto';
+import ncDailyActivityLog from './ncDailyActivityLog/ncDailyActivityLog';
+import ncNcToCaRelation from './ncNcToCaRelation/ncNcToCaRelation';
+import ncNcToChRelation from './ncNcToChRelation/ncNcToChRelation';
+import ncReportsAging from './ncReportsAging/ncReportsAging'
+import ncReportsHistory from './ncReportsHistory/ncReportsHistory';
 import 'angular-ui-sortable';
 
 let ncReports = angular.module( 'app.ncreports', [
     'ui.router',
-    'ui.bootstrap',  
-    ncReportsPareto.name,  
-    ncDailyActivityLog.name  
+    'ui.bootstrap',
+    ncReportsPareto.name,
+    ncDailyActivityLog.name,
+    ncNcToCaRelation.name,
+    ncNcToChRelation.name,
+    ncReportsAging.name,
+    ncReportsHistory.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );
