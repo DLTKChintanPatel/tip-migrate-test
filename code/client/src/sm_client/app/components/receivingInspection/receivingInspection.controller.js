@@ -1,4 +1,4 @@
-// LINT_TAG C2522504C718703C1446D06CEA953005DA171D400B171350D45E29447D2542D4
+// LINT_TAG 9627314694236EEE0212829A0DEA771EFA1FBD391D042FAF933CDA7DC8E1D058
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -464,7 +464,6 @@ class ReceivingInspectionController extends ComponentController {
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
-					this.domain.setPsPwAdmin(data.data.psPwAdmin);
                     this.canCreateSiModule = (data.data.riPwAdmin && data.data.riPwAdmin.recordSourceInsp == 'T');
                 }
             });
