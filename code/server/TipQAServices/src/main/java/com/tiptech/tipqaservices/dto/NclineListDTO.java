@@ -7,6 +7,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
+import com.tiptech.tipqadatamodel.domain.NclineC;
 import java.util.List;
 import static java.util.Objects.isNull;
 
@@ -18,6 +19,7 @@ public class NclineListDTO extends NcBaseDTO {
 
     private List<Ncline> ncLineList;
     private List<NcSerialCreateDTO> serialCreate;
+    private List<NclineC> ncLineC;
 
     public List<Ncline> getNcLineList() {
         return ncLineList;
@@ -35,6 +37,15 @@ public class NclineListDTO extends NcBaseDTO {
         this.serialCreate = serialCreate;
     }
 
+    public List<NclineC> getNcLineC() {
+        return ncLineC;
+    }
+
+    public void setNcLineC(List<NclineC> ncLineC) {
+        this.ncLineC = ncLineC;
+    }
+
+    
     @Override
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
