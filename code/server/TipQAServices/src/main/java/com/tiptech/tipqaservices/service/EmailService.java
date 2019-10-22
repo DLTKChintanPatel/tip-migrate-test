@@ -212,9 +212,14 @@ public class EmailService {
             for(CaSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
-            messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
+            if("TASK_PLAN".equals(emailFor)){
+                messageText = generateCaTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
+            }
+            else{
+                messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue,
                                    dateExtended, dateActionDue);
+            }
         } else if ( "RI".equalsIgnoreCase(module) ) {
            messageText = generateSiEmailText(documentNumber, memoText, whoResp, whoRespFormattedName, whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue); 
         } else if ( "AM".equalsIgnoreCase(module) ) {
@@ -387,6 +392,17 @@ public class EmailService {
 
     private String generateNcTaskPlanEmailText(String documentNumber, String whoResp, Date dateActionDue, Date dateToday, String taskPlan, String taskPlanDesc){
         String emailText = "NC document" + " " + documentNumber;
+        
+        emailText = emailText + " Task Plan task " + taskPlan + " (" + taskPlanDesc + ") was assigned to " + whoResp + " on " + dateToday.toString();
+        
+        if(!isNull(dateActionDue)){
+            emailText = emailText + " with Date Action Due = " + dateActionDue;
+        }
+        return emailText;    
+    }
+    
+    private String generateCaTaskPlanEmailText(String documentNumber, String whoResp, Date dateActionDue, Date dateToday, String taskPlan, String taskPlanDesc){
+        String emailText = "CA document" + " " + documentNumber;
         
         emailText = emailText + " Task Plan task " + taskPlan + " (" + taskPlanDesc + ") was assigned to " + whoResp + " on " + dateToday.toString();
         
