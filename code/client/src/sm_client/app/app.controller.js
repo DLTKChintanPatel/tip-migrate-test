@@ -1,4 +1,4 @@
-// LINT_TAG D0E42263DB0C119597EDD15F0A920A124363941411B4798FFB4B6D878F60D9D1
+// LINT_TAG 73FBF68028B608F6EC4EECEAA6681E7A04744598E3147054B6161ACD55F09C44
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3200,6 +3200,13 @@ class AppController extends ComponentController {
                                         "url":        "app.careports.careportslisting",
                                         "parentName": "app.careports.careportslisting",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaListCaRpt112 ? this.userData.menuAccessMap.CAfrmCaListCaRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaRelaCaToAmRpt112'),
+                                        "name":       lang.CA_TO_AM_RELATION,
+                                        "url":        "app.careports.careportstoamrelation",
+                                        "parentName": "app.careports.careportstoamrelation",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaRelaCaToAmRpt112 ? this.userData.menuAccessMap.CAfrmCaRelaCaToAmRpt112.accessType : "N"
                                     },
                                 ]
                             }
