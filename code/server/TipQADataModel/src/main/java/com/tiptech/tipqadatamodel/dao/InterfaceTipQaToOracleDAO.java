@@ -1,4 +1,4 @@
-// LINT_TAG 246F076E1FC6FD2DD2B8D25BC2AB2CB5C50338854CEC8AFC8F5C8479574FE0BE
+// LINT_TAG 4C1E5FBEF2B396B0C41D79A9CD28398C29CB7D88938A6EB78B271104F17926A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,7 +129,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setTimestamp("lastUpdateDate", now);
             query.setTimestamp("creationDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
             query.setLong("createdBy",-1L);
-            query.setTimestamp("transactionDate",(java.sql.Timestamp) now);
+            query.setTimestamp("transactionDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
             query.setLong("organizationId",Long.parseLong(gHostTrans.getWarehouse())); 
             query.setLong("transactionQuantity",gHostTrans.getQtyAccepted().longValue()); 
             query.setString("transactionUom",gHostTrans.getInventoryUom());

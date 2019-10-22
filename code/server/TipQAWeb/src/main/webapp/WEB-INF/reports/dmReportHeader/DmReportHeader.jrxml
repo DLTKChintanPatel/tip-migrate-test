@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caApprovalsSubreport" pageWidth="555" pageHeight="842" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="93e46b2b-887c-4b17-8acf-ef65c44513d8">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.3310000000000024"/>
-	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.zoom" value="2.5937424601000068"/>
+	<property name="ireport.x" value="12"/>
+	<property name="ireport.y" value="493"/>
 	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
 		<defaultValueExpression><![CDATA["F:\\TipGit\\server\\TipQABase\\TipQAWeb\\src\\main\\webapp\\WEB-INF\\reports\\riReport\\"]]></defaultValueExpression>
 	</parameter>
@@ -44,7 +44,7 @@
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="8" y="4" width="86" height="13" uuid="5d158f71-45ee-405d-8690-98685e1d2f60"/>
-				<textElement>
+				<textElement markup="html">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{headerText}]]></textFieldExpression>
@@ -361,7 +361,7 @@
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="6" y="34" width="86" height="13" uuid="02c91eef-d135-4892-a3cc-8bf97c695891"/>
-				<textElement>
+				<textElement markup="html">
 					<font size="8" isBold="false"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{footerText}]]></textFieldExpression>

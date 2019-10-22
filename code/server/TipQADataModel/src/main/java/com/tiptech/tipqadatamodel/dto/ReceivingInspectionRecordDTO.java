@@ -92,7 +92,6 @@ public class ReceivingInspectionRecordDTO {
     private String forceFOnNextR;
     private List<CustomDataDTO> additionalFields;
     private Date shelfLifeExpire;
-    private String certNum;
     private String businessUnit;
     private String srCategory;
     private Long riRecordPk;
@@ -797,14 +796,6 @@ public class ReceivingInspectionRecordDTO {
     public void setShelfLifeExpire(Date shelfLifeExpire) {
         this.shelfLifeExpire = shelfLifeExpire;
     }
-
-    public String getCertNum() {
-        return certNum;
-    }
-
-    public void setCertNum(String certNum) {
-        this.certNum = certNum;
-    } 
     
     public Long getRiRecordPk() {
         return riRecordPk;

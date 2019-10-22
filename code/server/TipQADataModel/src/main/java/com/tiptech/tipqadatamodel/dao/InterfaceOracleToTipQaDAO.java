@@ -1,4 +1,4 @@
-// LINT_TAG 71F1EAA27595C2C9A145BF85EAE696A274C15AF8DD146C8AA995EB71B8585B24
+// LINT_TAG 4CE29CBFBA5D16AB1487CB0CDD1AF7BC378FCF49C074B63A8A45C709B4D9D4A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1056,6 +1056,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
         } finally {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order", logs);
+            agentLog.pushAgentLog(logs, true);
         }
         return response;
     }
@@ -1853,7 +1854,20 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         StringBuilder woPicklistSql = new StringBuilder(1024);
         String mainViewName = "TIPQA_WO_PICK_LIST_V";
-        woPicklistSql.append("select * from TIPQA_WO_PICK_LIST_V ");
+        woPicklistSql.append("select LAST_UPDATE_DATE, " +
+                "ORGANIZATION_ID , " +
+                "WORK_ORDER, " +
+                "COMPONENT_PART_NUMBER, " +
+                "COMPONENT_DESC, " +
+                "COMPONENT_REVISION, " +
+                "OPERATION_SEQ_NUM," +
+                "QTY_REQUIRED, " +
+                "QTY_ISSUED," +
+                "LOT_NUMBER ," +
+                "SERIAL_NUMBER ," +
+                "LL_BOM_CONFIG_ID,   " +
+                "TRANSACTION_QUANTITY " +
+                "from TIPQA_WO_PICK_LIST_V ");
         woPicklistSql.append("WHERE 1=1 ");
 
         if (!agentOptions.organizationID.isEmpty()) {
@@ -1862,6 +1876,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (!isNull(lastRan)) {
             woPicklistSql.append("AND (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
         }
+
+
         woPicklistSql.append(" ORDER BY WORK_ORDER ");      // picklist should be processed on WO break;
 
         Date hostRecordDate = null;
@@ -1894,9 +1910,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                 List<Object[]> hostWoPickLists = query.list();
                 for (Object[] queryResult : hostWoPickLists) {
-                    hostRecordDate = (Date) queryResult[0];
-                    
-                    currentWorkOrder = (String) queryResult[1];
+                    int index = 0;
+                    hostRecordDate = (Date) queryResult[index++];
+                    currentWorkOrder = (String) queryResult[2];
                     
                     if ( !Objects.equals(prevWorkOrder, currentWorkOrder) ) {
                         // check for existense of the current work order
@@ -1914,27 +1930,30 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     StgWoPickList stgWoPickList = new StgWoPickList();
 
+
                     stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
-                    stgWoPickList.setHostOrganization(queryResult[3].toString());
+                    stgWoPickList.setHostOrganization(queryResult[index++].toString());
                     stgWoPickList.setHostLastModifiedDate(hostRecordDate);
                     stgWoPickList.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgWoPickList.setHostMrpType(agentInfo.getMrpType());
                     stgWoPickList.setTransType("A");
                     stgWoPickList.setrStatus("A");
 
-                    stgWoPickList.setWorkOrder((String) queryResult[1]);
-                    stgWoPickList.setComponent((String) queryResult[6]);
-                    stgWoPickList.setComponentDesc((String) queryResult[7]);
-                    stgWoPickList.setComponentRev((String) queryResult[8]);
-                    stgWoPickList.setOperation((queryResult[9]!=null)? queryResult[9].toString() : null);
-                    stgWoPickList.setQtyRequired((BigDecimal) queryResult[10]);
-                    stgWoPickList.setQtyIssued((BigDecimal) queryResult[11]);
-                    stgWoPickList.setBatchLotCode((String) queryResult[14]);
-                    stgWoPickList.setSerialNumber((String) queryResult[15]);
-                    stgWoPickList.setLlComponentBomConfigId((queryResult[16]!=null)? queryResult[16].toString() : null);
+                    stgWoPickList.setWorkOrder((String) queryResult[index++]);
+                    stgWoPickList.setComponent((String) queryResult[index++]);
+                    stgWoPickList.setComponentDesc((String) queryResult[index++]);
+                    stgWoPickList.setComponentRev((String) queryResult[index++]);
+                    stgWoPickList.setOperation((queryResult[index]!=null)? queryResult[index].toString() : null);
+                    index++;
+                    stgWoPickList.setQtyRequired((BigDecimal) queryResult[index++]);
+                    stgWoPickList.setQtyIssued((BigDecimal) queryResult[index++]);
+                    stgWoPickList.setBatchLotCode((String) queryResult[index++]);
+                    stgWoPickList.setSerialNumber((String) queryResult[index++]);
+                    stgWoPickList.setLlComponentBomConfigId((queryResult[index]!=null)? queryResult[index].toString() : null);
+                    index++;
                     stgWoPickList.setWarehouse(stgWoPickList.getHostOrganization());
 
-                    Long transQty = (queryResult[12] != null )? ((BigDecimal) queryResult[12]).longValue() : null;
+                    Long transQty = (queryResult[index] != null )? ((BigDecimal) queryResult[index]).longValue() : null;
 
                     if (transQty != null && transQty < 0 ) {
                         stgWoPickList.setrStatus("P");
