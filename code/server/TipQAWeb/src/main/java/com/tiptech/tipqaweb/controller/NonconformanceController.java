@@ -99,6 +99,8 @@ import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
+import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
@@ -1929,6 +1931,21 @@ public class NonconformanceController {
             }
         } catch (Exception e) {
             response = new NcClsLetterResponseDTO();
+            //System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/getCaCoLetter", method = RequestMethod.PUT)
+    public @ResponseBody NcCaCoLetterResponseDTO getNcCaCoLetter(@RequestBody NcCaCoLetterRequestDTO req) {
+        NcCaCoLetterResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = nonconformanceService.getNcCaCoLetter(req);
+            }
+        } catch (Exception e) {
+            response = new NcCaCoLetterResponseDTO();
             //System.out.println(req.toString());
             logger.error(e.getMessage(), e);
         }

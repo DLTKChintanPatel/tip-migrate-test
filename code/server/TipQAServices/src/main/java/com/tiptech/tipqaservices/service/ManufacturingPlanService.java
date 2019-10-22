@@ -1068,7 +1068,8 @@ public class ManufacturingPlanService {
                             continue;
                         }
                         GOperation gOp = operationDAO.getOperation(step.getOperationCode(), step.getPlanNumber(), step.getPlanRevision(), businessUnitList);
-                        if (!"T".equals(gOp.getCommonOperation())
+                        if (gOp != null &&
+                                !"T".equals(gOp.getCommonOperation())
                                 && !Objects.equals(gOp.getPlanNumber(), manufacturingPlanToCancel.getPlanNumber())
                                 && !Objects.equals(gOp.getPlanRevision(), manufacturingPlanToCancel.getPlanRevision())) {
                             gOp.setRevision(gOp.getRevision() + 1);
