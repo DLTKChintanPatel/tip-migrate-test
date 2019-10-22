@@ -1,4 +1,4 @@
-// LINT_TAG A84F0F21C7C5322E14B9881DA0FA6619CA7637015BE5FE532F76141A2CD409B5
+// LINT_TAG 553DA8EA87841959274E739210DF4BDC9DAF102AA3B60098D88A190762B493CA
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -251,6 +251,7 @@ import java.util.HashSet;
 import java.util.Iterator;
 import static java.util.Objects.isNull;
 import java.util.Set;
+import java.util.function.Function;
 import java.util.logging.Level;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -4352,21 +4353,41 @@ public class NonconformanceService {
         BigDecimal qtyNcr = BigDecimal.ZERO;
         List<NcSerialDisp> ncSerialDispList = nonconformanceDAO.getNcSerialDispList(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         Set<Long> destroyedSerials = new HashSet<>();
+        List<Long> mrbTransactSn = new ArrayList<>();
         for(NcLineDataDTO line : ncLines){
             GDispCodes disp = dispositionCodesDAO.getDisposition(line.getDisposition(), businessUnitList);
-            if(disp != null && (("S").equals(disp.getMrpDisCode()) || ("D").equals(disp.getMrpDisCode()))){
+            if(disp != null && (("S").equals(disp.getMrpDisCode()) || ("D").equals(disp.getMrpDisCode()))){ //Scrap/Destroyed in test
                 for(NcSerialDisp ncSerialDisp : ncSerialDispList){
                     if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
                         destroyedSerials.add(ncSerialDisp.getNcTransactSn());
                     }
                 }
+            } else if(disp != null && ("M").equals(disp.getMrpDisCode())) {
+                //MRB
+                for(NcSerialDisp ncSerialDisp : ncSerialDispList){
+                    if(ncSerialDisp.getNcLetter().equals(line.getNcLetter()) && ncSerialDisp.getLineNumber() == line.getLineNumber()) {
+                        mrbTransactSn.add(ncSerialDisp.getNcTransactSn());
+                    }
+                }
             }
         }
+        
+        List<NcSerialMaster> mrbSerialMaster = nonconformanceDAO.getSerialByTransactSn(ncRecord.getNcsn(), ncRecord.getBusinessUnit(), mrbTransactSn);
+        Map<String, NcSerialMaster> mrbSerialMasterBySerial = mrbSerialMaster.stream().collect(Collectors.toMap(NcSerialMaster::getSn, Function.identity()));
+        
         scrapQty = scrapQty.add(BigDecimal.valueOf( destroyedSerials.size() ));    
         if("T".equals(ncRecord.getNcSerials())) {
             //Serial
             List<NcSerialMaster> serialMaster = nonconformanceDAO.getNcSerialMasters(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
             List<String> serials = serialMaster.stream().map(serialR -> serialR.getSn()).collect(Collectors.toList());
+            if(!mrbSerialMaster.isEmpty() && serials != null && !serials.isEmpty()) {
+                for(Iterator<String> iterator = serials.iterator(); iterator.hasNext(); ){            
+                    String serialNum = iterator.next();
+                    if(mrbSerialMasterBySerial.get(serialNum) != null) {
+                        iterator.remove();
+                    }
+                }
+            }
             if(serials != null && !serials.isEmpty()) {
                 Long serialWithOpenNc = this.getSerialWithOpenNc(serials, ncRecord);
                 Long ncrToDecrement = serials.size() - serialWithOpenNc;
