@@ -989,16 +989,16 @@ public class WorkOrderDAO extends BaseDAO {
                 + " WHERE     (WORK_ORDER = :workOrder )\n"
                 + "       AND (ROUTE_REV = :routeRev)\n"
                 + "       AND (BUSINESS_UNIT = :businessUnit )\n"
-                + "       AND (R_STATUS = 'A');\n"
-                + "INSERT INTO G_WORK_ORDERS_AUDIT"
-                + " SELECT * FROM G_WORK_ORDERS"
-                + " WHERE WORK_ORDER = :workOrder"
-                + " AND BUSINESS_UNIT = :businessUnit"
-                + " AND R_STATUS = 'A'"
-                + " AND ROUTE_REV = :newRouteRev";
+                + "       AND (R_STATUS = 'A') ";
+//                + "INSERT INTO G_WORK_ORDERS_AUDIT"
+//                + " SELECT * FROM G_WORK_ORDERS"
+//                + " WHERE WORK_ORDER = :workOrder"
+//                + " AND BUSINESS_UNIT = :businessUnit"
+//                + " AND R_STATUS = 'A'"
+//                + " AND ROUTE_REV = :newRouteRev";
 
 
-        boolean success = false;
+        boolean success = true;
         long newRouteRev = routeRev + 1;
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql);
@@ -1006,8 +1006,28 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameter("workOrder", workOrder);
         query.setParameter("routeRev", routeRev);
         query.setParameter("newRouteRev", newRouteRev);
-        success = query.executeUpdate() > 0;
+        query.executeUpdate();
         return success;
+    }
+    
+    public void insertGWorkOrdersAudit(GWorkOrders gWO) throws SQLException {
+        Transaction tx = null;
+        GWorkOrdersAudit gWoAud = new GWorkOrdersAudit();
+        PropertyHelper.copyProperties(gWO, gWoAud);
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.save(gWoAud);
+            tx.commit();
+            session.close();
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            session.close();
+            throw e;
+        }
     }
 
     public List<String> getWorkOrderSerialForOp(String workOrder, String businessUnit, String operation, Long step, Long substep) {

@@ -52,6 +52,7 @@ public class LoggedInUsersController {
                 loggedInUsersService.saveOrUpdateLoggedInUsers(request);
             }
         } catch (Throwable e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
         }
     }

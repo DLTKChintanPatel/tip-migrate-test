@@ -1,3 +1,4 @@
+// LINT_TAG 439C9DBF5CFDDB11DCD25F1BA089B21D9D7C915899867188CFCD4E6BC9E953F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,6 +74,38 @@ public class NcTaskPlanDTO {
     private String skillLevel;
     private Long escsn;
     private String preventPriorTaskEditSeq;
+
+    public NcTaskPlanDTO(int index, String taskPlanText, String taskPlanType, long tpsn, long parentTpsn, long ncsn, String ncLetter, long lineNumber, String businessUnit, String taskCode, String taskDesc, Long taskPlanMtsn, long attachGrpTaskPlan, String isTaskPlanTextRevised, String taskComplete, String inspectComplete, long revision, String whoModified, Long taskId, Long predecessorId, Long ncLetterOrd, Long taskSequence, Long resultMtsn, long attachGrpResult, String isResultTextRevised, String skillLevel) {
+        this.index = index;
+        this.taskPlanText = taskPlanText;
+        this.taskPlanType = taskPlanType;
+        this.tpsn = tpsn;
+        this.parentTpsn = parentTpsn;
+        this.ncsn = ncsn;
+        this.ncLetter = ncLetter;
+        this.lineNumber = lineNumber;
+        this.businessUnit = businessUnit;
+        this.taskCode = taskCode;
+        this.taskDesc = taskDesc;
+        this.taskPlanMtsn = taskPlanMtsn;
+        this.attachGrpTaskPlan = attachGrpTaskPlan;
+        this.isTaskPlanTextRevised = isTaskPlanTextRevised;
+        this.taskComplete = taskComplete;
+        this.inspectComplete = inspectComplete;
+        this.revision = revision;
+        this.whoModified = whoModified;
+        this.taskId = taskId;
+        this.predecessorId = predecessorId;
+        this.ncLetterOrd = ncLetterOrd;
+        this.taskSequence = taskSequence;
+        this.resultMtsn = resultMtsn;
+        this.attachGrpResult = attachGrpResult;
+        this.isResultTextRevised = isResultTextRevised;
+        this.skillLevel = skillLevel;
+    }
+
+    public NcTaskPlanDTO() {
+    }
     
     public int getIndex() {
         return index;

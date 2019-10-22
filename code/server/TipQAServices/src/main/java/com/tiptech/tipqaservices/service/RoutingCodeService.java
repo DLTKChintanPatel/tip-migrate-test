@@ -1,4 +1,4 @@
-// LINT_TAG DF3C41EE29A201C3DDE28EF82FEDE880A17EC029B32D4B73511857D2F473945
+// LINT_TAG EDD128D93FE5B49D35850C66FCBC379C19A5695E460412FA0F716A3212979A2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GRouteOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkCenter;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCodeQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
@@ -242,6 +243,19 @@ public class RoutingCodeService {
         route.setRStatus("I");
         routeCodeDAO.saveOrUpdateRouteCode(route, false);
         return response;
+   }
+   
+   public RoutingOpResponseDTO getAllRoutingOpCodes(BaseRequestDTO req) {
+       RoutingOpResponseDTO response = new RoutingOpResponseDTO();
+       
+       List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
+       
+       OperationCodeQueryRequestDTO opCodeReq = new OperationCodeQueryRequestDTO();
+       opCodeReq.setBusinessUnit(req.getBusinessUnit());
+       
+       List<GOperation> operationList = operationDAO.getOperationCodes(opCodeReq, businessUnitList);
+       response.setOperationList(operationList);
+       return response;
    }
    
    public RoutingOpResponseDTO getRoutingOpCodes(RoutingOpRequestDTO req){
