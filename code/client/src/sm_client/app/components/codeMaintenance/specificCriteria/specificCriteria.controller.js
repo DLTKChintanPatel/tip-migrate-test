@@ -488,6 +488,7 @@ class SpecificCriteriaController extends ComponentController {
                 break;
             default:
                 let self = this;
+                angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "hide" );
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.domain.focusId;
                 } );
