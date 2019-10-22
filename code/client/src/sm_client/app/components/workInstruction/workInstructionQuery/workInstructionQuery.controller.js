@@ -1,4 +1,4 @@
-// LINT_TAG 42238F5C29208B92875596644CAFA3197A345C8D9627BA86419B197B11646ADA
+// LINT_TAG 26ED526172FAF8B13E866BA6336A0AB043E65EFD7BBC9700D2B546D3360E048A
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -21,7 +21,7 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class WorkInstructionQueryController extends WorkInstructionController {
-    constructor ( dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $location, $timeout, $compile ) {
+    constructor ( dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
         super(dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile);
 
         this.domain = workinstructiondomain;

@@ -21,10 +21,10 @@ class SmProcessCapabilityController extends SupplierMasterController {
         this.smProcessCapabilityGridData = [];
         this.capabilityCodes = [];
 
+        let self = this;
         if (this.vari) {
             this.smProcessCapabilityGridConfig = this.getListGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.smProcessCapabilityGridConfig = self.getListGridConfig(self.vari);
@@ -50,7 +50,6 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
         this.loadProcessCapabilities();
 
-        let self = this;
         $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
@@ -250,13 +249,17 @@ class SmProcessCapabilityController extends SupplierMasterController {
             "supplierNumber": this.domain.currentSupplierNumber,
             "siteCode":       this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             "businessUnit":   this.domain.supplierBusinessUnit,
-            "loginId":        this.userData.loginId
+            "loginId":        this.userData.loginId,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
         };
+        let self = this;
         this.smProcessCapabilityService.loadProcessCapabilities(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                    //this.$state.go('error', { "data": data.message });
+                    this.warningMessage = self.vari[0][data.message];
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.smProcessCapabilityGridData = data.supplierProcessCapability;
                 }

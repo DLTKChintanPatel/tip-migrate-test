@@ -155,7 +155,7 @@ class SmAddressController extends SupplierMasterController {
                 "elementType":       "input",
                 "displayLabelID":    "SITE_CODE",
                 "isVisible":         true,
-                "isReadOnly":        (this.activateBySiteCode ? false : true),
+                "isReadOnly":        true,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
