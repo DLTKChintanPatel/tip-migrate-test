@@ -1,4 +1,4 @@
-// LINT_TAG 73FBF68028B608F6EC4EECEAA6681E7A04744598E3147054B6161ACD55F09C44
+// LINT_TAG 694AF178BFA01E19A6A715DC19F3D20FA9923B998DB474BC182A1900F514DF72
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3202,11 +3202,32 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.CAfrmCaListCaRpt112 ? this.userData.menuAccessMap.CAfrmCaListCaRpt112.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaRespPendRpt112'),
+                                        "name":       lang.CA_RESPONSE_PENDING,
+                                        "url":        "app.careports.caresponsepending",
+                                        "parentName": "app.careports.caresponsepending",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaRespPendRpt112 ? this.userData.menuAccessMap.CAfrmCaRespPendRpt112.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('CAfrmCaRelaCaToAmRpt112'),
                                         "name":       lang.CA_TO_AM_RELATION,
                                         "url":        "app.careports.careportstoamrelation",
                                         "parentName": "app.careports.careportstoamrelation",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaRelaCaToAmRpt112 ? this.userData.menuAccessMap.CAfrmCaRelaCaToAmRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaRelaCaToChRpt112'),
+                                        "name":       lang.CA_TO_CH_RELATION,
+                                        "url":        "app.careports.careportstochrelation",
+                                        "parentName": "app.careports.careportstochrelation",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaRelaCaToChRpt112 ? this.userData.menuAccessMap.CAfrmCaRelaCaToChRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaRelaCaToNcRpt112'),
+                                        "name":       lang.CA_TO_NC_RELATION,
+                                        "url":        "app.careports.careportstoncrelation",
+                                        "parentName": "app.careports.careportstoncrelation",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaRelaCaToNcRpt112 ? this.userData.menuAccessMap.CAfrmCaRelaCaToNcRpt112.accessType : "N"
                                     },
                                 ]
                             }
