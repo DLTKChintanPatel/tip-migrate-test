@@ -451,6 +451,13 @@ class AppController extends ComponentController {
                     document.getElementById("submitBU").disabled = false;
                     console.log("CliCKED");
                 },
+                "onInitialized": function (e) {
+                    var parentKey = options.key;
+                    var parentGrid = options.component;
+                    if (parentGrid.isRowSelected(parentKey)) {
+                        e.component.selectAll();
+                    }
+                },
                 "columns": [ {
                     "dataField": "businessUnit",
                     "caption":   "Business Unit"
@@ -4412,10 +4419,7 @@ class AppController extends ComponentController {
                                         "name":       lang.PROJECT_TO_PROGRAM,
                                         "url":        "app.projecttoprogramrelation.projecttoprogramrelationquery",
                                         "parentName": "app.projecttoprogramrelation",
-                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'E' ? 'E' :
-                                            (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'E' ? 'E' :
-                                                (this.userData.menuAccessMap.MDfrmProjectToProgram953 == 'V' ? 'V' :
-                                                    (this.userData.menuAccessMap.RIfrmProjectToProgram70 == 'V' ? 'V' : 'N')))
+                                        "accessType": this.userData.menuAccessMap.MDfrmProjectToProgram953 ? this.userData.menuAccessMap.MDfrmProjectToProgram953.accessType : "N"
                                     }
                                 ]
                             }

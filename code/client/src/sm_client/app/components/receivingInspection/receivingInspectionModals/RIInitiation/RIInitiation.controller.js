@@ -466,7 +466,7 @@ class RIInitiationController extends ReceivingInspectionController {
                                  * Not sure why the team has two calls and two lists here. Adding this so the grid is displayed.
                                  * As of now, the associatedSubtiers does not get displayed at all once the window is closed.
                                  */
-                                if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length < 0) {
+                                if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length <= 0) {
                                     this.domain.riAssociatedSubTierSuppliersGridData = this.domain.associatedSubtiers;
                                 }
                                 for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {

@@ -1756,6 +1756,7 @@ class NonconformanceController extends ComponentController {
             this.$state.go(stateToGo, params);
             this.domain.stateToReturn = null;
             this.domain.previousState = null;
+            this.domain.siState = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
                 let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };

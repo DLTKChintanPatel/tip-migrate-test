@@ -361,14 +361,16 @@ class SmCommodityController extends SupplierMasterController {
         let commodityRequestDTO = {
             "businessUnit":   this.domain.supplierBusinessUnit,
             "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.domain.currentSiteCode
+            "siteCode":       this.domain.currentSiteCode,
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
         };
+        let self = this;
         this.dataService.getCommodityStatusList(commodityRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element("#warningMess").modal("show");
+                    this.warningMessage = self.vari[0][data.data.message];
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.smCommodityGridData = data.data.commodityStatusResponseDTO;
                     $log.info("smCommodityGridData len = " + this.smCommodityGridData.length);
