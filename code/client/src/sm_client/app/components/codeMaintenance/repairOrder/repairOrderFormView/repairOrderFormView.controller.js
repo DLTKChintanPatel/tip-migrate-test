@@ -28,6 +28,7 @@ class RepairOrderFormViewController extends RepairOrderController {
                 "appliesToFracas":     "F",
                 "useAutogenTraceInRi": "F",
                 "useProgramMrbAppr":   "F",
+                "RStatus":             "A"
             };
         }
 
@@ -69,7 +70,11 @@ class RepairOrderFormViewController extends RepairOrderController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                "businessUnit": self.userData.businessUnit,
+                "businessUnit":        self.userData.businessUnit,
+                "appliesToFracas":     "F",
+                "useAutogenTraceInRi": "F",
+                "useProgramMrbAppr":   "F",
+                "RStatus":             "A"
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -118,7 +123,7 @@ class RepairOrderFormViewController extends RepairOrderController {
     }
 
     openPartNumberFind() {
-        if (!this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
+        if (!this.domain.viewOnly && this.record.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
             openPartNumberFindForm(this, true);
         }
     }
@@ -132,7 +137,7 @@ class RepairOrderFormViewController extends RepairOrderController {
     }
 
     openCustomerFind() {
-        if (!this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
+        if (!this.domain.viewOnly && this.record.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
             angular.element('#customerQuery').modal('show');
             openCustomerFindForm(this);
         }
