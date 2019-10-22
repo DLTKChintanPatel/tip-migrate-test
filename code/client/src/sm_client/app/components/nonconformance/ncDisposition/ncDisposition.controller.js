@@ -82,7 +82,7 @@ class ncDispositionController extends NonconformanceController {
         this.isMultipleWorkOrderAttachedWithNC = false;
         this.isMultiWorkWithZeroSplit = false;
         this.isQtyReadOnly = false;
-
+     
         this.getDefectCodes().then(data => {
             if (data && data.length) {
                 for (let i = 0; i < data.length; i++) {
@@ -2270,7 +2270,7 @@ class ncDispositionController extends NonconformanceController {
                 this.determineCanEditThisStatus();
                 this.enableDisableFields();
                 this.isFirstLoad = false;
-            }
+            }           
         });
     }
 
