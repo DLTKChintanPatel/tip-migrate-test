@@ -1,4 +1,4 @@
-// LINT_TAG A61118F43BBCBD64757A967530792A4646AF855CCB5921519C6785C0E9F2ECDD
+// LINT_TAG D8A8E06B651D8FF79A5FC6A14B831349F302E7F907DC639B541CF619EC3807B5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -51,7 +51,7 @@ class RiMaintenanceController extends ComponentController {
             this.riSetupData();
         }
 
-        if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
+        if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         }
     }
@@ -87,7 +87,6 @@ class RiMaintenanceController extends ComponentController {
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
-                    this.domain.setPsPwAdmin(data.data.psPwAdmin);
                 }
             });
     }

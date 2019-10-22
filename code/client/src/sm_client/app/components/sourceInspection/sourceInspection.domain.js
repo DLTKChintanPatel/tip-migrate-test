@@ -1,4 +1,4 @@
-// LINT_TAG E40A51066369DECA02F693F1D7F34C4D35268F025CF05B52B5AD77EB1A892770
+// LINT_TAG DCFA4635F8D346E490A18171F66881103849F212CE53BCF1F7E8A5640AA72B1B
 'use strict';
 import $log from 'hlog';
 
@@ -17,7 +17,6 @@ class SourceInspectionDomain {
         this.siInitData = {};
         this.siCritData = {};
         this.siRecord = {};
-        this.psPwadmin = {};
         this.ncType = {};
         this.currentSiRecordIndex = 0;
         this.ncSerailMasterList = {};
@@ -281,14 +280,6 @@ class SourceInspectionDomain {
 
     getSIRecord() {
         return this.siRecord;
-    }
-
-    setPsPwadmin(param) {
-        this.psPwadmin = param;
-    }
-
-    getPsPwadmin() {
-        return this.psPwadmin;
     }
 
     setNcType(type) {
