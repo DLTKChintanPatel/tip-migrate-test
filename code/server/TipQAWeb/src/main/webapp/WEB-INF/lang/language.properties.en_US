@@ -9345,4 +9345,6 @@ CAUSE_COMMENTS=Cause Comments
 CORRECTIVE_ACTION_COMMENTS=Corrective Action Comments
 NO_FAILED_CRITERIA = No Failed Criteria
 NO_GROUPING = No Grouping
+ALL_RESPONSES = All Responses
+LATE_RESPONSES = Late Responses
 
