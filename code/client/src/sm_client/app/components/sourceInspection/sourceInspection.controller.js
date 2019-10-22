@@ -1,4 +1,4 @@
-// LINT_TAG 97023EE0E49CDDF2CA24F248B48FFB51D843606EA9C06421B4611362DF3E045D
+// LINT_TAG A844FAD5B371AEA3AF92A88786B6365FCE926F916C9784CC11EACCB4A97EDF99
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -477,7 +477,7 @@ class SourceInspectionController extends ComponentController {
                         "businessUnit": this.userData.businessUnit,
                         "poNumber":     this.poNumber.toUpperCase(),
                         "poLine":       this.poLineNumber,
-                        "releaseNum":   this.ncRecord.releaseNum
+                        "releaseNum":   this.releaseNum
                     };
                     this.sourceInspectionService.validatePO(params).then(data => {
                         let message = data.message;
