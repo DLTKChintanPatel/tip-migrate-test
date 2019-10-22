@@ -167,7 +167,7 @@ public class AgentScheduleExecutor implements Runnable {
                                 scheduleInfo.getUnit()));
             
                 } catch (Exception e) {
-                    logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
+                    logger.error("Exception Occured in AgentScheduleExecutor", e);
                 } 
         }
 

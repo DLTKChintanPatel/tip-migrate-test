@@ -1,3 +1,4 @@
+// LINT_TAG 5D0969478AD91F518E0739EDC44542E7CB0DBC1490A191C316C7EE4D2E35A8ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +16,7 @@ public class SrCommodityStatusRequestDTO {
      private String siteCode;
      private String businessUnit;
      private String commRefNum;
+     private boolean manageSupplierBySiteCode;
 
     public SrCommodityStatusRequestDTO() {
     }
@@ -49,6 +51,14 @@ public class SrCommodityStatusRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public boolean isManageSupplierBySiteCode() {
+        return manageSupplierBySiteCode;
+    }
+
+    public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
+        this.manageSupplierBySiteCode = manageSupplierBySiteCode;
     }
 
     public boolean validate() throws Exception {

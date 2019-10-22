@@ -97,7 +97,7 @@ public class LoggedInUsersDAO extends BaseDAO {
             }
             saveOrUpdate(request);
         } catch (Exception e) {
-
+            e.printStackTrace();
         } finally {
             session.close();
         }
@@ -114,16 +114,18 @@ public class LoggedInUsersDAO extends BaseDAO {
             cr.add(Restrictions.eq("sessionId", sessionId));
             List<GLoggedInUsers> response = (List<GLoggedInUsers>) cr.list();
 
-            GLoggedInUsers userDetails = new GLoggedInUsers();
-            userDetails.setgLoggedInUsersPk(response.get(0).getgLoggedInUsersPk());
-            userDetails.setLoginid(loginId);
-            userDetails.setBusinessUnit(businessUnit);
-            userDetails.setSessionId(sessionId);
-            userDetails.setConnectTime(response.get(0).getConnectTime());
-            userDetails.setMachine(response.get(0).getMachine());
-            userDetails.setLastActive(response.get(0).getLastActive());
+            if (response != null && !response.isEmpty()) {
+                GLoggedInUsers userDetails = new GLoggedInUsers();
+                userDetails.setgLoggedInUsersPk(response.get(0).getgLoggedInUsersPk());
+                userDetails.setLoginid(loginId);
+                userDetails.setBusinessUnit(businessUnit);
+                userDetails.setSessionId(sessionId);
+                userDetails.setConnectTime(response.get(0).getConnectTime());
+                userDetails.setMachine(response.get(0).getMachine());
+                userDetails.setLastActive(response.get(0).getLastActive());
 
-            deleteObject(userDetails);
+                deleteObject(userDetails);
+            }
             success = true;
         } catch (Exception e) {
             throw e;

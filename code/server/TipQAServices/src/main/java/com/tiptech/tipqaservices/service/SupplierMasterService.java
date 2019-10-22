@@ -1,4 +1,4 @@
-// LINT_TAG 573F023733D7EEFFBA9A5A2AA15074D491A848C18A82B4B8435CEFBF14764DA9
+// LINT_TAG FF601E2DC34AEEF01FA50BBA2ADE4FF364459B7487868BC72DCCDBED5181C232
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1000,6 +1000,13 @@ public class SupplierMasterService {
 
     public SupplierProcessCapabilityListResponseDTO getSupplierProcessCapabilityList ( BaseSupplierRequestDTO req ) {
         SupplierProcessCapabilityListResponseDTO response = new SupplierProcessCapabilityListResponseDTO();
+        logger.debug( "getSupplierProcessCapabilityList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            return response;
+        }
+
         List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
         List<ProcessCapabilityDTO> capabilities = supplierProcessCapabilityDAO.getCapabilitiesBySupplier( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList );
         response.setSupplierProcessCapability( capabilities );
@@ -1112,6 +1119,13 @@ public class SupplierMasterService {
     public VendorReportSetupResponseDTO getReportSetupRecord ( VendorReportSetupRequestDTO req ) {
         GVendorReportSetup vendorReportSetup = null;
         VendorReportSetupResponseDTO vendorReportSetupDTO = null;
+        logger.debug( "getReportSetupRecord: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            vendorReportSetupDTO = new VendorReportSetupResponseDTO();
+            vendorReportSetupDTO.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            vendorReportSetupDTO.setMessage( "MANAGE_BY_SITE_ERR" );
+            return vendorReportSetupDTO;
+        }
         boolean manageBySiteCode = userInfo.isActivateSupplierBySiteCode();
         vendorReportSetup = gVendorReportSetupDAO.getReportSetupRecord( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), req.getrStatus(), manageBySiteCode );
         if ( vendorReportSetup != null ) {
@@ -1148,6 +1162,14 @@ public class SupplierMasterService {
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) && isNullorEmpty( response.getMessage() ) ) {
             String[] excludedProperties = { "GVendorReportSetupPk" };
             BeanUtils.copyProperties( request, smRecord, excludedProperties );
+            
+            if (isNullorEmpty(smRecord.getDestByFax())) {
+                smRecord.setDestByFax("F");
+            }
+            if (isNullorEmpty(smRecord.getUseAlertRating())) {
+                smRecord.setUseAlertRating("F");
+            }
+            
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
                 canSave = ( PropertyHelper.isModified( originalSmRecord, smRecord, false ) );
             }
@@ -1370,6 +1392,12 @@ public class SupplierMasterService {
 
     public PartStatusListResponseDTO getPartStatusList ( PartStatusRequestDTO req ) {
         PartStatusListResponseDTO response = new PartStatusListResponseDTO();
+        logger.debug( "getPartStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            return response;
+        }
         List<PartStatusResponseDTO> responseList = null;
         responseList = supplierMasterDAO.getPartStatusList( req.getBusinessUnit(),
                 req.getSupplierNumber(),
@@ -1471,6 +1499,12 @@ public class SupplierMasterService {
     public SrCommodityStatusListResponseDTO getCommodityStatusList ( SrCommodityStatusRequestDTO req ) {
         SrCommodityStatusListResponseDTO response = new SrCommodityStatusListResponseDTO();
         List<SrCommodityStatusResponseDTO> responseList = null;
+        logger.debug( "getCommodityStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            return response;
+        }
         responseList = srCommodityStatusDAO.getCommodityStatusList( req.getBusinessUnit(),
                 req.getSupplierNumber(),
                 req.getSiteCode() );
