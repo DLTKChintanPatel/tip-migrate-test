@@ -1,4 +1,4 @@
-// LINT_TAG 80A69EC7B4D0C208F48331CB8AE73B1AE6B33D0AEF141C02BF5B78815941E672
+// LINT_TAG 7ACE9F7A7584AD5C86D29887C27D748C82CAF35E72BB27D49DCD840D42F5F8C1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -947,7 +947,7 @@ public class CorrectiveActionReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath;
-        compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caListing.jasper";         
+        compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caListing" + File.separator + "caListing.jasper";         
         response = this.fillListing(compiledReportFilePath, request);
         return response;
     }
@@ -963,7 +963,7 @@ public class CorrectiveActionReportService {
  
         Map parameters = new HashMap();
 
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
         
         parameters.put("date", new Date().toString());
         parameters.put("dateRange", simpleDateFormat.format(request.getCaDateCreatFrom()) + " to "
@@ -976,7 +976,7 @@ public class CorrectiveActionReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        reportService.exportToPdf(jasperPrint, response, "CA Listing.pdf");
         
         return response;
     }

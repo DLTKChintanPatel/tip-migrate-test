@@ -1,4 +1,4 @@
-// LINT_TAG 8F8598F38403EBABAC1B144B32E84663051C7B3406E843F9993BE6BAB4611919
+// LINT_TAG B14EA2AA16CB7A5FD588F72E2F120860830B9E93421E799FB4D22E3EA26010B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2029,7 +2029,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sb.append(" AND caType.R_STATUS = 'A' \n");
         }
         sb.append(" AND ca.CA_TYPE in (:caTypes)");
-        sb.append(" AND ca.CA_STATUS in (:caStatuses");
+        sb.append(" AND ca.CA_STATUS in (:caStatuses)");
         sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits) \n");
         
         if(!isNullorEmpty(request.getCanumber())) {
@@ -2265,11 +2265,11 @@ public class CorrectiveActionDAO extends BaseDAO {
         sb.append(" SELECT ca.CANUMBER, ca.CA_PN, ca.CA_QTY_NC, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_EXTENSION, ca.CA_TYPE, ca.CA_STATUS \n");
         sb.append(" FROM CORRECT AS ca \n");
         sb.append(" WHERE ca.CA_DATE_CREAT >= (:caDateCreatFrom) AND ca.CA_DATE_CREAT <= (:caDateCreatTo) \n");
-        if(!request.isShowInactiveCaTypes()) {
-            sb.append(" AND caType.R_STATUS = 'A' \n");
-        }
+//        if(!request.isShowInactiveCaTypes()) {
+//            sb.append(" AND caType.R_STATUS = 'A' \n");
+//        }
         sb.append(" AND ca.CA_TYPE in (:caTypes)");
-        sb.append(" AND ca.CA_STATUS in (:caStatuses");
+        sb.append(" AND ca.CA_STATUS in (:caStatuses)");
         sb.append(" AND ca.BUSINESS_UNIT IN (:businessUnits) \n");
         
         if(!isNullorEmpty(request.getCanumber())) {
@@ -2452,11 +2452,12 @@ public class CorrectiveActionDAO extends BaseDAO {
                 correct.setCanumber((String)result[0]);
                 correct.setCaPn((String)result[1]);
                 correct.setCaQtyNc((BigDecimal)result[2]);
-                correct.setCaDateCreat((Date)result[3]);
-                correct.setCustomerDueDate((Date)result[4]);
-                correct.setCaExtension((Date)result[5]);
-                correct.setCaType((String)result[6]);
-                correct.setCaStatus((String)result[7]);
+                correct.setCaSummary((String)result[3]);
+                correct.setCaDateCreat((Date)result[4]);
+                correct.setCustomerDueDate((Date)result[5]);
+                correct.setCaExtension((Date)result[6]);
+                correct.setCaType((String)result[7]);
+                correct.setCaStatus((String)result[8]);
                 List<Correct> entries;
                 Map<String, List<Correct>> caStatusMap;
                 if((caStatusMap = caTypeMap.get(correct.getCaType())) == null) {
