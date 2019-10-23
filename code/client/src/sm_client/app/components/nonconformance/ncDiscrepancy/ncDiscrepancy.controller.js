@@ -2181,6 +2181,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.checkModifyNcline();
             this.updateViews();
             this.saveData(false, false);
+            this.serialAssignGridData = [];
             this.getAllocatedBasedOnLetter();
             this.enableDisableFields();
         }
@@ -2852,7 +2853,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     getAllocatedBasedOnLetter ( notUpdateViews ) {
-        if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
+        if ( (this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') && this.ncLineItem.ncLetter) {
             let self = this;
             let params = {
                 "ncsn":         this.ncRecord.ncsn,
@@ -2871,7 +2872,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
                             }
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || self.ncRecord.ncQtyNc == 1)) {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
