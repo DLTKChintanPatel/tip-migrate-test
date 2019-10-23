@@ -1,4 +1,4 @@
-// LINT_TAG B4BE9A7324D1BD66D617665E44EEA0CE4E1D6120B3A7C2FD5411DA8B90DCF223
+// LINT_TAG F96398471A1177B65BB1840E2DD91D375D68BC1BA167C5EFF45182335A249BA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1336,8 +1336,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
         sql.append("  G_VENDOR.V_NAME, \n");    // 87
         sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE, \n");
-        sql.append("  G_VENDOR.SR_CATEGORY, \n"); // 90
-        sql.append("  RI_RECORD.RI_RECORD_PK, \n");
+        sql.append("  G_VENDOR.SR_CATEGORY, \n");
+        sql.append("  RI_RECORD.RI_RECORD_PK, \n"); // 90
         sql.append("  G_ITEM_MASTER.PROPRIETARY, \n");
         sql.append("  G_ITEM_MASTER.COUNTRY_CODE \n");
         // handle selection additions here
@@ -1562,7 +1562,7 @@ public class ReceivingDAO extends BaseDAO {
             Date firstDate = item[77] != null ? (Date)item[77] : null;
             Long tSkipFreq = item[78] != null ? ((BigDecimal)item[78]).longValue() : null;
             Long tQualLotsReq = item[79] != null ? ((BigDecimal)item[79]).longValue() : null;
-            Long riRecordPk = item[91]!= null ? ((BigDecimal)item[91]).longValue() : null;
+            Long riRecordPk = item[90]!= null ? ((BigDecimal)item[90]).longValue() : null;
             boolean skipQualified = false;
             LocalDateTime now = LocalDateTime.ofInstant(d.toInstant(), ZoneId.systemDefault());
             if(useAsSkipLot != null) {
