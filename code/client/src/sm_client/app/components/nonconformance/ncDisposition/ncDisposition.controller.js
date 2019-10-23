@@ -2219,6 +2219,11 @@ class ncDispositionController extends NonconformanceController {
             this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
         }
         let lineQty = this.getLineQtyForInsertingLine(this.selectedLetter);
+        if (lineQty == 0 && this.domain.ncType.allowZeroSplit != 'T' ) {
+            this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.selectedLetter + lineNum.toString();
+            this.displayErrorMessage(this.warningMessage);
+            return;
+        }
         let causeCode = this.getCauseCodeForInsertingLine(this.selectedLetter);
         this.ncLineItem =
             {
