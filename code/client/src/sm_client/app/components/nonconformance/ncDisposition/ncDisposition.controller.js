@@ -1,4 +1,4 @@
-// LINT_TAG 376A5EF5123D8C1E6D49F24CF23DEC00CAFB8305E7E1342F9BCA59801DA2701B
+// LINT_TAG 375BB8310E7030F78B09F87B1C45EAC1D9CED9EFD1A772E00243878F1B859DD6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -83,7 +83,7 @@ class ncDispositionController extends NonconformanceController {
         this.isMultiWorkWithZeroSplit = false;
         this.isQtyReadOnly = false;
         this.isPrefillComment = false;
-     
+
         this.getDefectCodes().then(data => {
             if (data && data.length) {
                 for (let i = 0; i < data.length; i++) {
@@ -263,7 +263,7 @@ class ncDispositionController extends NonconformanceController {
             });
         }
 
-        if (this.ncLineItem.lineNumber > 0) {  
+        if (this.ncLineItem.lineNumber > 0) {
             this.isPrefillComment = true;
         }
 
@@ -2272,7 +2272,7 @@ class ncDispositionController extends NonconformanceController {
             let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
             this.setActiveRecord(index);
 
-            if (this.ncLineItem.lineNumber > 0) { 
+            if (this.ncLineItem.lineNumber > 0) {
                 this.isPrefillComment = true;
             }
 
@@ -2280,7 +2280,7 @@ class ncDispositionController extends NonconformanceController {
                 this.determineCanEditThisStatus();
                 this.enableDisableFields();
                 this.isFirstLoad = false;
-            }           
+            }
         });
     }
 
@@ -4498,7 +4498,7 @@ class ncDispositionController extends NonconformanceController {
             "businessUnit": this.ncLineItem.businessUnit,
             "ncsn":         this.ncLineItem.ncsn,
             "ncLetter":     this.ncLineItem.ncLetter,
-            "lineNumber": this.ncLineItem.lineNumber
+            "lineNumber":   this.ncLineItem.lineNumber
         };
         this.ncDispositionService.getNcClsLetter( params )
             .then( data => {

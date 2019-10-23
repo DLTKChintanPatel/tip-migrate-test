@@ -1,4 +1,4 @@
-// LINT_TAG DB68272288E87B196524F19F61D3B568F696D9D66A1058233B228D22635EBA6A
+// LINT_TAG 6F12631C3C0E22A279ED66E138BB6A9CDAA9A02330A2023870CD3749FD0EAA53
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -11,7 +11,7 @@ import ncReportsPareto from './ncReportsPareto/ncReportsPareto';
 import ncDailyActivityLog from './ncDailyActivityLog/ncDailyActivityLog';
 import ncNcToCaRelation from './ncNcToCaRelation/ncNcToCaRelation';
 import ncNcToChRelation from './ncNcToChRelation/ncNcToChRelation';
-import ncReportsAging from './ncReportsAging/ncReportsAging'
+import ncReportsAging from './ncReportsAging/ncReportsAging';
 import ncReportsHistory from './ncReportsHistory/ncReportsHistory';
 import 'angular-ui-sortable';
 
