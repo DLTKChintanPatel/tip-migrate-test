@@ -1,4 +1,4 @@
-// LINT_TAG D3B1084F3B604AD8B927AC5D980350F1E2BEE55AB157701C66B0C62BA4722AE1
+// LINT_TAG 6203E15450F7E40A3713A53CEA094B8034203F1017EC3A66D15C7608230AFA7C
 'use strict';
 import $log from 'hlog';
 
@@ -10,7 +10,6 @@ class ReceivingInspectionDomain {
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riPwAdmin = {};
-        this.psPwAdmin = {};
         this.riAssociatedSubTierSuppliersGridData = [];
         this.currentSelectedAssociatedSubTierSuppliers = [];
         this.allowViewEditInspections = false;
@@ -131,9 +130,6 @@ class ReceivingInspectionDomain {
     setRiPwAdmin(riPwAdmin) {
         this.riPwAdmin = riPwAdmin;
         this.allowViewEditInspections = riPwAdmin.allowViewEditInspections == 'T' ? true : false;
-    }
-    setPsPwAdmin(psPwAdmin) {
-        this.psPwAdmin = psPwAdmin;
     }
 
     getFlagChange() {

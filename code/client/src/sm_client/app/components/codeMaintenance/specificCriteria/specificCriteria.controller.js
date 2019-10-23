@@ -1,4 +1,4 @@
-// LINT_TAG 3EBACD30F3506274E08B75916337A8088F2FE36095083D0A14F4FE1AA1ECEF15
+// LINT_TAG BEA87C173FE9495F9344B7E6FF5060D6953D465CDFCE3340BAF7F7310596D1C4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -488,6 +488,7 @@ class SpecificCriteriaController extends ComponentController {
                 break;
             default:
                 let self = this;
+                angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "hide" );
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.domain.focusId;
                 } );

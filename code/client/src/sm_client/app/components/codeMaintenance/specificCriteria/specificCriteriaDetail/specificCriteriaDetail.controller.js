@@ -1,4 +1,4 @@
-// LINT_TAG B0773F586C4D09D062A1EAF7E6B82CF8BF94B2C12A79FB57DCAD227582104784
+// LINT_TAG E0B1A6393477D40154498AD3A3573B89B1B448AB9F0C8F1B0F604CF0B4785DA0
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1208,6 +1208,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataChanged();
     }
     saveRequiredToolRecord() {
+        if (!this.customEditField.assetName) {
+            return;
+        }
+
         if (!this.requiredToolsEdit) {
             let NewRecord = {};
             NewRecord.assetName = this.customEditField.assetName;

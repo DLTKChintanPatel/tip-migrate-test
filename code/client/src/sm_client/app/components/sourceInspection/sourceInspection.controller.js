@@ -1,4 +1,4 @@
-// LINT_TAG C4D439A2398643DA32213BF50CEEC81099516546D8E17741267C85613E47BF96
+// LINT_TAG A330CED6FFC22DF85A9D9AEB6F0E04009B211CA18C3282154685BAD8663E0D0C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -144,9 +144,8 @@ class SourceInspectionController extends ComponentController {
                     this.$state.go('error', { "data": data.message });
                 } else {
                     this.domain.setRiPwadmin(data.data.riPwAdmin);
-                    this.domain.setPsPwadmin(data.data.psPwAdmin);
                     this.canCreate = false;
-                    if (this.domain.getRiPwadmin() && this.domain.getRiPwadmin().allowCreateSi == 'T') {
+                    if (this.domain.getRiPwadmin() && this.domain.getRiPwadmin().recordSourceInsp == 'T') {
                         this.canCreate = true;
                     }
                 }
@@ -477,7 +476,7 @@ class SourceInspectionController extends ComponentController {
                         "businessUnit": this.userData.businessUnit,
                         "poNumber":     this.poNumber.toUpperCase(),
                         "poLine":       this.poLineNumber,
-                        "releaseNum":   this.ncRecord.releaseNum
+                        "releaseNum":   this.releaseNum
                     };
                     this.sourceInspectionService.validatePO(params).then(data => {
                         let message = data.message;

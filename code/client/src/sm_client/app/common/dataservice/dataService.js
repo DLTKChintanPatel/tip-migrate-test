@@ -1,4 +1,4 @@
-// LINT_TAG A7320A8333BAB99039A9C6BE9C0FF9471C5F0DB2E45D8F96724C322823D1AF40
+// LINT_TAG F510BB276549DEF66C4AB1849FBF821A2130986A53B86F27F533CB3511631645
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,6 +35,8 @@ class DataService {
         this.listDelimiters = ',';
         this.mruMapLoaded = false;
         this.startMs = null;
+        this.lastUserActivityUpdated = new Date().getTime();
+        this.userActivityCheckInterval = 20 * 60 * 1000;
     }
 
     isUndefinedOrNull(obj) {
@@ -314,6 +316,9 @@ class DataService {
 
     updateLoggedInUsers(api) {
         // this.updateRequests(hideLoadPanel);
+        if (api === "ServiceCall" && (new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval)) {
+            return;
+        }
         if (this.getUser() == undefined) {
             return;
         }
@@ -335,7 +340,7 @@ class DataService {
             };
             let queryUrl = this.API_BASE_URL + "/saveOrUpdateLoggedInUsers";
             let queryParams = angular.toJson(params);
-
+            this.lastUserActivityUpdated = new Date().getTime();
             //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
             return HTTP.get(this).put(queryUrl, queryParams);
         }
@@ -346,7 +351,7 @@ class DataService {
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
-        //this.updateLoggedInUsers(api);
+        this.updateLoggedInUsers("ServiceCall");
         let ms = new Date().getTime();
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);

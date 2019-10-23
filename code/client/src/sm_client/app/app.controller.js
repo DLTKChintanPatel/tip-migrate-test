@@ -1,4 +1,4 @@
-// LINT_TAG A73876BEB52B2BAADB95640295CACEEBFEEF16F49C3E8099C33272BB0078274C
+// LINT_TAG 5F99FB2303204FF577D2F81922A68B5033AF46733ED421A9561B802A630F1511
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -407,31 +407,34 @@ class AppController extends ComponentController {
         };
 
         this.newBUSubmit = () => {
-            let buObj = { "businessUnit": this.newBU };
-            this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
-                console.log("NEW User Data", result.data);
-                if (result.data.message) {
-                    angular.element("#selectBU").modal("hide");
-                    angular.element("#buChangeFailed").modal("hide");
-                } else {
-                    this.dataService.getUser().setUserData(result.data);
-                    console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
-                    this.openedModules = [];
-                    this.userData = this.dataService.getUser().getUserData();
-                    super.updateUserData(this.newBU);
-                    angular.element("#selectBU").modal("hide");
-                    document.getElementById("defaultBUBtn").disabled = true;
-                    document.getElementById("submitBU").disabled = true;
-                    this.openItemsArray = [];
-                    this.$state.go("app.dashboard");
-                }
-            });
-            $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
-            $('#dashboard').addClass('active');
-            $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
+            if (this.newBU !== this.userData.businessUnit) {
+                let buObj = { "businessUnit": this.newBU };
+                this.dataService.getUserFromServerWhenChangeBusinessUnit(buObj).then(result => {
+                    console.log("NEW User Data", result.data);
+                    if (result.data.message) {
+                        angular.element("#selectBU").modal("hide");
+                        angular.element("#buChangeFailed").modal("hide");
+                    } else {
+                        this.dataService.getUser().setUserData(result.data);
+                        console.log("NEW Dataservice user Data", this.dataService.getUser().getUserData());
+                        this.openedModules = [];
+                        this.userData = this.dataService.getUser().getUserData();
+                        super.updateUserData(this.newBU);
+                        angular.element("#selectBU").modal("hide");
+                        document.getElementById("defaultBUBtn").disabled = true;
+                        document.getElementById("submitBU").disabled = true;
+                        this.openItemsArray = [];
+                        this.$state.go("app.dashboard");
+                    }
+                });
+                $('#txtWorkOrderHeader,#txtPartNumberHeader,#txtOrderQtyHeader,#txtOperationHeader,#txtStepHeader,#txtSubStepHeader,#txtworkOrder').val("");
+                $('#dashboard').addClass('active');
+                $('#woStatus,#tc,#nonconformance,#ipInspection').removeClass('active');
+            }
         };
 
         this.changeBU = () => {
+            self.updateBU(self.userData.businessUnit);
             var gridConfig = new GridController().getGridDefaultConfig();
             var customGridConfig = {
                 "dataSource": {
@@ -446,18 +449,23 @@ class AppController extends ComponentController {
                 "headerFilter":    { "visible": false },
                 "wordWrapEnabled": false,
                 "onRowClick":      (info) => {
-                    self.updateBU(info.data.businessUnit);
-                    document.getElementById("defaultBUBtn").disabled = false;
-                    document.getElementById("submitBU").disabled = false;
-                    console.log("CliCKED");
+                    if (info.isSelected) {
+                        self.updateBU(info.data.businessUnit);
+                        let detailGrids = $("#gridContainerBU").find(".internal-grid");
+                        for (let i = 0; i < detailGrids.length; i++) {
+                            let grid = $(detailGrids[i]).dxDataGrid('instance');
+                            grid.clearSelection();
+                        }
+                        console.log("CliCKED");
+                    }
                 },
-                "onInitialized": function (e) {
+                /*"onInitialized": function (e) {
                     var parentKey = options.key;
                     var parentGrid = options.component;
                     if (parentGrid.isRowSelected(parentKey)) {
                         e.component.selectAll();
                     }
-                },
+                },*/
                 "columns": [ {
                     "dataField": "businessUnit",
                     "caption":   "Business Unit"
@@ -479,6 +487,10 @@ class AppController extends ComponentController {
                     "caption":   "Default BU ?"
                 }
                 ],
+                "onContentReady": (e) => {
+                    $log.info("onContentReady up: ", e);
+                    e.component.selectRows(self.userData.businessUnit);
+                },
                 "masterDetail": {
                     "enabled":  true,
                     "template": function (container, options) {
@@ -502,12 +514,14 @@ class AppController extends ComponentController {
                                 "columnAutoWidth": true,
                                 "onRowClick":      (info) => {
                                     self.updateBU(info.data.childBU);
-                                    document.getElementById("defaultBUBtn").disabled = false;
-                                    document.getElementById("submitBU").disabled = false;
                                     console.log(" CHILD CliCKED");
                                     // this.isSelectedBU = true;
-                                    $('#submitBU,#defaultBUBtn').removeClass("disabled");
+                                    $("#gridContainerBU").dxDataGrid('instance').clearSelection();
                                     info.jQueryEvent.stopPropagation();
+                                },
+                                "onInitialized": (e) => {
+                                    $log.info("onInitialized in: ", e);
+                                    e.component.selectRows(self.userData.businessUnit, false);
                                 },
                                 "columns": [ {
                                     "dataField": "childBU",
@@ -530,7 +544,13 @@ class AppController extends ComponentController {
                                     "caption":   "Default BU?"
                                 }
                                 ],
-                                "dataSource": ChildData.childBU
+                                "dataSource": {
+                                    "store": {
+                                        "type": "array",
+                                        "key":  "childBU",
+                                        "data": ChildData.childBU
+                                    }
+                                }
                             }).appendTo(container);
                     }
                 }
@@ -557,20 +577,13 @@ class AppController extends ComponentController {
                         if (resultData[i].businessUnit == defaultBU/* DEFAULT BU*/) {
                             // console.log(resultData[i].businessUnit);
                             resultData[i].defaultBU = "Yes";
-                            if (resultData[i].businessUnit == currentBU) {
-                                let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
-                                gridInstance.selectRows( resultData[i].businessUnit, false);
+                        }
+                        for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
+                            if (resultData[i].childBU[j].childBU == defaultBU) {
+                                resultData[i].childBU[j].defaultBU = "Yes";
                             }
-                            break;
-                        } else {
-                            for (var j = 0; resultData[i].childBU && j < resultData[i].childBU.length; j++) {
-                                if (resultData[i].childBU[j].childBU == defaultBU) {
-                                    resultData[i].childBU[j].defaultBU = "Yes";
-                                }
-                                if (resultData[i].businessUnit == currentBU) {
-                                    let gridInstance = $("#gridContainerBU").dxDataGrid("instance");
-                                    gridInstance.selectRows( resultData[i].businessUnit, false);
-                                }
+                            if (resultData[i].childBU[j].childBU == currentBU) {
+                                $("#gridContainerBU").dxDataGrid('instance').expandRow(resultData[i].businessUnit);
                             }
                         }
                     }
@@ -961,6 +974,13 @@ class AppController extends ComponentController {
     updateBU(BU) {
         this.newBU = BU;
         console.log("NEW BU", this.newBU);
+        if (this.newBU == this.userData.businessUnit) {
+            document.getElementById("defaultBUBtn").disabled = true;
+            document.getElementById("submitBU").disabled = true;
+        } else {
+            document.getElementById("defaultBUBtn").disabled = false;
+            document.getElementById("submitBU").disabled = false;
+        }
     }
 
     activate() {
@@ -2994,6 +3014,34 @@ class AppController extends ComponentController {
                                         "parentName": "app.ncreports.ncreportspareto",
                                         "accessType": this.userData.menuAccessMap.NCfrmNcParetoRpt119 ? this.userData.menuAccessMap.NCfrmNcParetoRpt119.accessType : "N"
                                     },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcAgingRpt119'),
+                                        "name":       lang.NC_AGING,
+                                        "url":        "app.ncreports.ncreportsaging",
+                                        "parentName": "app.ncreports.ncreportsaging",
+                                        "accessType": this.userData.menuAccessMap.NCfrmNcAgingRpt119 ? this.userData.menuAccessMap.NCfrmNcAgingRpt119.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcRelaNcToCaRpt119'),
+                                        "name":       lang.NC_TO_CA_RELATION,
+                                        "url":        "app.ncreports.ncnctocarelation",
+                                        "parentName": "app.ncreports.ncnctocarelation",
+                                        "accessType": this.userData.menuAccessMap.NCfrmNcRelaNcToCaRpt119 ? this.userData.menuAccessMap.NCfrmNcRelaNcToCaRpt119.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcRelaNcToChRpt119'),
+                                        "name":       lang.NC_TO_CH_RELATION,
+                                        "url":        "app.ncreports.ncnctochrelation",
+                                        "parentName": "app.ncreports.ncnctochrelation",
+                                        "accessType": this.userData.menuAccessMap.NCfrmNcRelaNcToChRpt119 ? this.userData.menuAccessMap.NCfrmNcRelaNcToChRpt119.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcHistoryRpt119'),
+                                        "name":       lang.NC_HISTORY,
+                                        "url":        "app.ncreports.ncreportshistory",
+                                        "parentName": "app.ncreports.ncreportshistory",
+                                        "accessType": this.userData.menuAccessMap.NCfrmNcHistoryRpt119 ? this.userData.menuAccessMap.NCfrmNcHistoryRpt119.accessType : "N"
+                                    }
                                 ]
                             }
                         ]
@@ -3146,6 +3194,13 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaAgingRpt112'),
+                                        "name":       lang.CA_AGING,
+                                        "url":        "app.careports.careportsaging",
+                                        "parentName": "app.careports.careportsaging",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaAgingRpt112 ? this.userData.menuAccessMap.CAfrmCaAgingRpt112.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('CAfrmCaParetoRpt112'),
                                         "name":       lang.CA_PARETO,
                                         "url":        "app.careports.careportspareto",
@@ -3160,12 +3215,54 @@ class AppController extends ComponentController {
                                         "accessType": this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112 ? this.userData.menuAccessMap.CAfrmCaLateNoticeRpt112.accessType : "N"
                                     },
                                     {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaHistoryRpt112'),
+                                        "name":       lang.CA_HISTORY,
+                                        "url":        "app.careports.careportshistory",
+                                        "parentName": "app.careports.careportshistory",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaHistoryRpt112 ? this.userData.menuAccessMap.CAfrmCaHistoryRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaListCaRpt112'),
+                                        "name":       lang.CA_LISTING,
+                                        "url":        "app.careports.careportslisting",
+                                        "parentName": "app.careports.careportslisting",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaListCaRpt112 ? this.userData.menuAccessMap.CAfrmCaListCaRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaRespPendRpt112'),
+                                        "name":       lang.CA_RESPONSE_PENDING,
+                                        "url":        "app.careports.caresponsepending",
+                                        "parentName": "app.careports.caresponsepending",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaRespPendRpt112 ? this.userData.menuAccessMap.CAfrmCaRespPendRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaRelaCaToAmRpt112'),
+                                        "name":       lang.CA_TO_AM_RELATION,
+                                        "url":        "app.careports.careportstoamrelation",
+                                        "parentName": "app.careports.careportstoamrelation",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaRelaCaToAmRpt112 ? this.userData.menuAccessMap.CAfrmCaRelaCaToAmRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaRelaCaToChRpt112'),
+                                        "name":       lang.CA_TO_CH_RELATION,
+                                        "url":        "app.careports.careportstochrelation",
+                                        "parentName": "app.careports.careportstochrelation",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaRelaCaToChRpt112 ? this.userData.menuAccessMap.CAfrmCaRelaCaToChRpt112.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('CAfrmCaRelaCaToNcRpt112'),
+                                        "name":       lang.CA_TO_NC_RELATION,
+                                        "url":        "app.careports.careportstoncrelation",
+                                        "parentName": "app.careports.careportstoncrelation",
+                                        "accessType": this.userData.menuAccessMap.CAfrmCaRelaCaToNcRpt112 ? this.userData.menuAccessMap.CAfrmCaRelaCaToNcRpt112.accessType : "N"
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('CAfrmCaActionPendRpt112'),
                                         "name":       lang.CA_ACTION_PENDING,
                                         "url":        "app.careports.careportsactionpending",
                                         "parentName": "app.careports.careportsactionpending",
                                         "accessType": this.userData.menuAccessMap.CAfrmCaActionPendRpt112 ? this.userData.menuAccessMap.CAfrmCaActionPendRpt112.accessType : "N"
-                                    },
+                                    }
                                 ]
                             }
                         ]

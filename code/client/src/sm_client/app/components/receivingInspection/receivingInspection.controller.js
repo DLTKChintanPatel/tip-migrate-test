@@ -1,4 +1,4 @@
-// LINT_TAG 8F83234078CAA2EE7AF190EA466EAD12C57A8DECBDC1E8EA55F364784D832AB5
+// LINT_TAG C36E4A9BF3B78A4AFD4CC7677F3C8CE013A0219F0FA777DAB82FB6BA187B3A81
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -57,7 +57,7 @@ class ReceivingInspectionController extends ComponentController {
         if (this.objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         } else {
-            this.canCreateSiModule = ((this.domain.riPwAdmin && this.domain.riPwAdmin.allowCreateSi) == 'T');
+            this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
     }
 
@@ -464,8 +464,7 @@ class ReceivingInspectionController extends ComponentController {
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
-                    this.domain.setPsPwAdmin(data.data.psPwAdmin);
-                    this.canCreateSiModule = ((data.data.riPwAdmin && data.data.riPwAdmin.allowCreateSi) == 'T');
+                    this.canCreateSiModule = (data.data.riPwAdmin && data.data.riPwAdmin.recordSourceInsp == 'T');
                 }
             });
     }

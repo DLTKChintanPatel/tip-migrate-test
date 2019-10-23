@@ -1,4 +1,4 @@
-// LINT_TAG DFB24FF956A8F7181C762BBFECBB566B3181A34E7B88E10326EB35F28CE8021E
+// LINT_TAG 6E96E049D9312A96271873C8B45279413CD62C1EFB4007F8D6BA5F953706D2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -89,7 +89,7 @@ class RIResultController extends ReceivingInspectionController {
         this.loadUILayout();
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
-            if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
+            if (this.objectIsEmpty(this.domain.riPwAdmin)) {
                 this.getPwAdmin().then(()=> {
                     this.loadData();
                 });
