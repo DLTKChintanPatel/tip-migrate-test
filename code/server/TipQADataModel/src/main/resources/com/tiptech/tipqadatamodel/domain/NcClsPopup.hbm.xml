@@ -92,7 +92,7 @@
       </column>
     </property>
     <property name="closeComments" type="string">
-      <column name="CLOSE_COMMENTS">
+      <column length="255" name="CLOSE_COMMENTS">
         <comment>Custom Popup Field</comment>
       </column>
     </property>

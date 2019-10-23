@@ -104,7 +104,7 @@
       </column>
     </property>
     <property name="errorMsg" type="string">
-      <column name="ERROR_MSG">
+      <column length="255" name="ERROR_MSG">
         <comment>Error Message to be passed back to the host ERP/MRP system.</comment>
       </column>
     </property>

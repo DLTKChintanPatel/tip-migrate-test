@@ -1,4 +1,4 @@
-// LINT_TAG 7D011C4F6386631F368224595AA8295C72C6DDD0EB41300B405420D383B23EA7
+// LINT_TAG 29FD67C0C8B841CACEE28241A83E2E0F18663EF874C14787A8C70B7BAE448C91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -964,13 +964,13 @@ public class GRouteCodeDAO extends BaseDAO{
         sql.append(" gmp.PART_REVISION ");
         sql.append(" FROM G_ROUTE_CODE rc ");
         if (req.getParentPlanNumber() != -1) {
-            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
-            sql.append(" group by ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION) rd ");
+            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
+            sql.append(" group by ROUTE_CODE, PLAN_NUMBER, PLAN_REVISION, ROUTING_SEQUENCE_ID, ROUTE_NUMBER) rd ");
             sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev AND rc.PLAN_NUMBER = rd.PLAN_NUMBER AND rc.PLAN_REVISION = rd.PLAN_REVISION  ");
         }
         else {
-            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
-            sql.append(" group by ROUTE_CODE) rd ");
+            sql.append(" INNER JOIN ( SELECT ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_NUMBER, max(ROUTE_REV) as maxRev  from G_ROUTE_CODE ");
+            sql.append(" group by ROUTE_CODE, ROUTING_SEQUENCE_ID, ROUTE_NUMBER) rd ");
             sql.append(" on rc.ROUTE_CODE = rd.ROUTE_CODE AND rc.ROUTE_REV = rd.maxRev ");
         }
         sql.append(" LEFT JOIN G_MANUFACTURING_PLAN gmp ON gmp.PLAN_NUMBER = rc.PLAN_NUMBER AND gmp.PLAN_REVISION = rc.PLAN_REVISION AND gmp.BUSINESS_UNIT = rc.BUSINESS_UNIT ");

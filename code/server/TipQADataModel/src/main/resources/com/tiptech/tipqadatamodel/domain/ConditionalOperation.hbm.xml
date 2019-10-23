@@ -54,13 +54,13 @@ Contributor(s):
             </key-property>
         </composite-id>
         <property name="displayKey" type="string">
-            <column name="DISPLAY_KEY" length="50" />
+            <column name="DISPLAY_KEY" length="50" not-null="true" />
         </property>
         <property name="valueType" type="string">
-            <column name="VALUE_TYPE" length="20" />
+            <column name="VALUE_TYPE" length="20" not-null="true" />
         </property>
         <property name="valueAllowed" type="string">
-            <column name="VALUE_ALLOWED" length="1" />
+            <column name="VALUE_ALLOWED" length="1" not-null="true" />
         </property>
     </class>
 </hibernate-mapping>

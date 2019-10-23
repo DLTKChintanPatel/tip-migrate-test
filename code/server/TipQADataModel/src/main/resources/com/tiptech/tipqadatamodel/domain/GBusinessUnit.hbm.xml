@@ -146,7 +146,7 @@
             </column>
         </property>
         <property name="businessHelpFile" type="string">
-            <column name="BUSINESS_HELP_FILE"/>
+            <column length="255" name="BUSINESS_HELP_FILE"/>
         </property>
         <property name="RStatus" type="string">
             <column length="1" name="R_STATUS" not-null="true"/>
@@ -393,7 +393,7 @@
             </column>
         </property>
         <property name="reportImageFilename" type="string">
-            <column name="REPORT_IMAGE_FILENAME">
+            <column length="255" name="REPORT_IMAGE_FILENAME">
                 <comment>Name of file that REPORT_HEADER_IMAGE was imported from.</comment>
             </column>
         </property>

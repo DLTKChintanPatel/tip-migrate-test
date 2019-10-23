@@ -33,7 +33,7 @@
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
     <property name="filename" type="string">
-      <column name="FILENAME">
+      <column length="255" name="FILENAME">
         <comment>Path and Filename of the linked attachment file.</comment>
       </column>
     </property>

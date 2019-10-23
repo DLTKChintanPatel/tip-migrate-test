@@ -28,7 +28,7 @@
       <column length="30" name="IDOCTYP" not-null="true"/>
     </property>
     <property name="keyValue" type="string">
-      <column name="KEY_VALUE" not-null="true"/>
+      <column length="255" name="KEY_VALUE" not-null="true"/>
     </property>
     <property name="importDate" type="timestamp">
       <column length="7" name="IMPORT_DATE"/>
@@ -46,7 +46,7 @@
       <column length="3" name="MSGFN" not-null="true"/>
     </property>
     <property name="errorMsg" type="string">
-      <column name="ERROR_MSG">
+      <column length="255" name="ERROR_MSG">
         <comment>Error Message to be passed back to the host ERP/MRP system.</comment>
       </column>
     </property>

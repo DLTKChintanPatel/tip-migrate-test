@@ -1,4 +1,4 @@
-// LINT_TAG 32B1DB4E833C641CA1D97D306D157F2B6E1019808786ADC59BD4B2CA549C99C4
+// LINT_TAG C5568468D47F3EE1F7D608D0FCBD735BD8826CA54E5021CD0557BC235F1B3DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -497,8 +497,9 @@ public class TCMInventoryMasterService {
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
-        SnBomLower snBomLower = snBomLowerDAO.getSnBomLowerByPartNumber(workOrder.getPartNumber(), workOrder.getBusinessUnit());
-        SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(workOrder.getWorkOrder(), workOrder.getPartNumber(), businessUnitList);
+        TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getInventoryItemNumber(), null);
+        SnBomLower snBomLower = snBomLowerDAO.getSnBomLowerByPartNumber(inventory.getPartNumber(), workOrder.getBusinessUnit());
+        SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
         /*validate that the Upper Level Work Order has a related Traceable Configuration*/
         if (snLowerLevel == null) {
             throw new Exception("NO_TRACEABLE_CONFIGURATION_FOUND_FOR_WORK_ORDER");
@@ -510,7 +511,6 @@ public class TCMInventoryMasterService {
         }
 
         response.setSnBomLower(snBomLower);
-	    TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getInventoryItemNumber(), null);
         TcmPwadmin tcmPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), request.getBusinessUnit(), TcmPwadmin.class);
         
         if(workOrder != null && inventory != null) {

@@ -71,7 +71,7 @@
       </column>
     </property>
     <property name="project" type="string">
-      <column length="30" name="PROJECT"/>
+      <column length="50" name="PROJECT"/>
     </property>
     <property name="contract" type="string">
       <column length="130" name="CONTRACT"/>

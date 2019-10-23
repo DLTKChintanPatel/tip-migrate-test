@@ -129,7 +129,7 @@
       </column>
     </property>
     <property name="referenceDesignator" type="string">
-      <column name="REFERENCE_DESIGNATOR">
+      <column length="255" name="REFERENCE_DESIGNATOR">
         <comment>A BOM reference designator.</comment>
       </column>
     </property>

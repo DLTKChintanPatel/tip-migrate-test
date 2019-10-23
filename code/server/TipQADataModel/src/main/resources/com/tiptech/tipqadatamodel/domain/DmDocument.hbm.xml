@@ -38,7 +38,7 @@
             <column length="8" name="OWNER"/>
         </property>
         <property name="docTitle" type="string">
-            <column name="DOC_TITLE"/>
+            <column length="255" name="DOC_TITLE"/>
         </property>
         <property name="dmCategory" type="string">
             <column length="30" name="DM_CATEGORY"/>
@@ -109,7 +109,7 @@
             </column>
         </property>
         <property name="filename" type="string">
-            <column name="FILENAME">
+            <column length="255" name="FILENAME">
                 <comment>Path and Filename of the linked attachment file.</comment>
             </column>
         </property>
@@ -134,7 +134,7 @@
             </column>
         </property>
         <property name="docPath" type="string">
-            <column name="DOC_PATH">
+            <column length="255" name="DOC_PATH">
                 <comment>Document Path: Stores the path to the document location.</comment>
             </column>
         </property>
@@ -234,7 +234,7 @@
             </column>
         </property>
         <property name="project" type="string">
-            <column length="30" name="PROJECT">
+            <column length="50" name="PROJECT">
                 <comment>Project: Project that the product is ordered for (from host system).</comment>
             </column>
         </property>
@@ -281,7 +281,7 @@
             <column length="7" name="DATE_CREATE_SECONDARY"/>
         </property>
         <property name="filenameSecondary" type="string">
-            <column name="FILENAME_SECONDARY"/>
+            <column length="255" name="FILENAME_SECONDARY"/>
         </property>
         <property name="dateFileModifiedPrimary" type="timestamp">
             <column length="7" name="DATE_FILE_MODIFIED_PRIMARY"/>
@@ -296,7 +296,7 @@
             <column length="1" name="ALW_RELEASE_SECD_ONLY" not-null="true"/>
         </property>
         <property name="docPathSecondary" type="string">
-            <column name="DOC_PATH_SECONDARY"/>
+            <column length="255" name="DOC_PATH_SECONDARY"/>
         </property>
         <property name="dmrsnSecondary" type="long">
             <column name="DMRSN_SECONDARY" not-null="true" precision="10" scale="0"/>

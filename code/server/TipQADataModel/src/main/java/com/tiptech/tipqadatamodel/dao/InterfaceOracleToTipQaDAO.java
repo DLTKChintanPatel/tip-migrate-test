@@ -1,4 +1,4 @@
-// LINT_TAG 4CE29CBFBA5D16AB1487CB0CDD1AF7BC378FCF49C074B63A8A45C709B4D9D4A1
+// LINT_TAG 497F16219F52BC0C1C5E053899B451B4D590036FADA89A4CA83C3DD0B9865008
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3488,14 +3488,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         return false;
                     }
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    
-                    organizationIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
-                    if(organizationIds.isEmpty()){
+                    Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    if(orgIdCodeMap.isEmpty()){
                         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                            "Routing agent Error: 'Organization Code is invalid'");
                         return false;
                     }
-                    query.setParameterList("orgIds", organizationIds);
+                    query.setParameterList("orgIds", orgIdCodeMap.keySet());
                     
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
@@ -3521,9 +3520,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                         stgRouting.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgRouting.setHostLastModifiedDate(hostRecordDate);
-                        stgRouting.setHostLastImportDate(dateUtils.getDateTime());
+                        Date currentDateTime = dateUtils.getDateTime();
+                        stgRouting.setHostLastImportDate(currentDateTime);
                         stgRouting.setHostMrpType(agentInfo.getMrpType());
-                        stgRouting.setHostOrganization( (queryResult[3] != null)? queryResult[3].toString() : "");
+                        String orgId = queryResult[3].toString();
+                        stgRouting.setHostOrganization(orgIdCodeMap.get(orgId));
+                        stgRouting.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        stgRouting.setDateModified(currentDateTime);
 
                         stgRouting.setTypeRecord((queryResult[2] != null)? queryResult[2].toString() : "");
                         stgRouting.setRouteCode((String) queryResult[4]);

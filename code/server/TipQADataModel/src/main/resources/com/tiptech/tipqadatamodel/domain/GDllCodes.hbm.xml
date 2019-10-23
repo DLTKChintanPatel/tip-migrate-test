@@ -21,7 +21,7 @@
       </column>
     </property>
     <property name="codeDesc" type="string">
-      <column length="50" name="CODE_DESC">
+      <column length="255" name="CODE_DESC">
         <comment>Customer Specific Popup Code Description</comment>
       </column>
     </property>

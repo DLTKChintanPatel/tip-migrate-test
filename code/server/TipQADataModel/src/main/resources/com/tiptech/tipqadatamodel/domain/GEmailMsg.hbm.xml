@@ -27,7 +27,7 @@
       </column>
     </property>
     <property name="recipntEmailAddr" type="string">
-      <column name="RECIPNT_EMAIL_ADDR">
+      <column length="255" name="RECIPNT_EMAIL_ADDR">
         <comment>The email address of the recipient.</comment>
       </column>
     </property>
@@ -39,7 +39,7 @@
       </column>
     </property>
     <property name="messageText" type="string">
-      <column name="MESSAGE_TEXT">
+      <column length="255" name="MESSAGE_TEXT">
         <comment>Message text that will be emailed to user</comment>
       </column>
     </property>
@@ -68,7 +68,7 @@
       </column>
     </property>
     <property name="messageText2" type="string">
-      <column name="MESSAGE_TEXT_2"/>
+      <column length="255" name="MESSAGE_TEXT_2"/>
     </property>
     <property name="reportType" type="string">
       <column length="20" name="REPORT_TYPE"/>
@@ -84,7 +84,7 @@
       </column>
     </property>
     <property name="ccEmailAddr" type="string">
-      <column name="CC_EMAIL_ADDR">
+      <column length="255" name="CC_EMAIL_ADDR">
         <comment>The email address of the carbon copy recipient(s).</comment>
       </column>
     </property>
@@ -94,12 +94,12 @@
       </column>
     </property>
     <property name="recipntEmailAddr2" type="string">
-      <column name="RECIPNT_EMAIL_ADDR2">
+      <column length="255" name="RECIPNT_EMAIL_ADDR2">
         <comment>The email address of an additional recipient.</comment>
       </column>
     </property>
     <property name="ccEmailAddr2" type="string">
-      <column name="CC_EMAIL_ADDR2">
+      <column length="255" name="CC_EMAIL_ADDR2">
         <comment>The email address of an additional carbon copy recipient(s).</comment>
       </column>
     </property>

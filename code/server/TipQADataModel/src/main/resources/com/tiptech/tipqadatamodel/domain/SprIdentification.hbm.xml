@@ -42,7 +42,7 @@
       <column length="20" name="DEPT_RESP"/>
     </property>
     <property name="summary" type="string">
-      <column name="SUMMARY"/>
+      <column length="255" name="SUMMARY"/>
     </property>
     <property name="dateCreated" type="timestamp">
       <column length="7" name="DATE_CREATED"/>
@@ -84,7 +84,7 @@
       </column>
     </property>
     <property name="project" type="string">
-      <column length="30" name="PROJECT">
+      <column length="50" name="PROJECT">
         <comment>Project: Project that the product is ordered for (from host system).</comment>
       </column>
     </property>

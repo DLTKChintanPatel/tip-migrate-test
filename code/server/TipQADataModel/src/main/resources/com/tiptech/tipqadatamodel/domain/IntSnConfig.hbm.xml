@@ -157,7 +157,7 @@
       <column name="LOWER_CUST_MTSN" precision="10" scale="0"/>
     </property>
     <property name="lowerRefDesignator" type="string">
-      <column name="LOWER_REF_DESIGNATOR"/>
+      <column length="255" name="LOWER_REF_DESIGNATOR"/>
     </property>
     <property name="lowerOrder" type="java.lang.Long">
       <column name="LOWER_ORDER" precision="10" scale="0"/>

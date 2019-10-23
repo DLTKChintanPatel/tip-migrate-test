@@ -91,17 +91,17 @@
             </column>
         </property>
         <property name="riEmailRecipient" type="string">
-            <column name="RI_EMAIL_RECIPIENT">
+            <column length="255" name="RI_EMAIL_RECIPIENT">
                 <comment>RI email recipient</comment>
             </column>
         </property>
         <property name="ipEmailRecipient" type="string">
-            <column name="IP_EMAIL_RECIPIENT">
+            <column length="255" name="IP_EMAIL_RECIPIENT">
                 <comment>IP - R/I email recipient</comment>
             </column>
         </property>
         <property name="shopEmailRecipient" type="string">
-            <column name="SHOP_EMAIL_RECIPIENT">
+            <column length="255" name="SHOP_EMAIL_RECIPIENT">
                 <comment>Shop email recipient</comment>
             </column>
         </property>
