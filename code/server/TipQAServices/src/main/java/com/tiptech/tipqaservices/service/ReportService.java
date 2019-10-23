@@ -1,4 +1,4 @@
-// LINT_TAG E94443348640EE25A63820630C7269800550FB944634A02E513D435D974E9CBE
+// LINT_TAG 9F905EEAC8DD86C602C5C47DFB090BC19BBEE09D220CC2E6F376104890AA4097
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,9 +27,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
@@ -49,6 +52,9 @@ public class ReportService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+    
+    @Autowired
+    private ServletContext context;
     
     /**
      * Convert only one report to pdf stream
@@ -145,5 +151,30 @@ public class ReportService {
         }
         return attachmentFileNameList;
    }
-
+   
+   public ReportResponseDTO generateJasperReport(
+           String templateFolderName, 
+           String templateName, 
+           String fileName, 
+           List<Object> dataList,
+           Map parameters) throws JRException{
+       
+        fileName = fileName+".pdf";
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath 
+                + "WEB-INF"+File.separator+"reports"+File.separator
+                + templateFolderName + File.separator + templateName+".jasper";
+        
+        JRBeanCollectionDataSource dataSource = 
+                new JRBeanCollectionDataSource(dataList);
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(
+                compiledReportFilePath, parameters, dataSource);
+        System.out.println("Report filling time : "
+                + (System.currentTimeMillis() - start));
+        exportToPdf(jasperPrint, response, fileName);
+        response.setFilename(fileName);
+        return response;
+   } 
 }
