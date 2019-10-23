@@ -1,4 +1,4 @@
-// LINT_TAG B031ACF15EF311BDEDC2D140977DB30636A0392450F582E72CCE78F877B2F478
+// LINT_TAG 147562C052D969B3FD8186C06B15C46372B35B24BFC83DC5CD27CD5DD14E5AA9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,6 +9,7 @@ package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcTypeToNcProcessReportTypeResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -52,13 +53,17 @@ public class NcTypeRptTypeRelDAO {
                     "                  NC_PROCESS_REPORT.NC_RPT_TYPE)\n" +
                     "         AND (NC_TYPE_RPT_TYPE_REL.BUSINESS_UNIT = \n" +
                     "                  NC_PROCESS_REPORT.BUSINESS_UNIT)\n" +
-                    "         WHERE NC_TYPE_RPT_TYPE_REL.BUSINESS_UNIT =  :businessUnit \n" +
-                    "         AND NC_TYPE_RPT_TYPE_REL.NC_TYPE =  :ncType \n" +
-                    " ORDER BY NC_TYPE_RPT_TYPE_REL.NC_TYPE, NC_TYPE_RPT_TYPE_REL.NC_RPT_TYPE");
+                    "         WHERE NC_TYPE_RPT_TYPE_REL.BUSINESS_UNIT =  :businessUnit \n");
+        if (!StringHelper.isNullorEmpty(ncType)) {
+            sb.append("         AND NC_TYPE_RPT_TYPE_REL.NC_TYPE =  :ncType \n");
+        }
+        sb.append(" ORDER BY NC_TYPE_RPT_TYPE_REL.NC_TYPE, NC_TYPE_RPT_TYPE_REL.NC_RPT_TYPE");
         
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
-        query.setParameter("ncType", ncType);        
+        if (!StringHelper.isNullorEmpty(ncType)) {
+            query.setParameter("ncType", ncType);
+        }        
         query.setParameter("businessUnit", businessUnit);                
         List<Object[]> resultList = query.list();
         List<GetNcTypeToNcProcessReportTypeDTO> ncTypeToNcProcessReportList = new ArrayList<>();
