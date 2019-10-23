@@ -43,7 +43,7 @@ Contributor(s):
     <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.ConditionalField" optimistic-lock="version" table="CONDITIONAL_FIELD">
         <composite-id>
             <key-property name="id" type="string">
-                <column length="20" name="ID" not-null="true">
+                <column length="30" name="ID" not-null="true">
                     <comment>This is the id</comment>
                 </column>
             </key-property>

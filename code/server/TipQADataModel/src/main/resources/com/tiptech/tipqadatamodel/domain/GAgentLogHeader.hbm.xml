@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GAgentLogHeader" optimistic-lock="version" table="G_AGENT_LOG_HEADER">
     <comment>Table to track background interface/cron logs</comment>
     <id name="logId" type="long">
-      <column name="LOG_ID" precision="10" scale="0"/>
+      <column name="LOG_ID" precision="10" scale="0" not-null="true"/>
         <generator class="native">
             <param name="sequence">G_AGENT_LOG_HEADER_SEQ</param>
         </generator>
