@@ -1,4 +1,4 @@
-// LINT_TAG 1663363ECA89CB52FAF34584EF00F00D42DC14DD0F3E5DB3C8A415B57D159311
+// LINT_TAG 5F0FAD371D33AD14F8FAA150FC2F48C5904672D0DB4F8CB21333C08FC540F9E7
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -36,10 +36,22 @@ class ncNcToChRelationController extends ncReportsController {
     }
 
     downloadReport() {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+        // let form = this.constructDownloadForm();
+        // form.submit();
+        // document.body.removeChild( form );
+        // return;
+        var params = this.prepParamsForReport();
+        this.dataService.printNcToCh(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'application/pdf' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+        });
     }
 
     constructDownloadForm () {
