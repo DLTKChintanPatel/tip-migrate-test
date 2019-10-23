@@ -1,4 +1,4 @@
-// LINT_TAG 4C1E5FBEF2B396B0C41D79A9CD28398C29CB7D88938A6EB78B271104F17926A2
+// LINT_TAG A1632481527EE3B4FFC8DE50DF1B21D4D8E5F6B07676F7A7A89974C9B95D4CB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -41,7 +41,9 @@ import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 
 import org.hibernate.criterion.Restrictions;
@@ -2543,7 +2545,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         return response;
     }
-
+    Map<String,Integer> getHighestStepOrder() {
+        Session session = sessionFactory.getCurrentSession();
+        Map<String, Integer> highestStepOrder = new HashMap<String, Integer>();
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT QA_ORDER_NUMBER ,MAX(STEP_ORDER) FROM G_HOST_TRANS WHERE MODULE_CODE = 'SFE' GROUP BY QA_ORDER_NUMBER");
+        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        List<Object[]> listOfStepOrder = sqlQuery.list();
+        for(Object[] stepOrder : listOfStepOrder) {
+            highestStepOrder.put((String) stepOrder[0], Integer.parseInt(stepOrder[1].toString()));
+        }
+        return highestStepOrder;
+    }
     public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -2554,12 +2567,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sessionOra = sessionFactoryORA.openSession();
             session = sessionFactory.openSession();
             List<GHostTrans> gHostTrans = getGHostTransRecords("SFE", "R", logId, logs);
-            int i =0;
-            int size = gHostTrans.size();
             
+            Map<String,Integer> hishestStepOrder = getHighestStepOrder();
+            Boolean isHighest = false;
             for (GHostTrans record: gHostTrans) {
-                i++;
-                Long interfaceTransId = insertIntoWipMoveTransInterface(sessionOra, record, logId, logs, i==size);
+                isHighest = hishestStepOrder.get((String)record.getQaOrderNumber())==record.getStepOrder().intValue();
+                Long interfaceTransId = insertIntoWipMoveTransInterface(sessionOra, record, logId, logs, isHighest);
 
                 record.setTranstat(notNull(interfaceTransId) ? "C" : "E");
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);
