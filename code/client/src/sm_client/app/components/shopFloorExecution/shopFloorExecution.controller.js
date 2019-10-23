@@ -1,4 +1,4 @@
-// LINT_TAG 9326A6F3DE4FF1AB1A5787ECC9EACA1C39E883FE4EB7AEF7E544FF361B94A7FE
+// LINT_TAG E4E031A9652375075BA9F27DAC5E9F99787A6CDA300D94F91D11314DB99E6235
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7725,7 +7725,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 this.lowerLevelTransactMaterialGridData = [];
                 this.currentLowerRecord.availableQuantity = 0;
-                if (result.snTransactMaterialList && result.snTransactMaterialList.length > 0) {
+                if (this.currentLowerRecord.traceBySerialNumber && result.snTransactMaterialList && result.snTransactMaterialList.length > 0) {
                     result.snTransactMaterialList.forEach(element => {
                         element.isLotTransaction = false;
                         element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
@@ -7733,8 +7733,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
-                }
-                if (result.lotTransactMaterialList && result.lotTransactMaterialList.length > 0) {
+                } else if (this.currentLowerRecord.traceByLotCode && result.lotTransactMaterialList && result.lotTransactMaterialList.length > 0) {
                     result.lotTransactMaterialList.forEach(element => {
                         element.isLotTransaction = true;
                         element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
