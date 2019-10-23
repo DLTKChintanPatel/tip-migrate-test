@@ -162,7 +162,7 @@
                 </bean>
                 
                 <!--Use this block to use IDP metadata stored locally-->
-                <bean class="org.springframework.security.saml.metadata.ExtendedMetadataDelegate">
+                <!--<bean class="org.springframework.security.saml.metadata.ExtendedMetadataDelegate">
                     <constructor-arg>
                         <bean class="org.opensaml.saml2.metadata.provider.FilesystemMetadataProvider">
                             <constructor-arg>
@@ -176,7 +176,7 @@
                         </bean>
                     </constructor-arg>
                     <property name="metadataTrustCheck" value="false"/>
-                </bean>
+                </bean>-->
             </list>
         </constructor-arg>
     </bean>
