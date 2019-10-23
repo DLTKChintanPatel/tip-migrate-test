@@ -44,8 +44,8 @@ Contributor(s):
         <id name="name" type="string">
             <column name="NAME" length="20" not-null="true" />
         </id>
-        <property name="query" type="clob">
-            <column name="QUERY" />
+        <property name="query" type="string">
+            <column name="QUERY" length="999999" />
         </property>
     </class>
 </hibernate-mapping>
