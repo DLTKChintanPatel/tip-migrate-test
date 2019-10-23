@@ -20,6 +20,7 @@ class customerMasterDomain {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
+        this.selectedCustomerSiteData = {};
     }
 
     recordIsEdited() {
