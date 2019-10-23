@@ -174,7 +174,7 @@ class ProcessToCommonCriteriaController extends ProcessToCommonRelationControlle
                 if (!e.row.inserted ) {
                     e.component.columnOption("criteriaCode", "allowEditing", false);
                 } else {
-                    e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaFindFormSingle()"></i>`)(self.$scope));
+                    e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openCommonCriteriaFindFormSingle()"></i>`)(self.$scope));
                 }
             }
         };

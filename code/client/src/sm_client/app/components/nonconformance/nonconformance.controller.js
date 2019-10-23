@@ -374,6 +374,8 @@ class NonconformanceController extends ComponentController {
     }
 
     processReport() {
+        //set report server call needs to be made to get values
+        //this.processReport.reportTypeList = [ "default", "Type" ];
         angular.element('#processReport').modal('show');
     }
 
