@@ -13,7 +13,7 @@
       <column length="30" name="TEMPLATE_NAME" not-null="true"/>
     </property>
     <property name="templateDesc" type="string">
-      <column length="80" name="TEMPLATE_DESC" not-null="true"/>
+      <column length="80" name="TEMPLATE_DESC" />
     </property>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true"/>

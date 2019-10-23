@@ -29,7 +29,7 @@
       <column length="255" name="SOURCE_KEY"/>
     </property>
     <property name="loginId" type="string">
-      <column length="255" name="LOGINID"/>
+      <column length="8" name="LOGINID"/>
     </property>
     <property name="transactDate" type="timestamp">
       <column name="TRANSACT_DATE"/>

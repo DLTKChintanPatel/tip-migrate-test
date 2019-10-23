@@ -28,7 +28,7 @@
       </column>
     </property>
     <property name="revision" type="long">
-            <column name="REVISION" not-null="true" precision="10" scale="0">
+            <column name="REVISION" precision="10" scale="0">
                 <comment>Revision: Numerical revision of the document.</comment>
             </column>
         </property>
@@ -47,13 +47,13 @@
         </property>      
 		
 	     <property name="docRev" type="string">
-            <column length="5" name="DOC_REV" not-null="true"/>
+            <column length="5" name="DOC_REV"/>
         </property>
 		<property name="status" type="string">
-            <column length="3" name="STATUS"/>
+            <column length="6" name="STATUS"/>
         </property>
-		<property name="isVerified" type="string">
-            <column length="1" name="DOC_VIEWED" not-null="true"/>
+	<property name="isVerified" type="string">
+            <column length="1" name="DOC_VIEWED"/>
         </property>
         <property name="dmNotificationsPk" type="long">
       <column name="DM_NOTIFICATIONS_PK" precision="10" scale="0"/>

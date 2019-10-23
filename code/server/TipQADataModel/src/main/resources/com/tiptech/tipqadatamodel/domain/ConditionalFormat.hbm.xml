@@ -76,8 +76,8 @@ Contributor(s):
         <property name="recipients" type="string">
             <column name="RECIPIENTS" length="2000" />
         </property>
-        <property name="conditions" type="string">
-            <column length="999999" name="CONDITIONS">
+        <property name="conditions" type="clob">
+            <column name="CONDITIONS">
                 <comment>JSON text which defines the query params</comment>
             </column>
         </property>

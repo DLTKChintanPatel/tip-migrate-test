@@ -16,7 +16,7 @@
       </column>
     </property>
     <property name="projectNumber" type="string">
-      <column length="30" name="PROJECT_NUMBER" not-null="true">
+      <column length="50" name="PROJECT_NUMBER" not-null="true">
         <comment>Project: Project that the product is ordered for (from host system).</comment>
       </column>
     </property>

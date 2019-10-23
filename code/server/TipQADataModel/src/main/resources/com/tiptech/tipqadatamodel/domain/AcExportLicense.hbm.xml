@@ -93,10 +93,10 @@
       <column length="1" name="IS_LICENSE_DELETED" not-null="true"/>
     </property>
     <property name="exportClassificationUs" type="string">
-      <column length="50" name="EXPORT_CLASSIFICATION_US" not-null="true"/>
+      <column length="50" name="EXPORT_CLASSIFICATION_US"/>
     </property>
     <property name="exportClassificationUk" type="string">
-      <column length="50" name="EXPORT_CLASSIFICATION_UK" not-null="true"/>
+      <column length="50" name="EXPORT_CLASSIFICATION_UK"/>
     </property>
   </class>
 </hibernate-mapping>

@@ -128,7 +128,7 @@
       <column length="1" name="IS_CUST_SN_TEXT_REVISED" not-null="true"/>
     </property>
     <property name="project" type="string">
-      <column length="30" name="PROJECT"/>
+      <column length="50" name="PROJECT"/>
     </property>
     <property name="GSerialAssignPk" type="java.lang.Long">
       <column name="G_SERIAL_ASSIGN_PK" precision="10" scale="0"/>

@@ -23,7 +23,7 @@
       <column name="TEXT_ORDER" precision="10" scale="0"/>
     </property>
     <property name="memoText" type="string">
-      <column name="MEMO_TEXT">
+      <column length="255" name="MEMO_TEXT">
         <comment>Free form text entered by the user.</comment>
       </column>
     </property>

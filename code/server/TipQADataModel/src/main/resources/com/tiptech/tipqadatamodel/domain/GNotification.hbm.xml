@@ -16,10 +16,10 @@
             <column name="NOTIFICATION_TYPE" length="1" not-null="true" />
         </property>
         <property name="messageText" type="string">
-            <column name="MESSAGE_TEXT" not-null="true" />
+            <column length="255" name="MESSAGE_TEXT" not-null="true" />
         </property>
         <property name="messageText2" type="string">
-            <column name="MESSAGE_TEXT2" />
+            <column length="255" name="MESSAGE_TEXT2" />
         </property>
         <property name="enteredDatetime" type="timestamp">
             <column name="ENTERED_DATETIME" length="7" />

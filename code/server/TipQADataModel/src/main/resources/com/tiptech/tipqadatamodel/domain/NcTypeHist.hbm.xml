@@ -382,7 +382,7 @@
             </column>
         </property>
         <property name="dfltSupvr" type="string">
-            <column length="255" name="DFLT_SUPVR">
+            <column length="8" name="DFLT_SUPVR">
                 <comment>ID / Approval Group Auto Assign: The input of a Login ID or an Approval Group will allow automatic assignment of a document that is setup to flow to the
                     status of SPR to the person or group designated as soon as the document is processed from the status of NEW. If left blank, generally, the system will leave the
                     record assigned to the last assignee of the document. However, for a status of SPR only, if the following conditions are met, the system will automatically assign
@@ -408,7 +408,7 @@
             </column>
         </property>
         <property name="dfltApprGrpWca" type="string">
-            <column length="255" name="DFLT_APPR_GRP_WCA">
+            <column length="8" name="DFLT_APPR_GRP_WCA">
                 <comment>ID / Approval Group Auto Assign: The input of a Login ID or an Approval Group will allow automatic assignment of a document that is setup to flow to the
                     status of WCA, to the person or group designated as soon as the document is processed from the status of NEW. If left blank, generally, the system will leave the
                     record assigned to the last assignee of the document. However, for a status of SPR only, if the following conditions are met, the system will automatically assign
@@ -580,7 +580,7 @@
             </column>
         </property>
         <property name="dfltApprGrpWd" type="string">
-            <column length="255" name="DFLT_APPR_GRP_WD">
+            <column length="8" name="DFLT_APPR_GRP_WD">
                 <comment>ID / Approval Group Auto Assign: The input of a Login ID or an Approval Group will allow automatic assignment of a document that is setup to flow to the
                     status of WD to the person or group designated as soon as the document is processed from the status of NEW. If left blank, generally, the system will leave the
                     record assigned to the last assignee of the document. However, for a status of SPR only, if the following conditions are met, the system will automatically assign
@@ -1295,18 +1295,18 @@
             </column>
         </property>
         <property name="dfltSupvrCc" type="string">
-            <column length="255" name="DFLT_SUPVR_CC">
+            <column length="8" name="DFLT_SUPVR_CC">
                 <comment>Default Supervisor CC email. Indicates the loginid of the supervisor to emailed upon reassignement of a document.</comment>
             </column>
         </property>
         <property name="dfltApprGrpWcaCc" type="string">
-            <column length="255" name="DFLT_APPR_GRP_WCA_CC">
+            <column length="8" name="DFLT_APPR_GRP_WCA_CC">
                 <comment>ID / Approval Group Auto Assign CC Email: The input of a Login ID or an Approval Group will allow automatic CC email notification of assignment of a
                     document that is setup to flow to the status of WCA to the person or group designated as soon as the document is processed from the status of NEW.</comment>
             </column>
         </property>
         <property name="dfltApprGrpWpdCc" type="string">
-            <column length="255" name="DFLT_APPR_GRP_WPD_CC">
+            <column length="8" name="DFLT_APPR_GRP_WPD_CC">
                 <comment>ID / Approval Group Auto Assign CC Email: The input of a Login ID or an Approval Group will allow automatic CC email notification of assignment of a
                     document that is setup to flow to the status of WPD to the person or group designated as soon as the document is processed from the status of NEW.</comment>
             </column>
@@ -1318,7 +1318,7 @@
             </column>
         </property>
         <property name="dfltApprGrpWclCc" type="string">
-            <column length="255" name="DFLT_APPR_GRP_WCL_CC">
+            <column length="8" name="DFLT_APPR_GRP_WCL_CC">
                 <comment>ID / Approval Group Auto Assign CC Email: The input of a Login ID or an Approval Group will allow automatic CC email notification of assignment of a
                     document that is setup to flow to the status of WCL to the person or group designated as soon as the document is processed from the status of NEW.</comment>
             </column>
