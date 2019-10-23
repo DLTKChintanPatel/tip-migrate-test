@@ -1,4 +1,4 @@
-// LINT_TAG 10ED04B6FB7A4B559CA8714632683940EDC0E1B9B7F4C22065404B0474E15AEE
+// LINT_TAG 4F500B1106B6C476C81D2F57F0E1187C3CF40DB309E0E96025F6DE11E4B4171C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -122,6 +122,8 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
 import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
@@ -1497,6 +1499,19 @@ public class CorrectiveActionController {
             response = correctiveActionService.saveCa6MPopupData(req);
         } catch (Exception e) {
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCaProcessReportSetup", method = RequestMethod.PUT)
+    public @ResponseBody CaProcessReportSetupResponse getCaProcessReportSetup(@RequestBody CaProcessReportSetupRequest req) {
+        CaProcessReportSetupResponse response = null;
+        try {
+            response = correctiveActionReportService.getCaProcessReportSetup(req);
+        } catch (Exception e) {
+            response = new CaProcessReportSetupResponse();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }

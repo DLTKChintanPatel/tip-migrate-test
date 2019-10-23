@@ -1,4 +1,4 @@
-// LINT_TAG DAC9EAB871AB92AA3A331634BF1655E670F844743E33130B3E47084FF4B4B763
+// LINT_TAG 2A2B6336FD87B13AD991243784223361756FB11EDD4962B842E335DB5BD8B54A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeProcessCdRel;
+import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
@@ -1299,5 +1300,24 @@ public class CaTypeDAO {
         }
 
         return caTypeMap;
+    } 
+        
+    public Long getDistinctReportRelation(List<String> caTypes, List<String> businessUnitList) {       
+        StringBuilder sb = new StringBuilder(2048);
+        sb.append("SELECT COUNT(DISTINCT CA_TYPE) FROM CA_TYPE_RPT_TYPE_REL WHERE CA_TYPE IN (:caTypes); \n");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameterList("caTypes", caTypes);
+        query.executeUpdate();
+        return (Long)query.uniqueResult();
+    }
+    
+    public List<CaTypeRptTypeRel> getCaType(List<String> businessUnitList, List<String> caTypes ){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeRptTypeRel.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.in("caType", caTypes));
+        List<CaTypeRptTypeRel> caTypeRptTypeRel =  ca.list();
+        return caTypeRptTypeRel;
     }
 }

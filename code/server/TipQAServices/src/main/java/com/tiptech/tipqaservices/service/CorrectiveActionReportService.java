@@ -1,4 +1,4 @@
-// LINT_TAG 80A69EC7B4D0C208F48331CB8AE73B1AE6B33D0AEF141C02BF5B78815941E672
+// LINT_TAG 85D8F3BEEDCBA2FBE2E3E2DCA26353E7133B2514C84EFDC29C7AC29ACD5563FA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
 import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
@@ -33,6 +35,8 @@ import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -110,6 +114,9 @@ public class CorrectiveActionReportService {
     
     @Autowired
     private CaTaskPlanDAO caTaskPlanDAO;
+    
+    @Autowired
+    private CaTypeDAO caTypeDAO;
    
     
     public ReportResponseDTO generateCorrectiveActionReport(CaBaseDTO request) throws JRException, IOException, Exception {
@@ -978,6 +985,24 @@ public class CorrectiveActionReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
         
+        return response;
+    }
+    
+    public CaProcessReportSetupResponse getCaProcessReportSetup(CaProcessReportSetupRequest req){
+        CaProcessReportSetupResponse response = new CaProcessReportSetupResponse();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        Long relationCount = caTypeDAO.getDistinctReportRelation(req.getCaList(), businessUnits);
+        if(relationCount == 1){
+            List<CaTypeRptTypeRel> rptRelation = caTypeDAO.getCaType(businessUnits, req.getCaList());
+            for(CaTypeRptTypeRel temp : rptRelation){
+                response.addReportTypeList(temp.getCaRptType());
+            }
+        } else {
+            List<CaProcessReportFullDTO> rpts = correctiveActionDAO.getCaProcessReportList(null, businessUnits);
+            for(CaProcessReportFullDTO temp : rpts){
+                response.addReportTypeList(temp.getCaRptType());
+            }
+        }
         return response;
     }
 }
