@@ -1,4 +1,4 @@
-// LINT_TAG B05DD61B7266AF47C6D5AA25ADF511244F09AC1E8327A1D5AB0DAE8430414408
+// LINT_TAG 2454CF3E1A6B1AC40C11D059DBF58ED0BDBF4BFA8CB51FE9D249A578A6B7DF66
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3560,6 +3560,7 @@ public class InterfaceToTipQaDAO {
                         if ( newRecord ||  checkIfRoutingInfoChanged(stgRouting, gRouting) ) {
                             propertiesToSkip = getNullPropertyNames(stgRouting);
                             if (newRecord) {
+                                gRouting.setPlanApprovalStatus("APPROVED");
                                 gRouting.setRouteRev(1L);
                                 gRouting.setWorkOrder("N/A");
                                 gRouting.setRouteNumber(1L);
