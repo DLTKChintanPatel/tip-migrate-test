@@ -693,6 +693,24 @@ sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191021c.sql  -b -r 1 
 IF %ERRORLEVEL% NEQ 0 GOTO ERROR
 sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191021d.sql  -b -r 1 >> %logname%
 IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191022a.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191022b.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191022c.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191022d.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191022e.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191022f.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191022g.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191022h.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
+sqlcmd -S %servername% -U %uname% -P %pwd% -d %dbname% -i m191022i.sql  -b -r 1 >> %logname%
+IF %ERRORLEVEL% NEQ 0 GOTO ERROR
 REM --------------------------------------------
 REM Set the date/time of the upgrade
 REM --------------------------------------------
