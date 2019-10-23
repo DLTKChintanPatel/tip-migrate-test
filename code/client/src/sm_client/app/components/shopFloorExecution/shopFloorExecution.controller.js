@@ -1,4 +1,4 @@
-// LINT_TAG E4E031A9652375075BA9F27DAC5E9F99787A6CDA300D94F91D11314DB99E6235
+// LINT_TAG B33FF6A6241BB07E17EC3B1AC17355F5C28A498B7DB971BF7B1D276FE2345E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3454,6 +3454,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.setWorkOrderToWIPIfStatusIsREL();
                 }
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+                this.moveNextOperation();
                 if (this.clockOnActive && data.data.isStepComplete == true) {
                     if (this.userData.businessUnitObj.allowMultiTime != "T") {
                         this.clockOff();
