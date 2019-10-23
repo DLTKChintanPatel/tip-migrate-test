@@ -9350,3 +9350,4 @@ LATE_RESPONSES = Late Responses
 BEFORE_STATUS = Before Status
 ALL_ACTIONS=All Actions
 REPORT_STATUS_EQUAL_WFL = Report Status = 'WFL'
+DUPLICATE_PROJECT_TO_LOGIN_ID_REL_EXIST = A duplicate NC Project To NCR Approval Relation already exists in the database. Please re-enter.
