@@ -10,9 +10,10 @@ import Grid from '../../grid/grid';
 import ncListService from './ncList.svc';
 import ncListComponent from './ncList.component';
 import massReassCommForNcCa from '../../common/massReassCommForNcCa/massReassCommForNcCa';
+import copyMultiNcForm  from '../../common/copyMultiNcForm/copyMultiNcForm';
 
 let ncList = angular.module('ncList', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca', 'copymultincform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
