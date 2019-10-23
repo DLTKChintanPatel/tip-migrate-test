@@ -57,8 +57,12 @@ class CustomerMasterGeneralController extends CustomerMasterController {
         if (self.domain.newRecord) {
             self.generalDataObj = {};
             self.generalDataObj = {
-                "businessUnit": self.userData.businessUnit,
+                "businessUnit":    self.userData.businessUnit,
+                "GCustomerPk":     0,
+                "appliesToFracas": "F",
+                "RStatus":         "A",
             };
+            self.domain.newRecord = true;
         }
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -77,8 +81,12 @@ class CustomerMasterGeneralController extends CustomerMasterController {
             self.copyGeneralData  = angular.copy(self.generalDataObj);
             self.generalDataObj = {};
             self.generalDataObj = {
-                "businessUnit": self.userData.businessUnit,
+                "businessUnit":    self.userData.businessUnit,
+                "GCustomerPk":     0,
+                "appliesToFracas": "F",
+                "RStatus":         "A",
             };
+            self.domain.newRecord = true;
         } );
 
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
@@ -120,12 +128,12 @@ class CustomerMasterGeneralController extends CustomerMasterController {
 
     saveData(record) {
         if (record.customerNumber && record.customerName) {
-            if (!record.GCustomerPk) {
-                record.GCustomerPk = 0;
-                record.appliesToFracas = "F";
-                record.RStatus = "A";
-                this.domain.newRecord = true;
-            }
+            // if (!record.GCustomerPk) {
+            //     record.GCustomerPk = 0;
+            //     record.appliesToFracas = "F";
+            //     record.RStatus = "A";
+            //     this.domain.newRecord = true;
+            // }
             let params = {
                 "gCustomer": record
             };
