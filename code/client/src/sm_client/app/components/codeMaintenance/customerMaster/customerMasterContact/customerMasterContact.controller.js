@@ -153,31 +153,37 @@ class CustomerMasterContactController extends CustomerMasterController {
 
     getCustomerSiteContactData() {
         $log.info('getCustomerSiteContactData');
-        let params = {
-            "siteId":         this.siteData.siteId,
-            "customerNumber": this.siteData.customerNumber,
-            "RStatus":        "A",
-            "businessUnit":   this.userData.businessUnit
-        };
-        this.dataService.getCustomerSiteContactData(params)
-            .then(data => {
-                $log.info('getCustomerSiteContactData: ', data);
-                if (data.data.message) {
-                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.contactList = data.data.customerSiteContactsData;
-                    if (this.contactList.length > 0) {
-                        this.selectedContactIndex = 0;
-                        this.selectedContact = this.contactList[this.selectedContactIndex];
-                        this.selectedContactOrig = angular.copy(this.selectedContact);
+        if (this.siteDataList.length > 0) {
+            let params = {
+                "siteId":         this.siteData.siteId,
+                "customerNumber": this.siteData.customerNumber,
+                "RStatus":        "A",
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.dataService.getCustomerSiteContactData(params)
+                .then(data => {
+                    $log.info('getCustomerSiteContactData: ', data);
+                    if (data.data.message) {
+                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                        angular.element('#warningMess').modal('show');
                     } else {
-                        this.contactList = [];
-                        this.selectedContact = null;
-                        this.selectedContactOrig = null;
+                        this.contactList = data.data.customerSiteContactsData;
+                        if (this.contactList.length > 0) {
+                            this.selectedContactIndex = 0;
+                            this.selectedContact = this.contactList[this.selectedContactIndex];
+                            this.selectedContactOrig = angular.copy(this.selectedContact);
+                        } else {
+                            this.contactList = [];
+                            this.selectedContact = null;
+                            this.selectedContactOrig = null;
+                        }
                     }
-                }
-            });
+                });
+        } else {
+            this.contactList = [];
+            this.selectedContact = null;
+            this.selectedContactOrig = null;
+        }
     }
 
     getListGridConfigs(self) {

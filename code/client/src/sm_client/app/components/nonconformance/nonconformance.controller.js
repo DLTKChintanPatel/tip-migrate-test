@@ -1,4 +1,4 @@
-// LINT_TAG 33144944DAEAA092B8F3DFDB38E1A2548DA9FE27B55F1CA0D435C6F141E36E72
+// LINT_TAG 5B0328A2310263A5911B63F61EABC99281A882E67C5D0A0282046D200D9093D1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -92,6 +92,16 @@ class NonconformanceController extends ComponentController {
         if (this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'N') {
             $state.go(this.$state.previousState.name);
         }
+
+        // Needed for NC Report
+        this.reportTypeList = [];
+        this.reportTypeDisable = false;
+        this.processReport = {
+            'reportType': ''
+        };
+        this.includePopUpInfoDisable = false;
+        this.printRelAttachDisable = false;
+        this.useSupEmailDisable = true;
     }
 
     getUserHasEditAccess(thisScope) {
@@ -373,13 +383,14 @@ class NonconformanceController extends ComponentController {
         return this.dataService.saveAndCleanupNc(request, cleanup);
     }
 
-    processReport() {
-        //set report server call needs to be made to get values
-        //this.processReport.reportTypeList = [ "default", "Type" ];
+    openReportModal() {
+        this.ncReportOptionChanged();
         angular.element('#processReport').modal('show');
     }
 
     downloadReport(reportType) {
+        this.openReportModal();
+
         if (this.validateRequestData()) {
             let form = this.constructDownloadForm(reportType);
             form.submit();
@@ -3549,6 +3560,69 @@ class NonconformanceController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setNcTypeToNcProcessReportType() {
+        if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
+            let params = {
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.getNcTypeToNcProcessReportType(params).then(data => {
+                console.log(data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    this.domain.ncTypeToNcProcessReportList = data.data.ncTypeToNcProcessReportList;
+                    this.filterReportSetup();
+                }
+            });
+        } else {
+            this.filterReportSetup();
+        }
+    }
+
+    filterReportSetup() {
+        let dataGrid = getGridInstance("ncListGridContainer");
+        let selectedRows = dataGrid.getSelectedRowsData();
+        let selectedNcType = selectedRows.map(item => item.ncType);
+        this.reportTypeList = this.domain.ncTypeToNcProcessReportList
+            .filter(item => selectedNcType.includes(item.ncType))
+            .map(item => item.ncRptType);
+
+        if (this.reportTypeList != null && this.reportTypeList.length > 0) {
+            this.processReport.reportType = this.reportTypeList[0];
+        }
+    }
+
+    ncReportOptionChanged() {
+        console.log("ncReportOptionChanged");
+        this.reportTypeList = [];
+        this.processReport.reportType = '';
+        if (this.processReport.reportOption == "listOfAllNc") {
+            this.reportTypeDisable = true;
+            this.includePopUpInfoDisable = true;
+            this.printRelAttachDisable = true;
+            this.useSupEmailDisable = true;
+        } else if (this.processReport.reportOption == "selectedCurNc") {
+            this.reportTypeDisable = false;
+            this.includePopUpInfoDisable = false;
+            this.printRelAttachDisable = false;
+            this.useSupEmailDisable = false;
+            this.setNcTypeToNcProcessReportType();
+        } else if (this.processReport.reportOption == "allNcInCq") {
+            this.reportTypeDisable = false;
+            this.includePopUpInfoDisable = true;
+            this.printRelAttachDisable = false;
+            this.useSupEmailDisable = true;
+            this.setNcTypeToNcProcessReportType();
+        } else if (this.processReport.reportOption == "selectedNc") {
+            this.reportTypeDisable = false;
+            this.includePopUpInfoDisable = true;
+            this.printRelAttachDisable = false;
+            this.useSupEmailDisable = true;
+            this.setNcTypeToNcProcessReportType();
+        }
     }
 }
 

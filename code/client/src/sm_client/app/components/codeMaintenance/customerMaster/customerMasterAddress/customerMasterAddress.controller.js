@@ -64,7 +64,7 @@ class CustomerMasterAddressController extends CustomerMasterController {
     dataModified() {
         this.selectedAddressCopy = angular.copy(this.selectedAddress);
         this.addressDataEdited = true;
-        this.addressNewRecord = false;
+        //this.addressNewRecord = false;
     }
 
     rowCancelChanges() {
@@ -75,7 +75,12 @@ class CustomerMasterAddressController extends CustomerMasterController {
 
     addAddress() {
         this.selectedAddressCopy = angular.copy(this.selectedAddress);
-        this.selectedAddress = {};
+        this.selectedAddress = {
+            "customerNumber":        this.domain.currentSelectedRecord.customerNumber,
+            "RStatus":               "A",
+            "businessUnit":          this.userData.businessUnit,
+            "useForComplaintReport": "F"
+        };
         this.addressDataEdited = true;
         this.addressNewRecord = true;
     }

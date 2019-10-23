@@ -151,6 +151,7 @@ class ChTypeRelCaTypeController extends ChTypeController {
             e.editorOptions.onValueChanged = function (args) {
                 if ( e.dataField == "caType" ) {
                     e.row.data.caType = args.value;
+                    self.populateCaTypeDesc(args.value, e);
                 }
             };
         };
@@ -273,6 +274,13 @@ class ChTypeRelCaTypeController extends ChTypeController {
                 }
             }
         }
+    }
+
+    populateCaTypeDesc(caType, e) {
+        if (caType)
+            e.row.data.description = this.caTypeDataMap[caType].typeDesc;
+        else
+            e.row.data.description = "";
     }
 }
 
