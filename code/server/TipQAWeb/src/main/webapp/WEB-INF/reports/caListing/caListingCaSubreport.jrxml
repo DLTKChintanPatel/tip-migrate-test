@@ -8,9 +8,7 @@
 	</queryString>
 	<field name="canumber" class="java.lang.String"/>
 	<field name="caPn" class="java.lang.String"/>
-	<field name="caQtyNc" class="java.lang.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
+	<field name="caQtyNc" class="java.math.BigDecimal"/>
 	<field name="caSummary" class="java.lang.String"/>
 	<field name="caDateCreat" class="java.util.Date"/>
 	<field name="customerDueDate" class="java.util.Date"/>
