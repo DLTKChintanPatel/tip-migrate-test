@@ -19,7 +19,7 @@
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.headerDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable" ng-click="vm.openCopyWizard()">{{vm.vari[0].COPY_WIZARD}}</button>
-            <button class="btn btn-md btn-default" ng-hide="!vm.domain.ipSetup.enableIpCriteriaImport == 'T' || !vm.domain.ipPwadmin.allowIpCriteriaImport == 'T'" ng-disabled="vm.domain.createNewDisable" ng-click="vm.importIpCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
+            <button class="btn btn-md btn-default" ng-hide="!vm.domain.ipSetup.enableIpCriteriaImport == 'T'" ng-disabled="vm.domain.createNewDisable || vm.domain.ipPwadmin.allowIpCriteriaImport == 'F'" ng-click="vm.importIpCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
         </div>
         <div class="col-md-4 col-sm-4">
             <div id="navBar">
