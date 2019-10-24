@@ -1527,6 +1527,7 @@ public class DMDocumentService {
                 
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
+                dmDocumentDAO.saveDmReleasedRecord(dmDocument);
                 
                 //AutoLink
                 linkDmDocument(dmDocument);
