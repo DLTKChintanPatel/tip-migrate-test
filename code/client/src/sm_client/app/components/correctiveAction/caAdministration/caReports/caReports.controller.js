@@ -1,4 +1,4 @@
-// LINT_TAG 8DE706597436514AC4B741172977E6FEFCF7F64C4CF8A8E0F2142A9E226A7503
+// LINT_TAG 6C634AA5F9FA00ACCE885BF483CEB5118388096BF803EB8D80AD4A2B09921C79
 'use strict';
 import ComponentController from '../../../components.controller';
 
@@ -29,5 +29,20 @@ class CaReportsController extends ComponentController {
         });
     }
 
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    downloadReport() {
+        // override the function
+        $log.info("careports tip:download file");
+        if (this.domain.downloadReportScope) {
+            this.domain.downloadReportScope.downloadReport();
+        }
+    }
 }
 export default CaReportsController;
