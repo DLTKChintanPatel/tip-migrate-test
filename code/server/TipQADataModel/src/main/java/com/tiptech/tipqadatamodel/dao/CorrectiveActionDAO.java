@@ -3321,4 +3321,11 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         return  response;
     }
+    
+    public List<Correct> getCorrectiveActionList(List<Long> caSnList, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "casn", caSnList));
+        return queryList(Correct.class, conditions);
+}
 }
