@@ -532,8 +532,8 @@ public class NonconformanceReportService {
             letter.setRevision(formatObjectToString(ncLine.getRevision()));
             letter.setCanumber(formatObjectToString(ncLine.getCanumber()));
             letter.setDefectLocation(formatObjectToString(ncLine.getDefectLocation()));
-            letter.setParentDocumentModule(""); // TODO: need to fill with correct datasource
-            letter.setParentDocumentSN(""); // TODO: need to fill with correct datasource
+            letter.setParentDocumentModule(ncLine.getModLinkFrom()); 
+            letter.setParentDocumentSN(ncLine.getModLinkSn().toString()); 
             
             if(printSubAssy) {
                 SubassyComponentPartInfoDTO subAssyInfo = new SubassyComponentPartInfoDTO();
