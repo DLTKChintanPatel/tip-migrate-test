@@ -1,4 +1,4 @@
-// LINT_TAG 6594266EE1D5F7532403456A8A3270FF5905E784B343FEA593A527CFF85DA956
+// LINT_TAG D383EC4D87FA2069D3FABF302B526B7CF3A8128ECBCAA85FA7B23AE5117F5CF7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -38,6 +38,12 @@ class CorrectiveActionController extends ComponentController {
         this.caTypeListGridData = [];
         this.okAction = () => {
             angular.element('#warningMessNc').modal('hide');
+        };
+        this.processReport = {
+            "reportOption":            "selectedCurCa",
+            "printRelatedAttachments": "F",
+            "useEmail":                "F",
+            "headerImage":             "T",
         };
         this.caSubscriptionSaveSuccessAction = null;
         this.focusId = null;
@@ -2191,27 +2197,31 @@ class CorrectiveActionController extends ComponentController {
     }
 
     toggleReport() {
-        let params = {
-            // "caList": pass currently selected list todo possibly need to change grid functionality to save multiselect
-            "loginId":      this.userData.loginId,
-            "businessUnit": this.userData.businessUnit
-        };
-        this.dataService.getCaProcessReportSetup(params).then( data => {
-            data = data.data;
-            if (data.message) {
-                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningMessCa').modal('show');
+        if (this.processReport.reportOption != "listOfAllCa") {
+            let params = {
+                "caList":       [],
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            if (this.processReport.reportOption == "selectedCurCa") {
+                params.caList.push(this.domain.selectedListRow.caType);
             } else {
-                this.processReport = {
-                    "reportOption":            "selectedCurCa",
-                    "printRelatedAttachments": "F",
-                    "useEmail":                "F",
-                    "headerImage":             "T",
-                };
-                this.reportTypeList = data.reportTypeList;
-                angular.element( '#processReport' ).modal( 'show' );
+                angular.forEach(this.domain.allSelectedListRows, function (value) {
+                    params.caList.push(value.caType);
+                });
             }
-        } );
+            this.dataService.getCaProcessReportSetup(params).then( data => {
+                data = data.data;
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessCa').modal('show');
+                } else {
+                    this.processReport.reportType = data.reportTypeList[0];
+                    this.reportTypeList = data.reportTypeList;
+                    angular.element( '#processReport' ).modal( 'show' );
+                }
+            } );
+        }
     }
 
     downloadProcessReport() {
