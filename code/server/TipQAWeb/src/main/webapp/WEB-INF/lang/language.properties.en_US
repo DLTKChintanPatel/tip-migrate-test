@@ -9357,3 +9357,4 @@ PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY = Print list of all Correc
 PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION = Print currently Selected Corrective Action
 PDF_FILE = PDF File
 EXCEL_FILE = Excel File
+Export_Report = Export Report
