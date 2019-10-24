@@ -1,4 +1,4 @@
-// LINT_TAG 6ADD915706CA4694E538B9CF4AE7691BF0A9F8BB346553C86D7A60ACA8C2272B
+// LINT_TAG C0879F5E92B7C80BA93F274380ADFC1E72ABBD4400162E9B3693C0E42F69053B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,6 +111,7 @@ import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
 import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
@@ -1418,12 +1419,12 @@ public class NonconformanceController {
     }
 
     @RequestMapping(value = "/nc/getReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport(@ModelAttribute NcBaseDTO req) {
+    public ResponseEntity<byte[]> downloadReport(@ModelAttribute NcReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = nonconformanceReportService.generateNcReport(req);
+                ReportResponseDTO attachment = nonconformanceReportService.generateNcReportFromUI(req);
 
                 byte[] contents = attachment.getAttachment();
 
