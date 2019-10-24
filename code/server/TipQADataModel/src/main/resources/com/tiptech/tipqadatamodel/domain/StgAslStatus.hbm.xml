@@ -4,14 +4,14 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.StgAslStatus" optimistic-lock="version" table="STG_ASL_STATUS">
         <id name="id" type="long">
-            <column name="ASL_STATUS_ID" precision="10" scale="0"/>
+            <column name="ASL_STATUS_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_ASL_STATUS_SEQ</param>
             </generator>
         </id>
         <!--statusCode-->
         <property name="statusCode" type="string">
-            <column length="3" name="STATUS_CODE">
+            <column length="3" name="STATUS_CODE" not-null="true">
                 <comment>Disposition transaction for the associated serial number group.A - AcceptN - NCRO - OpenR -
                     RTVS - Scrap
                 </comment>
@@ -19,7 +19,7 @@
         </property>
         <!--status-->
         <property name="supplierStatus" type="string">
-            <column length="20" name="STATUS"/>
+            <column length="20" name="STATUS" not-null="true"/>
         </property>
         <!--statusDescription-->
         <property name="statusDescription" type="string">
@@ -39,7 +39,7 @@
         </property>
         <!--businessUnit-->
         <property name="businessUnit" type="string">
-            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+            <column length="3" name="BUSINESS_UNIT"/>
         </property>
 
         <!--errorCode-->
@@ -61,7 +61,7 @@
         </property>
         <!--hostMrpType-->
         <property name="hostMrpType" type="string">
-            <column length="20" name="HOST_MRP_TYPE"/>
+            <column length="20" name="HOST_MRP_TYPE" not-null="true"/>
         </property>
         <!--hostOrganization-->
         <property name="hostOrganization" type="string">

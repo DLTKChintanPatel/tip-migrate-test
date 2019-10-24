@@ -4,9 +4,9 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GUiLayout" optimistic-lock="version" table="G_UI_LAYOUT">
     <composite-id>
-        <key-property name="screenName" column="SCREEN_NAME" type="string" length="80" />
-        <key-property name="typeCode" column="TYPE_CODE" type="string" length="30"/>
-        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+        <key-property name="screenName" column="SCREEN_NAME" type="string" length="80" not-null="true"/>
+        <key-property name="typeCode" column="TYPE_CODE" type="string" length="30" not-null="true"/>
+        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" not-null="true"/>
         <key-property name="typeRev" type="long">
             <column  precision="10" scale="0" name="TYPE_REV" not-null="true" default="1"/>
         </key-property>

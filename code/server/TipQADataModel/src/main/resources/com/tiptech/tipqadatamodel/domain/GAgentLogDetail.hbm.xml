@@ -27,7 +27,7 @@
         </column>
     </property>
     <property name="logLevel" type="int">
-      <column length="1" name="LOG_LEVEL" not-null="true">
+      <column precision="1" scale="0" name="LOG_LEVEL" not-null="true">
         <comment>Info, detail, error, exception, or debug</comment>
       </column>
     </property>

@@ -515,7 +515,7 @@
             <column name="NONCONFORM_PK" precision="10" scale="0"/>
         </property>
         <property name="partExtendedCost" type="big_decimal">
-            <column name="PART_EXTENDED_COST" precision="15" scale="4"/>
+            <column name="PART_EXTENDED_COST" precision="32" scale="4"/>
         </property>
         <property name="holdOperationCode" type="string">
             <column length="15" name="HOLD_OPERATION_CODE"/>

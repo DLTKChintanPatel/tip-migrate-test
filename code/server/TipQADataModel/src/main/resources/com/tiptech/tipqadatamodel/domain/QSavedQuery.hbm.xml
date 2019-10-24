@@ -42,7 +42,7 @@ Contributor(s):
 <hibernate-mapping>
   <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.QSavedQuery" optimistic-lock="version" table="Q_SAVED_QUERY">
     <id name="id" type="long">
-      <column name="ID" precision="10" scale="0"/>
+      <column name="ID" precision="10" scale="0" not-null="true"/>
       <generator class="native">
           <param name="sequence">Q_SAVED_QUERY_SEQ</param>
       </generator>
@@ -63,7 +63,7 @@ Contributor(s):
       </column>
     </property>
     <property name="qDefault" type="string">
-      <column length="1" name="Q_DEFAULT" not-null="false">
+      <column length="1" name="Q_DEFAULT">
         <comment>Is this the default query?</comment>
       </column>
     </property>
