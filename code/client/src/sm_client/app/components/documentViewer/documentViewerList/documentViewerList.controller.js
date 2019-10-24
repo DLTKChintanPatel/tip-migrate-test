@@ -21,7 +21,7 @@ class DocumentViewerListController extends DocumentViewerController {
         this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
         this.dmViewerListGenericName = this.enums.DV_LIST_GENERIC_NAME;
         this.dmViewerListgridCanEdit = false;
-        this.treeViewListGridContainer = 'treeViewListGridContainer';
+        // this.gridContainer = 'dmViewerListGridContainer';
         this.rowClickCount = 0;
         var self = this;
         this.$http = $http;
@@ -161,7 +161,7 @@ class DocumentViewerListController extends DocumentViewerController {
                     this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
                 } else if ((e.data.dmStatus == "REL")) {
-                    rptHeader = dmType.rptHeader;
+                    let rptHeader = dmType.rptHeader;
                     this.showDocument(dmDocumentDownloadRequestDTO, rptHeader);
                 }
             }
@@ -377,7 +377,7 @@ class DocumentViewerListController extends DocumentViewerController {
     }
 
     printReportHeader() {
-        let dataGrid = getGridInstance(this.treeViewListGridContainer);
+        let dataGrid = getGridInstance(this.gridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         if (selectedRows && selectedRows.length > 0) {
             let e = {};
