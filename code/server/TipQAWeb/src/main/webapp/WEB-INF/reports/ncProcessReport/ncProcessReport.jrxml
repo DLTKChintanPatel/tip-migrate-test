@@ -138,7 +138,7 @@
 					<subreportParameterExpression><![CDATA["Investigation Attachment"]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncCreatePredispDataSource}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["ncCreatePredispSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="102" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
