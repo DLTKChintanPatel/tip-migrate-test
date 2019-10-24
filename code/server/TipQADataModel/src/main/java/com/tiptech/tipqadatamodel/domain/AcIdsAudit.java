@@ -52,7 +52,7 @@ public class AcIdsAudit  extends DomainBase {
      private String receiveGtEmail;
      private Long acIdsPk;
      private String passwordSalt;
-//     private String partEngineer;
+     private String partEngineer;
      private String mobilePhone;
      private long attachmentGrpSignature;
 
@@ -342,13 +342,13 @@ public class AcIdsAudit  extends DomainBase {
         this.passwordSalt = passwordSalt;
     }
 
-//    public void setPartEngineer(String partEngineer) {
-//        this.partEngineer = partEngineer;
-//    }
-//
-//    public String getPartEngineer() {
-//        return partEngineer;
-//    }
+    public void setPartEngineer(String partEngineer) {
+        this.partEngineer = partEngineer;
+    }
+
+    public String getPartEngineer() {
+        return partEngineer;
+    }
 
     public void setMobilePhone(String mobilePhone) {
         this.mobilePhone = mobilePhone;
