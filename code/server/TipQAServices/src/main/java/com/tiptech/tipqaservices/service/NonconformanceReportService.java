@@ -1,4 +1,4 @@
-// LINT_TAG E1A33E5BD73CB52866CCB1DD9EEF00F7F9F50F22C581437EBAD07EE7129AA950
+// LINT_TAG DB59751E5E99AE32451B2BF0101BDA04339B9E75795F162748A1F537D9932B17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -532,8 +532,9 @@ public class NonconformanceReportService {
             letter.setRevision(formatObjectToString(ncLine.getRevision()));
             letter.setCanumber(formatObjectToString(ncLine.getCanumber()));
             letter.setDefectLocation(formatObjectToString(ncLine.getDefectLocation()));
-            letter.setParentDocumentModule(ncLine.getModLinkFrom()); 
-            letter.setParentDocumentSN(ncLine.getModLinkSn().toString()); 
+            // After speaking with Jim modlink is not correct for these fields - RJS 
+//            letter.setParentDocumentModule(ncLine.getModLinkFrom()); 
+//            letter.setParentDocumentSN(ncLine.getModLinkSn().toString()); 
             
             if(printSubAssy) {
                 SubassyComponentPartInfoDTO subAssyInfo = new SubassyComponentPartInfoDTO();

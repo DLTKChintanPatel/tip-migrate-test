@@ -1,4 +1,4 @@
-// LINT_TAG B3E70838C97657E8C21422ED4263ED83E7F87382FF0C31A262059806F5D34DD6
+// LINT_TAG 178749F9C3B5DDB7C418194B1204E1EC96185BA63CE86587981434F458666AAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,12 +127,23 @@ public class CorrectiveActionReportService {
     
     public ReportResponseDTO generateCorrectiveActionReport(CaReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(request.getReportType(), businessUnitList);
         if(request.getReportOption().equals("selectedCurCa")) {
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
-            response = this.fillJasperReport(compiledReportFilePath, request);
+            JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, reportType);   
+            reportService.exportToPdf(jasperPrint, response, "CA Process Report.pdf");
+        } else if (request.getReportOption().equals("allCaInCq") || request.getReportOption().equals("selectedCa")){
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
+            List<JasperPrint> jasperPrintList = new ArrayList<>();
+            for(Long req : request.getCasnList()){
+                request.setCasn(req);
+                jasperPrintList.add(this.fillJasperReport(compiledReportFilePath, request, reportType)); 
+            }
+            reportService.exportToPdf(jasperPrintList, response, "CA Process Report.pdf");
         } else if(request.getReportOption().equals("listOfAllCa")) {
-            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
             response = generateCorrtiveActionListingResultReport(request.getCasnList(), businessUnitList);
         }
         return response;
@@ -157,7 +168,7 @@ public class CorrectiveActionReportService {
         return response;
     }
 
-    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, CaReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+    private JasperPrint fillJasperReport(String compiledReportFilePath, CaReportRequestDTO request, CaProcessReportFullDTO reportType) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.properties";
@@ -217,7 +228,17 @@ public class CorrectiveActionReportService {
             BufferedImage image = ImageIO.read(companyLogoStream);
             parameters.put("companyLogo", image);
         }
-        parameters.put("reportHeader", "Corrective Action Process Report");
+        //
+        parameters.put("reportHeader", "T".equals(reportType.getAddPageHeader()) ? reportType.getPageHeaderText() : "");
+//        parameters.put("introductionTitle", );
+//        parameters.put("introductionAttention", );
+//        parameters.put("introduction", );
+//        //
+//        parameters.put("closingAuthor", );
+//        parameters.put("closingTitle", );
+//        parameters.put("closingText", );
+//        parameters.put("reportFooter", );
+        //
         parameters.put("caNumber", caRecord.getCanumber());
         parameters.put("revision", caRecord.getCaRev());
         parameters.put("assignedTo", caRecord.getCaWhoResp());
@@ -242,13 +263,9 @@ public class CorrectiveActionReportService {
         parameters.put("caActionHistoryDataSource", caActionHistoryDataSource);
         parameters.put("caTaskPlanDataSource", caTaskPlanDataSource);
                
-        long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
-        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
-        ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, caRecord.getCanumber()+"_"+"CA Process Report.pdf");
-        
-        return response;
+
+        return jasperPrint;
     }
     
     private static void fillHeaderContents(List<LabelValuePairDTO> headerContents, Correct correct) {
