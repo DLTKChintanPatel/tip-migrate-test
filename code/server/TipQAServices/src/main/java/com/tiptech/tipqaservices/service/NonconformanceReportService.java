@@ -1,4 +1,4 @@
-// LINT_TAG 8C782C222B75FF9C1C504167CDFE18050A85CB9EC38E846A3EB6DD3EBA623327
+// LINT_TAG 9554C6A3FA40BBFD82074FC51AB7AA924CD2BB169C646980A2218376B5423642
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -195,22 +195,35 @@ public class NonconformanceReportService {
         parameters.put("ncClosureDataSource", ncClosureDataSource);
         parameters.put("ncActionHistoryDataSource", ncActionHistoryDataSource);
         parameters.put("ncTaskPlanDataSource", ncTaskPlanDataSource);
+        
         if (!isNull(ncProcessReport.getIntroMtsn())) {
             String introText = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncProcessReport.getIntroMtsn()), ncProcessReport.getBusinessUnit()).getMemoHtml();
             parameters.put("introText", introText);
+        } else {
+            parameters.put("introText", null);
         }
+        
         if (!isNull(ncProcessReport.getPageHeaderMtsn())) {
             String headerText = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncProcessReport.getPageHeaderMtsn()), ncProcessReport.getBusinessUnit()).getMemoHtml();
             parameters.put("headerText", headerText);
-        }       
+        } else {
+            parameters.put("headerText", null);
+        }
+        
         if (!isNull(ncProcessReport.getPageFooterMtsn())) {
             String footerText = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncProcessReport.getPageFooterMtsn()), ncProcessReport.getBusinessUnit()).getMemoHtml();
             parameters.put("footerText", footerText);
+        } else {
+            parameters.put("footerText", null);
         }
+        
         if (!isNull(ncProcessReport.getCloseMtsn())) {
             String closingText = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncProcessReport.getCloseMtsn()), ncProcessReport.getBusinessUnit()).getMemoHtml();
             parameters.put("closingText", closingText);
+        } else {
+            parameters.put("closingText", null);
         }
+        
         JRBeanCollectionDataSource ncProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(ncProcessReportTypeDataSource);
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
