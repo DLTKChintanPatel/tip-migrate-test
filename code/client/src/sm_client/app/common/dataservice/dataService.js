@@ -1,4 +1,4 @@
-// LINT_TAG 4B53B76F77D2ABA07A8D7FB0BD2A3A1B0B44A48564DE323E00E815C0A62C6E0D
+// LINT_TAG A61D3BE4B84A01CFC63320FE2EA71110118F9B31EE2F2B3F9A383D802FF896DF
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8305,6 +8305,10 @@ class DataService {
 
     printNcToCh(params) {
         return this.doPut("nc/ncToChRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcToCa(params) {
+        return this.doPut("nc/ncToCaRelation", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
