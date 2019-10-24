@@ -1,4 +1,4 @@
-// LINT_TAG C32A3FBBC2B8BCC8EA52B399890ACC468EC07A3B3090C90DFAEA3704F831C917
+// LINT_TAG 7550326BB068E5B4F66B6EA65ECDCC417A8B2C7A836F7E316D0F71931E74286B
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -42,7 +42,7 @@ class CaReportsToAmRelationController extends caReportsController {
             "caNumber":     "",
             "caLocation":   "",
             "caPartNumber": "",
-            "showSqlQuery": "F",
+            "showSqlQuery": false,
         };
     }
     resetFields() {
