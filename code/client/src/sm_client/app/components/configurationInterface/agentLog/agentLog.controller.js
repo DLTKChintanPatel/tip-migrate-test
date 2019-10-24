@@ -1,4 +1,4 @@
-// LINT_TAG 6C567BDA6987BE4502B607085F78D6CB3FDA08BA1D5100466ABFA8DCE6EC27CB
+// LINT_TAG F8240038D88FEA17EF4EAB6F3970321A8AD948A1B86F41855AE53999014FF421
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -18,6 +18,9 @@ class agentLogController extends configurationInterface {
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
         this.gridAgentLogConfig = this.getGridConfigs(this);
+        this.messageDialogBoxService = messageDialogBoxService;
+
+        this.unsupportedAgents = [ "NC", "SpecificCriteria", "SNConfig", "ReceiverStock", "GtCalibration", "Gage" ];
         if ($stateParams) {
             this.queryData = $stateParams.agentData;
             // this.domain.originalGridDataFromInterface = $stateParams.listData;
@@ -133,13 +136,38 @@ class agentLogController extends configurationInterface {
 
     triggerRunOnce() {
         if (this.queryData && this.queryData.agentType) {
+            if (this.queryData.mrpType == 'TIPQA') {
+                this.rungenericInterfaceAgent();
+            } else {
+                let params = {
+                    "mrpType":       this.queryData.mrpType,
+                    "agentType":     this.queryData.agentType,
+                    "interfaceType": this.queryData.interfaceType,
+                    "businessUnit":  this.queryData.businessUnit
+                };
+                this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
+                    .then(result => result.data)
+                    .then(data => {
+                        this.showWarningMessage(data.message);
+                        if (data.messageType == 'INFO') {
+                            //this.domain.agentData.agentStatus = 'RunOnce';
+                            this.queryData.agentStatus = 'RunOnce';
+                            this.domain.currentSelectedAgent.agentStatus  = 'RunOnce';
+                        }
+                    });
+            }
+        }
+    }
+
+    rungenericInterfaceAgent() {
+        if (!this.unsupportedAgents.includes(this.queryData.agentType)) {
             let params = {
                 "mrpType":       this.queryData.mrpType,
                 "agentType":     this.queryData.agentType,
-                "interfaceType": this.queryData.interfaceType,
+                "interfaceType": 'HOSTTOQA',
                 "businessUnit":  this.queryData.businessUnit
             };
-            this.dataService.runOnceAgentBackgroundProcessHostToStg(params)
+            this.dataService.runOnceAgentBackgroundProcess(params)
                 .then(result => result.data)
                 .then(data => {
                     this.showWarningMessage(data.message);
@@ -149,6 +177,8 @@ class agentLogController extends configurationInterface {
                         this.domain.currentSelectedAgent.agentStatus  = 'RunOnce';
                     }
                 });
+        } else {
+            this.messageDialogBoxService.show(this.getVariMessage("THIS_AGENT_IS_NOT_AVAILABLE"), this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 }

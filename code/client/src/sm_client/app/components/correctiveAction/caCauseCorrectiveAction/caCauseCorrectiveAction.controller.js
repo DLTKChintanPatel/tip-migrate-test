@@ -1,4 +1,4 @@
-// LINT_TAG 6A4C957A9C9B0F74B202D0739FC4DFF4DFEA600F36531B33DAC1DE78DF326130
+// LINT_TAG 54C31653E33AF21D4D2F469FC3CA105B8CE317B6287E42813C6410DCE22EFA8D
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -209,6 +209,16 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 self.updateCaType(self);
             }
         };
+        this.sortableOptionsFirstPassYieldView = {
+            "connectWith": '#CACauseParentId .tipitem',
+            'ui-floating': true,
+            "stop":        () => {
+                this.firstPassYieldView.map( function ( i ) {
+                    return i.id;
+                } ).join( ', ' );
+                self.updateCaType(self);
+            }
+        };
         this.sortableOptionsPermanentView = {
             "connectWith": '#CACauseParentId .tipitem',
             'ui-floating': true,
@@ -235,6 +245,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.sortableOptionsRootCauseView = {
             "disabled": true
         };
+        this.sortableOptionsFirstPassYieldView = {
+            "disabled": true
+        };
         this.sortableOptionsHumanFactorView = {
             "disabled": true
         };
@@ -248,6 +261,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 "disabled": true
             };
             this.sortableOptionsGeneralView = {
+                "disabled": true
+            };
+            this.sortableOptionsFirstPassYieldView = {
                 "disabled": true
             };
             this.sortableOptionsSubTierSupplierView = {
@@ -317,7 +333,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.setupAttachBars( this.standardTextAttachSettings );
     }
 
-    assingViewDataSources ( generalView, subTierSupplierView, causeDescriptionView, correctiveActionDescView, preventiveActionDescView, rootCauseView, humanFactorView, permanentView, adminDrawerView ) {
+    assingViewDataSources ( generalView, subTierSupplierView, causeDescriptionView, correctiveActionDescView, preventiveActionDescView, rootCauseView, humanFactorView, firstPassYieldView, permanentView, adminDrawerView ) {
         this.assignUILayoutDataSources( generalView );
         this.assignUILayoutDataSources( subTierSupplierView );
         this.assignUILayoutDataSources( causeDescriptionView );
@@ -325,6 +341,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.assignUILayoutDataSources( preventiveActionDescView );
         this.assignUILayoutDataSources( rootCauseView );
         this.assignUILayoutDataSources ( humanFactorView );
+        this.assignUILayoutDataSources ( firstPassYieldView );
         this.assignUILayoutDataSources( permanentView );
         this.assignUILayoutDataSources( adminDrawerView );
     }
@@ -579,6 +596,42 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
 
         ];
+
+        this.firstPassYieldView = [
+            {
+                "id":                      "firstPassYield",
+                "elementType":             "radiogroup",
+                "displayLabelID":          "FIRST_PASS_YIELD",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "radioGroupOptions":       this.firstPassYieldOptions,
+                "bindValue":               "firstPassYield",
+                "ngChangeEventName":       "dataModified",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            },
+            {
+                "id":                      "firstPassApprovalDate",
+                "elementType":             "date",
+                "displayLabelID":          "FIRST_PASS_YIELD_APPROVAL_DATE",
+                "isVisible":               true,
+                "isReadOnly":              false,
+                "dataSourceName":          "caLineItem",
+                "bindValue":               "firstPassApprovalDate",
+                "ngChangeEventName":       "dataModified",
+                "max":                     this.dateToFrmtDateYyyyMmDd(new Date()),
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     false,
+                "isNullIconVisible":       false,
+                "isValidationIconVisible": false
+            }
+        ];
+
         this.causeDescriptionView = [
             {
                 "id":                      "causeDescription",
@@ -815,6 +868,18 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     bindDataToScreen () {
         this.caData = this.domain.getCaData();
         this.caLineItem = this.getCALine( this.caData.calineCaCo, 'A' );
+        this.firstPassYieldOptions = [ {
+            "displayKey":   'U',
+            "displayValue": this.vari[0].UNDEFINED
+        },
+        {
+            "displayKey":   'A',
+            "displayValue": this.vari[0].ACCEPTED
+        },
+        {
+            "displayKey":   'R',
+            "displayValue": this.vari[0].REJECTED
+        } ];
         if ( !this.objectIsEmpty( this.caLineItem ) ) {
             this.scope.currentNumber = 0;
             this.scope.letterHighest = this.getHighestCALine( this.caData.calineCaCo ).caLetter;
@@ -871,6 +936,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     return el.id != element;
                 });
                 this.humanFactorView = this.humanFactorView.filter(function (el) {
+                    return el.id != element;
+                });
+                this.firstPassYieldView = this.firstPassYieldView.filter(function (el) {
                     return el.id != element;
                 });
                 this.permanentView = this.permanentView.filter(function (el) {
@@ -937,6 +1005,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             let caLineList = angular.copy(this.caData.calineCaCo);
             for (var i = 0; i < caLineList.length; i++) {
                 caLineList[i].actionDueDate = this.dateToFrmtDate(caLineList[i].actionDueDate);
+                caLineList[i].firstPassApprovalDate = this.dateToFrmtDate(caLineList[i].firstPassApprovalDate);
             }
             let params = {
                 "calineCaCoList": caLineList,
@@ -1048,7 +1117,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.preventiveActionAttachSettings.attachmentGrp = this.caLineItem.attachGrpPa;
         this.resetMemoTextFlags();
         this.loadMemoTextForLetter();
-        this.assingViewDataSources( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView );
+        this.assingViewDataSources( this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView );
     }
 
     updateMemosTextForLetter () {
@@ -1225,7 +1294,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         $('#causeDescription').attr('contenteditable', false);
         $('#correctiveActionDescription').attr('contenteditable', false);
         $('#preventiveActionDescription').attr('contenteditable', false);
-        let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
 
@@ -1354,6 +1423,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.humanFactorView.forEach(function (element) {
+                self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
+            });
+            this.firstPassYieldView.forEach(function (element) {
                 self.isCustomElementValid(element, self.caData.calineCaCo[i].caLetter);
             });
             this.permanentView.forEach(function (element) {
@@ -1540,8 +1612,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
                         $log.info("Loading custom layout from server");
-                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subTierSupplierView, uiLayoutObj.causeDescriptionView, uiLayoutObj.correctiveActionDescView, uiLayoutObj.preventiveActionDescView, uiLayoutObj.rootCauseView, uiLayoutObj.humanFactorView, uiLayoutObj.permanentView, uiLayoutObj.adminDrawerView ]);
-                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ]);
+                        let allSavedElements = super.createAndLoadLookUpMap([ uiLayoutObj.generalView, uiLayoutObj.subTierSupplierView, uiLayoutObj.causeDescriptionView, uiLayoutObj.correctiveActionDescView, uiLayoutObj.preventiveActionDescView, uiLayoutObj.rootCauseView, uiLayoutObj.humanFactorView, uiLayoutObj.firstPassYieldView, uiLayoutObj.permanentView, uiLayoutObj.adminDrawerView ]);
+                        let allDefaultElements = super.createAndLoadLookUpMap([ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView ]);
                         if (uiLayoutObj.adminDrawerView) {
                             this.adminDrawerView = this.mergeUiLayout(uiLayoutObj.adminDrawerView, this.adminDrawerView, allSavedElements, allDefaultElements);
                         }
@@ -1566,6 +1638,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                         if (uiLayoutObj.humanFactorView) {
                             this.humanFactorView = this.mergeUiLayout(uiLayoutObj.humanFactorView, this.humanFactorView, allSavedElements, allDefaultElements);
                         }
+                        if (uiLayoutObj.firstPassYieldView) {
+                            this.firstPassYieldView = this.mergeUiLayout(uiLayoutObj.firstPassYieldView, this.firstPassYieldView, allSavedElements, allDefaultElements);
+                        }
                         if (uiLayoutObj.permanentView) {
                             this.permanentView = this.mergeUiLayout(uiLayoutObj.permanentView, this.permanentView, allSavedElements, allDefaultElements);
                         }
@@ -1579,8 +1654,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 }
 
                 this.applyMenuItemAccess();
-                this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView);
-                let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ];
+                this.assingViewDataSources(this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView);
+                let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
@@ -1627,13 +1702,13 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
     activateTypeCodeSetup() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView ];
         super.activateTypeCodeSetup(combinedArrayOfAllSection);
     }
 
     /**Assign typeCodeChange event so the when user click on validation icons, we can update the caType in domain. Somehow two way binding doesn't work*/
     assignTypeCodeChangeEvent() {
-        let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.permanentView, this.adminDrawerView ];
+        let combinedArrayOfAllSection = [ this.generalView, this.subTierSupplierView, this.causeDescriptionView, this.correctiveActionDescView, this.preventiveActionDescView, this.rootCauseView, this.humanFactorView, this.firstPassYieldView, this.permanentView, this.adminDrawerView ];
         super.assignTypeCodeChangeEvent(combinedArrayOfAllSection, this.updateCaType);
     }
 
@@ -1652,9 +1727,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         let preventiveActionDescView = this.getViewWithoutDataSources(this.preventiveActionDescView);
         let rootCauseView = this.getViewWithoutDataSources(this.rootCauseView);
         let humanFactorView = this.getViewWithoutDataSources(this.humanFactorView);
+        let firstPassYieldView = this.getViewWithoutDataSources(this.firstPassYieldView);
         let permanentView = this.getViewWithoutDataSources(this.permanentView);
 
-        let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "permanentView": permanentView };
+        let uiLayout = { "adminDrawerView": adminDrawerView, "generalView": generalView, "subTierSupplierView": subTierSupplierView, "causeDescriptionView": causeDescriptionView, "correctiveActionDescView": correctiveActionDescView, "preventiveActionDescView": preventiveActionDescView, "rootCauseView": rootCauseView, "humanFactorView": humanFactorView, "firstPassYieldView": firstPassYieldView, "permanentView": permanentView };
         let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
         let params = {
@@ -1679,6 +1755,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     /** Convert all string date into javascript object to display in UI*/
     formatDate () {
         this.caLineItem.actionDueDate = this.caLineItem.actionDueDate ? this.frmtDateToDate( this.caLineItem.actionDueDate ) : null;
+        this.caLineItem.firstPassApprovalDate = this.caLineItem.firstPassApprovalDate ? this.frmtDateToDate( this.caLineItem.firstPassApprovalDate ) : null;
     }
 
     openTaskPlanning () {

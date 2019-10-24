@@ -1,4 +1,4 @@
-// LINT_TAG 7920D9AE7258B0764A7AB320A3A62C27E8634DEF8B452639F5CBBDF2B1F00FC8
+// LINT_TAG FF3D088AB06EA314C930A4C7E3019BB3ADCD49DC31298079F67BB9804CC89657
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -471,7 +471,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.toleranceControlDisable = false;
             //this.critRecord.minimumDecimalPrecision = "F";
             this.measurementReqDisable = false;
-            this.critRecord.measurementReq = "T";
+            this.critRecord.measurementReq = "F";
             this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
             // if (!this.dataLoading) {
@@ -519,7 +519,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
-            this.targetDisable = true;
+            //this.targetDisable = true;
             if (!this.dataLoading) {
                 //this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
@@ -564,7 +564,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     }
 
     classCodeChanged() {
-        this.populateDescriptionField("classificationCodeDesc", "toolClass", "classification", this.assetClasificationRecords);
+        this.populateDescriptionField("classificationCodeDesc", "description", "classification", this.assetClasificationRecords);
         // if (this.critRecord.planCode == "1916") {
         //     this.classificationCodeDesc = ;
         // }
@@ -945,7 +945,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         } else if (this.critRecord.toleranceType == "B") {
             this.specMinDisable = true;
             this.specMaxDisable = true;
-            this.bilateralToleranceDisable = true;
+            this.bilateralToleranceDisable = false;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
@@ -953,8 +953,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
-            this.positiveToleranceDisable = true;
-            this.negativeToleranceDisable = true;
+            this.positiveToleranceDisable = false;
+            this.negativeToleranceDisable = false;
             this.targetDisable = false;
         } else if (this.critRecord.toleranceType == "N") {
             this.specMinDisable = false;

@@ -1,4 +1,4 @@
-// LINT_TAG 493CD1D97932213D4CCCD53398826A621464EDE94A9CF260688895AED4DA09EC
+// LINT_TAG 9F1CD36E7E2324D64A8308B95A07F62B073CBB701EB4E88431EB0DC9577FB329
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -242,7 +242,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
+            // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -285,7 +285,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.methodChanged();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
-            } 
+            }
             this.updateHeaderInfo(this.critRecord);
             this.getRequiredToolsGridList(this.critRecord);
         }
@@ -1208,6 +1208,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.dataChanged();
     }
     saveRequiredToolRecord() {
+        if (!this.customEditField.assetName) {
+            return;
+        }
+
         if (!this.requiredToolsEdit) {
             let NewRecord = {};
             NewRecord.assetName = this.customEditField.assetName;

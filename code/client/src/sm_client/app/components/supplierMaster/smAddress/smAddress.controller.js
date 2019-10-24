@@ -1,4 +1,4 @@
-// LINT_TAG 7BCCD96C7F91346183455948DB09A198E2F4129006321450BC6946BCA659CA16
+// LINT_TAG 1F0E51D51C94D593A9E904889D1E1BC6E229364E9D0BBE44770FF3CD63832EF8
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -74,7 +74,7 @@ class SmAddressController extends SupplierMasterController {
                 self.getSiteDetailsList();
             }
             //self.getSiteDetailsList();
-            
+
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -155,7 +155,7 @@ class SmAddressController extends SupplierMasterController {
                 "elementType":       "input",
                 "displayLabelID":    "SITE_CODE",
                 "isVisible":         true,
-                "isReadOnly":        (this.activateBySiteCode ? false : true),
+                "isReadOnly":        true,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
@@ -952,7 +952,7 @@ class SmAddressController extends SupplierMasterController {
                 if (self.addressList && self.addressList.length) {
                     self.addressIdx = 0;
                     self.gotoAddress();
-                } 
+                }
                 //else {
                 //    self.createAddress();
                 //}

@@ -1,4 +1,4 @@
-// LINT_TAG E3FBAD33ABF311EE7731D25410C26413433DA73008319328C84AC95251257565
+// LINT_TAG 5587BF54EC5C8C74071D3342987A1B79935B60B50169FD44AE50E1CAF534BE21
 'use strict';
 
 class TraceableBOMUpperListService {
@@ -31,7 +31,7 @@ class TraceableBOMUpperListService {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType":  'date',
+                "dataType":  'datetime',
                 "caption":   lang.DATE_REVISED
             },
             {
@@ -51,7 +51,7 @@ class TraceableBOMUpperListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'bomConfigurationId',
+                "dataField": 'bomConfigId',
                 "caption":   lang.BOM_CONFIGURATION_ID
             },
             {

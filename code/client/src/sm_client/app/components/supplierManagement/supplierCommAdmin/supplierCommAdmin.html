@@ -25,10 +25,10 @@
             <input type="text" style="width:100%" class="form-control input-sm" id="businessUnit" readonly ng-model="vm.supplierCommAdminService.commAdminData.businessUnit" name="businessUnit" name="businessUnit" autocomplete="off">
         </div>
         <div class="col-sm-5">
-            <button class="btn" title="New" ng-disabled="vm.supplierCommAdminService.addLetter" ng-click="vm.getNewLetterType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.supplierCommAdminService.addLetter || vm.supplierCommAdminService.isLetterReadOnly" ng-click="vm.deleteLetterType()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
-            <button class="btn" title="Save" ng-click="vm.saveLetterType()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn" title="Cancel" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            <button class="btn" title="New" ng-disabled="vm.supplierCommAdminService.addLetter || vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.isLetterUpdated" ng-click="vm.getNewLetterType()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.supplierCommAdminService.addLetter || vm.supplierCommAdminService.isLetterReadOnly || vm.supplierCommAdminService.isLetterUpdated" ng-click="vm.deleteLetterType()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Save" ng-disabled="!vm.supplierCommAdminService.addLetter && !vm.supplierCommAdminService.isLetterUpdated && !vm.supplierCommAdminService.isLetterReadOnly" ng-click="vm.saveLetterType()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+            <button class="btn" title="Cancel" ng-disabled="!vm.supplierCommAdminService.addLetter && !vm.supplierCommAdminService.isLetterUpdated && !vm.supplierCommAdminService.isLetterReadOnly" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
         </div>
     </div>
     <div class="Header-drawable-wrapper">

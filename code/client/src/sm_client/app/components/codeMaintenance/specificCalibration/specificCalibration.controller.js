@@ -1,4 +1,4 @@
-// LINT_TAG D1A5188DB06E72FFF0717A7C6E2601E9969716123692A42A016A07CEAE4ACCC2
+// LINT_TAG 72E9FCF2121976573ECEEEE899E043466387AD06AD707548CFD26B50C24C3769
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -51,7 +51,7 @@ class SpecificCalibrationController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.deleteDisable = false;
         this.domain.createNewDisable = false;
-        this.domain.toolNum = record.toolNum;
+        this.domain.toolNum = record ? record.toolNum : '';
         //this.domain.createNewDisable = false;
         this.updateButtons();
         this.updateHeaderInfo( record );

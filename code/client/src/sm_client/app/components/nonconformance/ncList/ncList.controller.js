@@ -1,4 +1,4 @@
-// LINT_TAG A98BA71F7250D78790C8F82132D2655ADEA962183CCDD025E10695C045CF709F
+// LINT_TAG 4DBD65C39255C92077DB9AE711DA658CD61A9654267DBDF2FE09B5D13D0FF1D0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -330,6 +330,29 @@ class NcListController extends NonconformanceController {
         gridConfig.selection = {
             "mode": 'multiple'
         };
+        gridConfig.summary = {
+            "groupItems": [ {
+                "column":        "ncLotQty",
+                "summaryType":   "sum",
+                "displayFormat": "{0} Lots",
+            }, {
+                "column":        "ncQtyNc",
+                "summaryType":   "sum",
+                "displayFormat": "{0} NC Quantity",
+            }, {
+                "column":            "partExtendedCost",
+                "summaryType":       "max",
+                "valueFormat":       "currency",
+                "showInGroupFooter": false,
+                "alignByColumn":     true
+            }, {
+                "column":            "partExtendedCost",
+                "summaryType":       "sum",
+                "valueFormat":       "currency",
+                "displayFormat":     "Total Cost: {0}",
+                "showInGroupFooter": true
+            } ]
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('ncList onContentReady', e);
@@ -434,11 +457,14 @@ class NcListController extends NonconformanceController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
-                self.listGridSelect(e.data, true);
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    self.listGridSelect(e.data, true);
+                }
             } else {
                 this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                    self.listGridSelect(e.data, false, true);
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                        self.listGridSelect(e.data, false, true);
+                    }
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;

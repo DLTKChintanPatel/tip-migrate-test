@@ -1,4 +1,4 @@
-// LINT_TAG E01A4BC45D663748E0E5FB57225D0D4A2AD9E8B980762E59BEB799CF6EDF1201
+// LINT_TAG D2785D7D9DEB27ECE575190F2A99BB24D1764981993702F322F35D9DC3560021
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -18,7 +18,9 @@ class SmReportSetupController extends SupplierMasterController {
         this.initUISortingOptions();
         this.loadSMReportSetupData();
         this.userData = this.dataService.getUser().getUserData();
+        this.activateBySiteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? true : false;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        let self = this;
         if (!this.domain.accessMap.tsReportSetup7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
@@ -35,7 +37,6 @@ class SmReportSetupController extends SupplierMasterController {
         if (this.vari) {
             this.populateCodes();
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.populateCodes();
@@ -43,30 +44,31 @@ class SmReportSetupController extends SupplierMasterController {
         }
 
         if (this.domain.currentSupplierNumber && this.domain.supplierBusinessUnit && this.domain.currentSiteCode) {
-            $log.info("getting report setup info");
-            let vendorReportSetupRequestDTO = {
-                "businessUnit":   this.domain.supplierBusinessUnit,
-                "siteCode":       this.domain.currentSiteCode,
-                "supplierNumber": this.domain.currentSupplierNumber,
-                "rStatus":        "A"
-            };
-            this.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
-                .then(data => {
-                    $log.info("reportSetup: ", data);
-                    this.smRecord = data.data;
-                    this.updateOrCreate();
-                    this.smRecord.isCommentsRevised = "F";
-                    this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
-                    this.populateCodes();
-                    this.loadUILayout();
-                });
+            this.getReportSetup();
+            // $log.info("getting report setup info");
+            // let vendorReportSetupRequestDTO = {
+            //     "businessUnit":   this.domain.supplierBusinessUnit,
+            //     "siteCode":       this.domain.currentSiteCode,
+            //     "supplierNumber": this.domain.currentSupplierNumber,
+            //     "rStatus":        "A",
+            //     "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
+            // };
+            // this.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
+            //     .then(data => {
+            //         $log.info("reportSetup: ", data);
+            //         this.smRecord = data.data;
+            //         this.updateOrCreate();
+            //         this.smRecord.isCommentsRevised = "F";
+            //         this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
+            //         this.populateCodes();
+            //         this.loadUILayout();
+            //     });
         } else {
             this.emptySiteInfo();
             this.setDefaultValues();
             this.updateOrCreate();
         }
 
-        var self = this;
         $scope.$on('SUPPLIER_CHANGED', (event) => {
             $log.info("smReportSetup SUPPLIER_CHANGED");
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
@@ -82,21 +84,23 @@ class SmReportSetupController extends SupplierMasterController {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
-            let vendorReportSetupRequestDTO = {
-                "businessUnit":   self.domain.supplierBusinessUnit,
-                "siteCode":       self.domain.currentSiteCode,
-                "supplierNumber": self.domain.currentSupplierNumber,
-                "rStatus":        "A"
-            };
-            self.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
-                .then(data => {
-                    $log.info("reportSetup: ", data);
-                    self.smRecord = data.data;
-                    self.updateOrCreate();
-                    self.smRecord.isCommentsRevised = "F";
-                    self.lookupCodes.alertUseRate = self.smRecord.alertUseRate;
-                    self.loadUILayout();
-                });
+            this.getReportSetup();
+            // let vendorReportSetupRequestDTO = {
+            //     "businessUnit":   self.domain.supplierBusinessUnit,
+            //     "siteCode":       self.domain.currentSiteCode,
+            //     "supplierNumber": self.domain.currentSupplierNumber,
+            //     "rStatus":        "A",
+            //     "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
+            // };
+            // self.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
+            //     .then(data => {
+            //         $log.info("reportSetup: ", data);
+            //         self.smRecord = data.data;
+            //         self.updateOrCreate();
+            //         self.smRecord.isCommentsRevised = "F";
+            //         self.lookupCodes.alertUseRate = self.smRecord.alertUseRate;
+            //         self.loadUILayout();
+            //     });
         });
 
         $scope.$on('SITE_CODE_CHANGED', (event) => {
@@ -114,22 +118,24 @@ class SmReportSetupController extends SupplierMasterController {
                     self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
-            let vendorReportSetupRequestDTO = {
-                "businessUnit":   self.domain.supplierBusinessUnit,
-                "siteCode":       self.domain.currentSiteCode,
-                "supplierNumber": self.domain.currentSupplierNumber,
-                "rStatus":        "A"
-            };
-            self.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
-                .then(data => {
-                    $log.info("reportSetup: ", data);
-                    self.smRecord = data.data;
-                    self.updateOrCreate();
-                    self.smRecord.isCommentsRevised = "F";
-                    self.lookupCodes.alertUseRate = self.smRecord.alertUseRate;
-                    this.populateCodes();
-                    self.loadUILayout();
-                });
+            this.getReportSetup();
+            // let vendorReportSetupRequestDTO = {
+            //     "businessUnit":   self.domain.supplierBusinessUnit,
+            //     "siteCode":       self.domain.currentSiteCode,
+            //     "supplierNumber": self.domain.currentSupplierNumber,
+            //     "rStatus":        "A",
+            //     "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
+            // };
+            // self.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
+            //     .then(data => {
+            //         $log.info("reportSetup: ", data);
+            //         self.smRecord = data.data;
+            //         self.updateOrCreate();
+            //         self.smRecord.isCommentsRevised = "F";
+            //         self.lookupCodes.alertUseRate = self.smRecord.alertUseRate;
+            //         this.populateCodes();
+            //         self.loadUILayout();
+            //     });
         });
 
         $scope.$on('SR_RECORD_SAVE', function () {
@@ -152,21 +158,30 @@ class SmReportSetupController extends SupplierMasterController {
     }
 
     getReportSetup() {
+        $log.info("getting report setup info");
         let vendorReportSetupRequestDTO = {
-            "businessUnit":   this.domain.supplierBusinessUnit,
-            "siteCode":       this.domain.currentSiteCode,
-            "supplierNumber": this.domain.currentSupplierNumber,
-            "rStatus":        "A"
+            "businessUnit":             this.domain.supplierBusinessUnit,
+            "siteCode":                 this.domain.currentSiteCode,
+            "supplierNumber":           this.domain.currentSupplierNumber,
+            "rStatus":                  "A",
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
+        let self = this;
         this.dataService.getReportSetupRecord(vendorReportSetupRequestDTO)
             .then(data => {
                 $log.info("reportSetup: ", data);
-                this.smRecord = data.data;
-                this.updateOrCreate();
-                this.smRecord.isCommentsRevised = "F";
-                this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
-                this.populateCodes();
-                this.loadUILayout();
+                if (data.message) {
+                    //this.$state.go('error', { "data": self.vari[0][data.message] });
+                    this.warningMessage = self.vari[0][data.message];
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    this.smRecord = data.data;
+                    this.updateOrCreate();
+                    this.smRecord.isCommentsRevised = "F";
+                    this.lookupCodes.alertUseRate = this.smRecord.alertUseRate;
+                    this.populateCodes();
+                    this.loadUILayout();
+                }
             });
     }
 
@@ -387,7 +402,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "smRecord",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "destinationPrinterModified",
                 "bindValue":         "destByPrinter",
             },
             {
@@ -397,7 +412,7 @@ class SmReportSetupController extends SupplierMasterController {
                 "isVisible":         true,
                 "isReadOnly":        false,
                 "dataSourceName":    "smRecord",
-                "ngChangeEventName": "dataModified",
+                "ngChangeEventName": "destinationEmailModified",
                 "bindValue":         "destByEmail",
             },
         ];
@@ -456,6 +471,26 @@ class SmReportSetupController extends SupplierMasterController {
         this.standardView = [];
     }
 
+    destinationPrinterModified() {
+        if (this.smRecord.destByPrinter == 'T') {
+            this.smRecord.destByEmail = 'F';
+        } else {
+            this.smRecord.destByPrinter = 'T';
+        }
+
+        this.domain.dataEdited = true;
+    }
+
+    destinationEmailModified() {
+        if (this.smRecord.destByEmail == 'T') {
+            this.smRecord.destByPrinter = 'F';
+        } else {
+            this.smRecord.destByEmail = 'T';
+        }
+
+        this.domain.dataEdited = true;
+    }
+
     dataModified() {
         this.domain.dataEdited = true;
     }
@@ -483,7 +518,7 @@ class SmReportSetupController extends SupplierMasterController {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.domain.getSupplierBusinessUnit();
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.supplier = this.domain.getCurrentSupplierNumber();
-            smRecordParams.siteCode = this.domain.getCurrentSiteCode();
+            smRecordParams.siteCode = this.activateBySiteCode == true ? this.domain.getCurrentSiteCode() : "N/A";
             smRecordParams.rstatus = 'A';
             var self = this;
             this.dataService.saveReportSetupRecord(smRecordParams)

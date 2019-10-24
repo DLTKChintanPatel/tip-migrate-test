@@ -1,4 +1,4 @@
-// LINT_TAG C0D8DA76BAD8F7185203649EBFE5571C8ABC30A138F99EC3DCAEF893CCD455EF
+// LINT_TAG 3DF4E3720302C53D3E08F7CBDF7D05E7D76E993D795CD90094162F6531FE52D3
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -236,6 +236,14 @@ class dmListController extends dmProcessController {
             $log.info(`onToolbarPreparing end: ${new Date().getTime() - this.domain.startMs}`);
         };
         return gridConfig;
+    }
+
+    refreshData () {
+        if ( this.domain.lastQuery ) {
+            this.queryArg.autoLoad = false;
+            var params = this.domain.lastQuery;
+            this.loadDmListGrid( params );
+        }
     }
 
     ourInitGridStateStoring(gridContainer, genericConfigName) {

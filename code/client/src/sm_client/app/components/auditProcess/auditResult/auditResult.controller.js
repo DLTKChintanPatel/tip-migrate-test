@@ -1,4 +1,4 @@
-// LINT_TAG 3D337F65E11064789C6D1FD998642B8390F2CFB30535EE84A1732D2CC73E45A6
+// LINT_TAG 43260E21DFDE72EE044DFF2419DFF8036B4713A619CA748B1E3AC9DEDE7205C8
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -44,6 +44,7 @@ class AuditResultController extends AuditProcessController {
         this.$compile = $compile;
         this.uiDataSource = {};
         this.isFromAmUIConfig = false;
+        this.isAuditApprReq = "F";
         if (this.$state.current.name.includes('amtypeuiconfig')) {
             //this.domain.clear();
             this.isFromAmUIConfig = true;
@@ -51,6 +52,7 @@ class AuditResultController extends AuditProcessController {
             this.amTypeDomain = amTypeDomain;
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
+            this.isAuditApprReq = this.domain.getAmType().reqApprovalBeforeComplete;
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
         }
 
@@ -115,6 +117,7 @@ class AuditResultController extends AuditProcessController {
         this.sortableObptions = {
             "connectWith": '#parentId .tipitem',
             'ui-floating': true,
+            "helper":      'clone',
             "stop":        function (e, ui) {
                 var logEntry = self.adminDrawerView.map(function (i) {
                     return i.id;
@@ -126,6 +129,7 @@ class AuditResultController extends AuditProcessController {
         this.sortableObptions2 = {
             "connectWith": '#parentId .tipitem',
             'ui-floating': true,
+            "helper":      'clone',
             "stop":        function (e, ui) {
                 var logEntry2 = self.criteriaSectionElements.map(function (i) {
                     return i.id;
@@ -137,6 +141,7 @@ class AuditResultController extends AuditProcessController {
         this.sortableObptions3 = {
             "connectWith": '#parentId .tipitem',
             'ui-floating': true,
+            "helper":      'clone',
             "stop":        function (e, ui) {
                 var logEntry3 = self.resultSectionElements.map(function (i) {
                     return i.id;
@@ -1045,6 +1050,7 @@ class AuditResultController extends AuditProcessController {
                         this.gridCanEdit = false;
                     }
                     this.auditCriteriaAndDetails = data;
+                    this.isAuditApprReq = this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete;
                     this.domain.auditCriteriaAndDetails = this.auditCriteriaAndDetails;
                     this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
                     this.loadUILayout(data.auditRecord.auditType, data.auditRecord.auditTypeRev);

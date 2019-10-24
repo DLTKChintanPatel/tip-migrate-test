@@ -4,13 +4,13 @@
         <div class="col-md-2 col-sm-6">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].ASSET_FAMILY}}</label>
-                <input id="AF" type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.record.revision > 0 || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.toolFamily" ng-change="vm.valueChanged()" capitalize="true" autocomplete="off">
+                <input id="AF" type="text" class="form-control" maxlength="10" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.record.revision > 0 || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.toolFamily" ng-change="vm.valueChanged()" capitalize="true" autocomplete="off">
             </div>
         </div>
         <div class="col-md-5 col-sm-8">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].DESCRIPTION}}</label>
-                <input id="AFD" type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"  class="form-control" ng-model="vm.record.toolFamilyDesc" ng-change="vm.valueChanged()" autocomplete="off">
+                <input id="AFD" type="text" class="form-control" maxlength="40" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit"  class="form-control" ng-model="vm.record.toolFamilyDesc" ng-change="vm.valueChanged()" autocomplete="off">
             </div>
         </div>
     </div>
@@ -31,7 +31,7 @@
         <div class="col-md-7 col-sm-12">
             <div class="equal-margin has-feedback form-group">
                 <label>{{vm.vari[0].DATE_LAST_CRON_RUN}}</label>
-                <input  type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtCronRunDate" readonly name="none" autocomplete="off">
+                <input  type="text" class="form-control" ng-disabled="vm.readOnly || vm.record.status == 'I' || vm.userData.businessUnit != vm.record.businessUnit" class="form-control" ng-model="vm.record.gtCronRunDateValue" readonly name="none" autocomplete="off">
             </div>
         </div>
     </div>

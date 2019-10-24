@@ -1,4 +1,4 @@
-// LINT_TAG AAECF6DD55D78AF5F81443407DF758763C488E1813EA722A56A01E89FD26578E
+// LINT_TAG 671D2F11C282FBAE8995E4422B2869C95E479BBC8F7EE2A4756C1F78F41D7F98
 'use strict';
 
 import $log from 'hlog';
@@ -47,6 +47,12 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         });
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });
+        $scope.$on('DM_CANCEL_CHANGES', () => {
+            self.cancelChanges();
+        });
+        $scope.$on('DM_SAVE_CHANGES', () => {
+            self.saveData();
         });
         this.loadGridData();
 
@@ -208,8 +214,21 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                             container.append(`${""} `);
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
+                    };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        $("<div class='cell-findform-editbox'>")
+                            .dxNumberBox({
+                                "value":          cellInfo.data.childDmsn,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value);
+                                    self.domain.relationDataEdited = true;
+                                },
+                            })
+                            .appendTo(cellElement);
+
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openDepartmentFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
                     };
                 }
             });
@@ -569,6 +588,57 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                 break;
         }
         return doLogout;
+    }
+
+    dataUpdated() {
+        this.domain.saveDataDisable = false;
+    }
+
+    cancelChanges() {
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.domain.copyDmData.dmRecord.dmsn) {
+            this.domain.saveDataDisable = true;
+            this.domain.resetDmData();
+        } else {
+            this.domain.saveDataDisable = true;
+        }
+        this.cancelRelationChanges();
+    }
+
+    saveData() {
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn) {
+            this.unlockDocument();
+        }
+        let params = angular.copy(this.domain.dmData.dmRecord);
+        params.keywordsUpdated = false;
+        if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
+            params.createAttach = this.domain.dmData.attachedDocuments[0];
+            params.filename = this.domain.dmData.attachedDocuments[0].filename;
+        }
+
+        this.dataService.saveOrUpdateDmDocument(params).then(data => {
+            if (data.data.message && data.data.message != "AUTO_PROCESS") {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#warningMess").modal("show");
+            } else if (data.data.dmDocument) {
+                if (!this.domain.dmData.dmRecord.dmsn) {
+                    this.domain.dmResults.push(data.data.dmDocument);
+                    this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                    this.domain.selectedListRow = data.data.dmDocument;
+                }
+                this.domain.dmData.dmRecord = data.data.dmDocument;
+                //Original copy for use
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.saveDataDisable = true;
+                this.domain.makeDmCopy();
+                // if (data.data.message && data.data.message === "AUTO_PROCESS") {
+                //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
+                // }
+                if (this.relationDataEdited) {
+                    this.saveRelationChanges();
+                }
+            }
+        });
     }
 
     unlockDocument(cleanup) {

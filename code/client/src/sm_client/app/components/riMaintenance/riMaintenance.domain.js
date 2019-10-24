@@ -1,4 +1,4 @@
-// LINT_TAG 9B66078D137B326B9A3B859F30F22287BE1420537CD5E4DCB0872C771FD23671
+// LINT_TAG F639739675362252003354EFE95758C9309B339EEAB1390C2B2A2214B36D2B16
 'use strict';
 import $log from 'hlog';
 
@@ -10,7 +10,6 @@ class RiMaintenanceDomain {
         this.isScreenReadOnly = true;
         this.riSetup = {};
         this.riPwAdmin = {};
-        this.psPwAdmin = {};
         this.allowViewEditInspections = false;
 
         // Query Check boxes
@@ -21,7 +20,7 @@ class RiMaintenanceDomain {
     }
 
     clear() {
-        // General 
+        // General
         this.recordIsEdited = false;
         this.subrecordIsEdited = false;
 
@@ -41,23 +40,23 @@ class RiMaintenanceDomain {
         this.isTraceableCodesTabEdited = false;
         this.drawRedBorderRiIdent = {};
         this.displayLabelID = {
-            supplier: 'SUPPLIER',
-            siteCode: 'SITE_CODE',
-            manufacturer: 'MANUFACTURER',
-            location: 'LOCATION_CODE',
-            factoryCode: 'FACTORY_CODE',
-            programCode: 'PROGRAM_CODE',
-            wdsProject: 'PROJECT',
-            contract: 'CONTRACT',
-            poNumber: 'PO_NUMBER',
-            partFamily: 'PART_FAMILY',
-            partRevision: 'PART_REVISION',
-            lotResult: 'INSPECTORS_REMARKS'
+            "supplier":     'SUPPLIER',
+            "siteCode":     'SITE_CODE',
+            "manufacturer": 'MANUFACTURER',
+            "location":     'LOCATION_CODE',
+            "factoryCode":  'FACTORY_CODE',
+            "programCode":  'PROGRAM_CODE',
+            "wdsProject":   'PROJECT',
+            "contract":     'CONTRACT',
+            "poNumber":     'PO_NUMBER',
+            "partFamily":   'PART_FAMILY',
+            "partRevision": 'PART_REVISION',
+            "lotResult":    'INSPECTORS_REMARKS'
         };
         this.savedDataConfirmMsgs = [];
         this.suffixFocusId = '';
         this.uiLayout = {
-            typeRev: 0 // Default for new configuration
+            "typeRev": 0 // Default for new configuration
         };
 
         // Criteria Tab
@@ -133,15 +132,12 @@ class RiMaintenanceDomain {
         this.riPwAdmin = riPwAdmin;
         this.allowViewEditInspections = riPwAdmin.allowViewEditInspections == 'T' ? true : false;
     }
-    setPsPwAdmin(psPwAdmin) {
-        this.psPwAdmin = psPwAdmin;
-    }
 
-    getFlagChange(){
+    getFlagChange() {
         return this.recordIsEdited;
     }
 
-    setFlagChange(value){
+    setFlagChange(value) {
         this.recordIsEdited = value;
     }
 

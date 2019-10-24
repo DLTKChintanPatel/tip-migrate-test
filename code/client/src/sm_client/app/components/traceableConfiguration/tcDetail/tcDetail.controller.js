@@ -1,4 +1,4 @@
-// LINT_TAG 5203D1B5FB38F73B17805F1869AACB07C7DCED2B1477A7DB1574B85D4F1A7A60
+// LINT_TAG 3233CAEF52C5AC6600799B3BD3FF1BCCD4AD26D3D1481DFEDC4C03541FE5F6E4
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -789,6 +789,15 @@ class TcDetailController extends TraceableConfigurationController {
 
             e.component.endUpdate();
         };
+
+        gridConfig.onCellPrepared = (e) => {
+            if (e.key && e.row) {
+                if (e.row.isSelected) {
+                    e.cellElement.css('backgroundColor', '#3693f8');
+                }
+            }
+        };
+
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if ( e.selectedRowsData.length > 0 ) {

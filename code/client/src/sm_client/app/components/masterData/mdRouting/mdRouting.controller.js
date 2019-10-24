@@ -1,4 +1,4 @@
-// LINT_TAG FF3A96303DAF763B1CE52ED025624B98C1DFDF44DA8999C7EC67AF4EF084EF41
+// LINT_TAG 17BADC46FF965BB568A4C1847CDA6B13D73ED0F98B2BAF7F25B92D240A5643A6
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
@@ -61,6 +61,8 @@ class mdRoutingController extends masterDataController {
                 "routingSequenceId": routeData.routingSequenceId,
                 "routeRev":          routeData.routeRev,
                 "routeNumber":       routeData.routeNumber,
+                "planNumber":        routeData.planNumber,
+                "planRevision":      routeData.planRevision,
                 "rStatus":           this.domain.active ? "A" : "I"
             };
             this.dataService.getRoutingData(params)

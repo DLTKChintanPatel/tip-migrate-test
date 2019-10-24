@@ -1,4 +1,4 @@
-// LINT_TAG 92A482C3C3EC6938D19546A0AF2D7F76C6F772E387F05686D3493E3B3E6A5D81
+// LINT_TAG 4FEBA09C0E7281501A9E69EE17BA60B018D48087209714AB6483471661FFBD2C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -50,8 +50,8 @@ import assetStatus from './assetStatus/assetStatus';
 import keyword from './keyword/keyword';
 import dmTaskCode from './dmTaskCode/dmTaskCode';
 
-// import assetStatus from './assetStatus/assetStatus';
-// import assetstatusQuery from './assetStatus/assetStatusQuery';
+//import assetStatus from './assetStatus/assetStatus';
+//import assetstatusQuery from './assetStatus/assetStatusQuery';
 import assetCategory from './assetCategory/assetCategory';
 import assetClassification from './assetClassification/assetClassification';
 import assetCriticalitycode from './assetCriticalitycode/assetCriticalitycode';
@@ -62,7 +62,7 @@ import industrialSecurityClassification from './industrialSecurityClassification
 import intervalType from './intervalType/intervalType';
 import procedureCode from './procedureCode/procedureCode';
 import stockRoom from './stockRoom/stockRoom';
-import stockRoomLocation from  './stockRoomLocation/stockRoomLocation';
+import stockRoomLocation from './stockRoomLocation/stockRoomLocation';
 import repair from './repair/repair';
 import action from './action/action';
 import findingCode from './findingCode/findingCode';
@@ -87,6 +87,8 @@ import productGroup from './productGroup/productGroup';
 import productSubgroup from './productSubgroup/productSubgroup';
 import popupCodeSetup from './popupCodeSetup/popupCodeSetup';
 import assetFamily from './assetFamily/assetFamily';
+import sfeWorkOrderPriority from './sfeWorkOrderPriority/sfeWorkOrderPriority';
+
 import fracas from './fracas/fracas';
 import 'angular-ui-sortable';
 
@@ -95,6 +97,7 @@ let codemaintenance = angular.module('app.codemaintenance', [
     'ui.bootstrap',
     messageDialogBox.name,
     capabilityCode.name,
+    sfeWorkOrderPriority.name,
     qualitativeIndicator.name,
     supplierStatus.name,
     supplierType.name,

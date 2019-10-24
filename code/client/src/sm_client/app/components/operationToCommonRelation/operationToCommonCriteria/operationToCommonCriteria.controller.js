@@ -1,4 +1,4 @@
-// LINT_TAG 873EEDEA2CF3E3CFBC3AE7A249A5F2CD2AE05C7FF6982DBE0D1A82BC5115E65A
+// LINT_TAG 152762AF731D7755386CA30C5FCDAE3AF3BDCFDAE28153FD8C8223235C4F7BF4
 'use strict';
 import $log from 'hlog';
 import OperationToCommonRelationController from '../operationToCommonRelation.controller';
@@ -31,11 +31,22 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
         this.loadData();
         this.gridClean = true;
         let self1 = this;
+        self1.relationDataEdited = false;
         $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
             self1.vari = self.dataService.returnLanguage();
         } );
         $scope.$on( 'OPERATION_RECORD_CHANGED', function ( event, arg ) {
             self1.loadOpCommonCriteriaList();
+        } );
+
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self1.relationDataEdited ) {
+                event.preventDefault();
+                self1.$scope.$emit("SET_WARNING_MESS", self1.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
         } );
 
         $scope.$on( 'tip:logout', () => {
@@ -127,6 +138,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
                 e.cancel = true;
             } else {
                 e.component.columnOption( "statusCode", "allowEditing", false );
+                this.relationDataEdited = true;
             }
         };
         gridConfig.onRowInserted = ( e ) => {
@@ -144,6 +156,7 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             this.saveRow( e.key, defer, e );
             e.cancel = defer.promise();
             this.gridClean = false;
+            this.relationDataEdited = false;
         };
         gridConfig.onInitNewRow = ( e ) =>{
             $log.info( 'onInitNewRow', e );
@@ -163,11 +176,17 @@ class OperationToCommonCriteriaController extends OperationToCommonRelationContr
             }
             if ( e.column.dataField === 'criteriaCode') {
                 if (!e.row.inserted ) {
-                    //e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
+                    e.component.columnOption( "criteriaCode", "cssClass", 'readonly' );
                     e.component.columnOption("criteriaCode", "allowEditing", false);
                 } else {
-                    e.cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                    e.cellElement.append(self.$compile(`<i style="margin-top: -18px; position: relative; padding-top: 0px; right:6px" class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
                 }
+            }
+            if ($links) {
+                $links.filter(".dx-link-cancel").on("click", function(args) {
+                    console.log("cancel_clicked");
+                    self.relationDataEdited = false;
+                });
             }
         };
         gridConfig.onRowInserting = ( e ) => {

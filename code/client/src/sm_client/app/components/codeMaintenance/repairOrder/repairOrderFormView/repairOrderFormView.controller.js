@@ -1,4 +1,4 @@
-// LINT_TAG 67B897E9702BB3CF1A414B0133653A32A911CD7A02B8E26ED4B742BC86DF18CD
+// LINT_TAG A76BC7B52C2DF8080E137C47EDC8FF37F3931FDAC49293418D6A5D4012EDB9F5
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -28,6 +28,7 @@ class RepairOrderFormViewController extends RepairOrderController {
                 "appliesToFracas":     "F",
                 "useAutogenTraceInRi": "F",
                 "useProgramMrbAppr":   "F",
+                "RStatus":             "A"
             };
         }
 
@@ -69,7 +70,11 @@ class RepairOrderFormViewController extends RepairOrderController {
         $scope.$on( 'CREATE_DATA', function ( ) {
             self.record = [];
             self.record = {
-                "businessUnit": self.userData.businessUnit,
+                "businessUnit":        self.userData.businessUnit,
+                "appliesToFracas":     "F",
+                "useAutogenTraceInRi": "F",
+                "useProgramMrbAppr":   "F",
+                "RStatus":             "A"
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
@@ -118,7 +123,7 @@ class RepairOrderFormViewController extends RepairOrderController {
     }
 
     openPartNumberFind() {
-        if (!this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
+        if (!this.domain.viewOnly && this.record.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
             openPartNumberFindForm(this, true);
         }
     }
@@ -132,7 +137,7 @@ class RepairOrderFormViewController extends RepairOrderController {
     }
 
     openCustomerFind() {
-        if (!this.domain.viewOnly && this.domain.currentSelectedRecord.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
+        if (!this.domain.viewOnly && this.record.RStatus != 'I' && this.record.businessUnit == this.userData.businessUnit) {
             angular.element('#customerQuery').modal('show');
             openCustomerFindForm(this);
         }

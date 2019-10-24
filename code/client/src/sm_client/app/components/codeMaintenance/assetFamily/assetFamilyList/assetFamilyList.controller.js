@@ -1,4 +1,4 @@
-// LINT_TAG 9211B5FE90A5E9C0358A74DE6DAA19097C2EFB667D00FB95A82269310684698
+// LINT_TAG 45224B95E300E205630E0961758C2E617E98BEACDBDC2D2A600258E028BF20AC
 'use strict';
 
 import $log from 'hlog';
@@ -121,6 +121,7 @@ class AssetFamilyListController extends AssetFamilyController {
                             } else {
                                 self.domain.firstLoad = false;
                             }
+                            this.changeMovementFlags();
                         });
                 }
             }
@@ -140,6 +141,7 @@ class AssetFamilyListController extends AssetFamilyController {
                 this.domain.headerAssetFamily = e.data.toolFamily;
                 this.domain.headerAssetFamilyDesc = e.data.toolFamilyDesc;
                 this.domain.currentRecordIndex = this.domain.originalGridData.indexOf(e.data);
+                this.changeMovementFlags();
                 this.changeSelectedRow();
             }
         };

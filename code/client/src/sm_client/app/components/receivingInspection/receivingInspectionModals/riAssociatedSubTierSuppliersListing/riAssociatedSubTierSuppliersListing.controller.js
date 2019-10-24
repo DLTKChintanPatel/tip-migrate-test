@@ -1,4 +1,4 @@
-// LINT_TAG E65427DEC3C1461776203E4E3B29BD6159436950E9DF027B8FC5AD22F6C34005
+// LINT_TAG DE5CD1053F2A2357A6921E3641D1DFA43FCB47CC983B3409CE19244CFED4FD6E
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -88,7 +88,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             let dataGrid = getGridInstance(self.associatedSubTierSuppliersGridContainer);
-            if (e.currentSelectedRowKeys.length > 0) {
+            /*if (e.currentSelectedRowKeys.length > 0) {
                 e.currentSelectedRowKeys.forEach(record => {
                     let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
                     if (index != -1) {
@@ -107,7 +107,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                         }
                     }
                 });
-            }
+            }*/
             dataGrid.selectRows(e.selectedRowKeys);
         };
 
@@ -172,7 +172,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         return gridConfig;
     }
 
-    updateValues(e) {
+    /*updateValues(e) {
         if (e.currentSelectedRowKeys.length > 0) {
             e.currentSelectedRowKeys.forEach(record => {
                 let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
@@ -189,7 +189,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                 }
             });
         }
-    }
+    }*/
 
     getAssociatedSubTierSuppliersGridColumns(self) {
         let columns = [
@@ -214,10 +214,11 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                 "caption":      self.vari[0].TIER
             },
             {
-                "alignment": 'center',
-                "dataField": 'supplierNumber',
-                "cssClass":  'readonly',
-                "caption":   self.vari[0].SUPPLIER_NUMBER
+                "alignment":     'center',
+                "dataField":     'supplierNumber',
+                "cssClass":      'readonly',
+                "caption":       self.vari[0].SUPPLIER_NUMBER,
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment": 'center',
@@ -252,6 +253,14 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         this.domain.riAssociatedSubTierSuppliersGridData.push(newSubTierRecord);
         this.selectedSubTierRecord = newSubTierRecord;
         this.selectedSubTierRecordIndex = this.domain.riAssociatedSubTierSuppliersGridData.length - 1;
+        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 1) {
+            for (var i = 0; i < (this.domain.riAssociatedSubTierSuppliersGridData.length - 1); i++) {
+                let gridRecord = this.domain.riAssociatedSubTierSuppliersGridData[i];
+                if (gridRecord.associatedToReceipt && gridRecord.associatedToReceipt == true) {
+                    newSubTierRecord.associatedToReceipt = false;
+                }
+            }
+        }
         let dataGrid = getGridInstance(this.associatedSubTierSuppliersGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedSubTierRecordIndex);
     }
@@ -262,24 +271,31 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         if (dataGrid) {
             currentSelectedRecord = dataGrid.getSelectedRowsData();
         }
-        return !(currentSelectedRecord && currentSelectedRecord.length == 1 && currentSelectedRecord[0].toSave === true );
+        return !(currentSelectedRecord && currentSelectedRecord.length == 1 && currentSelectedRecord[0].toSave === true && !currentSelectedRecord[0].associatedToReceipt);
     }
 
     validSupplier() {
-        let params = {
-            "vnumber":      this.selectedSubTierRecord.supplierNumber,
-            "businessUnit": this.selectedSubTierRecord.businessUnit
-        };
-        return this.dataService.getGVendorRecord(params).then(data => {
-            if (data.data.message) {
-                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
-                return false;
-            } else if (data.data.gvendor && data.data.gvendor.vname == this.selectedSubTierRecord.supplierName) {
-                return true;
-            } else {
-                return false;
-            }
-        });
+        if (this.selectedSubTierRecord && this.selectedSubTierRecord.supplierNumber) {
+            let params = {
+                "vnumber":      this.selectedSubTierRecord.supplierNumber,
+                "businessUnit": this.selectedSubTierRecord.businessUnit
+            };
+            return this.dataService.getGVendorRecord(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else if (data.data.gvendor && data.data.gvendor.vname == this.selectedSubTierRecord.supplierName) {
+                    return true;
+                } else {
+                    return false;
+                }
+            });
+        } else {
+            this.deleteSubTier();
+            var deferred = this.$q.defer();
+            deferred.resolve( [] );
+            return deferred.promise;
+        }
     }
 
     saveLocallySubTier() {

@@ -28,6 +28,15 @@
                         </div>
                     </div>
                 </div>
+                <div class="row" ng-if="vm.showCCLoginFld">
+                    <div class="col-sm-4 "> 
+                        <label ng-attr-title="{{vm.vari[0].CC_EMAIL_LOGINID }}"  > {{ vm.vari[0].CC_EMAIL_LOGINID}}</label>
+                    </div>
+                    <div class="col-sm-8 has-feedback"> 
+                        <input type="text" class="form-control" ng-model="vm.ccLoginId" id="ccLoginId" ng-change="vm.validateCC()" name="ccLoginId" autocomplete="off"><span ng-click="vm.findAssignee(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                        <span ng-if="vm.errorShow2" style="color:red">{{ vm.vari[0].INVALID_ASSIGNEE }}</span>
+                    </div>
+                </div>
                 <div class="row" id="commentSection">
                     <div class="col-sm-12 "> 
                         <div ng-attr-title="{{vm.vari[0].OK }}" class="fixed-length" style="width: 160px;"> {{ vm.vari[0].ENTER_REASSIGNMENT_COMMENT }}</div>

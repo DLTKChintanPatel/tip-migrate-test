@@ -1,4 +1,4 @@
-// LINT_TAG 3EBACD30F3506274E08B75916337A8088F2FE36095083D0A14F4FE1AA1ECEF15
+// LINT_TAG F1081EF052F170EA70197CC02278B7521AB0C2357F87CD792BA923E25DE511C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -488,6 +488,7 @@ class SpecificCriteriaController extends ComponentController {
                 break;
             default:
                 let self = this;
+                angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "hide" );
                 let index = this.domain.savedDataWarningMsgs.findIndex( function ( element ) {
                     return element[0] == self.domain.focusId;
                 } );
@@ -550,7 +551,7 @@ class SpecificCriteriaController extends ComponentController {
 
             Object.keys( errors ).forEach( key => {
                 let valType = errors[key][0];
-                if ( valType == 'V' || valType == 'N' ) {
+                if ( valType == 'V' || valType == 'N') {
                     self.validData = false;
                     //
                     ekey = errors[key][1];
@@ -598,7 +599,7 @@ class SpecificCriteriaController extends ComponentController {
             return true;
         }
     }
-    /*eslint-disable */
+    /*
     showNextWarningMessage () {
         if ( this.domain.savedDataWarningMsgs.length ) {
             let key = this.domain.savedDataWarningMsgs[0][0];
@@ -616,7 +617,7 @@ class SpecificCriteriaController extends ComponentController {
             return true;
         }
     }
-    /*eslint-enable */
+    */
     doFocus () {
         if ( this.domain.focusId ) { //set focus for validation.
             $( '#' + this.domain.focusId ).focus();

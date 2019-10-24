@@ -1,4 +1,4 @@
-// LINT_TAG 94F8409C96EB38351BCCC2CACD35C53C238021A24CEC553D949F3CE188CBBD40
+// LINT_TAG D987E7C1F0EAAFAD2E7A7FAFE1C68E8CD07E72CBF632B4B0DA5A06BC56937DC
 'use strict';
 import ComponentController from './../../components.controller';
 import { openLoginIdFindForm } from './../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -517,26 +517,25 @@ class InventoryMasterController extends ComponentController {
         const self = this;
         const params = {
             "requalificationRecord": {
-                "inventoryItemNumber":               self.domain.currentSelectedIM.inventoryItemNumber,
-                "requalifiedBy":                     self.domain.requalifiedBy,
-                "dateOfRequalification":             self.domain.dateOfRequalification ? self.dateToFrmtDate(self.domain.dateOfRequalification) : "",
-                "authorizingDocument":               self.domain.authorizingDocument,
-                "currentShelfLifeExpirationDate":    self.domain.currentSelectedIM.shelfLifeExpirationDate,
-                "currrentRemainingRoomMinutes":      self.domain.currentSelectedIM.remaininingRoomMinutes,
-                "newShelfLifeExpirationDate":        self.domain.newShelfLifeExpirationDate,
-                "newRemainingRoomMinutes":           self.domain.newRemainingRoomMinutes,
-                "commentsMtsn":                      0,
-                "rStatus":                           'A',
-                "businessUnit":                      self.userData.businessUnit,
-                "attachmentGrp":                     self.domain.requalificationAttachmentGrp,
-                "partNumber":                        self.domain.currentSelectedIM.partNumber,
-                "currentShelfLifeWipExpirationDate": self.domain.currentSelectedIM.shelfLifeWipExpirationDate,
-                "newShelfLifeWipExpirationDate":     self.domain.newShelfLifeWipExpirationDate
+                "tcmInventoryPk":                 self.domain.currentSelectedIM.tcmInventoryPk,
+                "requalifiedBy":                  self.domain.requalifiedBy,
+                "dateOfRequalification":          self.domain.dateOfRequalification ? self.dateToFrmtDate(self.domain.dateOfRequalification) : "",
+                "authorizingDocument":            self.domain.authorizingDocument,
+                "currentShelfLifeExpirationDate": self.domain.currentSelectedIM.shelfLifeExpirationDate,
+                "currrentRemainingRoomMinutes":   self.domain.currentSelectedIM.remaininingRoomMinutes,
+                "newShelfLifeExpirationDate":     self.domain.newShelfLifeExpirationDate,
+                "newRemainingRoomMinutes":        self.domain.newRemainingRoomMinutes,
+                "commentsMtsn":                   0,
+                "rStatus":                        'A',
+                "businessUnit":                   self.userData.businessUnit,
+                "attachmentGrp":                  self.domain.requalificationAttachmentGrp
             },
-            "commentText":    self.requalificationCommentText,
-            "commentUpdated": true,
-            "businessUnit":   self.userData.businessUnit,
-            "rStatus":        'A'
+            // "currentShelfLifeWipExpirationDate": self.domain.currentSelectedIM.shelfLifeWipExpirationDate,
+            "newShelfLifeWipExpirationDate": self.dateToFrmtDate(self.domain.newShelfLifeWipExpirationDate),
+            "commentText":                   self.requalificationCommentText,
+            "commentUpdated":                true,
+            "businessUnit":                  self.userData.businessUnit,
+            "rStatus":                       'A'
         };
 
         self.formatRequalificationRecord(params.requalificationRecord);

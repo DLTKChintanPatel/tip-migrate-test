@@ -1,4 +1,4 @@
-// LINT_TAG A2052A965931EFED4C1137FDCEB44DD3D197922B134C7A7496FC680CD84D6D7
+// LINT_TAG 5E55474F448D9CF4AD74C88CE19DCBDECFE27881210836B226C5DFA34FFD5535
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -179,7 +179,7 @@ class SupplierMasterController extends ComponentController {
     }
 
     selectSiteCodeByIndex(index, element) {
-        this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : null);
+        this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : this.userData.businessUnitObj.defaultSiteCode);
         this.scope.$broadcast('SITE_CODE_CHANGED');
     }
 
@@ -199,7 +199,7 @@ class SupplierMasterController extends ComponentController {
                         $log.info('Received: ', data);
                         this.domain.setSiteCodeList(data.data.siteCodeList ? data.data.siteCodeList : []);
                         this.domain.setCurrentSiteCode(selectedRows.siteCode);
-                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : "";
+                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
                     });
             }
         }
@@ -259,6 +259,10 @@ class SupplierMasterController extends ComponentController {
         } else {
             this.domain.dataEdited = true;
             this.$state.go("app.suppliermaster.smgeneral");
+        }
+
+        if ( this.domain.smRecords && this.domain.smRecords.smResults ) {
+            this.domain.smRecords.smResults = null;
         }
     }
 

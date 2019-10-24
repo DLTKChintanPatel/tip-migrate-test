@@ -1,4 +1,4 @@
-// LINT_TAG D26243F76266399E9891DA3BD21248A5D4ADCAD351D2B561A9761EC41EB7F3F7
+// LINT_TAG C358D824220FE854516C7A6B8EBA4877C140724A1D811C2998E4225E7D049A1B
 'use strict';
 import $log from 'hlog';
 import 'angular-ui';
@@ -56,7 +56,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         this.$http = $http;
 
         let self = this;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
 
@@ -160,14 +160,14 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             var dmsn = e.data.dmsn;
             this.rowClickCount = this.rowClickCount + 1;
             this.parentDmNumber = dmsn;
-            if (dmsn === undefined){
+            if (dmsn === undefined) {
                 e.cancel = true;
-                return;                                
+                return;
             }
-            if(this.rowClickCount > 1 && this.temp_dmsn == dmsn){
-                this.validationBeforeDownload(e);  
+            if (this.rowClickCount > 1 && this.temp_dmsn == dmsn) {
+                this.validationBeforeDownload(e);
                 this.rowClickCount = 0;
-            }else{
+            } else {
                 this.temp_dmsn = dmsn;
             }
         };
@@ -242,9 +242,9 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             $.each( e, function ( index, col ) {
                 if ( col.dataField === 'hostOrganization' ) {
                     col.lookup = {
-                        dataSource: function (options) {
+                        "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: this.hostOrganizationList
+                                "store": this.hostOrganizationList
                             };
                             return dataSourceConfiguration;
                         },
@@ -267,12 +267,12 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         return gridConfig;
     }
 
-    validationBeforeDownload(e){
+    validationBeforeDownload(e) {
         let lang = this.vari[0];
-        let params= {
+        let params = {
             // businessUnit:  e.data.businessUnit,
-            businessUnit:  this.userData.businessUnit,
-            dmType: e.data.dmTypeCode
+            "businessUnit": this.userData.businessUnit,
+            "dmType":       e.data.dmTypeCode
         };
         this.dataService.getDmType(params).then(dmTypeRtn => {
             $log.info( 'DMType Received: ', dmTypeRtn.data );
@@ -287,38 +287,36 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             } else {
                 let dmType = data.dmType;
                 let dmDocumentDownloadRequestDTO = {
-                    dmsn: e.data.dmsn,
-                    docRev: e.data.docRev,
-                    fileName: e.data.filename,
-                    businessUnit:  data.businessUnit
+                    "dmsn":         e.data.dmsn,
+                    "docRev":       e.data.docRev,
+                    "fileName":     e.data.filename,
+                    "businessUnit": data.businessUnit
                 };
                 this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
                 let currDate = new Date();
-            //    if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "M")){
-            //         this.warningMessage = this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_YES_NO;
-            //         angular.element('#downloadWarningMessYesNo').modal('show');
-            //     }else if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "P")){
-            //         this.warningMessage =  this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_OK;
-            //         angular.element('#warningMess').modal('show');
-            //     }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "M")){
-            //         this.warningMessage = this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_YES_NO;
-            //         angular.element('#downloadWarningMessYesNo').modal('show');
-            //     }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "P")){
-            //         this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
-            //         angular.element('#warningMess').modal('show');
-            //     }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "M")){
-            //         this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
-            //         angular.element('#downloadWarningMessYesNo').modal('show');
-            //     }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "P")){
-            //         this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
-            //         angular.element('#warningMess').modal('show');
-            //     }else if((e.data.dmStatus == "REL")){
-                    this.showDocument(dmDocumentDownloadRequestDTO);
+                //    if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "M")){
+                //         this.warningMessage = this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_YES_NO;
+                //         angular.element('#downloadWarningMessYesNo').modal('show');
+                //     }else if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "P")){
+                //         this.warningMessage =  this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_OK;
+                //         angular.element('#warningMess').modal('show');
+                //     }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "M")){
+                //         this.warningMessage = this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_YES_NO;
+                //         angular.element('#downloadWarningMessYesNo').modal('show');
+                //     }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "P")){
+                //         this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
+                //         angular.element('#warningMess').modal('show');
+                //     }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "M")){
+                //         this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
+                //         angular.element('#downloadWarningMessYesNo').modal('show');
+                //     }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "P")){
+                //         this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
+                //         angular.element('#warningMess').modal('show');
+                //     }else if((e.data.dmStatus == "REL")){
+                this.showDocument(dmDocumentDownloadRequestDTO);
                 //}
-        
             }
         });
-        
     }
 
     showDocument(data) {
@@ -460,7 +458,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         let gridInstance = getGridInstance(this.smAssociatedDocumentsGridContainer);
         let rows = gridInstance.getVisibleRows();
         let clickedRowData = rows[rowIndex];
-        if(clickedRowData && clickedRowData.data) {
+        if (clickedRowData && clickedRowData.data) {
             this.showDocument( clickedRowData.data );
         }
     }
@@ -534,7 +532,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         let self = this;
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'downloadDMDocument';
-        let downloadFileParams = {}
+        let downloadFileParams = {};
         downloadFileParams.dmsn = data.dmsn;
         downloadFileParams.docRev = data.docRev;
         downloadFileParams.fileName = data.fileName;
@@ -543,14 +541,14 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         downloadFileParams._csrf = this.xsrf;
         this.dataService.updateRequests(false); //Show load panel
         return this.$http({
-            method: 'POST',
-            url: url,
-            data: 'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
-            headers: {
+            "method":  'POST',
+            "url":     url,
+            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            "headers": {
                 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-                'Accept': 'text/html, */*'
+                'Accept':       'text/html, */*'
             },
-            responseType: 'arraybuffer'
+            "responseType": 'arraybuffer'
         }).then(function (resp, status) {
             self.dataService.updateReponses(false); //Hide load panel
             let respData = resp.data;
@@ -562,15 +560,15 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
 
             var linkElement = document.createElement('a');
             try {
-                var blob = new Blob([respData], { type: contentType });
+                var blob = new Blob([ respData ], { "type": contentType });
                 var downloadUrl = window.URL.createObjectURL(blob);
 
                 linkElement.setAttribute('href', downloadUrl);
                 linkElement.setAttribute("download", data.fileName);
 
                 var clickEvent = new MouseEvent("click", {
-                    "view": window,
-                    "bubbles": true,
+                    "view":       window,
+                    "bubbles":    true,
                     "cancelable": false
                 });
                 linkElement.dispatchEvent(clickEvent);
@@ -579,12 +577,11 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
             }
             return true;
         },
-            function (response) {
-                self.dataService.updateReponses(false);
-                console.log('error');
-                return false;
-            }
-        );
+        function (response) {
+            self.dataService.updateReponses(false);
+            console.log('error');
+            return false;
+        });
     }
 
     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
@@ -786,7 +783,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         gridConfig.columns = this.smAssociatedDocumentsService.getDocumentsSubmittalListGridColumns( this.vari[0], this.Scope, this.$compile );
         gridConfig.selection = { "mode": 'single' };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":  'cell',
             //"allowDeleting": true,
             "texts": {
                 "confirmDeleteMessage": ''
@@ -860,16 +857,16 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
         }
     }
 
-    fileCheckDone(){
+    fileCheckDone() {
         let self = this;
-        //grid refresh would not load upntil a record was added not ideal solution 
+        //grid refresh would not load upntil a record was added not ideal solution
         let gridData = getGridInstance( this.smDocumentsSubmittalGridContainer );
-        gridData.addRow(); 
+        gridData.addRow();
         gridData.deleteRow(0);
         self.smDocumentsSubmittalGridData = this.attachedDocuments;
         self.smDocumentsSubmittalGridConfig = [];
         self.smDocumentsSubmittalGridConfig = self.getDocumentsSubmittalListGridConfig();
-        //refresh was just creating an infinate loop for some reason 
+        //refresh was just creating an infinate loop for some reason
         //gridData.refresh();
     }
 
@@ -922,7 +919,7 @@ class SmAssociatedDocumentsController extends SupplierMasterController {
                     angular.element( '#warningMess' ).modal( 'show' );
                 } else {
                     this.smDocumentsSubmittalGridData.shift();
-                    if ( this.smDocumentsSubmittalGridData.length == 0 ) {
+                    if ( this.smDocumentsSubmittalGridData.length == 0 || !this.smDocumentsSubmittalGridData[0].supplier) {
                         //clear all field, close model and update Associated Doc grid
                         this.clearDocumentSubmitData();
                         angular.element( '#submitDocument' ).modal( 'hide' );

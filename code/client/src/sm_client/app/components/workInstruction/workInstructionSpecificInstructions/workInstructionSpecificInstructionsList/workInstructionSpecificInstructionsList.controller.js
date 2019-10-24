@@ -1,4 +1,4 @@
-// LINT_TAG 6051182B41C448557F57FA64DE1A727CC6D88F41013870266AB95039E303EF76
+// LINT_TAG 23A938366DD8EAD9E596052F5620F65276F63BA20D00B93B8E82025D97F808D5
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../WorkInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -6,8 +6,8 @@ import { getGridInstance, initGridStateStoring } from '../../../grid/grid.contro
 import $log from 'hlog';
 
 class WorkInstructionSpecificInstructionsListController extends WorkInstructionSpecificInstructionsController {
-    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state,$stateParams, $q, $scope, $timeout );
+    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsListservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 
@@ -18,16 +18,16 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         this.specificListGridData = [];
         this.specificListGridContainer = 'specificListGridContainer';
         this.specificListGridConfig = this.specificListGridConfig(this);
-        if(this.domain.workInstructions.specificInstructionList){
+        if (this.domain.workInstructions.specificInstructionList) {
             this.specificListGridData = this.domain.workInstructions.specificInstructionList;
         }
 
         var self = this;
-        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event,arg){
-           self.specificListGridData = [];
+        $scope.$on('WORK_INSTRUCTIONS_CLEARED', function(event, arg) {
+            self.specificListGridData = [];
         });
 
-        $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event,arg){
+        $scope.$on('SPECIFIC_INSTRUCTION_CHANGED', function(event, arg) {
             self.changeSeletedRow();
         });
 
@@ -51,7 +51,6 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         // });
     }
 
-    
     specificListGridConfig (self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getSpecificListGridColumns( this.vari[0] );
@@ -64,24 +63,22 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
             "mode": 'infinite'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
-            }else{
+            } else {
                 e.component.selectRowsByIndexes( self.domain.workInstructions.specificInstructionsIndex );
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-            if(self.recordEdited != true && self.specificListGridData.length > 0){
+            if (self.recordEdited != true && self.specificListGridData.length > 0) {
                 self.domain.workInstructions.specificInstructionsIndex = self.domain.workInstructions.specificInstructionList.indexOf(e.selectedRowsData[0]);
-                self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex]; 
+                self.domain.workInstructions.specificInstructions = self.domain.workInstructions.specificInstructionList[self.domain.workInstructions.specificInstructionsIndex];
                 self.domain.workInstructions.specificInstructionsHeader = angular.copy(self.domain.workInstructions.specificInstructions);
-                self.getInstructionText();  
-                
+                self.getInstructionText();
             }
-              
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
@@ -90,85 +87,82 @@ class WorkInstructionSpecificInstructionsListController extends WorkInstructionS
         return gridConfig;
     }
 
-
-    getSpecificListGridColumns(lang){
+    getSpecificListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'operationCode',
-               caption: lang.OPERATION_CODE
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'specInstOrder',
-                caption: lang.DISPLAY_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'specInstRev',
-                caption: lang.REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'specInstOrder',
+                "caption":   lang.DISPLAY_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_REVISED
+            {
+                "alignment": 'center',
+                "dataField": 'specInstRev',
+                "caption":   lang.REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrderSub',
-                caption: lang.SUB_STEP_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrderSub',
+                "caption":   lang.SUB_STEP_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'routeCode',
-                caption: lang.ROUTE_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
-            {            
-                alignment: 'center',
-                dataField: 'routeNumber',
-                caption: lang.ROUTING_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'routeCode',
+                "caption":   lang.ROUTE_CODE
             },
-        ]
+            {
+                "alignment": 'center',
+                "dataField": 'routeNumber',
+                "caption":   lang.ROUTING_NUMBER
+            },
+        ];
         return columns;
     }
 
-    changeSeletedRow(){
+    changeSeletedRow() {
         let dataGrid = getGridInstance(this.specificListGridContainer);
         dataGrid.selectRows(this.domain.workInstructions.specificInstructionList[this.domain.workInstructions.specificInstructionsIndex], false);
     }
-
-
 }
 
 export default WorkInstructionSpecificInstructionsListController;

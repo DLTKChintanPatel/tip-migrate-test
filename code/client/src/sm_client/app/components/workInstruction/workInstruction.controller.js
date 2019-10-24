@@ -1,4 +1,4 @@
-// LINT_TAG 3DCE8A763B9B332D7EB8B5110C4583E5801AE5273405FE8972B208366D46325E
+// LINT_TAG E3AE2BFED5C6D9E4604553C7A9F651854126F8A2A28A0482860EA0BC3F05A970
 'use strict';
 import $log from 'hlog';
 import { openPartNumberFindForm } from '../common/partNumberFindForm/partNumberFindForm.controller';
@@ -9,12 +9,13 @@ import { openMassUpdateRoute } from './workInstructionModals/massUpdateRoute/mas
 import { openMassUpdateWorkOrder } from './workInstructionModals/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class WorkInstructionController extends ComponentController {
-    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, tcDetailService ) {
+    constructor ( dataService, workinstructiondomain, workInstructionService, $state, $stateParams, $q, $scope, $timeout, $compile ) {
         super( 'workInstruction', dataService, $state, $q, $scope, workinstructiondomain );
 
         this.dataService = dataService;
         this.domain = workinstructiondomain;
         this.workInstructionService = workInstructionService;
+        this.timeout = $timeout;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.workOrderMRUValues = [];
@@ -27,8 +28,6 @@ class WorkInstructionController extends ComponentController {
             this.domain.workInstructions = {};
             this.domain.workInstructions.header = {};
             this.clearSpecificInstructionDomain();
-        } else {
-            this.setHeader();
         }
 
         this.activate();
@@ -103,7 +102,7 @@ class WorkInstructionController extends ComponentController {
                     this.domain.workInstructions.header.planNumber = angular.copy(this.domain.workInstructions.selectedWo.planNumber);
                     this.domain.workInstructions.header.planRevision = angular.copy(this.domain.workInstructions.selectedWo.planRevision);
                     this.domain.workInstructions.header.approvalStatus = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus);
-                    this.domain.planningApprovalType = angular.copy(this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' ? this.domain.workInstructions.selectedWo.planningApprovalType : this.domain.workInstructions.selectedWo.woplanningApprovalType);
+                    this.domain.planningApprovalType = angular.copy( (this.domain.workInstructions.selectedWo.planApprovalStatus == 'NEW' || !this.domain.workInstructions.selectedWo.woplanningApprovalType) ? this.domain.workInstructions.selectedWo.planningApprovalType : this.domain.workInstructions.selectedWo.woplanningApprovalType);
                 }
                 break;
             default:
@@ -132,7 +131,9 @@ class WorkInstructionController extends ComponentController {
             "routeCode":         req.routeCode,
             // "routeRev":             req.routeRev,
             "routeNumber":       req.routeNumber,
-            "routingSequenceId": req.routingSequenceId
+            "routingSequenceId": req.routingSequenceId,
+            "planNumber":        req.planNumber,
+            "planRevision":      req.planRevision
         };
         this.dataService.getRoutingStepRelation( params )
             .then( data => {
@@ -197,6 +198,9 @@ class WorkInstructionController extends ComponentController {
             "stepOrderSub":  selectedOpStep.stepOrderSub,
             "routeCode":     selectedRecord.routeCode,
             "routeNumber":   selectedRecord.routingNumber,
+            'planNumber':    selectedRecord ? selectedRecord.planNumber : null,
+            'planRevision':  selectedRecord ? selectedRecord.planRevision : null,
+
         };
         this.dataService.getWorkInstructionList( params )
             .then( data => {
@@ -389,6 +393,9 @@ class WorkInstructionController extends ComponentController {
 
     setWorkOrderApprovalStatus(status) {
         this.domain.workInstructions.header.approvalStatus = status;
+        if (status === "NEW") {
+            this.domain.planningApprovalType = "TEST";
+        }
         if (this.domain.workInstructions.workOrderList && this.domain.workInstructions.workOrderList.length > 0) {
             this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex].planApprovalStatus =  status;
             this.domain.workInstructions.selectedWo.planApprovalStatus =  status;

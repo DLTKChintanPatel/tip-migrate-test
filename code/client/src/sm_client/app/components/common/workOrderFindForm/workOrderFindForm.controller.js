@@ -1,4 +1,4 @@
-// LINT_TAG FAD827C59BBF0CA764327BF6AB266B29D70FD1BF4B64B2C92A4CCD690B6629EF
+// LINT_TAG 9E029AB18B5E53067F3BA01EB308637B1BD3016A1EC2161975EE6B832CC59A65
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -26,6 +26,8 @@ class WorkOrderFindFormController extends ComponentController {
         this.$scope = $scope;
         this.$compile = $compile;
         woff = this;
+        this.clickTimer = null;
+        this.lastRowCLickedId = null;
     }
     init() {
         this.lang = this.vari[0];
@@ -65,6 +67,9 @@ class WorkOrderFindFormController extends ComponentController {
 
         this.forcedPartNumber = forcedPartNumber ? forcedPartNumber : "";
         this.traceMethod = traceMethod ? traceMethod : "";
+        this.clickTimer = null;
+        this.lastRowCLickedId = null;
+
         this.clearFields();
     }
 
@@ -146,6 +151,7 @@ class WorkOrderFindFormController extends ComponentController {
         };
         gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
+        let self = this;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady' );
             superOnContentReady( e );
@@ -166,6 +172,27 @@ class WorkOrderFindFormController extends ComponentController {
             $log.info( 'onRowClick', e );
             this.workOrderRowData = e.data;
             this.isOKDisabled = false;
+        };
+        gridConfig.onRowClick = (e) => {
+            this.isOKDisabled = false;
+            // standard gridDoubleClick doesn't work, as we need both single & double click.
+            // the only difference is whether or not we navigate to the new page
+            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+                clearTimeout(this.clickTimer);
+                this.clickTimer = null;
+                this.lastRowCLickedId = e.rowIndex;
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    self.workOrderRowData = e.data;
+                    self.clickWorkOrderOkFunction();
+                }
+            } else {
+                this.clickTimer = setTimeout(function () {
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                        self.workOrderRowData = e.data;
+                    }
+                }, 350);
+            }
+            this.lastRowCLickedId = e.rowIndex;
         };
         return gridConfig;
     }

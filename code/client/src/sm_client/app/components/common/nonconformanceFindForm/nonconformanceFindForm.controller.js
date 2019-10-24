@@ -1,8 +1,12 @@
-// LINT_TAG 2F3FD4548C020204DBE3EDFA304C2D14F05315F63A2B3E5F7328CF3C44DDBBB2
+// LINT_TAG 1A9B0A5BA5066406CA816B498B50FED1E2CF5048B4A585070B9D46DC4F6042D0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
+import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 var parentScope = {};
 
 class NonconformanceFindFormController {
@@ -31,6 +35,17 @@ class NonconformanceFindFormController {
 
     findNonconformance() {
         angular.element('#nonconformanceListTab').trigger('click');
+        if (this.findForm.dateCreatedFrom && !this.findForm.dateCreatedTo) {
+            this.findForm.dateCreatedTo = this.findForm.dateCreatedFrom;
+        }
+
+        if (this.findForm.dateClosedFrom && !this.findForm.dateClosedTo) {
+            this.findForm.dateClosedTo = this.findForm.dateClosedFrom;
+        }
+
+        if (this.findForm.dateModifiedFrom && !this.findForm.dateModifiedTo) {
+            this.findForm.dateModifiedTo = this.findForm.dateModifiedFrom;
+        }
 
         this.nonconformanceListGridData = [];
         let params = {
@@ -46,9 +61,12 @@ class NonconformanceFindFormController {
             "customer":            this.findForm.customer,
             "processCode":         this.findForm.processCode,
             "workCenter":          this.findForm.workCenter,
-            "dateCreated":         this.findForm.dateCreated,
-            "dateClosed":          this.findForm.dateClosed,
-            "dateModified":        this.findForm.dateModified,
+            "dateCreatedFrom":     this.findForm.dateCreatedFrom ? this.dateToFrmtDate(this.findForm.dateCreatedFrom) : null,
+            "dateCreatedTo":       this.findForm.dateCreatedTo ? this.dateToFrmtDate(this.findForm.dateCreatedTo) : null,
+            "dateClosedFrom":      this.findForm.dateClosedFrom ? this.dateToFrmtDate(this.findForm.dateClosedFrom) : null,
+            "dateClosedTo":        this.findForm.dateClosedTo ? this.dateToFrmtDate(this.findForm.dateClosedTo) : null,
+            "dateModifiedFrom":    this.findForm.dateModifiedFrom ? this.dateToFrmtDate(this.findForm.dateModifiedFrom) : null,
+            "dateModifiedTo":      this.findForm.dateModifiedTo ? this.dateToFrmtDate(this.findForm.dateModifiedTo) : null,
             "project":             this.findForm.project,
             "programCode":         this.findForm.programCode,
             "partCriticalityCode": this.findForm.partCriticalityCode,
@@ -210,12 +228,122 @@ class NonconformanceFindFormController {
         return this.columns;
     }
 
+    dateToFrmtDate ( dateObj ) {
+        if ( dateObj ) {
+            let date = new Date( dateObj );
+            let str = "" + ( date.getMonth() + 1 );
+            let pad = "00";
+            let month = pad.substring( 0, pad.length - str.length ) + str;
+            str = "" + date.getDate();
+            let day = pad.substring( 0, pad.length - str.length ) + str;
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring( 0, pad.length - str.length ) + str;
+            let frmtDate = ( month + '/' + day + '/' + year );
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
     nonconformanceGridClickOK() {
+        angular.element('#nonconformanceQueryTab').modal('hide');
         parentScope.nonconformanceFindFormGridClickOK(this.nonconformanceRowData);
     }
 
     nonconformanceGridClickCancel() {
+        angular.element('#nonconformanceQueryTab').modal('hide');
         this.clearFields();
+    }
+
+    queryPartNumber() {
+        this.handleQuery('partNumberQuery');
+        openPartNumberFindForm(this, true);
+    }
+
+    queryReveiverNumber() {
+        this.handleQuery('receiverQuery');
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#receiverQuery').modal('show');
+            openReceiverFindForm(this);
+        }, 0);
+    }
+
+    queryWorkOrder() {
+        this.handleQuery('WorkOrderQuery');
+        openWorkOrderFindForm(this, true);
+    }
+
+    querySupplier() {
+        this.handleQuery('supplierQuery');
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }, 0);
+    }
+
+    partNumberFindFormGridClickOK (rowsData) {
+        angular.element('#partNumberQuery').modal('hide');
+        this.findForm.partNumber = rowsData[0].partNumber;
+        this.handleOK('partNumberQuery');
+    }
+
+    selectWorkOrderFind(selectedRow) {
+        angular.element('#WorkOrderQuery').modal('hide');
+        this.findForm.workOrder = selectedRow.workOrder;
+        this.handleOK('WorkOrderQuery');
+    }
+
+    supplierFindFormGridClickOK(supplierRowData) {
+        angular.element('#supplierQuery').modal('hide');
+        this.findForm.supplierNumber = supplierRowData.supplierNumber;
+        this.handleOK('supplierQuery');
+    }
+
+    receiverFindFormGridClickOK(row) {
+        angular.element('#receiverQuery').modal('hide');
+        this.findForm.receiverNumber = row.receiverNum;
+        this.handleOK('receiverQuery');
+    }
+
+    partNumberFindFormClickCancel() {
+        angular.element('#partNumberQuery').modal('hide');
+        this.handleCancel('partNumberQuery');
+    }
+
+    workOrderFindFormClickCancel() {
+        angular.element('#WorkOrderQuery').modal('hide');
+        this.handleCancel('WorkOrderQuery');
+    }
+
+    supplierFindFormClickCancel() {
+        angular.element('#supplierQuery').modal('hide');
+        this.handleCancel('supplierQuery');
+    }
+
+    receiverFindFormClickCancel() {
+        angular.element('#receiverQuery').modal('hide');
+        this.handleCancel('receiverQuery');
+    }
+
+    handleQuery(id) {
+        angular.element(`#${id}`).modal('show');
+    }
+
+    handleOK(id) {
+        angular.element(`#${id}`).modal('hide');
+        setTimeout(() => {
+            angular.element('#nonconformanceQueryTab').modal('show');
+            angular.element('#findNonconformanceQueryTab').trigger('click');
+        }, 1);
+    }
+
+    handleCancel(id) {
+        angular.element(`#${id}`).modal('hide');
+        setTimeout(() => {
+            angular.element('#nonconformanceQueryTab').modal('hide');
+            angular.element('#findNonconformanceQueryTab').trigger('click');
+        }, 1);
     }
 
     clearFields() {

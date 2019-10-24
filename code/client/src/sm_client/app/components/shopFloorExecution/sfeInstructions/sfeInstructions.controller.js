@@ -1,4 +1,4 @@
-// LINT_TAG 675701BDB0556BFB00C9CE7E4151E0EB2B41057C0FC431971B2B1274C3D6C0C8
+// LINT_TAG 47BAED1258FC96F8255B7BCC323215AA5C8DDD95F793EFE020C6522308F2341F
 'use strict';
 import $log                         from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -11,6 +11,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
         this.instructionImage = [];
         this.memoText = null;
+        this.memoHeight = 250;
 
         this.currentIndex = 0;
 
@@ -107,7 +108,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 .then( data => {
                     $log.info( 'Received: ', data );
                     if ( data.message && data.messageType == 'ERROR' ) {
-                        self.$state.go( 'error', { "data": data.message } );
+                        // this.$state.go( 'error', { "data": data.message } );
                     } else {
                         this.instructionData = data;
                         if (this.instructionData.instructionData.length > 1) {
@@ -138,13 +139,14 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                 this.instructionImage = this.instructionData.instructionConcatenated.visableAttatchment;
                 this.instructionAttachSettings.attachmentGrp = 0;
                 this.instructionAttachSettings.businessUnit = this.userData.businessUnit;
-                this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp;
+                this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
                 //$("#instructionsMemo").html(this.memoText);
                 $("#panelTest").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 $("#ShopFloorSplitter").css("height", (this.instructionData.instructionConcatenated.visableAttatchment.length * 535) + 320);
                 if (this.instructionData.instructionConcatenated.visableAttatchment.length == 0) {
                     // $("#instructionsMemo").css("height", 735);
-                    $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
+                    this.memoHeight = 735;
+                    // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
                     $("#panelTest").css("height", 820);
                     $("#ShopFloorSplitter").css("height", 820);
                 }
@@ -155,12 +157,13 @@ class SfeInstructionsController extends ShopFloorExecutionController {
                         this.instructionImage.push(thisInstruction.attatchment);
                     } else {
                         // $("#instructionsMemo").css("height", 735);
-                        $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
+                        this.memoHeight = 735;
+                        // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
                     }
                     this.memoText = thisInstruction.memoText;
                     //$("#instructionsMemo").html(this.memoText);
-                    this.instructionAttachSettings.attachmentGrpList = 0;
-                    this.instructionAttachSettings.attachmentGrp = thisInstruction.attachmentGrp;
+                    this.instructionAttachSettings.attachmentGrpList = this.instructionData.instructionConcatenated.attatchmentGrp.concat(this.instructionData.nonViewableAttachments);
+                    this.instructionAttachSettings.attachmentGrp = 0;
                     this.instructionAttachSettings.businessUnit = thisInstruction.attachmentGrpBusinessUnit;
                     $("#panelTest").css("height", 820);
                     $("#ShopFloorSplitter").css("height", 820);
@@ -170,7 +173,8 @@ class SfeInstructionsController extends ShopFloorExecutionController {
             $("#panelTest").css("height", 820);
             $("#ShopFloorSplitter").css("height", 820);
             // $("#instructionsMemo").css("height", 735);
-            $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
+            this.memoHeight = 735;
+            // $("#instructionsMemoContainer").dxHtmlEditor({ "height": 735 });
         }
     }
 
@@ -268,7 +272,7 @@ class SfeInstructionsController extends ShopFloorExecutionController {
     getEditorConfigInsMemo() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
-        editorConfig.height = 250;
+        editorConfig.height = this.memoHeight;
         editorConfig.readOnly = 'true';
         editorConfig.bindingOptions = {
             "value":    'vm.memoText',

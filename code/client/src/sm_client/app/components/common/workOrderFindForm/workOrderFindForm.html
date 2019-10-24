@@ -33,7 +33,7 @@
                         <div class="row margin-btn-rows">
                             <div class="col-sm-4">
                                 <label>{{vm.vari[0].WORK_ORDER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.findForm.workOrder" list="woList"  name="none" autocomplete="off"/>
+                                <input type="text" class="form-control" ng-model="vm.findForm.workOrder" list="woList"  name="none" capitalize="true" autocomplete="off"/>
                                 <datalist id="woList">
                                     <option ng-repeat="woData in vm.woMRU" value="{{woData}}">
                                 </datalist>

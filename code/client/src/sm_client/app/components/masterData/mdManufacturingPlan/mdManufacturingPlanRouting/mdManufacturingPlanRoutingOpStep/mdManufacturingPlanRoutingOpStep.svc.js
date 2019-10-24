@@ -1,4 +1,4 @@
-// LINT_TAG 11A6F8A6F9165A6450C4ADEEC3FA6E5A5CE1D34BE0234C77D5B21DDDC88A2D10
+// LINT_TAG 4EB44EABDA26EC3AE4568F522105ED365A42BC462718A4BD9D88D1686249460B
 'use strict';
 
 class MdManufacturingPlanRoutingOpStepService {
@@ -28,10 +28,15 @@ class MdManufacturingPlanRoutingOpStepService {
             "caption":   lang.OPERATION_CODE
         },
         {
+            "alignment": 'center',
+            "dataField": 'operationDesc',
+            "caption":   lang.OPERATION_CODE_DESCRIPTION
+        },
+        {
             "alignment":          'center',
             "dataField":          'commonOperation',
             "caption":            lang.COMMON_OPERATION,
-            "allowEditing":       false,
+            "allowEditing":       true,
             "dataType":           'boolean',
             "cssClass":           'readonly',
             "calculateCellValue": function (data) {

@@ -1,4 +1,4 @@
-// LINT_TAG 1183D46C27B3C47A7851D97341180D0853C34B735DC4C828244E929C977A9D8B
+// LINT_TAG F3A4070E1B848EB6DF47AB02FEC93C1BA32629A8D2BC5E06FEF9C0E1C6463F65
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -64,7 +64,7 @@ class CustomerMasterAddressController extends CustomerMasterController {
     dataModified() {
         this.selectedAddressCopy = angular.copy(this.selectedAddress);
         this.addressDataEdited = true;
-        this.addressNewRecord = false;
+        //this.addressNewRecord = false;
     }
 
     rowCancelChanges() {
@@ -75,7 +75,12 @@ class CustomerMasterAddressController extends CustomerMasterController {
 
     addAddress() {
         this.selectedAddressCopy = angular.copy(this.selectedAddress);
-        this.selectedAddress = {};
+        this.selectedAddress = {
+            "customerNumber":        this.domain.currentSelectedRecord.customerNumber,
+            "RStatus":               "A",
+            "businessUnit":          this.userData.businessUnit,
+            "useForComplaintReport": "F"
+        };
         this.addressDataEdited = true;
         this.addressNewRecord = true;
     }

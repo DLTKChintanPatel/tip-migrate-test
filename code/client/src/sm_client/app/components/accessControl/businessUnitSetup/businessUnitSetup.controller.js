@@ -1,4 +1,4 @@
-// LINT_TAG 304574332172DA4219D1E76BA3E5C737A072F4ECEF7BD9304292B23355AC5342
+// LINT_TAG 3B482E0BAA227E0FB5BC6D3629AA4A7DE9AC973EAF05B963A75DD5E65CAD8735
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -223,17 +223,18 @@ class BusinessUnitSetupController extends ComponentController {
             if (data.data.message) {
                 self.messageDialogBoxService.show(data.data.message, self.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if (data.data.businessUnitResponseObj) {
+                if (data.data.businessUnitObj) {
                     // this.useHistory = false
-                    this.domain.currentBuRecord = data.data.businessUnitResponseObj;
+                    this.domain.currentBuRecord = data.data.businessUnitObj;
+                    this.domain.currentBuRecord.reportHeaderImage = data.data.businessUnitResponseObj.reportHeaderImage;
                     this.domain.currentBuRecord.isCommentRevised = "F";
                     this.domain.originalRecord = angular.copy(this.domain.currentBuRecord);
                     this.domain.currentBuRecord.commentText = "";
                     this.domain.originalNcType = angular.copy(this.domain.currentBuRecord);
                     if ( !params.isCreating ) {
-                        this.domain.businessUnitList[this.domain.currentRecordIndex] = data.data.businessUnitResponseObj;
+                        this.domain.businessUnitList[this.domain.currentRecordIndex] = data.data.businessUnitObj;
                     } else {
-                        this.domain.businessUnitList.push( data.data.businessUnitResponseObj );
+                        this.domain.businessUnitList.push( data.data.businessUnitObj );
                         this.domain.currentRecordIndex = this.domain.businessUnitList.length - 1;
                     }
                     this.domain.createNewDisable = false;

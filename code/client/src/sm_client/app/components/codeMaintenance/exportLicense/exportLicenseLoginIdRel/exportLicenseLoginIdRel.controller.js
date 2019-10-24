@@ -1,4 +1,4 @@
-// LINT_TAG E5CB883F7FC8EC57F4A6B5C42B1C28350BA62F71AA01DACFA33C6A3E6856279F
+// LINT_TAG B03B2DD4F0D3C037A1A96ABBF335F41CABCA17AA5BE95AFC96A42F3C9D74CDD5
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -161,7 +161,6 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                         }
                     };
                     col.editCellTemplate = (cellElement, cellInfo) => {
-                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" style="padding-top: 10px;" ng-click="vm.openGridLoginIdFieldModal(${cellInfo.rowIndex})"></i>`)(self.scope));
                         $("<div class='cell-findform-editbox'>")
                             .dxTextBox({
                                 "value":          cellInfo.data.loginid,
@@ -170,6 +169,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                                 },
                             })
                             .appendTo(cellElement);
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openGridLoginIdFieldModal(${cellInfo.rowIndex})"></i>`)(self.scope));
                     };
                 }
             } );
@@ -258,7 +258,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                     e.data.loginid = "";
                     e.cancel = true;
                 }
-            } 
+            }
             // else {
             //     e.cancel = true;
             // }

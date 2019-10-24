@@ -1,4 +1,4 @@
-// LINT_TAG A469C9EB76B65DFB4117F605E2B41AD439845598A3B32E41EE95CC0D0710D32E
+// LINT_TAG 9C82F1A5DA8AC9DD7073353CB84E975E5FE409C5F35B67768CE8D9B60553CC68
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1792,6 +1792,9 @@ class IpInspectResultController extends IpInspectController {
                     this.openIpNcCriteriaSelect( "save", null, null, null, "save" );
                 }, 250 );
             }
+        } else {
+            let warningMessage = this.vari[0].NO_FAILED_CRITERIA;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 

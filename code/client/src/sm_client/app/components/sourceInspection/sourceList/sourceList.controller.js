@@ -1,4 +1,4 @@
-// LINT_TAG 77A77CAEC96171E12C1A3C315F09F5EF650C1CA5A8E5B077942717F7F7BAD5EC
+// LINT_TAG CD224330753461F76509A3F9380318585C91EC0A82F655ED7966DF194F893421
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -264,8 +264,6 @@ class SourceListController extends SourceInspectionController {
                     this.pivotGridConfig = updatePivotGridConfig(this.siListGridData);
                     this.riPwadmin = data.data.riPwadmin;
                     this.domain.setSIAuth(this.riPwadmin);
-                    this.psPwadmin = data.data.psPwadmin;
-                    this.domain.setPsPwadmin(this.psPwadmin);
                     this.domain.setSiConfig(data.data.riSetup);
                     if (this.siListGridData) {
                         this.domain.setSIList(this.siListGridData);

@@ -1,4 +1,4 @@
-// LINT_TAG 465688ADABA385B44DDB8EECAB2FE6127B000CD6FF6CA5493234752F57429C12
+// LINT_TAG 4E74320B3934BF133C42B6939415DE071D401CFEF82CB55D7D5A6FF09307FB70
 'use strinct';
 import $log from 'hlog';
 
@@ -65,7 +65,7 @@ class dmActionHistoryService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'revision',
+                "dataField": 'docRev',
                 "dataType":  'string',
                 "caption":   lang.DM_REVISION
             },

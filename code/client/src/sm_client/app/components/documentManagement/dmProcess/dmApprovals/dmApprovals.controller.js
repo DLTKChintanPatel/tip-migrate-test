@@ -1,4 +1,4 @@
-// LINT_TAG E7766C60F9FB14EAA65710A19C1D05CD650368844089E9134E73F8E1BC9B0370
+// LINT_TAG CF5223C7A4BF2D479FA8C264DE9801EDE80BCDC8684D6864DF5F9DE8DA96C49A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -253,6 +253,7 @@ class DmApprovalsController extends dmProcessController {
                     this.noApprAction = () => {
                         angular.element('#warningMessYesNoDmAppr').modal('hide');
                     };
+                    angular.element('#warningMessYesNoDmAppr').modal('show');
                 } else if (data.data.message === "PROCESS_TO_NEXT_STATE") {
                     this.domain.dmData.approvals = data.data.dmApprGroup;
                     //reset domain copy
@@ -296,7 +297,7 @@ class DmApprovalsController extends dmProcessController {
             disable = true;
         }
         if (this.selectedRowData) {
-            if (this.selectedRowData.approvalStatus ) {
+            if (this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
         } else {
@@ -315,7 +316,7 @@ class DmApprovalsController extends dmProcessController {
             disable = true;
         }
         if (this.selectedRowData) {
-            if ( this.selectedRowData.approvalStatus ) {
+            if ( this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
         } else {
@@ -334,7 +335,7 @@ class DmApprovalsController extends dmProcessController {
             disable = true;
         }
         if (this.selectedRowData) {
-            if (this.selectedRowData.approvalStatus) {
+            if (this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
         } else {
@@ -399,7 +400,7 @@ class DmApprovalsController extends dmProcessController {
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
                         this.yesApprAction = () => {
                             angular.element('#warningMessYesNoDmAppr').modal('hide');
-                            this.markAsApproved(this.selectedRowData.presp);
+                            this.markAsApproved(this.userData.loginId);
                         };
                         this.noApprAction = () => {
                             angular.element('#warningMessYesNoDmAppr').modal('hide');
@@ -435,7 +436,7 @@ class DmApprovalsController extends dmProcessController {
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
                         this.yesApprAction = () => {
                             angular.element('#warningMessYesNoDmAppr').modal('hide');
-                            this.markAsReject(this.selectedRowData.presp);
+                            this.markAsReject(this.userData.loginId);
                         };
                         this.noApprAction = () => {
                             angular.element('#warningMessYesNoDmAppr').modal('hide');
@@ -631,6 +632,20 @@ class DmApprovalsController extends dmProcessController {
         editorConfig.bindingOptions = {
             "value":    'vm.descriptionText',
             "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorModelConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.descriptionTextUpdate',
+            "readOnly": 'false',
             "disabled": 'false'
         };
         return editorConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 7D67A56CD67602570683B0976B9A52B900BED88D9155857A7D880890B0300BFD
+// LINT_TAG 9673B47FA1A0844379F517ED8181D84C35962C626871BD9E2F787D9B6E4E345D
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -22,6 +22,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         this.$compile = $compile;
         this.mdManufacturingPlanApprovalService = mdManufacturingPlanApprovalService;
         this.gaApprovalsGridContainer = 'mfgPlanApprovalsGridContainer';
+        this.gaListConfigGenericName = 'mfgPlanApprovalsGridContainerName';
         this.gaApprovalsgridCanEdit = false;
         this.isAllApproved = false;
         this.isAllNotPlanItemSelected = false;
@@ -156,6 +157,17 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                         } else {
                             this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
                         }
+                        this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => {
+                            if (a.planRevision == b.planRevision) {
+                                if (a.planItem == b.planItem) {
+                                    return a.asmntOrder < b.asmntOrder;
+                                } else {
+                                    return a.planItem < b.planItem;
+                                }
+                            } else {
+                                return a.planRevision > b.planRevision;
+                            }
+                        });
                         this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
                         let dataGrid = getGridInstance(this.gaApprovalsGridContainer);
                         if (dataGrid.getCombinedFilter()) {
@@ -172,6 +184,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         gridConfig.columns = this.mdManufacturingPlanApprovalService.getApprovalsGridColumns(vari, this.$scope, this.$compile);
         gridConfig.columnAutoWidth = true;
         gridConfig.height = 300;
+        let self = this;
         gridConfig.selection = {
             "mode": 'multiple'
         };
@@ -225,11 +238,22 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             }
             e.rowElement.addClass('myRow').data('keyValue', e.key);
         };
+        gridConfig.stateStoring = initGridStateStoring(self, self.gaApprovalsGridContainer, self.gaListConfigGenericName);
         return gridConfig;
     }
 
     changeAuthority() {
         this.activate();
+    }
+
+    generateOpCodeNotInRoutingMessage(responseMessage, opCodesList) {
+        let message = this.getVariMessage(responseMessage);
+        let opCodesString = opCodesList[0];
+        for (let i = 1; i < opCodesList.length; i++) {
+            opCodesString = opCodesString.concat(', ', opCodesList[i]);
+        }
+        message = message.replace('%1%', opCodesString);
+        return this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
     }
 
     readyForApproval() {
@@ -247,8 +271,13 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                         "planRevision":          this.planRevision,
                     };
                     this.mdManufacturingPlanApprovalService.readyForApproval(params).then(data => {
+                        //console.log(data);
                         if (data.message) {
-                            this.showWarningMessage(data.message);
+                            if (data.message === "OP_CODE_NOT_ADDED_TO_ROUTING") {
+                                this.generateOpCodeNotInRoutingMessage(data.message, data.opCodesNotInRouting);
+                            } else {
+                                this.showWarningMessage(data.message);
+                            }
                             if (data.message === "ONE_OR_MORE_APPROVAL_RECORDS_ASSOCIATED_WITH_THIS_PLAN_REVISION_HAVE_NOT_BEEN_SATISFIED_PLEASE_REVIEW_THE_PLAN_APPROVAL_LIST") {
                                 this.refreshParentData();
                             }
@@ -413,7 +442,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         } else if (status == "N/A") {
             message = this.getVariMessage("MARK_NOT_APPLICABLE_WARN");
         }
-        message = message.replace("%1%", this.selectedRowDataList.map(row => row.approvedBy).join(','));
+        let uniqueResult = [];
+        uniqueResult = [ ... new Set(this.selectedRowDataList.map(row => row.approvedBy)) ].join(',');
+        message = message.replace("%1%", uniqueResult);
         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(res => {
                 if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {

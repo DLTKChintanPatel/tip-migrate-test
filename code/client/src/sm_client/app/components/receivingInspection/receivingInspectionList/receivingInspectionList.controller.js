@@ -1,4 +1,4 @@
-// LINT_TAG B725442086A0FBEAF4A44E77C4CC2342D274BEB6D00D325C4CC4718E18D896AA
+// LINT_TAG F30E90E7BD9ED1CAB0B02C4E46B5774E672C3DA7EFAA06D9B468890D856F08D0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -25,6 +25,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.receivingInspectionGridContainer = this.enums.RECEIVING_INSPECTION_LIST_GRID_CONTAINER;
         this.receivingInspectionGenericName = this.enums.RECEIVING_INSPECTION_LIST_GENERIC_NAME;
+        this.savedQuery = null;
 
         let self = this;
 
@@ -41,7 +42,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             "queryType":    'RI',
             "accessName":   '',
             "useDefault":   true,
-            "loadFunction": this.loadRIListGrid,
+            "loadFunction": this.handleQuery,
             "autoLoad":     true,
             "ctx":          this
         };
@@ -52,7 +53,13 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         });
     }
 
-    loadRIListGrid(params) {
+    refreshList() {
+        if (this.savedQuery) {
+            this.loadRIListGrid(this.savedQuery);
+        }
+    }
+
+    handleQuery (params) {
         if (!params) {
             params = {};
         }
@@ -77,6 +84,11 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         } else if ( this.domain.queryCheckBoxData.skippable === false) {
             params.skippable = "F";
         }
+        this.savedQuery = angular.copy(params);
+        this.loadRIListGrid(params);
+    }
+
+    loadRIListGrid(params) {
         let self = this;
         $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.receivingInspectionListService.queryRIList(params).then( data => {
@@ -178,6 +190,19 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         gridConfig.stateStoring = initGridStateStoring(self, self.receivingInspectionGridContainer, self.receivingInspectionGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.receivingInspectionGridContainer, self.receivingInspectionGenericName, self.gridConfigList, self.vari[0]);
+            let mr = {
+                "location": "before",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": function () {
+                        self.refreshList();
+                    },
+                },
+                "style": "padding-bottom: 6px"
+            };
+            e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {

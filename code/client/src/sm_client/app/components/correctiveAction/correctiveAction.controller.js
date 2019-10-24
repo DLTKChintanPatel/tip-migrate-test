@@ -1,4 +1,4 @@
-// LINT_TAG 2AA44F92E36D326D4E605B836C4F91AA7258EE6F192CA2EACE0675947056593
+// LINT_TAG 6594266EE1D5F7532403456A8A3270FF5905E784B343FEA593A527CFF85DA956
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -875,7 +875,7 @@ class CorrectiveActionController extends ComponentController {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#reassignModel' ).modal( 'show' );
-                    openReassignModal( this.caType, this, "CA" );
+                    openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T');
                 }, 0);
             }
         } else {
@@ -884,7 +884,7 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    reassignCa ( newWhoResp, reassignComntText ) {
+    reassignCa ( newWhoResp, reassignComntText, ccLoginId) {
         let caRecord = this.domain.getCaRecord();
         if ( !this.isNullOrEmpty( caRecord.casn ) && caRecord.casn != 0 ) {
             let params = {
@@ -893,7 +893,8 @@ class CorrectiveActionController extends ComponentController {
                 "casn":              caRecord.casn,
                 "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newCaWhoResp":      newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false
+                "isSupplier":        this.userData.restrictSupplier ? true : false,
+                "ccLoginId":         ccLoginId ? ccLoginId : ""
             };
             let self = this;
             this.dataService.reassignCa( params ).then( data =>{
@@ -2187,6 +2188,34 @@ class CorrectiveActionController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    toggleReport() {
+        let params = {
+            // "caList": pass currently selected list todo possibly need to change grid functionality to save multiselect
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getCaProcessReportSetup(params).then( data => {
+            data = data.data;
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessCa').modal('show');
+            } else {
+                this.processReport = {
+                    "reportOption":            "selectedCurCa",
+                    "printRelatedAttachments": "F",
+                    "useEmail":                "F",
+                    "headerImage":             "T",
+                };
+                this.reportTypeList = data.reportTypeList;
+                angular.element( '#processReport' ).modal( 'show' );
+            }
+        } );
+    }
+
+    downloadProcessReport() {
+        //download report endpoind
     }
 }
 

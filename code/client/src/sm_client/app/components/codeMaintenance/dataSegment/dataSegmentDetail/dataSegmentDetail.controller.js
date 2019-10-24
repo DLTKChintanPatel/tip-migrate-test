@@ -1,4 +1,4 @@
-// LINT_TAG 7653F58968F34F6E6B035E0D18A8580920E548D79E000CC0A4DE4FF5C733D760
+// LINT_TAG 3DE0497A1EABF2648C84D0A223C80E640BE1F94F4883E19223583A044C358B45
 'use strict';
 import $log from 'hlog';
 import DataSegmentController from './../dataSegment.controller';
@@ -959,6 +959,8 @@ class DataSegmentDetailController extends DataSegmentController {
                 valueChangedSuper = e.editorOptions.onValueChanged;
                 e.editorOptions.onValueChanged =  (args) => {
                     $log.info('onValueChanged', args);
+                    this.isTimeLapseRowInsertEditing = true;
+                    this.domain.saveDataDisable = false;
                     valueChangedSuper(args);
                 };
             } else if (e.parentType === "dataRow" && e.dataField === "warnPriorToFailure") {

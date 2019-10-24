@@ -1,4 +1,4 @@
-// LINT_TAG 8F02F434988B0F1386FDDE2A4A29ABD275E82A56660755B71CE171951CBFBAD3
+// LINT_TAG B2F80BA45BCA46570AA4FA0B1E1399F68C38036588C58426CE4514ECF79432C8
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import GridController, { gridDoubleClick } from '../../grid/grid.controller';
@@ -6,8 +6,8 @@ import { getGridInstance, initGridStateStoring } from '../../grid/grid.controlle
 import $log from 'hlog';
 
 class WorkInstructionStepRelationController extends WorkInstructionController {
-    constructor ( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 

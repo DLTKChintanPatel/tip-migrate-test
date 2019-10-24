@@ -1,4 +1,4 @@
-// LINT_TAG BDB78F90B050B2618A76AE981A9020D746401149BA9D0554BC8BCC5A3C59C30A
+// LINT_TAG D6B2FF28E4AB7CA0CA58C4F1A64A362A709385141C82F01688BFA90425D67EE5
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -8,8 +8,8 @@ import { openOperationFindForm } from '../../common/operationFindForm/operationF
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
 class WorkInstructionSpecificInstructionsController extends WorkInstructionController {
-    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = workinstructiondomain;
         this.scope = $scope;
         this.$timeout = $timeout;
