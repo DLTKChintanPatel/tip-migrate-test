@@ -10,7 +10,7 @@ and open the template in the editor.
   <class name="com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper" optimistic-lock="version" table="G_TASK_PLAN_TEMPLATE_UPPER">
     <composite-id>
         <key-property name="templateULSN" column="TEMPLATE_ULSN" type="long" />
-        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
     </composite-id>
     <property name="templateName" type="string">
       <column length="30" name="TEMPLATE_NAME" not-null="true">
@@ -18,7 +18,7 @@ and open the template in the editor.
       </column>
     </property>
     <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS">
+      <column length="1" name="R_STATUS" not-null="true">
         <comment>Date Revised: The date the revision was posted to the system.</comment>
       </column>
     </property>
@@ -28,7 +28,7 @@ and open the template in the editor.
       </column>
     </property>
     <property name="appliesToDM" type="string">
-      <column length="1" name="APPLIES_TO_DM">
+      <column length="1" name="APPLIES_TO_DM" not-null="true">
         <comment>Applies to DM</comment>
       </column>
     </property>

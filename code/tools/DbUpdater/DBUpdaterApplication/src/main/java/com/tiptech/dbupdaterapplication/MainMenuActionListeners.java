@@ -206,12 +206,13 @@ public class MainMenuActionListeners implements ActionListener {
 
                 NodeList idList = classNode.getElementsByTagName("id");
                 NodeList compositeIdList = classNode.getElementsByTagName("composite-id");
+                NodeList manyToOneList = classNode.getElementsByTagName("many-to-one");
                 int columnCount = 1;
 
                 if(idList.getLength() > 0) {
                     Element id = (Element) idList.item(0);
                     DatabaseColumnProperties idProperty = getPropertiesFromElement(id);
-                    if(idProperty!=null) {
+                    if(idProperty != null) {
                         columnsList.add(idProperty);
                     }
                 }
@@ -230,6 +231,14 @@ public class MainMenuActionListeners implements ActionListener {
                                 columnsList.add(keyProperty);
                             }
                         }
+                    }
+                }
+                
+                if(manyToOneList.getLength() > 0) {
+                    Element manyToOneRecord = (Element) manyToOneList.item(0);
+                    DatabaseColumnProperties manyToOneProperty = getPropertiesFromElement(manyToOneRecord);
+                    if(manyToOneProperty != null) {
+                        columnsList.add(manyToOneProperty);
                     }
                 }
 
@@ -278,7 +287,9 @@ public class MainMenuActionListeners implements ActionListener {
                             if (properties.getColmunType().toLowerCase().contains("long") ||
                                     properties.getColmunType().toLowerCase().contains("int") ||
                                     properties.getColmunType().toLowerCase().contains("decimal") ||
-                                    properties.getColmunType().toLowerCase().contains("short")
+                                    properties.getColmunType().toLowerCase().contains("short") ||
+                                    properties.getColmunType().toLowerCase().contains("byte") ||
+                                    properties.getColmunType().toLowerCase().contains("integer")
                             ){
                                 if("mssql".equalsIgnoreCase(databaseType)) {
                                     if (!sourceProperty.getColmunType().toLowerCase().contains("numeric")) {
@@ -407,6 +418,7 @@ public class MainMenuActionListeners implements ActionListener {
             String columnSize = null;
             if (dataType.toLowerCase().contains("integer") ||
                 dataType.toLowerCase().contains("int") ||
+                dataType.toLowerCase().contains("byte") ||
                 dataType.toLowerCase().contains("decimal") ||
                 dataType.toLowerCase().contains("long") ||
                 dataType.toLowerCase().contains("short") ||
@@ -435,7 +447,8 @@ public class MainMenuActionListeners implements ActionListener {
                 String dataType = columnElement.getAttribute("type");
                 String columnSize = null;
                 if (dataType.toLowerCase().contains("integer") ||
-                    dataType.toLowerCase().contains("int") ||    
+                    dataType.toLowerCase().contains("int") ||  
+                    dataType.toLowerCase().contains("byte") ||     
                     dataType.toLowerCase().contains("decimal") ||
                     dataType.toLowerCase().contains("long") ||
                     dataType.toLowerCase().contains("short") ||
@@ -445,7 +458,7 @@ public class MainMenuActionListeners implements ActionListener {
                 } else {
                     columnSize = columnElement.getAttribute("length");
                 }
-                boolean isNullable = false;
+                boolean isNullable = columnElement.getAttribute("not-null").isEmpty();
 
                 if (columnSize.isEmpty()) {
                     columnSize = "0";

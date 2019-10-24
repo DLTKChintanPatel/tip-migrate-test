@@ -111,10 +111,10 @@
       <column length="1" name="APPLIES_TO_CH_CLOSE" not-null="true"/>
     </property>
     <property name="appliesToCaDiscrepancy" type="string">
-      <column length="1" name="APPLIES_TO_CA_DISCREPANCY"/>
+      <column length="1" name="APPLIES_TO_CA_DISCREPANCY" not-null="true"/>
     </property>
     <property name="appliesToCaCause" type="string">
-      <column length="1" name="APPLIES_TO_CA_CAUSE"/>
+      <column length="1" name="APPLIES_TO_CA_CAUSE" not-null="true"/>
     </property>
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>

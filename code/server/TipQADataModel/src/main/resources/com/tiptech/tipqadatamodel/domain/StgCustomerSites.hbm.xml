@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgCustomerSites" optimistic-lock="version" table="STG_CUSTOMER_SITES">
         <comment></comment>
         <id name="customerSitesId" type="long">
-            <column name="CUSTOMER_SITES_ID" precision="10" scale="0"/>
+            <column name="CUSTOMER_SITES_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_CUSTOMER_SITES_SEQ</param>
             </generator>

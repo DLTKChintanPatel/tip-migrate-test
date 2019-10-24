@@ -4,7 +4,8 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.DmTypeExt" optimistic-lock="version" table="DM_TYPE_EXT">
         <comment></comment>
-        <id name="dmTypePk" column="DM_TYPE_PK">
+        <id name="dmTypePk" type="long">
+            <column name="DM_TYPE_PK" precision="10" scale="0"/>
             <generator class="foreign">
                 <param name="property">dmType</param>
             </generator>

@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.StgBomUpper" optimistic-lock="version" table="STG_BOM_UPPER">
     <comment></comment>
     <id name="bomUpperId" type="long">
-      <column name="BOM_UPPER_ID" precision="10" scale="0"/>
+      <column name="BOM_UPPER_ID" precision="10" scale="0" not-null="true"/>
       <generator class="native">
         <param name="sequence">STG_BOM_UPPER_SEQ</param>
       </generator>
@@ -47,13 +47,13 @@
       <column name="ERROR_MSG"/>
     </property>
     <property name="hostLastImportDate" type="timestamp">
-      <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+      <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
     </property>
     <property name="hostLastModifiedDate" type="timestamp">
       <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
     </property>
     <property name="hostMrpType" type="string">
-      <column name="HOST_MRP_TYPE" length="20"/>
+      <column name="HOST_MRP_TYPE" length="20" not-null="true"/>
     </property>
     <property name="hostOrganization" type="string">
       <column name="HOST_ORGANIZATION" length="10"/>

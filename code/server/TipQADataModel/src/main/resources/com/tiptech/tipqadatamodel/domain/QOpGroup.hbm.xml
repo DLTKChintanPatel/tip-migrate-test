@@ -42,10 +42,10 @@ Contributor(s):
 <hibernate-mapping>
     <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QOpGroup" optimistic-lock="version" table="Q_OP_GROUP">
         <id name="name" type="string">
-            <column name="NAME" length="20" />
+            <column name="NAME" length="20" not-null="true"/>
         </id>
         <property name="query" type="string">
-            <column length="999999" name="QUERY" not-null="false">
+            <column length="999999" name="QUERY">
                 <comment>This is the query that will execute to build a list of possible values</comment>
             </column>
         </property>

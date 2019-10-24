@@ -20,7 +20,7 @@
           <column name="CONTRACT" length="130"/>
         </property>
         <property name="hostProjectId" type="long">
-          <column name="HOST_PROJECT_ID" precision="10" scale="0" not-null="true"/>
+          <column name="HOST_PROJECT_ID" precision="10" scale="0"/>
         </property>
         <property name="priorityRating" type="string">
           <column name="PRIORITY_RATING" length="30"/>

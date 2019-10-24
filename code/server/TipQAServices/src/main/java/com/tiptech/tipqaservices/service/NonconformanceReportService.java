@@ -1,4 +1,4 @@
-// LINT_TAG D56EC838CCDFD400123FEF42A08CDF185A7938BC118DDBA8485254E76F1F0AB2
+// LINT_TAG DB59751E5E99AE32451B2BF0101BDA04339B9E75795F162748A1F537D9932B17
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -139,7 +140,10 @@ public class NonconformanceReportService {
         } else {
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
-            response = this.fillJasperReportFromUI(compiledReportFilePath, request);  
+            NcReportRequestDTO req = new NcReportRequestDTO();
+            PropertyHelper.copyProperties(request, req);
+            req.setNcsn(request.getNcsnList().get(0));
+            response = this.fillJasperReportFromUI(compiledReportFilePath, req);  
         }
         return response;
     }
@@ -528,8 +532,9 @@ public class NonconformanceReportService {
             letter.setRevision(formatObjectToString(ncLine.getRevision()));
             letter.setCanumber(formatObjectToString(ncLine.getCanumber()));
             letter.setDefectLocation(formatObjectToString(ncLine.getDefectLocation()));
-            letter.setParentDocumentModule(""); // TODO: need to fill with correct datasource
-            letter.setParentDocumentSN(""); // TODO: need to fill with correct datasource
+            // After speaking with Jim modlink is not correct for these fields - RJS 
+//            letter.setParentDocumentModule(ncLine.getModLinkFrom()); 
+//            letter.setParentDocumentSN(ncLine.getModLinkSn().toString()); 
             
             if(printSubAssy) {
                 SubassyComponentPartInfoDTO subAssyInfo = new SubassyComponentPartInfoDTO();
