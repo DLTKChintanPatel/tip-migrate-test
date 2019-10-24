@@ -1,4 +1,4 @@
-// LINT_TAG DAE0D57209357C77D05FBBD88944F18539FDDE4AEC226C8442A2BF41C81209C8
+// LINT_TAG 404DA21837D650E575020D525C15DB4EA0DCDFC496464FEBF9B57CB6CFC9F73C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,6 @@ import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveRequestDTO;
@@ -55,6 +54,7 @@ import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -125,7 +125,7 @@ public class CorrectiveActionReportService {
     private CaTypeDAO caTypeDAO;
    
     
-    public ReportResponseDTO generateCorrectiveActionReport(CaBaseDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateCorrectiveActionReport(CaReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
@@ -133,7 +133,7 @@ public class CorrectiveActionReportService {
         return response;
     }
 
-    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, CaBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, CaReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.properties";
