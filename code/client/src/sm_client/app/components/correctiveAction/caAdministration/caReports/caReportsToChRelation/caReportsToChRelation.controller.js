@@ -36,7 +36,7 @@ class CaReportsToChRelationController extends caReportsController {
         this.record = {
             "caNumber":     "",
             "caLocation":   "",
-            "showSqlQuery": "F"
+            "showSqlQuery": false
         };
         this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
     }
