@@ -1,4 +1,4 @@
-// LINT_TAG F3F4B7EE7D3741C05FE1738CB444EC42DBD990BDFBBD9CE5C683620659C50271
+// LINT_TAG CF814ABA16C7906E150974DA1BC76C45596C5346ED9C2E6FCBE4A9F816C8CC36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,13 +117,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                 "WHERE AM_RECORD.AMSN = AM_RESULT.AMSN\n" +
                 "AND AM_RECORD.BUSINESS_UNIT = AM_RESULT.BUSINESS_UNIT AND AM_RESULT.CA_NUMBER = CORRECT.CANUMBER \n" +
                 "AND AM_RESULT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n" +
-                "AND (CORRECT.BUSINESS_UNIT = 'PRD') AND (CORRECT.CA_TYPE IN('DU','MI','SC','IC'))");
+                "AND (CORRECT.BUSINESS_UNIT = :businessUnit) ");
         if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){           
             sb.append(" AND (CORRECT.CANUMBER = :caNumber) \n");
         }
         
-         sb.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit )\n");
-         
         if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()){           
             sb.append(" AND (CORRECT.CA_LOCATION = :caLocation) \n");
         }
@@ -161,10 +159,10 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         for ( Object item[] : queryData ) {
             CaToAmRelationDTO dto = new CaToAmRelationDTO();
-            dto.setCasn(((long) item[0]));
+            dto.setCasn(((Number) item[0]).longValue());
             dto.setCaNumber((String) item[1]);
             dto.setBusinessUnit((String) item[2]);
-            dto.setAmsn((long)item[3]);
+            dto.setAmsn(((Number)item[3]).longValue());
             dto.setScheduleDate((Date)item[4]);
             dto.setAuditStatus((String)item[5]);
             dto.setAssignTo((String)item[6]);
