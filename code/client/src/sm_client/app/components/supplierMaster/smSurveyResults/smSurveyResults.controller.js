@@ -95,34 +95,44 @@ class SmSurveyResultsController extends SupplierMasterController {
         var curSup = this.domain.getCurrentSupplierNumber();
         var curBU = this.domain.getSupplierBusinessUnit();
         $log.info(curSup + ":" + curBU + ":" + curSite);
-        if (this.domain.smRecords.smResults && curSite) {
+        if (this.domain.smRecords.smResults) {
             $log.info("supplier:" + this.domain.smRecords.smResults.supplier);
             let vendorSurveyRequestDTO = {
                 "businessUnit":   curBU,
                 "siteCode":       curSite,
-                "supplierNumber": curSup
+                "supplierNumber": curSup,
+                "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
             };
             this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
                 .then(data => {
                     $log.info("loadSurveyResults: " + data);
-                    this.smRecord = data.data;
-                    this.smRecord.isSmUpdating = "T";
-                    this.smRecord.isSmCreating = "F";
-                    this.smRecord.isCommentsRevised = "F";
-                    this.smRecord.isAttachmentRevised = "F";
-                    this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
-                    this.loadMemoText();
-                    this.formatDateForScreen();
-                    if (data.data.supplier == null) {
-                        this.smRecord.isSmUpdating = "F";
-                        this.smRecord.isSmCreating = "T";
-                        this.emptySiteInfo();
+                    if (data.data.message) {
+                        if (data.data.message.indexOf("exception") >= 0) {
+                            this.warningMessage = data.data.message;
+                        } else {
+                            this.warningMessage = this.vari[0][data.data.message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.smRecord = data.data;
+                        this.smRecord.isSmUpdating = "T";
+                        this.smRecord.isSmCreating = "F";
+                        this.smRecord.isCommentsRevised = "F";
+                        this.smRecord.isAttachmentRevised = "F";
+                        this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
+                        this.loadMemoText();
+                        this.formatDateForScreen();
+                        if (data.data.supplier == null) {
+                            this.smRecord.isSmUpdating = "F";
+                            this.smRecord.isSmCreating = "T";
+                            this.emptySiteInfo();
+                        }
+                        if (this.isSmViewOnly) {
+                            this.setScreenViewOnly();
+                        }
+                        this.updateViews();
                     }
-                    if (this.isSmViewOnly) {
-                        this.setScreenViewOnly();
-                    }
-                    this.updateViews();
-                });
+            });
         } else {
             this.smRecord.isSmUpdating = "F";
             this.smRecord.isSmCreating = "T";

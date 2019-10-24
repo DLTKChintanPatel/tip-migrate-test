@@ -1,4 +1,4 @@
-// LINT_TAG D4CFDC248056FF0E62D4CB780E885B930A932E13B86B8B6A26E34DCDAB3F8F80
+// LINT_TAG 11B987F7E6048E1F2B209C52333D9AA140BF635494C7D90A1AE587383E2B15C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3402,7 +3402,7 @@ class DataService {
         return this.doPut('sm/deletePartStatus', params);
     }
 
-    saveQualitativeAnanlysisData(params) {
+    saveQualitativeAnalysisData(params) {
         return this.doPut('sm/updateSrQICRanks', params);
     }
 
@@ -3445,8 +3445,8 @@ class DataService {
         return this.doPut('sm/getCommCodeList', params);
     }
 
-    getQualitativeAnanlysisData(params) {
-        return this.doPut('sm/getQualitativeAnanlysisData', params);
+    getQualitativeAnalysisData(params) {
+        return this.doPut('sm/getQualitativeAnalysisData', params);
     }
 
     getDmDocumentList(params) {
