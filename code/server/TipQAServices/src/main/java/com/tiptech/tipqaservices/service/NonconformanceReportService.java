@@ -1,4 +1,4 @@
-// LINT_TAG 8AB45176204B56E819790BA1B4A4BC3A4D831B9E63447E328332A61ABB241FF3
+// LINT_TAG 7F0A394703927C636B1635293871C9867FF4266AF6B1BCB062F2B3BA9A6BEB5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,8 +21,8 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
-import com.tiptech.tipqadatamodel.domain.NcToChRelation;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
@@ -396,20 +396,22 @@ public class NonconformanceReportService {
     }
     
     public ReportResponseDTO fillNcToChRelationReport(String compiledReportFilePath, NCToCHRelationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
-        //NC Daily Activity Data      
-        ArrayList<NcToChRelation> ncToChRelation = new ArrayList<>();
-        ncToChRelation.addAll(nonconformanceDAO.ncToChRelationList(request));
-        JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(ncToChRelation);
-         
+        List<NcToChRelationDTO> ncToChRelationDto = nonconformanceDAO.ncToChRelationList(request);
+        
+        JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(ncToChRelationDto);
+        String sqlString = nonconformanceDAO.getNcToChRelationListSql(request);
         Map parameters = new HashMap();
         parameters.put("reportHeader", "NC to CH Relation");
-               
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", sqlString);
+        }
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
-        
+//        reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
+        reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");  //For Excel
+
         return response;
     }
 

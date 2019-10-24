@@ -1,23 +1,16 @@
-// LINT_TAG CCED94E83E73054817C91BC2A1FD77473062598190A314A115DF209CF7C76133
+// LINT_TAG 1698E2E5B885583D98730ADC140ED9586C9D81634EE180F51F6D1F1BCAC65D98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package com.tiptech.tipqadatamodel.domain;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+package com.tiptech.tipqadatamodel.dto;
+
 import java.math.BigDecimal;
 import java.util.Date;
 
-/**
- *
- * @author sanjatul
- */
-public class NcToChRelation extends DomainBase{
+public class NcToChRelationDTO {
     private long ncsn;
     private String ncnumber;
     private String ncType;
@@ -25,8 +18,6 @@ public class NcToChRelation extends DomainBase{
     private String chStatus;
     private String businessUnit;
     private String chWhoResp;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date chDateCreat;
     private BigDecimal ncQtyNc;
     private long chsn;
@@ -119,5 +110,6 @@ public class NcToChRelation extends DomainBase{
     public void setSqlQuery(String sqlQuery) {
         this.sqlQuery = sqlQuery;
     }
+    
     
 }

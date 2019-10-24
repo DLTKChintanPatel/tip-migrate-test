@@ -1,4 +1,4 @@
-// LINT_TAG 2082D60AAE4D48CF641BE77E370B323F1154B778C2E93E20AA5AEDDF8284818F
+// LINT_TAG 49C1513EAB1A2031526F709579A65448E26A8F97BE83CF452532AA558F209B1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1477,14 +1477,14 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/ncToChRelation", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> downloadNcToChRelationReport(@ModelAttribute NCToCHRelationRequestDTO req) {
+    public ResponseEntity<byte[]> downloadNcToChRelationReport(@RequestBody NCToCHRelationRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
                 ReportResponseDTO attachment = nonconformanceReportService.generateNcToChRelationReport(req);
                 byte[] contents = attachment.getAttachment();
 
                 HttpHeaders headers = new HttpHeaders();
-                headers.setContentType(MediaType.APPLICATION_PDF);
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
                 String filename = attachment.getFilename();
                 ContentDisposition contentDisposition = ContentDisposition.builder("inline")
                 .filename(filename)

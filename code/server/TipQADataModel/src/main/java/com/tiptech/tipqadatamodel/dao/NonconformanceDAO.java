@@ -1,4 +1,4 @@
-// LINT_TAG AEE319593B5BFE4C2B8EB8017BC74ACCAC66E09CC2C1BAAC388E00151213AB84
+// LINT_TAG BE29B6D4F4046F310FFCD536677C1D20B9426D02AFCAD2791FEBD8D9178988AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -33,7 +33,6 @@ import com.tiptech.tipqadatamodel.domain.NcSerialCreate;
 import com.tiptech.tipqadatamodel.domain.NcSerialDisp;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
-import com.tiptech.tipqadatamodel.domain.NcToChRelation;
 import com.tiptech.tipqadatamodel.domain.NcTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
@@ -68,6 +67,7 @@ import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -3709,15 +3709,21 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
-    public List<NcToChRelation> ncToChRelationList(NCToCHRelationRequestDTO req){
-        List<NcToChRelation> response = new ArrayList<>();
-        Session session = sessionFactory.getCurrentSession();
+    public String getNcToChRelationListSql(NCToCHRelationRequestDTO req) {
         StringBuilder sb = new StringBuilder( 2048 );
-
-        sb.append(" SELECT NONCONFORM.NCSN, NONCONFORM.NCNUMBER, NONCONFORM.NC_TYPE, CH_IDENTIFICATION.CHNUMBER, CH_IDENTIFICATION.CH_STATUS, NONCONFORM.BUSINESS_UNIT, CH_IDENTIFICATION.CH_WHO_RESP, CH_IDENTIFICATION.CH_DATE_CREAT, NONCONFORM.NC_QTY_NC, CH_EVALUATION.CHSN \n"
+        
+        sb.append(" SELECT NONCONFORM.NCSN, "
+                + "NONCONFORM.NCNUMBER, "
+                + "NONCONFORM.NC_TYPE, "
+                + "CH_IDENTIFICATION.CHNUMBER, "
+                + "CH_IDENTIFICATION.CH_STATUS, "
+                + "NONCONFORM.BUSINESS_UNIT, "
+                + "CH_IDENTIFICATION.CH_WHO_RESP, "
+                + "CH_IDENTIFICATION.CH_DATE_CREAT, "
+                + "NONCONFORM.NC_QTY_NC, "
+                + "CH_EVALUATION.CHSN \n"
                 + " FROM NONCONFORM,CH_IDENTIFICATION,CH_EVALUATION \n"
                 + " WHERE NONCONFORM.NCSN = CH_EVALUATION.NCSN AND NONCONFORM.BUSINESS_UNIT = CH_EVALUATION.BUSINESS_UNIT AND CH_IDENTIFICATION.CHSN = CH_EVALUATION.CHSN AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_EVALUATION.BUSINESS_UNIT \n");
-
         
         if(req.getNcNumber() != null && !req.getNcNumber().isEmpty()){           
             sb.append(" AND (NONCONFORM.NCNUMBER = :ncNumber) \n");
@@ -3730,8 +3736,17 @@ public class NonconformanceDAO extends BaseDAO {
         }
         
         sb.append(" ORDER BY NONCONFORM.NCSN ASC \n");
-                
-        NativeQuery query = session.createNativeQuery( sb.toString() );
+        
+        return sb.toString();
+    }
+    
+    public List<NcToChRelationDTO> ncToChRelationList(NCToCHRelationRequestDTO req){
+        List<NcToChRelationDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        
+        String sql = getNcToChRelationListSql(req);
+        
+        NativeQuery query = session.createNativeQuery( sql );
         query.setParameter("businessUnit", req.getBusinessUnit());
         
         if(req.getNcNumber() != null && !req.getNcNumber().isEmpty()){           
@@ -3742,8 +3757,22 @@ public class NonconformanceDAO extends BaseDAO {
             query.setParameter("ncLocation", req.getNcLocation());
         }
         
-        response = query.list();
-
+        List<Object[]> queryData = query.list();
+        
+        for ( Object item[] : queryData ) {
+            NcToChRelationDTO dto = new NcToChRelationDTO();
+            dto.setNcsn(((Number) item[0]).longValue());
+            dto.setNcnumber((String) item[1]);
+            dto.setNcType((String) item[2]);
+            dto.setChnumber((String) item[3]);
+            dto.setChStatus((String) item[4]);
+            dto.setBusinessUnit((String) item[5]);
+            dto.setChWhoResp((String) item[6]);
+            dto.setChDateCreat((Date) item[7]);
+            dto.setNcQtyNc((BigDecimal) item[8]);
+            dto.setChsn(((Number) item[9]).longValue());
+            response.add(dto);
+        }
         return response;
     }
     
