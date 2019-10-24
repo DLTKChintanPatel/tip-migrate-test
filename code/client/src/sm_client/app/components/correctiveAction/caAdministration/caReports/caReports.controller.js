@@ -1,4 +1,4 @@
-// LINT_TAG AC20DC0EB5611A1698FF140CD512811FC71857DB3C4CD2153560D1BEA942F1F4
+// LINT_TAG 4B3381B0FA6B4775A30728A4BEC9D177EF0E8D07F4977491868309CCF290225E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -39,8 +39,6 @@ class CaReportsController extends ComponentController {
     }
 
     downloadReport() {
-        // override the function
-        $log.info("careports tip:download file");
         if (this.domain.downloadReportScope) {
             this.domain.downloadReportScope.downloadReport();
         }

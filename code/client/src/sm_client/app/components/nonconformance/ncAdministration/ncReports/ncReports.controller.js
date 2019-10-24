@@ -1,4 +1,4 @@
-// LINT_TAG CF3369F5284D883DACA515604174656959B0AC5C793A4A60CBC7BF415708DDC9
+// LINT_TAG F5D0A8E8B32D0B9492A2BE3102695482BA45FF09396642A95562EE7ADB933AE
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -39,8 +39,6 @@ class NcReportsController extends ComponentController {
     }
 
     downloadReport() {
-        // override the function
-        $log.info("ncreports tip:download file");
         if (this.domain.downloadReportScope) {
             this.domain.downloadReportScope.downloadReport();
         }
