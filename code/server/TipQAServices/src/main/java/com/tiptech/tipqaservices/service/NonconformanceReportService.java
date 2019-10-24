@@ -1,4 +1,4 @@
-// LINT_TAG 7F0A394703927C636B1635293871C9867FF4266AF6B1BCB062F2B3BA9A6BEB5C
+// LINT_TAG B66002CCB28914A2D38FE20FC6A3A6AA201CCCD95CB61A716C363A0936912ADE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -409,8 +409,8 @@ public class NonconformanceReportService {
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-//        reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
-        reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");  //For Excel
+        reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
+//        reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");  //For Excel
 
         return response;
     }
