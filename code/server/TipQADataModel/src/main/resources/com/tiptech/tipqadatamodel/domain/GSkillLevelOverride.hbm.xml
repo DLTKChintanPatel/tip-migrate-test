@@ -36,7 +36,7 @@
             </column>
         </property>
         <property name="modLinkRev" type="long">
-            <column name="MOD_LINK_REV" precision="10" scale="0" not-null="false">
+            <column name="MOD_LINK_REV" precision="10" scale="0">
               <comment>Mod Link Rev</comment>
             </column>
         </property>

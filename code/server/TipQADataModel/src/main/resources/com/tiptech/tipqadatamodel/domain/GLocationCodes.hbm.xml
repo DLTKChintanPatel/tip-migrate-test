@@ -112,17 +112,17 @@
       </column>
     </property>
     <property name="primaryLocationContact" type="string">
-      <column length="1" name="PRIMARY_LOCATION_CONTACT" not-null="true">
+      <column length="8" name="PRIMARY_LOCATION_CONTACT">
         <comment>primary contact : the id of primary contact</comment>
       </column>
     </property>
     <property name="secondaryLocationContact" type="string">
-      <column length="1" name="SECONDARY_LOCATION_CONTACT" not-null="true">
+      <column length="8" name="SECONDARY_LOCATION_CONTACT">
         <comment>secondary contact : the id of secondary contact</comment>
       </column>
     </property>
     <property name="alternateLocationContact" type="string">
-      <column length="1" name="ALTERNATE_LOCATION_CONTACT" not-null="true">
+      <column length="8" name="ALTERNATE_LOCATION_CONTACT">
         <comment>alternate contact : the id of alternate contact</comment>
       </column>
     </property>

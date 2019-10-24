@@ -1,4 +1,4 @@
-// LINT_TAG 2A2B6336FD87B13AD991243784223361756FB11EDD4962B842E335DB5BD8B54A
+// LINT_TAG 7B8DAFE1742046378F5480B93269A74880099348AEFD31CD9FC9545F8481A7DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -1304,12 +1305,12 @@ public class CaTypeDAO {
         
     public Long getDistinctReportRelation(List<String> caTypes, List<String> businessUnitList) {       
         StringBuilder sb = new StringBuilder(2048);
-        sb.append("SELECT COUNT(DISTINCT CA_TYPE) FROM CA_TYPE_RPT_TYPE_REL WHERE CA_TYPE IN (:caTypes); \n");
+        sb.append("SELECT COUNT(DISTINCT CA_TYPE) as count FROM CA_TYPE_RPT_TYPE_REL WHERE CA_TYPE IN (:caTypes) AND BUSINESS_UNIT IN (:businessUnitList)");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("caTypes", caTypes);
-        query.executeUpdate();
-        return (Long)query.uniqueResult();
+        query.setParameterList("businessUnitList", businessUnitList);
+        return ((BigDecimal)query.uniqueResult()).longValue();
     }
     
     public List<CaTypeRptTypeRel> getCaType(List<String> businessUnitList, List<String> caTypes ){

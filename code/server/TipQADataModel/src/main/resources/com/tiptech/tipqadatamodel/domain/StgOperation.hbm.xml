@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgOperation" optimistic-lock="version" table="STG_OPERATION">
         <comment></comment>
         <id name="operationId" type="long">
-            <column name="OPERATION_ID" precision="10" scale="0"/>
+            <column name="OPERATION_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_OPERATION_SEQ</param>
             </generator>
@@ -21,7 +21,7 @@
         </property>
         
         <property name="organizationId" type="string">
-            <column name="ORGANIZATION_ID" length="10" not-null="true"/>
+            <column name="ORGANIZATION_ID" length="10"/>
         </property>
         <property name="operationCode" type="string">
             <column name="OPERATION_CODE" length="4" not-null="true"/>

@@ -14,10 +14,10 @@
             <column name="G_MANUFACTURING_PLAN_PK" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="planNumber" type="long">
-            <column length="10" scale="0" name="PLAN_NUMBER" not-null="true"/>
+            <column precision="10" scale="0" name="PLAN_NUMBER" not-null="true"/>
         </property>
         <property name="planRevision" type="long">
-            <column length="10" scale="0" name="PLAN_REVISION" not-null="true"/>
+            <column precision="10" scale="0" name="PLAN_REVISION" not-null="true"/>
         </property>
         <property name="partNumber" type="string">
             <column length="50" name="PART_NUMBER" not-null="true"/>
@@ -29,22 +29,22 @@
             <column length="1" name="PRIOR_PLAN_ON_HOLD" not-null="true"/>
         </property>
         <property name="auditRevision" type="long">
-            <column length="10" scale="0" name="AUDIT_REVISION" not-null="true"/>
+            <column precision="10" scale="0" name="AUDIT_REVISION" not-null="true"/>
         </property>
         <property name="rStatus" type="string">
             <column length="1" name="R_STATUS" not-null="true"/>
         </property>
         <property name="changeCommentsMtsn" type="long">
-            <column length="10" scale="0" name="CHANGE_COMMENTS_MTSN"/>
+            <column precision="10" scale="0" name="CHANGE_COMMENTS_MTSN"/>
         </property>
         <property name="changeCommentsAttachmentGrp" type="long">
-            <column length="10" scale="0" name="CHANGE_COMMENTS_ATTACHMENT_GRP"/>
+            <column precision="10" scale="0" name="CHANGE_COMMENTS_ATTACHMENT_GRP" not-null="true"/>
         </property>
         <property name="planCommentsMtsn" type="long">
-            <column length="10" scale="0" name="PLAN_COMMENTS_MTSN"/>
+            <column precision="10" scale="0" name="PLAN_COMMENTS_MTSN"/>
         </property>
         <property name="planCommentsAttachmentGrp" type="long">
-            <column length="10" scale="0" name="PLAN_COMMENTS_ATTACHMENT_GRP"/>
+            <column precision="10" scale="0" name="PLAN_COMMENTS_ATTACHMENT_GRP" not-null="true"/>
         </property>
         <property name="businessUnit" type="string">
             <column length="3" name="BUSINESS_UNIT" not-null="true"/>
@@ -56,7 +56,7 @@
             <column name="PLANNING_APPROVAL_TYPE" length="50" not-null="true"/>
         </property>
         <property name="planningType" type="string">
-            <column length="20" name="PLANNING_TYPE" not-null="true"/>
+            <column length="20" name="PLANNING_TYPE"/>
         </property>
         <property name="dateModified" type="timestamp">
             <column length="7" name="DATE_MODIFIED"/>

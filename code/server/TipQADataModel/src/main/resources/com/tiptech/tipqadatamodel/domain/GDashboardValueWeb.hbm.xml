@@ -13,7 +13,7 @@
       <column name="ITEM_ID" not-null="true" precision="10" scale="0"/>
     </property>
     <property name="drilldownValue" type="clob">
-      <column  name="DRILLDOWN_VALUE" not-null="false"/>
+      <column  name="DRILLDOWN_VALUE"/>
     </property>
     <property name="snapshotDatetime" type="timestamp">
       <column length="7" name="SNAPSHOT_DATETIME" not-null="true"/>

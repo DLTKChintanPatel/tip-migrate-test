@@ -42,7 +42,7 @@ Contributor(s):
 <hibernate-mapping>
   <class dynamic-insert="false" dynamic-update="false" mutable="false" name="com.tiptech.tipqadatamodel.domain.QOperation" optimistic-lock="version" table="Q_OPERATION">
     <id name="id" type="string">
-      <column name="ID" length="30" />
+      <column name="ID" length="30" not-null="true"/>
     </id>
     <property name="displayKey" type="string">
       <column length="50" name="DISPLAY_KEY" not-null="true">
@@ -60,7 +60,7 @@ Contributor(s):
       </column>
     </property>
     <property name="valueType" type="string">
-      <column length="20" name="VALUE_TYPE" not-null="false">
+      <column length="20" name="VALUE_TYPE">
         <comment>what type of value can be entered for this op?</comment>
       </column>
     </property>
