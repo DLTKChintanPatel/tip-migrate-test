@@ -1,16 +1,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToCaRelReport" language="groovy" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="986df25b-e37a-409b-8b7a-156832c78897">
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToCaRelReport" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="986df25b-e37a-409b-8b7a-156832c78897">
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
-	<parameter name="SUBREPORT_DIR" class="java.lang.String" isForPrompting="false">
-		<defaultValueExpression><![CDATA["D:\\Project\\TipTech\\Repository\\server\\TipQABase\\TipQAWeb\\src\\main\\webapp\\WEB-INF\\reports\\ncToCaRelation\\"]]></defaultValueExpression>
-	</parameter>
 	<parameter name="title" class="java.lang.String"/>
 	<field name="query" class="java.lang.String"/>
-	<field name="showQuery" class="java.lang.String"/>
+	<field name="showQuery" class="java.lang.Boolean"/>
+	<field name="ncToCaRelationList" class="java.util.ArrayList"/>
 	<title>
-		<band height="79" splitType="Stretch">
+		<band height="63" splitType="Stretch">
 			<line>
 				<reportElement x="0" y="54" width="555" height="1" uuid="4c290ccf-4af3-46f5-b79c-f2259820ebcb"/>
 				<graphicElement>
@@ -30,14 +29,14 @@
 		</band>
 	</title>
 	<detail>
-		<band height="250" splitType="Stretch">
+		<band height="177" splitType="Stretch">
 			<rectangle>
-				<reportElement x="91" y="112" width="364" height="121" uuid="cfb71fb8-e67d-4396-a35e-d9b2a634ff4e">
+				<reportElement positionType="Float" x="0" y="77" width="555" height="100" uuid="cfb71fb8-e67d-4396-a35e-d9b2a634ff4e">
 					<printWhenExpression><![CDATA[new Boolean($F{showQuery} == true)]]></printWhenExpression>
 				</reportElement>
 			</rectangle>
 			<staticText>
-				<reportElement x="96" y="112" width="100" height="20" uuid="7d30fdc6-678c-4a0e-a853-0a2f898cc1ea">
+				<reportElement positionType="Float" x="0" y="77" width="80" height="20" uuid="7d30fdc6-678c-4a0e-a853-0a2f898cc1ea">
 					<printWhenExpression><![CDATA[new Boolean($F{showQuery} == true)]]></printWhenExpression>
 				</reportElement>
 				<textElement>
@@ -46,15 +45,15 @@
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="140" y="112" width="100" height="20" uuid="23f834b4-8485-4417-b328-b2d9bc2dc21a">
+				<reportElement positionType="Float" x="0" y="97" width="555" height="80" uuid="23f834b4-8485-4417-b328-b2d9bc2dc21a">
 					<printWhenExpression><![CDATA[new Boolean($F{showQuery} == true)]]></printWhenExpression>
 				</reportElement>
 				<textFieldExpression><![CDATA[$F{query}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement x="11" y="24" width="531" height="67" uuid="d8c47473-ed29-4a11-88f8-b07e5adde699"/>
-				<connectionExpression><![CDATA[$P{REPORT_CONNECTION}]]></connectionExpression>
-				<subreportExpression><![CDATA[$P{SUBREPORT_DIR} + "ncToCaRelReportsubreport.jasper"]]></subreportExpression>
+				<reportElement positionType="Float" x="0" y="0" width="555" height="67" uuid="d8c47473-ed29-4a11-88f8-b07e5adde699"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncToCaRelationList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncToCaRelReportsubreport.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
 	</detail>
