@@ -1,4 +1,4 @@
-// LINT_TAG B69A0FE5635EB6731DA20364DCED34C0C600B3F08F08915BB357843614B00427
+// LINT_TAG FA3BDB2ECD7B7FE1567F53A2328E80A28BA7AA07FB61B76D638C238282BEF193
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CAToAMRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
@@ -40,6 +41,7 @@ import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
+import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
@@ -1066,6 +1068,39 @@ public class CorrectiveActionReportService {
         } else {
             reportService.exportToExcel(jasperPrint, response, "CA to NC Relation.pdf");
         }
+        return response;
+    }
+
+    public ReportResponseDTO fillCaToAmRelationReport(String compiledReportFilePath, CAToAMRelationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        List<CaToAmRelationDTO> caToAmRelationDto = correctiveActionDAO.caToAmRelationList(request);
+        
+        JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(caToAmRelationDto);
+        String sqlString = correctiveActionDAO.getCaToAmRelationListSql(request);
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "CA to AM Relation");
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", sqlString);
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        
+        if(request.isIsReportTypePDF()){
+            reportService.exportToPdf(jasperPrint, response, "CA to AM Relation.pdf");
+        }else{
+            reportService.exportToExcel(jasperPrint, response, "CA to AM Relation.pdf");
+        }
+//        reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");  //For Excel
+
+        return response;
+    }
+
+    public ReportResponseDTO generateCaToAmRelationReport(CAToAMRelationRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caToAm" + File.separator + "caToAm.jasper";
+        response = this.fillCaToAmRelationReport(compiledReportFilePath, request);
         return response;
     }
 }

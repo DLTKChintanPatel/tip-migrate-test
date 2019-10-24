@@ -1,4 +1,4 @@
-// LINT_TAG 1DE728A4A461059490DBEAE3D72FDFB7B5F0683B7FA649A640C0F6ECFB739663
+// LINT_TAG 6BBFB8B110B48228D99DD762E964DDBB7DF8AEB5B8AC06BC79FC0E9EF55AD563
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,7 @@ import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BetterQueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
+import com.tiptech.tipqadatamodel.dto.CAToAMRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
@@ -44,20 +45,21 @@ import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaStatusDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
+import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
+import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
-import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
-import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
-import com.tiptech.tipqadatamodel.dto.CustomDataDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -106,7 +108,70 @@ public class CorrectiveActionDAO extends BaseDAO {
     
 //    @Autowired
 //    private UtilDAO utilDAO;
-
+    
+    public String getCaToAmRelationListSql(CAToAMRelationRequestDTO req) {
+        StringBuilder sb = new StringBuilder( 2048 );
+        
+        sb.append("select CORRECT.CASN,CORRECT.CANUMBER,CORRECT.BUSINESS_UNIT,AM_RECORD.AMSN,AM_RECORD.SCHEDULED_DATE,AM_RECORD.AUDIT_STATUS,AM_RECORD.ASSIGNED_TO "
+                + "FROM CORRECT,AM_RECORD,AM_RESULT \n" +
+                "WHERE AM_RECORD.AMSN = AM_RESULT.AMSN\n" +
+                "AND AM_RECORD.BUSINESS_UNIT = AM_RESULT.BUSINESS_UNIT AND AM_RESULT.CA_NUMBER = CORRECT.CANUMBER \n" +
+                "AND AM_RESULT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n" +
+                "AND (CORRECT.BUSINESS_UNIT = 'PRD') AND (CORRECT.CA_TYPE IN('DU','MI','SC','IC'))");
+        if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){           
+            sb.append(" AND (CORRECT.CANUMBER = :caNumber) \n");
+        }
+        
+         sb.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit )\n");
+         
+        if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()){           
+            sb.append(" AND (CORRECT.CA_LOCATION = :caLocation) \n");
+        }
+        
+        if(req.getCaPartNumber() != null && !req.getCaPartNumber().isEmpty()){           
+            sb.append(" AND (CORRECT.CA_PN = :caPartNumber) \n");
+        }
+        sb.append(" ORDER BY CORRECT.CASN ASC \n");
+        
+        return sb.toString();
+    }
+    
+    public List<CaToAmRelationDTO> caToAmRelationList(CAToAMRelationRequestDTO req){
+        List<CaToAmRelationDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        
+        String sql = getCaToAmRelationListSql(req);
+        
+        NativeQuery query = session.createNativeQuery( sql );
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        
+        if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){           
+            query.setParameter("caNumber", req.getCaNumber());
+        }
+        
+        if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()){           
+            query.setParameter("caLocation", req.getCaLocation());
+        }
+        
+        if(req.getCaPartNumber() != null && !req.getCaPartNumber().isEmpty()){           
+            query.setParameter("caPartNumber", req.getCaPartNumber());
+        }
+        
+        List<Object[]> queryData = query.list();
+        
+        for ( Object item[] : queryData ) {
+            CaToAmRelationDTO dto = new CaToAmRelationDTO();
+            dto.setCasn(((long) item[0]));
+            dto.setCaNumber((String) item[1]);
+            dto.setBusinessUnit((String) item[2]);
+            dto.setAmsn((long)item[3]);
+            dto.setScheduleDate((Date)item[4]);
+            dto.setAuditStatus((String)item[5]);
+            dto.setAssignTo((String)item[6]);
+            response.add(dto);
+        }
+        return response;
+    } 
     public List<Correct> getPortalCorrectiveActions(PortalRequestDTO aRequest, List<String> allowedTypes) {
         try {
             StringBuilder sql = new StringBuilder(2048);
