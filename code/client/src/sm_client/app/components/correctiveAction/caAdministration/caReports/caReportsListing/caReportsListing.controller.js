@@ -1,4 +1,4 @@
-// LINT_TAG 6260E043FAB1DD25164A3B4A0942EF18CE44F63D8FD9BD5EEBD86DEFF759A8D7
+// LINT_TAG 4FCC0D62CEA48D41527D0AB30B48A1E6378A917ECEFF7BDB6ADB10D20CF04F5E
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -71,7 +71,8 @@ class caReportsListingController extends caReportsController {
             form.submit();
             document.body.removeChild( form );
         }
-        return;
+        this.domain.downloadReportScope = undefined;
+        angular.element('#downloadCommentsModel').modal('hide');
     }
 
     constructDownloadForm () {
@@ -181,7 +182,7 @@ class caReportsListingController extends caReportsController {
             "caTypes":              types,
             "caDateCreatFrom":      this.record.dateCreatedFrom,
             "caDateCreatTo":        this.record.dateCreatedTo,
-            "caNumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
+            "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
             "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
             "caLocation":           this.record.caLocation != undefined ? this.record.caLocation : "",
@@ -200,7 +201,7 @@ class caReportsListingController extends caReportsController {
             "includeInactive":      this.record.includeInactive,
             "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
             "businessUnit":         this.userData.businessUnit,
-            "exportType":           this.reportType.value
+            "exportType":           this.domain.reportType.value
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
@@ -220,8 +221,8 @@ class caReportsListingController extends caReportsController {
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
-        this.record.showSqlQueryOnReport = "F";
-        this.record.includeInactive = "F";
+        this.record.showSqlQueryOnReport = false;
+        this.record.includeInactive = false;
         this.record.caStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
@@ -231,6 +232,7 @@ class caReportsListingController extends caReportsController {
             { "value": 'CLS', "text": '{{vm.vari[0].CLS_MULTI_SELECT}}' },
             { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
         ];
+        this.domain.reportType = { "value": 'PDF', "text": '{{vm.vari[0].PDF_FILE}}' };
     }
 
     allOpenCaStatus() {
