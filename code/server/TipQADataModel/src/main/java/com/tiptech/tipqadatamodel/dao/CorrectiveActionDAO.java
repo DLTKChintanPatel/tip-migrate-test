@@ -1,4 +1,4 @@
-// LINT_TAG F1125469E8E76D5F0439A9FAA93A6A6F0CAE7C11852FEA48965191CB9BF6CF83
+// LINT_TAG C0801616552847EF9A8E850F38AA4C18F2C38A86CCDF1B1B25BDAA87510D455A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3321,5 +3321,12 @@ public class CorrectiveActionDAO extends BaseDAO {
             response.add(dto);
         }
         return  response;
+    }
+    
+    public List<Correct> getCorrectiveActionList(List<Long> caSnList, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "casn", caSnList));
+        return queryList(Correct.class, conditions);
     }
 }
