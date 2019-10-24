@@ -886,14 +886,16 @@ class CopyMultiNcFormController {
         if (index > -1) {
             this.cmnfListIdx = index;
             this.cmnfSelectedRow = this.newNcList[this.cmnfListIdx];
-            let dataGrid = getGridInstance(this.copyMultiNcListGridContainer);
-            dataGrid.selectRowsByIndexes(this.cmnfListIdx);
-            this.cmnfCurrentLines = this.newNcListLines.get(this.cmnfSelectedRow.ncsn);
-            this.newNc = angular.copy(this.cmnfSelectedRow);
-            this.newNcLines = [];
-            this.newLinesFromOld(this.newNc.ncsn);
-            this.redBorder = {};
-            this.changed = false;
+            if (this.cmnfSelectedRow) {
+                let dataGrid = getGridInstance(this.copyMultiNcListGridContainer);
+                dataGrid.selectRowsByIndexes(this.cmnfListIdx);
+                this.cmnfCurrentLines = this.newNcListLines.get(this.cmnfSelectedRow.ncsn);
+                this.newNc = angular.copy(this.cmnfSelectedRow);
+                this.newNcLines = [];
+                this.newLinesFromOld(this.newNc.ncsn);
+                this.redBorder = {};
+                this.changed = false;
+            }
         }
     }
 
