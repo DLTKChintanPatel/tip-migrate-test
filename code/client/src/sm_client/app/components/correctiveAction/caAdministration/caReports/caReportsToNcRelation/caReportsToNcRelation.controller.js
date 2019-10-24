@@ -1,4 +1,4 @@
-// LINT_TAG FD0A6F14139E63EC0BDE1EB8CCDC3FFF4F54A1A12954803A84107703EED73525
+// LINT_TAG D62FB4FE58A37AD4283C843398612D1F015E677E8B3C51F4328A424EF8BE23EF
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -40,9 +40,40 @@ class CaReportsToNcRelationController extends caReportsController {
             "caPartNumber": "",
             "showSqlQuery": "F",
         };
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
     }
 
-    triggerReport() {
+    prepParamsForReport() {
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.caNumber = this.record.caNumber ? this.record.caNumber : "";
+        params.caLocation = this.record.caLocation ? this.record.caLocation : "";
+        params.caPartNumber = this.record.caPartNumber ? this.record.caPartNumber : "";
+        params.showSqlQuery = this.record.showSqlQuery;
+        params.isReportTypePDF = this.domain.reportType.value == "PDF";
+        return params;
+    }
+
+    triggerReport () {
+        this.domain.downloadReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
+    }
+
+    downloadReport() {
+        let params = this.prepParamsForReport();
+        this.dataService.printCaToNc(params).then( result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            this.domain.downloadReportScope = undefined;
+            angular.element('#downloadCommentsModel').modal('hide');
+        });
     }
 
     openLocationFindForm() {

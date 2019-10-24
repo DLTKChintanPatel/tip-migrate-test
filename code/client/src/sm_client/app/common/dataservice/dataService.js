@@ -1,4 +1,4 @@
-// LINT_TAG 1A2EF3546C84C221D799299F88E87988E58D1DDAD4D35BECB1815CB501D5C685
+// LINT_TAG 153D78AC8C68BEF307EDD349508037E217038985A682C266A8BAEB632E51A99B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8313,6 +8313,10 @@ class DataService {
 
     printCaToCh(params) {
         return this.doPut("ca/caToChRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaToNc(params) {
+        return this.doPut("ca/CAtoNCRelation", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
