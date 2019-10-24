@@ -1,4 +1,4 @@
-// LINT_TAG FA3BDB2ECD7B7FE1567F53A2328E80A28BA7AA07FB61B76D638C238282BEF193
+// LINT_TAG DAE0D57209357C77D05FBBD88944F18539FDDE4AEC226C8442A2BF41C81209C8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -970,7 +970,6 @@ public class CorrectiveActionReportService {
         businessUnits.add(request.getBusinessUnit());
 
         businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        
         List<CaListingCaTypeDTO> listingData = correctiveActionDAO.getCaListing(request, businessUnits);
         JRBeanCollectionDataSource caListingGroupDataSource = new JRBeanCollectionDataSource(listingData);
  
@@ -982,14 +981,22 @@ public class CorrectiveActionReportService {
         parameters.put("dateRange", simpleDateFormat.format(request.getCaDateCreatFrom()) + " to "
                 + simpleDateFormat.format(request.getCaDateCreatTo()));
         parameters.put("reportHeader", "CA Listing");
-        parameters.put("caListingDataSource", caListingGroupDataSource);
-               
+        parameters.put("caListingDataSource", caListingGroupDataSource);       
+        if(request.isShowSqlQueryOnReport()) {
+            String queryString = correctiveActionDAO.getCaListingSql(request);
+            parameters.put("query", queryString);
+        }
         long start = System.currentTimeMillis();
 
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Listing.pdf");
+        if("PDF".equals(request.getExportType())) {
+            reportService.exportToPdf(jasperPrint, response, "CA Listing.pdf");
+        }
+        else if("EXCEL".equals(request.getExportType())) {
+            reportService.exportToExcel(jasperPrint, response, "CA Listing.pdf");
+        }
         
         return response;
     }
