@@ -1,4 +1,4 @@
-// LINT_TAG 6A87ECF738E6A72FFC0C07A5D4B743DC5C6CF4D462487EA3260A6E94F1630245
+// LINT_TAG 1473DFBC99E5F74EF90F9383322FF93E9C3191208D40CAC261C990113FC824A5
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -7,11 +7,11 @@ import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/pa
 import { openProcessCodeFindForm } from '../../../../common/processCodeFindForm/processCodeFindForm.controller';
 
 class ncNcToCaRelationController extends ncReportsController {
-    constructor(ncNcToCaRelationService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
-        super('ncNcToCaRelation', dataService, ncprocessreporttypedomain, ncNcToCaRelationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(ncNcToCaRelationService, dataService, $state, ncreportsdomain, $stateParams, $q, $scope, $timeout) {
+        super('ncNcToCaRelation', dataService, ncreportsdomain, ncNcToCaRelationService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = ncprocessreporttypedomain;
+        this.domain = ncreportsdomain;
         this.ncNcToCaRelationService = ncNcToCaRelationService;
         this.record = {};
         this.userData = this.dataService.getUser().getUserData();
@@ -37,11 +37,26 @@ class ncNcToCaRelationController extends ncReportsController {
         super.activate();
     }
 
+    chooseDownloadReportType() {
+        this.domain.downloadReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
+    }
+
     downloadReport() {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+        var params = this.prepParamsForReport();
+        this.dataService.printNcToCa(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            this.domain.downloadReportScope = undefined;
+            angular.element('#downloadCommentsModel').modal('hide');
+        });
     }
 
     constructDownloadForm () {
@@ -82,6 +97,7 @@ class ncNcToCaRelationController extends ncReportsController {
         params.ncPn = this.record.partNumber ? this.record.partNumber : "";
         params.processCode = this.record.processCode ? this.record.processCode : "";
         params.showSqlQuery = this.record.showSqlQuery;
+        params.isReportTypePDF = this.reportType.value == "PDF" ? true : false;
         return params;
     }
 
@@ -91,6 +107,7 @@ class ncNcToCaRelationController extends ncReportsController {
         this.record.partNumber = null;
         this.record.processCode = null;
         this.record.showSqlQuery = false;
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
     }
 
     //Find Form Start

@@ -1,4 +1,4 @@
-// LINT_TAG 9E7845E6D48A648C401C0D2B569D21155C76078D67F46F89EE382472D31817C8
+// LINT_TAG 637D3392CAC6E72DBEB9533792531B5EB884001B68171BAE89516CF927F30EA0
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -438,11 +438,11 @@ class SmPartStatusController extends SupplierMasterController {
 
     loadSMPartStatusGrid() {
         let partStatusRequestDTO = {
-            "srCategory":     this.domain.currentSupplier.srCategory,
-            "businessUnit":   this.domain.currentSupplier.businessUnit,
-            "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
+            "srCategory":               this.domain.currentSupplier.srCategory,
+            "businessUnit":             this.domain.currentSupplier.businessUnit,
+            "supplierNumber":           this.domain.currentSupplierNumber,
+            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
         let self = this;
         this.smPartStatusGridData = this.dataService.getPartStatusList(partStatusRequestDTO)

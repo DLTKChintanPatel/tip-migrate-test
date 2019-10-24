@@ -1,4 +1,4 @@
-// LINT_TAG 72F6C489AB564A6255FFA949EC430FDF8ABA3BD4EE998B8A75E060780DBF17D7
+// LINT_TAG 5E55474F448D9CF4AD74C88CE19DCBDECFE27881210836B226C5DFA34FFD5535
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -260,7 +260,7 @@ class SupplierMasterController extends ComponentController {
             this.domain.dataEdited = true;
             this.$state.go("app.suppliermaster.smgeneral");
         }
-        
+
         if ( this.domain.smRecords && this.domain.smRecords.smResults ) {
             this.domain.smRecords.smResults = null;
         }

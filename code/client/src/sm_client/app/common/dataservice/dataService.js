@@ -1,4 +1,4 @@
-// LINT_TAG F510BB276549DEF66C4AB1849FBF821A2130986A53B86F27F533CB3511631645
+// LINT_TAG D4CFDC248056FF0E62D4CB780E885B930A932E13B86B8B6A26E34DCDAB3F8F80
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4121,6 +4121,10 @@ class DataService {
 
     findModelNumberList(params) {
         return this.doPut('find/getModelNumber', params);
+    }
+
+    getCaProcessReportSetup(params) {
+        return this.doPut('ca/getCaProcessReportSetup', params);
     }
 
     findSkillLevelList(params) {
@@ -8301,6 +8305,25 @@ class DataService {
 
     dmPrintReportHeader(params) {
         return this.doPut("dm/printReportHeader", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcToCh(params) {
+        return this.doPut("nc/ncToChRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+    printCaToAm(params) {
+        return this.doPut("ca/caToAmRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcToCa(params) {
+        return this.doPut("nc/ncToCaRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaToCh(params) {
+        return this.doPut("ca/caToChRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaToNc(params) {
+        return this.doPut("ca/CAtoNCRelation", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
