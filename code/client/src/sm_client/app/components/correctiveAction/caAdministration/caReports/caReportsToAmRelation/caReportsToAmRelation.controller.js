@@ -1,4 +1,4 @@
-// LINT_TAG C63AAA74F7CEDCD8F9B2CC5832539C13240C8974E0FCDF04EADBE52E31F41B02
+// LINT_TAG 19657268D6639A28973070F8E41FE2B6F9F84CA0770D4AE62CED0DEEA24CDDA
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -33,6 +33,10 @@ class CaReportsToAmRelationController extends caReportsController {
         this.clearReport();
     }
 
+    activate() {
+        super.activate();
+    }
+
     clearReport() {
         this.record = {
             "caNumber":     "",
@@ -41,8 +45,78 @@ class CaReportsToAmRelationController extends caReportsController {
             "showSqlQuery": "F",
         };
     }
+    resetFields() {
+        this.record.caNumber = null;
+        this.record.calocationCode = null;
+        this.record.caPartNumber = null;
+        this.record.showSqlQuery = false;
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+    }
+    chooseDownloadReportType() {
+        this.domain.triggerReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
+    }
 
     triggerReport() {
+        // form = this.constructDownloadForm();
+        // form.submit();
+        // document.body.removeChild(form);
+        //return;
+        var params = this.prepParamsForReport();
+        this.dataService.printCaToAm(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            this.domain.downloadReportScope = undefined;
+            angular.element('#downloadCommentsModel').modal('hide');
+        });
+    }
+
+    constructDownloadForm() {
+        this.API_BASE_URL = this.dataService.API_BASE_URL;
+        var url = this.API_BASE_URL + 'ca/caToAmRelation';
+        var form = document.createElement("form");
+        form.method = "POST";
+        form.action = url;
+        form.encoding = "application/x-www-form-urlencoded";
+
+        this.addFieldsToDownloadForm(form);
+
+        document.body.appendChild(form);
+
+        return form;
+    }
+
+    addFieldsToDownloadForm(form) {
+        let params = this.prepParamsForReport();
+
+        Object.keys(params).forEach(function (key) {
+            var value = params[key];
+
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
+
+            form.appendChild(hiddenField);
+        });
+    }
+
+    prepParamsForReport() {
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.caNumber = this.record.caNumber ? this.record.caNumber : "";
+        params.caLocation = this.record.caLocation ? this.record.caLocation : "";
+        params.caPartNumber = this.record.caPartNumber ? this.record.caPartNumber : "";
+        params.showSqlQuery = this.record.showSqlQuery;
+        params.isReportTypePDF = this.reportType.value == "PDF" ? true : false;
+        return params;
     }
 
     openLocationFindForm() {
