@@ -1,4 +1,4 @@
-// LINT_TAG D56EC838CCDFD400123FEF42A08CDF185A7938BC118DDBA8485254E76F1F0AB2
+// LINT_TAG E1A33E5BD73CB52866CCB1DD9EEF00F7F9F50F22C581437EBAD07EE7129AA950
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
+import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
@@ -139,7 +140,10 @@ public class NonconformanceReportService {
         } else {
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
-            response = this.fillJasperReportFromUI(compiledReportFilePath, request);  
+            NcReportRequestDTO req = new NcReportRequestDTO();
+            PropertyHelper.copyProperties(request, req);
+            req.setNcsn(request.getNcsnList().get(0));
+            response = this.fillJasperReportFromUI(compiledReportFilePath, req);  
         }
         return response;
     }
