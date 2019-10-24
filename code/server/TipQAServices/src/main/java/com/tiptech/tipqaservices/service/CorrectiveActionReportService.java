@@ -1,4 +1,4 @@
-// LINT_TAG 404DA21837D650E575020D525C15DB4EA0DCDFC496464FEBF9B57CB6CFC9F73C
+// LINT_TAG B3E70838C97657E8C21422ED4263ED83E7F87382FF0C31A262059806F5D34DD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,9 +127,33 @@ public class CorrectiveActionReportService {
     
     public ReportResponseDTO generateCorrectiveActionReport(CaReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
+        if(request.getReportOption().equals("selectedCurCa")) {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
+            response = this.fillJasperReport(compiledReportFilePath, request);
+        } else if(request.getReportOption().equals("listOfAllCa")) {
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            response = generateCorrtiveActionListingResultReport(request.getCasnList(), businessUnitList);
+        }
+        return response;
+    }
+    
+    private ReportResponseDTO generateCorrtiveActionListingResultReport(List<Long> caSnList, List<String> businessUnitList) throws JRException{
+        List<Correct> caRecordList = correctiveActionDAO.getCorrectiveActionList(caSnList, businessUnitList);
+
+        JRBeanCollectionDataSource caRecordListSource = new JRBeanCollectionDataSource(caRecordList);
+
+        /* Map to hold Jasper report Parameters */
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("ItemDataSource", caRecordListSource);
+
+        /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
-        response = this.fillJasperReport(compiledReportFilePath, request);
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caProcessReport" + File.separator + "caProcessListReport.jasper";
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "CA Process Report For All CA.pdf");
         return response;
     }
 

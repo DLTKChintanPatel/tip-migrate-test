@@ -1,4 +1,4 @@
-// LINT_TAG C1C7551DE56F4ADBB5E07171E2C10A8F62F8CDC14E71B9C2BC7170058E3FF8C0
+// LINT_TAG B6604318B2FE5C63A05E195ABCFA38D3EB5E049EFFA0461DDA4A1173D84BC8B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -133,9 +133,36 @@ public class NonconformanceReportService {
     
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
+        if ("listOfAllNc".equals(request.getReportOption())) {
+            response = fillJasperReportForAllNc(request.getNcsnList(), request.getBusinessUnit());
+        } else {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
+            response = this.fillJasperReportFromUI(compiledReportFilePath, request);  
+        }
+        return response;
+    }
+    
+    public ReportResponseDTO fillJasperReportForAllNc(List<Long> ncsnList, String businessUnit) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        /* Fetching All NC Records */
+        List<Nonconform> ncRecords = nonconformanceDAO.getNonconformance(ncsnList, businessUnitList);
+
+        /* Convert List to JRBeanCollectionDataSource */
+        JRBeanCollectionDataSource itemsJRBean = new JRBeanCollectionDataSource(ncRecords);
+
+        /* Map to hold Jasper report Parameters */
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("ItemDataSource", itemsJRBean);
+
+        /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
-        response = this.fillJasperReportFromUI(compiledReportFilePath, request);
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "ncProcessReport" + File.separator + "ncProcessReportForAllNc.jasper";
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "NC Process Report For All NC.pdf");
+
         return response;
     }
     
@@ -143,6 +170,13 @@ public class NonconformanceReportService {
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         //Using a default ncProcessReportType. Will use type from request DTO after that is completed.
         NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData("SUPPLIER", request.getBusinessUnit()); 
+        
+        //TODO: Identification Report for Type Full is causing error. Report for Abbrev1 and Abbrev2 is generating properly
+        //The following code will be removed after Full Identification is complete.
+        if ("F".equals(ncProcessReport.getReportIdType())) {
+            ncProcessReport.setReportIdType("A");
+        }
+        
         List <NcProcessReport> ncProcessReportTypeDataSource = new ArrayList<>();
         ncProcessReportTypeDataSource.add(ncProcessReport);
         String webAppContextPath = context.getRealPath("");

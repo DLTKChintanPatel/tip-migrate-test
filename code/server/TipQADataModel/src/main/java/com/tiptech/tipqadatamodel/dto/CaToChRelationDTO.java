@@ -1,4 +1,4 @@
-// LINT_TAG 2B4FE194DA5BD1B665DDAE7436A081FE4E868C1620EF4894212239BCD5E56B34
+// LINT_TAG 9754E0BC479CFEA6538E85E138661FE060064B9F50B28C05A0F1DC249F4C7D98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +15,7 @@ public class CaToChRelationDTO {
     private String caType;
     private String chnumber;
     private String chStatus;
+    private String chWhoResp;
     private String businessUnit;
     private Date chDateCreat;
     private long chsn;
@@ -81,5 +82,13 @@ public class CaToChRelationDTO {
 
     public void setChsn(long chsn) {
         this.chsn = chsn;
+    }
+
+    public String getChWhoResp() {
+        return chWhoResp;
+    }
+
+    public void setChWhoResp(String chWhoResp) {
+        this.chWhoResp = chWhoResp;
     }
 }
