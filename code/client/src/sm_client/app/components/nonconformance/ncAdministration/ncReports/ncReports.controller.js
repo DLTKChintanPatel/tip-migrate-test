@@ -1,4 +1,4 @@
-// LINT_TAG DDD873064683052A006684640B75E1FF2F7D9307C71A2545FBAC7F4DB3751E61
+// LINT_TAG CF3369F5284D883DACA515604174656959B0AC5C793A4A60CBC7BF415708DDC9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -28,6 +28,22 @@ class NcReportsController extends ComponentController {
                 self.springlogout();
             }
         });
+    }
+
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    downloadReport() {
+        // override the function
+        $log.info("ncreports tip:download file");
+        if (this.domain.downloadReportScope) {
+            this.domain.downloadReportScope.downloadReport();
+        }
     }
 }
 export default NcReportsController;

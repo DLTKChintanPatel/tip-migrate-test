@@ -1,15 +1,15 @@
-// LINT_TAG 1C4131778AC080C078A7426F4C03C7CB5C2B319B248FFAB767998AE6E7F6701B
+// LINT_TAG C0767AF4A547A319ADBF796BC273009F45257D271879C4DC50C30ECE9FA6A782
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 
 class ncNcToChRelationController extends ncReportsController {
-    constructor(ncNcToChRelationService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
-        super('ncNcToChRelation', dataService, ncprocessreporttypedomain, ncNcToChRelationService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(ncNcToChRelationService, dataService, $state, ncreportsdomain, $stateParams, $q, $scope, $timeout) {
+        super('ncNcToChRelation', dataService, ncreportsdomain, ncNcToChRelationService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = ncprocessreporttypedomain;
+        this.domain = ncreportsdomain;
         this.ncNcToChRelationService = ncNcToChRelationService;
         this.record = {};
         this.userData = this.dataService.getUser().getUserData();
@@ -36,6 +36,7 @@ class ncNcToChRelationController extends ncReportsController {
     }
 
     chooseDownloadReportType() {
+        this.domain.downloadReportScope = this;
         angular.element('#downloadCommentsModel').modal('show');
     }
 
@@ -55,6 +56,7 @@ class ncNcToChRelationController extends ncReportsController {
             document.body.appendChild(dllink);
             dllink.click();
             document.body.removeChild(dllink);
+            this.domain.downloadReportScope = undefined;
             angular.element('#downloadCommentsModel').modal('hide');
         });
     }
