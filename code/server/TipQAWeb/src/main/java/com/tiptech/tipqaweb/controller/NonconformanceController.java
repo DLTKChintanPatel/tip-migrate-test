@@ -1,4 +1,4 @@
-// LINT_TAG 49C1513EAB1A2031526F709579A65448E26A8F97BE83CF452532AA558F209B1F
+// LINT_TAG 6ADD915706CA4694E538B9CF4AE7691BF0A9F8BB346553C86D7A60ACA8C2272B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -106,6 +106,7 @@ import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
 import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
@@ -1982,4 +1983,35 @@ public class NonconformanceController {
         return response;
     }
     
+    @RequestMapping( value = "nc/ncToCaRelation", method = RequestMethod.PUT)
+    public @ResponseBody ResponseEntity<byte[]> getNcToCaReport(@RequestBody NcToCaReportRequestDTO request){
+        ResponseEntity<byte[]> response = null;
+        try{
+            if ( request!= null && request.validate()) {
+
+                ReportResponseDTO attachment = nonconformanceReportService.generateNcToCaRelReport(request);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                .filename(filename)
+                .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        }catch(Exception e){
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        
+        return response;
+    }
 }

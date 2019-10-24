@@ -1,4 +1,4 @@
-// LINT_TAG FF4BAFE9A0CA3743C9E1E7EFA3B39BCD4FAF6CBA7637A350D3F50699310F386E
+// LINT_TAG 42B56DBD5531787D8BF4F0304FC00D93A24F09041DCD1EE2AAE1F1B05B306E38
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,8 @@ import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
+import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -865,5 +867,34 @@ public class NonconformanceReportService {
 
         return response;
     }
+
+    public ReportResponseDTO generateNcToCaRelReport(NcToCaReportRequestDTO request) throws JRException{
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncToCaRelation" + File.separator + "ncToCaRelReport.jasper";
+        response = this.fillNcToCaRelReport(compiledReportFilePath, request); 
+        return response;
+    }
     
+    public ReportResponseDTO fillNcToCaRelReport(String compiledReportFilePath, NcToCaReportRequestDTO request) throws JRException{
+        ArrayList<NcToCaRelDataSourceDTO> dataSource = new ArrayList<>();
+        nonconformanceDAO.fillNcToCaRelationDataSource(dataSource, request);
+        JRBeanCollectionDataSource ncToCaRelationDataSource = new JRBeanCollectionDataSource(dataSource);
+        
+        String reportName = "NC to CA Relation";
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", reportName);
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncToCaRelationDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        if(request.isIsReportTypePDF()){
+            reportService.exportToPdf(jasperPrint, response, reportName + ".pdf");
+        }else{
+            reportService.exportToExcel(jasperPrint, response, reportName + ".xls");
+        }
+        return response;
+        
+    }
 }

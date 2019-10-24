@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToCaRelReportsubreport" language="groovy" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="89625a8c-54c8-45f3-a2e9-ac253547d0b6">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<field name="caNumber" class="java.lang.String"/>
+	<field name="caStatus" class="java.lang.String"/>
+	<field name="caDateCreate" class="java.util.Date"/>
+	<field name="caSummary" class="java.lang.String"/>
+	<field name="caAssignedTo" class="java.lang.String"/>
+	<field name="qualityNC" class="java.lang.String"/>
+	<field name="ncNumber" class="java.lang.String"/>
+	<detail>
+		<band height="98">
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="387" y="47" width="150" height="20" uuid="9cb59e31-5bdd-43cb-810d-60a17a639d75"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Summary"]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="251" y="31" width="47" height="36" uuid="f9b23940-a769-4a21-9c55-598018b2e18e"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date Created"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="0" y="0" width="155" height="26" backcolor="#CCCCCC" uuid="95e7e318-6cbe-4995-a655-4374b5b26426"/>
+			</rectangle>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="159" y="31" width="86" height="36" uuid="facb83c1-40bc-4242-9edf-e86ac19dd4e2"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Quality Nonconforming"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="0" y="0" width="80" height="25" uuid="101d8641-dff5-4fb2-9eca-6974f2da6787"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[NC Number]]></text>
+			</staticText>
+			<textField pattern="M/d/yy" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="303" y="78" width="80" height="15" uuid="42336157-1937-495e-8472-f968ec5994ae"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caAssignedTo}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="0" y="47" width="80" height="20" uuid="972aa591-13c9-49d2-825b-58561ca935d6"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Number"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="80" y="0" width="75" height="25" uuid="b14ec342-0d15-4274-9625-01382e613b34"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncNumber}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="85" y="47" width="70" height="20" uuid="0a8de00c-7452-4ddb-b477-c4f43a5eb284"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Status"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="387" y="78" width="150" height="15" uuid="c14cf6ad-7830-4c02-9449-396ab0f5fd81"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caSummary}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="85" y="78" width="70" height="15" uuid="989bb0ab-af0c-4cac-8344-288f2d867299"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caStatus}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="303" y="47" width="80" height="20" uuid="85f202ab-1984-46e3-9491-b43a5fb729ea"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="0" y="78" width="80" height="15" uuid="15972590-8dca-4f34-9b74-91dfdcd7f108"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="159" y="78" width="86" height="20" uuid="dbf08c7d-558a-4780-ad36-0b1baf13f818"/>
+				<textFieldExpression><![CDATA[$F{qualityNC}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="251" y="78" width="47" height="15" uuid="8edbae7b-e42e-407e-be1a-5ea56bffdd04"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caDateCreate}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
