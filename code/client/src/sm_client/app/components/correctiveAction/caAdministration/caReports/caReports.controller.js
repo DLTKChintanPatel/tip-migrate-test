@@ -1,5 +1,6 @@
-// LINT_TAG 6C634AA5F9FA00ACCE885BF483CEB5118388096BF803EB8D80AD4A2B09921C79
+// LINT_TAG AC20DC0EB5611A1698FF140CD512811FC71857DB3C4CD2153560D1BEA942F1F4
 'use strict';
+import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 
 class CaReportsController extends ComponentController {
