@@ -1,4 +1,4 @@
-// LINT_TAG 5EB5AEC8F081A838F2A290756B4B89C74095E7CE09D8A90FC78A130CEBFB5552
+// LINT_TAG 6260E043FAB1DD25164A3B4A0942EF18CE44F63D8FD9BD5EEBD86DEFF759A8D7
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -55,12 +55,17 @@ class caReportsListingController extends caReportsController {
             } );
     }
 
-    triggerReport() {
-        this.updateMRUs();
-        this.downloadReport();
+    chooseDownloadReportType() {
+        this.domain.downloadReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
     }
 
-    downloadReport () {
+    downloadReport() {
+        this.updateMRUs();
+        this.performDownloadReport();
+    }
+
+    performDownloadReport () {
         let form = this.constructDownloadForm();
         if (form) {
             form.submit();
@@ -179,13 +184,12 @@ class caReportsListingController extends caReportsController {
             "caNumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
             "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caPartStandardCost":   this.record.caPartStandardCost != undefined ? this.record.caPartStandardCost : "",
             "caLocation":           this.record.caLocation != undefined ? this.record.caLocation : "",
             "caWhoResp":            this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
             "caPo":                 this.record.caPo != undefined ? this.record.caPo : "",
             "caSupplier":           this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caSupplierPartNumber": this.record.caSupplierPartNumber != undefined ? this.record.caSupplierPartNumber : "",
-            "caFactoryCode":        this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
+            "caSupPn":              this.record.caSupplierPartNumber != undefined ? this.record.caSupplierPartNumber : "",
+            "factoryCode":          this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
             "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
             "caContract":           this.record.caContract != undefined ? this.record.caContract : "",
             "caProject":            this.record.caProject != undefined ? this.record.caProject : "",
@@ -196,10 +200,15 @@ class caReportsListingController extends caReportsController {
             "includeInactive":      this.record.includeInactive,
             "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
             "businessUnit":         this.userData.businessUnit,
+            "exportType":           this.reportType.value
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
             params.caLn = this.record.caLn;
+        }
+
+        if (this.record.caPartStandardCost != undefined && this.record.caPartStandardCost != null) {
+            params.partStdCost = this.record.caPartStandardCost;
         }
 
         return params;

@@ -1,4 +1,4 @@
-// LINT_TAG C0767AF4A547A319ADBF796BC273009F45257D271879C4DC50C30ECE9FA6A782
+// LINT_TAG F3CD6570E297820E5EDE85887997E6AAA7AEBB4BF29E82BBEFB237404D29FFB3
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -97,7 +97,7 @@ class ncNcToChRelationController extends ncReportsController {
         params.ncNumber = this.record.ncNumber ? this.record.ncNumber : "";
         params.ncLocation = this.record.locationCode ? this.record.locationCode : "";
         params.showSqlQuery = this.record.showSqlQuery;
-        params.isReportTypePDF = this.reportType.value == "PDF" ? true : false;
+        params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
         return params;
     }
 
@@ -105,7 +105,7 @@ class ncNcToChRelationController extends ncReportsController {
         this.record.ncNumber = null;
         this.record.locationCode = null;
         this.record.showSqlQuery = false;
-        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
     }
 
     //Find Form Start
