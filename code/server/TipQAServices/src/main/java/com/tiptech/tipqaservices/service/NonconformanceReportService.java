@@ -1,4 +1,4 @@
-// LINT_TAG 8C782C222B75FF9C1C504167CDFE18050A85CB9EC38E846A3EB6DD3EBA623327
+// LINT_TAG B66002CCB28914A2D38FE20FC6A3A6AA201CCCD95CB61A716C363A0936912ADE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,8 +22,10 @@ import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
@@ -362,6 +364,14 @@ public class NonconformanceReportService {
         return response;
     }
     
+    public ReportResponseDTO generateNcToChRelationReport(NCToCHRelationRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncToChRelation" + File.separator + "ncToChRelation.jasper";
+        response = this.fillNcToChRelationReport(compiledReportFilePath, request);
+        return response;
+    }
+    
     public ReportResponseDTO fillDailyActivityReport(String compiledReportFilePath, NCDailyActivityLogRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
          
         //NC Daily Activity Data      
@@ -382,6 +392,26 @@ public class NonconformanceReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, "NC Daily Log.pdf");
         
+        return response;
+    }
+    
+    public ReportResponseDTO fillNcToChRelationReport(String compiledReportFilePath, NCToCHRelationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        List<NcToChRelationDTO> ncToChRelationDto = nonconformanceDAO.ncToChRelationList(request);
+        
+        JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(ncToChRelationDto);
+        String sqlString = nonconformanceDAO.getNcToChRelationListSql(request);
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "NC to CH Relation");
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", sqlString);
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
+//        reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");  //For Excel
+
         return response;
     }
 
