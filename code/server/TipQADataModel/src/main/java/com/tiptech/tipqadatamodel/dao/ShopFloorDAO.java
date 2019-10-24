@@ -606,10 +606,11 @@ public class ShopFloorDAO extends BaseDAO {
             }
         }
         
-        if(request.getPlanNumber() != null) {
+        if(request.getPlanNumber() != null && request.getPlanNumber() > 0L) {
             specificInstructions = specificInstructions.stream()
                     .filter(item -> {
-                        if(item.getPlanNumber() == null){
+                        if(item.getPlanNumber() == null || 
+                                (item.getPlanNumber() == 0L)){
                             return false;
                         } else {
                             return item.getPlanNumber().equals(request.getPlanNumber());
