@@ -148,7 +148,7 @@ public class NonconformanceReportService {
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.properties";
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
-        
+        boolean printSubassy = true; // TODO: need to set with report type
         //NC Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
         fillHeaderContents(headerContents, ncRecord, reportLabels);
@@ -161,8 +161,8 @@ public class NonconformanceReportService {
         JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationData);
         
         //NC Create/Predisp data
-        ArrayList<NcCreatePreDispReportDTO> ncPredispData = new ArrayList<>();
-        fillCreatePreDispData(ncPredispData, ncRecord, reportLabels);
+        ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
+        fillCreatePreDispData(ncPredispData, ncRecord, printSubassy);
         JRBeanCollectionDataSource ncCreatePredispDataSource = new JRBeanCollectionDataSource(ncPredispData);
         
         //NC Disposition data
