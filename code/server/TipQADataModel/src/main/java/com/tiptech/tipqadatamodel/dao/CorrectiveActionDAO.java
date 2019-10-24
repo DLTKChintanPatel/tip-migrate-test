@@ -1,4 +1,4 @@
-// LINT_TAG F1125469E8E76D5F0439A9FAA93A6A6F0CAE7C11852FEA48965191CB9BF6CF83
+// LINT_TAG F3F4B7EE7D3741C05FE1738CB444EC42DBD990BDFBBD9CE5C683620659C50271
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3208,11 +3208,10 @@ public class CorrectiveActionDAO extends BaseDAO {
             CaToChRelationDTO dto = new CaToChRelationDTO();
             dto.setCasn(((Number) item[0]).longValue());
             dto.setCanumber((String) item[1]);
-            //dto.setNcType((String) item[2]);
-
             dto.setChDateCreat((Date) item[2]);
             dto.setBusinessUnit((String) item[3]);
             dto.setChStatus((String) item[4]);
+            dto.setChWhoResp((String) item[5]);
             dto.setChnumber((String) item[6]);
             response.add(dto);
         }
