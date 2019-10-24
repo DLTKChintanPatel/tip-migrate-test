@@ -1,4 +1,4 @@
-// LINT_TAG 2E1B3F0556CB0BD27B775665248A97AD550FFB6124D96686436E53F95CCA2CE7
+// LINT_TAG D2785D7D9DEB27ECE575190F2A99BB24D1764981993702F322F35D9DC3560021
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -160,10 +160,10 @@ class SmReportSetupController extends SupplierMasterController {
     getReportSetup() {
         $log.info("getting report setup info");
         let vendorReportSetupRequestDTO = {
-            "businessUnit":   this.domain.supplierBusinessUnit,
-            "siteCode":       this.domain.currentSiteCode,
-            "supplierNumber": this.domain.currentSupplierNumber,
-            "rStatus":        "A",
+            "businessUnit":             this.domain.supplierBusinessUnit,
+            "siteCode":                 this.domain.currentSiteCode,
+            "supplierNumber":           this.domain.currentSupplierNumber,
+            "rStatus":                  "A",
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         };
         let self = this;

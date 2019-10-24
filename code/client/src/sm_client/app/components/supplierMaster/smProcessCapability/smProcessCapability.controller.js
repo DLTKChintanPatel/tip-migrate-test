@@ -1,4 +1,4 @@
-// LINT_TAG 3BDE7812159117A4DADC9379E9DD9B4745065CA18D8215707B02E946F7C73BA3
+// LINT_TAG E939C06DF29FC4108E19175DE5D188DCDC70D6CDC802D37B5328407C816FB49E
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -246,11 +246,11 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
     loadProcessCapabilities() {
         let params = {
-            "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "businessUnit":   this.domain.supplierBusinessUnit,
-            "loginId":        this.userData.loginId,
-            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "supplierNumber":           this.domain.currentSupplierNumber,
+            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "businessUnit":             this.domain.supplierBusinessUnit,
+            "loginId":                  this.userData.loginId,
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
         };
         let self = this;
         this.smProcessCapabilityService.loadProcessCapabilities(params)
