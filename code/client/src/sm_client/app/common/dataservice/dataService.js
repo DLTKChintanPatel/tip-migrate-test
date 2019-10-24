@@ -1,4 +1,4 @@
-// LINT_TAG 5FCC8A368BF7798A53365AF93A468F4C892757506B3418717E4BB6FBD0A667E7
+// LINT_TAG D4CFDC248056FF0E62D4CB780E885B930A932E13B86B8B6A26E34DCDAB3F8F80
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4121,6 +4121,10 @@ class DataService {
 
     findModelNumberList(params) {
         return this.doPut('find/getModelNumber', params);
+    }
+
+    getCaProcessReportSetup(params) {
+        return this.doPut('ca/getCaProcessReportSetup', params);
     }
 
     findSkillLevelList(params) {

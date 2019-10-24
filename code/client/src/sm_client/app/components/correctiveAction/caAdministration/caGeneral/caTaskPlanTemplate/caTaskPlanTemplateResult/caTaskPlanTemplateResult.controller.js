@@ -593,7 +593,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         angular.element('#caCodeQuery').modal('hide');
         if (!this.multiSelectCaCodeFindForm) {
             this.LocationGridkey.correctCode = data.correctCode;
-            this.LocationGridkey.correctDesc = data.correctLongDesc;
+            this.LocationGridkey.correctLongDesc = data.correctLongDesc;
             this.LocationGridkey.taskSequence = 1;
             //            this.LocationGridkey.skillLevel = data.skillLevel;
             //            this.LocationGridkey.preventPriorTaskEditSeq = data.preventPriorTaskEditSeq;

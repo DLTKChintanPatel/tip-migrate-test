@@ -17,7 +17,7 @@ class caTaskPlanTemplateResultService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'correctDesc',
+                "dataField":    'correctLongDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
