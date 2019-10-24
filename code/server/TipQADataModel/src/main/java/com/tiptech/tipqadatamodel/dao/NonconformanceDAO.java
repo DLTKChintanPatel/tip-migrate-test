@@ -4505,8 +4505,8 @@ public class NonconformanceDAO extends BaseDAO {
         sb.append("(ncl.BUSINESS_UNIT=cor.BUSINESS_UNIT)");
         sb.append("LEFT JOIN CA_LINKED_DOCUMENTS cald on (cor.CASN=cald.CASN) AND ");
         sb.append("(cor.BUSINESS_UNIT=cald.BUSINESS_UNIT) \n");
-        sb.append("WHERE 1=1 AND (ncn.NCSN=cor.MOD_LINK_SN) or ");
-        sb.append("((cor.CASN=cald.CASN) AND (ncn.NCSN=cald.MOD_LINK_SN))\n");
+        sb.append("WHERE 1=1 AND ((ncn.NCSN=cor.MOD_LINK_SN) or ");
+        sb.append("((cor.CASN=cald.CASN) AND (ncn.NCSN=cald.MOD_LINK_SN)))\n");
         sb.append("AND ncn.BUSINESS_UNIT = :businessUnit ");
         if(!StringHelper.isNullorEmpty(request.getNcNumber())) {
             sb.append("AND ncn.NCNUMBER = :ncNumber ");
@@ -4552,6 +4552,19 @@ public class NonconformanceDAO extends BaseDAO {
         
         NativeQuery distinctNcNumberquery = session.createNativeQuery(queryNcNumber.toString());
         distinctNcNumberquery.setParameter("businessUnit", request.getBusinessUnit());
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        if(!StringHelper.isNullorEmpty(request.getNcNumber())) {
+            distinctNcNumberquery.setParameter("ncNumber", request.getNcNumber());
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcLocation())) {
+            distinctNcNumberquery.setParameter("ncLocation", request.getNcLocation());
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcPn())) {
+            distinctNcNumberquery.setParameter("ncPN", request.getNcPn());
+        }
+        if(!StringHelper.isNullorEmpty(request.getProcessCode())) {
+            distinctNcNumberquery.setParameter("ncn.processCode", request.getProcessCode());
+        }
         List<String> distinctNcNumberList = distinctNcNumberquery.list();
         List<CaDataByNcNumber> relationList = new ArrayList<>();
         

@@ -1,4 +1,4 @@
-// LINT_TAG FF601E2DC34AEEF01FA50BBA2ADE4FF364459B7487868BC72DCCDBED5181C232
+// LINT_TAG F5DA6F6504C1AEEF019C804C5997BE9123C652D7472FB0B7E6A8E25AB88D923E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -944,9 +944,17 @@ public class SupplierMasterService {
 
     public VendorSurveyResponseDTO getSurveyRecord ( VendorSurveyRequestDTO req ) {
         GVendorSurvey vendorSurvey = null;
+        VendorSurveyResponseDTO vendorSurveyDTO;
+        logger.debug( "getSurveyRecord: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            vendorSurveyDTO = new VendorSurveyResponseDTO();
+            vendorSurveyDTO.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            vendorSurveyDTO.setMessage( "MANAGE_BY_SITE_ERR" );
+            return vendorSurveyDTO;
+        }
 
         vendorSurvey = gVendorSurveyDAO.getSurveyRecord( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode() );
-        VendorSurveyResponseDTO vendorSurveyDTO = new VendorSurveyResponseDTO( vendorSurvey );
+        vendorSurveyDTO = new VendorSurveyResponseDTO( vendorSurvey );
 
         return vendorSurveyDTO;
 
@@ -1539,8 +1547,14 @@ public class SupplierMasterService {
         return response;
     }
 
-    public SrQICRanksResponseDTO getQADataFromDB ( SrQICRanksRequestDTO req ) {
+    public SrQICRanksResponseDTO getQualitativeAnalysisData ( SrQICRanksRequestDTO req ) {
         SrQICRanksResponseDTO response = new SrQICRanksResponseDTO();
+        logger.debug( "getQualitativeAnalysisData: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            return response;
+        }
         List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList( req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
         response.setSrQICRanksList( qicRanksList );
         return response;

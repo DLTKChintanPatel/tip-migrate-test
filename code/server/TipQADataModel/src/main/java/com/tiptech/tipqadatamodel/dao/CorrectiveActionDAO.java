@@ -1,4 +1,4 @@
-// LINT_TAG F3F4B7EE7D3741C05FE1738CB444EC42DBD990BDFBBD9CE5C683620659C50271
+// LINT_TAG A2589EB0B9AEC3D6C06EE2BC3743B21BFFBF09F617FA6E3FB747B748DEB80F3B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,13 +117,11 @@ public class CorrectiveActionDAO extends BaseDAO {
                 "WHERE AM_RECORD.AMSN = AM_RESULT.AMSN\n" +
                 "AND AM_RECORD.BUSINESS_UNIT = AM_RESULT.BUSINESS_UNIT AND AM_RESULT.CA_NUMBER = CORRECT.CANUMBER \n" +
                 "AND AM_RESULT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n" +
-                "AND (CORRECT.BUSINESS_UNIT = 'PRD') AND (CORRECT.CA_TYPE IN('DU','MI','SC','IC'))");
+                "AND (CORRECT.BUSINESS_UNIT = :businessUnit) ");
         if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){           
             sb.append(" AND (CORRECT.CANUMBER = :caNumber) \n");
         }
         
-         sb.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit )\n");
-         
         if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()){           
             sb.append(" AND (CORRECT.CA_LOCATION = :caLocation) \n");
         }
@@ -161,10 +159,10 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         for ( Object item[] : queryData ) {
             CaToAmRelationDTO dto = new CaToAmRelationDTO();
-            dto.setCasn(((long) item[0]));
+            dto.setCasn(((Number) item[0]).longValue());
             dto.setCaNumber((String) item[1]);
             dto.setBusinessUnit((String) item[2]);
-            dto.setAmsn((long)item[3]);
+            dto.setAmsn(((Number)item[3]).longValue());
             dto.setScheduleDate((Date)item[4]);
             dto.setAuditStatus((String)item[5]);
             dto.setAssignTo((String)item[6]);
@@ -3252,6 +3250,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 "CA_LINKED_DOCUMENTS.MOD_LINK_SN, " +
                 "CORRECT.BUSINESS_UNIT, " +
                 "CORRECT.CA_PN, " +
+                "NONCONFORM.NCNUMBER, " +
                 "NONCONFORM.NC_STATUS, " +
                 "NONCONFORM.NC_QTY_NC, " +
                 "NONCONFORM.NC_DATE_CREAT, " +
@@ -3272,17 +3271,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
 
         if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()) {
-            sql.append(" AND (CORRECT.CASN = :caNumber) ");
+            sql.append(" AND (CORRECT.CANUMBER = :caNumber) ");
         }
 
         if(req.getCaPartNumber() != null && !req.getCaPartNumber().isEmpty()) {
             sql.append(" AND (CORRECT.CA_PN = :partNumber) ");
         }
-
-        sql.append(" and (CORRECT.CA_TYPE in('AA','AB','C','C2','C3','CB','CE','CX','DI','EA','EM','EN','ES','F','FC','" +
-                "GC','GF','GR','IA','IS','IY','KK','LA','LC','LH','MM','NP','NW','PA','PB','PC','PD','PE','PF','PG','PH','P" +
-                "I','PJ','PK','PU','PX','PY','RS','SC','SM','SQ','SR','T','TB','TD','TK','TL','TS','TZ','UM','VB','WR','ZZ') " +
-                ") ");
+        
         sql.append(" order by CORRECT.CASN, CA_LINKED_DOCUMENTS.MOD_LINK_NUM ");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString() );
@@ -3312,6 +3307,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             dto.setModLinkSn(((Number) item[index++]).longValue());
             dto.setBusinessUnit((String) item[index++]);
             dto.setCaPn((String) item[index++]);
+            dto.setNcnumber((String) item[index++]);
             dto.setNcStatus((String) item[index++]);
             dto.setNcQtyNc((BigDecimal) item[index++]);
             dto.setNcDateCreat((Date)item[index++]);

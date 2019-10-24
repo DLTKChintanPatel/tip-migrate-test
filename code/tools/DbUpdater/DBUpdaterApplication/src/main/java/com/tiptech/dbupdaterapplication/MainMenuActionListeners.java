@@ -206,12 +206,13 @@ public class MainMenuActionListeners implements ActionListener {
 
                 NodeList idList = classNode.getElementsByTagName("id");
                 NodeList compositeIdList = classNode.getElementsByTagName("composite-id");
+                NodeList manyToOneList = classNode.getElementsByTagName("many-to-one");
                 int columnCount = 1;
 
                 if(idList.getLength() > 0) {
                     Element id = (Element) idList.item(0);
                     DatabaseColumnProperties idProperty = getPropertiesFromElement(id);
-                    if(idProperty!=null) {
+                    if(idProperty != null) {
                         columnsList.add(idProperty);
                     }
                 }
@@ -230,6 +231,14 @@ public class MainMenuActionListeners implements ActionListener {
                                 columnsList.add(keyProperty);
                             }
                         }
+                    }
+                }
+                
+                if(manyToOneList.getLength() > 0) {
+                    Element manyToOneRecord = (Element) manyToOneList.item(0);
+                    DatabaseColumnProperties manyToOneProperty = getPropertiesFromElement(manyToOneRecord);
+                    if(manyToOneProperty != null) {
+                        columnsList.add(manyToOneProperty);
                     }
                 }
 

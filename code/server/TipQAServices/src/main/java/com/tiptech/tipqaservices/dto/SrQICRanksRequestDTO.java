@@ -1,3 +1,4 @@
+// LINT_TAG 536765E84A40D7FCADFFF263A5C627F0592BC333DA5837C9C3391422D53B4583
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +15,7 @@ public class SrQICRanksRequestDTO {
     private String supplierNumber;
     private String siteCode;
     private String businessUnit;
+    private boolean manageSupplierBySiteCode;
 
     public String getSrCategory() {
         return srCategory;
@@ -45,6 +47,14 @@ public class SrQICRanksRequestDTO {
 
     public void setBusinessUnit(String businessUnit) {
         this.businessUnit = businessUnit;
+    }
+
+    public boolean isManageSupplierBySiteCode() {
+        return manageSupplierBySiteCode;
+    }
+
+    public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
+        this.manageSupplierBySiteCode = manageSupplierBySiteCode;
     }
     
     public boolean validate() throws Exception {

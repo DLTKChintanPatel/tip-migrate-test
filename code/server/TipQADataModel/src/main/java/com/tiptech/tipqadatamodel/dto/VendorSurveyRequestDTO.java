@@ -1,3 +1,4 @@
+// LINT_TAG 9603E4A637699033BC48A0F3A02447817D8AA76E2D205A84A5728AF4E15BCD92
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -7,9 +8,10 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class  VendorSurveyRequestDTO {    
     
-    String businessUnit;
-    String siteCode;
-    String supplierNumber;
+    private String businessUnit;
+    private String siteCode;
+    private String supplierNumber;
+    private boolean manageSupplierBySiteCode;
 
     public VendorSurveyRequestDTO() {    
     }
@@ -36,6 +38,14 @@ public class  VendorSurveyRequestDTO {
 
     public void setSiteCode(String siteCode) {
         this.siteCode = siteCode;
+    }
+
+    public boolean isManageSupplierBySiteCode() {
+        return manageSupplierBySiteCode;
+    }
+
+    public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
+        this.manageSupplierBySiteCode = manageSupplierBySiteCode;
     }
     
     public boolean validate() throws Exception {
