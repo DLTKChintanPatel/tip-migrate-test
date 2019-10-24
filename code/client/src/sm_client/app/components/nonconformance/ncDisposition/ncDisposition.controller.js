@@ -1,4 +1,4 @@
-// LINT_TAG 375BB8310E7030F78B09F87B1C45EAC1D9CED9EFD1A772E00243878F1B859DD6
+// LINT_TAG FB5324E18F8E54EB054881E8AC598BB935F251023BBF1831E29AFA72C8ECF9EF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2219,6 +2219,11 @@ class ncDispositionController extends NonconformanceController {
             this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
         }
         let lineQty = this.getLineQtyForInsertingLine(this.selectedLetter);
+        if (lineQty == 0 && this.domain.ncType.allowZeroSplit != 'T' ) {
+            this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.selectedLetter + lineNum.toString();
+            this.displayErrorMessage(this.warningMessage);
+            return;
+        }
         let causeCode = this.getCauseCodeForInsertingLine(this.selectedLetter);
         this.ncLineItem =
             {

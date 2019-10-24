@@ -1,4 +1,4 @@
-// LINT_TAG 6F12631C3C0E22A279ED66E138BB6A9CDAA9A02330A2023870CD3749FD0EAA53
+// LINT_TAG 7F71DC5272CDAC205F9FC13409D793C62D06CD38F8C7298B9194F16E7AE94752
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -14,6 +14,7 @@ import ncNcToChRelation from './ncNcToChRelation/ncNcToChRelation';
 import ncReportsAging from './ncReportsAging/ncReportsAging';
 import ncReportsHistory from './ncReportsHistory/ncReportsHistory';
 import 'angular-ui-sortable';
+import ncReportsListing from './ncReportsListing/ncReportsListing';
 
 let ncReports = angular.module( 'app.ncreports', [
     'ui.router',
@@ -23,7 +24,8 @@ let ncReports = angular.module( 'app.ncreports', [
     ncNcToCaRelation.name,
     ncNcToChRelation.name,
     ncReportsAging.name,
-    ncReportsHistory.name
+    ncReportsHistory.name,
+    ncReportsListing.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

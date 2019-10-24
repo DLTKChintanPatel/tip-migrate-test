@@ -1,4 +1,4 @@
-// LINT_TAG 68CD202E0E36B75533701C81597F22A424707421B9F9BF57DA99A77E6CAA6668
+// LINT_TAG 1F39BA8E957CE450F5C592ACC6F9F3FE32A5DE39CE56A888ED9C6FA91078C156
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -36,11 +36,41 @@ class CaReportsToChRelationController extends caReportsController {
         this.record = {
             "caNumber":     "",
             "caLocation":   "",
-            "showSqlQuery": "F",
+            "showSqlQuery": "F"
         };
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
     }
 
-    triggerReport() {
+    chooseDownloadReportType() {
+        this.domain.downloadReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
+    }
+
+    downloadReport() {
+        var params = this.prepParamsForReport();
+        this.dataService.printCaToCh(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            this.domain.downloadReportScope = undefined;
+            angular.element('#downloadCommentsModel').modal('hide');
+        });
+    }
+
+    prepParamsForReport () {
+        let params = {};
+        params.businessUnit = this.userData.businessUnit;
+        params.caNumber = this.record.caNumber ? this.record.caNumber : "";
+        params.caLocation = this.record.locationCode ? this.record.locationCode : "";
+        params.showSqlQuery = this.record.showSqlQuery;
+        params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
+        return params;
     }
 
     openLocationFindForm() {

@@ -6,7 +6,7 @@
         <div class="col-md-4">
             <div class="row pull-right">
                 <button class="btn" title="{{vm.vari[0].CLEAR}}" ng-click="vm.setupReport()">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn" title="Download" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" title="Download" ng-click="vm.chooseDownloadReportType()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -66,7 +66,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_STANDARD_COST}}">{{vm.vari[0].PART_STANDARD_COST}}</label>
-                                <input type="text" class="form-control" list="commodityCodeMRUList" ng-model="vm.record.caPartStandardCost" capitalize="true" name="none" autocomplete="off">
+                                <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.caPartStandardCost">
                             </div>
                         </div>
                         <div class="row">
@@ -221,7 +221,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.record.includeInactive" ng-true-value="'T'" ng-false-value="'F'"/>
+                                <input type="checkbox" ng-model="vm.record.includeInactive" />
                                 <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
                         </div>

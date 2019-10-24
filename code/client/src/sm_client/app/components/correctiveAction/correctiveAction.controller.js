@@ -1,4 +1,4 @@
-// LINT_TAG 5AD887BE5B2D5DD4F5C19F0D5D21DD3730C68775DE8D1DFCCBF951AA7B11EA4C
+// LINT_TAG 6594266EE1D5F7532403456A8A3270FF5905E784B343FEA593A527CFF85DA956
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -2188,6 +2188,34 @@ class CorrectiveActionController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    toggleReport() {
+        let params = {
+            // "caList": pass currently selected list todo possibly need to change grid functionality to save multiselect
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getCaProcessReportSetup(params).then( data => {
+            data = data.data;
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningMessCa').modal('show');
+            } else {
+                this.processReport = {
+                    "reportOption":            "selectedCurCa",
+                    "printRelatedAttachments": "F",
+                    "useEmail":                "F",
+                    "headerImage":             "T",
+                };
+                this.reportTypeList = data.reportTypeList;
+                angular.element( '#processReport' ).modal( 'show' );
+            }
+        } );
+    }
+
+    downloadProcessReport() {
+        //download report endpoind
     }
 }
 

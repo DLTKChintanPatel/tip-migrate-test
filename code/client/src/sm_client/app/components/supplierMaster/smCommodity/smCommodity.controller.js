@@ -1,4 +1,4 @@
-// LINT_TAG 47FC3CF153B02178B37B99AE66646ABF0A8446546F02B932CF9A9CFEEB4663DC
+// LINT_TAG 91AED695716677701AEC6466276F5FCB02BB8E27599B021C449B72A69E5BC01F
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -359,9 +359,9 @@ class SmCommodityController extends SupplierMasterController {
 
     loadSMCommodityGrid() {
         let commodityRequestDTO = {
-            "businessUnit":   this.domain.supplierBusinessUnit,
-            "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.domain.currentSiteCode,
+            "businessUnit":             this.domain.supplierBusinessUnit,
+            "supplierNumber":           this.domain.currentSupplierNumber,
+            "siteCode":                 this.domain.currentSiteCode,
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
         };
         let self = this;

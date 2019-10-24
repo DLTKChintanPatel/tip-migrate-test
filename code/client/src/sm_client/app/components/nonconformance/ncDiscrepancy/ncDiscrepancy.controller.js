@@ -1,4 +1,4 @@
-// LINT_TAG 9E183191FAA3C203CB0D34E877FE9FC494C7D7F5802C12707FF420C6899DEBA8
+// LINT_TAG 4FA13A5BBDF91F161DAD8E4E5E81C19D1A7E858D334A38EBA7EE1057B83CC788
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2181,6 +2181,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.checkModifyNcline();
             this.updateViews();
             this.saveData(false, false);
+            this.serialAssignGridData = [];
             this.getAllocatedBasedOnLetter();
             this.enableDisableFields();
         }
@@ -2852,7 +2853,7 @@ class ncDiscrepancyController extends NonconformanceController {
     }
 
     getAllocatedBasedOnLetter ( notUpdateViews ) {
-        if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
+        if ( (this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T') && this.ncLineItem.ncLetter) {
             let self = this;
             let params = {
                 "ncsn":         this.ncRecord.ncsn,
@@ -2871,7 +2872,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
                             }
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || self.ncRecord.ncQtyNc == 1)) {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
@@ -3769,7 +3770,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         let params1 = {
                             "moduleType":   "NC",
                             "rStatus":      "A",
-                            "mtsn":    data.nclineC.causeMtsn,
+                            "mtsn":         data.nclineC.causeMtsn,
                             "businessUnit": data.nclineC.businessUnit
                         };
                         if ( params1.mtsn != null && params1.mtsn != 0 ) {
@@ -3784,7 +3785,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         let params2 = {
                             "moduleType":   "NC",
                             "rStatus":      "A",
-                            "mtsn":  data.nclineC.correctMtsn,
+                            "mtsn":         data.nclineC.correctMtsn,
                             "businessUnit": data.nclineC.businessUnit
                         };
                         if ( params2.mtsn != null && params2.mtsn != 0 ) {

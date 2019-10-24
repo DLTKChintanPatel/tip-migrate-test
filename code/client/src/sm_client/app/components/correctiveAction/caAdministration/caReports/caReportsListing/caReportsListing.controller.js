@@ -1,4 +1,4 @@
-// LINT_TAG 2F7C683F7AD595E70104F00007FAD89CAA55AC5CDFAE44AF4E1BB13C93F28D22
+// LINT_TAG F758D1311CF6DEAFE034BA744885C8E8D75D04878FCD016DF09C9D943909775C
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -55,23 +55,29 @@ class caReportsListingController extends caReportsController {
             } );
     }
 
-    triggerReport() {
-        this.updateMRUs();
-        this.downloadReport();
+    chooseDownloadReportType() {
+        this.domain.downloadReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
     }
 
-    downloadReport () {
+    downloadReport() {
+        this.updateMRUs();
+        this.performDownloadReport();
+    }
+
+    performDownloadReport () {
         let form = this.constructDownloadForm();
         if (form) {
             form.submit();
             document.body.removeChild( form );
         }
-        return;
+        this.domain.downloadReportScope = undefined;
+        angular.element('#downloadCommentsModel').modal('hide');
     }
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/listing';
+        var url = this.API_BASE_URL + 'ca/listingReport';
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
@@ -173,33 +179,37 @@ class caReportsListingController extends caReportsController {
             return;
         }
         let params = {
-            "caType":               types,
-            "dateCreatedFrom":      this.record.dateCreatedFrom,
-            "dateCreatedTo":        this.record.dateCreatedTo,
-            "caNumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
+            "caTypes":              types,
+            "caDateCreatFrom":      this.record.dateCreatedFrom,
+            "caDateCreatTo":        this.record.dateCreatedTo,
+            "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
             "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caPartStandardCost":   this.record.caPartStandardCost != undefined ? this.record.caPartStandardCost : "",
             "caLocation":           this.record.caLocation != undefined ? this.record.caLocation : "",
             "caWhoResp":            this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
             "caPo":                 this.record.caPo != undefined ? this.record.caPo : "",
             "caSupplier":           this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caSupplierPartNumber": this.record.caSupplierPartNumber != undefined ? this.record.caSupplierPartNumber : "",
-            "caFactoryCode":        this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
+            "caSupPn":              this.record.caSupplierPartNumber != undefined ? this.record.caSupplierPartNumber : "",
+            "factoryCode":          this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
             "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
             "caContract":           this.record.caContract != undefined ? this.record.caContract : "",
             "caProject":            this.record.caProject != undefined ? this.record.caProject : "",
             "caPriority":           this.record.caPriority != undefined ? this.record.caPriority : "",
             "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
             "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatus":             status,
+            "caStatuses":           status,
             "includeInactive":      this.record.includeInactive,
             "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
             "businessUnit":         this.userData.businessUnit,
+            "exportType":           this.domain.reportType.value
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
             params.caLn = this.record.caLn;
+        }
+
+        if (this.record.caPartStandardCost != undefined && this.record.caPartStandardCost != null) {
+            params.partStdCost = this.record.caPartStandardCost;
         }
 
         return params;
@@ -211,8 +221,8 @@ class caReportsListingController extends caReportsController {
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
-        this.record.showSqlQueryOnReport = "F";
-        this.record.includeInactive = "F";
+        this.record.showSqlQueryOnReport = false;
+        this.record.includeInactive = false;
         this.record.caStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
@@ -222,6 +232,7 @@ class caReportsListingController extends caReportsController {
             { "value": 'CLS', "text": '{{vm.vari[0].CLS_MULTI_SELECT}}' },
             { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
         ];
+        this.domain.reportType = { "value": 'PDF', "text": '{{vm.vari[0].PDF_FILE}}' };
     }
 
     allOpenCaStatus() {

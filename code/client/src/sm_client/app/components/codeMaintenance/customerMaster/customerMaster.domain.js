@@ -1,4 +1,4 @@
-// LINT_TAG 31062EE009BDA79ACDC045B7AFC4941578B27C812B927411F1A0017874DF748B
+// LINT_TAG C88C993675932D27A5FBC933BF9396D4EC9D59FEAE8EA3442228536247B5C1D3
 'use strict';
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class customerMasterDomain {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
+        this.selectedCustomerSiteData = {};
     }
 
     recordIsEdited() {
