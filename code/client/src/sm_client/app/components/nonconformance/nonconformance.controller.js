@@ -1,4 +1,4 @@
-// LINT_TAG 8DAAFB5EAC5E5BA43F2445602F311894179489910E755901DF67F1FFF49454F5
+// LINT_TAG 2177EF7D25DA302DA575A5659BAC8289A3CBCD25E05748AD34CE16351C45EB4C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -102,6 +102,7 @@ class NonconformanceController extends ComponentController {
         this.includePopUpInfoDisable = false;
         this.printRelAttachDisable = false;
         this.useSupEmailDisable = true;
+        this.processReport.letters = [];
     }
 
     getUserHasEditAccess(thisScope) {
@@ -384,13 +385,27 @@ class NonconformanceController extends ComponentController {
     }
 
     openReportModal() {
+        this.processReport = {
+            'reportOption':            'selectedCurNc',
+            'includePopUpInformation': false,
+            'printRelatedAttachments': false,
+            'showSqlQueryOnReport':    false,
+            'useEmail':                false,
+            'headerImage':             true,
+            'showSubassy':             true,
+            'includeSerials':          true,
+            'includeNonSerials':       true,
+            'onlySelectedLines':       false
+        };
         this.ncReportOptionChanged();
+        this.processReport.letters = [];
+        if (this.domain.ncData && this.domain.ncData.ncline && this.domain.ncData.ncline.length > 0) {
+            this.processReport.letters = this.domain.ncData.ncline.map(item => item.ncLetter);
+        }
         angular.element('#processReport').modal('show');
     }
 
     downloadReport(reportType) {
-        this.openReportModal();
-
         if (this.validateRequestData()) {
             let form = this.constructDownloadForm(reportType);
             form.submit();
@@ -442,9 +457,17 @@ class NonconformanceController extends ComponentController {
     }
 
     prepParamsForReport() {
-        let params = {};
-        params.ncsn = this.ncsn;
-        params.businessUnit = this.userData.businessUnit;
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "selectedCurNc" || this.processReport.reportOption == "selectedNc") {
+            let dataGrid = getGridInstance("ncListGridContainer");
+            let selectedRows = dataGrid.getSelectedRowsData();
+            params.ncsnList = selectedRows.map(item => item.ncsn);
+        } else {
+            params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
+        }
         return params;
     }
 
