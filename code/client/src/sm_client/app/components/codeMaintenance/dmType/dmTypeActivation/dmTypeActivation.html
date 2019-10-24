@@ -33,7 +33,7 @@
                                 ng-attr-title="{{vm.vari[0].DOCUMENT_HEADER_PAGE}}">{{vm.vari[0].DOCUMENT_HEADER_PAGE}}</label>
                             <select class="form-control"  ng-disabled="vm.isScreenReadOnly" ng-model="vm.domain.dmType.rptHeader"
                                 ng-class="{'required-field': vm.drawRedBorder}"
-                                ng-change="vm.updateCreateModel()"
+                                ng-change="vm.domain.setEditedDMType('rptHeader', vm.domain.dmType.rptHeader);"
                                 ng-options="x for x in vm.domain.rptHeaderList">
                             </select>
                         </div>
