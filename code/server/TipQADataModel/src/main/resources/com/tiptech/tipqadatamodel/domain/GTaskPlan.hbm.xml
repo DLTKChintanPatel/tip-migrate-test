@@ -8,14 +8,14 @@ and open the template in the editor.
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GTaskPlan" optimistic-lock="version" table="G_TASK_PLAN">
     <composite-id>
-        <key-property name="tpsn" column="TPSN" type="long"/>
-        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+        <key-property name="tpsn" column="TPSN" type="long" />
+        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
     </composite-id>
     <property name="parentTpsn" type="long">
-      <column name="PARENT_TPSN" not-null="true" precision="10" scale="0"/>
+      <column name="PARENT_TPSN" not-null="true" />
     </property>
     <property name="sn" type="long">
-      <column name="SN" not-null="true" precision="10" scale="0"/>
+      <column name="SN" not-null="true" />
     </property>
     <property name="moduleType" type="string">
       <column length="4" name="MODULE_TYPE"/>

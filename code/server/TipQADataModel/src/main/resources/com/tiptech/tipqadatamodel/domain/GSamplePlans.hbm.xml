@@ -11,7 +11,7 @@
       </generator>
     </id>
     <property name="planCode" type="string">
-      <column length="4" name="PLAN_CODE" not-null="true">
+      <column length="20" name="PLAN_CODE" not-null="true">
         <comment>Sample Method: A user-defined field that indicates within an inspection criteria the selected sample method. This parameter establishes a default Sample
                 Method that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the criteria screen.
                 This functionality is simply a time saving technique.</comment>

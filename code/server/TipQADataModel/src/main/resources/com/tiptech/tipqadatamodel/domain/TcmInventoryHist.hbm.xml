@@ -11,7 +11,7 @@
             </generator>
         </id>
         <property name="inventoryItemNumber" type="string">
-            <column name="INVENTORY_ITEM_NUMBER" length="100" not-null="true"/>
+            <column name="INVENTORY_ITEM_NUMBER" length="60" not-null="true"/>
         </property>
         <property name="lotCode" type="string">
             <column name="LOT_CODE" length="50" not-null="true"/>
@@ -101,7 +101,7 @@
             <column name="WORK_ORDER" length="50"/>
         </property>
         <property name="partNumber" type="string">
-            <column length="50" name="PART_NUMBER" not-null="true"/>
+            <column length="50" name="PART_NUMBER"/>
         </property>
         <property name="partBuyer" type="string">
             <column length="12" name="PART_BUYER">

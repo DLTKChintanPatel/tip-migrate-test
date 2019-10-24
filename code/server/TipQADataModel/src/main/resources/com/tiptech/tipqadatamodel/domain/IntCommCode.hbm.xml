@@ -15,7 +15,7 @@
       </column>
     </property>-->
     <id name="intCommodityCodeSn" type="long">
-      <column name="INT_COMMODITY_CODE_SN" precision="10" scale="0"/>
+      <column name="INT_COMMODITY_CODE_SN" precision="10" scale="0" not-null="true"/>
     </id>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">

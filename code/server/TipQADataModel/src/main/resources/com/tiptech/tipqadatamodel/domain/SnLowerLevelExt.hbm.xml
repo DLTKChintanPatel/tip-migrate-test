@@ -14,7 +14,7 @@
             <column length="50" name="CONTAINER"/>
         </property>
         <property name="inventoryItemNumber" type="string">
-            <column length="20" name="INVENTORY_ITEM_NUMBER"/>
+            <column length="60" name="INVENTORY_ITEM_NUMBER"/>
         </property>
         <property name="traceByInventoryItemNumber" type="string">
             <column length="1" name="TRACE_BY_INVENTORY_ITEM_NUMBER" not-null="true" default="F"/>

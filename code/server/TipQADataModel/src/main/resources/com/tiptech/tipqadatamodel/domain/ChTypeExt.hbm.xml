@@ -5,7 +5,8 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.ChTypeExt" optimistic-lock="version" table="CH_TYPE_EXT">
         <comment></comment>
-        <id name="chTypePk"  column="CH_TYPE_PK">
+        <id name="chTypePk" type="long">
+            <column name="CH_TYPE_PK" precision="10" scale="0"/>
             <generator class="foreign">
                 <param name="property">chType</param>
             </generator>
@@ -18,7 +19,7 @@
             <column name="TYPE_CODE" length="2" not-null="true"/>
         </property>
         <property name="typeRev" type="long">
-            <column name="TYPE_REV" precision="10" scale="0"/>
+            <column name="TYPE_REV" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="useEmailForCh" type="string">
             <column name="USE_EMAIL_FOR_CH" length="1"/>

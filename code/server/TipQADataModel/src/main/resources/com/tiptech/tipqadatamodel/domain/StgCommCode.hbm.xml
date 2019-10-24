@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.StgCommCode" optimistic-lock="version" table="STG_COMM_CODE">
     <comment>Staging table for TIPQA Commodity Interface</comment>
     <id name="commCodeId" type="long">
-      <column name="COMM_CODE_ID" precision="10" scale="0"/>
+      <column name="COMM_CODE_ID" precision="10" scale="0" not-null="true"/>
         <generator class="native">
             <param name="sequence">STG_COMM_CODE_SEQ</param>
         </generator>
@@ -39,10 +39,10 @@
       <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
     </property>
     <property name="hostLastImportDate" type="timestamp">
-      <column length="7" name="HOST_LAST_IMPORT_DATE"/>
+      <column length="7" name="HOST_LAST_IMPORT_DATE" not-null="true"/>
     </property>
     <property name="hostMrpType" type="string">
-      <column length="20" name="HOST_MRP_TYPE"/>
+      <column length="20" name="HOST_MRP_TYPE" not-null="true"/>
     </property>
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>

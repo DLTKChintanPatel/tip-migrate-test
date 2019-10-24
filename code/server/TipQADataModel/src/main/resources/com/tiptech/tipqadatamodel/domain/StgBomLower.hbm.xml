@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.StgBomLower" optimistic-lock="version" table="STG_BOM_LOWER">
     <comment></comment>
     <id name="bomLowerId" type="long">
-      <column name="BOM_LOWER_ID" precision="10" scale="0"/>
+      <column name="BOM_LOWER_ID" precision="10" scale="0" not-null="true"/>
       <generator class="native">
         <param name="sequence">STG_BOM_LOWER_SEQ</param>
       </generator>

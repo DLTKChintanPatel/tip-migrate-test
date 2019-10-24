@@ -105,13 +105,13 @@
       <column name="ERROR_MSG"/>
     </property>
     <property name="opControlInspection" type="string">
-      <column length="1" name="OP_CONTROL_INSPECTION"/>
+      <column length="1" name="OP_CONTROL_INSPECTION" not-null="true"/>
     </property>
     <property name="opControlManufacturing" type="string">
-      <column length="1" name="OP_CONTROL_MANUFACTURING"/>
+      <column length="1" name="OP_CONTROL_MANUFACTURING" not-null="true"/>
     </property>
     <property name="opControlOsp" type="string">
-      <column length="1" name="OP_CONTROL_OSP"/>
+      <column length="1" name="OP_CONTROL_OSP" not-null="true"/>
     </property>
   </class>
 </hibernate-mapping>
