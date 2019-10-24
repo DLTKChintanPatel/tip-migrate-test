@@ -103,15 +103,15 @@ public class NonconformanceReportService {
     @Autowired
     private NcProcessReportDAO ncProcessReportDAO;
     
-    public ReportResponseDTO generateNcReport(NcBaseDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateNcReportFromUI(NcBaseDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
-        response = this.fillJasperReport(compiledReportFilePath, request);
+        response = this.fillJasperReportFromUI(compiledReportFilePath, request);
         return response;
     }
     
-    public ReportResponseDTO fillJasperReport(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+    public ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         //Using a default ncProcessReportType. Will use type from request DTO after that is completed.
         NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData("SUPPLIER", request.getBusinessUnit()); 
@@ -127,8 +127,9 @@ public class NonconformanceReportService {
         JRBeanCollectionDataSource headerDataSource = new JRBeanCollectionDataSource(headerContents);
         
         //NC Identification Data
-        ArrayList<LabelValuePairDTO> ncIdentificationData = new ArrayList<>();
-        fillIdentificationData(ncIdentificationData, ncRecord, reportLabels);
+        ArrayList<Nonconform> ncIdentificationData = new ArrayList<>();
+        //fillIdentificationData(ncIdentificationData, ncRecord, reportLabels);
+        ncIdentificationData.add(ncRecord);
         JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationData);
         
         //NC Create/Predisp data
@@ -220,14 +221,12 @@ public class NonconformanceReportService {
         } else {
             parameters.put("footerText", null);
         }
-        
         if (!isNull(ncProcessReport.getCloseMtsn())) {
             String closingText = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncProcessReport.getCloseMtsn()), ncProcessReport.getBusinessUnit()).getMemoHtml();
             parameters.put("closingText", closingText);
         } else {
             parameters.put("closingText", null);
         }
-        
         JRBeanCollectionDataSource ncProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(ncProcessReportTypeDataSource);
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
@@ -237,6 +236,109 @@ public class NonconformanceReportService {
         
         return response;
     }
+    
+    public ReportResponseDTO generateNcReport(NcBaseDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
+        response = this.fillJasperReport(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillJasperReport(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
+        String webAppContextPath = context.getRealPath("");
+        String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.properties";
+        Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
+        
+        //NC Report Header Data
+        ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
+        fillHeaderContents(headerContents, ncRecord, reportLabels);
+        JRBeanCollectionDataSource headerDataSource = new JRBeanCollectionDataSource(headerContents);
+        
+        //NC Identification Data
+        ArrayList<LabelValuePairDTO> ncIdentificationData = new ArrayList<>();
+        fillIdentificationData(ncIdentificationData, ncRecord, reportLabels);
+        JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationData);
+        
+        //NC Create/Predisp data
+        ArrayList<NcCreatePreDispReportDTO> ncPredispData = new ArrayList<>();
+        fillCreatePreDispData(ncPredispData, ncRecord, reportLabels);
+        JRBeanCollectionDataSource ncCreatePredispDataSource = new JRBeanCollectionDataSource(ncPredispData);
+        
+        //NC Disposition data
+        ArrayList<NcCreatePreDispReportDTO> ncDispositionData = new ArrayList<>();
+        fillDispositionData(ncDispositionData, ncRecord, reportLabels);
+        JRBeanCollectionDataSource ncDispositionDataSource = new JRBeanCollectionDataSource(ncDispositionData);
+        
+        //NC Cause/Corrective action data
+        ArrayList<NcCreatePreDispReportDTO> ncCauseCa = new ArrayList<>();
+        fillNcCauseCa(ncCauseCa, ncRecord, reportLabels);
+        JRBeanCollectionDataSource ncCauseCaDataSource = new JRBeanCollectionDataSource(ncCauseCa);
+           
+        //NC Approval Data        
+        List<NcAppr> approvalRows = nonconformanceDAO.getNcApprovals(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
+        String approvalComments = (memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncRecord.getApprovalMtsn())? 0 : ncRecord.getApprovalMtsn()), ncRecord.getBusinessUnit()).getText());
+        List<String> approvalAttachments = new ArrayList<>();
+        fillApprovalData(approvalAttachments, ncRecord);
+        JRBeanCollectionDataSource ncApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
+        
+        //NC Closure Data        
+        ArrayList<NcCreatePreDispReportDTO> ncClosureData = new ArrayList<>();
+        fillNcClosureData(ncClosureData, ncRecord, reportLabels);
+        JRBeanCollectionDataSource ncClosureDataSource = new JRBeanCollectionDataSource(ncClosureData);
+        
+        //NC Action History Data        
+        ArrayList<NcAging> ncHistoryData = new ArrayList<>();
+        fillNcActionHistory(ncHistoryData, ncRecord);
+        JRBeanCollectionDataSource ncActionHistoryDataSource = new JRBeanCollectionDataSource(ncHistoryData);
+        
+        //NC Task Plan Data        
+        ArrayList<NcTaskPlanReportDTO> ncTaskPlanData = new ArrayList<>();
+        fillTaskPlanData(ncTaskPlanData, ncRecord);
+        JRBeanCollectionDataSource ncTaskPlanDataSource = new JRBeanCollectionDataSource(ncTaskPlanData);
+        
+        Map parameters = new HashMap();
+        byte dearr[] = userInfo.getReportHeaderImage();
+        if(dearr != null){
+            InputStream companyLogoStream = new ByteArrayInputStream(dearr);
+            BufferedImage image = ImageIO.read(companyLogoStream);
+            parameters.put("companyLogo", image);
+        }
+        parameters.put("reportHeader", "Nonconformance Process Report");
+        parameters.put("ncNumber", ncRecord.getNcnumber());
+        parameters.put("revision", String.valueOf(ncRecord.getRevision()));
+        parameters.put("assignedTo", ncRecord.getNcWhoResp());
+//        parameters.put("assignedToName", "Niraj Patel");
+        parameters.put("initiatedBy", ncRecord.getNcInspector());
+//        parameters.put("initiatedByName", "Niraj Patel");
+        parameters.put("status", ncRecord.getNcStatus());
+        parameters.put("businessUnit", ncRecord.getBusinessUnit());
+        parameters.put("ncQty", ncRecord.getNcQtyNc());
+
+        parameters.put("headerDataSource", headerDataSource);
+        parameters.put("ncIdentificationDataSource", ncIdentificationDataSource);
+        parameters.put("ncCreatePredispDataSource", ncCreatePredispDataSource);
+        parameters.put("ncDispositionDataSource", ncDispositionDataSource);
+        //Multiple ncApprovalData
+        parameters.put("ncApprovalsDataSource", ncApprovalDataSource);
+        parameters.put("ncApprovalComments", approvalComments);
+        parameters.put("ncApprovalAttachments", approvalAttachments);
+        //
+        parameters.put("ncCauseCaDataSource", ncCauseCaDataSource);
+        parameters.put("ncClosureDataSource", ncClosureDataSource);
+        parameters.put("ncActionHistoryDataSource", ncActionHistoryDataSource);
+        parameters.put("ncTaskPlanDataSource", ncTaskPlanDataSource);
+               
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC Process Report.pdf");
+        
+        return response;
+    }
+
     
     private void fillHeaderContents(ArrayList<LabelValuePairDTO> headerContents, Nonconform ncRecord, Map<String,String> reportLabels) {//NOPMD
         //Manually add the pairs
