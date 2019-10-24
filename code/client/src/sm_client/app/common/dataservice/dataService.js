@@ -1,4 +1,4 @@
-// LINT_TAG F510BB276549DEF66C4AB1849FBF821A2130986A53B86F27F533CB3511631645
+// LINT_TAG 4B53B76F77D2ABA07A8D7FB0BD2A3A1B0B44A48564DE323E00E815C0A62C6E0D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8301,6 +8301,10 @@ class DataService {
 
     dmPrintReportHeader(params) {
         return this.doPut("dm/printReportHeader", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcToCh(params) {
+        return this.doPut("nc/ncToChRelation", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
