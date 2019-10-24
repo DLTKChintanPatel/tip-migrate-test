@@ -1,4 +1,4 @@
-// LINT_TAG BB48DF718078DB9EC926E5ACC5B8B3A6FCD7EEB497158BE2DB1E12C57C4F0458
+// LINT_TAG 1C4131778AC080C078A7426F4C03C7CB5C2B319B248FFAB767998AE6E7F6701B
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -35,6 +35,10 @@ class ncNcToChRelationController extends ncReportsController {
         super.activate();
     }
 
+    chooseDownloadReportType() {
+        angular.element('#downloadCommentsModel').modal('show');
+    }
+
     downloadReport() {
         // let form = this.constructDownloadForm();
         // form.submit();
@@ -51,6 +55,7 @@ class ncNcToChRelationController extends ncReportsController {
             document.body.appendChild(dllink);
             dllink.click();
             document.body.removeChild(dllink);
+            angular.element('#downloadCommentsModel').modal('hide');
         });
     }
 
@@ -90,6 +95,7 @@ class ncNcToChRelationController extends ncReportsController {
         params.ncNumber = this.record.ncNumber ? this.record.ncNumber : "";
         params.ncLocation = this.record.locationCode ? this.record.locationCode : "";
         params.showSqlQuery = this.record.showSqlQuery;
+        params.isReportTypePDF = this.reportType.value == "PDF" ? true : false;
         return params;
     }
 
@@ -97,6 +103,7 @@ class ncNcToChRelationController extends ncReportsController {
         this.record.ncNumber = null;
         this.record.locationCode = null;
         this.record.showSqlQuery = false;
+        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
     }
 
     //Find Form Start
