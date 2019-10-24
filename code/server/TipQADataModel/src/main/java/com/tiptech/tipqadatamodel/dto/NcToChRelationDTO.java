@@ -1,4 +1,4 @@
-// LINT_TAG 1698E2E5B885583D98730ADC140ED9586C9D81634EE180F51F6D1F1BCAC65D98
+// LINT_TAG 52AA21E039D3CD55F40755A75ACDAD7B33136E02457AA05F1224538236038580
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -21,7 +21,6 @@ public class NcToChRelationDTO {
     private Date chDateCreat;
     private BigDecimal ncQtyNc;
     private long chsn;
-    private String sqlQuery;
 
     public long getNcsn() {
         return ncsn;
@@ -101,15 +100,6 @@ public class NcToChRelationDTO {
 
     public void setChsn(long chsn) {
         this.chsn = chsn;
-    }
-
-    public String getSqlQuery() {
-        return sqlQuery;
-    }
-
-    public void setSqlQuery(String sqlQuery) {
-        this.sqlQuery = sqlQuery;
-    }
-    
+    }   
     
 }
