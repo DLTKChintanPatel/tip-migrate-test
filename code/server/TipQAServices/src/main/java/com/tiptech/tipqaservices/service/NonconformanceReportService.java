@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -15,6 +16,7 @@ import com.tiptech.tipqadatamodel.domain.NCLabel;
 import com.tiptech.tipqadatamodel.domain.NcActivityLog;
 import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
+import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
@@ -94,6 +96,9 @@ public class NonconformanceReportService {
     @Autowired
     private AccessControlDAO accessConterolDAO;
     
+    @Autowired
+    private NcProcessReportDAO ncProcessReportDAO;
+    
     public ReportResponseDTO generateNcReport(NcBaseDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
@@ -104,6 +109,10 @@ public class NonconformanceReportService {
     
     public ReportResponseDTO fillJasperReport(String compiledReportFilePath, NcBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
+        //Using a default ncProcessReportType. Will use type from request DTO after that is completed.
+        NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData("SUPPLIER", request.getBusinessUnit()); 
+        List <NcProcessReport> ncProcessReportTypeDataSource = new ArrayList<>();
+        ncProcessReportTypeDataSource.add(ncProcessReport);
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.properties";
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
@@ -186,9 +195,25 @@ public class NonconformanceReportService {
         parameters.put("ncClosureDataSource", ncClosureDataSource);
         parameters.put("ncActionHistoryDataSource", ncActionHistoryDataSource);
         parameters.put("ncTaskPlanDataSource", ncTaskPlanDataSource);
-               
+        if (!isNull(ncProcessReport.getIntroMtsn())) {
+            String introText = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncProcessReport.getIntroMtsn()), ncProcessReport.getBusinessUnit()).getMemoHtml();
+            parameters.put("introText", introText);
+        }
+        if (!isNull(ncProcessReport.getPageHeaderMtsn())) {
+            String headerText = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncProcessReport.getPageHeaderMtsn()), ncProcessReport.getBusinessUnit()).getMemoHtml();
+            parameters.put("headerText", headerText);
+        }       
+        if (!isNull(ncProcessReport.getPageFooterMtsn())) {
+            String footerText = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncProcessReport.getPageFooterMtsn()), ncProcessReport.getBusinessUnit()).getMemoHtml();
+            parameters.put("footerText", footerText);
+        }
+        if (!isNull(ncProcessReport.getCloseMtsn())) {
+            String closingText = memoService.getMemoText(new MemoRequestDTO("NC", "A", ncProcessReport.getCloseMtsn()), ncProcessReport.getBusinessUnit()).getMemoHtml();
+            parameters.put("closingText", closingText);
+        }
+        JRBeanCollectionDataSource ncProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(ncProcessReportTypeDataSource);
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         reportService.exportToPdf(jasperPrint, response, ncRecord.getNcnumber()+"_"+"NC Process Report.pdf");
