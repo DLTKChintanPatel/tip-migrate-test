@@ -7,7 +7,7 @@
     <composite-id>
         <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
         <key-property name="srCategory" column="SR_CATEGORY" type="string" length="30" />
-        <key-property name="daysEarlyLate" column="DAYS_EARLY_LATE" type="long" precision="10" scale="0" />
+        <key-property name="daysEarlyLate" column="DAYS_EARLY_LATE" type="long" />
     </composite-id>
     <property name="scaleFactor" type="big_decimal">
       <column name="SCALE_FACTOR" not-null="true" precision="6" scale="2"/>             

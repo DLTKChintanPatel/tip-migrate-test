@@ -8,8 +8,8 @@
             <key-property name="supplierNumber" column="SUPPLIER_NUMBER" type="string" length="30" />
             <key-property name="siteCode" column="SITE_CODE" type="string" length="15" />
             <key-property name="qicCode" column="QIC_CODE" type="string" length="10" />
-            <key-property name="ratingYear" column="R_YR" type="long" precision="10" scale="0" />
-            <key-property name="ratingMonth" column="R_MNT" type="long" precision="10" scale="0" />
+            <key-property name="ratingYear" column="R_YR" type="long" />
+            <key-property name="ratingMonth" column="R_MNT" type="long" />
         </composite-id>
         <property name="srCategory" type="string">
           <column length="30" name="SR_CATEGORY" not-null="true">
