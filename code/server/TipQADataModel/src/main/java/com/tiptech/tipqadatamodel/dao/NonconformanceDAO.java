@@ -1,4 +1,4 @@
-// LINT_TAG B815DDDB1FBCC92CE7CAF358C2B2BE2512C1107529BC3E16CBFCAA95F68DE4FC
+// LINT_TAG 418B8A6B1799AC7269958D2DCBEC293BB12EE6B61D90333B2E30D98F92B495B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -51,10 +51,13 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransHistAudit;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CAdataForNcToCaReport;
+import com.tiptech.tipqadatamodel.dto.CaDataByNcNumber;
 import com.tiptech.tipqadatamodel.dto.FindFormNCRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
@@ -66,6 +69,9 @@ import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
+import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -288,6 +294,13 @@ public class NonconformanceDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Nonconform ncRecord = this.getNonconformance(session, ncsn, businessUnit);
         return ncRecord;
+    }
+    
+    public List<Nonconform> getNonconformance(List<Long> ncsnList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "ncsn", ncsnList));
+        return queryList(Nonconform.class, conditions);
     }
     
     public Nonconform getNonconformance(Session session, long ncsn, String businessUnit) {
@@ -3707,6 +3720,73 @@ public class NonconformanceDAO extends BaseDAO {
         return response;
     }
     
+    public String getNcToChRelationListSql(NCToCHRelationRequestDTO req) {
+        StringBuilder sb = new StringBuilder( 2048 );
+        
+        sb.append(" SELECT NONCONFORM.NCSN, "
+                + "NONCONFORM.NCNUMBER, "
+                + "NONCONFORM.NC_TYPE, "
+                + "CH_IDENTIFICATION.CHNUMBER, "
+                + "CH_IDENTIFICATION.CH_STATUS, "
+                + "NONCONFORM.BUSINESS_UNIT, "
+                + "CH_IDENTIFICATION.CH_WHO_RESP, "
+                + "CH_IDENTIFICATION.CH_DATE_CREAT, "
+                + "NONCONFORM.NC_QTY_NC, "
+                + "CH_EVALUATION.CHSN \n"
+                + " FROM NONCONFORM,CH_IDENTIFICATION,CH_EVALUATION \n"
+                + " WHERE NONCONFORM.NCSN = CH_EVALUATION.NCSN AND NONCONFORM.BUSINESS_UNIT = CH_EVALUATION.BUSINESS_UNIT AND CH_IDENTIFICATION.CHSN = CH_EVALUATION.CHSN AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_EVALUATION.BUSINESS_UNIT \n");
+        
+        if(req.getNcNumber() != null && !req.getNcNumber().isEmpty()){           
+            sb.append(" AND (NONCONFORM.NCNUMBER = :ncNumber) \n");
+        }
+        
+         sb.append(" AND (NONCONFORM.BUSINESS_UNIT = :businessUnit )\n");
+         
+        if(req.getNcLocation() != null && !req.getNcLocation().isEmpty()){           
+            sb.append(" AND (NONCONFORM.NC_LOCATION = :ncLocation) \n");
+        }
+        
+        sb.append(" ORDER BY NONCONFORM.NCSN ASC \n");
+        
+        return sb.toString();
+    }
+    
+    public List<NcToChRelationDTO> ncToChRelationList(NCToCHRelationRequestDTO req){
+        List<NcToChRelationDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        
+        String sql = getNcToChRelationListSql(req);
+        
+        NativeQuery query = session.createNativeQuery( sql );
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        
+        if(req.getNcNumber() != null && !req.getNcNumber().isEmpty()){           
+            query.setParameter("ncNumber", req.getNcNumber());
+        }
+        
+        if(req.getNcLocation() != null && !req.getNcLocation().isEmpty()){           
+            query.setParameter("ncLocation", req.getNcLocation());
+        }
+        
+        List<Object[]> queryData = query.list();
+        
+        for ( Object item[] : queryData ) {
+            NcToChRelationDTO dto = new NcToChRelationDTO();
+            dto.setNcsn(((Number) item[0]).longValue());
+            dto.setNcnumber((String) item[1]);
+            dto.setNcType((String) item[2]);
+            dto.setChnumber((String) item[3]);
+            dto.setChStatus((String) item[4]);
+            dto.setBusinessUnit((String) item[5]);
+            dto.setChWhoResp((String) item[6]);
+            dto.setChDateCreat((Date) item[7]);
+            dto.setNcQtyNc((BigDecimal) item[8]);
+            dto.setChsn(((Number) item[9]).longValue());
+            response.add(dto);
+        }
+        return response;
+    }
+    
     
     public List<NcParetoCountDTO> ncParetoCountList(NcParetoRequestDTO req, String groupTable, String groupDesc, String joinNc, String joinGroup, List<String> businessUnitList){
         List<NcParetoCountDTO> response = new ArrayList<>();
@@ -4411,5 +4491,97 @@ public class NonconformanceDAO extends BaseDAO {
     
     public void moveNcDispManagerHist(Session session, String busUnit, long oldNcsn, long newNcsn, String oldLetter, String newLetter, long oldLineNum, long newLineNum) {
         moveLineDItems(session, "NC_DISP_MANAGER_HIST", busUnit, oldNcsn, newNcsn, oldLetter, newLetter, oldLineNum, newLineNum);
+    }
+    
+    public void fillNcToCaRelationDataSource(List<NcToCaRelDataSourceDTO> dataSource, NcToCaReportRequestDTO request){
+        StringBuilder sb = new StringBuilder(1024);
+        
+        sb.append("Select ncn.NCSN, ncn.NCNUMBER, ncn.NC_TYPE, cor.CANUMBER, cor.CA_STATUS,");
+        sb.append("ncn.BUSINESS_UNIT, cor.CA_WHO_RESP, cor.CA_SUMMARY, cor.CA_QTY_NC, ");
+        sb.append("cor.CA_DATE_CREAT, ncn.NC_PN,ncn.PROCESS_CODE \n");
+        sb.append("FROM NONCONFORM ncn LEFT JOIN NCLINE ncl ON (ncn.NCSN=ncl.NCSN) AND ");
+        sb.append("(ncn.BUSINESS_UNIT=ncl.BUSINESS_UNIT)");
+        sb.append("LEFT JOIN CORRECT cor on (ncl.CANUMBER=cor.CANUMBER) AND ");
+        sb.append("(ncl.BUSINESS_UNIT=cor.BUSINESS_UNIT)");
+        sb.append("LEFT JOIN CA_LINKED_DOCUMENTS cald on (cor.CASN=cald.CASN) AND ");
+        sb.append("(cor.BUSINESS_UNIT=cald.BUSINESS_UNIT) \n");
+        sb.append("WHERE 1=1 AND (ncn.NCSN=cor.MOD_LINK_SN) or ");
+        sb.append("((cor.CASN=cald.CASN) AND (ncn.NCSN=cald.MOD_LINK_SN))\n");
+        sb.append("AND ncn.BUSINESS_UNIT = :businessUnit ");
+        if(!StringHelper.isNullorEmpty(request.getNcNumber())) {
+            sb.append("AND ncn.NCNUMBER = :ncNumber ");
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcLocation())) {
+            sb.append("AND ncn.NC_LOCATION = :ncLocation ");
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcPn())) {
+            sb.append("AND ncn.NC_PN = :ncPN ");
+        }
+        if(!StringHelper.isNullorEmpty(request.getProcessCode())) {
+            sb.append("AND ncn.processCode = :processCode ");
+        }
+        
+        StringBuilder relationDataQuery = new StringBuilder(1024);
+        relationDataQuery.append(sb);
+        relationDataQuery.append("ORDER BY ncn.NCSN ASC");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(relationDataQuery.toString());
+        
+        query.setParameter("businessUnit", request.getBusinessUnit());
+        if(!StringHelper.isNullorEmpty(request.getNcNumber())) {
+            query.setParameter("ncNumber", request.getNcNumber());
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcLocation())) {
+            query.setParameter("ncLocation", request.getNcLocation());
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcPn())) {
+            query.setParameter("ncPN", request.getNcPn());
+        }
+        if(!StringHelper.isNullorEmpty(request.getProcessCode())) {
+            query.setParameter("ncn.processCode", request.getProcessCode());
+        }
+        
+        List<Object[]> queryResponse = query.list();
+        
+        StringBuilder queryNcNumber = new StringBuilder(1024);
+        queryNcNumber.append("Select Distinct ncn.NCNUMBER ");
+        queryNcNumber.append("From ( ");
+        queryNcNumber.append(sb);
+        queryNcNumber.append(" ) ncn Join NONCONFORM on ncn.NCNUMBER = NONCONFORM.NCNUMBER");
+        
+        NativeQuery distinctNcNumberquery = session.createNativeQuery(queryNcNumber.toString());
+        distinctNcNumberquery.setParameter("businessUnit", request.getBusinessUnit());
+        List<String> distinctNcNumberList = distinctNcNumberquery.list();
+        List<CaDataByNcNumber> relationList = new ArrayList<>();
+        
+        for(String ncNumber : distinctNcNumberList){
+            List<CAdataForNcToCaReport> newCaDataListForNc = new ArrayList<>();
+            for(Object result[] : queryResponse){
+                if(result[1].equals(ncNumber)){
+                    CAdataForNcToCaReport newCaDataForNc = new CAdataForNcToCaReport();
+                    newCaDataForNc.setCaNumber((String) result[3]);
+                    newCaDataForNc.setCaStatus((String) result[4]);
+                    newCaDataForNc.setCaAssignedTo((String) result[6]);
+                    newCaDataForNc.setCaSummary((String) result[7]);
+                    newCaDataForNc.setQualityNC((BigDecimal) result[8]);
+                    newCaDataForNc.setCaDateCreate((Date) result[9]);
+                    newCaDataListForNc.add(newCaDataForNc);
+                }
+            }
+            if(newCaDataListForNc.size() <= 0) {
+                continue;
+            }
+            CaDataByNcNumber newRelationForNc = new CaDataByNcNumber();
+            newRelationForNc.setNcNumber(ncNumber);
+            newRelationForNc.setCaData(newCaDataListForNc);
+            relationList.add(newRelationForNc);
+        }
+        NcToCaRelDataSourceDTO ncToCaRelationDataCollection = new NcToCaRelDataSourceDTO();
+        ncToCaRelationDataCollection.setNcToCaRelationList(relationList);
+        ncToCaRelationDataCollection.setQuery(sb.toString());
+        ncToCaRelationDataCollection.setShowQuery(request.isShowSqlQuery());
+        
+        dataSource.add(ncToCaRelationDataCollection);
     }
 }

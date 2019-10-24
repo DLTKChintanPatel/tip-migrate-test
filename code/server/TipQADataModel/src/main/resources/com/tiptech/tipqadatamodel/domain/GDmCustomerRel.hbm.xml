@@ -39,7 +39,7 @@
       </column>
     </property>-->
     <property name="siteId" type="long">
-      <column length="50" name="SITE_ID" />
+      <column precision="10" scale="0" name="SITE_ID" />
     </property>
     <property name="businessUnit" type="string">
       <column length="3" name="BUSINESS_UNIT" not-null="true">

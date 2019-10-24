@@ -4,7 +4,7 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GAgentLogDetail" optimistic-lock="version" table="G_AGENT_LOG_DETAIL">
     <id name="agentLogDetailId" type="long">
-        <column length="10" scale="0" name="AGENT_LOG_DETAIL_ID" not-null="true">
+        <column precision="10" scale="0" name="AGENT_LOG_DETAIL_ID" not-null="true">
             <comment>Log details ID</comment>
         </column>
         <generator class="native">
@@ -12,7 +12,7 @@
         </generator>
     </id>
     <property name="logId" type="long">
-      <column length="10" scale="0" name="LOG_ID" not-null="true">
+      <column precision="10" scale="0" name="LOG_ID" not-null="true">
         <comment>Log header ID</comment>
       </column>
     </property>
@@ -27,7 +27,7 @@
         </column>
     </property>
     <property name="logLevel" type="int">
-      <column length="1" name="LOG_LEVEL" not-null="true">
+      <column precision="1" scale="0" name="LOG_LEVEL" not-null="true">
         <comment>Info, detail, error, exception, or debug</comment>
       </column>
     </property>

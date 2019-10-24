@@ -43,7 +43,7 @@ Contributor(s):
     <class name="com.tiptech.tipqadatamodel.domain.RiSampLevelHist" optimistic-lock="version" table="RI_SAMP_LEVEL_HIST">
         <composite-id>
             <key-property name="planCode" type="string">
-                <column length="20" name="PLAN_CODE" not-null="false">
+                <column length="20" name="PLAN_CODE">
                     <comment>Plan code one of %, F, AUTO, F14, 1916</comment>
                 </column>
             </key-property>
@@ -59,7 +59,7 @@ Contributor(s):
                 </column>
             </key-property>
             <key-property name="currLvlRev" type="long">
-                <column name="CURR_LVL_REV" not-null="true" precision="10" scale="0"/>
+                <column name="CURR_LVL_REV" precision="10" scale="0"/>
             </key-property>
         </composite-id>
         <property name="changeDate" type="timestamp">

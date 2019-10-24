@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgPersonnelBum" optimistic-lock="version" table="STG_PERSONNEL_BUM">
         <comment>Interface Loginid and Personnel Business Unit table.</comment>
         <id name="personnelBumId" type="long">
-            <column name="PERSONNEL_BUM_ID" precision="10" scale="0"/>
+            <column name="PERSONNEL_BUM_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_PERSONNEL_BUM_SEQ</param>
             </generator>
@@ -20,7 +20,7 @@
             <column length="1" name="R_STATUS" not-null="true"/>
         </property>
         <property name="personnelId" type="string">
-            <column length="20" name="PERSONNEL_ID" not-null="false"/>
+            <column length="20" name="PERSONNEL_ID"/>
         </property>
         <property name="transType" type="string">
             <column length="1" name="TRANS_TYPE" not-null="true">

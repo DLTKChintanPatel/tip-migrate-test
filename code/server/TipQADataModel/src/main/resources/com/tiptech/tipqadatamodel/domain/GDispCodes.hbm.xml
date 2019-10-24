@@ -65,7 +65,7 @@
       <column length="1" name="USE_FOR_REWORK" not-null="true"/>
     </property>
     <property name="markNoNaAppr" type="string">
-      <column length="1" name="MARK_NO_NA_APPR">
+      <column length="1" name="MARK_NO_NA_APPR" not-null="true">
         <comment>Flag to denote whether row can be marked as 'Not Applicable' or not.</comment>
       </column>
     </property>

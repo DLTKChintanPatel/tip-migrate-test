@@ -1,4 +1,4 @@
-// LINT_TAG 80A69EC7B4D0C208F48331CB8AE73B1AE6B33D0AEF141C02BF5B78815941E672
+// LINT_TAG B3E70838C97657E8C21422ED4263ED83E7F87382FF0C31A262059806F5D34DD6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,20 +8,26 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.CaTaskPlanDAO;
+import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
 import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.domain.CAtoNCRelationDTO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
 import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CAToAMRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
@@ -33,10 +39,13 @@ import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
+import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
+import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.CaLetterUpdateSaveRequestDTO;
@@ -45,6 +54,7 @@ import com.tiptech.tipqaservices.dto.CaProcessReportListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -110,17 +120,44 @@ public class CorrectiveActionReportService {
     
     @Autowired
     private CaTaskPlanDAO caTaskPlanDAO;
+    
+    @Autowired
+    private CaTypeDAO caTypeDAO;
    
     
-    public ReportResponseDTO generateCorrectiveActionReport(CaBaseDTO request) throws JRException, IOException, Exception {
+    public ReportResponseDTO generateCorrectiveActionReport(CaReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
+        if(request.getReportOption().equals("selectedCurCa")) {
+            String webAppContextPath = context.getRealPath("");
+            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
+            response = this.fillJasperReport(compiledReportFilePath, request);
+        } else if(request.getReportOption().equals("listOfAllCa")) {
+            List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+            response = generateCorrtiveActionListingResultReport(request.getCasnList(), businessUnitList);
+        }
+        return response;
+    }
+    
+    private ReportResponseDTO generateCorrtiveActionListingResultReport(List<Long> caSnList, List<String> businessUnitList) throws JRException{
+        List<Correct> caRecordList = correctiveActionDAO.getCorrectiveActionList(caSnList, businessUnitList);
+
+        JRBeanCollectionDataSource caRecordListSource = new JRBeanCollectionDataSource(caRecordList);
+
+        /* Map to hold Jasper report Parameters */
+        Map<String, Object> parameters = new HashMap<String, Object>();
+        parameters.put("ItemDataSource", caRecordListSource);
+
+        /* Using compiled version(.jasper) of Jasper report to generate PDF */
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
-        response = this.fillJasperReport(compiledReportFilePath, request);
+        String compiledReportFilePath = webAppContextPath + File.separator + "WEB-INF" + File.separator + "reports" + File.separator + "caProcessReport" + File.separator + "caProcessListReport.jasper";
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
+
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "CA Process Report For All CA.pdf");
         return response;
     }
 
-    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, CaBaseDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+    private ReportResponseDTO fillJasperReport(String compiledReportFilePath, CaReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.properties";
@@ -947,7 +984,7 @@ public class CorrectiveActionReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath;
-        compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caListing.jasper";         
+        compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caListing" + File.separator + "caListing.jasper";         
         response = this.fillListing(compiledReportFilePath, request);
         return response;
     }
@@ -957,27 +994,144 @@ public class CorrectiveActionReportService {
         businessUnits.add(request.getBusinessUnit());
 
         businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
-        
         List<CaListingCaTypeDTO> listingData = correctiveActionDAO.getCaListing(request, businessUnits);
         JRBeanCollectionDataSource caListingGroupDataSource = new JRBeanCollectionDataSource(listingData);
  
         Map parameters = new HashMap();
 
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
         
         parameters.put("date", new Date().toString());
         parameters.put("dateRange", simpleDateFormat.format(request.getCaDateCreatFrom()) + " to "
                 + simpleDateFormat.format(request.getCaDateCreatTo()));
         parameters.put("reportHeader", "CA Listing");
-        parameters.put("caListingDataSource", caListingGroupDataSource);
-               
+        parameters.put("caListingDataSource", caListingGroupDataSource);       
+        if(request.isShowSqlQueryOnReport()) {
+            String queryString = correctiveActionDAO.getCaListingSql(request);
+            parameters.put("query", queryString);
+        }
         long start = System.currentTimeMillis();
 
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        if("PDF".equals(request.getExportType())) {
+            reportService.exportToPdf(jasperPrint, response, "CA Listing.pdf");
+        }
+        else if("EXCEL".equals(request.getExportType())) {
+            reportService.exportToExcel(jasperPrint, response, "CA Listing.pdf");
+        }
         
+        return response;
+    }
+    
+    public CaProcessReportSetupResponse getCaProcessReportSetup(CaProcessReportSetupRequest req){
+        CaProcessReportSetupResponse response = new CaProcessReportSetupResponse();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        Long relationCount = caTypeDAO.getDistinctReportRelation(req.getCaList(), businessUnits);
+        if(relationCount == 1){
+            List<CaTypeRptTypeRel> rptRelation = caTypeDAO.getCaType(businessUnits, req.getCaList());
+            for(CaTypeRptTypeRel temp : rptRelation){
+                response.addReportTypeList(temp.getCaRptType());
+            }
+        } else {
+            List<CaProcessReportFullDTO> rpts = correctiveActionDAO.getCaProcessReportList(null, businessUnits);
+            for(CaProcessReportFullDTO temp : rpts){
+                response.addReportTypeList(temp.getCaRptType());
+            }
+        }
+        return response;
+    }
+
+    public ReportResponseDTO generateCaToChRelationReport(CAToCHRelationRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caToChRelation" + File.separator + "caToChRelation.jasper";
+        response = this.fillCaToChRelationReport(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillCaToChRelationReport(String compiledReportFilePath, CAToCHRelationRequestDTO request) throws Exception {
+        List<CaToChRelationDTO> caToChRelationDto = correctiveActionDAO.caToChRelationList(request);
+
+        JRBeanCollectionDataSource caToChRelationDataSource = new JRBeanCollectionDataSource(caToChRelationDto);
+        String sqlString = correctiveActionDAO.getCaToChRelationListSql(request);
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "CA to CH Relation");
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", sqlString);
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caToChRelationDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        if(request.getIsReportTypePDF()){
+            reportService.exportToPdf(jasperPrint, response, "CA to CH Relation.pdf");
+        }else{
+            reportService.exportToExcel(jasperPrint, response, "CA to CH Relation.pdf");
+        }
+        return response;
+    }
+
+    public ReportResponseDTO generateCaToNcRelationReport(CAToNCRelationRequestDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caToNcRelation" + File.separator + "caToNcRelation.jasper";
+        response = this.fillCaToNcRelationReport(compiledReportFilePath, request);
+        return response;
+    }
+
+
+    public ReportResponseDTO fillCaToNcRelationReport(String compiledReportFilePath, CAToNCRelationRequestDTO request) throws  JRException, IllegalArgumentException {
+        ArrayList<CAtoNCRelationDTO> caToNcRelation = new ArrayList<>();
+        caToNcRelation.addAll(correctiveActionDAO.cAtoNCRelationList(request));
+        JRBeanCollectionDataSource caDailyNctivityDataSource = new JRBeanCollectionDataSource(caToNcRelation);
+
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "CA to NC Relation");
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caDailyNctivityDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "CA to NC Relation.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "CA to NC Relation.pdf");
+        }
+        return response;
+    }
+
+    public ReportResponseDTO fillCaToAmRelationReport(String compiledReportFilePath, CAToAMRelationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        List<CaToAmRelationDTO> caToAmRelationDto = correctiveActionDAO.caToAmRelationList(request);
+        
+        JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(caToAmRelationDto);
+        String sqlString = correctiveActionDAO.getCaToAmRelationListSql(request);
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "CA to AM Relation");
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", sqlString);
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        
+        if(request.isIsReportTypePDF()){
+            reportService.exportToPdf(jasperPrint, response, "CA to AM Relation.pdf");
+        }else{
+            reportService.exportToExcel(jasperPrint, response, "CA to AM Relation.pdf");
+        }
+//        reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");  //For Excel
+
+        return response;
+    }
+
+    public ReportResponseDTO generateCaToAmRelationReport(CAToAMRelationRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caToAm" + File.separator + "caToAm.jasper";
+        response = this.fillCaToAmRelationReport(compiledReportFilePath, request);
         return response;
     }
 }

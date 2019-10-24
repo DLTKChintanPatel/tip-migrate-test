@@ -1,4 +1,4 @@
-// LINT_TAG 20CAC225C5828584B652C84AD052132DD4CFFF849125202B2CEF4CD03E62E678
+// LINT_TAG C0879F5E92B7C80BA93F274380ADFC1E72ABBD4400162E9B3693C0E42F69053B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -99,16 +99,19 @@ import com.tiptech.tipqaservices.service.StandardClosureService;
 import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
+import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
 import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
@@ -126,6 +129,7 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -1415,12 +1419,12 @@ public class NonconformanceController {
     }
 
     @RequestMapping(value = "/nc/getReport", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport(@ModelAttribute NcBaseDTO req) {
+    public ResponseEntity<byte[]> downloadReport(@ModelAttribute NcReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
             if (req != null && req.validate()) {
 
-                ReportResponseDTO attachment = nonconformanceReportService.generateNcReport(req);
+                ReportResponseDTO attachment = nonconformanceReportService.generateNcReportFromUI(req);
 
                 byte[] contents = attachment.getAttachment();
 
@@ -1470,6 +1474,34 @@ public class NonconformanceController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
 
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/ncToChRelation", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadNcToChRelationReport(@RequestBody NCToCHRelationRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+                ReportResponseDTO attachment = nonconformanceReportService.generateNcToChRelationReport(req);
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                .filename(filename)
+                .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }
@@ -1952,4 +1984,35 @@ public class NonconformanceController {
         return response;
     }
     
+    @RequestMapping( value = "nc/ncToCaRelation", method = RequestMethod.PUT)
+    public @ResponseBody ResponseEntity<byte[]> getNcToCaReport(@RequestBody NcToCaReportRequestDTO request){
+        ResponseEntity<byte[]> response = null;
+        try{
+            if ( request!= null && request.validate()) {
+
+                ReportResponseDTO attachment = nonconformanceReportService.generateNcToCaRelReport(request);
+
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                .filename(filename)
+                .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        }catch(Exception e){
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        
+        return response;
+    }
 }

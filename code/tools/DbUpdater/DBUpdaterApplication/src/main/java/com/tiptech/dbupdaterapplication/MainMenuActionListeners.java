@@ -205,13 +205,31 @@ public class MainMenuActionListeners implements ActionListener {
                 List<DatabaseColumnProperties> columnsList =  new ArrayList<>();
 
                 NodeList idList = classNode.getElementsByTagName("id");
-                int columnCount = 1 ;
+                NodeList compositeIdList = classNode.getElementsByTagName("composite-id");
+                int columnCount = 1;
 
                 if(idList.getLength() > 0) {
                     Element id = (Element) idList.item(0);
                     DatabaseColumnProperties idProperty = getPropertiesFromElement(id);
                     if(idProperty!=null) {
                         columnsList.add(idProperty);
+                    }
+                }
+                
+                if(compositeIdList.getLength() > 0) {
+                    Element compositeId = (Element) compositeIdList.item(0);
+                    NodeList keyPropertyList = compositeId.getElementsByTagName("key-property");
+                    for(int i = 0; i < keyPropertyList.getLength(); i++) {
+                        Element keyPropertyElement = (Element) keyPropertyList.item(i);
+                        DatabaseColumnProperties keyProperty = getKeyPropertiesFromElement(keyPropertyElement);
+                        if(keyProperty != null) {
+                            columnsList.add(keyProperty);
+                        } else {
+                            keyProperty = getPropertiesFromElement(keyPropertyElement);
+                            if(keyProperty != null) {
+                                columnsList.add(keyProperty);
+                            }
+                        }
                     }
                 }
 
@@ -260,7 +278,9 @@ public class MainMenuActionListeners implements ActionListener {
                             if (properties.getColmunType().toLowerCase().contains("long") ||
                                     properties.getColmunType().toLowerCase().contains("int") ||
                                     properties.getColmunType().toLowerCase().contains("decimal") ||
-                                    properties.getColmunType().toLowerCase().contains("short")
+                                    properties.getColmunType().toLowerCase().contains("short") ||
+                                    properties.getColmunType().toLowerCase().contains("byte") ||
+                                    properties.getColmunType().toLowerCase().contains("integer")
                             ){
                                 if("mssql".equalsIgnoreCase(databaseType)) {
                                     if (!sourceProperty.getColmunType().toLowerCase().contains("numeric")) {
@@ -388,6 +408,8 @@ public class MainMenuActionListeners implements ActionListener {
             String columnName = c.getAttribute("name");
             String columnSize = null;
             if (dataType.toLowerCase().contains("integer") ||
+                dataType.toLowerCase().contains("int") ||
+                dataType.toLowerCase().contains("byte") ||
                 dataType.toLowerCase().contains("decimal") ||
                 dataType.toLowerCase().contains("long") ||
                 dataType.toLowerCase().contains("short") ||
@@ -403,6 +425,39 @@ public class MainMenuActionListeners implements ActionListener {
                 columnSize = "0";
             }
             return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable);
+        } catch (Exception e) {
+            //System.out.println(e.getMessage());
+            return  null;
+        }
+    }
+    
+    private DatabaseColumnProperties getKeyPropertiesFromElement(Element columnElement) {
+        try {
+            String columnName = columnElement.getAttribute("column");
+            if(columnName.length() > 0){
+                String dataType = columnElement.getAttribute("type");
+                String columnSize = null;
+                if (dataType.toLowerCase().contains("integer") ||
+                    dataType.toLowerCase().contains("int") ||  
+                    dataType.toLowerCase().contains("byte") ||     
+                    dataType.toLowerCase().contains("decimal") ||
+                    dataType.toLowerCase().contains("long") ||
+                    dataType.toLowerCase().contains("short") ||
+                    dataType.toLowerCase().contains("boolean") )
+                {
+                    columnSize = columnElement.getAttribute("precision");
+                } else {
+                    columnSize = columnElement.getAttribute("length");
+                }
+                boolean isNullable = columnElement.getAttribute("not-null").isEmpty();
+
+                if (columnSize.isEmpty()) {
+                    columnSize = "0";
+                }
+                return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable);
+            } else {
+                return null;
+            }
         } catch (Exception e) {
             //System.out.println(e.getMessage());
             return  null;

@@ -69,7 +69,7 @@
         </property>
         <!--errorMsg-->
         <property name="errorMsg" type="string">
-            <column name="ERROR_MSG"/>
+            <column length="100" name="ERROR_MSG"/>
         </property>
         <property name="effectiveFrom" type="timestamp">
             <column length="7" name="EFFECTIVE_FROM"/>

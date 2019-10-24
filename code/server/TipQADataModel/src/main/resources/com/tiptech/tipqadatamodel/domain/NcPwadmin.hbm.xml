@@ -255,7 +255,7 @@
       <column length="1" name="ALLOW_MARK_DISP_ACTION_COMP" not-null="true"/>
     </property>
     <property name="allowUserHoldNc" type="string">
-      <column length="1" name="ALLOW_USER_HOLD_NC" not-null="true"/>
+      <column length="1" name="ALLOW_USER_HOLD_NC"/>
     </property>
     <property name="allowMarkDispInspectComp" type="string">
       <column length="1" name="ALLOW_MARK_DISP_INSPECT_COMP" not-null="true"/>
