@@ -1,4 +1,4 @@
-// LINT_TAG 12829F5CCE37AB900C0BD8D9FDC9AF0F9A47798DA0113DB1942E9DFE97F4E61C
+// LINT_TAG 1DE728A4A461059490DBEAE3D72FDFB7B5F0683B7FA649A640C0F6ECFB739663
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.CAtoNCRelationDTO;
 import com.tiptech.tipqadatamodel.domain.Ca6MPopup;
 import com.tiptech.tipqadatamodel.domain.Ca6MPopupCodesRel;
 import com.tiptech.tipqadatamodel.domain.CaAging;
@@ -30,6 +31,7 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BetterQueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.CAListResultDTO;
 import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
@@ -71,6 +73,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -3171,5 +3174,85 @@ public class CorrectiveActionDAO extends BaseDAO {
         sb.append(" ORDER BY CORRECT.CASN ASC \n");
 
         return sb.toString();
+    }
+
+    public List<CAtoNCRelationDTO> cAtoNCRelationList(CAToNCRelationRequestDTO req) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT " +
+                "CORRECT.CASN, " +
+                "CORRECT.CANUMBER, " +
+                "CORRECT.CA_DATE_CREAT, " +
+                "CA_LINKED_DOCUMENTS.MOD_LINK_NUM, " +
+                "CA_LINKED_DOCUMENTS.MOD_LINK_SN, " +
+                "CORRECT.BUSINESS_UNIT, " +
+                "CORRECT.CA_PN, " +
+                "NONCONFORM.NC_STATUS, " +
+                "NONCONFORM.NC_QTY_NC, " +
+                "NONCONFORM.NC_DATE_CREAT, " +
+                "NONCONFORM.NC_WHO_RESP, " +
+                "NONCONFORM.NC_SUMMARY ");
+        sql.append(" FROM CORRECT ");
+        sql.append(" LEFT JOIN " +
+                "CA_LINKED_DOCUMENTS ON (CORRECT.CASN=CA_LINKED_DOCUMENTS.CASN) " +
+                "AND (CORRECT.BUSINESS_UNIT=CA_LINKED_DOCUMENTS.BUSINESS_UNIT) ");
+        sql.append(" LEFT JOIN NONCONFORM ON " +
+                " (CA_LINKED_DOCUMENTS.MOD_LINK_SN=NONCONFORM.NCSN) ");
+        sql.append(" AND (CA_LINKED_DOCUMENTS.BUSINESS_UNIT=NONCONFORM.BUSINESS_UNIT) ");
+        sql.append(" WHERE (CA_LINKED_DOCUMENTS.MOD_LINK_FROM = 'NC') " +
+                " AND (CORRECT.BUSINESS_UNIT = :businessUnit  ) ");
+
+        if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()) {
+            sql.append(" AND (CORRECT.CA_LOCATION = :locationCode ) ");
+        }
+
+        if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()) {
+            sql.append(" AND (CORRECT.CASN = :caNumber) ");
+        }
+
+        if(req.getCaPartNumber() != null && !req.getCaPartNumber().isEmpty()) {
+            sql.append(" AND (CORRECT.CA_PN = :partNumber) ");
+        }
+
+        sql.append(" and (CORRECT.CA_TYPE in('AA','AB','C','C2','C3','CB','CE','CX','DI','EA','EM','EN','ES','F','FC','" +
+                "GC','GF','GR','IA','IS','IY','KK','LA','LC','LH','MM','NP','NW','PA','PB','PC','PD','PE','PF','PG','PH','P" +
+                "I','PJ','PK','PU','PX','PY','RS','SC','SM','SQ','SR','T','TB','TD','TK','TL','TS','TZ','UM','VB','WR','ZZ') " +
+                ") ");
+        sql.append(" order by CORRECT.CASN, CA_LINKED_DOCUMENTS.MOD_LINK_NUM ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString() );
+
+        query.setParameter("businessUnit", req.getBusinessUnit());
+
+        if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()) {
+            query.setParameter("locationCode", req.getCaLocation());
+        }
+
+        if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()) {
+            query.setParameter("caNumber", req.getCaNumber());
+        }
+
+        if(req.getCaPartNumber() != null && !req.getCaPartNumber().isEmpty()) {
+            query.setParameter("partNumber", req.getCaPartNumber());
+        }
+        List<CAtoNCRelationDTO> response = new ArrayList<>();
+        List<Object[]> queryResult =  query.list();
+        for(Object[] item : queryResult) {
+            CAtoNCRelationDTO dto = new CAtoNCRelationDTO();
+            int index = 0;
+            dto.setCasn(((Number) item[index++]).longValue());
+            dto.setCanumber((String)item[index++]);
+            dto.setCaDateCreat((Date) item[index++]);
+            dto.setModLinkNum((String) item[index++]);
+            dto.setModLinkSn(((Number) item[index++]).longValue());
+            dto.setBusinessUnit((String) item[index++]);
+            dto.setCaPn((String) item[index++]);
+            dto.setNcStatus((String) item[index++]);
+            dto.setNcQtyNc((BigDecimal) item[index++]);
+            dto.setNcDateCreat((Date)item[index++]);
+            dto.setNcWhoResp((String) item[index++]);
+            dto.setNcSummary((String) item[index]);
+            response.add(dto);
+        }
+        return  response;
     }
 }
