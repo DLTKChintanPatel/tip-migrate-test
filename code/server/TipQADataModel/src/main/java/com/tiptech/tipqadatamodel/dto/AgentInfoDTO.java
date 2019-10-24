@@ -99,7 +99,6 @@ public class AgentInfoDTO {
         else {
             this.agentOptionsString = (String)queryResult[14];
         }
-        this.agentOptionsString = this.agentOptionsString.replace("\"TM\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"}", "\"TM\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"},\"DASHBOARD\":{\"SMTPFrom\":\"\",\"SMTPReplyTo\":\"\",\"SMTPSubject\":\"\",\"SMTPCarbonCopy\":\"\",\"SMTPHeaderMsg\":\"\",\"SMTPFooterMsg\":\"\"}");
         this.agentOptions = jsonToTypeOptions(AgentOptions.class, this.agentOptionsString);
         this.revisedBy = (String)queryResult[15];
         this.dateRevised = (Date)queryResult[16];
