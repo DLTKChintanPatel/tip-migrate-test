@@ -1,4 +1,4 @@
-// LINT_TAG 2475DD280AA6029FA25BA3273A5335EB64EB118217C7227D339A5E22A5B4B444
+// LINT_TAG B6604318B2FE5C63A05E195ABCFA38D3EB5E049EFFA0461DDA4A1173D84BC8B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -170,6 +170,13 @@ public class NonconformanceReportService {
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         //Using a default ncProcessReportType. Will use type from request DTO after that is completed.
         NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData("SUPPLIER", request.getBusinessUnit()); 
+        
+        //TODO: Identification Report for Type Full is causing error. Report for Abbrev1 and Abbrev2 is generating properly
+        //The following code will be removed after Full Identification is complete.
+        if ("F".equals(ncProcessReport.getReportIdType())) {
+            ncProcessReport.setReportIdType("A");
+        }
+        
         List <NcProcessReport> ncProcessReportTypeDataSource = new ArrayList<>();
         ncProcessReportTypeDataSource.add(ncProcessReport);
         String webAppContextPath = context.getRealPath("");
