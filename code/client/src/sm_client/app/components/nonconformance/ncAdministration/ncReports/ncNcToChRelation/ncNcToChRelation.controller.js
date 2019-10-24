@@ -1,4 +1,4 @@
-// LINT_TAG 5F0FAD371D33AD14F8FAA150FC2F48C5904672D0DB4F8CB21333C08FC540F9E7
+// LINT_TAG BB48DF718078DB9EC926E5ACC5B8B3A6FCD7EEB497158BE2DB1E12C57C4F0458
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -44,7 +44,7 @@ class ncNcToChRelationController extends ncReportsController {
         this.dataService.printNcToCh(params).then(result => {
             var contentDispositionHeader = result.headers('Content-Disposition');
             var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([ result.data ], { "type": 'application/pdf' });
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
             let dllink = document.createElement('a');
             dllink.href = window.URL.createObjectURL(file);
             dllink.setAttribute("download", fileName);
