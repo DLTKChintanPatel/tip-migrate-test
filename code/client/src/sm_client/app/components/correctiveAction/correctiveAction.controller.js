@@ -1,4 +1,4 @@
-// LINT_TAG D383EC4D87FA2069D3FABF302B526B7CF3A8128ECBCAA85FA7B23AE5117F5CF7
+// LINT_TAG 4F0E76766A83BC6CB44F7F4B3BCDEFF8AD0B4F9B5692900B628E43C29C1633D3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -41,9 +41,9 @@ class CorrectiveActionController extends ComponentController {
         };
         this.processReport = {
             "reportOption":            "selectedCurCa",
-            "printRelatedAttachments": "F",
-            "useEmail":                "F",
-            "headerImage":             "T",
+            "printRelatedAttachments": false,
+            "useEmail":                false,
+            "headerImage":             true,
         };
         this.caSubscriptionSaveSuccessAction = null;
         this.focusId = null;
@@ -967,6 +967,15 @@ class CorrectiveActionController extends ComponentController {
         let params = {};
         params.casn = this.casn;
         params.businessUnit = this.userData.businessUnit;
+        params.casnList = [];
+        params.reportType = this.processReport.reportType;
+        params.reportOption = this.processReport.reportOption;
+        params.printRelatedAttachments = this.processReport.printRelatedAttachments;
+        params.useEmail = this.processReport.useEmail;
+        params.headerImage = this.processReport.headerImage;
+        angular.forEach(this.domain.allSelectedListRows, function (value) {
+            params.casnList.push(value.casn);
+        });
         return params;
     }
 
@@ -2225,7 +2234,7 @@ class CorrectiveActionController extends ComponentController {
     }
 
     downloadProcessReport() {
-        //download report endpoind
+        this.downloadReport();
     }
 }
 
