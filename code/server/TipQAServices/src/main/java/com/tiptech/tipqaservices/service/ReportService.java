@@ -1,4 +1,4 @@
-// LINT_TAG 9F905EEAC8DD86C602C5C47DFB090BC19BBEE09D220CC2E6F376104890AA4097
+// LINT_TAG 699B494C22AFE6F689E029AFCD36FD82545603E4C26D6610F0572A5A24CD4033
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,9 +34,11 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
+import net.sf.jasperreports.engine.export.JRXlsExporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
+import net.sf.jasperreports.export.SimpleXlsReportConfiguration;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -89,6 +91,38 @@ public class ReportService {
         response.setAttachment(report);
         response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
+        return success;
+    }
+    
+    /**
+     * Convert multiple report to pdf stream
+     */
+    public boolean exportToExcel(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName) throws JRException{
+        boolean success = false;
+        long start = System.currentTimeMillis();
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        JRXlsExporter exporter = new JRXlsExporter();	
+
+//      exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
+//      exporter.setParameter(JRXlsExporterParameter.OUTPUT_STREAM, outputStream);
+//	exporter.setParameter(JRExporterParameter.OUTPUT_FILE_NAME, outPutFileName);
+//	exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.TRUE);
+
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));    
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
+        SimpleXlsReportConfiguration configuration = new SimpleXlsReportConfiguration();
+        configuration.setOnePagePerSheet(true);
+        configuration.setDetectCellType(true);
+        configuration.setCollapseRowSpan(false);
+        exporter.setConfiguration(configuration);
+        exporter.exportReport();
+        byte[] report = outputStream.toByteArray();
+        response.setAttachment(report);
+        if(outPutFileName.endsWith(".pdf")) {
+            outPutFileName = outPutFileName.replace(".pdf",".xls");
+        }
+        response.setFilename(outPutFileName);   
+        logger.info("Excel creation time : "+ (System.currentTimeMillis() - start));
         return success;
     }
     
