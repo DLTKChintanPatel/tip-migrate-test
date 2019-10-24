@@ -1,4 +1,4 @@
-// LINT_TAG 2F7C683F7AD595E70104F00007FAD89CAA55AC5CDFAE44AF4E1BB13C93F28D22
+// LINT_TAG 5EB5AEC8F081A838F2A290756B4B89C74095E7CE09D8A90FC78A130CEBFB5552
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -71,7 +71,7 @@ class caReportsListingController extends caReportsController {
 
     constructDownloadForm () {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/listing';
+        var url = this.API_BASE_URL + 'ca/listingReport';
         var form = document.createElement( "form" );
         form.method = "POST";
         form.action = url;
@@ -173,9 +173,9 @@ class caReportsListingController extends caReportsController {
             return;
         }
         let params = {
-            "caType":               types,
-            "dateCreatedFrom":      this.record.dateCreatedFrom,
-            "dateCreatedTo":        this.record.dateCreatedTo,
+            "caTypes":              types,
+            "caDateCreatFrom":      this.record.dateCreatedFrom,
+            "caDateCreatTo":        this.record.dateCreatedTo,
             "caNumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
             "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
@@ -192,7 +192,7 @@ class caReportsListingController extends caReportsController {
             "caPriority":           this.record.caPriority != undefined ? this.record.caPriority : "",
             "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
             "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatus":             status,
+            "caStatuses":           status,
             "includeInactive":      this.record.includeInactive,
             "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
             "businessUnit":         this.userData.businessUnit,
