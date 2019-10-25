@@ -81,6 +81,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
             self.templateCaCodeGridData = self.domain.taskPlanTemplateNameData;
             self.curruntGridDataCopy = angular.copy(self.templateCaCodeGridData);
+            self.caCodeAttachSettings.attachmentGrp = 0;
+            self.caCodeNotes = "";
             if (self.templateCaCodeGridData && self.templateCaCodeGridData.length > 0) {
                 self.selectedCaCodeIndex = 0;
                 self.selectedCaCode = self.templateCaCodeGridData[self.selectedCaCodeIndex];
@@ -144,6 +146,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.templateCaCodeGridData = [];
         this.dataObject = {};
         this.caCodeNotes = "";
+        this.caCodeAttachSettings.attachmentGrp = 0;
         this.disabledLowerDataField = true;
         this.disabledUpperDataField = false;
         this.dataObject.whoModified = this.userData.loginId;
@@ -303,6 +306,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.newRec = this.selectedCaCodeIndex;
         let dataGrid = getGridInstance(this.caTaskPlanTemplateResultListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedCaCodeIndex);
+        this.caCodeNotes = "";
+        this.caCodeAttachSettings.attachmentGrp = 0;
     }
 
     deleteCaCodeData() {
@@ -733,6 +738,29 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         }
         this.selectedCaCode.attachGrpTaskPlan = grp;
         this.domain.caCodeDataEdited = true;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField || !vm.dataObject || vm.dataObject.businessUnit != vm.userData.businessUnit';
+        editorConfig.bindingOptions = {
+            "value":    'vm.caCodeNotes',
+            "readOnly": 'vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField || !vm.dataObject || vm.dataObject.businessUnit != vm.userData.businessUnit',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 
