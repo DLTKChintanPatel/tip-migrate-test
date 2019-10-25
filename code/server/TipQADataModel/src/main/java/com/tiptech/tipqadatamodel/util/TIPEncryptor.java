@@ -1,3 +1,5 @@
+package com.tiptech.tipqadatamodel.util;
+
 import java.io.UnsupportedEncodingException;
 import java.security.InvalidKeyException;
 import java.security.Key;

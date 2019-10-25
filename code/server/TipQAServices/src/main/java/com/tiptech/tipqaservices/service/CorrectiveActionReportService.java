@@ -1,4 +1,4 @@
-// LINT_TAG 178749F9C3B5DDB7C418194B1204E1EC96185BA63CE86587981434F458666AAB
+// LINT_TAG 229479BADC2871D01947F38162429EB3C34AF6B1FD07D727A8FD89EA1A32D5CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -30,6 +30,8 @@ import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaHistoryReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaHistoryReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
@@ -1115,6 +1117,49 @@ public class CorrectiveActionReportService {
             reportService.exportToPdf(jasperPrint, response, "CA to NC Relation.pdf");
         } else {
             reportService.exportToExcel(jasperPrint, response, "CA to NC Relation.pdf");
+        }
+        return response;
+    }
+    
+    public ReportResponseDTO generateCaHistoryReport(CaHistoryReportRequestDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caHistory" + File.separator + "caHistory.jasper";
+        response = this.fillCaHistoryReport(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillCaHistoryReport(String compiledReportFilePath, CaHistoryReportRequestDTO request) throws  JRException, IllegalArgumentException {
+        ArrayList<CaHistoryReportPrintDTO> caHistoryList = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        caHistoryList.addAll(correctiveActionDAO.caHistoryListForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits));
+        JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(caHistoryList);
+        String sqlString = correctiveActionDAO.getCaHistoryReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit());
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedFrom());
+        String dateFrom = df.format(request.getDateCreatedTo());
+        String dateRange = dateFrom + " TO " + dateTo;
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "CA History");
+        parameters.put("groupBy", request.getGroupBy());
+        parameters.put("dateRange", dateRange);
+        if("caPn".equals(request.getGroupBy())) {
+            parameters.put("groupByName", "Part Number"); 
+        } else if ("caSupplier".equals(request.getGroupBy())) {
+            parameters.put("groupByName", "Supplier"); 
+        }
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", sqlString);
+        }   
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caHistoryDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "CA History.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "CA History.xls");
         }
         return response;
     }
