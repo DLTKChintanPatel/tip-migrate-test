@@ -191,6 +191,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                 this.relationNewRecord = true;
                 this.saveNcLoginIdRel(newRows);
             }
+            this.multiSelectFindForm = false;
         } else {
             //For Single
             if ( data && data[0] ) {
@@ -205,6 +206,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
     }
 
     saveRelation() {
+        $log.info("saveRelation");
         let data = [];
         let param = angular.copy(this.selectedRelation);
         data.push(param);

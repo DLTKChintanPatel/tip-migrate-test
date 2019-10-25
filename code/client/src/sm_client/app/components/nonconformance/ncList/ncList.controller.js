@@ -318,7 +318,8 @@ class NcListController extends NonconformanceController {
             "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.mode = 'infinite';
         gridConfig.height = 500;
 
         gridConfig.bindingOptions = {

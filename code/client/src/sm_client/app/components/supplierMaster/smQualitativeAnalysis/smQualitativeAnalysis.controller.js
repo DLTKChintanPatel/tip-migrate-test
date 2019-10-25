@@ -3,7 +3,7 @@
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class SmQualitativeAnalysisController extends SupplierMasterController {
     constructor(smQAService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -39,14 +39,14 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
         this.isSmQualitativeViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmQualitativeViewOnly;
         this.totalScore = 0; 
-        this.smQAGridData=[];
+        this.smQAGridData = [];
         
         let self = this;                
-        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+        $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             self.loadQAData(); 
         }); 
 
-        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+        $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -59,7 +59,7 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    self.$state.go(self.stateName, {}, { reload: self.stateName });
                 }
             }
             
@@ -76,41 +76,44 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
 
         this.activate();
         
-        
     //     let userData = this.dataService.getUser().getUserData();
     }
     
-     activate() {
+    activate() {
         super.activate(); 
         this.loadQAData(); 
-        this.applyMenuItemAccess()
+        this.applyMenuItemAccess();
     }
 
-    loadQAData(){
-        if(this.userData.businessUnitObj.activateSupplierBySiteCode === 'T'){
-            if(this.domain.getCurrentSiteCode()){
+    loadQAData() {
+        if (this.userData.businessUnitObj.activateSupplierBySiteCode === 'T') {
+            if (this.domain.getCurrentSiteCode()) {
                 this.siteCode = this.domain.getCurrentSiteCode();
-            }
-            else{
+            } else {
                 this.siteCode = null;
             }
         }
-        else{
+        else {
             // Not sure on this one...
-            this.siteCode = this.userData.businessUnitObj.defaultSiteCode
+            this.siteCode = this.userData.businessUnitObj.defaultSiteCode;
         }
         let params = {
             supplierNumber : this.domain.currentSupplierNumber,
             siteCode : this.siteCode,            
             businessUnit : this.domain.supplierBusinessUnit,
-            srCategory : this.domain.getCurrentSupplier().srCategory
+            srCategory : this.domain.getCurrentSupplier().srCategory,
+            manageSupplierBySiteCode: this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
         }
-        this.smQAService.getQualitativeAnanlysisData(params).then(data => {
-            $log.info('getQualitativeAnanlysisData', data);
+        this.smQAService.getQualitativeAnalysisData(params).then(data => {
+            $log.info('getQualitativeAnalysisData', data);
             if(data.message){
-
-            }
-            else{
+                if (data.message.indexOf("exception") >= 0) {
+                    this.warningMessage = data.message;
+                } else {
+                    this.warningMessage = this.vari[0][data.message];
+                }
+                angular.element('#warningMess').modal('show');
+            } else {
                 let result = this.calculateIndividualScore(data)
                 this.smQAGridData = result.srQICRanksList
                 this.calculateTotalScore();

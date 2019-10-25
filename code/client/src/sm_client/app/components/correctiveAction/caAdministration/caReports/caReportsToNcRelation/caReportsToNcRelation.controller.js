@@ -38,7 +38,7 @@ class CaReportsToNcRelationController extends caReportsController {
             "caNumber":     "",
             "caLocation":   "",
             "caPartNumber": "",
-            "showSqlQuery": "F",
+            "showSqlQuery": false,
         };
         this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
     }

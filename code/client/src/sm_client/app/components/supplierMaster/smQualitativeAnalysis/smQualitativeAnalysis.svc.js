@@ -14,12 +14,12 @@ class smQAService {
     //     return this.dataService.validatePO(params).then(result => result.data);
     // }
 
-    getQualitativeAnanlysisData(request){
-        return this.dataService.getQualitativeAnanlysisData(request).then(result => result.data);
+    getQualitativeAnalysisData(request){
+        return this.dataService.getQualitativeAnalysisData(request).then(result => result.data);
     }
 
     saveSmQICRanks(request){
-        return this.dataService.saveQualitativeAnanlysisData(request).then(result => result.data);
+        return this.dataService.saveQualitativeAnalysisData(request).then(result => result.data);
     }
 
     getListGridColumns(lang, viewonly){
