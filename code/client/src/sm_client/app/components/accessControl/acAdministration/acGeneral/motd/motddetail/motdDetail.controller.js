@@ -202,6 +202,29 @@ class MotdDetailController extends MotdController {
                 } );
         }
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 500;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.motdTextUpdated();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.record.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.record.motdCommentText',
+            "readOnly": 'vm.record.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default MotdDetailController;

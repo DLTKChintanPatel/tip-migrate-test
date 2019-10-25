@@ -21,7 +21,8 @@
                         <div class="row">
                             <div class="col-sm-12 col-md-12">
                                 <div style="margin-top:6px">
-                                    <textarea id="popMotdMemo" class="form-control" ng-disabled="true" rows="15" ng-model="vm.currMotdText"></textarea>
+                                    <!-- <textarea id="popMotdMemo" class="form-control" ng-disabled="true" rows="15" ng-model="vm.currMotdText"></textarea> -->
+                                    <div id="popMotdMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                                     <attachmentbar class="dropup" settings="vm.motdAttachmentSettings" save-parent="vm.saveMotdAttachment(attachmentGrp)"></attachmentbar>
                                 </div>
                             </div>
