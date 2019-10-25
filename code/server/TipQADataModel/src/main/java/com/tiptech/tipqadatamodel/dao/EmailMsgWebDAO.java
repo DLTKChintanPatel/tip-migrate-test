@@ -93,8 +93,13 @@ public class EmailMsgWebDAO extends BaseDAO {
         }
         return isSuccess;
     }
-
+    
     public boolean insertEmailMsgWebRecord(GEmailMsgWeb emailMsg) {
+        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        return insertEmailMsgWebRecord(session, emailMsg);
+    }
+
+    public boolean insertEmailMsgWebRecord(org.hibernate.Session session, GEmailMsgWeb emailMsg) {
         boolean isSuccess = false;
         try {
             ZNextId msgId = getNext("G_EMAIL_MSG_WEB", emailMsg.getBusinessUnit(), "MSG_ID");
@@ -151,7 +156,6 @@ public class EmailMsgWebDAO extends BaseDAO {
                     + "             :subject, \n"
                     + "             :fromEmail) ");
 
-            Session session = sessionFactory.getCurrentSession();
             NativeQuery query = session.createNativeQuery(sb.toString());
             query.setParameter("msgId", emailMsg.getMsgId());
             query.setParameter("recipientCode", emailMsg.getRecipientCode());

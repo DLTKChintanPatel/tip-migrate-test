@@ -28,6 +28,11 @@ public class AgingDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger( AgingDAO.class );
 
     public Date getPreviousActionDate ( String module, long sequenceNumber, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getPreviousActionDate(session, module, sequenceNumber, businessUnit);
+    }
+    
+    public Date getPreviousActionDate (Session session, String module, long sequenceNumber, String businessUnit ) {
         String agingTableName = module + "_AGING";
         String agingSeqFieldName = module + "SN";
 
@@ -44,7 +49,6 @@ public class AgingDAO extends BaseDAO {
         } else {
             sql.append( "BUSINESS_UNIT = :BUSINESS_UNIT" );
         }
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
 

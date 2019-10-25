@@ -14,6 +14,7 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -124,6 +125,14 @@ public final class TipUtils {
                 br.close();
             }
             result = sb.toString();
+        }
+        return result;
+    }
+    
+    public static boolean isApprovalGroup(String cand) {
+        boolean result = false;
+        if (StringUtils.isNotEmpty(cand) && cand.equals(cand.toUpperCase()) && !StringUtils.isNumeric(cand)) {
+            result = true;
         }
         return result;
     }

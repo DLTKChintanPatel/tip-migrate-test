@@ -52,8 +52,18 @@ public class NotificationTemplateDAO extends BaseDAO {
         
         return response;
     }
+    
+    public GNotificationTemplate getNotificationTemplate(
+            String description,
+            String moduleType,
+            List<String> businessUnitList
+    ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getNotificationTemplate(session, description, moduleType, businessUnitList);
+    }
 
     public GNotificationTemplate getNotificationTemplate(
+            Session session, 
             String description,
             String moduleType,
             List<String> businessUnitList
@@ -76,7 +86,6 @@ public class NotificationTemplateDAO extends BaseDAO {
         if(moduleType != null && !moduleType.isEmpty()) {
             sb.append(" AND DESCRIPTION = :description ");
         }
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnit", businessUnitList);
         if(moduleType != null && !moduleType.isEmpty()) {

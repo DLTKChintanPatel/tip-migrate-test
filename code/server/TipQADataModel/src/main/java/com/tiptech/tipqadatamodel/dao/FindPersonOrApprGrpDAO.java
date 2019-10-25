@@ -12,6 +12,7 @@ import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
+import org.hibernate.query.NativeQuery;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -170,7 +171,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
 
         sql.append("SELECT G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP, ");
         sql.append(" G_APPR_GROUPS_TO_LOGIN_REL.LOGINID, AC_IDS.FIRSTNAME, AC_IDS.LASTNAME, ");
-        sql.append(" G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_PRIMARY ");
+        sql.append(" G_APPR_GROUPS_TO_LOGIN_REL.USE_AS_PRIMARY, AC_IDS.EMAIL ");
         sql.append(" FROM G_APPR_GROUPS_TO_LOGIN_REL ");
         sql.append(" INNER JOIN AC_IDS ON AC_IDS.LOGINID = G_APPR_GROUPS_TO_LOGIN_REL.LOGINID");
         sql.append(" WHERE (G_APPR_GROUPS_TO_LOGIN_REL.APPROVAL_GROUP = :APPROVAL_GROUP) ");
@@ -188,7 +189,7 @@ public class FindPersonOrApprGrpDAO extends BaseDAO{
              session = sessionFactory.getCurrentSession();
         }
        
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
 
         query.setParameter("APPROVAL_GROUP", approvalGroup);
         query.setParameter("APPLIES_TO_MODULE", module);

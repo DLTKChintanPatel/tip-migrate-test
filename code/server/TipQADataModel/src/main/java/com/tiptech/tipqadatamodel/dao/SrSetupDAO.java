@@ -53,6 +53,10 @@ public class SrSetupDAO extends BaseDAO{
 
     public SrSetup getActiveCategory(String categoryName, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
+        return getActiveCategory(session, categoryName, businessUnit);
+    }
+    
+    public SrSetup getActiveCategory(Session session, String categoryName, String businessUnit){
         Criteria cr = session.createCriteria(SrSetup.class);
         cr.add(Restrictions.eq("srCategory", categoryName));
         cr.add(Restrictions.eq("businessUnit", businessUnit));

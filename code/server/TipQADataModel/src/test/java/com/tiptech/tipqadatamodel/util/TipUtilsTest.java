@@ -4,6 +4,8 @@ package com.tiptech.tipqadatamodel.util;
 //import java.math.BigDecimal;
 import org.junit.After;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -61,6 +63,20 @@ public class TipUtilsTest {
 //        assertTrue(TipUtils.longEqual(one, two));
 //        two = new Long("5");
 //        assertFalse(TipUtils.longEqual(one, two));
+    }
+    
+    @Test
+    public void testIsApprovalGroup() {
+        System.out.println("isApprovalGroup");
+        String up = "ABC";
+        String mix = "ABc";
+        String low = "abc";
+        String num = "123";
+        
+       assertTrue("upper", TipUtils.isApprovalGroup(up));
+       assertFalse("mixed case", TipUtils.isApprovalGroup(mix));
+       assertFalse("lower case", TipUtils.isApprovalGroup(low));
+       assertFalse("numeric", TipUtils.isApprovalGroup(num));
     }
     
 }

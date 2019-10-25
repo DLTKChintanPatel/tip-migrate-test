@@ -17,6 +17,7 @@ public class ApprovalGroupToLoginDTO extends BaseDTO {
     private String loginId;
     private String firstName;
     private String lastName;
+    private String email;
     private boolean useAsPrimary;
     
     public ApprovalGroupToLoginDTO(Object[] queryResult){
@@ -25,6 +26,7 @@ public class ApprovalGroupToLoginDTO extends BaseDTO {
         this.firstName = (String)queryResult[2];
         this.lastName = (String)queryResult[3];
         this.useAsPrimary = StringHelper.simpleStringToBoolean((String)queryResult[4]);
+        this.email = (String)queryResult[5];
     }
     
     public String getApprovalGroup() {
@@ -65,5 +67,13 @@ public class ApprovalGroupToLoginDTO extends BaseDTO {
 
     public void setUseAsPrimary(boolean useAsPrimary) {
         this.useAsPrimary = useAsPrimary;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }

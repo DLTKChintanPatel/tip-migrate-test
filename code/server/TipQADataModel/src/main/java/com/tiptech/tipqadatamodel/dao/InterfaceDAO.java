@@ -514,7 +514,12 @@ public class InterfaceDAO {
         return response == null || response.isEmpty() ? null : response.get(0);
     }
     
-    public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws SQLException, IOException {
+    public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return getAgentInfo(session, businessUnit, serviceType, interfaceAgent, interfaceType);
+    }
+    
+    public AgentInfoDTO getAgentInfo(Session session, String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
 
         if (interfaceType.equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()) || interfaceType.equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
@@ -534,8 +539,7 @@ public class InterfaceDAO {
             sql.append("  and AGENT_TYPE = :agentType ");
         }
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
         query.setParameter("agentType", interfaceAgent);

@@ -394,7 +394,6 @@ public class NcTypeHistDTO {
     private String lockSubstepOrder;
     private String lockNcEndItemSn;
     private String forceDefectLoc;
-    //Non DB Field
     private String notiTempltWarnUser;
     private String notiTempltEscalation;
     private String notiTempltAssigned;
@@ -3423,46 +3422,6 @@ public class NcTypeHistDTO {
         this.forceDefectLoc = forceDefectLoc;
     }
 
-    public String getNotiTempltWarnUser() {
-        return notiTempltWarnUser;
-    }
-
-    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
-        this.notiTempltWarnUser = notiTempltWarnUser;
-    }
-
-    public String getNotiTempltEscalation() {
-        return notiTempltEscalation;
-    }
-
-    public void setNotiTempltEscalation(String notiTempltEscalation) {
-        this.notiTempltEscalation = notiTempltEscalation;
-    }
-
-    public String getNotiTempltAssigned() {
-        return notiTempltAssigned;
-    }
-
-    public void setNotiTempltAssigned(String notiTempltAssigned) {
-        this.notiTempltAssigned = notiTempltAssigned;
-    }
-
-    public String getNotiTempltApproved() {
-        return notiTempltApproved;
-    }
-
-    public void setNotiTempltApproved(String notiTempltApproved) {
-        this.notiTempltApproved = notiTempltApproved;
-    }
-
-    public String getNotiTempltTaskCompleted() {
-        return notiTempltTaskCompleted;
-    }
-
-    public void setNotiTempltTaskCompleted(String notiTempltTaskCompleted) {
-        this.notiTempltTaskCompleted = notiTempltTaskCompleted;
-    }
-
     public String getUseEmailForNc() {
         return useEmailForNc;
     }
@@ -3487,20 +3446,60 @@ public class NcTypeHistDTO {
         this.useEmailForTaskCompleted = useEmailForTaskCompleted;
     }
 
-    public String getNotiTempltReassigned() {
-        return notiTempltReassigned;
-    }
-
-    public void setNotiTempltReassigned(String notiTempltReassigned) {
-        this.notiTempltReassigned = notiTempltReassigned;
-    }
-
     public String getLockPnRevFldGen() {
         return lockPnRevFldGen;
     }
 
     public void setLockPnRevFldGen(String lockPnRevFldGen) {
         this.lockPnRevFldGen = lockPnRevFldGen;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTmpltWarnUser) {
+        this.notiTempltWarnUser = notiTmpltWarnUser;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTmpltEscalation) {
+        this.notiTempltEscalation = notiTmpltEscalation;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTmpltAssigned) {
+        this.notiTempltAssigned = notiTmpltAssigned;
+    }
+
+    public String getNotiTempltApproved() {
+        return notiTempltApproved;
+    }
+
+    public void setNotiTempltApproved(String notiTmpltApproved) {
+        this.notiTempltApproved = notiTmpltApproved;
+    }
+
+    public String getNotiTempltTaskCompleted() {
+        return notiTempltTaskCompleted;
+    }
+
+    public void setNotiTempltTaskCompleted(String notiTmpltTaskCompleted) {
+        this.notiTempltTaskCompleted = notiTmpltTaskCompleted;
+    }
+
+    public String getNotiTempltReassigned() {
+        return notiTempltReassigned;
+    }
+
+    public void setNotiTempltReassigned(String notiTmpltReassigned) {
+        this.notiTempltReassigned = notiTmpltReassigned;
     }
     
 }

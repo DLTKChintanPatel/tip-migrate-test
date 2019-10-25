@@ -300,7 +300,7 @@ public class NcTypeDAO extends BaseDAO {
         return ncTypeHist;
     }
     
-    public NcTypeHist getNcTypeHistRecord(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
+    public NcTypeHistDTO getNcTypeHistRecord(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTypeHist.class);
         
@@ -309,7 +309,16 @@ public class NcTypeDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", aBusinessUnitList));
         NcTypeHist ncTypeHist = (NcTypeHist) cr.uniqueResult(); 
         
-        return ncTypeHist;
+        NcTypeHistDTO dto = new NcTypeHistDTO();
+        PropertyHelper.copyProperties(ncTypeHist, dto);
+        NcTypeExtHist ext = ncTypeHist.getNcTypeExtHist();
+        if ( ext == null) {
+            ext = new NcTypeExtHist();
+        }
+        String[] exclude = {"ncTypeHistPk", "ncTypePk", "typeRev", "businessUnit", "typeCode" };
+        PropertyHelper.copyProperties(ext, dto, exclude);
+        
+        return dto;
     }
     
     public List<NcTypeHist> getNcTypeHistoryList(String typeCode, List<String> businessUnitList){

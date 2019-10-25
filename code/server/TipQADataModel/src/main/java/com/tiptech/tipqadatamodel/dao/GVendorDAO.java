@@ -83,6 +83,10 @@ public class GVendorDAO {
     @Transactional
     public GVendor getGVendor(String supplier, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getGVendor(session, supplier, businessUnit);
+    }
+    
+    public GVendor getGVendor(Session session, String supplier, String businessUnit) {
         Criteria cr = session.createCriteria(GVendor.class);
         cr.add(Restrictions.eq("VNumber", supplier));
         cr.add(Restrictions.eq("businessUnit", businessUnit));

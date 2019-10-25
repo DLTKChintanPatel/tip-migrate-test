@@ -179,8 +179,8 @@ public class NotificationService {
                             //override the getPasswordAuthentication method
                             protected PasswordAuthentication getPasswordAuthentication() {
                                 return new PasswordAuthentication(smtpUserName, smtpPassword);
-                                    }
-                            };
+                            }
+                        };
                         Session session = Session.getInstance(props, auth);
                         sendEmail(session, smtpUserName, smtpUserName, email, "TIPQA Alert", request.getMessageText(), dateUtils.getCurrentDBDate());
                         response.setSuccess(true);
