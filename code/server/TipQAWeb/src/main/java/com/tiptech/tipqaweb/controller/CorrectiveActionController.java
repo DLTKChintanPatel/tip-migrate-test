@@ -1,4 +1,4 @@
-// LINT_TAG EBCB396BB86782DE05108966480F8657042FC2598BB024522C1ADCC5604718FE
+// LINT_TAG E955B624CBB48FFA3F5B2225DF224400160E9892DE42E9E5CDE2CA0E02C7BF14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,6 +127,7 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.dto.CaHistoryReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
@@ -1555,6 +1556,33 @@ public class CorrectiveActionController {
         ResponseEntity<byte[]> response = null;
         try {
             ReportResponseDTO attachment = correctiveActionReportService.generateCaToNcRelationReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/report/history", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadCahistory(@RequestBody CaHistoryReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = correctiveActionReportService.generateCaHistoryReport(req);
             byte[] contents = attachment.getAttachment();
 
             HttpHeaders headers = new HttpHeaders();
