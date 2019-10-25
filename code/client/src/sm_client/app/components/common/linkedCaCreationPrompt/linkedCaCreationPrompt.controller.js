@@ -158,6 +158,7 @@ class LinkedCaCreationPromptController {
     selectedCaType() {
         let rows = getGridInstance(this.caTypeGridContainerLinkedCa).getSelectedRowsData();
         if (rows.length > 0) {
+            angular.element("#caTypeModal").modal("hide");
             this.createCaWithCaType(rows[0]);
         }
     }
