@@ -1,4 +1,4 @@
-// LINT_TAG 7B8DAFE1742046378F5480B93269A74880099348AEFD31CD9FC9545F8481A7DD
+// LINT_TAG 1A108541E5FE52CBE7A3B23D8288258B63F064600D14FFECE47A3D10E800A8DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
@@ -42,6 +43,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -174,15 +176,49 @@ public class CaTypeDAO {
         return caTypeList;
     }
     
+    public CaTypeHistDTO getCaTypeHistDTO(String type, Long typeRev, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCaTypeHistDTO(session, type, typeRev, buList);
+    }
+    
+    public CaTypeHistDTO getCaTypeHistDTO(Session session, String type, Long typeRev, List<String> buList) {
+        CaTypeHistDTO response = null;
+        CaTypeHist hist = getCaTypeHist(session, type, typeRev, buList);
+        if (hist != null) {
+            response = new CaTypeHistDTO();
+            PropertyHelper.copyProperties(hist, response);
+            
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<CaTypeExtHist> criteria = builder.createQuery(CaTypeExtHist.class);
+            Root<CaTypeExtHist> root = criteria.from(CaTypeExtHist.class);
+            
+            final List<Predicate> predicates = new ArrayList<>(1);
+            predicates.add(builder.equal(root.get("caTypeHistPk"), response.getCaTypeHistPk()));
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            
+            List<CaTypeExtHist> recordList = session.createQuery(criteria).getResultList();
+            if (!recordList.isEmpty()) {
+                CaTypeExtHist ext = recordList.get(0);
+                String[] exclude = { "caTypeHistPk", "typeCode", "typeRev", "businessUnit" };
+                PropertyHelper.copyProperties(ext, response, exclude);
+            } 
+        }
+        return response;
+    }
+    
     public CaTypeHist getCaTypeHist(String type, Long typeRev, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
+        return getCaTypeHist(session, type, typeRev, businessUnitList);
+    }
+    
+    public CaTypeHist getCaTypeHist(Session session, String type, Long typeRev, List<String> businessUnitList) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaTypeHist> criteria = builder.createQuery(CaTypeHist.class);
         Root<CaTypeHist> root = criteria.from(CaTypeHist.class);
 
         /** Build Predicate List Begins */
         final List<Predicate> predicates = new ArrayList<>(3);
-        if(!isNull(type) && !type.isEmpty()) {
+        if(StringUtils.isNotEmpty(type) ) {
             predicates.add(builder.equal(root.get("type"), type));
         }
         if(!isNull(typeRev)) {
