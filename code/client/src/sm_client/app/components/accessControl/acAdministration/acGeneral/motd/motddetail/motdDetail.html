@@ -125,7 +125,8 @@
         <div class="col-sm-12 col-md-12">
             <div style="border: 1px solid #e2e0e1; padding: 10px;">
                 <label class="wrap-lablel equal-margin" ng-attr-title="{{vm.vari[0].MOTD}}">{{vm.vari[0].MOTD}}</label>
-                <textarea id="motdMemo" class="form-control" ng-disabled="vm.record.isScreenReadOnly" ng-change="vm.motdTextUpdated()" rows="15" ng-model="vm.record.motdCommentText"></textarea>
+                <!-- <textarea id="motdMemo" class="form-control" ng-disabled="vm.record.isScreenReadOnly" ng-change="vm.motdTextUpdated()" rows="15" ng-model="vm.record.motdCommentText"></textarea> -->
+                <div id="motdMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.motdAttachmentSettings" save-parent="vm.saveMotdAttachment(attachmentGrp)"></attachmentbar>
             </div>
         </div>

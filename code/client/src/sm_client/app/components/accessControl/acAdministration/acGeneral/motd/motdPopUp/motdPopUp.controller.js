@@ -5,6 +5,7 @@ import $log from 'hlog';
 //var parentScope = {};
 var motdChildScope = {};
 var motdList = [];
+import { getDefaultHtmlEditorConfig } from '../../../../../components.controller';
 
 class MotdPopUpController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService) {
@@ -126,6 +127,18 @@ class MotdPopUpController {
         this.currMotd = this.motdList[this.currentRecordIndex];
         this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
         //this.scope.$broadcast('MOTD_POP_RECORD_CHANGED');
+    }
+
+    getEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        editorConfig.readOnly = true;
+        editorConfig.bindingOptions = {
+            "value":    'vm.currMotdText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 
