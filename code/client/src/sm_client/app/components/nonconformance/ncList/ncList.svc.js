@@ -92,6 +92,7 @@ class ncListService {
                 "alignment": 'center',
                 "dataField": 'ncNumber',
                 "dataType":  'string',
+                "sortOrder": 'asc',
                 "caption":   lang.NC_NUMBER
             },
             {
