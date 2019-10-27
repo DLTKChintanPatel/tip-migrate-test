@@ -1,4 +1,4 @@
-// LINT_TAG 229479BADC2871D01947F38162429EB3C34AF6B1FD07D727A8FD89EA1A32D5CB
+// LINT_TAG D1A9D38A285133BC57F455215F6E74EEA8472FA1E57861B4D2D88517F64644F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1105,9 +1105,13 @@ public class CorrectiveActionReportService {
         ArrayList<CAtoNCRelationDTO> caToNcRelation = new ArrayList<>();
         caToNcRelation.addAll(correctiveActionDAO.cAtoNCRelationList(request));
         JRBeanCollectionDataSource caDailyNctivityDataSource = new JRBeanCollectionDataSource(caToNcRelation);
+        String sqlString = correctiveActionDAO.getCaToNcRelationListSql(request);
 
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA to NC Relation");
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", sqlString);
+        }
 
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caDailyNctivityDataSource);
