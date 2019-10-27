@@ -1,4 +1,4 @@
-// LINT_TAG 66EE04B78A02B906179391640CC9EEB24D85EA3F9F2FBD2DEB8B99FE69B9B582
+// LINT_TAG 633FB84902A38EC4FAEEA4BCB9C4B71BCFB8C00FEA3742136179524BDEEA6FC3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,8 +71,6 @@ import java.nio.file.Files;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -156,9 +154,8 @@ public class NonconformanceReportService {
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
             String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
             if("allNcInCq".equals(request.getReportOption()) || "selectedNc".equals(request.getReportOption())) {
-                String strDate = getCurrentLocalDateTimeStamp();
-                String folderName = "NonconformanceProcessReports" + "_" + strDate;
-                String actualfolderPath = reportTempFolder+File.separator+"NonconformanceProcessReports" + "_" + strDate;
+                String folderName = "NonconformanceProcessReports";
+                String actualfolderPath = reportTempFolder+File.separator + folderName;
                 File file = new File(actualfolderPath);
                 if(file.mkdirs()) {
                     List<Long> ncSnList = request.getNcsnList();
@@ -1483,9 +1480,6 @@ public class NonconformanceReportService {
         }
         return response;
         
-    }
-    private String getCurrentLocalDateTimeStamp() {
-        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
     }
     
     private String getSqlQueryForNcProcessReportFromUI(long ncsn, String businessUnit) {
