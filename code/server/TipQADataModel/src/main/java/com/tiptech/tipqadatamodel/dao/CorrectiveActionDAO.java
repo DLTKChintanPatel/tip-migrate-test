@@ -1,4 +1,4 @@
-// LINT_TAG 91E2BB266617126424DCEA71A987A6B826D2E6BB75D7AC19E460ACE85C009F76
+// LINT_TAG 8B99A4E9A64324EE189DF857E9E33AC23269D9C5D9D03C32C4459A3168103B04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,12 +118,13 @@ public class CorrectiveActionDAO extends BaseDAO {
     public String getCaToAmRelationListSql(CAToAMRelationRequestDTO req) {
         StringBuilder sb = new StringBuilder( 2048 );
         
-        sb.append("select CORRECT.CASN,CORRECT.CANUMBER,CORRECT.BUSINESS_UNIT,AM_RECORD.AMSN,AM_RECORD.SCHEDULED_DATE,AM_RECORD.AUDIT_STATUS,AM_RECORD.ASSIGNED_TO "
+        sb.append(" SELECT CORRECT.CASN,CORRECT.CANUMBER,CORRECT.BUSINESS_UNIT,AM_RECORD.AMSN,AM_RECORD.SCHEDULED_DATE, \n"
+                + " AM_RECORD.AUDIT_STATUS,AM_RECORD.ASSIGNED_TO \n"
                 + "FROM CORRECT,AM_RECORD,AM_RESULT \n" +
-                "WHERE AM_RECORD.AMSN = AM_RESULT.AMSN\n" +
-                "AND AM_RECORD.BUSINESS_UNIT = AM_RESULT.BUSINESS_UNIT AND AM_RESULT.CA_NUMBER = CORRECT.CANUMBER \n" +
-                "AND AM_RESULT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n" +
-                "AND (CORRECT.BUSINESS_UNIT = :businessUnit) ");
+                " WHERE AM_RECORD.AMSN = AM_RESULT.AMSN\n" +
+                " AND AM_RECORD.BUSINESS_UNIT = AM_RESULT.BUSINESS_UNIT AND AM_RESULT.CA_NUMBER = CORRECT.CANUMBER \n" +
+                " AND AM_RESULT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n" +
+                " AND (CORRECT.BUSINESS_UNIT = :businessUnit) ");
         if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){           
             sb.append(" AND (CORRECT.CANUMBER = :caNumber) \n");
         }
