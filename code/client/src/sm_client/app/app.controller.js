@@ -1,4 +1,4 @@
-// LINT_TAG 71C3D002BFE92892761DDB0651CD299FA74314A85A9CEB9C1C888700ADFA7ADC
+// LINT_TAG BE313BDE712A2E0D446E52464CF98F93AFF353DF8C61022E17158C1804C35EAD
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3048,6 +3048,13 @@ class AppController extends ComponentController {
                                         "url":        "app.ncreports.ncworkorderspecificrouter",
                                         "parentName": "app.ncreports.ncworkorderspecificrouter",
                                         "accessType": this.userData.menuAccessMap.NCfrmGblRouterRpt119 ? this.userData.menuAccessMap.NCfrmGblRouterRpt119.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmNcHistoryRpt119'),
+                                        "name":       lang.NC_LISTING,
+                                        "url":        "app.ncreports.ncreportslisting",
+                                        "parentName": "app.ncreports.ncreportslisting",
+                                        "accessType": this.userData.menuAccessMap.NCfrmNcHistoryRpt119 ? this.userData.menuAccessMap.NCfrmNcHistoryRpt119.accessType : "N"
                                     }
                                 ]
                             }

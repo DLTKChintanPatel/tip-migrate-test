@@ -67,7 +67,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.whoModified" name="none" autocomplete="off"><span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" ng-model="vm.record.ncWhoResp" name="none" autocomplete="off"><span ng-click="vm.openLoginIdForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -79,7 +79,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].RECEIVER_NUMBER}}">{{vm.vari[0].RECEIVER_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncRecNum" name="none" autocomplete="off"><span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" ng-model="vm.record.ncReceivernumber" name="none" autocomplete="off"><span ng-click="vm.openReceiverFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -125,6 +125,12 @@
                 <div class="col-md-12">
                     <input type="checkbox" ng-model="vm.record.includeInactiveTypes"/>
                     <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-md-12">
+                    <input type="checkbox" ng-model="vm.record.includeLineNumber"/>
+                    <label>{{vm.vari[0].INCLUDE_LINE_NUMBER}}</label>
                 </div>
             </div>
         </div>

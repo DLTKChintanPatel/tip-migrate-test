@@ -1,4 +1,4 @@
-// LINT_TAG 8375BE5FA7CFD6601BE5F59AA3B0A115BD4B3F5533DD5E22C449FDD5173B202B
+// LINT_TAG A98A0F435EBA6F1E29E798EC92F71E17A7B635390F1A71CC3564D0105DC48522
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8328,6 +8328,10 @@ class DataService {
 
     printCaToNc(params) {
         return this.doPut("ca/CAtoNCRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcListing(params) {
+        return this.doPut("nc/report/listing", params, undefined, { "responseType": "arraybuffer" });
     }
 
     printCaResponsePending(params) {
