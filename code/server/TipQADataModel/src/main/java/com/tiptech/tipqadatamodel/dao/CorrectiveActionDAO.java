@@ -1,4 +1,4 @@
-// LINT_TAG E236E4CA504437652A22F94A1F9593461638E4D885ED2952A683356633F182A5
+// LINT_TAG 41F9883E62874ABAA3A9C10D0B9F5672943E9BF6F3029926DFC7EA346DB4AC29
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3241,7 +3241,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
 
         if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()){
-            sb.append(" AND (CORRECT.CA_TYPE = :caLocation) \n");
+            sb.append(" AND (CORRECT.CA_LOCATION = :caLocation) \n");
         }
 
         sb.append(" ORDER BY CORRECT.CASN ASC \n");
