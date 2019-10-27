@@ -1,4 +1,4 @@
-// LINT_TAG DB59751E5E99AE32451B2BF0101BDA04339B9E75795F162748A1F537D9932B17
+// LINT_TAG BE1B7AC411234C796FFFC8BCE4F3C913465ED3C4564510847E98452401DAB7A7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -551,11 +551,11 @@ public class NonconformanceReportService {
                             ncRecord.getBusinessUnit());
                     if(childNc != null) {
                         subAssyInfo.setChildNcNumber(childNc.getNcnumber());
+                        subAssyInfo.setStatus(childNc.getNcStatus());
                     }
                 }
                 subAssyInfo.setReferenceDesignator(ncLine.getReferenceDesignator());
                 subAssyInfo.setAssignedTo(ncLine.getLoginid());
-                subAssyInfo.setStatus(""); // TODO: need to fill with correct datasource
                 List<SubassyComponentPartInfoDTO> subAssyList = new ArrayList<>();
                 subAssyList.add(subAssyInfo);
                 letter.setSubassyInfo(subAssyList);
@@ -683,11 +683,11 @@ public class NonconformanceReportService {
                             ncRecord.getBusinessUnit());
                     if(childNc != null) {
                         subAssyInfo.setChildNcNumber(childNc.getNcnumber());
+                        subAssyInfo.setStatus(childNc.getNcStatus());
                     }
                 }
                 subAssyInfo.setReferenceDesignator(ncLineD.getReferenceDesignator());
                 subAssyInfo.setAssignedTo(ncLineD.getLoginid());
-                subAssyInfo.setStatus(""); // TODO: need to fill with correct datasource
                 List<SubassyComponentPartInfoDTO> subAssyList = new ArrayList<>();
                 subAssyList.add(subAssyInfo);
                 letter.setNcSubAssayList(subAssyList);
