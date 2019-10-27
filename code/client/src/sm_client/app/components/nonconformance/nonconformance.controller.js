@@ -1,4 +1,4 @@
-// LINT_TAG 2177EF7D25DA302DA575A5659BAC8289A3CBCD25E05748AD34CE16351C45EB4C
+// LINT_TAG 62DEC085D1B8C6EC564192C46AB88EF67D013C87F04638D78350F98166552447
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3586,18 +3586,29 @@ class NonconformanceController extends ComponentController {
     }
 
     setNcTypeToNcProcessReportType() {
-        if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getNcTypeToNcProcessReportType(params).then(data => {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        if (this.domain.ncProcessTypeList == null || this.domain.ncProcessTypeList.length < 1) {
+            this.dataService.getNcProcessReportTypeList(params).then(data => {
                 console.log(data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.ncTypeToNcProcessReportList = data.data.ncTypeToNcProcessReportList;
-                    this.filterReportSetup();
+                    this.domain.ncProcessTypeList = data.data.processReportList;
+                    if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
+                        this.dataService.getNcTypeToNcProcessReportType(params).then(data => {
+                            console.log(data);
+                            if (data.message) {
+                                let warningMessage = data.message;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.ncTypeToNcProcessReportList = data.data.ncTypeToNcProcessReportList;
+                                this.filterReportSetup();
+                            }
+                        });
+                    }
                 }
             });
         } else {
@@ -3615,6 +3626,11 @@ class NonconformanceController extends ComponentController {
 
         if (this.reportTypeList != null && this.reportTypeList.length > 0) {
             this.processReport.reportType = this.reportTypeList[0];
+        } else {
+            this.reportTypeList = this.domain.ncProcessTypeList.map(item => item.ncRptType);
+            if (this.reportTypeList != null && this.reportTypeList.length > 0) {
+                this.processReport.reportType = this.reportTypeList[0];
+            }
         }
     }
 
