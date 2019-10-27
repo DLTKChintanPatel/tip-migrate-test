@@ -1,4 +1,4 @@
-// LINT_TAG D1A9D38A285133BC57F455215F6E74EEA8472FA1E57861B4D2D88517F64644F
+// LINT_TAG C13206830AD204A77A4B91F1873131C1BA765A9D19B473A6FFBB7FB19D8E0485
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,13 +25,14 @@ import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CAResponsePendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToAMRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaHistoryReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.CaHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaLetterDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingCaTypeDTO;
@@ -1120,7 +1121,7 @@ public class CorrectiveActionReportService {
         if(request.isIsReportTypePDF()) {
             reportService.exportToPdf(jasperPrint, response, "CA to NC Relation.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "CA to NC Relation.pdf");
+            reportService.exportToExcel(jasperPrint, response, "CA to NC Relation.xls");
         }
         return response;
     }
@@ -1200,4 +1201,38 @@ public class CorrectiveActionReportService {
         response = this.fillCaToAmRelationReport(compiledReportFilePath, request);
         return response;
     }
+
+    public ReportResponseDTO generateCaResponsePendingReport(CAResponsePendingRequestDTO request) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caResponsePending" + File.separator + "caResponsePending.jasper";
+        response = this.fillCaResponsePendingReport(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillCaResponsePendingReport(String compiledReportFilePath, CAResponsePendingRequestDTO request) throws Exception {
+        ArrayList<Correct> caResponsePendingReport = new ArrayList<>();
+        caResponsePendingReport.addAll(correctiveActionDAO.getCaResponsePending(request));
+        JRBeanCollectionDataSource caDailyNctivityDataSource = new JRBeanCollectionDataSource(caResponsePendingReport);
+
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "CA Response Pending");
+        if(request.isShowSqlQuery()) {
+            String sqlString = correctiveActionDAO.getCaResponsePendingSql(request);
+            parameters.put("sqlString", sqlString);
+        }
+
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caDailyNctivityDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "CA Response Pending.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "CA Response Pending.xls");
+        }
+        return response;
+    }
+
+
 }
