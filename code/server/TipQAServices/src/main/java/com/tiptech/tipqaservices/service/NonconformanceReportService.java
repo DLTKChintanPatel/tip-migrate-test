@@ -1,4 +1,4 @@
-// LINT_TAG 633FB84902A38EC4FAEEA4BCB9C4B71BCFB8C00FEA3742136179524BDEEA6FC3
+// LINT_TAG 47F7D091D10996074CE18FCA9BF1352346E2F75D28F233F31B0727007FF47A05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,8 @@ import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
@@ -1518,5 +1520,104 @@ public class NonconformanceReportService {
             sqlQuery = sqlQuery.replaceAll(":businessUnit", businessUnit);
             sqlQuery = sqlQuery.replaceAll(":ncsn", Long.toString(ncsn));
         return sqlQuery;
+    }
+
+    
+    public ReportResponseDTO generateNcListingReport(NcListingReportRequestDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncListing" + File.separator + "ncListingReport.jasper";
+        response = this.fillncListingReport(compiledReportFilePath, request);
+        return response;
+    }
+    public ReportResponseDTO fillncListingReport(String compiledReportFilePath, NcListingReportRequestDTO request) throws  JRException, IllegalArgumentException {
+        ArrayList<NcListingReportPrintDTO> ncListingCollection = new ArrayList<>();
+        Map<String,String> groupMap = setNcListingGroup(request.getGroupBy());
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ncListingCollection.addAll(nonconformanceDAO.getNcListingForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits, groupMap));
+        JRBeanCollectionDataSource ncListingSource = new JRBeanCollectionDataSource(ncListingCollection);
+        
+        Map parameters = new HashMap();
+        String sqlString = nonconformanceDAO.getNcListingReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), groupMap);
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedFrom());
+        String dateFrom = df.format(request.getDateCreatedTo());
+        String dateRange = dateFrom + " TO " + dateTo;
+        parameters.put("reportHeader", "CA History");
+        parameters.put("groupBy", request.getGroupBy());
+        parameters.put("dateRange", dateRange);
+        parameters.put("groupByName", groupMap.get("columnHeader2"));
+        if(request.isShowSqlQuery()){
+            parameters.put("sqlString",sqlString);
+        }
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncListingSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "CA History.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "CA History.xls");
+        }
+        return response;
+    }
+    
+    private Map<String,String> setNcListingGroup(String groupBy){
+        Map<String,String> map = new HashMap<>();
+        switch(groupBy){
+            case "partNumber":
+                map.put("joinNc", "NONCONFORM.NC_PN");//nc column that is being used for join
+                map.put("groupTable", "G_ITEM_MASTER");//Table that is being joined to
+                map.put("joinGroup", "PART_NUMBER");//column used to join to nc table
+                map.put("groupDesc", "PART_DESC");//description from the joined group
+                map.put("columnHeader2", "Part Number");//actual Group by
+                map.put("columnHeader3", "Description");
+                break;
+            case "supplier":
+                map.put("joinNc", "nc.NC_SUPPLIER");
+                map.put("groupTable", "G_VENDOR");
+                map.put("joinGroup", "V_NUMBER");
+                map.put("groupDesc", "V_NAME");
+                map.put("columnHeader2", "Supplier");
+                map.put("columnHeader3", "Description");
+                break;
+            case "ncType":
+                map.put("joinNc", "nc.NC_TYPE");
+                map.put("groupTable", "NC_TYPE");
+                map.put("joinGroup", "TYPE_CODE");
+                map.put("groupDesc", "TYPE_DESC");
+                map.put("columnHeader2", "NC Type");
+                map.put("columnHeader3", "Description");
+                break;
+            case "factoryCode":
+                map.put("joinNc", "nc.NC_FACTORY_CODE");
+                map.put("groupTable", "G_FACTORY_CODE");
+                map.put("joinGroup", "FACTORY_CODE");
+                map.put("groupDesc", "FACTORY_DESC");
+                map.put("columnHeader2", "Factory Code");
+                map.put("columnHeader3", "Description");
+                break;
+            case "project":
+                map.put("joinNc", "nc.NC_PROJECT");
+                map.put("groupTable", "G_CONTRACT");
+                map.put("joinGroup", "PROJECT");
+                map.put("groupDesc", "PROJECT_DESC");
+                map.put("columnHeader2", "Project");
+                map.put("columnHeader3", null);
+                break;
+            case "locationCode":
+                map.put("joinNc", "nc.NC_LOCATION");
+                map.put("groupTable", "G_LOCATION_CODES");
+                map.put("joinGroup", "LOCATE_CODE");
+                map.put("groupDesc", "LOCATE_CODE_DESC");
+                map.put("columnHeader2", "Location Code");
+                map.put("columnHeader3", "Description");
+                break;                
+            default:
+                break;
+        }
+        
+        return map;
     }
 }

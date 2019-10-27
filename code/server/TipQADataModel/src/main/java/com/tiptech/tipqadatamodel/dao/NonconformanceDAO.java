@@ -1,4 +1,4 @@
-// LINT_TAG F8369D2AF7C45D7D75ABBFD88754629F7DF77C679C17500DB66B4D801BBED6C6
+// LINT_TAG D617A8F804771EA46D523337F08F419B89469D88A544968A91C867AE2BDB44D6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,8 @@ import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataDTO;
 import com.tiptech.tipqadatamodel.dto.NcKeyDataUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.NcLineDDTO;
+import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcMutipleReceiversResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
@@ -85,6 +87,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -4596,5 +4599,234 @@ public class NonconformanceDAO extends BaseDAO {
         ncToCaRelationDataCollection.setShowQuery(request.isShowSqlQuery());
         
         dataSource.add(ncToCaRelationDataCollection);
+    }
+    
+    public List<NcListingReportPrintDTO> getNcListingForReport(NcListingReportRequestDTO request, String loginId, String businessUnit, List<String> businessUnits, Map<String,String> groupMap) {
+        String ncListingSql = getNcListingReportSql(request, loginId, businessUnit, groupMap);
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery ncListingQuery = session.createNativeQuery(ncListingSql.toString() );
+        
+        if(request.getDateCreatedFrom() != null){
+            ncListingQuery.setParameter("creationDateFrom", request.getDateCreatedFrom());
+            if(request.getDateCreatedTo() != null){
+                ncListingQuery.setParameter("creationDateTo", request.getDateCreatedTo());
+            }
+            else{
+                ncListingQuery.setParameter("creationDateFrom", request.getDateCreatedFrom());
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcNumber())){
+            ncListingQuery.setParameter("ncNumber", request.getNcNumber());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcPn())){
+            ncListingQuery.setParameter("ncPn", request.getNcPn());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcCommodity())){
+            ncListingQuery.setParameter("ncCommodity", request.getNcCommodity());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcLocation())){
+            ncListingQuery.setParameter("ncLocation", request.getNcLocation());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcWhoResp())){
+            ncListingQuery.setParameter("ncWhoResp", request.getNcWhoResp());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcDeptResp())){
+            ncListingQuery.setParameter("ncDeptResp", request.getNcDeptResp());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcPo())){
+            ncListingQuery.setParameter("ncPo", request.getNcPo());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcSupplier())){
+            ncListingQuery.setParameter("ncSupplier", request.getNcSupplier());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcFactoryCode())){
+            ncListingQuery.setParameter("ncFactoryCode", request.getNcFactoryCode());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcContract())){
+            ncListingQuery.setParameter("ncContract", request.getNcContract());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
+            ncListingQuery.setParameter("customerNumber", request.getCustomerNumber());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcPriority())){
+            ncListingQuery.setParameter("ncPriority", request.getNcPriority());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcProgramcode())){
+            ncListingQuery.setParameter("ncProgramCode", request.getNcProgramcode());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getBusinessUnit())){
+            ncListingQuery.setParameter("businessUnit", request.getBusinessUnit());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcReceivernumber())){
+            ncListingQuery.setParameter("ncReceiverNumber", request.getNcReceivernumber());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getWorkOrder())){
+            ncListingQuery.setParameter("ncWorkOrder", request.getWorkOrder());
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getWorkCenter())){
+            ncListingQuery.setParameter("ncWorkcenter", request.getWorkCenter());
+        }
+        
+        ncListingQuery.setParameter("loginId", loginId);
+        ncListingQuery.setParameter("businessUnit", request.getBusinessUnit());
+        ncListingQuery.setParameterList("ncTypes", request.getNcTypes());
+        ncListingQuery.setParameterList("ncStatuses", request.getNcStatus());
+        ncListingQuery.setParameterList("businessUnits", businessUnits);
+        
+        List<NcListingReportPrintDTO> response = new ArrayList<>();
+        List<Object[]> queryResult = ncListingQuery.list();
+        for(Object[] result : queryResult){
+            NcListingReportPrintDTO newEntry = new NcListingReportPrintDTO();
+            newEntry.setGrouByField((String) result[0]);
+            newEntry.setGroupByDesc((String) result[1]);
+            newEntry.setNcPn((String) result[2]);
+            newEntry.setNcStatus((String) result[3]);
+            newEntry.setNcNumber((String) result[4]);
+            newEntry.setBusinessUnit((String) result[5]);
+            newEntry.setNcSummary((String) result[6]);
+            newEntry.setNcQty((String) result[7]);
+            newEntry.setNcPo((String) result[8]);
+            newEntry.setWorkOrder((String) result[9]);
+            newEntry.setNcWhoResp((String) result[10]);
+            newEntry.setNcDueDate((Date) result[11]);
+            newEntry.setNcNCSN((String) result[12]);
+            response.add(newEntry);
+        }
+        
+        return response;
+    }
+    
+    public String getNcListingReportSql(NcListingReportRequestDTO request, String loginId, String businessUnit, Map<String,String> groupMap){
+        StringBuilder query = new StringBuilder(1024);
+        
+        query.append("SELECT "+ groupMap.get("joinNc") + "," + groupMap.get("groupTable") + "." + groupMap.get("groupDesc") + ",\n" +
+                    "	NONCONFORM.NC_PN, NONCONFORM.NC_STATUS,\n" +
+                    "	NONCONFORM.NCNUMBER, NONCONFORM.BUSINESS_UNIT,\n" +
+                    "	NONCONFORM.NC_SUMMARY, NONCONFORM.NC_QTY_NC,\n" +
+                    "	NONCONFORM.NC_PO, NONCONFORM.WORK_ORDER,\n" +
+                    "	NONCONFORM.NC_WHO_RESP, NONCONFORM.DUE_DATE, NONCONFORM.NCSN  \n" +
+                    "	FROM \n" +
+                    "	 NONCONFORM LEFT JOIN " + groupMap.get("groupTable") + " ON  \n" +
+                    "	(" + groupMap.get("joinNc") + "=" + groupMap.get("groupTable") + "." + groupMap.get("groupDesc") + ")\n" +
+                    "	 AND (" + groupMap.get("groupTable") + ".BUSINESS_UNIT IN :businessUnits) WHERE 1=1 AND");
+        
+        if(request.getDateCreatedFrom() != null){
+            query.append("((NONCONFORM.NC_DATE_CREAT >= :creationDateFrom) AND ");
+            if(request.getDateCreatedTo() != null){
+                query.append("((NONCONFORM.NC_DATE_CREAT >= :creationDateTo)) ");
+            }
+            else{
+                query.append("((NONCONFORM.NC_DATE_CREAT <= :creationDateFrom)) ");
+            }
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcNumber())){
+            query.append("AND NONCONFORM.NCNUMBER = :ncNumber ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcPn())){
+            query.append("AND NONCONFORM.NC_PN = :ncPn ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcCommodity())){
+            query.append("AND NONCONFORM.NC_COMMODITY = :ncCommodity ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcLocation())){
+            query.append("AND NONCONFORM.NC_LOCATION = :ncLocation ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcWhoResp())){
+            query.append("AND NONCONFORM.NC_WHO_RESP = :ncWhoResp ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcDeptResp())){
+            query.append("AND NONCONFORM.NC_DEPT_RESP = :ncDeptResp ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcPo())){
+            query.append("AND NONCONFORM.NC_PO  = :ncPo ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcSupplier())){
+            query.append("AND NONCONFORM.NC_SUPPLIER = :ncSupplier ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcFactoryCode())){
+            query.append("AND NONCONFORM.NC_FACTORY_CODE = :ncFactoryCode ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcContract())){
+            query.append("AND NONCONFORM.NC_CONTRACT = :ncContract ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcProject())){
+            query.append("AND NONCONFORM.NC_PROJECT = :ncProject ");
+        }
+        else{
+            query.append("AND NONCONFORM.NC_PROJECT is null");
+        }
+        
+        query.append("AND ( SUBSTRING(NONCONFORM.nc_project,1,25)  not in (select  \n" 
+                    +"	SUBSTRING(PROJECT,1,25)  from G_PROJECT_ID_REL WHERE  (LOGINID = :loginId)\n" 
+                    +"	 AND (BUSINESS_UNIT = :businessUnit)))");
+        
+        if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
+            query.append("AND NONCONFORM.CUSTOMER_NUMBER = :customerNumber ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcPriority())){
+            query.append("AND NONCONFORM.NC_PRIORITY = :ncPriority ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcProgramcode())){
+            query.append("AND NONCONFORM.NC_PROGRAMCODE = :ncProgramCode ");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getNcReceivernumber())){
+            query.append("AND ((NONCONFORM.NC_REC_NUM = :ncReceiverNumber) OR ");
+            query.append("( :ReceiverNbr in (Select RECEIVER_NUM from NC_MULTIPLE_RECEIVERS where\n" 
+                        +"	NCSN = NONCONFORM.NCSN and BUSINESS_UNIT =\n" 
+                        +"	NONCONFORM.BUSINESS_UNIT))");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getWorkOrder())){
+            query.append("AND ((NONCONFORM.NC_WORK_ORDER = :ncWorkOrder) OR ");
+            query.append(":ncWorkOrder in (Select WORK_ORDER from NC_MULTIPLE_WORK_ORDERS where\n"
+                        +"	NCSN = NONCONFORM.NCSN and BUSINESS_UNIT =\n" 
+                        +"	NONCONFORM.BUSINESS_UNIT))");
+        }
+        
+        if(!StringHelper.isNullorEmpty(request.getWorkCenter())){
+            query.append("AND NONCONFORM.WORK_CENTER = :ncWorkCenter ");
+        }
+        
+        query.append("AND (NONCONFORM.NC_TYPE in :ncTypes");
+        query.append("AND (NONCONFORM.NC_STATUS in :ncStatuses");
+        
+        query.append("ORDER BY " + groupMap.get(("joinNc")));
+        if(request.getGroupBy().equals("supplier")){
+            query.append("NONCONFORM.NCNUMBER NONCONFORM.DUE_DATE");
+        }
+        
+        return query.toString();
     }
 }
