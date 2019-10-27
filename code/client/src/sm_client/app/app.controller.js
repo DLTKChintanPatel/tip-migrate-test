@@ -1,4 +1,4 @@
-// LINT_TAG 5BFD40887352C5FDA5D3D1380BBDE0100E2732C7373EF41195A9F45F112A1638
+// LINT_TAG 71C3D002BFE92892761DDB0651CD299FA74314A85A9CEB9C1C888700ADFA7ADC
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -172,7 +172,7 @@ class AppController extends ComponentController {
             });
         });
 
-        $(document).keydown(function(e) {
+        $(document).keydown(function (e) {
             let isEscape = false;
             if ("Key" in e) {
                 isEscape = (e.key === "Escape" || e.key === "Esc");
@@ -271,7 +271,7 @@ class AppController extends ComponentController {
             //assign the "from" parameter to something
             console.log('toState ' + toState);
             self.checkMotd(toState, fromState);
-            self.modifyOpenItemsArray( toState );
+            self.modifyOpenItemsArray(toState);
         });
 
         Layout.init();
@@ -1085,9 +1085,9 @@ class AppController extends ComponentController {
     userCanViewPage(menuItem) {
         // $log.info( "userCanViewPage: ", menuItem );
         return (this.userData &&
-                this.userData.menuAccessMap &&
-                (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) &&
-                    this.userData.menuAccessMap[menuItem].menuItem != 'N'));
+            this.userData.menuAccessMap &&
+            (!this.objectIsEmpty(this.userData.menuAccessMap[menuItem]) &&
+                this.userData.menuAccessMap[menuItem].menuItem != 'N'));
     }
 
     userCanViewPageForGt(menuItem) {
@@ -1470,7 +1470,7 @@ class AppController extends ComponentController {
     buildFavoritesMenu(acMenu) {
         let acFavs = [];
         let keyId = 1;
-        for ( let i = 0; i < acMenu.length; i++ ) {
+        for (let i = 0; i < acMenu.length; i++) {
             let parentId = 0;
             if (acMenu[i].menuName) {
                 parentId = keyId;
@@ -1481,8 +1481,8 @@ class AppController extends ComponentController {
                     "parentId":        0,
                     "checkBoxVisible": false
                 };
-                acFavs.push( heading );
-                if ( acMenu[i].ul && acMenu[i].ul.length > 0 ) {
+                acFavs.push(heading);
+                if (acMenu[i].ul && acMenu[i].ul.length > 0) {
                     for (let k = 0; k < acMenu[i].ul.length; k++) {
                         let menuItem = acMenu[i].ul[k];
                         if (menuItem.name) {
@@ -1494,10 +1494,10 @@ class AppController extends ComponentController {
                                 "parentId":        parentId,
                                 "checkBoxVisible": false
                             };
-                            acFavs.push( subHeading );
+                            acFavs.push(subHeading);
                         }
                         if (menuItem.li) {
-                            for ( let j = 0; j < menuItem.li.length; j++ ) {
+                            for (let j = 0; j < menuItem.li.length; j++) {
                                 let rowItem = {
                                     "keyId":           keyId++,
                                     "name":            menuItem.li[j].name,
@@ -1507,7 +1507,7 @@ class AppController extends ComponentController {
                                     "parentID":        parentId,
                                     "checkBoxVisible": true
                                 };
-                                acFavs.push( rowItem );
+                                acFavs.push(rowItem);
                             }
                         }
                     }
@@ -1547,7 +1547,7 @@ class AppController extends ComponentController {
     }
 
     navigateTo(stateUri, accessType) {
-        this.$state.go( stateUri, { "accessType": accessType } );
+        this.$state.go(stateUri, { "accessType": accessType });
     }
 
     updateOpenItems(clickedItem) {
@@ -1561,8 +1561,8 @@ class AppController extends ComponentController {
             "accessType": clickedItem.accessType,
             "parentName": clickedItem.parentName // Don't you dare change
         };
-        let isAlreadyExist = this.openItemsArray.find( x => x.id === clickedItem.url );
-        if ( !isAlreadyExist ) {
+        let isAlreadyExist = this.openItemsArray.find(x => x.id === clickedItem.url);
+        if (!isAlreadyExist) {
             this.openItemsArray.unshift(recentlyUsed);
             if (this.openItemsArray.length > 10) {
                 this.openItemsArray.pop();
@@ -1864,7 +1864,7 @@ class AppController extends ComponentController {
                                 "url":        "app.iptypeparams.iptypeparamslist",
                                 "parentName": "app.iptypeparams",
                                 "accessType": this.userData.menuAccessMap.IPfrmIpType478 ? this.userData.menuAccessMap.IPfrmIpType478.accessType : "N"
-                            },  ]
+                            }, ]
                         } ]
                     }
                 ]
@@ -2475,7 +2475,7 @@ class AppController extends ComponentController {
                                 "url":        "app.iptypeparams.iptypeparamslist",
                                 "parentName": "app.iptypeparams",
                                 "accessType": this.userData.menuAccessMap.IPfrmIpType478 ? this.userData.menuAccessMap.IPfrmIpType478.accessType : "N"
-                            },  ]
+                            }, ]
                         } ]
                     }
                 ]
@@ -3041,6 +3041,13 @@ class AppController extends ComponentController {
                                         "url":        "app.ncreports.ncreportshistory",
                                         "parentName": "app.ncreports.ncreportshistory",
                                         "accessType": this.userData.menuAccessMap.NCfrmNcHistoryRpt119 ? this.userData.menuAccessMap.NCfrmNcHistoryRpt119.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('NCfrmGblRouterRpt119'),
+                                        "name":       lang.WORK_ORDER_SPECIFIC_ROUTER,
+                                        "url":        "app.ncreports.ncworkorderspecificrouter",
+                                        "parentName": "app.ncreports.ncworkorderspecificrouter",
+                                        "accessType": this.userData.menuAccessMap.NCfrmGblRouterRpt119 ? this.userData.menuAccessMap.NCfrmGblRouterRpt119.accessType : "N"
                                     }
                                 ]
                             }
@@ -3440,9 +3447,9 @@ class AppController extends ComponentController {
                             },
                             {
                                 "isVisible": this.userCanEditPageForGt('GTfrmCheckInCustomer233')
-                                            || this.userCanEditPageForGt('GTfrmCheckInEmp233')
-                                            || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
-                                            || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
+                                    || this.userCanEditPageForGt('GTfrmCheckInEmp233')
+                                    || this.userCanEditPageForGt('GTfrmCheckInSupplier233')
+                                    || this.userCanEditPageForGt('GTfrmTransferInEmp233'),
                                 "name":       lang.TRANSACTION_IN,
                                 "url":        "app.gtcheckintransaction",
                                 "parentName": "app.gtcheckintransaction",
@@ -4832,7 +4839,7 @@ class AppController extends ComponentController {
                 //this.submitLANG();
                 //this.vari = this.dataService.returnLanguage();
             } else {
-            //transefer state return because no data is setup yet
+                //transefer state return because no data is setup yet
                 return;
             }
         } else {
@@ -4938,13 +4945,13 @@ class AppController extends ComponentController {
             } else {
                 modList = [];
             }
-        // } else if ((this.buildFavoritesMenu(this.(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
-        //     if ((this.openedModules.filter(row => row === "SPR")).length == 0) {
-        //         modList = modList.filter(row => row.appliesToSpr === "T");
-        //         this.openedModules.push("SPR");
-        //     } else {
-        //         modList = [];
-        //     }
+            // } else if ((this.buildFavoritesMenu(this.(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
+            //     if ((this.openedModules.filter(row => row === "SPR")).length == 0) {
+            //         modList = modList.filter(row => row.appliesToSpr === "T");
+            //         this.openedModules.push("SPR");
+            //     } else {
+            //         modList = [];
+            //     }
         } else if ((this.buildFavoritesMenu(this.getSupplierManagement(this.vari[0]).megaMenu.menuItem).filter(row => row.url === toState.name).length > 0)) {
             if ((this.openedModules.filter(row => row === "SR")).length == 0) {
                 modList = modList.filter(row => row.appliesToSr === "T");
