@@ -1,4 +1,4 @@
-// LINT_TAG 4DBD65C39255C92077DB9AE711DA658CD61A9654267DBDF2FE09B5D13D0FF1D0
+// LINT_TAG AC38195AB3140E049D67808C565EC73AC9A0C85552665A57987440854B5EA533
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -448,6 +448,7 @@ class NcListController extends NonconformanceController {
                     self.domain.clear();
                 }
             }
+            this.domain.allSelectedListRows = e.selectedRowsData;
             self.setPhysAcctButtons(e);
         };
         gridConfig.onRowClick = (e) => {
@@ -777,7 +778,11 @@ class NcListController extends NonconformanceController {
         }
         let dataGrid = getGridInstance(this.ncListGridContainer);
         if ( dataGrid ) {
-            dataGrid.selectRows(this.domain.getSelectedListRow(), false);
+            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
+                dataGrid.selectRows( this.domain.allSelectedListRows, false );
+            } else {
+                dataGrid.selectRows(this.domain.getSelectedListRow(), false);
+            }
             this.scrollToSelectedListRow(dataGrid, this.domain.currentGridResults.indexOf(this.domain.selectedListRow));
         }
         let ncData = this.domain.getNcData();

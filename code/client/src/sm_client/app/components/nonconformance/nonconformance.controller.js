@@ -1,4 +1,4 @@
-// LINT_TAG 62DEC085D1B8C6EC564192C46AB88EF67D013C87F04638D78350F98166552447
+// LINT_TAG EDA33D2703E6BB21CA07EB6B9D41E693F8978A24B7D5412152F8C892235CD6F5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -462,8 +462,7 @@ class NonconformanceController extends ComponentController {
             'businessUnit': this.userData.businessUnit
         };
         if (this.processReport.reportOption == "selectedCurNc" || this.processReport.reportOption == "selectedNc") {
-            let dataGrid = getGridInstance("ncListGridContainer");
-            let selectedRows = dataGrid.getSelectedRowsData();
+            let selectedRows = this.domain.allSelectedListRows;
             params.ncsnList = selectedRows.map(item => item.ncsn);
         } else {
             params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
