@@ -1,4 +1,4 @@
-// LINT_TAG 7550326BB068E5B4F66B6EA65ECDCC417A8B2C7A836F7E316D0F71931E74286B
+// LINT_TAG F55AAB0999193ADC90CE29C47BCCB4FAAB9D5C03C7CC38E2C0913E2F35BF9F08
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -44,13 +44,14 @@ class CaReportsToAmRelationController extends caReportsController {
             "caPartNumber": "",
             "showSqlQuery": false,
         };
+        this.reportType =  { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
     }
     resetFields() {
         this.record.caNumber = null;
         this.record.calocationCode = null;
         this.record.caPartNumber = null;
         this.record.showSqlQuery = false;
-        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+        this.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
     }
     chooseDownloadReportType() {
         this.domain.triggerReportScope = this;
