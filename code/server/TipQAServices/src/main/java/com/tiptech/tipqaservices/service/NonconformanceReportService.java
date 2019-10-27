@@ -1,4 +1,4 @@
-// LINT_TAG B2E417A8AA75F71767B32F9C32337783F3B18711D4391082C149D5D09E967CC2
+// LINT_TAG 7CE497C81D9223D50F92DAE6EFE0FFAE5AFA53E9F0F5A26326E4737EA957E751
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
+import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
@@ -38,6 +40,7 @@ import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
@@ -133,6 +136,9 @@ public class NonconformanceReportService {
     @Autowired
     private DispositionCodesDAO dispositionCodesDAO;
     
+    @Autowired
+    private CorrectiveActionDAO correctiveActionDAO;
+    
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         if ("listOfAllNc".equals(request.getReportOption())) {
@@ -175,7 +181,10 @@ public class NonconformanceReportService {
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         //Using a default ncProcessReportType. Will use type from request DTO after that is completed.
         NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData("SUPPLIER", request.getBusinessUnit()); 
-      
+        List<String> selectedLetters = null;
+        if(request.isIncludeSerials() && request.getSelectedLetters() != null && !request.getSelectedLetters().isEmpty()) {
+            selectedLetters = request.getSelectedLetters();
+        }
         List <NcProcessReport> ncProcessReportTypeDataSource = new ArrayList<>();
         ncProcessReportTypeDataSource.add(ncProcessReport);
         String webAppContextPath = context.getRealPath("");
@@ -195,7 +204,7 @@ public class NonconformanceReportService {
         
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
-        fillCreatePreDispData(ncPredispData, ncRecord, printSubassy);
+        fillCreatePreDispData(ncPredispData, ncRecord, printSubassy, selectedLetters);
         JRBeanCollectionDataSource ncCreatePredispDataSource = new JRBeanCollectionDataSource(ncPredispData);
         
         //NC Disposition data
@@ -207,8 +216,8 @@ public class NonconformanceReportService {
         }
         
         //NC Cause/Corrective action data
-        ArrayList<NcCreatePreDispReportDTO> ncCauseCa = new ArrayList<>();
-        fillNcCauseCa(ncCauseCa, ncRecord, reportLabels);
+        ArrayList<NcCauseCaPrintDTO> ncCauseCa = new ArrayList<>();
+        fillNcCauseCa(ncCauseCa, ncRecord);
         JRBeanCollectionDataSource ncCauseCaDataSource = new JRBeanCollectionDataSource(ncCauseCa);
            
         //NC Approval Data        
@@ -336,8 +345,8 @@ public class NonconformanceReportService {
         JRBeanCollectionDataSource ncDispositionDataSource = new JRBeanCollectionDataSource(ncDispositionData);
         
         //NC Cause/Corrective action data
-        ArrayList<NcCreatePreDispReportDTO> ncCauseCa = new ArrayList<>();
-        fillNcCauseCa(ncCauseCa, ncRecord, reportLabels);
+        ArrayList<NcCauseCaPrintDTO> ncCauseCa = new ArrayList<>();
+        fillNcCauseCa(ncCauseCa, ncRecord);
         JRBeanCollectionDataSource ncCauseCaDataSource = new JRBeanCollectionDataSource(ncCauseCa);
            
         //NC Approval Data        
@@ -496,6 +505,17 @@ public class NonconformanceReportService {
         return "";
     }
     
+    private String getCaCodeDesc(String code, List<String> buList) {
+        if(code == null) {
+            return "";
+        }
+        GCaCode codeDB = correctiveActionDAO.getCorrectiveActionCode(code, buList);
+        if(codeDB != null) {
+            return formatObjectToString(codeDB.getCorrectLongDesc());
+        }
+        return "";
+    }
+    
     private String getDispositionCodeDesc(String code, List<String> buList) {
         if(code == null) {
             return "";
@@ -506,11 +526,16 @@ public class NonconformanceReportService {
         }
         return "";
     }
-    
     private void fillCreatePreDispData(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+        fillCreatePreDispData(createPreDispData, ncRecord, printSubAssy, null);
+    }
+    private void fillCreatePreDispData(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
         for(Ncline ncLine : nclines){
+            if(selectedLetters != null && !selectedLetters.contains(ncLine.getNcLetter())) {
+                continue;
+            }
             NcCreatePreDispPrintDTO letter = new NcCreatePreDispPrintDTO();
             letter.setLetter(ncLine.getNcLetter());
             letter.setQuantity(formatObjectToString(ncLine.getLineQty()));
@@ -591,25 +616,37 @@ public class NonconformanceReportService {
         }
     }
     
-     private void fillNcCauseCa(ArrayList<NcCreatePreDispReportDTO> createPreDispData, Nonconform ncRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillNcCauseCa(ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+         fillNcCauseCa(createPreDispData, ncRecord, null);
+     }
+     private void fillNcCauseCa(ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord, List<String> selectedLetters) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineC> nclinesCaCo = nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
-         for(NclineC ncLineC : nclinesCaCo){
-            NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
-            ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
-            reportService.createLableValuePairForReport(letterContent1, ncLineC, reportLabels, "cca");
-            letter.setLetterContents(letterContent1);
-            letter.setLetter(ncLineC.getNcLetter());
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineC.getCauseMtsn())? 0 : ncLineC.getCauseMtsn()), ncLineC.getBusinessUnit()).getText());
-            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineC.getCorrectMtsn())? 0 : ncLineC.getCorrectMtsn()), ncLineC.getBusinessUnit()).getText());
-            // attachments
-            if(!isNull(ncLineC.getAttachGrpCause()) && (ncLineC.getAttachGrpCause() > 0)){
-                letter.setAttachmentNames1(reportService.getAttachmentFileNameList(ncLineC.getAttachGrpCause(), ncLineC.getBusinessUnit(), "A","NC"));
+         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
+         for (NclineC ncLineC : nclinesCaCo) {
+            if(selectedLetters != null && !selectedLetters.contains(ncLineC.getNcLetter())) {
+                continue;
             }
-            if(!isNull(ncLineC.getAttachGrpCa()) && (ncLineC.getAttachGrpCa() > 0)){
-                letter.setAttachmentNames2(reportService.getAttachmentFileNameList(ncLineC.getAttachGrpCa(), ncLineC.getBusinessUnit(), "A","NC"));
-            }
-            createPreDispData.add(letter);
-        }
+             NcCauseCaPrintDTO letter = new NcCauseCaPrintDTO();
+             letter.setLetter(ncLineC.getNcLetter());
+             letter.setLoginid(formatObjectToString(ncLineC.getLoginid()));
+             letter.setFullName(getLoginIdFullName(ncLineC.getLoginid()));
+             letter.setRevisedDate(formatDateToString(ncLineC.getNdate()));
+             letter.setCauseCode(formatObjectToString(ncLineC.getCaCode()));
+             letter.setCauseCodeDesc(getCauseCodeDesc(ncLineC.getCaCode(), buList));
+             letter.setCaCode(formatObjectToString(ncLineC.getCorrCode()));
+             letter.setCaCodeDesc(getCaCodeDesc(ncLineC.getCorrCode(), buList));
+             letter.setRevision(formatObjectToString(ncLineC.getRevision()));
+             letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineC.getCauseMtsn()) ? 0 : ncLineC.getCauseMtsn()), ncLineC.getBusinessUnit()).getText());
+             letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLineC.getCorrectMtsn()) ? 0 : ncLineC.getCorrectMtsn()), ncLineC.getBusinessUnit()).getText());
+             // attachments
+             if (!isNull(ncLineC.getAttachGrpCause()) && (ncLineC.getAttachGrpCause() > 0)) {
+                 letter.setAttachmentNames1(reportService.getAttachmentFileNameList(ncLineC.getAttachGrpCause(), ncLineC.getBusinessUnit(), "A", "NC"));
+             }
+             if (!isNull(ncLineC.getAttachGrpCa()) && (ncLineC.getAttachGrpCa() > 0)) {
+                 letter.setAttachmentNames2(reportService.getAttachmentFileNameList(ncLineC.getAttachGrpCa(), ncLineC.getBusinessUnit(), "A", "NC"));
+             }
+             createPreDispData.add(letter);
+         }
      }
      
      private void fillApprovalData(List<String> attachments, Nonconform ncRecord) throws SQLException{ //NOPMD
@@ -620,9 +657,15 @@ public class NonconformanceReportService {
      }
      
      private void fillDispositionData(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+         fillDispositionData(dispositionData, ncRecord, printSubAssy, null);
+     }
+     private void fillDispositionData(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          for(NclineD ncLineD : nclinesD){
+            if(selectedLetters != null && !selectedLetters.contains(ncLineD.getNcLetter())) {
+                continue;
+            }
             NcDispositionReportDTO letter = new NcDispositionReportDTO();
             String dispLetter = ncLineD.getNcLetter() + Long.toString(ncLineD.getLineNumber());
             letter.setLetter(dispLetter);

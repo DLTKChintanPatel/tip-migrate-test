@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="75"/>
+	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
@@ -169,7 +169,7 @@
 				<reportElement positionType="Float" x="0" y="117" width="555" height="20" uuid="07b0e8d3-455a-4b3d-9c20-fc416c95f56f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}) && $P{ncDispositionDataSource} != null) ]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}) && $P{ncDispositionDataSource} != null)]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="descriptionLabel1">
 					<subreportParameterExpression><![CDATA["Disposition Instructions"]]></subreportParameterExpression>
@@ -226,23 +226,8 @@
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCauseCa}))]]></printWhenExpression>
 				</reportElement>
-				<subreportParameter name="descriptionLabel1">
-					<subreportParameterExpression><![CDATA["Cause Comments"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="descriptionLabel2">
-					<subreportParameterExpression><![CDATA["Corrective Action Comments"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="attachmentLabel1">
-					<subreportParameterExpression><![CDATA["Cause Attachments"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="attachmentLabel2">
-					<subreportParameterExpression><![CDATA["Corrective Action Attachments"]]></subreportParameterExpression>
-				</subreportParameter>
-				<subreportParameter name="hideTraceableItems">
-					<subreportParameterExpression><![CDATA[new Boolean(true)]]></subreportParameterExpression>
-				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncCauseCaDataSource}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["ncCauseAndCaSubreport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="209" width="555" height="15" backcolor="#A1A1A1" uuid="7e09c448-81d3-40d9-9b6d-51033cc6e59a">
