@@ -1,4 +1,4 @@
-// LINT_TAG A4F242D98A7CA0B9A7E2BCFB4A46059840587F16E9270BA6D297204C1FE62042
+// LINT_TAG 66EE04B78A02B906179391640CC9EEB24D85EA3F9F2FBD2DEB8B99FE69B9B582
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -282,6 +282,9 @@ public class NonconformanceReportService {
         String approvalComments = (memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncRecord.getApprovalMtsn())? 0 : ncRecord.getApprovalMtsn()), ncRecord.getBusinessUnit()).getText());
         List<String> approvalAttachments = new ArrayList<>();
         fillApprovalData(approvalAttachments, ncRecord);
+        if("T".equals(ncProcessReport.getShowBlankWa()) && approvalRows.isEmpty()) {
+           approvalRows.add(new NcAppr());
+       }
         if(("F".equals(ncProcessReport.getShowApprovals()) && "F".equals(ncProcessReport.getShowBlankWa())) || approvalRows.isEmpty()) {
             ncProcessReport.setShowApprovals("F");
         } else {
@@ -368,7 +371,12 @@ public class NonconformanceReportService {
         } else {
             parameters.put("closingText", null);
         }
-        
+        if (request.isShowSqlQueryOnReport()) {
+            parameters.put("sqlQuery", getSqlQueryForNcProcessReportFromUI(request.getNcsn(), request.getBusinessUnit()));
+        }
+        else {
+            parameters.put("sqlQuery", null);
+        }
         ncProcessReportTypeDataSource.add(ncProcessReport);
         JRBeanCollectionDataSource ncProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(ncProcessReportTypeDataSource);
         long start = System.currentTimeMillis();
@@ -1478,5 +1486,43 @@ public class NonconformanceReportService {
     }
     private String getCurrentLocalDateTimeStamp() {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+    }
+    
+    private String getSqlQueryForNcProcessReportFromUI(long ncsn, String businessUnit) {
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        String sqlQuery = "Query\n\nSELECT C.*, D.LASTNAME AS MODIFIED_LAST, D.FIRSTNAME AS MODIFIED_FIRST, E.LASTNAME AS\n" +
+            "INSPECT_LAST, E.FIRSTNAME AS INSPECT_FIRST, GIM.PART_DESC, GIM.PART_DESC2,\n" +
+            "GIM.UNIT_OF_MEASURE, PROG.PROGRAM_DESC, GVEN.V_NAME,GIM.PART_STD_COST as\n" +
+            "GIM_PART_STD_COST, GWO.PART_STD_COST, RI.PURCH_PRICE, GPC.PART_CRITICALITY_DESC,\n" +
+            "GTM.TOOL_NUM_DESC FROM\n" +
+            "NONCONFORM C LEFT JOIN AC_IDS D ON (C.WHO_MODIFIED=D.LOGINID)\n" +
+            "LEFT JOIN G_ITEM_MASTER GIM ON (C.NC_PN=GIM.PART_NUMBER)\n" +
+            "AND (GIM.BUSINESS_UNIT IN :businessUnitList)\n" +
+            "LEFT JOIN G_PROGRAM_CODE PROG ON (C.NC_PROGRAMCODE=PROG.PROGRAM_CODE)\n" +
+            "AND (PROG.BUSINESS_UNIT IN :businessUnitList)\n" +
+            "LEFT JOIN AC_IDS E ON (C.NC_INSPECTOR=E.LOGINID)\n" +
+            "LEFT JOIN G_VENDOR GVEN ON (C.NC_SUPPLIER=GVEN.V_NUMBER)\n" +
+            "AND (GVEN.BUSINESS_UNIT IN :businessUnitList)\n" +
+            "LEFT JOIN G_WORK_ORDERS GWO ON (C.WORK_ORDER=GWO.WORK_ORDER)\n" +
+            "AND (GWO.BUSINESS_UNIT IN :businessUnitList)\n" +
+            "LEFT JOIN G_PART_CRITICALITY GPC ON (C.NC_PART_CRITICALITY=GPC.PART_CRITICALITY_CODE)\n" +
+            "AND (GPC.BUSINESS_UNIT IN :businessUnitList)\n" +
+            "LEFT JOIN RI_RECORD RI ON (C.NC_REC_NUM=RI.RECEIVER_NUM)\n" +
+            "AND (C.BUSINESS_UNIT=RI.BUSINESS_UNIT)\n" +
+            "LEFT JOIN GT_MASTER GTM ON (C.NC_TOOL_NUM=GTM.TOOL_NUM)\n" +
+            "AND (C.BUSINESS_UNIT=GTM.BUSINESS_UNIT)\n" +
+            "WHERE (C.Business_Unit = ':businessUnit')\n" +
+            "AND (\n" +
+            "(C.NCSN in (:ncsn))\n" +
+            ")\n" +
+            "order by C.NCSN";
+            if(!businessUnitList.isEmpty()){
+                sqlQuery = sqlQuery.replaceAll(":businessUnitList", "('" + String.join("' ,'", businessUnitList) + "')");
+            } else {
+                sqlQuery = sqlQuery.replaceAll(":businessUnitList", "('" + businessUnit + "')");
+            }
+            sqlQuery = sqlQuery.replaceAll(":businessUnit", businessUnit);
+            sqlQuery = sqlQuery.replaceAll(":ncsn", Long.toString(ncsn));
+        return sqlQuery;
     }
 }

@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncProcessReport" pageWidth="595" pageHeight="1000" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.4641000000000006"/>
+	<property name="ireport.zoom" value="1.1000000000000005"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="144"/>
+	<property name="ireport.y" value="165"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
@@ -29,6 +29,7 @@
 	<parameter name="footerText" class="java.lang.String"/>
 	<parameter name="introText" class="java.lang.String"/>
 	<parameter name="closingText" class="java.lang.String"/>
+	<parameter name="sqlQuery" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -317,23 +318,37 @@
 				<subreportExpression><![CDATA["ncProcessingDates.jasper"]]></subreportExpression>
 			</subreport>
 		</band>
-		<band height="84" splitType="Stretch">
+		<band height="45" splitType="Stretch">
+			<printWhenExpression><![CDATA[new Boolean($P{sqlQuery} != null)]]></printWhenExpression>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="1" y="0" width="553" height="38" uuid="b6d783f4-85e9-44f3-8a76-1c17b0eb2eb4"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="78">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="6" y="10" width="296" height="17" uuid="e1f5a12e-f41b-4f1b-abf6-58f07dad3f28">
+				<reportElement x="4" y="7" width="296" height="17" uuid="e1f5a12e-f41b-4f1b-abf6-58f07dad3f28">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCloseMtsn}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{closingText}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="6" y="36" width="296" height="17" uuid="4bde9d72-d90a-4ea6-b41a-0af3462f8f51">
+				<reportElement x="4" y="33" width="296" height="17" uuid="4bde9d72-d90a-4ea6-b41a-0af3462f8f51">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthor}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="none"/>
 				<textFieldExpression><![CDATA[$F{author}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="6" y="53" width="296" height="17" uuid="35639135-effe-44b5-8db0-8b9000cec95d">
+				<reportElement x="4" y="50" width="296" height="17" uuid="35639135-effe-44b5-8db0-8b9000cec95d">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthTile}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="none"/>
