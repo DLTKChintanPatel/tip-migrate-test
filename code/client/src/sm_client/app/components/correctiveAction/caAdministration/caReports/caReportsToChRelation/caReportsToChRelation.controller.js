@@ -1,4 +1,4 @@
-// LINT_TAG 1F39BA8E957CE450F5C592ACC6F9F3FE32A5DE39CE56A888ED9C6FA91078C156
+// LINT_TAG 7218F91588D68AF7837BB700E71B9AFA89949E574DD3C25CB994467CFCF0157B
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -67,7 +67,7 @@ class CaReportsToChRelationController extends caReportsController {
         let params = {};
         params.businessUnit = this.userData.businessUnit;
         params.caNumber = this.record.caNumber ? this.record.caNumber : "";
-        params.caLocation = this.record.locationCode ? this.record.locationCode : "";
+        params.caLocation = this.record.caLocation ? this.record.caLocation : "";
         params.showSqlQuery = this.record.showSqlQuery;
         params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
         return params;
