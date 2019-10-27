@@ -1,4 +1,4 @@
-// LINT_TAG 3D83B312505F88D8681FF95A51B1D388E5FB32D8A80D56677DE023EC5C01880A
+// LINT_TAG A4F242D98A7CA0B9A7E2BCFB4A46059840587F16E9270BA6D297204C1FE62042
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -242,6 +242,10 @@ public class NonconformanceReportService {
         ncIdentificationData.add(ncRecord);
         JRBeanCollectionDataSource ncIdentificationDataSource = new JRBeanCollectionDataSource(ncIdentificationData);
         
+        ArrayList<Nonconform> ncProcessingDatesData = new ArrayList<>();
+        ncProcessingDatesData.add(ncRecord);
+        JRBeanCollectionDataSource ncProcessingDatesDataSource = new JRBeanCollectionDataSource(ncProcessingDatesData);
+        
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
         fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters);
@@ -325,6 +329,7 @@ public class NonconformanceReportService {
 
         parameters.put("headerDataSource", headerDataSource);
         parameters.put("ncIdentificationDataSource", ncIdentificationDataSource);
+        parameters.put("ncProcessingDatesDataSource", ncProcessingDatesDataSource);
         parameters.put("ncCreatePredispDataSource", ncCreatePredispDataSource);
         parameters.put("ncDispositionDataSource", ncDispositionDataSource);
         //Multiple ncApprovalData

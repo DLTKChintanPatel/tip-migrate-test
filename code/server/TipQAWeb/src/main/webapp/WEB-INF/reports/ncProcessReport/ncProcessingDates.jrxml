@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.4641000000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="ncDatePre" class="java.util.Date"/>
+	<field name="ncDateDis" class="java.util.Date"/>
+	<field name="ncDateCca" class="java.util.Date"/>
+	<field name="ncDateAppr" class="java.util.Date"/>
+	<field name="ncDateCls" class="java.util.Date"/>
+	<detail>
+		<band height="69" splitType="Immediate">
+			<staticText>
+				<reportElement x="0" y="27" width="139" height="18" uuid="f024cfe3-005f-46a2-b611-dcd270d53108"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Dispositioned]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="45" width="139" height="18" uuid="45067494-4895-48e4-aceb-65ab8ce63167"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Cause/CA]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="9" width="139" height="18" uuid="db5ca6cb-4864-4af3-95c3-a7a8e68142db"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Presipositioned]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="150" y="9" width="148" height="18" uuid="66b223d8-68d4-4ecb-814a-36b8455c83c4"/>
+				<textFieldExpression><![CDATA[$F{ncDatePre}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="150" y="27" width="148" height="18" uuid="c832b57c-4b90-49c9-81dd-3541c7e5755a"/>
+				<textFieldExpression><![CDATA[$F{ncDateDis}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="150" y="45" width="148" height="18" uuid="a52cacda-10d6-41d3-8650-a265f33f64e7"/>
+				<textFieldExpression><![CDATA[$F{ncDateCca}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="298" y="9" width="99" height="18" uuid="128ba4ce-fb3a-4ad4-892d-326f36e70458"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Approved]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="409" y="27" width="146" height="18" uuid="34246f47-7fd0-41ca-be54-c3504c9f58ac"/>
+				<textFieldExpression><![CDATA[$F{ncDateCls}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="298" y="27" width="99" height="18" uuid="761108fa-31ac-44f9-9d2a-a6e3ae1be3ab"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Date Closed]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="409" y="9" width="146" height="18" uuid="e6c6a074-da5f-4e8c-9d09-fc9b2de31aa4"/>
+				<textFieldExpression><![CDATA[$F{ncDateAppr}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>
