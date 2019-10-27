@@ -1,4 +1,4 @@
-// LINT_TAG 8B99A4E9A64324EE189DF857E9E33AC23269D9C5D9D03C32C4459A3168103B04
+// LINT_TAG 905FEDC5B7F64A50675852DAC967AAE48C04AE75F69F3B763000A41EBF2D5765
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3248,46 +3248,10 @@ public class CorrectiveActionDAO extends BaseDAO {
     }
 
     public List<CAtoNCRelationDTO> cAtoNCRelationList(CAToNCRelationRequestDTO req) {
-        StringBuilder sql = new StringBuilder(2048);
-        sql.append("SELECT " +
-                "CORRECT.CASN, " +
-                "CORRECT.CANUMBER, " +
-                "CORRECT.CA_DATE_CREAT, " +
-                "CA_LINKED_DOCUMENTS.MOD_LINK_NUM, " +
-                "CA_LINKED_DOCUMENTS.MOD_LINK_SN, " +
-                "CORRECT.BUSINESS_UNIT, " +
-                "CORRECT.CA_PN, " +
-                "NONCONFORM.NCNUMBER, " +
-                "NONCONFORM.NC_STATUS, " +
-                "NONCONFORM.NC_QTY_NC, " +
-                "NONCONFORM.NC_DATE_CREAT, " +
-                "NONCONFORM.NC_WHO_RESP, " +
-                "NONCONFORM.NC_SUMMARY ");
-        sql.append(" FROM CORRECT ");
-        sql.append(" LEFT JOIN " +
-                "CA_LINKED_DOCUMENTS ON (CORRECT.CASN=CA_LINKED_DOCUMENTS.CASN) " +
-                "AND (CORRECT.BUSINESS_UNIT=CA_LINKED_DOCUMENTS.BUSINESS_UNIT) ");
-        sql.append(" LEFT JOIN NONCONFORM ON " +
-                " (CA_LINKED_DOCUMENTS.MOD_LINK_SN=NONCONFORM.NCSN) ");
-        sql.append(" AND (CA_LINKED_DOCUMENTS.BUSINESS_UNIT=NONCONFORM.BUSINESS_UNIT) ");
-        sql.append(" WHERE (CA_LINKED_DOCUMENTS.MOD_LINK_FROM = 'NC') " +
-                " AND (CORRECT.BUSINESS_UNIT = :businessUnit  ) ");
 
-        if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()) {
-            sql.append(" AND (CORRECT.CA_LOCATION = :locationCode ) ");
-        }
-
-        if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()) {
-            sql.append(" AND (CORRECT.CANUMBER = :caNumber) ");
-        }
-
-        if(req.getCaPartNumber() != null && !req.getCaPartNumber().isEmpty()) {
-            sql.append(" AND (CORRECT.CA_PN = :partNumber) ");
-        }
-        
-        sql.append(" order by CORRECT.CASN, CA_LINKED_DOCUMENTS.MOD_LINK_NUM ");
+        String sql = getCaToNcRelationListSql(req);
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString() );
+        NativeQuery query = session.createNativeQuery(sql);
 
         query.setParameter("businessUnit", req.getBusinessUnit());
 
@@ -3324,6 +3288,50 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         return  response;
     }
+
+    public String getCaToNcRelationListSql(CAToNCRelationRequestDTO req) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append(" SELECT " +
+                "CORRECT.CASN, " +
+                "CORRECT.CANUMBER, " +
+                "CORRECT.CA_DATE_CREAT, " +
+                "CA_LINKED_DOCUMENTS.MOD_LINK_NUM, " +
+                "CA_LINKED_DOCUMENTS.MOD_LINK_SN, " +
+                "CORRECT.BUSINESS_UNIT, " +
+                "CORRECT.CA_PN, " +
+                "NONCONFORM.NCNUMBER, " +
+                "NONCONFORM.NC_STATUS, " +
+                "NONCONFORM.NC_QTY_NC, " +
+                "NONCONFORM.NC_DATE_CREAT, " +
+                "NONCONFORM.NC_WHO_RESP, " +
+                "NONCONFORM.NC_SUMMARY ");
+        sql.append(" FROM CORRECT ");
+        sql.append(" LEFT JOIN " +
+                "CA_LINKED_DOCUMENTS ON (CORRECT.CASN=CA_LINKED_DOCUMENTS.CASN) " +
+                "AND (CORRECT.BUSINESS_UNIT=CA_LINKED_DOCUMENTS.BUSINESS_UNIT) ");
+        sql.append(" LEFT JOIN NONCONFORM ON " +
+                " (CA_LINKED_DOCUMENTS.MOD_LINK_SN=NONCONFORM.NCSN) ");
+        sql.append(" AND (CA_LINKED_DOCUMENTS.BUSINESS_UNIT=NONCONFORM.BUSINESS_UNIT) ");
+        sql.append(" WHERE (CA_LINKED_DOCUMENTS.MOD_LINK_FROM = 'NC') " +
+                " AND (CORRECT.BUSINESS_UNIT = :businessUnit  ) ");
+
+        if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()) {
+            sql.append(" AND (CORRECT.CA_LOCATION = :locationCode ) ");
+        }
+
+        if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()) {
+            sql.append(" AND (CORRECT.CANUMBER = :caNumber) ");
+        }
+
+        if(req.getCaPartNumber() != null && !req.getCaPartNumber().isEmpty()) {
+            sql.append(" AND (CORRECT.CA_PN = :partNumber) ");
+        }
+
+        sql.append(" ORDER by CORRECT.CASN, CA_LINKED_DOCUMENTS.MOD_LINK_NUM ");
+
+        return sql.toString();
+    }
+
     
     public String getCaHistoryReportSql(CaHistoryReportRequestDTO req, String loginId, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
