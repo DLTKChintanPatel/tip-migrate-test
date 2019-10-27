@@ -55,18 +55,31 @@ class caResponsePendingController extends caReportsController {
             });
     }
 
+    // prepPramasForReport() {
+    //     let params = {};
+    //     params.
+    // }
+
     triggerReport() {
-        this.updateMRUs();
-        this.downloadReport();
+        this.domain.downloadReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
     }
 
     downloadReport() {
-        let form = this.constructDownloadForm();
-        if (form) {
-            form.submit();
-            document.body.removeChild(form);
-        }
-        return;
+        let params = this.prepParamsForReport();
+        this.dataService.printCaResponsePending(params).then( result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            this.domain.downloadReportScope = undefined;
+            angular.element('#downloadCommentsModel').modal('hide');
+        });
     }
 
     constructDownloadForm() {
@@ -168,13 +181,16 @@ class caResponsePendingController extends caReportsController {
             angular.element("#warningMessCaPareto").modal("show");
             return;
         }
-        let params = {
-            "caType":               types,
-            "dateCreatedFrom":      this.record.dateCreatedFrom,
-            "dateCreatedTo":        this.record.dateCreatedTo,
-            //dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
-            //dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
-            "caNumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
+        let params = {};
+        params.dateCreatedFrom = this.record.dateCreatedFrom;
+        params.dateCreatedTo =  this.record.dateCreatedTo;
+        params.caType = types;
+        params.caStatus = status;
+        params.isReportTypePDF = this.domain.reportType.value == "PDF";
+        params.showSqlQuery = this.record.showSqlQuery;
+        params.reportOptionResponse = this.record.reportOptionResponse == "T";
+        params.correct = {
+            "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
             "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
             "caLocation":           this.record.caLocation != undefined ? this.record.caLocation : "",
@@ -182,7 +198,7 @@ class caResponsePendingController extends caReportsController {
             "caDeptResp":           this.record.caDeptResp != undefined ? this.record.caDeptResp : "",
             "caRecNum":             this.record.caRecNum != undefined ? this.record.caRecNum : "",
             "caPo":                 this.record.caPo != undefined ? this.record.caPo : "",
-            //caLn: this.record.caLn != undefined ? this.record.caLn : null,
+            "caLn":                   this.record.caLn != undefined ? this.record.caLn : null,
             "caSupplier":           this.record.caSupplier != undefined ? this.record.caSupplier : "",
             "caFactoryCode":        this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
             "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
@@ -192,12 +208,13 @@ class caResponsePendingController extends caReportsController {
             "caPriority":           this.record.caPriority != undefined ? this.record.caPriority : "",
             "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
             "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatus":             status,
-            "reportOptionResponse": this.record.reportOptionResponse,
-            "groupBy":              this.record.groupBy,
-            "showBlank":            this.record.showBlank,
+            // "reportOptionResponse": this.record.reportOptionResponse,
+            // "groupBy":              this.record.groupBy,
+            // "showBlank":            this.record.showBlank,
             //includeInactive: this.record.includeInactive,
             "businessUnit":         this.userData.businessUnit,
+            "caSupPn":              this.record.supplierPartNumber,
+            "caPnCost":            this.record.partStandardCost,
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
@@ -215,11 +232,14 @@ class caResponsePendingController extends caReportsController {
         this.record.dateCreatedFrom = fromDate;
         //this.record.reportStyle = "R";
         this.record.reportOptionResponse = "Y";
-        this.record.groupBy = "partNumber";
+        // this.record.groupBy = "partNumber";
         this.record.minPareto = 0;
+        this.domain.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+        this.record.reportOptionResponse = "T";
         //this.record.reportOption = "D";
-        this.record.showBlank = false;
+        // this.record.showBlank = false;
         //this.record.includeInactive = "F";
+
         this.record.caStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },

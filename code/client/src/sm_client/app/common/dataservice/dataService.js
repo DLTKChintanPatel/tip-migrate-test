@@ -8330,6 +8330,10 @@ class DataService {
         return this.doPut("ca/CAtoNCRelation", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    printCaResponsePending(params) {
+        return this.doPut("ca/caResponsePending", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);
