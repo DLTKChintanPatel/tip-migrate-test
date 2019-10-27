@@ -1,4 +1,4 @@
-// LINT_TAG 22EA9930A7CF729D11AFCAB657F72897513C1864BB3E347CF438F5E61987CCE7
+// LINT_TAG 3D83B312505F88D8681FF95A51B1D388E5FB32D8A80D56677DE023EC5C01880A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,11 +63,16 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.OutputStream;
+import java.nio.file.Files;
 import java.sql.SQLException;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -87,6 +92,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import java.util.zip.ZipOutputStream;
+import org.apache.commons.io.FileUtils;
 
 @Service(value = "NonconformanceReportService")
 @Scope("singleton")
@@ -147,10 +154,43 @@ public class NonconformanceReportService {
         } else {
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
-            NcReportRequestDTO req = new NcReportRequestDTO();
-            PropertyHelper.copyProperties(request, req);
-            req.setNcsn(request.getNcsnList().get(0));
-            response = this.fillJasperReportFromUI(compiledReportFilePath, req);  
+            String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
+            if("allNcInCq".equals(request.getReportOption()) || "selectedNc".equals(request.getReportOption())) {
+                String strDate = getCurrentLocalDateTimeStamp();
+                String folderName = "NonconformanceProcessReports" + "_" + strDate;
+                String actualfolderPath = reportTempFolder+File.separator+"NonconformanceProcessReports" + "_" + strDate;
+                File file = new File(actualfolderPath);
+                if(file.mkdirs()) {
+                    List<Long> ncSnList = request.getNcsnList();
+                    for(Long ncsn : ncSnList) {
+                        NcReportRequestDTO req = new NcReportRequestDTO();
+                        PropertyHelper.copyProperties(request, req);
+                        req.setNcsn(ncsn);
+                        ReportResponseDTO responsePdf = this.fillJasperReportFromUI(compiledReportFilePath, req);
+                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + responsePdf.getFilename());
+                        pdfOutStream.write(responsePdf.getAttachment());
+                        pdfOutStream.close();
+                    }
+                    ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
+                    reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                    reportZip.close();
+                    File zipFile = new File(actualfolderPath+".zip");
+                    byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                    response.setAttachment(zipByteArr);
+                    response.setFilename(folderName+".zip");
+                    if (file.exists()) {
+                        FileUtils.forceDelete(file);
+                    }
+                    if (zipFile.exists()) {
+                        FileUtils.forceDelete(zipFile);
+                    }
+                }
+            } else {
+                NcReportRequestDTO req = new NcReportRequestDTO();
+                PropertyHelper.copyProperties(request, req);
+                req.setNcsn(request.getNcsnList().get(0));
+                response = this.fillJasperReportFromUI(compiledReportFilePath, req);  
+            }
         }
         return response;
     }
@@ -1430,5 +1470,8 @@ public class NonconformanceReportService {
         }
         return response;
         
+    }
+    private String getCurrentLocalDateTimeStamp() {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
     }
 }
