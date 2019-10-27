@@ -1,4 +1,4 @@
-// LINT_TAG 1473DFBC99E5F74EF90F9383322FF93E9C3191208D40CAC261C990113FC824A5
+// LINT_TAG CCAC0962B3C99BA556C05F673E37BBCC48C338C2CCCB255AF156402B5614180B
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -97,7 +97,7 @@ class ncNcToCaRelationController extends ncReportsController {
         params.ncPn = this.record.partNumber ? this.record.partNumber : "";
         params.processCode = this.record.processCode ? this.record.processCode : "";
         params.showSqlQuery = this.record.showSqlQuery;
-        params.isReportTypePDF = this.reportType.value == "PDF" ? true : false;
+        params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
         return params;
     }
 
