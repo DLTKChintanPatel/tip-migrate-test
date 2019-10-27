@@ -1,4 +1,4 @@
-// LINT_TAG 787612800AB3B8B43DCA8E09E337D33AFD8ACD3EA53E3B6D35C2C66EDAD03CE3
+// LINT_TAG 22EA9930A7CF729D11AFCAB657F72897513C1864BB3E347CF438F5E61987CCE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,6 +42,7 @@ import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
+import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
@@ -186,11 +187,10 @@ public class NonconformanceReportService {
             selectedLetters = request.getSelectedLetters();
         }
         List <NcProcessReport> ncProcessReportTypeDataSource = new ArrayList<>();
-        ncProcessReportTypeDataSource.add(ncProcessReport);
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.properties";
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
-        boolean printSubassy = true; // TODO: need to set with report type
+        boolean printSubassy = request.isShowSubassy();
         //NC Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
         fillHeaderContents(headerContents, ncRecord, reportLabels);
@@ -205,19 +205,32 @@ public class NonconformanceReportService {
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
         fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters);
+        if(ncPredispData.isEmpty()) {
+            ncProcessReport.setShowCreatePre("F");
+        }
         JRBeanCollectionDataSource ncCreatePredispDataSource = new JRBeanCollectionDataSource(ncPredispData);
         
         //NC Disposition data
         ArrayList<NcDispositionReportDTO> ncDispositionData = new ArrayList<>();
-        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy);
+        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()));
         JRBeanCollectionDataSource ncDispositionDataSource = null;
+        if(("F".equals(ncProcessReport.getShowDisposition()) && "F".equals(ncProcessReport.getShowBlankWd())) || ncDispositionData.isEmpty()) {
+            ncProcessReport.setShowDisposition("F");
+        } else {
+            ncProcessReport.setShowDisposition("T");
+        }
         if (ncDispositionData.size() > 0) {
             ncDispositionDataSource = new JRBeanCollectionDataSource(ncDispositionData);
         }
         
         //NC Cause/Corrective action data
         ArrayList<NcCauseCaPrintDTO> ncCauseCa = new ArrayList<>();
-        fillNcCauseCaFromUI(ncCauseCa, ncRecord);
+        fillNcCauseCaFromUI(ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()));
+        if(("F".equals(ncProcessReport.getShowCauseCa()) && "F".equals(ncProcessReport.getShowBlankWca())) || ncCauseCa.isEmpty()) {
+            ncProcessReport.setShowCauseCa("F");
+        } else {
+            ncProcessReport.setShowCauseCa("T");
+        }
         JRBeanCollectionDataSource ncCauseCaDataSource = new JRBeanCollectionDataSource(ncCauseCa);
            
         //NC Approval Data        
@@ -225,11 +238,21 @@ public class NonconformanceReportService {
         String approvalComments = (memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncRecord.getApprovalMtsn())? 0 : ncRecord.getApprovalMtsn()), ncRecord.getBusinessUnit()).getText());
         List<String> approvalAttachments = new ArrayList<>();
         fillApprovalData(approvalAttachments, ncRecord);
+        if(("F".equals(ncProcessReport.getShowApprovals()) && "F".equals(ncProcessReport.getShowBlankWa())) || approvalRows.isEmpty()) {
+            ncProcessReport.setShowApprovals("F");
+        } else {
+            ncProcessReport.setShowApprovals("T");
+        }
         JRBeanCollectionDataSource ncApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         
         //NC Closure Data        
         ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
-        fillNcClosureDataFromUI(ncClosureData, ncRecord);
+        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()));
+        if(("F".equals(ncProcessReport.getShowClosure()) && "F".equals(ncProcessReport.getShowBlankWcl())) || approvalRows.isEmpty()) {
+            ncProcessReport.setShowClosure("F");
+        } else {
+            ncProcessReport.setShowClosure("T");
+        }
         JRBeanCollectionDataSource ncClosureDataSource = new JRBeanCollectionDataSource(ncClosureData);
         
         //NC Action History Data        
@@ -300,6 +323,8 @@ public class NonconformanceReportService {
         } else {
             parameters.put("closingText", null);
         }
+        
+        ncProcessReportTypeDataSource.add(ncProcessReport);
         JRBeanCollectionDataSource ncProcessReportTypeDataSourceForReport = new JRBeanCollectionDataSource(ncProcessReportTypeDataSource);
         long start = System.currentTimeMillis();
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncProcessReportTypeDataSourceForReport);
@@ -357,8 +382,8 @@ public class NonconformanceReportService {
         JRBeanCollectionDataSource ncApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         
         //NC Closure Data        
-        ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
-        fillNcClosureData(ncClosureData, ncRecord);
+        ArrayList<NcCreatePreDispReportDTO> ncClosureData = new ArrayList<>();
+        fillNcClosureData(ncClosureData, ncRecord, reportLabels);
         JRBeanCollectionDataSource ncClosureDataSource = new JRBeanCollectionDataSource(ncClosureData);
         
         //NC Action History Data        
@@ -623,9 +648,7 @@ public class NonconformanceReportService {
         }
         return "";
     }
-    private void fillCreatePreDispData(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
-        fillCreatePreDispDataFromUI(createPreDispData, ncRecord, printSubAssy, null);
-    }
+    
     private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
@@ -713,10 +736,7 @@ public class NonconformanceReportService {
         }
     }
     
-     private void fillNcCauseCaFromUI(ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
-         fillNcCauseCa(createPreDispData, ncRecord, null);
-     }
-     private void fillNcCauseCa(ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord, List<String> selectedLetters) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillNcCauseCaFromUI(ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineC> nclinesCaCo = nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          for (NclineC ncLineC : nclinesCaCo) {
@@ -744,6 +764,11 @@ public class NonconformanceReportService {
              }
              createPreDispData.add(letter);
          }
+        if(printIfNoData && createPreDispData.isEmpty()) {
+            NcCauseCaPrintDTO letter = new NcCauseCaPrintDTO();
+            letter.setLetter("");
+            createPreDispData.add(letter);
+        }
      }
      
      private void fillApprovalData(List<String> attachments, Nonconform ncRecord) throws SQLException{ //NOPMD
@@ -753,10 +778,7 @@ public class NonconformanceReportService {
        }
      }
      
-     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
-         fillDispositionData(dispositionData, ncRecord, printSubAssy, null);
-     }
-     private void fillDispositionData(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          for(NclineD ncLineD : nclinesD){
@@ -832,11 +854,25 @@ public class NonconformanceReportService {
 //            letter.setNcSubAssayList(null);
             dispositionData.add(letter);
         }
+        if(printIfNoData && dispositionData.isEmpty()) {
+            NcDispositionReportDTO letter = new NcDispositionReportDTO();
+            letter.setLetter("");
+            if(!suppressAssy) {
+                SubassyComponentPartInfoDTO subAssyInfo = new SubassyComponentPartInfoDTO();
+                List<SubassyComponentPartInfoDTO> subAssyList = new ArrayList<>();
+                subAssyList.add(subAssyInfo);
+                letter.setNcSubAssayList(subAssyList);
+            }
+            dispositionData.add(letter);
+        }
     }
-     
-    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    
+    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          for(NclineCls nclineCls : nclinesCls){
+            if(selectedLetters != null && !selectedLetters.contains(nclineCls.getNcLetter())) {
+                continue;
+            }
             NcClosureReportDTO letter = new NcClosureReportDTO();
             String closureLetter = nclineCls.getNcLetter() + Long.toString(nclineCls.getLineNumber());
             letter.setLetter(closureLetter);
@@ -864,6 +900,11 @@ public class NonconformanceReportService {
                 traceableItems += searialItem.getSn()+"  ";
             }
             letter.setTraceableItemsAlloc(isNullorEmpty(traceableItems) ?  null : traceableItems);
+            closureData.add(letter);
+        }
+        if(printIfNoData && closureData.isEmpty()) {
+            NcClosureReportDTO letter = new NcClosureReportDTO();
+            letter.setLetter("");
             closureData.add(letter);
         }
     
