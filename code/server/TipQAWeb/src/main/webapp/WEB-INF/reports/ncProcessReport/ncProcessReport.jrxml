@@ -251,7 +251,7 @@
 					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
 				</subreportParameter>
 				<dataSourceExpression><![CDATA[$P{ncClosureDataSource}]]></dataSourceExpression>
-				<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
+				<subreportExpression><![CDATA["ncClosureSubReport.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="244" width="555" height="15" backcolor="#A1A1A1" uuid="200a48d1-4405-42fd-a0d4-339aa7dfe924">

@@ -1,4 +1,4 @@
-// LINT_TAG 699B494C22AFE6F689E029AFCD36FD82545603E4C26D6610F0572A5A24CD4033
+// LINT_TAG 5A89D95472E9FB3C3AE72A9DD24B1952F629F6C247E62574A47BA662B03887A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,8 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperExportManager;
@@ -211,4 +213,29 @@ public class ReportService {
         response.setFilename(fileName);
         return response;
    } 
+   
+   public void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
+        File[] filesInTopFolder = topLevelDir.listFiles();
+        if(filesInTopFolder.length == 0) {
+            zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));
+            return;
+        }
+        byte[] fileBuff = new byte[1024]; //Need to be dynamic
+        for(int i=0; i<filesInTopFolder.length; i++) {
+            if(filesInTopFolder[i].isDirectory()) {
+                convertToZipIncludingSubFolders(filesInTopFolder[i], zipOut, topLevelTempFolderPath);
+                continue;
+            }
+            FileInputStream fileInputStream = new FileInputStream(filesInTopFolder[i].getAbsolutePath());
+            zipOut.putNextEntry(new ZipEntry(filesInTopFolder[i].getPath().replace(topLevelTempFolderPath + File.separator, "")));
+            int currentFileLen = fileInputStream.read(fileBuff);
+            while(currentFileLen > 0) {
+                zipOut.write(fileBuff, 0, currentFileLen);
+                currentFileLen = fileInputStream.read(fileBuff);
+            }
+            zipOut.closeEntry();
+            fileInputStream.close();
+        }
+    }
+   
 }

@@ -1,4 +1,4 @@
-// LINT_TAG F0E1EAD4221E0D1CD34B3AC23AF3FADAC8A5F0142FD87EA59F6565B82D5B25FE
+// LINT_TAG 398BA2261F1425A585549B3C66587F5CEAE8B2E8D0EE7E6D8319DD9E7DBC6623
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,7 +42,6 @@ import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
-import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
@@ -56,6 +55,7 @@ import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
+import com.tiptech.tipqaservices.dto.NcClosureReportDTO;
 import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -228,8 +228,8 @@ public class NonconformanceReportService {
         JRBeanCollectionDataSource ncApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         
         //NC Closure Data        
-        ArrayList<NcCreatePreDispReportDTO> ncClosureData = new ArrayList<>();
-        fillNcClosureData(ncClosureData, ncRecord, reportLabels);
+        ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
+        fillNcClosureData(ncClosureData, ncRecord);
         JRBeanCollectionDataSource ncClosureDataSource = new JRBeanCollectionDataSource(ncClosureData);
         
         //NC Action History Data        
@@ -357,8 +357,8 @@ public class NonconformanceReportService {
         JRBeanCollectionDataSource ncApprovalDataSource = new JRBeanCollectionDataSource(approvalRows);
         
         //NC Closure Data        
-        ArrayList<NcCreatePreDispReportDTO> ncClosureData = new ArrayList<>();
-        fillNcClosureData(ncClosureData, ncRecord, reportLabels);
+        ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
+        fillNcClosureData(ncClosureData, ncRecord);
         JRBeanCollectionDataSource ncClosureDataSource = new JRBeanCollectionDataSource(ncClosureData);
         
         //NC Action History Data        
@@ -673,7 +673,7 @@ public class NonconformanceReportService {
             letter.setDateRev(ncLineD.getNdate()); //Not sure
             letter.setDispositionCode(ncLineD.getDisposition());
             letter.setCauseCode(ncLineD.getCauseCode());
-            letter.setRevisedBy(getLoginIdFullName(ncLineD.getLoginid()));
+            letter.setRevisedBy(ncLineD.getLoginid()+"  "+getLoginIdFullName(ncLineD.getLoginid()));
             letter.setRouteCode(ncLineD.getRouteCode());
             letter.setDetailTaskPlan(ncLineD.getDetailTaskPlanReq());
             letter.setSubTierSupplier(ncLineD.getSubtierSupplier());
@@ -737,19 +737,36 @@ public class NonconformanceReportService {
         }
     }
      
-    private void fillNcClosureData(ArrayList<NcCreatePreDispReportDTO> closureData, Nonconform ncRecord, Map<String,String> reportLabels) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillNcClosureData(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          for(NclineCls nclineCls : nclinesCls){
-            NcCreatePreDispReportDTO letter = new NcCreatePreDispReportDTO();
-            ArrayList<LabelValuePairDTO> letterContent1 = new ArrayList<>();
-            reportService.createLableValuePairForReport(letterContent1, nclineCls, reportLabels, "closure");
-            letter.setLetterContents(letterContent1);
-            letter.setLetter(nclineCls.getNcLetter());
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(nclineCls.getCloseMtsn())? 0 : nclineCls.getCloseMtsn()), nclineCls.getBusinessUnit()).getText());
+            NcClosureReportDTO letter = new NcClosureReportDTO();
+            String closureLetter = nclineCls.getNcLetter() + Long.toString(nclineCls.getLineNumber());
+            letter.setLetter(closureLetter);
+            letter.setPhyQuantity(nclineCls.getPhysicalQty());
+            letter.setQuantity(nclineCls.getLineQty());
+            letter.setDateRev(nclineCls.getNdate());
+            letter.setRevision(nclineCls.getRevision());
+            letter.setRevisedBy(nclineCls.getLoginid() + "  "+getLoginIdFullName(nclineCls.getLoginid()));
+            letter.setClosCom(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(nclineCls.getCloseMtsn())? 0 : nclineCls.getCloseMtsn()), nclineCls.getBusinessUnit()).getText().equals("") ? null
+                    : memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(nclineCls.getCloseMtsn())? 0 : nclineCls.getCloseMtsn()), nclineCls.getBusinessUnit()).getText());
             //attachments
             if(!isNull(nclineCls.getAttachmentGrp()) && (nclineCls.getAttachmentGrp() > 0)){
-                letter.setAttachmentNames1(reportService.getAttachmentFileNameList(nclineCls.getAttachmentGrp(), nclineCls.getBusinessUnit(), "A","NC"));
+                
+                List<String> attachments = reportService.getAttachmentFileNameList(nclineCls.getAttachmentGrp(), nclineCls.getBusinessUnit(), "A","NC");
+                String closureAttachments = "";
+                for(String attachment : attachments) {
+                    closureAttachments += attachment + "  ";
+                }
+                letter.setAttachment(isNullorEmpty(closureAttachments) ? null: closureAttachments);
             }
+            List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(ncRecord.getNcsn(), nclineCls.getNcLetter(), nclineCls.getBusinessUnit(), true, nclineCls.getLineNumber());
+            //Create list for traceable items
+            String traceableItems = "";
+            for(NcSerialMaster searialItem : ncSerialMasterList){
+                traceableItems += searialItem.getSn()+"  ";
+            }
+            letter.setTraceableItemsAlloc(isNullorEmpty(traceableItems) ?  null : traceableItems);
             closureData.add(letter);
         }
     
