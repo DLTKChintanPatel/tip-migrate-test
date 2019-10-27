@@ -1,4 +1,4 @@
-// LINT_TAG C13206830AD204A77A4B91F1873131C1BA765A9D19B473A6FFBB7FB19D8E0485
+// LINT_TAG 583FF97B0D8082050FA48B46ED3A474074C30D29A408EFB48A9EBE0C793186A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -914,10 +914,10 @@ public class CorrectiveActionReportService {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
         String compiledReportFilePath;
-        if(!"beforeStat".equals(request.getGroupBy())) {
-            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caAgingNoGroupHeader.jasper";
+        if("beforeStat".equals(request.getGroupBy())) {
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caAging" + File.separator + "caAgingNoGroupHeader.jasper";
         } else {
-            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caLateLetter" + File.separator + "caAging.jasper";
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caAging" + File.separator + "caAging.jasper";
         }            
         response = this.fillAging(compiledReportFilePath, request);
         return response;
@@ -936,21 +936,29 @@ public class CorrectiveActionReportService {
  
         Map parameters = new HashMap();
 
-        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
         
         parameters.put("date", new Date().toString());
         parameters.put("dateRange", simpleDateFormat.format(request.getDateOfActionFrom()) + " to "
                 + simpleDateFormat.format(request.getDateOfActionTo()));
         parameters.put("groupByName", groupByMap.get("groupHeader"));
         parameters.put("reportHeader", "CA Aging");
+        parameters.put("advisoryNote", "Note: Average Days Delay is Calculated Based on an 8 hr Day");
         parameters.put("caAgingGroupDataSource", caAgingGroupDataSource);
+        if(request.isShowSqlQueryOnReport()) {
+            parameters.put("query", correctiveActionDAO.getCaAgingSqlString(groupByMap, request));
+        }
                
         long start = System.currentTimeMillis();
 
         JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
-        reportService.exportToPdf(jasperPrint, response, "CA Late Letter.pdf");
+        if("PDF".equals(request.getExportType())) {
+            reportService.exportToPdf(jasperPrint, response, "CA Aging.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "CA Aging.pdf");
+        }
         
         return response;
     }
@@ -966,7 +974,7 @@ public class CorrectiveActionReportService {
                 map.put("groupHeader", "Department Number");
                 break;
             case "factoryCode":
-                map.put("joinCa", "ca.FACTORY_CODE");
+                map.put("joinCa", "ca.CA_FACTORY_CODE");
                 map.put("groupTable", "G_FACTORY_CODE");
                 map.put("joinGroup", "FACTORY_CODE");
                 map.put("groupDesc", "FACTORY_DESC");

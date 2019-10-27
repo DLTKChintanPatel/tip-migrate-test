@@ -9,12 +9,8 @@
 	<field name="caAgingList" class="java.util.List"/>
 	<field name="groupHeader" class="java.lang.String"/>
 	<field name="group" class="java.lang.String"/>
-	<field name="totalCaQty" class="java.lang.Long">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
-	<field name="totalDelayTime" class="java.math.BigDecimal">
-		<fieldDescription><![CDATA[]]></fieldDescription>
-	</field>
+	<field name="totalCaQty" class="java.lang.Long"/>
+	<field name="totalDelayTime" class="java.math.BigDecimal"/>
 	<field name="avgHoursDelay" class="java.math.BigDecimal"/>
 	<field name="avgDaysDelay" class="java.math.BigDecimal"/>
 	<field name="groupDesc" class="java.lang.String"/>

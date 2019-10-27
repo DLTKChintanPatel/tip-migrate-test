@@ -1,6 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
-<!-- 2018-11-07T18:45:21 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caAging" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -13,6 +11,7 @@
 	<parameter name="groupByName" class="java.lang.String"/>
 	<parameter name="advisoryNote" class="java.lang.String"/>
 	<parameter name="caAgingGroupDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="query" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -31,16 +30,29 @@
 		</groupHeader>
 	</group>
 	<title>
-		<band height="64" splitType="Stretch">
+		<band height="11" splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="104" splitType="Immediate">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="79" width="555" height="25" uuid="0f9ad32c-98da-46f9-add8-0749ddf9a7ea"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$P{advisoryNote}]]></textFieldExpression>
+			</textField>
 			<textField>
-				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="554" height="40" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="554" height="40" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font size="16" isBold="true"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="10" y="40" width="330" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc"/>
+				<reportElement x="14" y="50" width="330" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
+				</reportElement>
 				<box leftPadding="5">
 					<topPen lineWidth="1.0"/>
 					<leftPen lineWidth="1.0"/>
@@ -49,7 +61,9 @@
 				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="340" y="40" width="200" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8"/>
+				<reportElement x="344" y="50" width="200" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1)]]></printWhenExpression>
+				</reportElement>
 				<box rightPadding="5">
 					<topPen lineWidth="1.0"/>
 					<bottomPen lineWidth="1.0"/>
@@ -59,19 +73,18 @@
 				<textFieldExpression><![CDATA["Group By:  " + $P{groupByName}]]></textFieldExpression>
 			</textField>
 		</band>
-	</title>
-	<pageHeader>
-		<band height="35" splitType="Immediate">
-			<textField>
-				<reportElement x="0" y="0" width="555" height="25" uuid="0f9ad32c-98da-46f9-add8-0749ddf9a7ea"/>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center"/>
-				<textFieldExpression><![CDATA[$P{advisoryNote}]]></textFieldExpression>
+	</pageHeader>
+	<detail>
+		<band height="51">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement isPrintRepeatedValues="false" x="-1" y="11" width="555" height="29" uuid="486a6a7e-f99c-4b00-a7f6-46e5d49f4eb5">
+					<printWhenExpression><![CDATA[new Boolean($P{query} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA["Query: " + $P{query}]]></textFieldExpression>
 			</textField>
 		</band>
-	</pageHeader>
+	</detail>
 	<pageFooter>
 		<band height="32">
 			<textField>
