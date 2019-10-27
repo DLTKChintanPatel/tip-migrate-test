@@ -1,4 +1,4 @@
-// LINT_TAG BE1B7AC411234C796FFFC8BCE4F3C913465ED3C4564510847E98452401DAB7A7
+// LINT_TAG B2E417A8AA75F71767B32F9C32337783F3B18711D4391082C149D5D09E967CC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -175,13 +175,7 @@ public class NonconformanceReportService {
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         //Using a default ncProcessReportType. Will use type from request DTO after that is completed.
         NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData("SUPPLIER", request.getBusinessUnit()); 
-        
-        //TODO: Identification Report for Type Full is causing error. Report for Abbrev1 and Abbrev2 is generating properly
-        //The following code will be removed after Full Identification is complete.
-        if ("F".equals(ncProcessReport.getReportIdType())) {
-            ncProcessReport.setReportIdType("A");
-        }
-        
+      
         List <NcProcessReport> ncProcessReportTypeDataSource = new ArrayList<>();
         ncProcessReportTypeDataSource.add(ncProcessReport);
         String webAppContextPath = context.getRealPath("");
@@ -207,7 +201,10 @@ public class NonconformanceReportService {
         //NC Disposition data
         ArrayList<NcDispositionReportDTO> ncDispositionData = new ArrayList<>();
         fillDispositionData(ncDispositionData, ncRecord, printSubassy);
-        JRBeanCollectionDataSource ncDispositionDataSource = new JRBeanCollectionDataSource(ncDispositionData);
+        JRBeanCollectionDataSource ncDispositionDataSource = null;
+        if (ncDispositionData.size() > 0) {
+            ncDispositionDataSource = new JRBeanCollectionDataSource(ncDispositionData);
+        }
         
         //NC Cause/Corrective action data
         ArrayList<NcCreatePreDispReportDTO> ncCauseCa = new ArrayList<>();

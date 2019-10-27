@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="337"/>
+	<property name="ireport.y" value="225"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<queryString>
@@ -64,8 +64,8 @@
 	<field name="ncPriority" class="java.lang.String"/>
 	<field name="productSubgroup" class="java.lang.String"/>
 	<field name="stepOrder" class="java.lang.String"/>
-	<field name="stepOrderSub" class="java.lang.String"/>
-	<field name="salesOrderNumber" class="java.lang.String"/>
+	<field name="stepOrderSub" class="java.lang.Long"/>
+	<field name="salesOrderNumber" class="java.lang.Long"/>
 	<field name="salesOrderLineNumber" class="java.lang.String"/>
 	<field name="workCenter" class="java.lang.String"/>
 	<field name="manufacturer" class="java.lang.String"/>

@@ -89,7 +89,7 @@
 		</band>
 	</columnHeader>
 	<detail>
-		<band height="344">
+		<band height="344" splitType="Stretch">
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="24" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}))]]></printWhenExpression>
@@ -169,7 +169,7 @@
 				<reportElement positionType="Float" x="0" y="117" width="555" height="20" uuid="07b0e8d3-455a-4b3d-9c20-fc416c95f56f">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}))]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}) && $P{ncDispositionDataSource} != null) ]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="descriptionLabel1">
 					<subreportParameterExpression><![CDATA["Disposition Instructions"]]></subreportParameterExpression>
@@ -190,7 +190,7 @@
 				<reportElement positionType="Float" mode="Opaque" x="0" y="137" width="555" height="15" backcolor="#A1A1A1" uuid="0c4f12ee-a186-4548-8437-b833aa6eb79d">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{showApprovals} == "T")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font isBold="true" pdfFontName="Helvetica-Bold"/>
@@ -214,7 +214,7 @@
 				<reportElement positionType="Float" mode="Opaque" x="0" y="174" width="555" height="15" backcolor="#A1A1A1" uuid="b3555626-a97d-4f3e-b5b7-04f6b292fbd0">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{showCauseCa} == "T")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCauseCa}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font isBold="true" pdfFontName="Helvetica-Bold"/>
@@ -224,7 +224,7 @@
 			<subreport>
 				<reportElement positionType="Float" x="0" y="189" width="555" height="20" uuid="e6d67448-e412-4f4e-8b36-ebfd6c24eb4e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{showCauseCa} == "T")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCauseCa}))]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="descriptionLabel1">
 					<subreportParameterExpression><![CDATA["Cause Comments"]]></subreportParameterExpression>
@@ -247,7 +247,7 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="209" width="555" height="15" backcolor="#A1A1A1" uuid="7e09c448-81d3-40d9-9b6d-51033cc6e59a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{showClosure} == "T")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font isBold="true" pdfFontName="Helvetica-Bold"/>
@@ -257,7 +257,7 @@
 			<subreport>
 				<reportElement positionType="Float" x="0" y="224" width="555" height="20" uuid="c80d5c3a-08c9-4e84-abb1-46fd44c6be4e">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{showClosure} == "T")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
 				</reportElement>
 				<subreportParameter name="descriptionLabel1">
 					<subreportParameterExpression><![CDATA["Closure Comments"]]></subreportParameterExpression>
@@ -271,7 +271,7 @@
 			<textField>
 				<reportElement positionType="Float" mode="Opaque" x="0" y="244" width="555" height="15" backcolor="#A1A1A1" uuid="200a48d1-4405-42fd-a0d4-339aa7dfe924">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{showActionHist} == "T")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showActionHist}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font isBold="true" pdfFontName="Helvetica-Bold"/>
@@ -290,7 +290,7 @@
 				<reportElement positionType="Float" mode="Opaque" x="0" y="284" width="555" height="15" backcolor="#A1A1A1" uuid="6a721669-6d7c-47e9-8b44-dd6740417230">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					<printWhenExpression><![CDATA[new Boolean($F{printTaskPlanEnd} == "T")]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{printTaskPlanEnd}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font isBold="true" pdfFontName="Helvetica-Bold"/>
@@ -313,7 +313,7 @@
 				<textFieldExpression><![CDATA[$P{introText}]]></textFieldExpression>
 			</textField>
 		</band>
-		<band height="84">
+		<band height="84" splitType="Stretch">
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement x="6" y="10" width="296" height="17" uuid="e1f5a12e-f41b-4f1b-abf6-58f07dad3f28">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCloseMtsn}))]]></printWhenExpression>
@@ -338,7 +338,7 @@
 		</band>
 	</detail>
 	<pageFooter>
-		<band height="45">
+		<band height="45" splitType="Stretch">
 			<textField>
 				<reportElement x="450" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
 				<textElement textAlignment="Right"/>
