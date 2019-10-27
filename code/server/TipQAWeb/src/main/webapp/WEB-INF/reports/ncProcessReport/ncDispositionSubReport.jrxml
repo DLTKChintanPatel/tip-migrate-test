@@ -94,7 +94,7 @@
 			</staticText>
 			<staticText>
 				<reportElement x="1" y="150" width="238" height="14" uuid="86429bca-d3d2-42fe-bc3e-6ffbfe1d6147"/>
-				<text><![CDATA[Detail Task Planning Requiered for theis Line Item?]]></text>
+				<text><![CDATA[Detail Task Planning Requiered for this Line Item?]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="149" y="179" width="90" height="14" uuid="4287d13c-84af-4b76-882d-33771c6b1d34"/>
