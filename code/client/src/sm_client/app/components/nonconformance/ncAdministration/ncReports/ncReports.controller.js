@@ -1,6 +1,6 @@
-// LINT_TAG 8FB38AAF72FBC0B88E3F4B5E869C3B7FE3B21D979660E9528C5401BE0FAF18E3
+// LINT_TAG 842C0306035F1B980D2AEF537DC392A82C03CD00A27538B8B5D97D04687C870F
 'use strict';
-import $log from './ncWorkOrderSpecificRouter/node_modules/hlog';
+import $log from 'hlog';
 import ComponentController from '../../../components.controller';
 
 class NcReportsController extends ComponentController {

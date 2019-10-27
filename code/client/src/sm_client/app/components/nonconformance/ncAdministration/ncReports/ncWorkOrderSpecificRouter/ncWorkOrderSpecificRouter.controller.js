@@ -1,7 +1,6 @@
-// LINT_TAG 1473DFBC99E5F74EF90F9383322FF93E9C3191208D40CAC261C990113FC824A5
+// LINT_TAG 29A974B1D9F4A55EA69360E95F430146C5803A63D6EE64F754BA53A3F0E92B0D
 'use strict';
-debugger;
-//import $log from 'hlog';
+import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -48,7 +47,7 @@ class ncWorkOrderSpecificRouterController extends ncReportsController {
         this.dataService.printNcToCa(params).then(result => {
             var contentDispositionHeader = result.headers('Content-Disposition');
             var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
-            var file = new Blob([result.data], { "type": 'octet/stream' });
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
             let dllink = document.createElement('a');
             dllink.href = window.URL.createObjectURL(file);
             dllink.setAttribute("download", fileName);
@@ -100,7 +99,6 @@ class ncWorkOrderSpecificRouterController extends ncReportsController {
     }
 
     resetFields() {
-
         this.record.workOrder = null;
         this.record.showSqlQuery = false;
         this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };

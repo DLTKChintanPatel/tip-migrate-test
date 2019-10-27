@@ -1,6 +1,6 @@
-// LINT_TAG 6AAD54C0CE6DDAB03348491143BB26CE86F9C75544D278C2AA9AACC9E68279B0
+// LINT_TAG 71C3D002BFE92892761DDB0651CD299FA74314A85A9CEB9C1C888700ADFA7ADC
 'use strict';
-import $log from './components/nonconformance/ncAdministration/ncReports/ncWorkOrderSpecificRouter/node_modules/hlog';
+import $log from 'hlog';
 import ComponentController from './components/components.controller';
 import GridController from './components/grid/grid.controller';
 import TreeListController from './components/treeList/treeList.controller';
