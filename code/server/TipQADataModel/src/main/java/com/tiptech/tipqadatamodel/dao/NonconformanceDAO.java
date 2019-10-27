@@ -1,4 +1,4 @@
-// LINT_TAG 418B8A6B1799AC7269958D2DCBEC293BB12EE6B61D90333B2E30D98F92B495B4
+// LINT_TAG F8369D2AF7C45D7D75ABBFD88754629F7DF77C679C17500DB66B4D801BBED6C6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4518,7 +4518,7 @@ public class NonconformanceDAO extends BaseDAO {
             sb.append("AND ncn.NC_PN = :ncPN ");
         }
         if(!StringHelper.isNullorEmpty(request.getProcessCode())) {
-            sb.append("AND ncn.processCode = :processCode ");
+            sb.append("AND ncn.PROCESS_CODE = :processCode ");
         }
         
         StringBuilder relationDataQuery = new StringBuilder(1024);
@@ -4539,7 +4539,7 @@ public class NonconformanceDAO extends BaseDAO {
             query.setParameter("ncPN", request.getNcPn());
         }
         if(!StringHelper.isNullorEmpty(request.getProcessCode())) {
-            query.setParameter("ncn.processCode", request.getProcessCode());
+            query.setParameter("processCode", request.getProcessCode());
         }
         
         List<Object[]> queryResponse = query.list();
@@ -4563,7 +4563,7 @@ public class NonconformanceDAO extends BaseDAO {
             distinctNcNumberquery.setParameter("ncPN", request.getNcPn());
         }
         if(!StringHelper.isNullorEmpty(request.getProcessCode())) {
-            distinctNcNumberquery.setParameter("ncn.processCode", request.getProcessCode());
+            distinctNcNumberquery.setParameter("processCode", request.getProcessCode());
         }
         List<String> distinctNcNumberList = distinctNcNumberquery.list();
         List<CaDataByNcNumber> relationList = new ArrayList<>();
