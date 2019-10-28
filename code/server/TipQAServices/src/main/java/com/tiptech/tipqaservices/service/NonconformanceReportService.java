@@ -1,4 +1,4 @@
-// LINT_TAG D9BCDA8F92F7C22CFA440F9EDC2609E92E6BF472E149858D6182895DE5771892
+// LINT_TAG C99D850D5AB2FCFCC19094F46815CADA52247A104DF872F823F1869FE8DE2D16
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,8 @@ import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -1206,6 +1208,14 @@ public class NonconformanceReportService {
         
         return map;
     }
+
+    public ReportResponseDTO generateWorkOrderSpecificRouterReport(WorkOrderSpecificRouterRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncWorkOrderSpecificRouter" + File.separator + "ncWorkOrderSpecificRouter.jasper";
+        response = this.fillWorkOrderSpecificRouterReport(compiledReportFilePath, request);
+        return response;
+    }
     
     public ReportResponseDTO fillDailyActivityReport(String compiledReportFilePath, NCDailyActivityLogRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
          
@@ -1248,6 +1258,36 @@ public class NonconformanceReportService {
             reportService.exportToPdf(jasperPrint, response, "NC to CH Relation.pdf");
         }else{
             reportService.exportToExcel(jasperPrint, response, "NC to CH Relation.pdf");
+        }
+        return response;
+    }
+    public ReportResponseDTO fillWorkOrderSpecificRouterReport(String compiledReportFilePath, WorkOrderSpecificRouterRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        
+        List<WorkOrderSpecificRouterDTO> workOrderSpecificRouterDto = nonconformanceDAO.workOrderSpecificRouterList(request);
+        JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(workOrderSpecificRouterDto);
+        String sqlString = nonconformanceDAO.getWorkOrderSpecificRouterListSql(request);
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "Work Order Specific Router");
+        parameters.put("stepRelation","Operation Step Relation");
+        parameters.put("workOrder","Work Order");
+        parameters.put("partNumber","Part Number");
+        parameters.put("partRevision","Part Revision");
+        parameters.put("stepOrder","Step Order");
+        parameters.put("stepOrderDesc","Step Order Description");
+        parameters.put("operationCode","Operation Code");
+        parameters.put("operationDesc","Operation Description");
+        parameters.put("query","Query");
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", sqlString);
+        }
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ncDailyActivityDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        if(request.isIsReportTypePDF()){
+            reportService.exportToPdf(jasperPrint, response, "Work Order Specific Router.pdf");
+        }else{
+            reportService.exportToExcel(jasperPrint, response, "Work Order Specific Router.pdf");
         }
         return response;
     }

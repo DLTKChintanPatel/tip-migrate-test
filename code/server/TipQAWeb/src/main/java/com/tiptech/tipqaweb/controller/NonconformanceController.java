@@ -1,4 +1,4 @@
-// LINT_TAG 18F3E1F02E3B29217AC38C1113F4B6A98AA5FF6FC392FBC7DF36664469C9B2BA
+// LINT_TAG 148B11729C6F7576641F4A78760E60CC2F2A6567BA1E37B414692F235D1BC08C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -121,6 +121,16 @@ import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
+import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
+import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
+import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
+import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.service.NcPopupService;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import com.tiptech.tipqaservices.service.NonconformSplitService;
@@ -1518,6 +1528,34 @@ public class NonconformanceController {
         ResponseEntity<byte[]> response = null;
         try {
                 ReportResponseDTO attachment = nonconformanceReportService.generateAgingReport(req);
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                .filename(filename)
+                .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/ncWorkOrderSpecificRouter", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadNcWorkOrderSpecificRouter(@RequestBody WorkOrderSpecificRouterRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+                ReportResponseDTO attachment = nonconformanceReportService.generateWorkOrderSpecificRouterReport(req);
                 byte[] contents = attachment.getAttachment();
 
                 HttpHeaders headers = new HttpHeaders();

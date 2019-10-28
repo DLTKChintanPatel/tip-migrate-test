@@ -1,4 +1,4 @@
-// LINT_TAG CB146A4B8EB72D612402B4FFBF11D4A6A24FB31917F6B3A8BC69D447DFEDAD1E
+// LINT_TAG 1C22CD979468F9657AE031FE914EADD4966282E1BA99B2B2D5B7C0844C4FCB46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -80,6 +80,8 @@ import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -3801,6 +3803,52 @@ public class NonconformanceDAO extends BaseDAO {
             dto.setChDateCreat((Date) item[7]);
             dto.setNcQtyNc((BigDecimal) item[8]);
             dto.setChsn(((Number) item[9]).longValue());
+            response.add(dto);
+        }
+        return response;
+    }
+    
+    public String getWorkOrderSpecificRouterListSql(WorkOrderSpecificRouterRequestDTO req) {
+        StringBuilder sb = new StringBuilder( 2048 );
+        
+        sb.append("   SELECT TOP 1 G_WORK_ORDERS.WORK_ORDER, PART_NUMBER, PART_REVISION,\n" +
+                  "   STEP_ORDER, STEP_ORDER_DESC, G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n" +
+                  "   OPERATION_DESC FROM G_WORK_ORDERS\n" +
+                  "   LEFT JOIN G_WORK_ORDER_OPERATION_STEPS\n" +
+                  "   ON G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n" +
+                  "   LEFT JOIN G_OPERATION\n" +
+                  "   ON G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION.OPERATION_CODE\n" +
+                  "   WHERE G_WORK_ORDERS.WORK_ORDER = :WORK_ORDER\n" +
+                  "   AND (G_WORK_ORDERS.BUSINESS_UNIT=:BUSINESS_UNIT)\n" +
+                  "   ORDER BY G_WORK_ORDERS.WORK_ORDER, G_WORK_ORDERS.PART_NUMBER, G_WORK_ORDERS.PART_REVISION");
+        return sb.toString();
+    }
+    
+    public List<WorkOrderSpecificRouterDTO> workOrderSpecificRouterList(WorkOrderSpecificRouterRequestDTO req){
+        List<WorkOrderSpecificRouterDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        
+        String sql = getWorkOrderSpecificRouterListSql(req);
+        
+        NativeQuery query = session.createNativeQuery( sql );
+        query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        
+        if(req.getWorkOrder() != null && !req.getWorkOrder().isEmpty()){           
+            query.setParameter("WORK_ORDER", req.getWorkOrder());
+        }
+        
+        List<Object[]> queryData = query.list();
+        
+        for ( Object item[] : queryData ) {
+            WorkOrderSpecificRouterDTO dto = new WorkOrderSpecificRouterDTO();
+            dto.setWorkOrder((String) item[0]);
+            dto.setPartNumber((String) item[1]);
+            dto.setPartRevision((String) item[2]);
+            dto.setPartNumberAndPartRevision((String)item[1]+(String)item[2]);
+            dto.setStepOrder( item[3] == null ? null : item[3].toString());
+            dto.setStepOrderDesc((String) item[4]);
+            dto.setOperationCode((String) item[5]);
+            dto.setOperationDesc((String) item[6]);
             response.add(dto);
         }
         return response;
