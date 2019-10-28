@@ -1,4 +1,4 @@
-// LINT_TAG 7865E0C45E3F665BD0D1DCB1F437B549C99CD6CA94764DC04B3E08FDC9E8B9DE
+// LINT_TAG 84CFDFFCF9443E873DFCDDE8D072144B483F8591AB3FCC275DAF043C0334D4B4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1984,8 +1984,8 @@ public class NonconformanceReportService {
         JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(ncHistoryList);
         String sqlString = nonconformanceDAO.getNcHistoryReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateTo = df.format(request.getDateCreatedFrom());
-        String dateFrom = df.format(request.getDateCreatedTo());
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
         Map parameters = new HashMap();
         parameters.put("reportHeader", "NC History");
