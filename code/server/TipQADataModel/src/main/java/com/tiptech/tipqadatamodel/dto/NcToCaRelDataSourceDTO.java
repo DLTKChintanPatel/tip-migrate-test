@@ -1,4 +1,4 @@
-// LINT_TAG 26D4C8801E107C535F8565AD8447960E36F6DE183FC6964A9E9BD5FDF1A0E347
+// LINT_TAG 9D65B4FA76E9694C616BAC545220F62DDF0F8BE760153D115DCF3D779C146C70
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,14 +15,14 @@ import java.util.List;
 public class NcToCaRelDataSourceDTO {
     private String query;
     private boolean showQuery;
-    private List<CaDataByNcNumber> NcToCaRelationList;
+    private List<CaDataByNcNumber> ncToCaRelationList;
 
     public List<CaDataByNcNumber> getNcToCaRelationList() {
-        return NcToCaRelationList;
+        return ncToCaRelationList;
     }
 
-    public void setNcToCaRelationList(List<CaDataByNcNumber> NcToCaRelationList) {
-        this.NcToCaRelationList = NcToCaRelationList;
+    public void setNcToCaRelationList(List<CaDataByNcNumber> ncToCaRelationList) {
+        this.ncToCaRelationList = ncToCaRelationList;
     }
 
     public String getQuery() {

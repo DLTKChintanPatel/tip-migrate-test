@@ -1,4 +1,4 @@
-// LINT_TAG D0987B265CC4357F9DDD9384E21E8723425892EFDFC1DFFE600A844C3B910940
+// LINT_TAG 552CBD6DEF26FCB43E6DE1CF8DC73652D2F42987673EDDA75E54D517F16C6695
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -52,7 +52,7 @@ public class AcIdsAudit  extends DomainBase {
      private String receiveGtEmail;
      private Long acIdsPk;
      private String passwordSalt;
-//     private String partEngineer;
+     private String partEngineer;
      private String mobilePhone;
      private long attachmentGrpSignature;
 
@@ -342,13 +342,13 @@ public class AcIdsAudit  extends DomainBase {
         this.passwordSalt = passwordSalt;
     }
 
-//    public void setPartEngineer(String partEngineer) {
-//        this.partEngineer = partEngineer;
-//    }
-//
-//    public String getPartEngineer() {
-//        return partEngineer;
-//    }
+    public void setPartEngineer(String partEngineer) {
+        this.partEngineer = partEngineer;
+    }
+
+    public String getPartEngineer() {
+        return partEngineer;
+    }
 
     public void setMobilePhone(String mobilePhone) {
         this.mobilePhone = mobilePhone;

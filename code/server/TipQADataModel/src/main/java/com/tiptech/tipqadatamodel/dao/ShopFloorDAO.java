@@ -1,4 +1,4 @@
-// LINT_TAG C25EA6F3D99136AC086A12CAA6AA5EAEFB6F5025B302F2D6BFA06B2F8D9294F
+// LINT_TAG 6D505C940A9DA1230E0314D83F1F331F7C0092D1F1ECC9362F9A2790C154D618
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -606,10 +606,11 @@ public class ShopFloorDAO extends BaseDAO {
             }
         }
         
-        if(request.getPlanNumber() != null) {
+        if(request.getPlanNumber() != null && request.getPlanNumber() > 0L) {
             specificInstructions = specificInstructions.stream()
                     .filter(item -> {
-                        if(item.getPlanNumber() == null){
+                        if(item.getPlanNumber() == null || 
+                                (item.getPlanNumber() == 0L)){
                             return false;
                         } else {
                             return item.getPlanNumber().equals(request.getPlanNumber());

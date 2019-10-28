@@ -1,4 +1,4 @@
-// LINT_TAG C9A61FB5B883446E74CC934D26902C967FF8E2E344FB1BB9F2CA664D729E49A9
+// LINT_TAG DABF342149844343CD7B9365B6A160F412565A701284224934BAB8E462E1938C
 package com.tiptech.tipqadatamodel.domain;
 
 
@@ -13,6 +13,7 @@ public class CAtoNCRelationDTO {
     private long modLinkSn;
     private String businessUnit;
     private String caPn;
+    private String ncnumber;
     private String ncStatus;
     private BigDecimal ncQtyNc;
     private Date ncDateCreat;
@@ -113,5 +114,13 @@ public class CAtoNCRelationDTO {
 
     public void setNcSummary(String ncSummary) {
         this.ncSummary = ncSummary;
+    }
+
+    public String getNcnumber() {
+        return ncnumber;
+    }
+
+    public void setNcnumber(String ncnumber) {
+        this.ncnumber = ncnumber;
     }
 }

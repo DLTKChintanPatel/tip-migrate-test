@@ -19,7 +19,7 @@
           <column name="ITEM_ID" not-null="true" precision="10" scale="0"/>
         </property>        
         <property name="displayOrder" type="long">
-            <column  name="DISPLAY_ORDER" not-null="false" precision="10" scale="0"/>
+            <column  name="DISPLAY_ORDER" precision="10" scale="0"/>
         </property>
         <property name="emailOnAlertHigh" type="string">
             <column length="1" name="EMAIL_ON_ALERT_HIGH" not-null="true"/>
@@ -28,7 +28,7 @@
             <column length="1" name="EMAIL_ON_ALERT_LOW" not-null="true"/>
         </property>
         <property name="emailSent" type="string">
-            <column length="1" name="EMAIL_SENT" not-null="false"/>
+            <column length="1" name="EMAIL_SENT"/>
         </property>
     </class>
 </hibernate-mapping>

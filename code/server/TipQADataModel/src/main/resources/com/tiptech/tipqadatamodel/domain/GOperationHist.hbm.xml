@@ -121,10 +121,10 @@
       <column length="1" name="REWORK_STEP" not-null="true"/>
     </property>
     <property name="planNumber" type="java.lang.Long">
-      <column name="PLAN_NUMBER" precision="10" scale="0"/>
+      <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true"/>
     </property>
     <property name="planRevision" type="java.lang.Long">
-      <column name="PLAN_REVISION" precision="10" scale="0"/>
+      <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
   </class>
 </hibernate-mapping>

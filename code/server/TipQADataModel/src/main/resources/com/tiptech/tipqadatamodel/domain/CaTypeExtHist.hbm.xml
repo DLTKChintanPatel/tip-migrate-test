@@ -4,7 +4,8 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.CaTypeExtHist" optimistic-lock="version" table="CA_TYPE_EXT_HIST">
         <comment></comment>
-        <id name="caTypeHistPk" column="CA_TYPE_HIST_PK">
+        <id name="caTypeHistPk" type="long">
+            <column name="CA_TYPE_HIST_PK" precision="10" scale="0"/>
             <generator class="foreign">
                 <param name="property">caTypeHist</param>
             </generator>

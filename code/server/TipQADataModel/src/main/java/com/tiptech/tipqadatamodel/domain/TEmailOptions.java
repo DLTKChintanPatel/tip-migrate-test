@@ -1,5 +1,6 @@
-// LINT_TAG 9327EEC307E69A01F57BB20117D9AA3CC2327D8569F1F04F592AE0F8D214CC9E
+// LINT_TAG 56282057B09E585C65918156E8B4F8B2C25AE2764E5C979153350EF5FAD27014
 package com.tiptech.tipqadatamodel.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 //@JsonIgnoreType
@@ -96,6 +97,9 @@ public class TEmailOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
+    
+    @JsonIgnore
+    public String DASHBOARD;
 
     public TEmailOptions() {
     }

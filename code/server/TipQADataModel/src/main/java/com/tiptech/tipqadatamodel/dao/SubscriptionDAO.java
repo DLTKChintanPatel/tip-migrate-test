@@ -1,4 +1,4 @@
-// LINT_TAG B29144E9D50950F60CDC64293060F171827B2A040CB38AD9EDD8A5508C631C3
+// LINT_TAG 8A5F8A77B1A65A50AE96248A5E8F273E5188AE891D6A0C7E9C92831856A8E86F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -90,7 +91,7 @@ public class SubscriptionDAO extends BaseDAO {
             session = sessionFactory.getCurrentSession();
         }
         
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         
         query.setParameter("businessUnits", req.getBusinessUnit());
         

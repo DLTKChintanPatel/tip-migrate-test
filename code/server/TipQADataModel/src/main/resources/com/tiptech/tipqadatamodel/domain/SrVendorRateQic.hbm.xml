@@ -4,12 +4,12 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.SrVendorRateQic" optimistic-lock="version" table="SR_VENDOR_RATE_QIC">
         <composite-id>
-            <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
-            <key-property name="supplierNumber" column="SUPPLIER_NUMBER" type="string" length="30"/>
-            <key-property name="siteCode" column="SITE_CODE" type="string" length="15"/>
-            <key-property name="qicCode" column="QIC_CODE" type="string" length="10"/>
-            <key-property name="ratingYear" column="R_YR" type="long" length="10"/>
-            <key-property name="ratingMonth" column="R_MNT" type="long" length="10"/>
+            <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
+            <key-property name="supplierNumber" column="SUPPLIER_NUMBER" type="string" length="30" />
+            <key-property name="siteCode" column="SITE_CODE" type="string" length="15" />
+            <key-property name="qicCode" column="QIC_CODE" type="string" length="10" />
+            <key-property name="ratingYear" column="R_YR" type="long" />
+            <key-property name="ratingMonth" column="R_MNT" type="long" />
         </composite-id>
         <property name="srCategory" type="string">
           <column length="30" name="SR_CATEGORY" not-null="true">

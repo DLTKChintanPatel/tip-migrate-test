@@ -1,5 +1,5 @@
-// LINT_TAG DDC83D4C229599042E0C1A835C2A27B6640301FCE2650F3473E902012E4103B0
-// LINT_TAG 19719D1149ABF85FBD54CC24773D27125AEDCFB3D9AC8927E68C1C88F539A57
+// LINT_TAG DD0E6B4238BD83D5DBECD8D074EF8F959258C516A5692CF47C06ADA744C92E07
+// LINT_TAG BAAFFB704F2732540DCFF1C1CD98AA49C545F1E6E064AFF7654614D9CE2B9AE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1527,6 +1527,7 @@ public class DMDocumentService {
                 
                 //updates current and saves current into hist
                 dmDocumentDAO.saveDmDocument(dmDocument);
+                dmDocumentDAO.saveDmReleasedRecord(dmDocument);
                 
                 //AutoLink
                 linkDmDocument(dmDocument);

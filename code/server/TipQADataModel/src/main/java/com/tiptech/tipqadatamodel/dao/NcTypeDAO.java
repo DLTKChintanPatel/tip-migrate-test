@@ -1,4 +1,4 @@
-// LINT_TAG 2CBABCD933DA04D44C2CC35E9E0AF75E848C4C3946BE15E38E75103FB0D16D01
+// LINT_TAG D66261088CE647B38842F962D5B65196DED9941C6A750F2CC36C8C534FB5C17E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -300,7 +300,7 @@ public class NcTypeDAO extends BaseDAO {
         return ncTypeHist;
     }
     
-    public NcTypeHist getNcTypeHistRecord(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
+    public NcTypeHistDTO getNcTypeHistRecord(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTypeHist.class);
         
@@ -309,7 +309,16 @@ public class NcTypeDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", aBusinessUnitList));
         NcTypeHist ncTypeHist = (NcTypeHist) cr.uniqueResult(); 
         
-        return ncTypeHist;
+        NcTypeHistDTO dto = new NcTypeHistDTO();
+        PropertyHelper.copyProperties(ncTypeHist, dto);
+        NcTypeExtHist ext = ncTypeHist.getNcTypeExtHist();
+        if ( ext == null) {
+            ext = new NcTypeExtHist();
+        }
+        String[] exclude = {"ncTypeHistPk", "ncTypePk", "typeRev", "businessUnit", "typeCode" };
+        PropertyHelper.copyProperties(ext, dto, exclude);
+        
+        return dto;
     }
     
     public List<NcTypeHist> getNcTypeHistoryList(String typeCode, List<String> businessUnitList){

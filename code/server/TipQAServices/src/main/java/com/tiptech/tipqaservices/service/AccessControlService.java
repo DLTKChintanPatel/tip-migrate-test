@@ -1,4 +1,4 @@
-// LINT_TAG 677C6F022B7095E81769DD75DBADA6B9A8E7AABEC181FB9014253A3241D1AFE4
+// LINT_TAG F2977AB6074F901A7E479A7786A0352AE5843054B9726AF9D6AD817F31AF3BDC
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -46,7 +46,6 @@ import com.tiptech.tipqadatamodel.dto.CurrentBusinessUnitDTO;
 
 import com.tiptech.tipqadatamodel.domain.GProjectIdRelAudit;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
-import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.NonconformHist;
 import com.tiptech.tipqadatamodel.domain.SprIdentification;
@@ -106,6 +105,7 @@ import com.tiptech.tipqadatamodel.dto.MotdQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadRequestDTO;
 import com.tiptech.tipqadatamodel.dto.MotdLastReadResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.interfaces.Pwadmin;
 import com.tiptech.tipqadatamodel.util.AcModuleSortModuleMenuGt;
 import com.tiptech.tipqadatamodel.util.AcGtAccessCompare;
@@ -906,7 +906,7 @@ public class AccessControlService {
         if(!isNullorEmpty(newAssignedTo)){
             ncRecord.setNcWhoResp(newAssignedTo);
             docRecord.setAssigned(newAssignedTo);
-            NcTypeHist ncTypeObj = ncTypeDAO.getNcTypeHist(session, ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
+            NcTypeHistDTO ncTypeObj = ncTypeDAO.getNcTypeHistForBu(session, ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
             nonconformanceService.reassignNc(session, ncRecord, ncRecord.getBusinessUnit(), ncTypeObj, newAssignedTo, null); // TODO SESSION
         }
         else if(!isNullorEmpty(newAuthor)){

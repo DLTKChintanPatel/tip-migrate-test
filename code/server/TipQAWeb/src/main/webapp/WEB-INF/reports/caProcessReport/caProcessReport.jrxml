@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2019-10-24T13:45:07 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caProcessReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
@@ -26,12 +27,19 @@
 	<parameter name="blendedRatingDataSubreport1" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="deliveryPerformanceDataSubreport2" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="qualityPerformanceDataSubreport3" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="introductionTitle" class="java.lang.String"/>
+	<parameter name="introductionAttention" class="java.lang.String"/>
+	<parameter name="introduction" class="java.lang.String"/>
+	<parameter name="closingAuthor" class="java.lang.String"/>
+	<parameter name="closingTitle" class="java.lang.String"/>
+	<parameter name="reportFooter" class="java.lang.String"/>
+	<parameter name="closingText" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
 	<group name="ReportContents" isReprintHeaderOnEachPage="true">
 		<groupHeader>
-			<band height="310">
+			<band height="377">
 				<textField>
 					<reportElement positionType="Float" mode="Opaque" x="0" y="10" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315">
 						<printWhenExpression><![CDATA[new Boolean($P{caIdentificationDataSource} != null)]]></printWhenExpression>
@@ -270,6 +278,18 @@
 					<dataSourceExpression><![CDATA[$P{caTaskPlanDataSource}]]></dataSourceExpression>
 					<subreportExpression><![CDATA["caTaskPlanDetails.jasper"]]></subreportExpression>
 				</subreport>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToBandHeight" x="1" y="310" width="554" height="20" isRemoveLineWhenBlank="true" uuid="70123743-57c2-48b3-947f-8ea375cf6dcb"/>
+					<textFieldExpression><![CDATA[$P{closingText}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToBandHeight" x="1" y="330" width="554" height="20" isRemoveLineWhenBlank="true" uuid="1fae9dbd-5e12-433e-9da3-389e43dd92a0"/>
+					<textFieldExpression><![CDATA[$P{closingAuthor}]]></textFieldExpression>
+				</textField>
+				<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+					<reportElement stretchType="RelativeToBandHeight" x="1" y="350" width="554" height="20" isRemoveLineWhenBlank="true" uuid="0bf7cb9e-d7f6-4cfa-8ddb-d1d5b24e8825"/>
+					<textFieldExpression><![CDATA[$P{closingTitle}]]></textFieldExpression>
+				</textField>
 			</band>
 		</groupHeader>
 	</group>
@@ -283,7 +303,7 @@
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
 			<textField>
-				<reportElement positionType="Float" mode="Transparent" x="180" y="0" width="327" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<reportElement positionType="Float" mode="Transparent" x="180" y="0" width="374" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
 				<textElement>
 					<font size="12" isBold="true"/>
 				</textElement>
@@ -292,11 +312,11 @@
 		</band>
 	</title>
 	<pageHeader>
-		<band height="23" splitType="Immediate">
+		<band height="51" splitType="Immediate">
 			<frame>
-				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
+				<reportElement positionType="Float" mode="Transparent" x="0" y="19" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
 				<subreport>
-					<reportElement positionType="Float" mode="Transparent" x="1" y="1" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
+					<reportElement positionType="Float" mode="Transparent" x="0" y="1" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
 						<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					</reportElement>
 					<subreportParameter name="headerDataSource">
@@ -306,10 +326,23 @@
 					<subreportExpression><![CDATA["caProcessReportHeaderSubreport1.jasper"]]></subreportExpression>
 				</subreport>
 			</frame>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement stretchType="RelativeToBandHeight" x="0" y="44" width="554" height="4" isRemoveLineWhenBlank="true" uuid="8d1a04f9-e691-40a9-89d4-7e4912b85cdd"/>
+				<textFieldExpression><![CDATA[$P{introduction}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="4" width="555" height="15" isRemoveLineWhenBlank="true" backcolor="#A1A1A1" uuid="977e9ab2-7a85-49d9-b6c2-67aa6257dbf1">
+					<printWhenExpression><![CDATA[new Boolean($P{caIdentificationDataSource} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{introductionTitle}]]></textFieldExpression>
+			</textField>
 		</band>
 	</pageHeader>
 	<pageFooter>
-		<band height="33">
+		<band height="58">
 			<textField>
 				<reportElement x="450" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
 				<textElement textAlignment="Right"/>
@@ -323,6 +356,10 @@
 			<textField pattern="MMMMM dd, yyyy HH:mm">
 				<reportElement x="0" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField pattern="" isBlankWhenNull="true">
+				<reportElement x="0" y="40" width="130" height="18" isRemoveLineWhenBlank="true" uuid="a35ea8b8-b44d-4b9e-8e6a-b4c358b5d244"/>
+				<textFieldExpression><![CDATA[$P{reportFooter}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>

@@ -1,3 +1,4 @@
+// LINT_TAG BF5CCB76F342459D67738689915730E2A1985263C35971ED31339D51FBF0E7D4
 package com.tiptech.tipqadatamodel.dto;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -10,7 +11,7 @@ import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
-public class VendorSurveyResponseDTO {
+public class VendorSurveyResponseDTO extends BaseDTO {
     private long GVendorSurveyPk;
     private String supplier;
     private String siteCode;
@@ -38,7 +39,6 @@ public class VendorSurveyResponseDTO {
     private Long surveyMtsn;
     private long attachmentGrp;
     private String skipLotUseSupplier;
-    private String message;
 
     public VendorSurveyResponseDTO() {
     }
@@ -201,12 +201,5 @@ public class VendorSurveyResponseDTO {
     
     public void setSkipLotUseSupplier(String skipLotUseSupplier) {
         this.skipLotUseSupplier = skipLotUseSupplier;
-    }
-    public String getMessage() {
-        return this.message;
-    }
-    
-    public void setMessage(String message) {
-        this.message = message;
     }
 }

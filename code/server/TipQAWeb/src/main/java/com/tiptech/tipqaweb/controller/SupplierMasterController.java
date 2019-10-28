@@ -1,4 +1,4 @@
-// LINT_TAG 236282BFAD50B3070BFEE7EABFB4E2700B1C0B21B75C113E6B766C8C70A0A43F
+// LINT_TAG EF8E667F41976A7E37BD5FBEBF1E7B47FF50A67E2B3422D1F96150D51FF4208
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -735,13 +735,13 @@ public class SupplierMasterController {
     }
 
     @LoggableProcessScreen
-    @RequestMapping( value = "/sm/getQualitativeAnanlysisData", method = RequestMethod.PUT )
+    @RequestMapping( value = "/sm/getQualitativeAnalysisData", method = RequestMethod.PUT )
     public @ResponseBody
-    SrQICRanksResponseDTO getQualitativeAnanlysisData ( @RequestBody SrQICRanksRequestDTO req ) {
+    SrQICRanksResponseDTO getQualitativeAnalysisData ( @RequestBody SrQICRanksRequestDTO req ) {
         SrQICRanksResponseDTO response = null;
         try {
             if ( req != null && req.validate() ) {
-                response = supplierMasterService.getQADataFromDB( req );
+                response = supplierMasterService.getQualitativeAnalysisData( req );
             }
         } catch ( Exception e ) {
             logger.error( e.getMessage(), e );

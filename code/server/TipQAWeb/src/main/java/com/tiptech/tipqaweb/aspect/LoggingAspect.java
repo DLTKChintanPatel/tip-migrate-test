@@ -1,4 +1,4 @@
-// LINT_TAG FEFE7DE4D8DE61DFB70DBFB837F5FFF8BF01A8592273C6D5A6FA5262C66A332F
+// LINT_TAG C6927204C360AFA437B518F4B12258B99E790758B261BC512EC3113172DFD656
 package com.tiptech.tipqaweb.aspect;
 
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
@@ -328,7 +328,7 @@ public class LoggingAspect {
                 case "getSurveyRecord":
                     transactLog = populateSrSurveyResultsData(transactLog, joinPoint.getArgs()[0]);
                     break;    
-                case "getQualitativeAnanlysisData":
+                case "getQualitativeAnalysisData":
                     transactLog = populateSrQualitativeData(transactLog, joinPoint.getArgs()[0]);
                     break;   
                 case "supplierProcessCapabilityList":
