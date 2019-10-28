@@ -1,10 +1,11 @@
-// LINT_TAG D33159CE4FEA533094EAFA8F526BACA78491E268A42B3E633F0962C13E161CC2
+// LINT_TAG EBCAC1451F4A2574996FC83CCCF750E1F8A7B6EB4C42702E3B7D35300EE3158F
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openProcessCodeFindForm } from '../../../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class ncWorkOrderSpecificRouterController extends ncReportsController {
     constructor(ncWorkOrderSpecificRouterService, dataService, $state, ncreportsdomain, $stateParams, $q, $scope, $timeout) {
@@ -44,7 +45,7 @@ class ncWorkOrderSpecificRouterController extends ncReportsController {
 
     downloadReport() {
         var params = this.prepParamsForReport();
-        this.dataService.printNcToCa(params).then(result => {
+        this.dataService.printNcWorkOrderSpecificRouter(params).then(result => {
             var contentDispositionHeader = result.headers('Content-Disposition');
             var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
             var file = new Blob([ result.data ], { "type": 'octet/stream' });
@@ -105,28 +106,6 @@ class ncWorkOrderSpecificRouterController extends ncReportsController {
     }
 
     //Find Form Start
-    openLocationFindForm() {
-        angular.element('#locationQuery').modal('show');
-        let findFormParams = {};
-        findFormParams.moduleType = "NC";
-        openLocationFindForm(this, findFormParams, false);
-    }
-
-    locationFindFormGridClickOK(data) {
-        angular.element('#locationQuery').modal('hide');
-        this.record.locationCode = data[0].locateCode;
-    }
-
-    openPartFind() {
-        openPartNumberFindForm(this, true);
-    }
-
-    partNumberFindFormGridClickOK(rowData) {
-        angular.element('#partNumberQuery').modal('hide');
-        if (rowData && rowData[0].partNumber) {
-            this.record.partNumber = rowData[0].partNumber;
-        }
-    }
 
     openProcessCodeFindForm() {
         angular.element('#processCodeQuery').modal('show');
@@ -136,6 +115,15 @@ class ncWorkOrderSpecificRouterController extends ncReportsController {
     processCodeFindFormGridClickOK(selectedRow) {
         angular.element('#processCodeQuery').modal('hide');
         this.record.processCode = selectedRow[0].processCode;
+    }
+    openWorkOrderFindForm() {
+        angular.element('#workOrderFind').modal('show');
+        openWorkOrderFindForm(this);
+    }
+
+    selectWorkOrderFind(selectedRow) {
+        angular.element('#workOrderFind').modal('hide');
+        this.record.workOrder = selectedRow.workOrder;
     }
     //Find Form End
 }

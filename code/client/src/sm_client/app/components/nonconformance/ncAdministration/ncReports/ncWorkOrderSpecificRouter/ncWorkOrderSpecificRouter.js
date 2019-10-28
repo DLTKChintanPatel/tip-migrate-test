@@ -1,4 +1,4 @@
-// LINT_TAG 53C63857A85402C0C2C665ACEC030FDE06DF5C3AE00C8FC0024AAD4FA6380922
+// LINT_TAG 6B0D105D34068F220EAAC2C9CC2EFA716F826CEA83B3100F37CA3275AA60170D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -6,10 +6,12 @@ import 'angular-ui-router';
 import 'angular-sanitize';
 import ncWorkOrderSpecificRouterComponent from './ncWorkOrderSpecificRouter.component';
 import ncWorkOrderSpecificRouterService from './ncWorkOrderSpecificRouter.svc';
+import workOrderFindFormModule from '../../../../common/workOrderFindForm/workOrderFindForm';
 
 let ncworkorderspecificrouter = angular.module('ncworkorderspecificrouter', [
     'ui.router',
-    'ui.bootstrap'
+    'ui.bootstrap',
+    workOrderFindFormModule.name
 ])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');

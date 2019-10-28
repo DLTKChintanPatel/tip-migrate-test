@@ -13,28 +13,10 @@
         </div>
     </div>
     <div class="row">
-        <!--
-        <div class="col-md-8 has-feedback">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.ncNumber" name="none" autocomplete="off">
-        </div>
-        <div class="col-md-8 has-feedback">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.locationCode" name="none"
-                autocomplete="off"><span ng-click="vm.openLocationFindForm()"
-                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
-                    class="fa fa-ellipsis-v"></i></span>
-        </div>
-        <div class="col-md-8 has-feedback">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.partNumber" name="none" autocomplete="off"><span
-                ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
-        </div> -->
         <div class="col-md-8 has-feedback">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.workOrder" name="none" autocomplete="off"
-                capitalize="true"><span ng-click="vm.openProcessCodeFindForm()"
+            <input type="text" class="form-control" ng-model="vm.record.workOrder" name="none" autocomplete="off"><span
+                ng-click="vm.openWorkOrderFindForm()"
                 style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
                     class="fa fa-ellipsis-v"></i></span>
         </div>
@@ -48,6 +30,4 @@
 </div>
 
 <!-- Find Form -->
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
