@@ -3743,9 +3743,16 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(" AND ( ( CORRECT.CA_PROJECT = :caProject) ");
         }
 
-        sql.append(" AND ( SUBSTRING(CORRECT.CA_PROJECT,1,25) not in (select " +
-                "SUBSTRING(PROJECT,1,25) from G_PROJECT_ID_REL WHERE (LOGINID = 'admin') " +
-                "AND (BUSINESS_UNIT = :businessUnit ))) ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" AND ( SUBSTR(CORRECT.CA_PROJECT,1,25) not in (select " +
+                    "SUBSTR(PROJECT,1,25) from G_PROJECT_ID_REL WHERE (LOGINID = 'admin') " +
+                    "AND (BUSINESS_UNIT = :businessUnit ))) ");
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" AND ( SUBSTRING(CORRECT.CA_PROJECT,1,25) not in (select " +
+                    "SUBSTRING(PROJECT,1,25) from G_PROJECT_ID_REL WHERE (LOGINID = 'admin') " +
+                    "AND (BUSINESS_UNIT = :businessUnit ))) ");
+        }
+
         if (!isNullorEmpty(correct.getCaProject())) {
             sql.append(" ) ");
         }
