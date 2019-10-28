@@ -966,6 +966,7 @@ class CorrectiveActionController extends ComponentController {
     prepParamsForReport () {
         let params = {};
         params.casn = this.casn;
+        params.caNumber = "";
         params.businessUnit = this.userData.businessUnit;
         params.casnList = [];
         params.reportType = this.processReport.reportType;
@@ -973,8 +974,12 @@ class CorrectiveActionController extends ComponentController {
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.useEmail = this.processReport.useEmail;
         params.headerImage = this.processReport.headerImage;
+        let  casnTempList = [];
         angular.forEach(this.domain.allSelectedListRows, function (value) {
-            params.casnList.push(value.casn);
+            casnTempList.push(value.casn);
+        });
+        $.each(casnTempList, function(i, el) {
+            if ($.inArray(el, params.casnList) === -1) params.casnList.push(el);
         });
         return params;
     }
