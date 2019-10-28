@@ -1,4 +1,4 @@
-// LINT_TAG D785AE9F5AD89119094B7D7F104D76613D4EAF3F0F220C66C118C884B9AC3608
+// LINT_TAG 6B4FA63D736EF03D9AD7764593690059E090013D50C8FF03DDF00941CF7EB06
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -43,16 +43,17 @@ class caReportsListingController extends caReportsController {
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
         this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
         this.caTypes = [];
-        this.caReportsListingService.getCaTypeCurrentList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.caTypes = data.caTypeList;
-                    // this.record.caType = angular.copy(data.caTypeList);
-                }
-            } );
+        this.getCaTypes().done(() => {
+            this.caTypes = this.domain.activeCaTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.caTypes = this.domain.allCaTypes;
+        } else {
+            this.caTypes = this.domain.activeCaTypes;
+        }
     }
 
     chooseDownloadReportType() {
@@ -167,19 +168,19 @@ class caReportsListingController extends caReportsController {
             status.push(this.record.caStatus[i].value);
         }
 
-        let types = [];
-        if (this.record.caType) {
-            for (let i = 0; i < this.record.caType.length; i++) {
-                types.push(this.record.caType[i].type);
-            }
-        }
-        if (types.length == 0) {
+        // let types = [];
+        // if (this.record.caType) {
+        //     for (let i = 0; i < this.record.caType.length; i++) {
+        //         types.push(this.record.caType[i]);
+        //     }
+        // }
+        if (this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaListing").modal("show");
             return;
         }
         let params = {
-            "caTypes":              types,
+            "caTypes":              this.record.caType,
             "caDateCreatFrom":      this.record.dateCreatedFrom,
             "caDateCreatTo":        this.record.dateCreatedTo,
             "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",

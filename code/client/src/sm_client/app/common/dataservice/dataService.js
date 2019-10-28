@@ -1,4 +1,4 @@
-// LINT_TAG EC0FEC1092DD5A4D5EA5D543B3735D669ACC283D562E4EFAAC01CC0441A752B4
+// LINT_TAG 8DEC09B76F415F59EBAB94B077FBD11593AA6129B41FB7B20B8EAA9F483E73F2
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8336,6 +8336,10 @@ class DataService {
 
     printCaResponsePending(params) {
         return this.doPut("ca/caResponsePending", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getCaTypesForReport(params) {
+        return this.doPut("ca/getCaTypesForReport", params);
     }
 
     static factory($q, $http, restService) {
