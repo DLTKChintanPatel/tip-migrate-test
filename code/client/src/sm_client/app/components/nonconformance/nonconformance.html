@@ -547,7 +547,7 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <div>
-                            <input type="checkbox" ng-model="vm.processReport.onlySelectedLines"/>
+                            <input ng-disabled="vm.processReport.reportOption != 'selectedCurNc'" type="checkbox" ng-model="vm.processReport.onlySelectedLines"/>
                             <label>{{vm.vari[0].ONLY_PRINT_SELECTED_LINES_ON_REPORT}}</label>
                         </div>
                     </div>

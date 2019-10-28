@@ -1,4 +1,4 @@
-// LINT_TAG 6468D3460A3685908FBE8237C209F98B7ABC38FDA94439E56EB381802AD2E5A5
+// LINT_TAG ED1F086E0D99721821462C67FB9C04FD7EE1838FBAEFEEE729B5A7CDCEF47A0F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3638,6 +3638,7 @@ class NonconformanceController extends ComponentController {
         console.log("ncReportOptionChanged");
         this.reportTypeList = [];
         this.processReport.reportType = '';
+        this.processReport.onlySelectedLines = false;
         if (this.processReport.reportOption == "listOfAllNc") {
             this.reportTypeDisable = true;
             this.includePopUpInfoDisable = true;
