@@ -1,4 +1,4 @@
-// LINT_TAG EBCB396BB86782DE05108966480F8657042FC2598BB024522C1ADCC5604718FE
+// LINT_TAG B2C23ACFF9AE8CC333F65C72135BCA7C15CAFAB06AEB002F992A16202824C9BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1029,6 +1029,7 @@ public class CorrectiveActionController {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -1059,6 +1060,7 @@ public class CorrectiveActionController {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -1089,6 +1091,7 @@ public class CorrectiveActionController {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -1119,6 +1122,7 @@ public class CorrectiveActionController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");

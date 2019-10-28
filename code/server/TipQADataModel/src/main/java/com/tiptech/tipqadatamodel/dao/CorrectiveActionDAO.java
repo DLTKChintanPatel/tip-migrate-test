@@ -1,4 +1,4 @@
-// LINT_TAG F3F4B7EE7D3741C05FE1738CB444EC42DBD990BDFBBD9CE5C683620659C50271
+// LINT_TAG B99AF6F1102D42EA019FE4180F3A4E2C09DFD6D89B0407C0D7DC8FAC49E5DC4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -559,7 +559,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 
     }
     
-    public List<CAListResultDTO> getCAList(List<String> suppliers,  String businessUnit, List<String> buList, List<String> caTypes, QueryOptionsDTO qOptions) {
+    public List<CAListResultDTO> getCAList(List<String> suppliers, String customer, String businessUnit, List<String> buList, List<String> caTypes, QueryOptionsDTO qOptions) {
 
         List<CAListResultDTO> response = new ArrayList<CAListResultDTO>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -729,6 +729,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             if (suppliers != null && !suppliers.isEmpty()){
                 sql.append(" AND (CORRECT.CA_SUPPLIER IN (:caSupplier)) \n");
             }
+            if (!isNull(customer) && !customer.isEmpty()) {
+                sql.append(" AND (CORRECT.CUSTOMER_NUMBER = :customer) \n");
+            }
             
             for ( String crit : qOptions.getCriteria() ) {
                 sql.append(crit);
@@ -741,6 +744,9 @@ public class CorrectiveActionDAO extends BaseDAO {
             NativeQuery query = session.createNativeQuery(sql.toString());
             if (suppliers != null && !suppliers.isEmpty() ) {
                 query.setParameterList("caSupplier", suppliers);
+            }
+            if(!isNull(customer) && !customer.isEmpty()) {
+                query.setParameter("customer", customer);
             }
             if(caTypes.isEmpty()){
                 caTypes.add("");
@@ -1588,7 +1594,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(req.isShowBlank()== false){
             sb.append("and " + joinCa + " IS NOT NULL \n");
         }
- 
+        
         //add in query fields for nonconform table
         sb.append(caParetoCorrectSelectSql(req));
         
@@ -2104,113 +2110,113 @@ public class CorrectiveActionDAO extends BaseDAO {
         
         if(!isNullorEmpty(request.getCanumber())) {
             if(request.getCanumber().contains("%") || request.getCanumber().contains("_")) {
-               sb.append(" AND ca.CANUMBER LIKE (:canumber) \n"); 
+               sb.append(" AND ca.CANUMBER LIKE :canumber \n"); 
             } else {
-               sb.append(" AND ca.CANUMBER = (:canumber) \n");
+               sb.append(" AND ca.CANUMBER = :canumber \n");
             }
         }
         if(!isNullorEmpty(request.getCaPo())) {
             if(request.getCaPo().contains("%") || request.getCaPo().contains("_")) {
-               sb.append(" AND ca.CA_PO LIKE (:caPo) \n"); 
+               sb.append(" AND ca.CA_PO LIKE :caPo \n"); 
             } else {
-               sb.append(" AND ca.CA_PO = (:caPo) \n");
+               sb.append(" AND ca.CA_PO = :caPo \n");
             }
         }
         if(!isNull(request.getCaLn())) {
-            sb.append(" AND ca.CA_LN = (:caLn) \n");
+            sb.append(" AND ca.CA_LN = :caLn \n");
         }
         if(!isNullorEmpty(request.getCaSupplier())) {
             if(request.getCaSupplier().contains("%") || request.getCaSupplier().contains("_")) {
-               sb.append(" AND ca.CA_SUPPLIER LIKE (:caSupplier) \n"); 
+               sb.append(" AND ca.CA_SUPPLIER LIKE :caSupplier \n"); 
             } else {
-               sb.append(" AND ca.CA_SUPPLIER = (:caSupplier) \n");
+               sb.append(" AND ca.CA_SUPPLIER = :caSupplier \n");
             }
         }
         if(!isNullorEmpty(request.getCaSupPn())) {
             if(request.getCaSupPn().contains("%") || request.getCaSupPn().contains("_")) {
-               sb.append(" AND ca.CA_SUP_PN LIKE (:caSupPn) \n"); 
+               sb.append(" AND ca.CA_SUP_PN LIKE :caSupPn \n"); 
             } else {
-               sb.append(" AND ca.CA_SUP_PN = (:caSupPn) \n");
+               sb.append(" AND ca.CA_SUP_PN = :caSupPn \n");
             }
         }
         if(!isNullorEmpty(request.getCaPn())) {
             if(request.getCaPn().contains("%") || request.getCaPn().contains("_")) {
-               sb.append(" AND ca.CA_PN LIKE (:caPn) \n"); 
+               sb.append(" AND ca.CA_PN LIKE :caPn \n"); 
             } else {
-               sb.append(" AND ca.CA_PN = (:caPn) \n");
+               sb.append(" AND ca.CA_PN = :caPn \n");
             }
         }
         if(!isNullorEmpty(request.getCaCommodity())) {
             if(request.getCaCommodity().contains("%") || request.getCaCommodity().contains("_")) {
-               sb.append(" AND ca.CA_COMMODITY LIKE (:caCommodity) \n"); 
+               sb.append(" AND ca.CA_COMMODITY LIKE :caCommodity \n"); 
             } else {
-               sb.append(" AND ca.CA_COMMODITY = (:caCommodity) \n");
+               sb.append(" AND ca.CA_COMMODITY = :caCommodity \n");
             }
         }
         if(!isNull(request.getPartStdCost())) {
-            sb.append(" AND ca.PART_STD_COST = (:partStdCost) \n");
+            sb.append(" AND ca.PART_STD_COST = :partStdCost \n");
         }
         if(!isNullorEmpty(request.getCaWhoResp())) {
             if(request.getCaWhoResp().contains("%") || request.getCaWhoResp().contains("_")) {
-               sb.append(" AND ca.CA_WHO_RESP LIKE (:caWhoResp) \n"); 
+               sb.append(" AND ca.CA_WHO_RESP LIKE :caWhoResp \n"); 
             } else {
-               sb.append(" AND ca.CA_WHO_RESP = (:caWhoResp) \n");
+               sb.append(" AND ca.CA_WHO_RESP = :caWhoResp \n");
             }
         }
         if(!isNullorEmpty(request.getCaContract())) {
             if(request.getCaContract().contains("%") || request.getCaContract().contains("_")) {
-               sb.append(" AND ca.CA_CONTRACT LIKE (:caContract) \n"); 
+               sb.append(" AND ca.CA_CONTRACT LIKE :caContract \n"); 
             } else {
-               sb.append(" AND ca.CA_CONTRACT = (:caContract) \n");
+               sb.append(" AND ca.CA_CONTRACT = :caContract \n");
             }
         }
         if(!isNullorEmpty(request.getCaLocation())) {
             if(request.getCaLocation().contains("%") || request.getCaLocation().contains("_")) {
-               sb.append(" AND ca.CA_LOCATION LIKE (:caLocation) \n"); 
+               sb.append(" AND ca.CA_LOCATION LIKE :caLocation \n"); 
             } else {
-               sb.append(" AND ca.CA_LOCATION = (:caLocation) \n");
+               sb.append(" AND ca.CA_LOCATION = :caLocation \n");
             }
         }
         if(!isNullorEmpty(request.getFactoryCode())) {
             if(request.getFactoryCode().contains("%") || request.getFactoryCode().contains("_")) {
-               sb.append(" AND ca.FACTORY_CODE LIKE (:caFactoryCode) \n"); 
+               sb.append(" AND ca.FACTORY_CODE LIKE :caFactoryCode \n"); 
             } else {
-               sb.append(" AND ca.FACTORY_CODE = (:caFactoryCode) \n");
+               sb.append(" AND ca.FACTORY_CODE = :caFactoryCode \n");
             }
         }
         if(!isNullorEmpty(request.getCaProject())) {
             if(request.getCaProject().contains("%") || request.getCaProject().contains("_")) {
-               sb.append(" AND ca.CA_PROJECT LIKE (:caProject) \n"); 
+               sb.append(" AND ca.CA_PROJECT LIKE :caProject \n"); 
             } else {
-               sb.append(" AND ca.CA_PROJECT = (:caProject) \n");
+               sb.append(" AND ca.CA_PROJECT = :caProject \n");
             }
         }
         if(!isNullorEmpty(request.getCaPriority())) {
             if(request.getCaPriority().contains("%") || request.getCaPriority().contains("_")) {
-               sb.append(" AND ca.CA_PRIORITY LIKE (:caPriority) \n"); 
+               sb.append(" AND ca.CA_PRIORITY LIKE :caPriority \n"); 
             } else {
-               sb.append(" AND ca.CA_PRIORITY = (:caPriority) \n");
+               sb.append(" AND ca.CA_PRIORITY = :caPriority \n");
             }
         }
         if(!isNullorEmpty(request.getCaProgramcode())) {
             if(request.getCaProgramcode().contains("%") || request.getCaProgramcode().contains("_")) {
-               sb.append(" AND ca.CA_PROGRAMCODE LIKE (:caProgramcode) \n"); 
+               sb.append(" AND ca.CA_PROGRAMCODE LIKE :caProgramcode \n"); 
             } else {
-               sb.append(" AND ca.CA_PROGRAMCODE = (:caProgramcode) \n");
+               sb.append(" AND ca.CA_PROGRAMCODE = :caProgramcode \n");
             }
         }
         if(!isNullorEmpty(request.getCustomerNumber())) {
             if(request.getCustomerNumber().contains("%") || request.getCustomerNumber().contains("_")) {
-               sb.append(" AND ca.CUSTOMER_NUMBER LIKE (:customerNumber) \n"); 
+               sb.append(" AND ca.CUSTOMER_NUMBER LIKE :customerNumber \n"); 
             } else {
-               sb.append(" AND ca.CUSTOMER_NUMBER = (:customerNumber) \n");
+               sb.append(" AND ca.CUSTOMER_NUMBER = :customerNumber \n");
             }
         }
         if(!isNullorEmpty(request.getWorkCenter())) {
             if(request.getWorkCenter().contains("%") || request.getWorkCenter().contains("_")) {
-               sb.append(" AND ca.WORK_CENTER LIKE (:workCenter) \n"); 
+               sb.append(" AND ca.WORK_CENTER LIKE :workCenter \n"); 
             } else {
-               sb.append(" AND ca.WORK_CENTER = (:workCenter) \n");
+               sb.append(" AND ca.WORK_CENTER = :workCenter \n");
             }
         }
         

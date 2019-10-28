@@ -1,4 +1,4 @@
-// LINT_TAG 418B8A6B1799AC7269958D2DCBEC293BB12EE6B61D90333B2E30D98F92B495B4
+// LINT_TAG 91616B5169A8407145BA67F148F18B3268B3871533932A12FE49D8D68B02FA3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2240,7 +2240,7 @@ public class NonconformanceDAO extends BaseDAO {
         return ncList;
     }
 
-    public List<Nonconform> lookUpNonconform(FindFormNCRequestDTO req, List<String> businessUnits){
+    public List<Nonconform> lookUpNonconform(FindFormNCRequestDTO req, List<String> businessUnits, String customer){
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(2048);
         sql.append("    SELECT NONCONFORM.NCSN,");//0
@@ -2524,6 +2524,9 @@ public class NonconformanceDAO extends BaseDAO {
                 sql.append("AND NONCONFORM.PRODUCT_GROUP = '" + req.getProductGroup() + "'");
             }
         }
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND NONCONFORM.CUSTOMER_NUMBER = :customer \n");
+        }
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnits);
@@ -2555,6 +2558,9 @@ public class NonconformanceDAO extends BaseDAO {
         }
         if(req.getDateModifiedTo() != null) {
             query.setParameter("dateModifiedTo", dateUtils.addDay(req.getDateModifiedTo(), 1));
+        }
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
         }
 
         List<Object[]> queryList = query.list();

@@ -1,4 +1,4 @@
-// LINT_TAG C0879F5E92B7C80BA93F274380ADFC1E72ABBD4400162E9B3693C0E42F69053B
+// LINT_TAG 64D46F5A3BA6663EB757FD14FDA7C5F2DA2EDB30FEC9D3B1C354FB151C0F75AB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1437,6 +1437,7 @@ public class NonconformanceController {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -1467,6 +1468,7 @@ public class NonconformanceController {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -1497,6 +1499,7 @@ public class NonconformanceController {
                 response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
             
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -1525,6 +1528,7 @@ public class NonconformanceController {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");

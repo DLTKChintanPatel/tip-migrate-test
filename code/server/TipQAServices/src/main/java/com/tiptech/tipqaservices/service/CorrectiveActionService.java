@@ -1,4 +1,4 @@
-// LINT_TAG 9EAFAD6E3CD832437E21F57484687FF4B6DC2C5BA95A4A739FF1D686D6A262FC
+// LINT_TAG AEB68CDDA28DB8B0307B316503C7A0BA6BE690E743CF33944ECD231C3AC4B459
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -167,7 +167,6 @@ import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
-import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqadatamodel.util.TipUtils;
 import com.tiptech.tipqaservices.dto.ApprovalGroupRequestDTO;
 import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
@@ -405,7 +404,7 @@ public class CorrectiveActionService extends BaseDAO {
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), request.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(request.getSuppliers(), userInfo.getRestrictCustomer(), request.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
         List<CAListResultDTO> caRecords = new ArrayList<>();
         
         List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();
@@ -639,7 +638,7 @@ public class CorrectiveActionService extends BaseDAO {
         List<String> caTypesToView = allowDenyMap.get("CATypesView");
         List<String> caTypesToEdit = allowDenyMap.get("CATypesEdit");
         
-        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
+        List<CAListResultDTO> tempCaRecords = correctiveActionDAO.getCAList(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, caTypesToView, qOptions);
         List<CAListResultDTO> caRecords = new ArrayList<>();
 
         List<ExportItemDTO<CAListResultDTO>> expitems = new ArrayList<>();

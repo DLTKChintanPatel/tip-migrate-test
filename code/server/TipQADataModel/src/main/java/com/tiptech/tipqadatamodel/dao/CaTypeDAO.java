@@ -1,4 +1,4 @@
-// LINT_TAG 2A2B6336FD87B13AD991243784223361756FB11EDD4962B842E335DB5BD8B54A
+// LINT_TAG 346BA5AEBEFF21800D39406A0ACB5FE9452A14AC92E7D40159FFF86D2112D78D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -285,7 +285,7 @@ public class CaTypeDAO {
         sql.append(" FROM CA_APPROVALS CA_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
         sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_APPROVALS.CA_TYPE = :caType ");
         sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -332,8 +332,8 @@ public class CaTypeDAO {
         sql.append(" FROM CA_APPROVALS CA_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
         sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_APPROVALS.GROUP_ID = (:groupId) ");
+        sql.append(" AND CA_APPROVALS.CA_TYPE = :caType ");
+        sql.append(" AND CA_APPROVALS.GROUP_ID = :groupId ");
         sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -400,9 +400,9 @@ public class CaTypeDAO {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
         sb.append(" FROM CA_APPROVALS \n");
-        sb.append(" WHERE CA_TYPE = (:caType) \n");
-        sb.append(" AND GROUP_ID = (:groupId) \n");
-        sb.append(" AND BUSINESS_UNIT = (:businessUnit) \n");
+        sb.append(" WHERE CA_TYPE = :caType \n");
+        sb.append(" AND GROUP_ID = :groupId \n");
+        sb.append(" AND BUSINESS_UNIT = :businessUnit \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -425,7 +425,7 @@ public class CaTypeDAO {
         sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN CA_CATEGORY CA_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -461,8 +461,8 @@ public class CaTypeDAO {
         sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN CA_CATEGORY CA_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = (:caCategory) ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = :caCategory ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -507,9 +507,9 @@ public class CaTypeDAO {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
         sb.append(" FROM CA_TYPE_CATEGORY_CD_REL \n");
-        sb.append(" WHERE CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) \n");
-        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = (:caCategory) \n");
-        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT = (:businessUnit) \n");
+        sb.append(" WHERE CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType \n");
+        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = :caCategory \n");
+        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT = :businessUnit \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());

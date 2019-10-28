@@ -1,4 +1,4 @@
-// LINT_TAG B6604318B2FE5C63A05E195ABCFA38D3EB5E049EFFA0461DDA4A1173D84BC8B8
+// LINT_TAG 505597169EC468A7532B87FCF2049AA0958A035AF94CD7C3F41A3B7D0596C9AC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -891,6 +891,9 @@ public class NonconformanceReportService {
     }
     
     public ReportResponseDTO fillParetoCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
         //get map of joins and column headers
         Map<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
         //set date
@@ -936,6 +939,9 @@ public class NonconformanceReportService {
     }
     
     public ReportResponseDTO fillParetoNcCount(String compiledReportFilePath, NcParetoRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
         //get map of joins and column headers
         Map<String,String> groupMap = setNcParetoGroupBy(request.getGroupBy());
         //set date
@@ -971,7 +977,7 @@ public class NonconformanceReportService {
         return response;
     }
 
-    private void fillNcPareto(List<NcParetoDTO> ncParetoGroupDataSource, NcParetoRequestDTO req, Map<String,String> groupMap) {        
+    private void fillNcPareto(List<NcParetoDTO> ncParetoGroupDataSource, NcParetoRequestDTO req, Map<String,String> groupMap) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<NcParetoDTO> groupedList = nonconformanceDAO.ncParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
         for(NcParetoDTO listItem : groupedList){

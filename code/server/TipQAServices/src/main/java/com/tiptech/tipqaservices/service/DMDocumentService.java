@@ -1,5 +1,5 @@
-// LINT_TAG 51B6B08A656844F4B9AEBFDD431474194D90830DEE4153CAD8B12D7EAB3BF50C
-// LINT_TAG A497B1EA0772559437F7658AC15089B68050A364089628B435483C2FB6648DB
+// LINT_TAG DDC83D4C229599042E0C1A835C2A27B6640301FCE2650F3473E902012E4103B0
+// LINT_TAG 19719D1149ABF85FBD54CC24773D27125AEDCFB3D9AC8927E68C1C88F539A57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2113,7 +2113,7 @@ public class DMDocumentService {
         
         List<DmAppr> approvals = dmApprDAO.getDmAppr(businessUnits, dmRecord.getDmsn());
         List<DmChildDocsResponseDTO> childDocs = dmDocumentDAO.getDmChildDocsList(dmRecord.getDmsn(), dmRecord.getBusinessUnit());
-        List<DmCustomersDTO> customers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(), dmRecord.getBusinessUnit());
+        List<DmCustomersDTO> customers = dmDocumentDAO.getDmCustomerList(dmRecord.getDmDocumentPk(), userInfo.getRestrictCustomer(), dmRecord.getBusinessUnit());
         List<DmSupplierDTO> suppliers = dmDocumentDAO.getDmSupplierList(dmRecord.getDmsn(), dmRecord.getBusinessUnit(), businessUnits);
         List<DmItemDTO> items = dmDocumentDAO.getDmItemList(dmRecord.getDmsn(), businessUnits);
         DmReleased released = dmDocumentDAO.getDmReleased(dmRecord.getBusinessUnit(), dmRecord.getDmsn(), dmRecord.getDocRev());

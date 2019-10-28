@@ -1,4 +1,4 @@
-// LINT_TAG 2544E63D5D69A2F775911F3ED107F2241DFB695AC7F489CBC8FD63E7639E0F3A
+// LINT_TAG 6665112E304BB8F275B4C10ED978A37A7855F080D989AA507BBF3B8A0621EAA0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Path;
@@ -1905,7 +1906,7 @@ public class DMDocumentDAO extends BaseDAO {
         return list;
     }
    
-    public List<DmCustomersDTO> getDmCustomerList(long dmPk, String businessUnit) {
+    public List<DmCustomersDTO> getDmCustomerList(long dmPk, String customer, String businessUnit) {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT G_DM_CUSTOMER_REL.DM_DOCUMENT_PK, \n"
@@ -1930,14 +1931,20 @@ public class DMDocumentDAO extends BaseDAO {
                 + " AND G_CUSTOMER.BUSINESS_UNIT = G_CUSTOMER_SITES.BUSINESS_UNIT \n"
                 + " AND G_DM_CUSTOMER_REL.SITE_ID = G_CUSTOMER_SITES.SITE_ID) \n"
                 + " WHERE     (G_DM_CUSTOMER_REL.DM_DOCUMENT_pk = :dmPk) \n"
-                + " AND (G_DM_CUSTOMER_REL.BUSINESS_UNIT = :businessUnit) \n"
-                + " ORDER BY G_DM_CUSTOMER_REL.DM_DOCUMENT_pk ");
+                + " AND (G_DM_CUSTOMER_REL.BUSINESS_UNIT = :businessUnit) \n");
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sql.append(" AND (G_CUSTOMER.CUSTOMER_NUMBER = :customer) \n");
+        }
+        sql.append(" ORDER BY G_DM_CUSTOMER_REL.DM_DOCUMENT_pk ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         List<DmCustomersDTO> result = new ArrayList<>();
         query.setParameter("dmPk", dmPk);
         query.setParameter("businessUnit", businessUnit);
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
             DmCustomersDTO record = new DmCustomersDTO(element);

@@ -1,4 +1,4 @@
-// LINT_TAG F96398471A1177B65BB1840E2DD91D375D68BC1BA167C5EFF45182335A249BA3
+// LINT_TAG 82C78430B3801725C8D0089F3B18574B0F92A557C41D99DC713F8EEF11291F2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1238,7 +1238,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, QueryOptionsDTO qOptions, String def1, String def2) throws Exception {
+    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, String customer, QueryOptionsDTO qOptions, String def1, String def2) throws Exception {
         List<ReceivingInspectionRecordDTO> results = new ArrayList<>();
 
         String defVal = def1 == null ? "N/A" : def1;
@@ -1374,7 +1374,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
-
+        
         for(String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -1382,7 +1382,9 @@ public class ReceivingDAO extends BaseDAO {
 
         sql.append("WHERE RI_RECORD.R_STATUS = 'A' \n");
         sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
-
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sql.append("    AND (RI_RECORD.CUSTOMER_NUMBER = :customer) \n");
+        }
         //37429/37789 - Find out if query criterias has RECEIVER number
         boolean hasReceiver = false;
         for(String crit : qOptions.getCriteria()) {
@@ -1415,7 +1417,10 @@ public class ReceivingDAO extends BaseDAO {
 
         query.setParameter("busUnit", buList.get(0));
         query.setParameterList("buList", buList);
-
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
+        
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));

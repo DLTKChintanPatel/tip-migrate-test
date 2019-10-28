@@ -1,4 +1,4 @@
-// LINT_TAG B3E70838C97657E8C21422ED4263ED83E7F87382FF0C31A262059806F5D34DD6
+// LINT_TAG 72DB13C75F7B2EDFE3831BF1B79B7136BB9D6449C394B1BEABE3AF3D3CE003E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -600,7 +600,11 @@ public class CorrectiveActionReportService {
         //get count list
         List<CaParetoCountDTO> caParetoData = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
-                                                         
+        
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
+        
         caParetoData = correctiveActionDAO.caParetoCountList(request, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinCa") , groupMap.get("joinGroup"), businessUnits);
         
         JRBeanCollectionDataSource caParetoGroupDataSource = new JRBeanCollectionDataSource(caParetoData);
@@ -671,6 +675,9 @@ public class CorrectiveActionReportService {
 
     private void fillCaPareto(List<CaParetoDTO> caParetoGroupDataSource, CaParetoRequestDTO req, Map<String,String> groupMap) {        
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            req.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
         List<CaParetoDTO> groupedList = correctiveActionDAO.caParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinCa") , groupMap.get("joinGroup"), businessUnits);
         for(CaParetoDTO listItem : groupedList){
 //           if(req.getReportOption().equals("D")){
@@ -911,6 +918,10 @@ public class CorrectiveActionReportService {
 
         businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
+        
         List<CaAgingGroupDTO> agingGroupData = correctiveActionDAO.getCaAging(request, businessUnits, groupByMap);
         JRBeanCollectionDataSource caAgingGroupDataSource = new JRBeanCollectionDataSource(agingGroupData);
  
@@ -1005,7 +1016,10 @@ public class CorrectiveActionReportService {
         parameters.put("dateRange", simpleDateFormat.format(request.getCaDateCreatFrom()) + " to "
                 + simpleDateFormat.format(request.getCaDateCreatTo()));
         parameters.put("reportHeader", "CA Listing");
-        parameters.put("caListingDataSource", caListingGroupDataSource);       
+        parameters.put("caListingDataSource", caListingGroupDataSource);
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
         if(request.isShowSqlQueryOnReport()) {
             String queryString = correctiveActionDAO.getCaListingSql(request);
             parameters.put("query", queryString);
