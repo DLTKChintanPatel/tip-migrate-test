@@ -39,23 +39,15 @@
 				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
 			</textField>
 			<textField>
-				<reportElement x="10" y="40" width="330" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc"/>
+				<reportElement x="1" y="40" width="554" height="19" uuid="d347e231-1cdf-4ccf-b114-596dbc611bdc"/>
 				<box leftPadding="5">
 					<topPen lineWidth="1.0"/>
 					<leftPen lineWidth="1.0"/>
 					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement x="340" y="40" width="200" height="19" uuid="7da8d5dc-58d5-4f3c-8fb7-a475d3125cc8"/>
-				<box rightPadding="5">
-					<topPen lineWidth="1.0"/>
-					<bottomPen lineWidth="1.0"/>
 					<rightPen lineWidth="1.0"/>
 				</box>
-				<textElement textAlignment="Right"/>
-				<textFieldExpression><![CDATA["Group By:  " + $P{groupByName}]]></textFieldExpression>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA["Date Range:  " + $P{dateRange}]]></textFieldExpression>
 			</textField>
 		</band>
 	</title>
@@ -89,12 +81,16 @@
 				</reportElement>
 			</rectangle>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="10" y="27" width="540" height="126" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af">
+				<reportElement stretchType="RelativeToTallestObject" x="10" y="27" width="540" height="126" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af">
 					<printWhenExpression><![CDATA[new Boolean($P{hasSqlString} == true)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
 					<font size="10"/>
 				</textElement>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="16" y="38" width="524" height="102" uuid="b11df37c-c6fa-4b7a-8d28-7eec30d23560"/>
+				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$P{sqlString}]]></textFieldExpression>
 			</textField>
 		</band>

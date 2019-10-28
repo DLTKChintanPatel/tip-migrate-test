@@ -1,4 +1,4 @@
-// LINT_TAG 63085D6C6A3AA0F3A6EE3E7B721E0F3A5370651219A2126362595D073B362AAA
+// LINT_TAG CB146A4B8EB72D612402B4FFBF11D4A6A24FB31917F6B3A8BC69D447DFEDAD1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4103,9 +4103,10 @@ public class NonconformanceDAO extends BaseDAO {
                 subgroupDTO.setDelayTime((BigDecimal)result[3]);
                 subgroupDTO.setAvgHoursDelay((BigDecimal)result[4]);
                 subgroupDTO.setAvgDaysDelay((BigDecimal)result[5]);
-                String groupValue = (result[6] != null) ? result[6].toString() : "";
+                String groupValue = null;
                 String groupDesc = null;
                 if(showGroupInfo) {
+                    groupValue = (result[6] != null) ? result[6].toString() : "";
                     groupDesc = (String)result[7];
                 }
                 
