@@ -1,4 +1,4 @@
-// LINT_TAG 3416BB87C33BE9FBE5346788A25D3D6961F28A7AFE07F22B4A2376D6A01757ED
+// LINT_TAG 41D92B8CE423B95A3B3D25CFB87CE2C439FF90F56B200DB7FA430844E80A5821
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -43,16 +43,17 @@ class caReportsHistoryController extends caReportsController {
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
         this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
         this.caTypes = [];
-        this.caReportsHistoryService.getCaTypeCurrentList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.caTypes = data.caTypeList;
-                    // this.record.caType = angular.copy(data.caTypeList);
-                }
-            } );
+        this.getCaTypes().done(() => {
+            this.caTypes = this.domain.activeCaTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.caTypes = this.domain.allCaTypes;
+        } else {
+            this.caTypes = this.domain.activeCaTypes;
+        }
     }
 
     chooseDownloadReportType() {
@@ -135,14 +136,7 @@ class caReportsHistoryController extends caReportsController {
         for (let i = 0; i < this.record.caStatus.length; i++) {
             status.push(this.record.caStatus[i].value);
         }
-
-        let types = [];
-        if (this.record.caType) {
-            for (let i = 0; i < this.record.caType.length; i++) {
-                types.push(this.record.caType[i].type);
-            }
-        }
-        if (types.length == 0) {
+        if (!this.record.caType || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaHistory").modal("show");
             return;
@@ -153,7 +147,7 @@ class caReportsHistoryController extends caReportsController {
             return;
         }
         let params = {
-            "caTypes":              types,
+            "caTypes":              this.record.caType,
             "dateCreatedFrom":      this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
             "dateCreatedTo":        this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
             "caNumber":             this.record.caNumber != undefined ? this.record.caNumber : "",

@@ -13,7 +13,7 @@
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: 600px">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CA_TYPE}}">{{vm.vari[0].CA_TYPE}}</label>
-            <select ng-model="vm.record.caType" style="height:inherit" multiple class="form-control" ng-options="x.type for x in vm.caTypes"></select>
+            <select ng-model="vm.record.caType" style="height:inherit" multiple class="form-control" ng-options="x for x in vm.caTypes"></select>
         </div>
         <div class="col-md-10 col-lg-5">
             <div class="row">
@@ -66,7 +66,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_STANDARD_COST}}">{{vm.vari[0].PART_STANDARD_COST}}</label>
-                                <input type="number" class="form-control" list="commodityCodeMRUList" ng-model="vm.record.caPnCost" capitalize="true" name="none" autocomplete="off">
+                                <input type="number" min="0" step="1" class="form-control" ng-model="vm.record.caPnCost">
                             </div>
                         </div>
                         <div class="row">
@@ -247,7 +247,7 @@
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.record.includeInactive" ng-true-value="'T'" ng-false-value="'F'"/>
+                                <input type="checkbox" ng-model="vm.record.includeInactive" ng-change="vm.includeInactiveChanged()"/>
                                 <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
                         </div>
