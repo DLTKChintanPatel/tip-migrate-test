@@ -1,4 +1,4 @@
-// LINT_TAG 5B9447C63F231A769EDCC85622EE6FC90F0C86E1AE7A5E02D63C5711B9CB1BC2
+// LINT_TAG 985B81C88A609258985B2EC3599259878725ADD9BFCE22A4BB4A9CFAB34DD71F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4202,18 +4202,18 @@ public class NonconformanceDAO extends BaseDAO {
             subgroupDTO.setBeforeStatus("");
             subgroupDTO.setAfterStatus("");
             subgroupDTO.setNcQty(0L);
-            subgroupDTO.setDelayTime(new BigDecimal(0.00));
-            subgroupDTO.setAvgHoursDelay(new BigDecimal(0.00));
-            subgroupDTO.setAvgDaysDelay(new BigDecimal(0.00));
+            subgroupDTO.setDelayTime(new BigDecimal("0.00"));
+            subgroupDTO.setAvgHoursDelay(new BigDecimal("0.00"));
+            subgroupDTO.setAvgDaysDelay(new BigDecimal("0.00"));
             
             NcagingGroupDTO groupDTO = new NcagingGroupDTO();
             List<NcAgingSubGroupDTO> ncAgingList = new ArrayList<>();
             ncAgingList.add(subgroupDTO);
             groupDTO.setNcAgingList(ncAgingList);
             groupDTO.setTotalNcQty(0L);
-            groupDTO.setAvgHoursDelay(new BigDecimal(0.00));
-            groupDTO.setAvgDaysDelay(new BigDecimal(0.00));
-            groupDTO.setTotalDelayTime(new BigDecimal(0.00));
+            groupDTO.setAvgHoursDelay(new BigDecimal("0.00"));
+            groupDTO.setAvgDaysDelay(new BigDecimal("0.00"));
+            groupDTO.setTotalDelayTime(new BigDecimal("0.00"));
             
             response.add(groupDTO);
         }
@@ -5180,10 +5180,15 @@ public class NonconformanceDAO extends BaseDAO {
         else{
             query.append("AND NONCONFORM.NC_PROJECT is null ");
         }
-        
-        query.append("AND ( SUBSTRING(NONCONFORM.nc_project,1,25)  not in (select  \n" 
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+           query.append("AND ( SUBSTR(NONCONFORM.nc_project,1,25)  not in (select  \n" 
+                    +"	SUBSTR(PROJECT,1,25)  from G_PROJECT_ID_REL WHERE  (LOGINID = :loginId)\n" 
+                    +"	 AND (BUSINESS_UNIT = :businessUnit))) ");
+       } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+           query.append("AND ( SUBSTRING(NONCONFORM.nc_project,1,25)  not in (select  \n" 
                     +"	SUBSTRING(PROJECT,1,25)  from G_PROJECT_ID_REL WHERE  (LOGINID = :loginId)\n" 
                     +"	 AND (BUSINESS_UNIT = :businessUnit))) ");
+       }
         
         if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
             query.append("AND NONCONFORM.CUSTOMER_NUMBER = :customerNumber ");
