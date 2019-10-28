@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1000000000000005"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="165"/>
+	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="companyLogo" class="java.awt.Image"/>
@@ -25,6 +25,7 @@
 	<parameter name="blendedRatingDataSubreport1" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="deliveryPerformanceDataSubreport2" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="qualityPerformanceDataSubreport3" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="supplierAddressDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="headerText" class="java.lang.String"/>
 	<parameter name="footerText" class="java.lang.String"/>
 	<parameter name="introText" class="java.lang.String"/>
@@ -55,7 +56,7 @@
 	<field name="printTaskPlanEnd" class="java.lang.String"/>
 	<field name="reportIdType" class="java.lang.String"/>
 	<columnHeader>
-		<band height="75" splitType="Stretch">
+		<band height="108" splitType="Stretch">
 			<image>
 				<reportElement x="0" y="0" width="130" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
@@ -64,7 +65,7 @@
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
 			<subreport>
-				<reportElement positionType="Float" mode="Transparent" x="2" y="50" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="87" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<subreportParameter name="headerDataSource">
@@ -74,7 +75,7 @@
 				<subreportExpression><![CDATA["ncProcessReportHeaderSubreport1.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="30" width="556" height="17" backcolor="#A1A1A1" uuid="407cfbe5-6bb6-4f7f-9abc-9bdc7fb2256a">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="70" width="555" height="17" backcolor="#A1A1A1" uuid="407cfbe5-6bb6-4f7f-9abc-9bdc7fb2256a">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showReportTitle}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -83,12 +84,23 @@
 				<textFieldExpression><![CDATA[$F{reportTitle}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="130" y="0" width="296" height="20" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
+				<reportElement x="0" y="50" width="554" height="20" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageHeader}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" markup="html"/>
 				<textFieldExpression><![CDATA[$P{headerText}]]></textFieldExpression>
 			</textField>
+			<subreport>
+				<reportElement positionType="Float" mode="Transparent" x="0" y="30" width="555" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="f2ecfacd-4151-4235-b86c-2261b597c2ee">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{supplierAddressDataSource} != null)]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="headerDataSource">
+					<subreportParameterExpression><![CDATA[$P{headerDataSource}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{supplierAddressDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncSupplierAddress.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
 	</columnHeader>
 	<detail>
@@ -294,7 +306,7 @@
 				<subreportExpression><![CDATA["ncTaskPlanDetails.jasper"]]></subreportExpression>
 			</subreport>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="4" y="2" width="296" height="20" uuid="c1b96400-ec83-444d-944c-bf2cb5ffb4ea">
+				<reportElement x="4" y="4" width="296" height="20" uuid="c1b96400-ec83-444d-944c-bf2cb5ffb4ea">
 					<printWhenExpression><![CDATA[new Boolean($F{showIntroMtsn} == "T")]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>
