@@ -1,4 +1,4 @@
-// LINT_TAG 3429EA3EBD4D92FD279747FF5FD16E72342C37EFA0AEE5A437FA864DA5EB6EE2
+// LINT_TAG 7F9E640469E0F25862EE2421F255D3FBD19C0E099C949F16360C22671E575623
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2497,7 +2497,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     public String getCaListingSql(CaListingReportRequestDTO request) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append(" SELECT ca.CANUMBER, ca.CA_PN, ca.CA_QTY_NC, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_EXTENSION, ca.CA_TYPE, ca.CA_STATUS \n");
-        sb.append(" FROM CORRECT AS ca \n");
+        sb.append(" FROM CORRECT ca \n");
         sb.append(" WHERE ca.CA_DATE_CREAT >= (:caDateCreatFrom) AND ca.CA_DATE_CREAT <= (:caDateCreatTo) \n");
         sb.append(" AND ca.CA_TYPE in (:caTypes)");
         sb.append(" AND ca.CA_STATUS in (:caStatuses)");
