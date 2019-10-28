@@ -1,4 +1,4 @@
-// LINT_TAG 5543BBA29111C45ED66B7F4382A713CD2783014D40549E5A31E7BC02A90A319A
+// LINT_TAG 6C0D86924BA8D20B1056C307520C18A6407911385A8E4C312D4235932EB86040
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.interfaces.TipQADataModelIF;
@@ -24,6 +24,24 @@ public class AttachmentRequestDTO implements TipQADataModelIF {
     private long dmsn;
     private String docRev;
     private String dmsnBusinessUnit;
+
+    public AttachmentRequestDTO(String moduleType, String rStatus, long attachmentGrp, String businessUnit) {
+        this.moduleType = moduleType;
+        this.rStatus = rStatus;
+        this.attachmentGrp = attachmentGrp;
+        this.businessUnit = businessUnit;
+    }
+
+    public AttachmentRequestDTO(String moduleType, String rStatus, String businessUnit, long atSn, long atRev) {
+        this.moduleType = moduleType;
+        this.rStatus = rStatus;
+        this.businessUnit = businessUnit;
+        this.atSn = atSn;
+        this.atRev = atRev;
+    }
+
+    public AttachmentRequestDTO() {
+    }
 
     public List<Long> getAttachmentGrpList() {
         return attachmentGrpList;
