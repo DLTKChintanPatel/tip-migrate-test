@@ -1,3 +1,4 @@
+// LINT_TAG 8FEB8587F1254A48D5A7DA965ACB34DF10C480B2D22FA3B81755C3DDCE5E04FC
 package com.tiptech.tipqadatamodel.dto;
 
 public class SubassyComponentPartInfoDTO {
