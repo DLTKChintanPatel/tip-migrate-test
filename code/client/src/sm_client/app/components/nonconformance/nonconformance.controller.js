@@ -1,4 +1,4 @@
-// LINT_TAG A88C3AF069CD2809F0C3381EC2D18F6ABCCFF180C57E2EFC723CC86A01F9ABA1
+// LINT_TAG D230D4F17DA188C6AAFA4D1084490B29B82B571FE14660EF87EEB1B1B3D0D797
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -461,7 +461,10 @@ class NonconformanceController extends ComponentController {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit
         };
-        if (this.processReport.reportOption == "selectedCurNc" || this.processReport.reportOption == "selectedNc") {
+        if (this.processReport.reportOption == "selectedCurNc") {
+            params.ncsnList = [];
+            params.ncsnList.push(this.domain.ncData.ncsn);
+        } else if (this.processReport.reportOption == "selectedNc") {
             let selectedRows = this.domain.allSelectedListRows;
             params.ncsnList = selectedRows.map(item => item.ncsn);
         } else {
@@ -3620,9 +3623,15 @@ class NonconformanceController extends ComponentController {
     }
 
     filterReportSetup() {
-        let dataGrid = getGridInstance("ncListGridContainer");
-        let selectedRows = dataGrid.getSelectedRowsData();
-        let selectedNcType = selectedRows.map(item => item.ncType);
+        let selectedNcType = [];
+        if (this.processReport.reportOption == "selectedCurNc") {
+            selectedNcType.push(this.domain.ncData.ncType);
+        } else if (this.processReport.reportOption == "selectedNc") {
+            selectedNcType = this.domain.allSelectedListRows.map(item => item.ncType);
+        } else {
+            selectedNcType = this.domain.ncResults.map(item => item.ncType);
+        }
+
         let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
             .filter(item => selectedNcType.includes(item.ncType))
             .map(item => item.ncRptType);
