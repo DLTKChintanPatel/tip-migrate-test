@@ -1,4 +1,4 @@
-// LINT_TAG 6B4FA63D736EF03D9AD7764593690059E090013D50C8FF03DDF00941CF7EB06
+// LINT_TAG BB3CA317F43425F063A4A3FD764337C0F173394E76D679CD8349715ED9A8BF4A
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -168,14 +168,13 @@ class caReportsListingController extends caReportsController {
             status.push(this.record.caStatus[i].value);
         }
 
-        // let types = [];
-        // if (this.record.caType) {
-        //     for (let i = 0; i < this.record.caType.length; i++) {
-        //         types.push(this.record.caType[i]);
-        //     }
-        // }
-        if (this.record.caType.length == 0) {
+        if (!this.record.caType || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
+            angular.element("#warningMessCaListing").modal("show");
+            return;
+        }
+        if (status.length == 0) {
+            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
             angular.element("#warningMessCaListing").modal("show");
             return;
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 370F4F8F052D0C37477C5691D6A654AE332D3C4EFEA348F0CF857AD9821244C2
+// LINT_TAG 84FA5621E696D388E32169C84D83F592B458D9A09FA22713F3DF9E10DC5CE165
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -41,7 +41,7 @@ class CaReportsController extends ComponentController {
             $log.info( 'Received: ', data );
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                angular.element('#warningModal').modal('show');
+                angular.element('#warningModalCaReports').modal('show');
                 deferred.reject();
             } else {
                 this.domain.activeCaTypes = data.activeCaTypes;
