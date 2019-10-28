@@ -1,4 +1,4 @@
-// LINT_TAG A8E17B42E58B633946E2B3D6C3EA1A5451D29C1C12D105F69A36B367884C0405
+// LINT_TAG F6856D7044390D1F37CC6618D03C79FE24E416C03A1E3174F1AB4915D985AA7E
 
 'use strict';
 import $log from 'hlog';
@@ -123,8 +123,8 @@ class ncReportsHistoryController extends ncReportsController {
 
         let params = {
             "ncTypes":              type,
-            "dateCreatedFrom":      this.record.dateCreatedFrom,
-            "dateCreatedTo":        this.record.dateCreatedTo,
+            "dateCreatedFrom":      this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "dateCreatedTo":        this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
             "ncNumber":             this.record.ncNumber != undefined ? this.record.ncNumber : "",
             "ncPn":                 this.record.ncPn != undefined ? this.record.ncPn : "",
             "ncCommodity":          this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
@@ -133,7 +133,7 @@ class ncReportsHistoryController extends ncReportsController {
             "ncDeptResp":           this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
             "ncRecNum":             this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
             "ncPo":                 this.record.ncPo != undefined ? this.record.ncPo : "",
-            "ncLn":                 this.record.ncLn != undefined ? this.record.ncLn : null,
+            "ncLn":                 this.record.ncLn != undefined ? this.record.ncLn : "",
             "ncSupplier":           this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
             "ncFactoryCode":        this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
             "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
