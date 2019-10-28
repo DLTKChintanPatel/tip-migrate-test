@@ -1,4 +1,4 @@
-// LINT_TAG C99D850D5AB2FCFCC19094F46815CADA52247A104DF872F823F1869FE8DE2D16
+// LINT_TAG 83274187E1DFA1F488AB7B687E4E9B524E10CD68C48FDE3880E63E304EDC78F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1800,6 +1800,7 @@ public class NonconformanceReportService {
         
         Map parameters = new HashMap();
         String sqlString = nonconformanceDAO.getNcListingReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), groupMap);
+        sqlString += "\n";
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
         String dateTo = df.format(request.getDateCreatedFrom());
         String dateFrom = df.format(request.getDateCreatedTo());
