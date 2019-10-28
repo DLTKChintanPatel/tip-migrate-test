@@ -1,4 +1,4 @@
-// LINT_TAG DC2C94E49923A47F6FA62ABF461D808586DBF96E75D43BC2C19720AE3C5A8C
+// LINT_TAG 6BED4B56C8173AFBFAF45144B47C60BD69A0DF9F293C34D1178C2D5023904580
 
 'use strict';
 import $log from 'hlog';
@@ -48,16 +48,20 @@ class ncReportsHistoryController extends ncReportsController {
 
     activate() {
         this.ncTypes = [];
+        this.setNcStatus();
         this.getNcTypes().done(() => {
             this.ncTypes = this.domain.activeNcTypes;
+            this.record.ncType = angular.copy(this.ncTypes);
         });
     }
 
     includeInactiveChanged() {
         if (this.record.includeInactive) {
             this.ncTypes = this.domain.allNcTypes;
+            this.record.ncType = angular.copy(this.ncTypes);
         } else {
             this.ncTypes = this.domain.activeNcTypes;
+            this.record.ncType = angular.copy(this.ncTypes);
         }
     }
 
@@ -118,7 +122,7 @@ class ncReportsHistoryController extends ncReportsController {
         }
 
         if (!this.record.ncType || this.record.ncType.length == 0 || status.length == 0) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING;
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING;
             angular.element("#warningMessNcHistory").modal("show");
             return;
         }
@@ -182,6 +186,7 @@ class ncReportsHistoryController extends ncReportsController {
         this.record.includeInactive = null;
         this.record.showSqlQuery = null;
         this.setupReport();
+        this.setNcStatus();
     }
 
     setupReport() {
