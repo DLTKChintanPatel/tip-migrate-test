@@ -1,4 +1,4 @@
-// LINT_TAG 2F717C33F4D263C392441FBD9A19DBC7DA233B3891C96C8FBCEDA2E38DEB9BF0
+// LINT_TAG 569B0556E2921D28CFD342AB29B6DFB46A277EFFBE56B52A971EC6C57F1B35F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3294,13 +3294,18 @@ public class CorrectiveActionDAO extends BaseDAO {
         return sb.toString();
     }
 
-    public List<CAtoNCRelationDTO> cAtoNCRelationList(CAToNCRelationRequestDTO req) {
+    public List<CAtoNCRelationDTO> cAtoNCRelationList(CAToNCRelationRequestDTO req, List<String> caTypes) {
 
         String sql = getCaToNcRelationListSql(req);
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql);
 
+        if (caTypes.size() == 0) {
+            caTypes.add("");
+        }
+
         query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameterList("caTypes", caTypes);
 
         if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()) {
             query.setParameter("locationCode", req.getCaLocation());
@@ -3360,7 +3365,8 @@ public class CorrectiveActionDAO extends BaseDAO {
                 " (CA_LINKED_DOCUMENTS.MOD_LINK_SN=NONCONFORM.NCSN) ");
         sql.append(" AND (CA_LINKED_DOCUMENTS.BUSINESS_UNIT=NONCONFORM.BUSINESS_UNIT) ");
         sql.append(" WHERE (CA_LINKED_DOCUMENTS.MOD_LINK_FROM = 'NC') " +
-                " AND (CORRECT.BUSINESS_UNIT = :businessUnit  ) ");
+                " AND (CORRECT.BUSINESS_UNIT = :businessUnit  ) \n");
+        sql.append(" AND (CORRECT.CA_TYPE IN (:caTypes)) \n");
 
         if(req.getCaLocation() != null && !req.getCaLocation().isEmpty()) {
             sql.append(" AND (CORRECT.CA_LOCATION = :locationCode ) ");

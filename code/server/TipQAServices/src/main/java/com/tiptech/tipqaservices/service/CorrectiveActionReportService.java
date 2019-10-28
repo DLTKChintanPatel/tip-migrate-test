@@ -1,4 +1,4 @@
-// LINT_TAG 22B0032688BED9210EC73B1721308690E972CE4F2276511BC1977DA18691FD6F
+// LINT_TAG 7A530DF57E6BA086070833B8D6013EC4E162461397180B6F7F93FB57D00B4636
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1128,8 +1128,9 @@ public class CorrectiveActionReportService {
 
 
     public ReportResponseDTO fillCaToNcRelationReport(String compiledReportFilePath, CAToNCRelationRequestDTO request) throws  JRException, IllegalArgumentException {
+        List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
         ArrayList<CAtoNCRelationDTO> caToNcRelation = new ArrayList<>();
-        caToNcRelation.addAll(correctiveActionDAO.cAtoNCRelationList(request));
+        caToNcRelation.addAll(correctiveActionDAO.cAtoNCRelationList(request, caTypes));
         JRBeanCollectionDataSource caDailyNctivityDataSource = new JRBeanCollectionDataSource(caToNcRelation);
         String sqlString = correctiveActionDAO.getCaToNcRelationListSql(request);
 
