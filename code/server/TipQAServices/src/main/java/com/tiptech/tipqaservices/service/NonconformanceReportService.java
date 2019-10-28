@@ -1,4 +1,4 @@
-// LINT_TAG 47F7D091D10996074CE18FCA9BF1352346E2F75D28F233F31B0727007FF47A05
+// LINT_TAG CDB97A4BDD299A8A141E52A5589AB906202A2CD0EDC1BA79897DB52C5AF4B58D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,8 @@ import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCauseCaPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcHistoryReportPrintDTO;
+import com.tiptech.tipqadatamodel.dto.NcHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
@@ -1625,5 +1627,60 @@ public class NonconformanceReportService {
         }
         
         return map;
+    }
+    
+    public ReportResponseDTO generateNcHistoryReport(NcHistoryReportRequestDTO request) throws JRException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncHistory" + File.separator + "ncHistory.jasper";
+        response = this.fillNcHistoryReport(compiledReportFilePath, request);
+        return response;
+    }
+
+    public ReportResponseDTO fillNcHistoryReport(String compiledReportFilePath, NcHistoryReportRequestDTO request) throws  JRException, IllegalArgumentException {
+        ArrayList<NcHistoryReportPrintDTO> ncHistoryList = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        ncHistoryList.addAll(nonconformanceDAO.ncHistoryListForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits));
+        JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(ncHistoryList);
+        String sqlString = nonconformanceDAO.getNcHistoryReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit());
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedFrom());
+        String dateFrom = df.format(request.getDateCreatedTo());
+        String dateRange = dateFrom + " TO " + dateTo;
+        Map parameters = new HashMap();
+        parameters.put("reportHeader", "NC History");
+        parameters.put("groupBy", request.getGroupBy());
+        parameters.put("dateRange", dateRange);
+        
+        if ("partNumber".equals(request.getGroupBy())) {
+            parameters.put("groupByName", "Part Number"); 
+        }          
+        else if ("supplier".equals(request.getGroupBy())) {
+            parameters.put("groupByName", "Supplier"); 
+        }       
+        else if ("project".equals(request.getGroupBy())) {
+            parameters.put("groupByName", "Project"); 
+        } 
+        else if ("ncType".equals(request.getGroupBy())) {
+            parameters.put("groupByName", "NC Type"); 
+        } 
+        else if ("factoryCode".equals(request.getGroupBy())) {
+            parameters.put("groupByName", "Factory Code"); 
+        } 
+        
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", sqlString);
+        }   
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caHistoryDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "NC History.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "CA History.xls");
+        }
+        return response;
     }
 }
