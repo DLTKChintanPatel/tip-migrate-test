@@ -1,4 +1,4 @@
-// LINT_TAG D617A8F804771EA46D523337F08F419B89469D88A544968A91C867AE2BDB44D6
+// LINT_TAG E1BE55723370439717932CC0F41D7017935D448E699E6F4F345BBE5B14CF0359
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4601,7 +4601,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
         NcToCaRelDataSourceDTO ncToCaRelationDataCollection = new NcToCaRelDataSourceDTO();
         ncToCaRelationDataCollection.setNcToCaRelationList(relationList);
-        ncToCaRelationDataCollection.setQuery(sb.toString());
+        ncToCaRelationDataCollection.setQuery(sb.append("ORDER BY ncn.NCSN ASC").toString());
         ncToCaRelationDataCollection.setShowQuery(request.isShowSqlQuery());
         
         dataSource.add(ncToCaRelationDataCollection);
