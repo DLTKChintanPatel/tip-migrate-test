@@ -1,4 +1,4 @@
-// LINT_TAG 50E5565359EA2C442454B2096605BB2C6A31096A4BD5CCD9E7F897A43D69BE1
+// LINT_TAG A8E17B42E58B633946E2B3D6C3EA1A5451D29C1C12D105F69A36B367884C0405
 
 'use strict';
 import $log from 'hlog';
@@ -68,52 +68,45 @@ class ncReportsHistoryController extends ncReportsController {
         return Math.floor((utc2 - utc1) / _MS_PER_DAY);
     }
 
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
     triggerReport() {
         let dateDifference = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(dateDifference);
         if (dateDifference >= 0) {
-            this.downloadReport();
+            this.chooseDownloadReportType();
         } else {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
         }
     }
 
-    downloadReport () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+    chooseDownloadReportType() {
+        angular.element('#downloadCommentsModel').modal('show');
     }
 
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'nc/history';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        this.addFieldsToDownloadForm( form );
-
-        document.body.appendChild( form );
-
-        return form;
-    }
-
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
-
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
-
-            form.appendChild( hiddenField );
-        } );
+    downloadReport() {
+        var params = this.prepParamsForReport();
+        if (params) {
+            this.dataService.printNcHistory(params).then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                angular.element('#downloadCommentsModel').modal('hide');
+            });
+        }
     }
 
     prepParamsForReport () {
@@ -129,32 +122,33 @@ class ncReportsHistoryController extends ncReportsController {
         }
 
         let params = {
-            "ncType":          type,
-            "dateCreatedFrom": this.record.dateCreatedFrom,
-            "dateCreatedTo":   this.record.dateCreatedTo,
-            "ncNumber":        this.record.ncNumber != undefined ? this.record.ncNumber : "",
-            "ncPn":            this.record.ncPn != undefined ? this.record.ncPn : "",
-            "ncCommodity":     this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
-            "ncLocation":      this.record.ncLocation != undefined ? this.record.ncLocation : "",
-            "whoModified":     this.record.whoModified != undefined ? this.record.whoModified : "",
-            "ncDeptResp":      this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
-            "ncRecNum":        this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
-            "ncPo":            this.record.ncPo != undefined ? this.record.ncPo : "",
-            "ncLn":            this.record.ncLn != undefined ? this.record.ncLn : null,
-            "ncSupplier":      this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
-            "ncFactoryCode":   this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
-            "customerNumber":  this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "ncContract":      this.record.ncContract != undefined ? this.record.ncContract : "",
-            "ncProject":       this.record.ncProject != undefined ? this.record.ncProject : "",
-            "ncPriority":      this.record.ncPriority != undefined ? this.record.ncPriority : "",
-            "ncProgramcode":   this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
-            "workOrder":       this.record.workOrder != undefined ? this.record.workOrder : "",
-            "workCenter":      this.record.workCenter != undefined ? this.record.workCenter : "",
-            "ncStatus":        status,
-            "groupBy":         this.record.groupBy,
-            "includeInactive": this.record.includeInactive,
-            "showSqlQuery":    this.record.showSqlQuery,
-            "businessUnit":    this.userData.businessUnit,
+            "ncTypes":              type,
+            "dateCreatedFrom":      this.record.dateCreatedFrom,
+            "dateCreatedTo":        this.record.dateCreatedTo,
+            "ncNumber":             this.record.ncNumber != undefined ? this.record.ncNumber : "",
+            "ncPn":                 this.record.ncPn != undefined ? this.record.ncPn : "",
+            "ncCommodity":          this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
+            "ncLocation":           this.record.ncLocation != undefined ? this.record.ncLocation : "",
+            "ncWhoResp":            this.record.whoModified != undefined ? this.record.whoModified : "",
+            "ncDeptResp":           this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
+            "ncRecNum":             this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
+            "ncPo":                 this.record.ncPo != undefined ? this.record.ncPo : "",
+            "ncLn":                 this.record.ncLn != undefined ? this.record.ncLn : null,
+            "ncSupplier":           this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
+            "ncFactoryCode":        this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
+            "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
+            "ncContract":           this.record.ncContract != undefined ? this.record.ncContract : "",
+            "ncProject":            this.record.ncProject != undefined ? this.record.ncProject : "",
+            "ncPriority":           this.record.ncPriority != undefined ? this.record.ncPriority : "",
+            "ncProgramcode":        this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
+            "workOrder":            this.record.workOrder != undefined ? this.record.workOrder : "",
+            "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
+            "ncStatus":             status,
+            "groupBy":              this.record.groupBy,
+            "includeInactiveTypes": this.record.includeInactive,
+            "isReportTypePDF":      this.record.reportType.value == "EXCEL" ? false : true,
+            "showSqlQuery":         this.record.showSqlQuery,
+            "businessUnit":         this.userData.businessUnit,
         };
 
         return params;
@@ -196,6 +190,7 @@ class ncReportsHistoryController extends ncReportsController {
         this.record.groupBy = "partNumber";
         this.record.includeInactive = false;
         this.record.showSqlQuery = false;
+        this.record.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }

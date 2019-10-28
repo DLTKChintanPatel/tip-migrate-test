@@ -1,4 +1,4 @@
-// LINT_TAG 8DEC09B76F415F59EBAB94B077FBD11593AA6129B41FB7B20B8EAA9F483E73F2
+// LINT_TAG 3009A0C336E397DE5F1E11CF67ACCA8651BF95B81E9CDA0ED56D5F51E8E0BBD4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8310,6 +8310,11 @@ class DataService {
     printNcToCh(params) {
         return this.doPut("nc/ncToChRelation", params, undefined, { "responseType": "arraybuffer" });
     }
+
+    printNcHistory(params) {
+        return this.doPut("nc/report/history", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printCaToAm(params) {
         return this.doPut("ca/caToAmRelation", params, undefined, { "responseType": "arraybuffer" });
     }
