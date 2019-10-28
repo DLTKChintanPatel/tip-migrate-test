@@ -1,4 +1,4 @@
-// LINT_TAG FA7D711DF20356E78CC8E2F6920C2EA0BC90C96183A7337560F7B384A9596E81
+// LINT_TAG 61F647878B565A4D0DF64EBEBCC3ECD094941A5FD9D6B733C89D913D05C25988
 
 'use strict';
 import $log from 'hlog';
@@ -218,6 +218,9 @@ class ncReportsAgingController extends ncReportsController {
         this.record.includeInactive = false;
         this.record.showSqlQuery = false;
         this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     setNcStatus() {
