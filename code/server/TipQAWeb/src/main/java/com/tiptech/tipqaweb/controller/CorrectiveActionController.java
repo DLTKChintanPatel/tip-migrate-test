@@ -1,4 +1,4 @@
-// LINT_TAG 29B9E90C35EBAD029E9CF1E46A0C7DFA5C9C75796D32D8DC0E2D51110A3A581A
+// LINT_TAG C83833A0AF9D53BBD19030526DC5BAC308C7179D926298A8FE699565B383DB91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -130,6 +130,7 @@ import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -173,6 +174,8 @@ public class CorrectiveActionController {
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
+    
+    
     
     @LoggableList
     @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
@@ -1665,5 +1668,19 @@ public class CorrectiveActionController {
         }
         return response;
     }
-
+    
+    @RequestMapping(value = "/ca/getCaTypesForReport", method = RequestMethod.PUT)
+    public @ResponseBody CaTypesForReportResponseDTO getCaTypesForReport(@RequestBody BaseRequestDTO req) {
+        CaTypesForReportResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = correctiveActionReportService.getCaTypesForReport(req);
+            }
+        } catch (Exception e) {
+            response = new CaTypesForReportResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
  }

@@ -1,4 +1,4 @@
-// LINT_TAG 7A530DF57E6BA086070833B8D6013EC4E162461397180B6F7F93FB57D00B4636
+// LINT_TAG A6EBAE108D968BC813B11F37B05F15DD6FC9D934F84C0F8EA14F61B7CE3F2D2A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,12 +20,14 @@ import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
 import com.tiptech.tipqadatamodel.domain.CaType;
+import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAResponsePendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToAMRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
@@ -60,6 +62,7 @@ import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.CaProcessReportUpdateSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
+import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
@@ -76,6 +79,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.stream.Collectors;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -1271,6 +1275,19 @@ public class CorrectiveActionReportService {
         }
         return caTypeStringList;
     }
+
+    public CaTypesForReportResponseDTO getCaTypesForReport(BaseRequestDTO request) {
+        CaTypesForReportResponseDTO response = new CaTypesForReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaType> activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList);
+        List<String> activeCaTypes = activeCaTypeRecords.stream().map(CaType::getType).distinct().collect(Collectors.toList());
+        response.setActiveCaTypes(activeCaTypes);
+        List<CaTypeHist> inactiveCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList);
+        List<String> inactiveCaTypes = inactiveCaTypeRecords.stream().map(CaTypeHist::getType).distinct().collect(Collectors.toList());
+        response.setInactiveCaTypes(inactiveCaTypes);
+        return response;
+    }
+
 
 
 }
