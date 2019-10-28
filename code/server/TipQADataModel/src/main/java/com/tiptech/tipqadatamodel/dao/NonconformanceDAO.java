@@ -1,4 +1,4 @@
-// LINT_TAG 34D76C7207F6F5FA822F2DB27164CBC9826DADE85A236E3C15B5D25C8EC0440A
+// LINT_TAG C39BC8A8BAFB6BAA7839E144FE83F9DAE5FE416080608267CDA910BEC8444047
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3811,7 +3811,11 @@ public class NonconformanceDAO extends BaseDAO {
     public String getWorkOrderSpecificRouterListSql(WorkOrderSpecificRouterRequestDTO req) {
         StringBuilder sb = new StringBuilder( 2048 );
         
-        sb.append("   SELECT TOP 1 G_WORK_ORDERS.WORK_ORDER, PART_NUMBER, PART_REVISION,\n" +
+        sb.append("   SELECT \n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sb.append("TOP 1 \n");
+        }
+        sb.append(" G_WORK_ORDERS.WORK_ORDER, PART_NUMBER, PART_REVISION,\n" +
                   "   STEP_ORDER, STEP_ORDER_DESC, G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n" +
                   "   OPERATION_DESC FROM G_WORK_ORDERS\n" +
                   "   LEFT JOIN G_WORK_ORDER_OPERATION_STEPS\n" +
@@ -3819,8 +3823,11 @@ public class NonconformanceDAO extends BaseDAO {
                   "   LEFT JOIN G_OPERATION\n" +
                   "   ON G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION.OPERATION_CODE\n" +
                   "   WHERE G_WORK_ORDERS.WORK_ORDER = :WORK_ORDER\n" +
-                  "   AND (G_WORK_ORDERS.BUSINESS_UNIT=:BUSINESS_UNIT)\n" +
-                  "   ORDER BY G_WORK_ORDERS.WORK_ORDER, G_WORK_ORDERS.PART_NUMBER, G_WORK_ORDERS.PART_REVISION");
+                  "   AND (G_WORK_ORDERS.BUSINESS_UNIT=:BUSINESS_UNIT)\n");
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sb.append("    AND rownum = 1");
+        }
+        sb.append("   ORDER BY G_WORK_ORDERS.WORK_ORDER, G_WORK_ORDERS.PART_NUMBER, G_WORK_ORDERS.PART_REVISION ");
         return sb.toString();
     }
     
