@@ -1,4 +1,4 @@
-// LINT_TAG 185DA885CC67A620E6F06931CA032264B942EA6230B0B05956A01D05E54D8490
+// LINT_TAG 5A5636754D7816E85E0F70F66D4AE23E41311FA8462D631091E42F63BC6B9434
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -43,6 +43,7 @@ class caReportsActionPendingController extends caReportsController {
         this.caTypes = [];
         this.getCaTypes().done(() => {
             this.caTypes = this.domain.activeCaTypes;
+            this.record.caType = this.caTypes;
         });
     }
 
@@ -66,12 +67,16 @@ class caReportsActionPendingController extends caReportsController {
         this.domain.downloadReportScope = this;
         let dateDifference = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(dateDifference);
-        if (dateDifference >= 0) {
-            this.updateMRUs();
-            angular.element('#downloadCommentsModel').modal('show');
-        } else {
+        if (!this.record.caType || this.record.caType.length == 0) {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
+            angular.element("#warningMessCaActionPending").modal("show");
+            return;
+        } else if (dateDifference < 0) {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
+        } else {
+            this.updateMRUs();
+            angular.element('#downloadCommentsModel').modal('show');
         }
     }
 
@@ -180,11 +185,6 @@ class caReportsActionPendingController extends caReportsController {
         let status = [];
         for (let i = 0; i < this.record.caStatus.length; i++) {
             status.push(this.record.caStatus[i].value);
-        }
-        if (!this.record.caType || this.record.caType.length == 0) {
-            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
-            angular.element("#warningMessCaActionPending").modal("show");
-            return;
         }
         let params = {
             "caTypes":            this.record.caType,
