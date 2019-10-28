@@ -1,4 +1,4 @@
-// LINT_TAG 138981FBD845C86E22E5B549A14E28AF722E1AA2B9219561B7685520AE43B668
+// LINT_TAG 7C46C90C05A1BD49B9F8959A3BC4B1CEC2EAEF17FD18B36ACA4C92BA83E99953
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -137,7 +137,7 @@ class ncReportsListingController extends ncReportsController {
     }
 
     chooseDownloadReportType() {
-        if (this.record.ncStatus.length <= 0 || this.record.ncType.length <= 0) {
+        if (!(this.record.ncStatus && this.record.ncStatus.length > 0 && this.record.ncType && this.record.ncType.length > 0)) {
             this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING);
             angular.element('#warningMess').modal('show');
             return;
