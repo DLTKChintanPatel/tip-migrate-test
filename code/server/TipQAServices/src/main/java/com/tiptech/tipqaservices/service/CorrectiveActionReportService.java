@@ -1334,7 +1334,7 @@ public class CorrectiveActionReportService {
         String dateRange = simpleDateFormat.format(request.getDateCreatedFrom()) +" TO "+ simpleDateFormat.format(request.getDateCreatedTo());
         parameters.put("dateRange", dateRange);
         parameters.put("caResponsePendingDataSource", caResponsePendingDataSource);
-        parameters.put("reportHeader", "Ca "+ ( request.isReportOptionResponse() ? "" : "Overdue " )+ "Response Pending");
+        parameters.put("reportHeader", "CA "+ ( request.isReportOptionResponse() ? "" : "Overdue " )+ "Response Pending");
         if(request.isShowSqlQuery()) {
             String sqlString = correctiveActionDAO.getCaResponsePendingSql(request);
             sqlString+="\n";
