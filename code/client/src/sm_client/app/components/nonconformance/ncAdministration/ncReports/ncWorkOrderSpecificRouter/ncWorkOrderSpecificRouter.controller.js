@@ -1,4 +1,4 @@
-// LINT_TAG 98E17E682DF3D6425BE99CAF297F3F35140FA40C72CCAD9E41BB5E42A151A6FF
+// LINT_TAG 7D7FE226646C0B0A23BBC9850D907190019F41FF4D77A6618F7CF94511928718
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -39,8 +39,13 @@ class ncWorkOrderSpecificRouterController extends ncReportsController {
     }
 
     chooseDownloadReportType() {
-        this.domain.downloadReportScope = this;
-        angular.element('#downloadCommentsModel').modal('show');
+        if (this.record.workOrder) {
+            this.domain.downloadReportScope = this;
+            angular.element('#downloadCommentsModel').modal('show');
+        } else {
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].ENTER_VALID_WORK_ORDER);
+            angular.element('#warningMess').modal('show');
+        }
     }
 
     downloadReport() {
