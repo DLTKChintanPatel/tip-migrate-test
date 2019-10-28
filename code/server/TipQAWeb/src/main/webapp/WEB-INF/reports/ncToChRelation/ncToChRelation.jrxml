@@ -11,6 +11,80 @@
 	<field name="chDateCreat" class="java.util.Date"/>
 	<field name="chWhoResp" class="java.lang.String"/>
 	<field name="ncnumber" class="java.lang.String"/>
+	<group name="byNcnumber">
+		<groupExpression><![CDATA[$F{ncnumber}]]></groupExpression>
+		<groupHeader>
+			<band height="62">
+				<rectangle>
+					<reportElement x="10" y="10" width="206" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
+				</rectangle>
+				<textField isBlankWhenNull="false">
+					<reportElement x="10" y="15" width="90" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["NC Number"]]></textFieldExpression>
+				</textField>
+				<textField pattern="M/d/yy" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="100" y="15" width="116" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement positionType="Float" x="100" y="40" width="90" height="20" uuid="c96da1d5-4621-42b7-9d43-66c33355ef5c"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["CH Status"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement positionType="Float" x="10" y="40" width="80" height="20" uuid="abf4b53d-ddf2-4423-9d70-a83dcb2408f0"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["CH Number"]]></textFieldExpression>
+				</textField>
+				<textField pattern="M/d/yy">
+					<reportElement positionType="Float" x="300" y="40" width="80" height="20" uuid="c093b20a-9a51-4943-8e5c-0386203d2e58"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Date Created"]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement positionType="Float" x="390" y="40" width="160" height="20" uuid="c822cd1c-e8c1-4e6d-b946-9947c73db582"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
+				</textField>
+				<textField pattern="M/d/yy">
+					<reportElement positionType="Float" x="200" y="40" width="90" height="20" uuid="cf9e4d44-43b6-4ffc-b60a-1a3365d5abea"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
 	<pageHeader>
 		<band height="69">
 			<rectangle>
@@ -28,77 +102,6 @@
 			</line>
 		</band>
 	</pageHeader>
-	<columnHeader>
-		<band height="61" splitType="Prevent">
-			<textField isBlankWhenNull="true">
-				<reportElement positionType="Float" x="390" y="40" width="160" height="20" uuid="9a0e6f24-5e57-406d-b32b-38afb0bda1ad"/>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement positionType="Float" x="100" y="40" width="90" height="20" uuid="8c6dcbed-9107-4335-8f00-675b36fbde27"/>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["CH Status"]]></textFieldExpression>
-			</textField>
-			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="300" y="40" width="80" height="20" uuid="624bf091-e823-4c4b-8994-173331913448"/>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Date Created"]]></textFieldExpression>
-			</textField>
-			<textField pattern="M/d/yy">
-				<reportElement positionType="Float" x="200" y="40" width="90" height="20" uuid="65763a72-36e1-4df4-bf3b-95fab2bd950e"/>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
-			</textField>
-			<textField>
-				<reportElement positionType="Float" x="10" y="40" width="80" height="20" uuid="45296151-26aa-4e5b-9892-964a5a3f984a"/>
-				<box>
-					<bottomPen lineWidth="1.0"/>
-				</box>
-				<textElement textAlignment="Center" verticalAlignment="Bottom">
-					<font size="11" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["CH Number"]]></textFieldExpression>
-			</textField>
-			<rectangle>
-				<reportElement x="10" y="1" width="206" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
-			</rectangle>
-			<textField isBlankWhenNull="false">
-				<reportElement x="10" y="6" width="90" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
-				<textElement>
-					<font isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA["NC Number"]]></textFieldExpression>
-			</textField>
-			<textField pattern="M/d/yy" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="100" y="6" width="116" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
-				<textElement textAlignment="Center">
-					<font size="10" isBold="true"/>
-				</textElement>
-				<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
-			</textField>
-		</band>
-	</columnHeader>
 	<detail>
 		<band height="28" splitType="Stretch">
 			<textField isBlankWhenNull="true">

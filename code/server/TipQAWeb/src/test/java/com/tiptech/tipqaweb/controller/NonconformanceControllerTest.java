@@ -1,4 +1,4 @@
-// LINT_TAG 1AF296523B6933AF7A08642EA54F9F415685F75A98F1B5B3D44B3A3E2CB8F05C
+// LINT_TAG 8BDD01BAB1B300ABF5581B4C3729C0BC268016F0CB790919E86F44FC1F481EE
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -23,6 +23,7 @@ import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialDispListDTO;
@@ -2489,7 +2490,7 @@ public class NonconformanceControllerTest {
     public void testDownloadReport() {
         try {
             //Arrange
-            NcBaseDTO req = null;
+            NcReportRequestDTO req = null;
             NonconformanceController instance = new NonconformanceController();
             ResponseEntity expResult = null;
 
@@ -2512,7 +2513,7 @@ public class NonconformanceControllerTest {
     public void testDownloadReport_EmptyRequest() {
         try {
             //Arrange
-            NcBaseDTO req = new NcBaseDTO();
+            NcReportRequestDTO req = new NcReportRequestDTO();
             NonconformanceController instance = new NonconformanceController();
 
             //Act

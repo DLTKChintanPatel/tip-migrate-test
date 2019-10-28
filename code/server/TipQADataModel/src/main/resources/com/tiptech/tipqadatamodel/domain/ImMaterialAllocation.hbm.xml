@@ -14,10 +14,10 @@
             <column name="WORK_ORDER" length="50" not-null="true"/>
         </property>
         <property name="inventoryItemNumber" type="string">
-            <column name="INVENTORY_ITEM_NUMBER" length="100" not-null="true"/>
+            <column name="INVENTORY_ITEM_NUMBER" length="60" not-null="true"/>
         </property>
         <property name="allocationStatus" type="string">
-            <column name="ALLOCATION_STATUS" length="3" not-null="true"/>
+            <column name="ALLOCATION_STATUS" length="20" not-null="true"/>
         </property>
         <property name="whoModified" type="string">
             <column name="WHO_MODIFIED" length="8"/>

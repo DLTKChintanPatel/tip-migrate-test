@@ -1,4 +1,4 @@
-// LINT_TAG 2544E63D5D69A2F775911F3ED107F2241DFB695AC7F489CBC8FD63E7639E0F3A
+// LINT_TAG EE1CA1248DD8D5F571D953B5A37546D7F1D5C96A9DAD571AF2ECD845FE9A87C4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,6 +49,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Path;
@@ -425,7 +426,7 @@ public class DMDocumentDAO extends BaseDAO {
             sql.append( " AND (D.LOCATION = :location) \n" );
         }
         if ( !StringHelper.isNullorEmpty( req.getProgramCode() ) ) {
-            sql.append( " AND (D.PROGRAM_CODE = 'PROGRAM1') \n" );
+            sql.append( " AND (D.PROGRAM_CODE = :programCode) \n" );
         }
         if ( !StringHelper.isNullorEmpty( req.getPriorityRating() ) ) {
             sql.append( " AND (D.PRIORITY_RATING = :priorityRating) \n" );
@@ -585,11 +586,11 @@ public class DMDocumentDAO extends BaseDAO {
             record.setTypeRestricted( (String) element[21] );
             record.setDocRev( (String) element[22] );
             record.setDocRevIndex( (String) element[23] );
-            record.setDmrsn( ( (BigDecimal) element[24] ).longValueExact() );
+//            record.setDmrsn( ( (BigDecimal) element[24] ).longValueExact() );
             record.setFilename( (String) element[25] );
             record.setDmCategory( (String) element[26] );
             record.setDmTypeCode( (String) element[27] );
-            record.setDmsn( ( (BigDecimal) element[28] ).longValueExact() );
+            record.setDmrsn( ( (BigDecimal) element[28] ).longValueExact() );
             record.setDocAuthor( (String) element[29] );
             record.setOwner( (String) element[30] );
             record.setBusinessUnit( (String) element[31] );
@@ -1905,7 +1906,7 @@ public class DMDocumentDAO extends BaseDAO {
         return list;
     }
    
-    public List<DmCustomersDTO> getDmCustomerList(long dmPk, String businessUnit) {
+    public List<DmCustomersDTO> getDmCustomerList(long dmPk, String customer, String businessUnit) {
 
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT G_DM_CUSTOMER_REL.DM_DOCUMENT_PK, \n"
@@ -1930,14 +1931,20 @@ public class DMDocumentDAO extends BaseDAO {
                 + " AND G_CUSTOMER.BUSINESS_UNIT = G_CUSTOMER_SITES.BUSINESS_UNIT \n"
                 + " AND G_DM_CUSTOMER_REL.SITE_ID = G_CUSTOMER_SITES.SITE_ID) \n"
                 + " WHERE     (G_DM_CUSTOMER_REL.DM_DOCUMENT_pk = :dmPk) \n"
-                + " AND (G_DM_CUSTOMER_REL.BUSINESS_UNIT = :businessUnit) \n"
-                + " ORDER BY G_DM_CUSTOMER_REL.DM_DOCUMENT_pk ");
+                + " AND (G_DM_CUSTOMER_REL.BUSINESS_UNIT = :businessUnit) \n");
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sql.append(" AND (G_CUSTOMER.CUSTOMER_NUMBER = :customer) \n");
+        }
+        sql.append(" ORDER BY G_DM_CUSTOMER_REL.DM_DOCUMENT_pk ");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         List<DmCustomersDTO> result = new ArrayList<>();
         query.setParameter("dmPk", dmPk);
         query.setParameter("businessUnit", businessUnit);
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
             DmCustomersDTO record = new DmCustomersDTO(element);
@@ -2257,6 +2264,36 @@ public class DMDocumentDAO extends BaseDAO {
             isSuccess = false;
             logger.error(e.getMessage());
             throw (e);
+        }
+        return isSuccess;
+    }
+    
+    public Boolean saveDmReleasedRecord ( DmDocument doc ) throws Exception {
+        Transaction tx = null;
+        DmRepository dmRepo = getDmRepository(doc.getBusinessUnit(), doc.getDmrsn());
+        DmReleased dmReleased = new DmReleased();
+        org.apache.commons.beanutils.BeanUtils.copyProperties(dmReleased, doc);
+        if(!isNull(dmRepo)){
+           dmReleased.setDocumentStoredAs(dmRepo.getDocumentStoredAs());
+        }
+        Session session = sessionFactory.openSession();
+        Boolean isSuccess = false;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout( 1000 );
+            
+            session.save(dmReleased);
+
+            tx.commit();
+            isSuccess = true;
+        } catch ( Exception e ) {
+            if ( tx != null ) {
+                tx.rollback();
+            }
+            isSuccess = false;
+            throw e;
+        } finally {
+            session.close();
         }
         return isSuccess;
     }

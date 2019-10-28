@@ -1,4 +1,4 @@
-// LINT_TAG DEDDAFE4F4F8DCD2673D9D376E3D48515D248A2DC3486BA5A1EC1645E85B167F
+// LINT_TAG ADD710B7A37DC074792D741115D115BE099FF14F4B215194996D61F787C89555
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1076,7 +1076,7 @@ public class ReceivingInspectionService {
             qOptions.getCriteria().add(sb.toString());
         }
 
-        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev());
+        List<ReceivingInspectionRecordDTO> tlist = receivingDAO.queryRiList(buList, userInfo.getRestrictCustomer(), qOptions, riSetup.getDfltKeyRelVal(), riSetup.getSubstPartRev());
         
         List<ExportItemDTO<ReceivingInspectionRecordDTO>> explist = new ArrayList<>();
         
@@ -1181,7 +1181,11 @@ public class ReceivingInspectionService {
         critReq.setPoNumber(riRecord.getPoNumber());
         critReq.setPoLine(riRecord.getLineNumber());
         critReq.setManufacturer(riRecord.getManufacturer());
-        critReq.setCustomer(riRecord.getCustomerNumber());
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            critReq.setCustomer(userInfo.getRestrictCustomer());
+        } else {
+            critReq.setCustomer(riRecord.getCustomerNumber());
+        }
         critReq.setPartGroup(riRecord.getPartGroup());
         critReq.setCommodity(riRecord.getCommRefNum());
         String iiType = riRecord.getIitype();
@@ -1239,7 +1243,7 @@ public class ReceivingInspectionService {
             switch(key) {
                 case "specOrd":
                     groupOrd = sorted.get(key);
-                    List<InspectionPlanDTO> t1 = purchasingDetailDAO.getInspectionPlanForSpecificCriteria(session, buList, riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), critReq);
+                    List<InspectionPlanDTO> t1 = purchasingDetailDAO.getInspectionPlanForSpecificCriteria(session, buList, riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), critReq, userInfo.getRestrictCustomer());
                     for(InspectionPlanDTO item : t1) {
                         item.setCritGroupOrder(groupOrd);
                         res.add(item);

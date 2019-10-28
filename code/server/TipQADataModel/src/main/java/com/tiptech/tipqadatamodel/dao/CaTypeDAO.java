@@ -1,4 +1,4 @@
-// LINT_TAG 2A2B6336FD87B13AD991243784223361756FB11EDD4962B842E335DB5BD8B54A
+// LINT_TAG 1A108541E5FE52CBE7A3B23D8288258B63F064600D14FFECE47A3D10E800A8DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,11 +25,13 @@ import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeDefectLocRelDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeProcessCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -41,6 +43,7 @@ import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -173,15 +176,49 @@ public class CaTypeDAO {
         return caTypeList;
     }
     
+    public CaTypeHistDTO getCaTypeHistDTO(String type, Long typeRev, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getCaTypeHistDTO(session, type, typeRev, buList);
+    }
+    
+    public CaTypeHistDTO getCaTypeHistDTO(Session session, String type, Long typeRev, List<String> buList) {
+        CaTypeHistDTO response = null;
+        CaTypeHist hist = getCaTypeHist(session, type, typeRev, buList);
+        if (hist != null) {
+            response = new CaTypeHistDTO();
+            PropertyHelper.copyProperties(hist, response);
+            
+            CriteriaBuilder builder = session.getCriteriaBuilder();
+            CriteriaQuery<CaTypeExtHist> criteria = builder.createQuery(CaTypeExtHist.class);
+            Root<CaTypeExtHist> root = criteria.from(CaTypeExtHist.class);
+            
+            final List<Predicate> predicates = new ArrayList<>(1);
+            predicates.add(builder.equal(root.get("caTypeHistPk"), response.getCaTypeHistPk()));
+            criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+            
+            List<CaTypeExtHist> recordList = session.createQuery(criteria).getResultList();
+            if (!recordList.isEmpty()) {
+                CaTypeExtHist ext = recordList.get(0);
+                String[] exclude = { "caTypeHistPk", "typeCode", "typeRev", "businessUnit" };
+                PropertyHelper.copyProperties(ext, response, exclude);
+            } 
+        }
+        return response;
+    }
+    
     public CaTypeHist getCaTypeHist(String type, Long typeRev, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
+        return getCaTypeHist(session, type, typeRev, businessUnitList);
+    }
+    
+    public CaTypeHist getCaTypeHist(Session session, String type, Long typeRev, List<String> businessUnitList) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaTypeHist> criteria = builder.createQuery(CaTypeHist.class);
         Root<CaTypeHist> root = criteria.from(CaTypeHist.class);
 
         /** Build Predicate List Begins */
         final List<Predicate> predicates = new ArrayList<>(3);
-        if(!isNull(type) && !type.isEmpty()) {
+        if(StringUtils.isNotEmpty(type) ) {
             predicates.add(builder.equal(root.get("type"), type));
         }
         if(!isNull(typeRev)) {
@@ -285,7 +322,7 @@ public class CaTypeDAO {
         sql.append(" FROM CA_APPROVALS CA_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
         sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_APPROVALS.CA_TYPE = :caType ");
         sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -332,8 +369,8 @@ public class CaTypeDAO {
         sql.append(" FROM CA_APPROVALS CA_APPROVALS LEFT JOIN G_APPR_GROUPS G_APPR_GROUPS ON CA_APPROVALS.GROUP_ID = G_APPR_GROUPS.APPROVAL_GROUP ");
         sql.append(" WHERE CA_APPROVALS.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND G_APPR_GROUPS.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_APPROVALS.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_APPROVALS.GROUP_ID = (:groupId) ");
+        sql.append(" AND CA_APPROVALS.CA_TYPE = :caType ");
+        sql.append(" AND CA_APPROVALS.GROUP_ID = :groupId ");
         sql.append(" ORDER BY CA_APPROVALS.ASMNT_ORDER \n");
 
         Session session = sessionFactory.getCurrentSession();
@@ -400,9 +437,9 @@ public class CaTypeDAO {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
         sb.append(" FROM CA_APPROVALS \n");
-        sb.append(" WHERE CA_TYPE = (:caType) \n");
-        sb.append(" AND GROUP_ID = (:groupId) \n");
-        sb.append(" AND BUSINESS_UNIT = (:businessUnit) \n");
+        sb.append(" WHERE CA_TYPE = :caType \n");
+        sb.append(" AND GROUP_ID = :groupId \n");
+        sb.append(" AND BUSINESS_UNIT = :businessUnit \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -425,7 +462,7 @@ public class CaTypeDAO {
         sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN CA_CATEGORY CA_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -461,8 +498,8 @@ public class CaTypeDAO {
         sql.append(" FROM CA_TYPE_CATEGORY_CD_REL CA_TYPE_CATEGORY_CD_REL LEFT JOIN CA_CATEGORY CA_CATEGORY ON CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = CA_CATEGORY.CA_CATEGORY ");
         sql.append(" WHERE CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT IN (:businessUnits) ");
         sql.append(" AND CA_CATEGORY.BUSINESS_UNIT IN (:businessUnits) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) ");
-        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = (:caCategory) ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType ");
+        sql.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = :caCategory ");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -507,9 +544,9 @@ public class CaTypeDAO {
         StringBuilder sb = new StringBuilder(2048);
         sb.append("DELETE \n");
         sb.append(" FROM CA_TYPE_CATEGORY_CD_REL \n");
-        sb.append(" WHERE CA_TYPE_CATEGORY_CD_REL.CA_TYPE = (:caType) \n");
-        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = (:caCategory) \n");
-        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT = (:businessUnit) \n");
+        sb.append(" WHERE CA_TYPE_CATEGORY_CD_REL.CA_TYPE = :caType \n");
+        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.CA_CATEGORY = :caCategory \n");
+        sb.append(" AND CA_TYPE_CATEGORY_CD_REL.BUSINESS_UNIT = :businessUnit \n");
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -1304,12 +1341,12 @@ public class CaTypeDAO {
         
     public Long getDistinctReportRelation(List<String> caTypes, List<String> businessUnitList) {       
         StringBuilder sb = new StringBuilder(2048);
-        sb.append("SELECT COUNT(DISTINCT CA_TYPE) FROM CA_TYPE_RPT_TYPE_REL WHERE CA_TYPE IN (:caTypes); \n");
+        sb.append("SELECT COUNT(DISTINCT CA_TYPE) as count FROM CA_TYPE_RPT_TYPE_REL WHERE CA_TYPE IN (:caTypes) AND BUSINESS_UNIT IN (:businessUnitList)");
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("caTypes", caTypes);
-        query.executeUpdate();
-        return (Long)query.uniqueResult();
+        query.setParameterList("businessUnitList", businessUnitList);
+        return ((BigDecimal)query.uniqueResult()).longValue();
     }
     
     public List<CaTypeRptTypeRel> getCaType(List<String> businessUnitList, List<String> caTypes ){

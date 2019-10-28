@@ -1,4 +1,4 @@
-// LINT_TAG A65C55A8C23C4606CD030CF512B8B0E05F5350AF93FC5920B0D79AB62AEE6AEC
+// LINT_TAG E581A389B2A0C1542A6F1236B158D865796E7FFB989E6940DC9F7D3E7995F7AE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -925,9 +925,11 @@ public class ShopFloorService {
         if (!instructions.isEmpty()) {
             List<Long> specInstSnList = instructions.stream().map(SnSpecInstructions::getSpecInstSn).collect(Collectors.toList());
             final List<SnSpecInstructionsExt> instructionsExt = shopFloorDAO.getSpecInstructionExtByInstSnAndPlan(gWorkOrders.getPlanNumber(), gWorkOrders.getPlanRevision(), specInstSnList, buList);
-            instructions = instructions.stream()                
-                .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent()) 
-                .collect(Collectors.toList());
+            if (instructionsExt != null) {
+                instructions = instructions.stream()
+                        .filter(inst -> instructionsExt.stream().filter(ext -> (ext.getSpecInstSn() == inst.getSpecInstSn() && ext.getSpecInstRev() == inst.getSpecInstRev())).findFirst().isPresent())
+                        .collect(Collectors.toList());
+            }
         }
         List<SnSpecInstructions> filteredInstructions = new ArrayList<>();
         

@@ -1,4 +1,4 @@
-// LINT_TAG B7599A9571E5FAFFF88FB563BF1AB567787CC8C29E953D6D667050D571866C5F
+// LINT_TAG 521FD957C48D9596CE9F69D3D45A8019629E447F0F8B37025CE2903C0C8C4662
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -398,7 +398,7 @@ public class InspectionService {
         IpSetup ipSetup = inspectionDAO.getIpSetup( userInfo.getBusinessUnit() );
         response.setIpSetup( ipSetup );
         
-        IPInspectRecord ipRec = inspectionDAO.getIPInspect( req.getIpRecordPk(), businessUnits );
+        IPInspectRecord ipRec = inspectionDAO.getIPInspect( req.getIpRecordPk(), userInfo.getRestrictCustomer(), businessUnits );
         if ( ipRec == null ) {
             logger.error( "Could not load IP Record data. ip_record_pk = " + req.getIpRecordPk() );
             response.setMessage( "Could not load IP Record data." );
@@ -3521,7 +3521,7 @@ public class InspectionService {
         ipRec.setBusinessUnit( userInfo.getBusinessUnit() );
         List<String> businessUnits = businessUnitService.getBusinessUnitList( req.getIpRec().getBusinessUnit() );
         
-        List<IPInspectRecord> ipListData = inspectionDAO.getIPInspectList( businessUnits, ipRec.getWorkOrder(), ipRec.getOperationCode(), ipRec.getStepOrder(), ipRec.getStepOrderSub(), ipRec.getPartNumber() );
+        List<IPInspectRecord> ipListData = inspectionDAO.getIPInspectList( businessUnits, ipRec.getWorkOrder(), ipRec.getOperationCode(), ipRec.getStepOrder(), ipRec.getStepOrderSub(), ipRec.getPartNumber(), userInfo.getRestrictCustomer() );
         List<Long> ipsnList = new ArrayList<>();
         for ( IPInspectRecord ipListData1 : ipListData ) {
             ipsnList.add( ipListData1.getIpsn() );

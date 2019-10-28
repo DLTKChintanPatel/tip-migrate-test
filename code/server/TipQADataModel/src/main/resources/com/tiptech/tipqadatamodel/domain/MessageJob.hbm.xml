@@ -10,10 +10,10 @@
             <column name="NID" length="50" not-null="true"/>
         </property>
         <property name="topic" type="string">
-            <column length="20" name="TOPIC" not-null="true"/>
+            <column length="50" name="TOPIC" not-null="true"/>
         </property>
         <property name="message" type="string">
-            <column length="100" name="MSG" not-null="true"/>
+            <column length="1000" name="MSG" not-null="true"/>
         </property>
         <property name="createdAt" type="timestamp">
             <column name="CREATED" not-null="true"/>

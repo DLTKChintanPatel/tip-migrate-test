@@ -1,4 +1,4 @@
-// LINT_TAG 1E2AC487E3DFCEC8839931B0D33EC8D0C02367DC6407BEAC0A66FD25EFC8C593
+// LINT_TAG B2AA0046555F13965C3C7C35141D633389C704894E9C6D8D2343226A338C869F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -179,8 +179,8 @@ public class NotificationService {
                             //override the getPasswordAuthentication method
                             protected PasswordAuthentication getPasswordAuthentication() {
                                 return new PasswordAuthentication(smtpUserName, smtpPassword);
-                                    }
-                            };
+                            }
+                        };
                         Session session = Session.getInstance(props, auth);
                         sendEmail(session, smtpUserName, smtpUserName, email, "TIPQA Alert", request.getMessageText(), dateUtils.getCurrentDBDate());
                         response.setSuccess(true);

@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caToAm" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="ebdeedcf-6b12-48e9-a9eb-d7286f5a0f1b">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="sqlString" class="java.lang.String"/>
+	<field name="caNumber" class="java.lang.String"/>
+	<field name="amsn" class="java.lang.Long"/>
+	<field name="auditStatus" class="java.lang.String"/>
+	<field name="scheduleDate" class="java.util.Date"/>
+	<field name="assignTo" class="java.lang.String"/>
+	<group name="byCannumber">
+		<groupExpression><![CDATA[$F{caNumber}]]></groupExpression>
+		<groupHeader>
+			<band height="63">
+				<textField isBlankWhenNull="true">
+					<reportElement mode="Opaque" x="100" y="10" width="76" height="20" backcolor="#A1A1A1" uuid="c759a31e-80a4-4f09-9a88-7bc62a4e4a18"/>
+					<textElement verticalAlignment="Middle"/>
+					<textFieldExpression><![CDATA[$F{caNumber}]]></textFieldExpression>
+				</textField>
+				<staticText>
+					<reportElement mode="Opaque" x="0" y="10" width="100" height="20" backcolor="#A1A1A1" uuid="7a2f13f1-1d12-4758-9bdd-7c9558172601"/>
+					<textElement verticalAlignment="Middle"/>
+					<text><![CDATA[CA Number]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="0" y="40" width="100" height="16" backcolor="#FFFFFF" uuid="5f8c5d37-0209-46a5-82c2-ad9cf1c26d6a"/>
+					<textElement textAlignment="Center"/>
+					<text><![CDATA[Sequence Number]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="273" y="40" width="98" height="16" backcolor="#FFFFFF" uuid="9b547387-d45f-4977-96f5-cb6af91d81f8"/>
+					<textElement textAlignment="Center"/>
+					<text><![CDATA[Schedule Date]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="138" y="40" width="67" height="16" backcolor="#FFFFFF" uuid="20265286-cb53-4747-86f3-a3ba7e53944e"/>
+					<textElement textAlignment="Center"/>
+					<text><![CDATA[Audit Status]]></text>
+				</staticText>
+				<staticText>
+					<reportElement mode="Opaque" x="437" y="40" width="67" height="20" backcolor="#FFFFFF" uuid="bac45811-d4fe-4ae9-bcb7-a8a0c3527500"/>
+					<textElement textAlignment="Center"/>
+					<text><![CDATA[Assign To]]></text>
+				</staticText>
+				<line>
+					<reportElement x="0" y="57" width="504" height="1" uuid="22660b98-7dc5-465e-98c7-ca7909491b8d"/>
+				</line>
+			</band>
+		</groupHeader>
+	</group>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="44" splitType="Stretch">
+			<line>
+				<reportElement x="19" y="31" width="522" height="1" uuid="0343ccf4-029d-4675-8a77-113655637302"/>
+			</line>
+			<staticText>
+				<reportElement mode="Opaque" x="61" y="0" width="399" height="20" backcolor="#A1A1A1" uuid="7521045a-dda5-492c-9d5b-c68611898fec"/>
+				<textElement textAlignment="Center"/>
+				<text><![CDATA[CA TO AM Relation]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="21" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement x="0" y="0" width="112" height="20" uuid="19a6015c-5b4b-4545-938e-b8b86e4ec09c"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{amsn}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="129" y="0" width="100" height="20" uuid="0f08fbbf-2b61-4316-b8bb-5238f19517c5"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{auditStatus}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="259" y="0" width="126" height="20" uuid="dc96af58-701d-4f9c-8426-c6680ea8c0eb"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{scheduleDate}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="416" y="0" width="100" height="20" uuid="d4ad68be-9cd3-43fb-8231-4a4d2f648ff1"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{assignTo}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="54" splitType="Stretch">
+			<textField>
+				<reportElement x="460" y="16" width="57" height="17" uuid="79789763-a2b9-4e8d-a1c4-ed210abb513a"/>
+				<textElement textAlignment="Right" verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="517" y="16" width="48" height="17" uuid="f0560af0-cf72-4de3-bfdd-9f5f9bbc0b92"/>
+				<textElement textAlignment="Left" verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM dd, yyyy HH:mm">
+				<reportElement x="10" y="23" width="130" height="13" uuid="3ec348e7-4952-4e5b-8f85-7f049d8b72ae">
+					<property name="com.jaspersoft.studio.unit.y" value="px"/>
+				</reportElement>
+				<textElement verticalAlignment="Bottom"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="194">
+			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
+			<rectangle>
+				<reportElement x="10" y="44" width="540" height="137" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="10" y="44" width="68" height="15" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Query]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="10" y="60" width="540" height="122" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{sqlString}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

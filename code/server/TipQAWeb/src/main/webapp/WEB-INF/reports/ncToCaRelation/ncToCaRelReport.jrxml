@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToCaRelReport" pageWidth="595" pageHeight="842" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="986df25b-e37a-409b-8b7a-156832c78897">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="title" class="java.lang.String"/>
+	<field name="query" class="java.lang.String"/>
+	<field name="showQuery" class="java.lang.Boolean"/>
+	<field name="ncToCaRelationList" class="java.util.ArrayList"/>
+	<title>
+		<band height="63" splitType="Stretch">
+			<line>
+				<reportElement x="0" y="54" width="555" height="1" uuid="4c290ccf-4af3-46f5-b79c-f2259820ebcb"/>
+				<graphicElement>
+					<pen lineWidth="2.0"/>
+				</graphicElement>
+			</line>
+			<rectangle>
+				<reportElement x="46" y="21" width="462" height="20" backcolor="#CCCCCC" uuid="d5180f34-a1fd-4c0c-917f-421b0ac75815"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="46" y="21" width="462" height="20" uuid="a3611b91-dfb5-45b3-9bc5-9588d5d0db81"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NC to CA Relation]]></text>
+			</staticText>
+		</band>
+	</title>
+	<detail>
+		<band height="220" splitType="Stretch">
+			<rectangle>
+				<reportElement positionType="Float" x="0" y="77" width="554" height="142" uuid="cfb71fb8-e67d-4396-a35e-d9b2a634ff4e">
+					<printWhenExpression><![CDATA[new Boolean($F{showQuery} == true)]]></printWhenExpression>
+				</reportElement>
+			</rectangle>
+			<staticText>
+				<reportElement positionType="Float" x="0" y="77" width="80" height="20" uuid="7d30fdc6-678c-4a0e-a853-0a2f898cc1ea">
+					<printWhenExpression><![CDATA[new Boolean($F{showQuery} == true)]]></printWhenExpression>
+				</reportElement>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Query]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="0" y="97" width="554" height="122" uuid="23f834b4-8485-4417-b328-b2d9bc2dc21a">
+					<printWhenExpression><![CDATA[new Boolean($F{showQuery} == true)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{query}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="0" width="555" height="67" uuid="d8c47473-ed29-4a11-88f8-b07e5adde699"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncToCaRelationList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncToCaRelReportsubreport.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="51" splitType="Stretch">
+			<textField pattern="h.mm.ss a">
+				<reportElement x="92" y="17" width="100" height="20" uuid="b30e31c9-02bb-4a3f-8d5f-417ecf859fec"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<line>
+				<reportElement x="1" y="12" width="555" height="1" uuid="5df54f70-ca42-44aa-8ca0-145d243a93bb"/>
+				<graphicElement>
+					<pen lineWidth="2.0"/>
+				</graphicElement>
+			</line>
+			<textField>
+				<reportElement x="436" y="17" width="80" height="20" uuid="691cb848-dc85-487e-9c0b-96d6a1f17d49"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="516" y="17" width="40" height="20" uuid="17dc9298-4411-4e5e-baa4-d71d8279527b"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM dd, yyyy">
+				<reportElement x="12" y="17" width="100" height="20" uuid="48dad640-19c1-439d-bbfa-846dd99c9f6b"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

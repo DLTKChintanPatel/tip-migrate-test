@@ -1,4 +1,4 @@
-// LINT_TAG 23FECF70C897FE9EDB9291E850BAEA0E614D75EAA59295FF46A4A4F59EBC29D9
+// LINT_TAG 6D80CF8C7E26DA20236FF4DA8D5FA43C3640A90D3E2F34AF325A0D5F494BBD11
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,11 +128,11 @@ public final class StringHelper {
     public static String getConcatenatedString(String string1, String string2) {
         StringBuilder resultString = new StringBuilder(25);
         if(string1 != null) {
-            resultString.append(string1);
+            resultString.append(string1.trim());
             resultString.append(" ");
         }
         if(string2 != null) {
-            resultString.append(string2);
+            resultString.append(string2.trim());
         }
         return (resultString.toString().trim());
     }

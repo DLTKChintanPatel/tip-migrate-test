@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToCaRelReportsubreport2jrxml" pageWidth="595" pageHeight="842" columnWidth="595" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="738847c6-f1b2-4fdb-a49d-06b197634338">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="caNumber" class="java.lang.String"/>
+	<field name="caStatus" class="java.lang.String"/>
+	<field name="caDateCreate" class="java.util.Date"/>
+	<field name="caSummary" class="java.lang.String"/>
+	<field name="caAssignedTo" class="java.lang.String"/>
+	<field name="qualityNC" class="java.math.BigDecimal"/>
+	<detail>
+		<band height="28">
+			<textField pattern="M/d/yy" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="308" y="10" width="80" height="15" uuid="42336157-1937-495e-8472-f968ec5994ae"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caAssignedTo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="392" y="10" width="150" height="15" uuid="c14cf6ad-7830-4c02-9449-396ab0f5fd81"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caSummary}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="90" y="10" width="70" height="15" uuid="989bb0ab-af0c-4cac-8344-288f2d867299"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caStatus}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="5" y="10" width="80" height="15" uuid="15972590-8dca-4f34-9b74-91dfdcd7f108"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="164" y="10" width="86" height="15" uuid="dbf08c7d-558a-4780-ad36-0b1baf13f818"/>
+				<textElement textAlignment="Center"/>
+				<textFieldExpression><![CDATA[$F{qualityNC}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="256" y="10" width="47" height="15" uuid="8edbae7b-e42e-407e-be1a-5ea56bffdd04"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caDateCreate}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

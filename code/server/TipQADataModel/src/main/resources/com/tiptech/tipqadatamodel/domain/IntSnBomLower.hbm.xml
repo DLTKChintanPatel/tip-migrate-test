@@ -40,7 +40,7 @@
       </column>
     </property>
     <property name="llPartRev" type="string">
-      <column length="6" name="LL_PART_REV"/>
+      <column length="10" name="LL_PART_REV"/>
     </property>
     <property name="llQuantity" type="big_decimal">
       <column name="LL_QUANTITY" precision="14" scale="4">

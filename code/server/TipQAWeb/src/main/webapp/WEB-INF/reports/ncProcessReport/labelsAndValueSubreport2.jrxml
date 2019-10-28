@@ -18,7 +18,7 @@
 				<textFieldExpression><![CDATA[$F{fieldLabel}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true">
-				<reportElement positionType="Float" stretchType="ContainerBottom" x="90" y="0" width="210" height="15" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c"/>
+				<reportElement positionType="Float" x="90" y="0" width="210" height="15" isPrintInFirstWholeBand="true" isPrintWhenDetailOverflows="true" uuid="15e7355f-cdda-4e0d-8cd2-c64af1e0ed0c"/>
 				<textElement>
 					<font size="8"/>
 					<paragraph lineSpacing="Single" lineSpacingSize="0.0"/>

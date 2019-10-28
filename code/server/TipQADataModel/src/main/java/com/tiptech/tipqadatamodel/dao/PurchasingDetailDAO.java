@@ -1,4 +1,4 @@
-// LINT_TAG 454FEC9857655F74B556E873973A0DC18737F8BFE38450863CD2A1EC398323B3
+// LINT_TAG B3EB97F74F29FD75A0FB2DFA874F69E64230617619074854AB35279DD9E29A05
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -904,13 +904,13 @@ public class PurchasingDetailDAO extends BaseDAO {
     
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(List<String> businessUnits,  
-            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request) { 
+            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer) { 
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, reqCritApproval, request);
+        return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, reqCritApproval, request, customer);
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(Session session, List<String> businessUnits,  
-            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request) { 
+            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer) { 
 
         List<InspectionPlanDTO> response = new ArrayList<>();
 
@@ -987,6 +987,10 @@ public class PurchasingDetailDAO extends BaseDAO {
                 sql.append(" AND (RIC.CUSTOMER_NUMBER = :customer OR RIC.CUSTOMER_NUMBER IS NULL) \n");
             }
             
+            if (StringUtils.isNotEmpty(customer)) {
+                sql.append(" AND (RIC.CUSTOMER_NUMBER = :restrictCustomer \n");
+            }
+            
             if (StringUtils.isNotEmpty(request.getFirstarticle())) {
                 sql.append(" AND RIC.FIRSTARTICLE = 'T' \n");
             }
@@ -1053,6 +1057,9 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
             if (StringUtils.isNotEmpty(request.getCustomer())) {
                 query.setParameter("customer", request.getCustomer());
+            }
+            if (StringUtils.isNotEmpty(customer)) {
+                query.setParameter("restrictCustomer", customer);
             }
 
             List<Object[]> qryResponse = query.list();

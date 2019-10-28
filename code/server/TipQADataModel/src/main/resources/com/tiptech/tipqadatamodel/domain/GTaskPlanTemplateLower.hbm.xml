@@ -9,8 +9,8 @@ and open the template in the editor.
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateLower" optimistic-lock="version" table="G_TASK_PLAN_TEMPLATE_LOWER">
     <composite-id>
-        <key-property name="templateLLSN" column="TEMPLATE_LLSN" type="long"/>
-        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+        <key-property name="templateLLSN" column="TEMPLATE_LLSN" type="long" />
+        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
     </composite-id>
     <property name="taskCode" type="string">
       <column length="10" name="TASK_CODE"/>
@@ -19,7 +19,7 @@ and open the template in the editor.
       <column length="50" name="TASK_DESC"/>
     </property>
     <property name="templateULSN" type="long">
-      <column length="50" name="TEMPLATE_ULSN"/>
+      <column name="TEMPLATE_ULSN" precision="10" scale="0" not-null="true"/>
     </property>
     <property name="taskPlanMTSN" type="java.lang.Long">
       <column name="TASK_PLAN_MTSN" precision="10" scale="0">

@@ -54,7 +54,7 @@ Contributor(s):
             </key-property>
         </composite-id>
         <property name="qOrder" type="java.lang.Short">
-            <column name="Q_ORDER" not-null="true" precision="2" scale="0"/>
+            <column name="Q_ORDER" not-null="true" precision="3" scale="0"/>
         </property>
         <property name="displayKey" type="string">
             <column length="50" name="DISPLAY_KEY"/>

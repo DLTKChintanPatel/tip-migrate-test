@@ -34,7 +34,7 @@
             <column name="DEFAULT_FOR_NEW_ALLOC" not-null="true" length="1"/>
         </property>
         <property name="active" type="string">
-            <column name="R_STATUS" not-null="true" length="1"/>
+            <column name="R_STATUS" length="1"/>
         </property>
         <property name="hostTransactionTypeId" type="string">
             <column name="HOST_TRANSACTION_TYPE_ID" length="40"/>

@@ -59,7 +59,7 @@
             <column name="SN_TRANS_HIST_SNSN" precision="10" scale="0" not-null="true" />
         </property>
         <property name="serialNum" type="string">
-            <column name="SERIAL_NUM" precision="10" scale="0"/>
+            <column length="40" name="SERIAL_NUM"/>
         </property>
     </class>
 </hibernate-mapping>
