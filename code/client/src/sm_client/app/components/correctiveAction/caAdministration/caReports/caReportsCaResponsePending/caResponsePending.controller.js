@@ -56,11 +56,6 @@ class caResponsePendingController extends caReportsController {
         }
     }
 
-    // prepPramasForReport() {
-    //     let params = {};
-    //     params.
-    // }
-
     triggerReport() {
         this.domain.downloadReportScope = this;
         angular.element('#downloadCommentsModel').modal('show');
@@ -68,6 +63,19 @@ class caResponsePendingController extends caReportsController {
 
     downloadReport() {
         let params = this.prepParamsForReport();
+
+        if (!params.caType || params.caType.length == 0) {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
+            angular.element("#warningMessCaPareto").modal("show");
+            return;
+        }
+
+        if (!params.caStatus || params.caStatus.length == 0) {
+            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_STATUS;
+            angular.element("#warningMessCaPareto").modal("show");
+            return;
+        }
+
         this.dataService.printCaResponsePending(params).then( result => {
             var contentDispositionHeader = result.headers('Content-Disposition');
             var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
@@ -169,12 +177,6 @@ class caResponsePendingController extends caReportsController {
         let status = [];
         for (let i = 0; i < this.record.caStatus.length; i++) {
             status.push(this.record.caStatus[i].value);
-        }
-
-        if (!this.record.caType || this.record.caType.length == 0) {
-            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
-            angular.element("#warningMessCaPareto").modal("show");
-            return;
         }
         let params = {};
         params.dateCreatedFrom = this.record.dateCreatedFrom;
