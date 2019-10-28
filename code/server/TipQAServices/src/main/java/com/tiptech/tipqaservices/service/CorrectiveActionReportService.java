@@ -1,4 +1,4 @@
-// LINT_TAG AEDF901EB2E57C86FF169A78C980F4FA909305170C7DE04CFF25C784AA07DA04
+// LINT_TAG 77858404CF10D332CA8EA843403A89FB5F498A48703B0338B89325A6A0628241
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import com.tiptech.tipqadatamodel.dto.CaProcessReportDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
+import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
@@ -1242,19 +1243,24 @@ public class CorrectiveActionReportService {
     }
 
     public ReportResponseDTO fillCaResponsePendingReport(String compiledReportFilePath, CAResponsePendingRequestDTO request) throws Exception {
-        ArrayList<Correct> caResponsePendingReport = new ArrayList<>();
+        ArrayList<CaResponsePendingResponseDTO> caResponsePendingReport = new ArrayList<>();
         caResponsePendingReport.addAll(correctiveActionDAO.getCaResponsePending(request));
-        JRBeanCollectionDataSource caDailyNctivityDataSource = new JRBeanCollectionDataSource(caResponsePendingReport);
+        JRBeanCollectionDataSource caResponsePendingDataSource = new JRBeanCollectionDataSource(caResponsePendingReport);
 
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA Response Pending");
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
+        String dateRange = simpleDateFormat.format(request.getDateCreatedFrom()) +" TO "+ simpleDateFormat.format(request.getDateCreatedTo());
+        parameters.put("dateRange", dateRange);
+        parameters.put("caResponsePendingDataSource", caResponsePendingDataSource);
+        parameters.put("reportHeader", "Ca "+ ( request.isReportOptionResponse() ? "" : "Overdue " )+ "Response Pending");
         if(request.isShowSqlQuery()) {
             String sqlString = correctiveActionDAO.getCaResponsePendingSql(request);
             parameters.put("sqlString", sqlString);
         }
 
         long start = System.currentTimeMillis();
-        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caDailyNctivityDataSource);
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, new JREmptyDataSource());
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()) {

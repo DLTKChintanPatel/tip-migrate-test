@@ -1,4 +1,4 @@
-// LINT_TAG D9BCE013FFD623E705999FF1163358AD1FA8F0EAC95A338ED67A5E4EAF97DB46
+// LINT_TAG C6C242763B5E6DE4C1FFFE3ADB0A607CF7405801B2D2422CC5B69C91C24EC4B9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -53,6 +53,7 @@ import com.tiptech.tipqadatamodel.dto.CaParetoDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
+import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
@@ -69,6 +70,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -3568,7 +3570,7 @@ public class CorrectiveActionDAO extends BaseDAO {
         return queryList(Correct.class, conditions);
     }
 
-    public List<Correct> getCaResponsePending(CAResponsePendingRequestDTO req) throws Exception {
+    public List<CaResponsePendingResponseDTO> getCaResponsePending(CAResponsePendingRequestDTO req) throws Exception {
         Correct correct = req.getCorrect();
 
         Session session = sessionFactory.getCurrentSession();
@@ -3632,8 +3634,33 @@ public class CorrectiveActionDAO extends BaseDAO {
         }
         query.setParameterList("caTypes", req.getCaType());
         query.setParameterList("caStatus", req.getCaStatus());
-        List<Correct> response = (List<Correct>) query.list();
-        return  response;
+        List<Object[]> queryResult =  query.list();
+        //return  response;
+        HashMap<String, List<Correct> > reponseMap = new HashMap<>();
+        SimpleDateFormat dateFormatter = new SimpleDateFormat("MM/dd/yyyy");
+        for(Object[] correctResult : queryResult) {
+            Correct newCorrect = new Correct();
+            newCorrect.setCanumber((String) correctResult[1]);
+            newCorrect.setCaType((String) correctResult[24]);
+            newCorrect.setCaSummary((String)correctResult[7]);
+            newCorrect.setCaWhoResp((String) correctResult[5]);
+            newCorrect.setCaDateReq(correctResult[20] == null ? null : new Date(dateFormatter.format( (Date) correctResult[20] )));
+            newCorrect.setCaExtension(correctResult[45] == null ? null : new Date(dateFormatter.format( (Date) correctResult[45] )));
+            reponseMap.computeIfAbsent(newCorrect.getCaType(), k -> new ArrayList<>()).add(newCorrect);
+        }
+        List<CaResponsePendingResponseDTO> responseDtoList = new ArrayList<>();
+        for(String caType : reponseMap.keySet()) {
+            CaResponsePendingResponseDTO responseDTO = new CaResponsePendingResponseDTO();
+            responseDTO.setCaType(caType);
+            responseDTO.setCorrectList(reponseMap.get(caType));
+            responseDtoList.add(responseDTO);
+        }
+        if(responseDtoList.isEmpty()) {
+            CaResponsePendingResponseDTO responseDTO = new CaResponsePendingResponseDTO();
+            responseDTO.setCaType("");
+            responseDtoList.add(responseDTO);
+        }
+        return responseDtoList;
     }
 
     public String getCaResponsePendingSql(CAResponsePendingRequestDTO req) {
