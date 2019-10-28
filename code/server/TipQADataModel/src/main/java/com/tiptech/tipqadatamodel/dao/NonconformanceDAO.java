@@ -1,4 +1,4 @@
-// LINT_TAG 1C22CD979468F9657AE031FE914EADD4966282E1BA99B2B2D5B7C0844C4FCB46
+// LINT_TAG B8E02D24658D9482BBDBD71FC9F75D413CB857BC9FB1F0FD667C3457D55D804C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5203,8 +5203,8 @@ public class NonconformanceDAO extends BaseDAO {
     public String getNcHistoryReportSql(NcHistoryReportRequestDTO req, String loginId, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT NONCONFORM.NCNUMBER, NONCONFORM.NC_STATUS, NONCONFORM.NC_PN,\n" +
-                    "	NONCONFORM.NC_SUMMARY, NONCONFORM.CA_QTY_NC, NONCONFORM.NC_DATE_CREAT,\n" +
+        sql.append("SELECT NONCONFORM.NCNUMBER, NONCONFORM.NC_STATUS, \n" +
+                    "	NONCONFORM.NC_SUMMARY, NONCONFORM.NC_QTY_NC, NONCONFORM.NC_DATE_CREAT,\n" +
                     "	NONCONFORM.DUE_DATE, ");
         if ("partNumber".equals(req.getGroupBy())) {
             sql.append("NONCONFORM.NC_PN, ");
@@ -5223,7 +5223,7 @@ public class NonconformanceDAO extends BaseDAO {
         } 
         sql.append("G_VENDOR.V_NAME \n" +
                     "	FROM \n" +
-                    "	 NONCONFORM LEFT JOIN G_VENDOR ON  (NONCONFORM.CA_SUPPLIER=G_VENDOR.V_NUMBER) \n");
+                    "	 NONCONFORM LEFT JOIN G_VENDOR ON  (NONCONFORM.NC_SUPPLIER=G_VENDOR.V_NUMBER) \n");
         sql.append(" AND (G_VENDOR.BUSINESS_UNIT IN (:businessUnits)) WHERE 1=1");
         
         if(req.getDateCreatedFrom() != null) {
@@ -5281,13 +5281,13 @@ public class NonconformanceDAO extends BaseDAO {
             sql.append(" AND  (NONCONFORM.WORK_CENTER = :workCenter) ");
         }
 	if(!StringHelper.isNullorEmpty(req.getNcProject())) {
-            sql.append(" AND  ((NONCONFORM.CA_PROJECT = :ncProject) ");
+            sql.append(" AND  (NONCONFORM.NC_PROJECT = :ncProject) ");
         }
 	if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
-            sql.append(" AND  ((NONCONFORM.WORK_ORDER = :workOrder) ");
+            sql.append(" AND  (NONCONFORM.WORK_ORDER = :workOrder) ");
         }
 	if(!StringHelper.isNullorEmpty(req.getNcRecNum())) {
-            sql.append(" AND  ((NONCONFORM.NC_REC_NUM = :ncRecNum) ");
+            sql.append(" AND  (NONCONFORM.NC_REC_NUM = :ncRecNum) ");
         }
         sql.append(" AND  (NONCONFORM.BUSINESS_UNIT = :businessUnit) ");
         sql.append(" AND  (NONCONFORM.NC_TYPE in(:ncTypes)) ");
@@ -5321,7 +5321,7 @@ public class NonconformanceDAO extends BaseDAO {
         String sql = getNcHistoryReportSql(req, loginId, businessUnit);
 
         Session session = sessionFactory.getCurrentSession();
-        NativeQuery query = session.createNativeQuery(sql.toString() );
+        NativeQuery query = session.createNativeQuery(sql );
         
         if(req.getDateCreatedFrom() != null) {
             query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());
@@ -5386,8 +5386,8 @@ public class NonconformanceDAO extends BaseDAO {
         }
         query.setParameterList("businessUnits", businessUnits);
         query.setParameter("businessUnit", req.getBusinessUnit());
-        query.setParameterList("caTypes", req.getNcTypes());
-        query.setParameterList("caStatus", req.getNcStatus());
+        query.setParameterList("ncTypes", req.getNcTypes());
+        query.setParameterList("ncStatus", req.getNcStatus());
         
         List<NcHistoryReportPrintDTO> response = new ArrayList<>();
         List<Object[]> queryResult =  query.list();
@@ -5396,7 +5396,6 @@ public class NonconformanceDAO extends BaseDAO {
             int index = 0;
             dto.setNcnumber((String)item[index++]);
             dto.setNcStatus((String)item[index++]);
-            dto.setNcPn((String)item[index++]);
             dto.setNcSummary((String)item[index++]);
             dto.setNcQtyNc((BigDecimal)item[index++]);
             dto.setDateCreated((Date)item[index++]);
