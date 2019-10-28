@@ -1,4 +1,4 @@
-// LINT_TAG 1C16C36E7AAD74A3757D516DE9E6A77480AC3A2AE3DE01CDC807D8D2BBFA9A35
+// LINT_TAG 398BFDA26166361CCEA2F504E2AD0961C011DF4B5A699997AE92CD978D6EE579
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
+import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
@@ -44,6 +45,7 @@ import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
+import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
@@ -70,6 +72,7 @@ import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -183,6 +186,12 @@ public class NonconformanceReportService {
     @Autowired
     private GVendorDAO gVendorDAO;
     
+    @Autowired
+    AttachmentsService attachmentsService;
+    
+    @Autowired
+    private AttachmentsDAO attachmentsDAO;
+    
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         if ("listOfAllNc".equals(request.getReportOption())) {
@@ -192,54 +201,65 @@ public class NonconformanceReportService {
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
             String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
             File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
-            if(("allNcInCq".equals(request.getReportOption()) || "selectedNc".equals(request.getReportOption()))) {
-                String strDate = getCurrentLocalDateTimeStamp();
-                String zipFileName = "NonconformanceProcessReports";
-                String folderName = zipFileName+ "_" +strDate;
-                String actualfolderPath = reportTempFolder+File.separator + folderName;
-                File file = new File(actualfolderPath);
-                if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-                    List<Long> ncSnList = request.getNcsnList();
-                    for(Long ncsn : ncSnList) {
-                        NcReportRequestDTO req = new NcReportRequestDTO();
-                        PropertyHelper.copyProperties(request, req);
-                        req.setNcsn(ncsn);
-                        ReportResponseDTO responsePdf = this.fillJasperReportFromUI(compiledReportFilePath, req);
-                        String insideFolderName = responsePdf.getFilename().replace(".pdf","");
-                        File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
-                        if(insideFolder.mkdir()) {
-                            OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
-                                    +File.separator + responsePdf.getFilename());
-                            pdfOutStream.write(responsePdf.getAttachment());
-                            pdfOutStream.close();
-                        } else {
-                            //TODO
-                            throw new IOException("No write permission");
+            String strDate = getCurrentLocalDateTimeStamp();
+            String zipFileName = "NonconformanceProcessReports";
+            String folderName = zipFileName+ "_" +strDate;
+            String actualfolderPath = reportTempFolder+File.separator + folderName;
+            File file = new File(actualfolderPath);
+            if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
+                List<Long> ncSnList = request.getNcsnList();
+                for(Long ncsn : ncSnList) {
+                    List <Long> attachmentList = new ArrayList<>();
+                    NcReportRequestDTO req = new NcReportRequestDTO();
+                    PropertyHelper.copyProperties(request, req);
+                    req.setNcsn(ncsn);
+                    ReportResponseDTO responsePdf = this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
+                    String insideFolderName = responsePdf.getFilename().replace(".pdf","");
+                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                    if(insideFolder.mkdir()) {
+                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                +File.separator + responsePdf.getFilename());
+                        pdfOutStream.write(responsePdf.getAttachment());
+                        pdfOutStream.close();
+                        if (request.isPrintRelatedAttachments()) {
+                            for (Long attachmentGroup : attachmentList) {
+                                AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+                                attachmentRequest.setAttachmentGrp(attachmentGroup);
+                                attachmentRequest.setBusinessUnit(request.getBusinessUnit());
+                                attachmentRequest.setrStatus("A");
+                                attachmentRequest.setModuleType("NC");
+                                List <AttachmentResponseDTO> attachmentResponseList = getAttachmentListForNcReport(attachmentRequest);
+                                for (AttachmentResponseDTO attachmentResponse : attachmentResponseList) {
+                                    OutputStream attachmentOutputStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                        +File.separator + attachmentResponse.getFilename());
+                                    attachmentOutputStream.write(attachmentResponse.getAttachment());
+                                    attachmentOutputStream.close();
+                                }
+                            }
                         }
+
+                    } else {
+                        //TODO
+                        throw new IOException("No write permission");
                     }
-                    ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
-                    reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
-                    reportZip.close();
-                    File zipFile = new File(actualfolderPath+".zip");
-                    byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
-                    response.setAttachment(zipByteArr);
-                    response.setFilename(zipFileName+".zip");
-                    if (file.exists()) {
-                        FileUtils.forceDelete(file);
-                    }
-                    if (zipFile.exists()) {
-                        FileUtils.forceDelete(zipFile);
-                    }
-                } else {
-                    //TODO
-                    throw new IOException("No write permission");
+                }
+                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
+                reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                reportZip.close();
+                File zipFile = new File(actualfolderPath+".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(zipFileName+".zip");
+                if (file.exists()) {
+                    FileUtils.forceDelete(file);
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
                 }
             } else {
-                NcReportRequestDTO req = new NcReportRequestDTO();
-                PropertyHelper.copyProperties(request, req);
-                req.setNcsn(request.getNcsnList().get(0));
-                response = this.fillJasperReportFromUI(compiledReportFilePath, req);  
-            }
+                //TODO
+                throw new IOException("No write permission");
+            }  
         }
         return response;
     }
@@ -274,10 +294,13 @@ public class NonconformanceReportService {
         return memoHtml.replaceAll("&quot;", "&quot#&").replaceAll("font-family\\s*:.*?;","").replaceAll("&quot#&", "&quot;");
     }
     
-    public ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, NcReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+    public ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, NcReportRequestDTO request, List<Long> attachmentList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         GItemMaster itemMaster = itemDAO.getItemMaster(ncRecord.getNcPn(), buList);
+        if(!isNull(ncRecord.getAttachGrpAppr())  && (ncRecord.getAttachGrpAppr() > 0)){
+            attachmentList.add(ncRecord.getAttachGrpAppr());
+        }
         if(itemMaster != null) {
             ncRecord.setNcPnDesc(itemMaster.getPartDesc());
         }
@@ -352,7 +375,7 @@ public class NonconformanceReportService {
         
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
-        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()));
+        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList);
         if(ncPredispData.isEmpty()) {
             ncProcessReport.setShowCreatePre("F");
         }
@@ -360,7 +383,7 @@ public class NonconformanceReportService {
         
         //NC Disposition data
         ArrayList<NcDispositionReportDTO> ncDispositionData = new ArrayList<>();
-        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()));
+        fillDispositionDataFromUI(ncDispositionData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getShowBlankWd()), "T".equals(ncProcessReport.getSuppressSubassy()), attachmentList);
         JRBeanCollectionDataSource ncDispositionDataSource = null;
         if(("F".equals(ncProcessReport.getShowDisposition()) && "F".equals(ncProcessReport.getShowBlankWd())) || ncDispositionData.isEmpty()) {
             ncProcessReport.setShowDisposition("F");
@@ -373,7 +396,7 @@ public class NonconformanceReportService {
         
         //NC Cause/Corrective action data
         ArrayList<NcCauseCaPrintDTO> ncCauseCa = new ArrayList<>();
-        fillNcCauseCaFromUI(ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()));
+        fillNcCauseCaFromUI(ncCauseCa, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWca()), attachmentList);
         if(("F".equals(ncProcessReport.getShowCauseCa()) && "F".equals(ncProcessReport.getShowBlankWca())) || ncCauseCa.isEmpty()) {
             ncProcessReport.setShowCauseCa("F");
         } else {
@@ -399,7 +422,7 @@ public class NonconformanceReportService {
         
         //NC Closure Data        
         ArrayList<NcClosureReportDTO> ncClosureData = new ArrayList<>();
-        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()));
+        fillNcClosureDataFromUI(ncClosureData, ncRecord, selectedLetters, "T".equals(ncProcessReport.getShowBlankWcl()), attachmentList);
         if(("F".equals(ncProcessReport.getShowClosure()) && "F".equals(ncProcessReport.getShowBlankWcl())) || approvalRows.isEmpty()) {
             ncProcessReport.setShowClosure("F");
         } else {
@@ -816,7 +839,7 @@ public class NonconformanceReportService {
         return "";
     }
     
-    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy, List <Long> attachmentList) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
         for(Ncline ncLine : nclines){
@@ -912,15 +935,17 @@ public class NonconformanceReportService {
             // attachments
             if(!isNull(ncLine.getAttachmentGrpInvestigation()) && (ncLine.getAttachmentGrpInvestigation() > 0)){
                 letter.setAttachmentNames1(reportService.getAttachmentFileNameList(ncLine.getAttachmentGrpInvestigation(), ncRecord.getBusinessUnit(), "A","NC"));
+                attachmentList.add(ncLine.getAttachmentGrpInvestigation());
             }
             if(!isNull(ncLine.getAttachmentGrp()) && (ncLine.getAttachmentGrp() > 0)){
                 letter.setAttachmentNames2(reportService.getAttachmentFileNameList(ncLine.getAttachmentGrp(), ncRecord.getBusinessUnit(), "A","NC"));
+                attachmentList.add(ncLine.getAttachmentGrp());
             }
             createPreDispData.add(letter);
         }
     }
     
-     private void fillNcCauseCaFromUI(ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillNcCauseCaFromUI(ArrayList<NcCauseCaPrintDTO> createPreDispData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List <Long> attachmentList) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineC> nclinesCaCo = nonconformanceDAO.getNclinesCaCo(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          for (NclineC ncLineC : nclinesCaCo) {
@@ -944,9 +969,11 @@ public class NonconformanceReportService {
              // attachments
              if (!isNull(ncLineC.getAttachGrpCause()) && (ncLineC.getAttachGrpCause() > 0)) {
                  letter.setAttachmentNames1(reportService.getAttachmentFileNameList(ncLineC.getAttachGrpCause(), ncLineC.getBusinessUnit(), "A", "NC"));
+                 attachmentList.add(ncLineC.getAttachGrpCause());
              }
              if (!isNull(ncLineC.getAttachGrpCa()) && (ncLineC.getAttachGrpCa() > 0)) {
                  letter.setAttachmentNames2(reportService.getAttachmentFileNameList(ncLineC.getAttachGrpCa(), ncLineC.getBusinessUnit(), "A", "NC"));
+                 attachmentList.add(ncLineC.getAttachGrpCause());
              }
              createPreDispData.add(letter);
          }
@@ -964,7 +991,7 @@ public class NonconformanceReportService {
        }
      }
      
-     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+     private void fillDispositionDataFromUI(ArrayList<NcDispositionReportDTO> dispositionData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean printIfNoData, boolean suppressAssy, List<Long> attachmentList) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
          List<NclineD> nclinesD = nonconformanceDAO.getNclinesD(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
          for(NclineD ncLineD : nclinesD){
@@ -1004,6 +1031,7 @@ public class NonconformanceReportService {
                 for(String attachment : attachmentNames) {
                     attachments += attachment + "\n";
                 }
+                attachmentList.add(ncLineD.getAttachmentGrpInvestigation());
             }
             letter.setInvestigationAttachment(isNullorEmpty(attachments) ? null : attachments);
             attachments = "";
@@ -1012,6 +1040,7 @@ public class NonconformanceReportService {
                 for(String attachment : attachmentNames) {
                     attachments += attachment + "\n";
                 }
+                attachmentList.add(ncLineD.getAttachmentGrp());
             }
             letter.setAttachment(isNullorEmpty(attachments) ? null : attachments);
             if(printSubAssy) {
@@ -1070,7 +1099,7 @@ public class NonconformanceReportService {
         }
     }
     
-    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillNcClosureDataFromUI(ArrayList<NcClosureReportDTO> closureData, Nonconform ncRecord, List<String> selectedLetters, boolean printIfNoData, List<Long> attachmentList) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<NclineCls> nclinesCls = nonconformanceDAO.getNclinesCls(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
          for(NclineCls nclineCls : nclinesCls){
             if(selectedLetters != null && !selectedLetters.contains(nclineCls.getNcLetter())) {
@@ -1096,6 +1125,7 @@ public class NonconformanceReportService {
                     closureAttachments += attachment + "  ";
                 }
                 letter.setAttachment(isNullorEmpty(closureAttachments) ? null: closureAttachments);
+                attachmentList.add(nclineCls.getAttachmentGrp());
             }
             List<NcSerialMaster> ncSerialMasterList  = nonconformanceDAO.getNcSerialCreateFromNcSerialDisp(ncRecord.getNcsn(), nclineCls.getNcLetter(), nclineCls.getBusinessUnit(), true, nclineCls.getLineNumber());
             //Create list for traceable items
@@ -1112,6 +1142,28 @@ public class NonconformanceReportService {
             closureData.add(letter);
         }
     
+    }
+    
+    private void fillTaskPlanDataFromUI(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord, List<Long> attachmentList) throws SQLException {  //NOPMD
+        List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(ncRecord.getBusinessUnit(), ncRecord.getNcsn(), null, null);
+        for(NcTaskPlan ncTaskPlan : ncTaskPlansFromDb){
+            NcTaskPlanReportDTO row = new NcTaskPlanReportDTO();
+            BeanUtils.copyProperties(ncTaskPlan, row);
+            row.setTaskPlanText(memoService.getMemoText(new MemoRequestDTO("NC", "A",isNull(ncTaskPlan.getTaskPlanMtsn())? 0 : ncTaskPlan.getTaskPlanMtsn()), ncRecord.getBusinessUnit()).getText());
+            row.setResultsText(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncTaskPlan.getResultMtsn())? 0 : ncTaskPlan.getResultMtsn()), ncRecord.getBusinessUnit()).getText());
+            // attachments
+            if(!isNull(ncTaskPlan.getAttachGrpResult()) && (ncTaskPlan.getAttachGrpResult() > 0)){
+                row.setResultsAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpResult(), ncTaskPlan.getBusinessUnit(), "A","NC"));
+                attachmentList.add(ncTaskPlan.getAttachGrpResult());
+            }
+            if(!isNull(ncTaskPlan.getAttachGrpTaskPlan()) && (ncTaskPlan.getAttachGrpTaskPlan() > 0)){
+                row.setInstructionAttachmentsNames(reportService.getAttachmentFileNameList(ncTaskPlan.getAttachGrpTaskPlan(), ncTaskPlan.getBusinessUnit(), "A","NC"));
+                attachmentList.add(ncTaskPlan.getAttachGrpTaskPlan());
+            }
+            //row.setInstructionAttachmentsNames(attachments);
+            //row.setResultsAttachmentsNames(attachments);
+            response.add(row);
+        }
     }
     
     private void fillTaskPlanData(ArrayList<NcTaskPlanReportDTO> response, Nonconform ncRecord) throws SQLException {  //NOPMD
@@ -1992,6 +2044,30 @@ public class NonconformanceReportService {
     
     private String getCurrentLocalDateTimeStamp() {
         return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
+    }
+    
+     public List<AttachmentResponseDTO> getAttachmentListForNcReport(AttachmentRequestDTO aRequest) throws SQLException {
+        List <AttachmentResponseDTO> responseList = new ArrayList<>();
+        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
+            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(aRequest);
+            
+            if (responses != null && responses.size() > 0) {
+                for (AttachmentResponseDTO response : responses) {
+                    AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                
+                    tempRequest.setAtSn(response.getAtSn());
+                    tempRequest.setAtRev(response.getAtRev());
+                    tempRequest.setAttachmentGrp(response.getAttachmentGrp());
+                    tempRequest.setBusinessUnit(response.getBusinessUnit());
+
+                    tempRequest.setModuleType(aRequest.getModuleType());
+                    tempRequest.setrStatus(aRequest.getrStatus());
+                    responseList.add(attachmentsDAO.getAttachment(tempRequest));
+                }
+                
+            } 
+        }        
+        return responseList;
     }
 
 }
