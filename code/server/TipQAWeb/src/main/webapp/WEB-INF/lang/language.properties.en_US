@@ -9360,3 +9360,5 @@ EXCEL_FILE = Excel File
 Export_Report = Export Report
 FINDING_CUSTOMER_NOT_PERMITTED = Finding Customer not permitted
 ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS = Access not permitted with Customer Restricted access
+PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING = Please Enter a record status and Nonconformance number before continuing
+INCLUDE_LINE_ITEM_DETAIL_AND_NC_DESCRIPTION = Include Line Item Detail and NC Description

@@ -1,4 +1,4 @@
-// LINT_TAG E6396B0197BFF45AC4A1416021C94C4ED57232BB7F644382B9C92D340D8B96BA
+// LINT_TAG 4ED59B660C0965C465B1E54F00A3DA6222897A3F5411A7E7052AD78DDA2378A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1551,7 +1551,13 @@ public class NonconformanceReportService {
     public ReportResponseDTO generateNcListingReport(NcListingReportRequestDTO request) throws JRException {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
-        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncListing" + File.separator + "ncListingReport.jasper";
+        String compiledReportFilePath = "";
+        if(!request.isWithLineAndDesc()){
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncListing" + File.separator + "ncListingReport.jasper";
+        }
+        else{
+            compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncListing" + File.separator + "ncListingReportWithLineItem.jasper";
+        }
         response = this.fillncListingReport(compiledReportFilePath, request);
         return response;
     }
@@ -1568,7 +1574,7 @@ public class NonconformanceReportService {
         String dateTo = df.format(request.getDateCreatedFrom());
         String dateFrom = df.format(request.getDateCreatedTo());
         String dateRange = dateFrom + " TO " + dateTo;
-        parameters.put("reportHeader", "CA History");
+        parameters.put("reportHeader", "NC Listing");
         parameters.put("groupBy", request.getGroupBy());
         parameters.put("dateRange", dateRange);
         parameters.put("groupByName", groupMap.get("columnHeader2"));
@@ -1581,9 +1587,9 @@ public class NonconformanceReportService {
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         ReportResponseDTO response = new ReportResponseDTO();
         if(request.isIsReportTypePDF()) {
-            reportService.exportToPdf(jasperPrint, response, "CA History.pdf");
+            reportService.exportToPdf(jasperPrint, response, "Nc Listing.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "CA History.xls");
+            reportService.exportToExcel(jasperPrint, response, "Nc Listing.xls");
         }
         return response;
     }
@@ -1600,7 +1606,7 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", "Description");
                 break;
             case "supplier":
-                map.put("joinNc", "nc.NC_SUPPLIER");
+                map.put("joinNc", "NONCONFORM.NC_SUPPLIER");
                 map.put("groupTable", "G_VENDOR");
                 map.put("joinGroup", "V_NUMBER");
                 map.put("groupDesc", "V_NAME");
@@ -1608,7 +1614,7 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", "Description");
                 break;
             case "ncType":
-                map.put("joinNc", "nc.NC_TYPE");
+                map.put("joinNc", "NONCONFORM.NC_TYPE");
                 map.put("groupTable", "NC_TYPE");
                 map.put("joinGroup", "TYPE_CODE");
                 map.put("groupDesc", "TYPE_DESC");
@@ -1616,7 +1622,7 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", "Description");
                 break;
             case "factoryCode":
-                map.put("joinNc", "nc.NC_FACTORY_CODE");
+                map.put("joinNc", "NONCONFORM.NC_FACTORY_CODE");
                 map.put("groupTable", "G_FACTORY_CODE");
                 map.put("joinGroup", "FACTORY_CODE");
                 map.put("groupDesc", "FACTORY_DESC");
@@ -1624,7 +1630,7 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", "Description");
                 break;
             case "project":
-                map.put("joinNc", "nc.NC_PROJECT");
+                map.put("joinNc", "NONCONFORM.NC_PROJECT");
                 map.put("groupTable", "G_CONTRACT");
                 map.put("joinGroup", "PROJECT");
                 map.put("groupDesc", "PROJECT_DESC");
@@ -1632,7 +1638,7 @@ public class NonconformanceReportService {
                 map.put("columnHeader3", null);
                 break;
             case "locationCode":
-                map.put("joinNc", "nc.NC_LOCATION");
+                map.put("joinNc", "NONCONFORM.NC_LOCATION");
                 map.put("groupTable", "G_LOCATION_CODES");
                 map.put("joinGroup", "LOCATE_CODE");
                 map.put("groupDesc", "LOCATE_CODE_DESC");

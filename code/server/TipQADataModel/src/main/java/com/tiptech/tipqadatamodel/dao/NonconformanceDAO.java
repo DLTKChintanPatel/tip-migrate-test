@@ -1,4 +1,4 @@
-// LINT_TAG 6603BD24A1CAB7B30EA6F21E280E3993CA672FC66B8C79766A705A8953E394C1
+// LINT_TAG 511AC34AB07A6B6EFAA6E7B7914C73CD54A4868AAB62F0B299C6CC262B5874C2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4669,6 +4669,10 @@ public class NonconformanceDAO extends BaseDAO {
             ncListingQuery.setParameter("ncContract", request.getNcContract());
         }
         
+        if(!StringHelper.isNullorEmpty(request.getNcProject())){
+            ncListingQuery.setParameter("ncProject", request.getNcProject());
+        }
+        
         if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
             ncListingQuery.setParameter("customerNumber", request.getCustomerNumber());
         }
@@ -4694,7 +4698,7 @@ public class NonconformanceDAO extends BaseDAO {
         }
         
         if(!StringHelper.isNullorEmpty(request.getWorkCenter())){
-            ncListingQuery.setParameter("ncWorkcenter", request.getWorkCenter());
+            ncListingQuery.setParameter("ncWorkCenter", request.getWorkCenter());
         }
         
         ncListingQuery.setParameter("loginId", loginId);
@@ -4705,21 +4709,40 @@ public class NonconformanceDAO extends BaseDAO {
         
         List<NcListingReportPrintDTO> response = new ArrayList<>();
         List<Object[]> queryResult = ncListingQuery.list();
+        String currentGroup = "";
         for(Object[] result : queryResult){
             NcListingReportPrintDTO newEntry = new NcListingReportPrintDTO();
             newEntry.setGrouByField((String) result[0]);
+            if(StringHelper.isNullorEmpty(currentGroup)){
+                currentGroup = (String) result[0];
+                newEntry.setNewGroup(Boolean.TRUE);
+            }
+            else{
+                if(currentGroup.equals((String) result[0])){
+                    newEntry.setNewGroup(Boolean.TRUE);
+                }
+                else{
+                    currentGroup = (String) result[0];
+                    newEntry.setNewGroup(Boolean.FALSE);
+                }
+            }
             newEntry.setGroupByDesc((String) result[1]);
             newEntry.setNcPn((String) result[2]);
             newEntry.setNcStatus((String) result[3]);
             newEntry.setNcNumber((String) result[4]);
             newEntry.setBusinessUnit((String) result[5]);
             newEntry.setNcSummary((String) result[6]);
-            newEntry.setNcQty((String) result[7]);
+            newEntry.setNcQty((BigDecimal) result[7]);
             newEntry.setNcPo((String) result[8]);
             newEntry.setWorkOrder((String) result[9]);
             newEntry.setNcWhoResp((String) result[10]);
             newEntry.setNcDueDate((Date) result[11]);
-            newEntry.setNcNCSN((String) result[12]);
+            newEntry.setNcNCSN((BigDecimal) result[12]);
+            if(request.isWithLineAndDesc()){
+                newEntry.setNcLetter((String) result[13]);
+                newEntry.setNcDefectQty((BigDecimal) result[14]);
+                newEntry.setNcDefectCode((String) result[15]);
+            }
             response.add(newEntry);
         }
         
@@ -4729,24 +4752,35 @@ public class NonconformanceDAO extends BaseDAO {
     public String getNcListingReportSql(NcListingReportRequestDTO request, String loginId, String businessUnit, Map<String,String> groupMap){
         StringBuilder query = new StringBuilder(1024);
         
-        query.append("SELECT "+ groupMap.get("joinNc") + "," + groupMap.get("groupTable") + "." + groupMap.get("groupDesc") + ",\n" +
+        query.append("SELECT "+ groupMap.get("joinNc") + " as Group_By_Field," + groupMap.get("groupTable") + "." + groupMap.get("groupDesc") + " as GroupByDesc,\n" +
                     "	NONCONFORM.NC_PN, NONCONFORM.NC_STATUS,\n" +
                     "	NONCONFORM.NCNUMBER, NONCONFORM.BUSINESS_UNIT,\n" +
                     "	NONCONFORM.NC_SUMMARY, NONCONFORM.NC_QTY_NC,\n" +
                     "	NONCONFORM.NC_PO, NONCONFORM.WORK_ORDER,\n" +
-                    "	NONCONFORM.NC_WHO_RESP, NONCONFORM.DUE_DATE, NONCONFORM.NCSN  \n" +
-                    "	FROM \n" +
+                    "	NONCONFORM.NC_WHO_RESP, NONCONFORM.DUE_DATE, NONCONFORM.NCSN\n");
+        
+        if(request.isWithLineAndDesc()){
+            query.append(", NCLINE.NC_LETTER, NCLINE.DEFECT_QTY, NCLINE.DEFECT_CODE \n");
+        }
+        
+        query.append("	FROM \n" +
                     "	 NONCONFORM LEFT JOIN " + groupMap.get("groupTable") + " ON  \n" +
                     "	(" + groupMap.get("joinNc") + "=" + groupMap.get("groupTable") + "." + groupMap.get("groupDesc") + ")\n" +
-                    "	 AND (" + groupMap.get("groupTable") + ".BUSINESS_UNIT IN :businessUnits) WHERE 1=1 AND");
+                    "	 AND (" + groupMap.get("groupTable") + ".BUSINESS_UNIT IN (:businessUnits) ) ");
+        
+        if(request.isWithLineAndDesc()){
+            query.append("LEFT JOIN NCLINE ON (NONCONFORM.NCSN=NCLINE.NCSN)");
+        }
+        
+        query.append("WHERE 1=1 AND ");
         
         if(request.getDateCreatedFrom() != null){
             query.append("((NONCONFORM.NC_DATE_CREAT >= :creationDateFrom) AND ");
             if(request.getDateCreatedTo() != null){
-                query.append("((NONCONFORM.NC_DATE_CREAT >= :creationDateTo)) ");
+                query.append("(NONCONFORM.NC_DATE_CREAT <= :creationDateTo)) ");
             }
             else{
-                query.append("((NONCONFORM.NC_DATE_CREAT <= :creationDateFrom)) ");
+                query.append("(NONCONFORM.NC_DATE_CREAT <= :creationDateFrom)) ");
             }
         }
         
@@ -4794,12 +4828,12 @@ public class NonconformanceDAO extends BaseDAO {
             query.append("AND NONCONFORM.NC_PROJECT = :ncProject ");
         }
         else{
-            query.append("AND NONCONFORM.NC_PROJECT is null");
+            query.append("AND NONCONFORM.NC_PROJECT is null ");
         }
         
         query.append("AND ( SUBSTRING(NONCONFORM.nc_project,1,25)  not in (select  \n" 
                     +"	SUBSTRING(PROJECT,1,25)  from G_PROJECT_ID_REL WHERE  (LOGINID = :loginId)\n" 
-                    +"	 AND (BUSINESS_UNIT = :businessUnit)))");
+                    +"	 AND (BUSINESS_UNIT = :businessUnit))) ");
         
         if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
             query.append("AND NONCONFORM.CUSTOMER_NUMBER = :customerNumber ");
@@ -4815,28 +4849,28 @@ public class NonconformanceDAO extends BaseDAO {
         
         if(!StringHelper.isNullorEmpty(request.getNcReceivernumber())){
             query.append("AND ((NONCONFORM.NC_REC_NUM = :ncReceiverNumber) OR ");
-            query.append("( :ReceiverNbr in (Select RECEIVER_NUM from NC_MULTIPLE_RECEIVERS where\n" 
+            query.append("( :ncReceiverNumber in (Select RECEIVER_NUM from NC_MULTIPLE_RECEIVERS where\n" 
                         +"	NCSN = NONCONFORM.NCSN and BUSINESS_UNIT =\n" 
-                        +"	NONCONFORM.BUSINESS_UNIT))");
+                        +"	NONCONFORM.BUSINESS_UNIT))) ");
         }
         
         if(!StringHelper.isNullorEmpty(request.getWorkOrder())){
-            query.append("AND ((NONCONFORM.NC_WORK_ORDER = :ncWorkOrder) OR ");
+            query.append("AND ((NONCONFORM.WORK_ORDER = :ncWorkOrder) OR ");
             query.append(":ncWorkOrder in (Select WORK_ORDER from NC_MULTIPLE_WORK_ORDERS where\n"
                         +"	NCSN = NONCONFORM.NCSN and BUSINESS_UNIT =\n" 
-                        +"	NONCONFORM.BUSINESS_UNIT))");
+                        +"	NONCONFORM.BUSINESS_UNIT)) ");
         }
         
         if(!StringHelper.isNullorEmpty(request.getWorkCenter())){
             query.append("AND NONCONFORM.WORK_CENTER = :ncWorkCenter ");
         }
         
-        query.append("AND (NONCONFORM.NC_TYPE in :ncTypes");
-        query.append("AND (NONCONFORM.NC_STATUS in :ncStatuses");
+        query.append("AND NONCONFORM.NC_TYPE in (:ncTypes) ");
+        query.append("AND NONCONFORM.NC_STATUS in (:ncStatuses) ");
         
         query.append("ORDER BY " + groupMap.get(("joinNc")));
         if(request.getGroupBy().equals("supplier")){
-            query.append("NONCONFORM.NCNUMBER NONCONFORM.DUE_DATE");
+            query.append(",NONCONFORM.NCNUMBER,NONCONFORM.DUE_DATE \n");
         }
         
         return query.toString();

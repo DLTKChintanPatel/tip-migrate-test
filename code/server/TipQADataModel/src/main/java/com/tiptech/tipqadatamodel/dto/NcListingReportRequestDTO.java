@@ -1,4 +1,4 @@
-// LINT_TAG 843E23A8F466995CBD95417C5B3FCD5731E6669AEC3601CB8D0D11CA5938F2D
+// LINT_TAG E37F3489FAA8C89956FE9434CAE96197327F366381A3249577DC307367C7E251
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,10 +6,6 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
-import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
 import java.util.List;
 
@@ -38,11 +34,7 @@ public class NcListingReportRequestDTO {
     private String workOrder;
     private String workCenter;
     private String groupBy;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)     
-    private Date dateCreatedFrom;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date dateCreatedFrom; 
     private Date dateCreatedTo;
     private List<String> ncStatus;
     private List<String> ncTypes;

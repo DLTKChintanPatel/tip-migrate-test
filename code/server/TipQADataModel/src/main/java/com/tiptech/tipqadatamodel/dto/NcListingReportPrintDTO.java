@@ -1,4 +1,4 @@
-// LINT_TAG FBEA1A0A019C5F4CC313A21A594DD75FCF59722CA4C7F0FF5080499F4FEA7D09
+// LINT_TAG 3679ACDEE910AD2012D007A7EFF8B2855EDE872064F239C04CCB2749E464E9A2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import java.math.BigDecimal;
 import java.util.Date;
 
 /**
@@ -13,6 +14,7 @@ import java.util.Date;
  * @author rahman
  */
 public class NcListingReportPrintDTO extends BaseDTO {
+    private Boolean newGroup;
     private String grouByField;
     private String groupByDesc;
     private String ncPn;
@@ -20,12 +22,23 @@ public class NcListingReportPrintDTO extends BaseDTO {
     private String ncNumber;
     private String businessUnit;
     private String ncSummary;
-    private String ncQty;
+    private BigDecimal ncQty;
     private String ncPo;
     private String workOrder;
     private String ncWhoResp;
     private Date ncDueDate;
-    private String ncNCSN;
+    private BigDecimal ncNCSN;
+    private String ncLetter;
+    private BigDecimal ncDefectQty;
+    private String ncDefectCode;
+
+    public Boolean getNewGroup() {
+        return newGroup;
+    }
+
+    public void setNewGroup(Boolean newGroup) {
+        this.newGroup = newGroup;
+    }
 
     public String getGrouByField() {
         return grouByField;
@@ -83,11 +96,11 @@ public class NcListingReportPrintDTO extends BaseDTO {
         this.ncSummary = ncSummary;
     }
 
-    public String getNcQty() {
+    public BigDecimal getNcQty() {
         return ncQty;
     }
 
-    public void setNcQty(String ncQty) {
+    public void setNcQty(BigDecimal ncQty) {
         this.ncQty = ncQty;
     }
 
@@ -123,11 +136,35 @@ public class NcListingReportPrintDTO extends BaseDTO {
         this.ncDueDate = ncDueDate;
     }
 
-    public String getNcNCSN() {
+    public BigDecimal getNcNCSN() {
         return ncNCSN;
     }
 
-    public void setNcNCSN(String ncNCSN) {
+    public void setNcNCSN(BigDecimal ncNCSN) {
         this.ncNCSN = ncNCSN;
+    }
+
+    public String getNcLetter() {
+        return ncLetter;
+    }
+
+    public void setNcLetter(String ncLetter) {
+        this.ncLetter = ncLetter;
+    }
+
+    public BigDecimal getNcDefectQty() {
+        return ncDefectQty;
+    }
+
+    public void setNcDefectQty(BigDecimal ncDefectQty) {
+        this.ncDefectQty = ncDefectQty;
+    }
+
+    public String getNcDefectCode() {
+        return ncDefectCode;
+    }
+
+    public void setNcDefectCode(String ncDefectCode) {
+        this.ncDefectCode = ncDefectCode;
     }
 }
