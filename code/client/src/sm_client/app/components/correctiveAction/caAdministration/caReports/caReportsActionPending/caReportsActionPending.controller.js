@@ -1,4 +1,4 @@
-// LINT_TAG FCE0E70E5F126C27DF9EF396BBE743C91DDE33B183BA70EFB3E70EF4C35D3138
+// LINT_TAG 432895B99436DAB29ABCFE367DF4829A2D56200B0CED3C4D18B58F19A7B450A6
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -62,11 +62,12 @@ class caReportsActionPendingController extends caReportsController {
     }
 
     triggerReport() {
+        this.domain.downloadReportScope = this;
         let dateDifference = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(dateDifference);
         if (dateDifference >= 0) {
             this.updateMRUs();
-            this.downloadReport();
+            angular.element('#downloadCommentsModel').modal('show');
         } else {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
@@ -74,12 +75,22 @@ class caReportsActionPendingController extends caReportsController {
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        if (form) {
-            form.submit();
-            document.body.removeChild( form );
+        var params = this.prepParamsForReport();
+        if (params) {
+            this.dataService.printCaReportsActionPending(params).then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                this.domain.downloadReportScope = undefined;
+                angular.element('#downloadCommentsModel').modal('hide');
+            });
         }
-        return;
     }
 
     constructDownloadForm () {
@@ -182,9 +193,9 @@ class caReportsActionPendingController extends caReportsController {
             return;
         }
         let params = {
-            "caType":             types,
-            "dateCreatedFrom":    this.record.dateCreatedFrom,
-            "dateCreatedTo":      this.record.dateCreatedTo,
+            "caTypes":            types,
+            "dateCreatedFrom":    this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
+            "dateCreatedTo":      this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
             //dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             //dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
             "caNumber":           this.record.caNumber != undefined ? this.record.caNumber : "",
@@ -208,6 +219,7 @@ class caReportsActionPendingController extends caReportsController {
             "showSqlQuery":       this.record.showSqlQuery,
             "includeInactive":    this.record.includeInactive,
             "businessUnit":       this.userData.businessUnit,
+            "isReportTypePDF":    this.domain.reportType.value == "EXCEL" ? false : true
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
@@ -251,6 +263,7 @@ class caReportsActionPendingController extends caReportsController {
         this.record.reportOption = "A";
         this.record.includeInactive = "F";
         this.record.showSqlQuery = "F";
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
         this.record.caStatus = [
             { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' }
         ];
