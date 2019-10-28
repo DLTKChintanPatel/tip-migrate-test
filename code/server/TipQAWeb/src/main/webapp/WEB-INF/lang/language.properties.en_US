@@ -9362,3 +9362,4 @@ ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS = Access not permitted with
 PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING = Please Enter a record status and Nonconformance number before continuing
 INCLUDE_LINE_ITEM_DETAIL_AND_NC_DESCRIPTION = Include Line Item Detail and NC Description
 PLEASE_SELECT_ATLEAST_ONE_CA_STATUS = Please select at least one CA Status
+PLEASE_ENTER_A_RECORD_STATUS_OR_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING = Please Enter a record status or Nonconformance number before continuing
