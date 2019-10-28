@@ -232,7 +232,7 @@ public class CorrectiveActionReportService {
                     HashMap<String, byte[]> attatchmentsList = new HashMap<>();
                     JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, reportType, attatchmentsList);
                     ReportResponseDTO responseRelatedAttachments = new ReportResponseDTO();
-                    reportService.exportToPdf(jasperPrint, responseRelatedAttachments, "CA Process Report.pdf");
+                    reportService.exportToPdf(jasperPrint, responseRelatedAttachments, request.getCaNumber() +"_"+"CA Process Report.pdf");
                     String insideFolderName = responseRelatedAttachments.getFilename().replace(".pdf","");
                     File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
                     if(insideFolder.mkdir()) {
@@ -241,7 +241,9 @@ public class CorrectiveActionReportService {
                         pdfOutStream.write(responseRelatedAttachments.getAttachment());
                         pdfOutStream.close();
                         for( Map.Entry attach : attatchmentsList.entrySet()){
-                            OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + (String) attach.getKey());
+//                            OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + (String) attach.getKey());
+                            OutputStream attachOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                +File.separator + (String) attach.getKey());
                             attachOutStream.write((byte[]) attach.getValue());
                             attachOutStream.close();
                         }
@@ -249,6 +251,19 @@ public class CorrectiveActionReportService {
                         //TODO
                         throw new IOException("No write permission");
                     }
+                }
+                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
+                reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                reportZip.close();
+                File zipFile = new File(actualfolderPath+".zip");
+                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                response.setAttachment(zipByteArr);
+                response.setFilename(zipFileName+".zip");
+                if (file.exists()) {
+                    FileUtils.forceDelete(file);
+                }
+                if (zipFile.exists()) {
+                    FileUtils.forceDelete(zipFile);
                 }
             }            
         } else if(request.getReportOption().equals("listOfAllCa")) {
@@ -278,6 +293,7 @@ public class CorrectiveActionReportService {
 
     private JasperPrint fillJasperReport(String compiledReportFilePath, CaReportRequestDTO request, CaProcessReportFullDTO reportType, Map<String, byte[]> attatchmentsList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
         Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+        request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.properties";
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);

@@ -20,6 +20,15 @@ public class CaReportRequestDTO {
     private boolean includeNonSerials;
     private boolean onlySelectedLines;
     private String businessUnit;
+    private String caNumber;
+
+    public String getCaNumber() {
+        return caNumber;
+    }
+
+    public void setCaNumber(String caNumber) {
+        this.caNumber = caNumber;
+    }
 
     public void setCasn(long casn) {
         this.casn = casn;
