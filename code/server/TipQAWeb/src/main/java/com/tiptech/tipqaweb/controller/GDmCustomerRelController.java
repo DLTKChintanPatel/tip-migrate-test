@@ -1,4 +1,4 @@
-// LINT_TAG ED93E2BD805311FD51C1871299C0887B3CAAB28CDDAEDBC4D689400484869DDA
+// LINT_TAG 5F93AA833B0D9DA547B0142EFD89594DB54DE9AED128CCD44716535BE9D05DB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dto.GDmCustomerRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.service.GDmCustomerRelService;
+import com.tiptech.tipqaservices.service.UserInfo;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -38,6 +39,9 @@ public class GDmCustomerRelController {
 
     @Autowired
     private GDmCustomerRelDAO gDmCustomerRelDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
 
     @RequestMapping(value = "/dm/saveOrUpdateGDmCustomerRel", method = RequestMethod.PUT)
     public ResultDTO saveOrUpdateGDmCustomerRel(@RequestBody GDmCustomerRelRequestDTO request) throws Throwable {
@@ -77,7 +81,7 @@ public class GDmCustomerRelController {
         ResultDTO response = new ResultDTO();
         try {
             if (req != null) {
-                gDmCustomerRelList = gDmCustomerRelDAO.getGDmCustomerRelList(req.getDmDocumentPk());
+                gDmCustomerRelList = gDmCustomerRelDAO.getGDmCustomerRelList(req.getDmDocumentPk(), userInfo.getRestrictCustomer());
             }
 
         } catch (Exception e) {

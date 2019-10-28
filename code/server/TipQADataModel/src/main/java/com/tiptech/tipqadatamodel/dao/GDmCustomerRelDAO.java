@@ -1,4 +1,4 @@
-// LINT_TAG 481F7FB07DD25AC9FCA717080A28541CDBFD725F2369A5B51F840E57C4E9193F
+// LINT_TAG 68977AC2462580FFD2164277A3269C0CE6F346C1B312C3876FFEE3619830C3EC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GDmCustomerRel;
 import com.tiptech.tipqadatamodel.dto.GDmCustomerRelResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -96,19 +97,25 @@ public class GDmCustomerRelDAO {
         return isSuccess;
     }
 
-    public List<GDmCustomerRelResponseDTO> getGDmCustomerRelList(long dmDocumentPk) {
+    public List<GDmCustomerRelResponseDTO> getGDmCustomerRelList(long dmDocumentPk, String customer) {
 
         StringBuilder sql = new StringBuilder(2048); // need to do proper queris
         sql.append("SELECT R.*, GCS.CUSTOMER_NUMBER,GCS.CUSTOMER_NAME_2,GCS.SITE_ID,GCS.INSTITUTION,GCS.STATE,GCS.ADDRESS1,GCS.ADDRESS2,GCS.ADDRESS3,GCS.ADDRESS4\n"
                 + "FROM G_DM_CUSTOMER_REL R, G_CUSTOMER_SITES GCS\n"
                 + "WHERE (R.SITE_ID = GCS.SITE_ID)\n"
-                + "AND R.DM_DOCUMENT_PK = :DM_DOCUMENT_PK\n"
-                + "ORDER BY R.SITE_ID");
+                + "AND R.DM_DOCUMENT_PK = :DM_DOCUMENT_PK\n");
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND GCS.CUSTOMER_NUMBER = :customer\n");
+        }
+        sql.append("ORDER BY R.SITE_ID");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         List<GDmCustomerRelResponseDTO> result = new ArrayList<>();
         query.setParameter("DM_DOCUMENT_PK", dmDocumentPk);
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
         List<Object[]> resultList = query.list();
         for (Object[] element : resultList) {
             GDmCustomerRelResponseDTO record = new GDmCustomerRelResponseDTO(element);

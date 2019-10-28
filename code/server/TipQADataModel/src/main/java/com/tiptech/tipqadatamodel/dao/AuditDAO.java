@@ -1,4 +1,4 @@
-// LINT_TAG A7988EE7267C41A6B1D0D515D9DA3FFDE1C8E3A9CF6145F4B446605F416FDFD1
+// LINT_TAG E750783FC5D461FEDEECC6E0D7449237D8FBEDC893E32F51BF2F2BD4B0714D68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -637,7 +637,7 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AuditListResultDTO> getAuditList(List<String> suppliers, List<String> businessUnitList, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus) {
+    public List<AuditListResultDTO> getAuditList(List<String> suppliers, List<String> businessUnitList, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus, String customer) {
         
         List<AuditListResultDTO> response = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -690,6 +690,9 @@ public class AuditDAO extends BaseDAO{
         if ((suppliers != null) && !suppliers.isEmpty()){
             sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
         }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND AM_RECORD.CUSTOMER_NUMBER = :customer \n");
+        }
         sql.append("AND AUDIT_TYPE IN (:auditTypes)\n");
         
         if(!StringHelper.isNullorEmpty(rStatus)){
@@ -712,6 +715,9 @@ public class AuditDAO extends BaseDAO{
         
         if ((suppliers != null) && !suppliers.isEmpty()){
           query.setParameterList("supplier", suppliers);
+        }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
         }
         query.setParameter("buList", businessUnitList);
         if(auditTypes.isEmpty()){

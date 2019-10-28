@@ -1,4 +1,4 @@
-// LINT_TAG 4820095C6834469BCB1B271A029260981CF0AC0477B0044D8C3B0D3505CDD10F
+// LINT_TAG E18CB6B8C9E61D9A4BC5D36F005C79056F2443BB880378C1CA5D57B45BB37E08
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -737,6 +737,9 @@ public class TestInspectService {
     }
 
     public InternalCustSerialNumRelQueryResultListResponseDTO getInternalCustSerialNumRelQueryResult(InternalCustSerialNumRelQueryRequestDTO request) throws Exception {
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomer(userInfo.getRestrictCustomer());
+        }
         InternalCustSerialNumRelQueryResultListResponseDTO response = null;
         GBusinessUnit gBuObj = businessUnitDAO.getGBusinessUnit(request.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
@@ -995,6 +998,9 @@ public class TestInspectService {
         Date dateTo = request.getDateOfOperationTo();
         if(dateTo != null) {
             dateTo = dateUtils.addDay(DateUtils.truncate(dateTo), 1);
+        }
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomer(userInfo.getRestrictCustomer());
         }
         response = gSerialAssignDAO.getSerialNumberAssignmentsQueryResult(businessUnitList, request.getBusinessUnit(), request.getOperator(), request.getInternalSerialNumber(), request.getAssignRevision(), request.getPartNumber(), request.getEndUsePartModelNumber(), request.getWorkOrder(), request.getCustomerSerialNumber(), request.getSalesOrderNumber(), request.getDateOfOperationFrom(), dateTo, request.getAssetIdentifier(), request.getAssetNumber(), request.getProject(), request.getContract(), request.getContractLine(), request.getCustomer(), request.getLastOperation(), request.getLocationCode(), gBuObj.getActivateProjAccs(), userInfo.getLoginId(), request.getStepOrder(), request.getSubStepOrder(), request.getItemTypeE(), request.getItemTypeM(), request.getItemTypeP());
         if(response != null && response.getSerialNumberAssignmentList() != null) {

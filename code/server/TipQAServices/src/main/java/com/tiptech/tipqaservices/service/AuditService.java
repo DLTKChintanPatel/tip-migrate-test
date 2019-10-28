@@ -1,4 +1,4 @@
-// LINT_TAG 54BE15696D18BDD52FDC94B2CD9AF6EA6DD4C938B5EF7E8F1AF43ACBFC083FE
+// LINT_TAG 67CCEBF92F844789C653E6111555751715CA32AC8C8B1AE5361E1A620EB86FF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -706,7 +706,7 @@ public class AuditService {
         String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
         
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus());
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer());
         List<AuditListResultDTO> resultList = new ArrayList<>();
         
         for(AuditListResultDTO audit: tempList){
@@ -758,7 +758,7 @@ public class AuditService {
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, null);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, null, userInfo.getRestrictCustomer());
         List<AuditListResultDTO> resultList = new ArrayList<>();
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
@@ -2073,6 +2073,9 @@ public class AuditService {
 //        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
 //        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");//            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomer(userInfo.getRestrictCustomer());
+        }
         List<AmRecord> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
 //        List<AuditListResultDTO> resultList = new ArrayList<>();
 //        for(AuditListResultDTO audit: tempList){

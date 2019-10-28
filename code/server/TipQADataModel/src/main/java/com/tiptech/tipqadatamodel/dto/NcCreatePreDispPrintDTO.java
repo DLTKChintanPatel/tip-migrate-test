@@ -1,3 +1,4 @@
+// LINT_TAG 588F73AB134D85C2FB1B052FB9B89D6A8B122CDFD2B7F0086F245AEF6D4509A9
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.List;

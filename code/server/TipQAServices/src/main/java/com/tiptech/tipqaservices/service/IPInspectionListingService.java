@@ -1,4 +1,4 @@
-// LINT_TAG D7F120F0DC39BD6174709D21B73ACF9B7504230DD9BF978AD9FABA56E2C8E11
+// LINT_TAG 950E2A0C9EABF704A702983C03093FF82F610C9A2C75F5B3FF54800DEBF398A9
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -120,7 +120,7 @@ public class IPInspectionListingService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             busUnits.add( userInfo.getMasterBusinessUnit() );
         }
-        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, req.getWorkOrder(), req.getOperation(), req.getStepOrder(), req.getStepOrderSub(), "" );
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, req.getWorkOrder(), req.getOperation(), req.getStepOrder(), req.getStepOrderSub(), "", userInfo.getRestrictCustomer() );
         response.setRecords( ipList );
         
         return response;
@@ -133,7 +133,7 @@ public class IPInspectionListingService {
         if ( userInfo.getMasterBusinessUnit() != null ) {
             busUnits.add( userInfo.getMasterBusinessUnit() );
         }
-        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, "", "", null, null, req.getPartNumber() );
+        List<IPInspectRecord> ipList = inspectionDAO.getIPInspectList( busUnits, "", "", null, null, req.getPartNumber(), userInfo.getRestrictCustomer() );
         response.setRecords( ipList );
         
         return response;

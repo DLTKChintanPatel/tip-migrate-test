@@ -1,4 +1,4 @@
-// LINT_TAG D6CA418F8F21D9105973A185F525328503C21CB10F5C64738B0B6D09E140B2BE
+// LINT_TAG DCC29A23F4DFB66E633311528B45929D875E034F5D4CBA5A6DF7C7A17D4D565
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,6 +79,9 @@ public class PurchasingDetailService {
     
     @Autowired
     private ExportLicenseService exportLicenseSvc;
+    
+    @Autowired
+    private UserInfo userInfo;
     
     public List<PurchasingDetailListResponseDTO> getPurchasingDetailList(PurchasingDetailListRequestDTO request) throws Exception {
         List<PurchasingDetailListResponseDTO> purchasingDetailList;
@@ -342,7 +345,7 @@ public class PurchasingDetailService {
         RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
         
         inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForSpecificCriteria(businessUnits, 
-                riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), request));
+                riSetup.getIgnorePartRev(), riSetup.getReqCritApproval(), request, userInfo.getRestrictCustomer()));
         
         if (!StringHelper.isNullorEmpty(request.getCommodity())) { 
             inspectionPlans.addAll(purchasingDetailDao.getInspectionPlanForCommodityToCommonCriteria(businessUnits, 

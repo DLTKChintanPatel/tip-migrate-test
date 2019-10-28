@@ -1,4 +1,4 @@
-// LINT_TAG 6369A156C0D8F5A613E55F641EF8621DAF1F4CF1B1FB8680E8EDBF5D7E5FD444
+// LINT_TAG 4AB3924F5750E4B0E4B2E5AED2567659352A9D383FEB1163F80B086890E9319
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2105,7 +2105,7 @@ public class ComplaintHandlingService {
             specialHandling(qOptions);
         }
 
-        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, chTypesToView, qOptions);
+        List<ChListDTO> tempChRecords = complaintHandlingDAO.queryChList(buList, userInfo.getRestrictCustomer(), chTypesToView, qOptions);
         
         List<ExportItemDTO<ChListDTO>> expitems = new ArrayList<>();
         
@@ -3382,6 +3382,9 @@ public class ComplaintHandlingService {
         List<String> businessUnitList = new ArrayList<>(1);
         businessUnitList.add(request.getBusinessUnit());
         GetChVoidComplaintResponsetDTO response = new GetChVoidComplaintResponsetDTO();
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
         response.setComplaintList(complaintHandlingDAO.getChVoidComplaintList(request, businessUnitList));
         return response;
     }

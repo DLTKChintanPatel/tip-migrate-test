@@ -1,4 +1,4 @@
-// LINT_TAG 452F20263111F5B8F85982EFEFCAD4B1D05A2D802F08A8E220E8EF65D63AD097
+// LINT_TAG 13177EA6018092C95600D93DB595A5D055051D3AF1F39187445695BE5F93E448
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -911,7 +911,7 @@ public class NonconformanceListService {
         String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
         qOptions.getCriteria().add(cond);
 
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);        
+        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);        
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
         //Filtering with export license

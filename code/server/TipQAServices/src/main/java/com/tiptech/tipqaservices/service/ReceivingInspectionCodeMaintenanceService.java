@@ -1,4 +1,4 @@
-// LINT_TAG 9002F1D9B220D42BEF8003002EC6511DCAC64B4C2984B8471923D7B097B93EF8
+// LINT_TAG 10AE33252DCE04AF8B0BF44256AEE94DA158E17D607CE22400AF258F6243D33B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1634,7 +1634,7 @@ public class ReceivingInspectionCodeMaintenanceService {
     private List<ReceivingInspectionRecordReportDTO> fillRi(ReceivingInspectionRecordRequestDTO req)throws Exception {
         List<ReceivingInspectionRecordReportDTO> response =  new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        response = riRecordDAO.queryRiList(req, businessUnits);
+        response = riRecordDAO.queryRiList(req, businessUnits, userInfo.getRestrictCustomer());
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG 196A51EF6343865CE4F91C598B321669D6F6904BBE7EDDFC492848EFAF96FEE6
+// LINT_TAG 4F87482DB7DD18DAB5B51E8AB474209B756367ACB3E03F342691DAF0212B917B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDefectCodes;
@@ -1025,7 +1025,7 @@ public class InspectionDAO extends BaseDAO {
         return newRec;
     }
 
-    public IPInspectRecord getIPInspect ( Long pk, List busUnits ) {
+    public IPInspectRecord getIPInspect ( Long pk, String customer, List busUnits ) {
 
         if ( pk == null || busUnits == null ) {
             throw new IllegalArgumentException( "The input arguments cannot be null : PK: " + pk + ",Business Units: " + busUnits );
@@ -1039,12 +1039,18 @@ public class InspectionDAO extends BaseDAO {
         sb.append( " LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = IP_RECORD.PART_CRITICALITY_CODE \n" );
         sb.append( "                        AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :bus ) \n" );
         sb.append( " WHERE IP_RECORD.IP_RECORD_PK = :iprecpk \n" );
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sb.append( "   AND IP_RECORD.CUSTOMER_NUMBER = :customer \n");
+        }
 
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sb.toString() );
 
         query.setParameterList( "bus", busUnits );
         query.setParameter( "iprecpk", pk );
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
 
         List<Object[]> qList = query.list();
 
@@ -1055,7 +1061,7 @@ public class InspectionDAO extends BaseDAO {
         return newRec;
     }
 
-    public List<IPInspectRecord> getIPInspectList ( List<String> busUnits, String workOrder, String operation, Long stepOrder, Long stepOrderSub, String partNumber ) {
+    public List<IPInspectRecord> getIPInspectList ( List<String> busUnits, String workOrder, String operation, Long stepOrder, Long stepOrderSub, String partNumber, String customer ) {
         StringBuilder sb = new StringBuilder( 4096 );
         List<IPInspectRecord> records = new ArrayList<>();
 
@@ -1083,6 +1089,9 @@ public class InspectionDAO extends BaseDAO {
         if ( StringUtils.isNotBlank( partNumber ) ) {
             sb.append( "AND IP_RECORD.PART_NUMBER = :pn \n" );
         }
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sb.append( "AND IP_RECORD.CUSTOMER_NUMBER = :customer \n");
+        }
 
         logger.debug( "IP Inspect List Query is : " + sb.toString() );
         Session session = sessionFactory.getCurrentSession();
@@ -1104,6 +1113,9 @@ public class InspectionDAO extends BaseDAO {
         }
         if ( StringUtils.isNotBlank( partNumber ) ) {
             query.setParameter( "pn", partNumber );
+        }
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
         }
 
         List<Object[]> qList = query.list();

@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.6528925619834725"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="488"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<style name="table">
@@ -94,7 +94,7 @@
 			</staticText>
 			<staticText>
 				<reportElement x="1" y="150" width="238" height="14" uuid="86429bca-d3d2-42fe-bc3e-6ffbfe1d6147"/>
-				<text><![CDATA[Detail Task Planning Requiered for theis Line Item?]]></text>
+				<text><![CDATA[Detail Task Planning Requiered for this Line Item?]]></text>
 			</staticText>
 			<staticText>
 				<reportElement x="149" y="179" width="90" height="14" uuid="4287d13c-84af-4b76-882d-33771c6b1d34"/>
@@ -263,17 +263,4 @@
 			</textField>
 		</band>
 	</detail>
-	<pageFooter>
-		<band height="59">
-			<textField>
-				<reportElement x="0" y="41" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
-				<textElement textAlignment="Right"/>
-				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
-			</textField>
-			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="364" y="41" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
-				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
-			</textField>
-		</band>
-	</pageFooter>
 </jasperReport>

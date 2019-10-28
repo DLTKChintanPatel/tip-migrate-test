@@ -1,4 +1,4 @@
-// LINT_TAG 2CBABCD933DA04D44C2CC35E9E0AF75E848C4C3946BE15E38E75103FB0D16D01
+// LINT_TAG A78718FAC50A9F20E81D845BBCE28D5AA6EFDF80A1359210FB0CA32A3D7D25D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,6 +329,16 @@ public class NcTypeDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<NcTypeHist> ncTypeHistList = cr.list(); 
         
+        return ncTypeHistList;
+    }
+
+    public List<NcTypeHist> getNcTypeHistoryList(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeHist.class);
+
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<NcTypeHist> ncTypeHistList = cr.list();
+
         return ncTypeHistList;
     }
     

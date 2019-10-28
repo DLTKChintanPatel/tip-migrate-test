@@ -1,4 +1,4 @@
-// LINT_TAG 81F7601F01DD94B20A5ECDE298066C78862F3D0022549CF6C0C2E458C7440E2A
+// LINT_TAG 4B2CF9BE5689F5F30B2A811DFE38A5B72CE09B283C6310EC417A5F3E735E8475
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2100,7 +2100,7 @@ public class GageAndToolService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         GetTransactionInFromCustomerListResponseDTO response = new GetTransactionInFromCustomerListResponseDTO();
         response.setTransactionList(gtMasterDAO.getTransactionInFromCustomerList(request.getToolNumList(), request.getBusinessUnit(), businessUnitList, 
-                request.getGtype(), request.getStockRoom()));
+                request.getGtype(), request.getStockRoom(), userInfo.getRestrictCustomer()));
         return response;
     }
     

@@ -1,4 +1,4 @@
-// LINT_TAG CB403522BFA76733D21F77957500B7B4335E2393E8AE1E898F7E3BAF39884F68
+// LINT_TAG 6D9A910FE9F9FEEFBF631219209836E0E3D4C34ABDF32582EED3EB186F3D344A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,24 @@ public class CaAgingReportRequestDTO extends BaseRequestDTO{
     
     private String groupBy;
     private boolean showInactiveCaTypes;
+    private boolean showSqlQueryOnReport;
+    private String exportType;
+
+    public String getExportType() {
+        return exportType;
+    }
+
+    public void setExportType(String exportType) {
+        this.exportType = exportType;
+    }
+
+    public boolean isShowSqlQueryOnReport() {
+        return showSqlQueryOnReport;
+    }
+
+    public void setShowSqlQueryOnReport(boolean showSqlQueryOnReport) {
+        this.showSqlQueryOnReport = showSqlQueryOnReport;
+    }
 
     public List<String> getCaTypes() {
         return caTypes;
