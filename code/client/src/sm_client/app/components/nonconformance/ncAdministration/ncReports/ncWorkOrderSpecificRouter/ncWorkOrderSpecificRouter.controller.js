@@ -1,4 +1,4 @@
-// LINT_TAG EBCAC1451F4A2574996FC83CCCF750E1F8A7B6EB4C42702E3B7D35300EE3158F
+// LINT_TAG 98E17E682DF3D6425BE99CAF297F3F35140FA40C72CCAD9E41BB5E42A151A6FF
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -95,27 +95,19 @@ class ncWorkOrderSpecificRouterController extends ncReportsController {
         params.businessUnit = this.userData.businessUnit;
         params.workOrder = this.record.workOrder ? this.record.workOrder : "";
         params.showSqlQuery = this.record.showSqlQuery;
-        params.isReportTypePDF = this.reportType.value == "PDF" ? true : false;
+
+        params.isReportTypePDF = this.domain.reportType.value == "PDF" ? true : false;
         return params;
     }
 
     resetFields() {
         this.record.workOrder = null;
         this.record.showSqlQuery = false;
-        this.reportType = { 'value': 'PDF', 'text': '{{vm.vari[0].PDF_FILE}}' };
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
     }
 
     //Find Form Start
 
-    openProcessCodeFindForm() {
-        angular.element('#processCodeQuery').modal('show');
-        openProcessCodeFindForm(this);
-    }
-
-    processCodeFindFormGridClickOK(selectedRow) {
-        angular.element('#processCodeQuery').modal('hide');
-        this.record.processCode = selectedRow[0].processCode;
-    }
     openWorkOrderFindForm() {
         angular.element('#workOrderFind').modal('show');
         openWorkOrderFindForm(this);
