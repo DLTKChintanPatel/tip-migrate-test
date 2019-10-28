@@ -1,4 +1,4 @@
-// LINT_TAG 7C46C90C05A1BD49B9F8959A3BC4B1CEC2EAEF17FD18B36ACA4C92BA83E99953
+// LINT_TAG 87F6F1383D907327B53AD471DB287FFC7634338B653E2DAE4362E0B8420EF372
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -27,7 +27,7 @@ class ncReportsListingController extends ncReportsController {
         this.domain = ncreportsdomain;
         this.ncReportsListingService = ncReportsListingService;
         this.record = {};
-        this.setupReport();
+        this.setupReport('init');
         this.activate();
     }
 
@@ -35,14 +35,17 @@ class ncReportsListingController extends ncReportsController {
         this.ncTypes = [];
         this.getNcTypes().done(() => {
             this.ncTypes = this.domain.activeNcTypes;
+            this.record.ncType = angular.copy(this.ncTypes);
         });
     }
 
     includeInactiveChanged() {
         if (this.record.includeInactiveTypes) {
             this.ncTypes = this.domain.allNcTypes;
+            this.record.ncType = angular.copy(this.ncTypes);
         } else {
             this.ncTypes = this.domain.activeNcTypes;
+            this.record.ncType = angular.copy(this.ncTypes);
         }
     }
 
@@ -138,7 +141,7 @@ class ncReportsListingController extends ncReportsController {
 
     chooseDownloadReportType() {
         if (!(this.record.ncStatus && this.record.ncStatus.length > 0 && this.record.ncType && this.record.ncType.length > 0)) {
-            this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING);
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING);
             angular.element('#warningMess').modal('show');
             return;
         }
@@ -166,14 +169,18 @@ class ncReportsListingController extends ncReportsController {
         this.record.ncProgramcode = null;
         this.record.workOrder = null;
         this.record.workCenter = null;
-
+        this.record.includeInactive = false;
         this.record.ncStatus = null;
         this.record.groupBy = null;
         this.record.showBlank = null;
+        this.hasSetNcStatus = false;
+        this.record.showSqlQuery = false;
+        this.record.includeLineNumber = false;
         this.setupReport();
     }
 
-    setupReport() {
+    setupReport(flag) {
+        this.record = {};
         this.record.dateCreatedTo = new Date();
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
@@ -181,17 +188,21 @@ class ncReportsListingController extends ncReportsController {
         this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
         this.record.groupBy = "partNumber";
         this.record.showBlank = true;
-        this.record.ncStatus = [
-            { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
-            { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
-            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
-            { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
-            { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },
-            { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
-            { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
-        ];
+        // this.record.ncStatus = [
+        //     { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
+        //     { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+        //     { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
+        //     { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
+        //     { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },
+        //     { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
+        //     { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
+        // ];
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
+        }
+        this.includeInactiveChanged();
+        if (flag !== 'init') {
+            this.record.ncType = [];
         }
     }
 
@@ -361,6 +372,24 @@ class ncReportsListingController extends ncReportsController {
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.record.ncWhoResp = selectedRowsData[0].loginId;
         }
+    }
+
+    setNcStatus() {
+        this.hasSetNcStatus = true;
+        this.record.ncStatus = [
+            { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
+            { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
+            { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
+            { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },
+            { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
+            { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
+        ];
+    }
+
+    clearNcStatus() {
+        this.hasSetNcStatus = false;
+        this.record.ncStatus = null;
     }
 }
 
