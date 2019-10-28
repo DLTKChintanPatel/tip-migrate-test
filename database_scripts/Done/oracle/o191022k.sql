@@ -3,7 +3,7 @@ DECLARE
   res NUMBER;
 BEGIN
   filename := 'o191022k';
-  res := update_begin_step(filename, '10.0.0.06');
+  res := update_begin_step(filename, '10.0.0.07');
   if res = 1 then
     Begin
       dbms_output.put_line(concat('skipped ', filename));
