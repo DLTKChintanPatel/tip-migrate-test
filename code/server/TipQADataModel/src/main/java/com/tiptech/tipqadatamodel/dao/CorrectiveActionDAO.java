@@ -1,4 +1,4 @@
-// LINT_TAG 569B0556E2921D28CFD342AB29B6DFB46A277EFFBE56B52A971EC6C57F1B35F9
+// LINT_TAG A00D26D51CBCCCA6C711F1CBFEB8F7F89A07BD71AFCB8AC59B851158B68711B2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3417,7 +3417,7 @@ public class CorrectiveActionDAO extends BaseDAO {
 	if(!isNullorEmpty(req.getCaSupplier())) {
             sql.append(" AND  (CORRECT.CA_SUPPLIER = :caSupplier) ");
         }
-	if(!isNullorEmpty(req.getCaPo())) {
+	if(!isNullorEmpty(req.getCaSupplierPartNumber())) {
             sql.append(" AND  (CORRECT.CA_SUP_PN = :caSupPn) ");
         }
 	if(!isNullorEmpty(req.getCaPn())) {
@@ -3454,7 +3454,7 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(" AND  (CORRECT.WORK_CENTER = :workCenter) ");
         }
 	if(!isNullorEmpty(req.getCaProject())) {
-            sql.append(" AND  ((CORRECT.CA_PROJECT = :caProject) ");
+            sql.append(" AND  (CORRECT.CA_PROJECT = :caProject) ");
         }
         sql.append(" AND  (CORRECT.BUSINESS_UNIT = :businessUnit) ");
         sql.append(" AND  (CORRECT.CA_TYPE in(:caTypes)) ");
@@ -3499,8 +3499,8 @@ public class CorrectiveActionDAO extends BaseDAO {
 	if(!isNullorEmpty(req.getCaSupplier())) {
             query.setParameter("caSupplier", req.getCaSupplier());
         }
-	if(!isNullorEmpty(req.getCaPo())) {
-            query.setParameter("getCaPo", req.getCaPo());
+	if(!isNullorEmpty(req.getCaSupplierPartNumber())) {
+            query.setParameter("caSupPn", req.getCaSupplierPartNumber());
         }
 	if(!isNullorEmpty(req.getCaPn())) {
             query.setParameter("caPn", req.getCaPn());

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncCreatePredispSubreport4" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.4641000000000008"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="vendorName" class="java.lang.String"/>
+	<field name="vendorAddresses" class="java.lang.String"/>
+	<field name="vendorSecondAddress" class="java.lang.String"/>
+	<field name="vendorQualName" class="java.lang.String"/>
+	<detail>
+		<band height="75" splitType="Immediate">
+			<staticText>
+				<reportElement x="0" y="57" width="109" height="18" uuid="45067494-4895-48e4-aceb-65ab8ce63167"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Quality Assurance]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="2" y="2" width="553" height="18" uuid="66b223d8-68d4-4ecb-814a-36b8455c83c4"/>
+				<textFieldExpression><![CDATA[$F{vendorName}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="2" y="20" width="553" height="18" uuid="c832b57c-4b90-49c9-81dd-3541c7e5755a"/>
+				<textFieldExpression><![CDATA[$F{vendorAddresses}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="2" y="39" width="553" height="18" uuid="a52cacda-10d6-41d3-8650-a265f33f64e7"/>
+				<textFieldExpression><![CDATA[$F{vendorSecondAddress}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="109" y="57" width="446" height="18" uuid="f2937d68-29b6-4621-9518-d4c89e16f32a"/>
+				<textFieldExpression><![CDATA[$F{vendorQualName}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

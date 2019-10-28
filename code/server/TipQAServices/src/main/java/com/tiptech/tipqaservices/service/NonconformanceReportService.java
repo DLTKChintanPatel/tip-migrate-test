@@ -1,4 +1,4 @@
-// LINT_TAG 4ED59B660C0965C465B1E54F00A3DA6222897A3F5411A7E7052AD78DDA2378A8
+// LINT_TAG B42BCF9CB7AA5B34E89B49CF72925280F321621B897F3A3B5AAEDBCBAF582438
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,9 @@ import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorReportSetupDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
@@ -25,6 +28,9 @@ import com.tiptech.tipqadatamodel.domain.GDefectCodes;
 import com.tiptech.tipqadatamodel.domain.GDispCodes;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
+import com.tiptech.tipqadatamodel.domain.GVendor;
+import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
+import com.tiptech.tipqadatamodel.domain.GVendorSites;
 import com.tiptech.tipqadatamodel.domain.NCLabel;
 import com.tiptech.tipqadatamodel.domain.NcActivityLog;
 import com.tiptech.tipqadatamodel.domain.NcAging;
@@ -53,6 +59,7 @@ import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcSupplierInformationDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
@@ -161,6 +168,15 @@ public class NonconformanceReportService {
     @Autowired
     private NcTypeDAO ncTypeDAO;
     
+    @Autowired
+    private GVendorSitesDAO gVendorSitesDAO;
+    
+    @Autowired
+    private GVendorReportSetupDAO gVendorReportSetupDAO;
+    
+    @Autowired
+    private GVendorDAO gVendorDAO;
+    
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         if ("listOfAllNc".equals(request.getReportOption())) {
@@ -249,6 +265,49 @@ public class NonconformanceReportService {
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.properties";
         Map<String,String> reportLabels = reportService.getLabelsForReport(fileForLabels);
         boolean printSubassy = request.isShowSubassy();
+        List<NcSupplierInformationDTO> supplierData = null;
+        if("N".equals(ncProcessReport.getNcRptIntExt()) && ncRecord.getNcSupplier() != null) {
+            supplierData = new ArrayList<>();
+            GVendorSites siteDB = null;
+            GVendor vendor = gVendorDAO.getGVendor(ncRecord.getNcSupplier(), ncRecord.getBusinessUnit());
+            if(ncRecord.getSiteCode() != null) {
+                siteDB = gVendorSitesDAO.getVendorDetails(ncRecord.getBusinessUnit(), ncRecord.getSiteCode(), ncRecord.getNcSupplier());
+            } else {
+                List<GVendorSites> siteDBList = gVendorSitesDAO.getVendorSiteDetails(ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), "T");
+                if(siteDBList != null && !siteDBList.isEmpty()) {
+                    siteDB = siteDBList.get(0);
+                }
+            }
+            if(siteDB != null && vendor != null) {
+                GVendorReportSetup vReportSetup = gVendorReportSetupDAO.getGVendorReportSetup(ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), siteDB.getSiteCode());
+                NcSupplierInformationDTO ncSupplierInformationDTO = new NcSupplierInformationDTO();
+                ncSupplierInformationDTO.setVendorName(vendor.getVName());
+                String str = "";
+                str += formatObjectToString(siteDB.getAdd1());
+                str += formatObjectToString(siteDB.getAdd2());
+                str += formatObjectToString(siteDB.getAdd3());
+                str += formatObjectToString(siteDB.getAdd4());
+                str += formatObjectToString(siteDB.getAdd5());
+                str += formatObjectToString(siteDB.getAdd6());
+                ncSupplierInformationDTO.setVendorAddresses(str);
+                String str2 = formatObjectToString(siteDB.getCity());
+                if(str2.length() > 0 && siteDB.getState() != null) {
+                    str2 += ", ";
+                }
+                str2 += formatObjectToString(siteDB.getState());
+                str2 += " " + formatObjectToString(siteDB.getZip());
+                ncSupplierInformationDTO.setVendorSecondAddress(str2);
+                if(vReportSetup != null) {
+                    String str3 = "";
+                    str3 += formatObjectToString(vReportSetup.getVQualFirst());
+                    str3 += " " + formatObjectToString(vReportSetup.getVQualLast());
+                    ncSupplierInformationDTO.setVendorQualName(str3);
+                }
+                supplierData.add(ncSupplierInformationDTO);
+            }
+        }
+        JRBeanCollectionDataSource supplierAddressDataSource = new JRBeanCollectionDataSource(supplierData);
+        
         //NC Report Header Data
         ArrayList<LabelValuePairDTO> headerContents = new ArrayList<>();
         fillHeaderContents(headerContents, ncRecord, reportLabels);
@@ -266,7 +325,7 @@ public class NonconformanceReportService {
         
         //NC Create/Predisp data
         ArrayList<NcCreatePreDispPrintDTO> ncPredispData = new ArrayList<>();
-        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters);
+        fillCreatePreDispDataFromUI(ncPredispData, ncRecord, printSubassy, selectedLetters, "T".equals(ncProcessReport.getSuppressSubassy()));
         if(ncPredispData.isEmpty()) {
             ncProcessReport.setShowCreatePre("F");
         }
@@ -349,6 +408,7 @@ public class NonconformanceReportService {
         parameters.put("ncQty", ncRecord.getNcQtyNc());
 
         parameters.put("headerDataSource", headerDataSource);
+        parameters.put("supplierAddressDataSource", supplierAddressDataSource);
         parameters.put("ncIdentificationDataSource", ncIdentificationDataSource);
         parameters.put("ncProcessingDatesDataSource", ncProcessingDatesDataSource);
         parameters.put("ncCreatePredispDataSource", ncCreatePredispDataSource);
@@ -720,7 +780,7 @@ public class NonconformanceReportService {
         return "";
     }
     
-    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
+    private void fillCreatePreDispDataFromUI(ArrayList<NcCreatePreDispPrintDTO> createPreDispData, Nonconform ncRecord, boolean printSubAssy, List<String> selectedLetters, boolean suppressAssy) throws IllegalArgumentException, IllegalAccessException, SQLException {//NOPMD
         List<Ncline> nclines = nonconformanceDAO.getNclines(ncRecord.getNcsn(), ncRecord.getBusinessUnit());
         List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(ncRecord.getBusinessUnit());
         for(Ncline ncLine : nclines){
@@ -752,6 +812,9 @@ public class NonconformanceReportService {
             if(printSubAssy) {
                 SubassyComponentPartInfoDTO subAssyInfo = new SubassyComponentPartInfoDTO();
                 subAssyInfo.setPartNumber(ncLine.getDispPn());
+                if(subAssyInfo.getPartNumber() == null || subAssyInfo.getPartNumber().isEmpty()){
+                   subAssyInfo.setPartNumber(null);
+                }
                 if(ncLine.getDispPn() != null) {
                     GItemMaster itemMaster = itemDAO.getItemMaster(ncLine.getDispPn(), buList);
                     if(itemMaster!= null) {
@@ -759,19 +822,31 @@ public class NonconformanceReportService {
                     }
                 }
                 subAssyInfo.setSerialNumber(ncLine.getDispPnSn());
+                if(subAssyInfo.getSerialNumber() == null || subAssyInfo.getSerialNumber().isEmpty()){
+                   subAssyInfo.setSerialNumber(null);
+                }
                 if(ncLine.getChildDocNcsn() != null){
                     Nonconform childNc = nonconformanceDAO.getNonconformance(ncLine.getChildDocNcsn(),
                             ncRecord.getBusinessUnit());
                     if(childNc != null) {
                         subAssyInfo.setChildNcNumber(childNc.getNcnumber());
                         subAssyInfo.setStatus(childNc.getNcStatus());
+                        subAssyInfo.setAssignedTo(childNc.getNcWhoResp() + "   " + getLoginIdFullName(childNc.getNcWhoResp()));
                     }
                 }
                 subAssyInfo.setReferenceDesignator(ncLine.getReferenceDesignator());
-                subAssyInfo.setAssignedTo(ncLine.getLoginid());
+                if(subAssyInfo.getReferenceDesignator() == null || subAssyInfo.getReferenceDesignator().isEmpty()){
+                   subAssyInfo.setReferenceDesignator(null);
+                }
                 List<SubassyComponentPartInfoDTO> subAssyList = new ArrayList<>();
                 subAssyList.add(subAssyInfo);
-                letter.setSubassyInfo(subAssyList);
+                if(!(suppressAssy 
+                        && subAssyInfo.getPartNumber() == null 
+                        && subAssyInfo.getSerialNumber() == null 
+                        && subAssyInfo.getChildNcNumber() == null
+                        && subAssyInfo.getReferenceDesignator() == null)) {
+                    letter.setSubassyInfo(subAssyList);
+                }
             }
             
             letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("NC", "A", isNull(ncLine.getNclineMtsn())? 0 : ncLine.getNclineMtsn()), ncLine.getBusinessUnit()).getText());
@@ -900,6 +975,9 @@ public class NonconformanceReportService {
             if(printSubAssy) {
                 SubassyComponentPartInfoDTO subAssyInfo = new SubassyComponentPartInfoDTO();
                 subAssyInfo.setPartNumber(ncLineD.getDispPn());
+                if(subAssyInfo.getPartNumber() == null || subAssyInfo.getPartNumber().isEmpty()){
+                   subAssyInfo.setPartNumber(null);
+                }
                 if(ncLineD.getDispPn() != null) {
                     
                     GItemMaster itemMaster = itemDAO.getItemMaster(ncLineD.getDispPn(), buList);
@@ -908,19 +986,31 @@ public class NonconformanceReportService {
                     }
                 }
                 subAssyInfo.setSerialNumber(ncLineD.getDispPnSn());
+                if(subAssyInfo.getSerialNumber() == null || subAssyInfo.getSerialNumber().isEmpty()){
+                   subAssyInfo.setSerialNumber(null);
+                }
                 if(ncLineD.getChildDocNcsn() != null){
                     Nonconform childNc = nonconformanceDAO.getNonconformance(ncLineD.getChildDocNcsn(),
                             ncRecord.getBusinessUnit());
                     if(childNc != null) {
                         subAssyInfo.setChildNcNumber(childNc.getNcnumber());
                         subAssyInfo.setStatus(childNc.getNcStatus());
+                        subAssyInfo.setAssignedTo(childNc.getNcWhoResp() + "   " + getLoginIdFullName(childNc.getNcWhoResp()));
                     }
                 }
                 subAssyInfo.setReferenceDesignator(ncLineD.getReferenceDesignator());
-                subAssyInfo.setAssignedTo(ncLineD.getLoginid());
+                if(subAssyInfo.getReferenceDesignator() == null || subAssyInfo.getReferenceDesignator().isEmpty()){
+                   subAssyInfo.setReferenceDesignator(null);
+                }
                 List<SubassyComponentPartInfoDTO> subAssyList = new ArrayList<>();
                 subAssyList.add(subAssyInfo);
-                letter.setNcSubAssayList(subAssyList);
+                if(!(suppressAssy 
+                        && subAssyInfo.getPartNumber() == null 
+                        && subAssyInfo.getSerialNumber() == null 
+                        && subAssyInfo.getChildNcNumber() == null
+                        && subAssyInfo.getReferenceDesignator() == null)) {
+                    letter.setNcSubAssayList(subAssyList);
+                }
             }
 //            letter.setNcSubAssayList(null);
             dispositionData.add(letter);
