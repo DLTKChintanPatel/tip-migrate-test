@@ -122,7 +122,7 @@
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField>
-				<reportElement x="10" y="60" width="540" height="104" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
+				<reportElement x="10" y="60" width="540" height="122" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
 				<textElement>
 					<font size="8"/>
 				</textElement>
