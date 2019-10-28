@@ -1,4 +1,4 @@
-// LINT_TAG A6EBAE108D968BC813B11F37B05F15DD6FC9D934F84C0F8EA14F61B7CE3F2D2A
+// LINT_TAG CB353BBF19D7374281B4C8989D495B2A4C507D884A36AB9D263FD3B4B2D012E9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1280,10 +1280,10 @@ public class CorrectiveActionReportService {
         CaTypesForReportResponseDTO response = new CaTypesForReportResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<CaType> activeCaTypeRecords = caTypeDAO.getCaTypeList(null, businessUnitList);
-        List<String> activeCaTypes = activeCaTypeRecords.stream().map(CaType::getType).distinct().collect(Collectors.toList());
+        List<String> activeCaTypes = activeCaTypeRecords.stream().map(CaType::getType).distinct().sorted().collect(Collectors.toList());
         response.setActiveCaTypes(activeCaTypes);
         List<CaTypeHist> inactiveCaTypeRecords = caTypeDAO.getCaTypeHistList(null, businessUnitList);
-        List<String> inactiveCaTypes = inactiveCaTypeRecords.stream().map(CaTypeHist::getType).distinct().collect(Collectors.toList());
+        List<String> inactiveCaTypes = inactiveCaTypeRecords.stream().map(CaTypeHist::getType).distinct().sorted().collect(Collectors.toList());
         response.setInactiveCaTypes(inactiveCaTypes);
         return response;
     }
