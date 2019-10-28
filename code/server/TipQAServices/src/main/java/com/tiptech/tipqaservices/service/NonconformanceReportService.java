@@ -214,7 +214,14 @@ public class NonconformanceReportService {
                     NcReportRequestDTO req = new NcReportRequestDTO();
                     PropertyHelper.copyProperties(request, req);
                     req.setNcsn(ncsn);
-                    ReportResponseDTO responsePdf = this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
+                    ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
+                    if(ncSnList.size() == 1){
+                        if(!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty() )){
+                            response = responsePdf;
+                            return response;
+                        }
+                    }
+                 
                     String insideFolderName = responsePdf.getFilename().replace(".pdf","");
                     File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
                     if(insideFolder.mkdir()) {
