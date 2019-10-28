@@ -537,7 +537,7 @@ public class NotificationTemplateService {
                 
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, ncRecord.getNcWhoResp(), rtype, primlog, cclog, toEmails1, toEmails2, ccEmails1, ccEmails2, today, escalation);
                 
-                sendEmailAndInsertLogEmail(emailMsg,
+                sendEmailAndInsertLogEmail(session, emailMsg,
                         today,
                         getNCEmailErrorTextHeader(ncRecord, templateDescription),
                         getNCEmailSuccessfulMessage(ncRecord, templateDescription),

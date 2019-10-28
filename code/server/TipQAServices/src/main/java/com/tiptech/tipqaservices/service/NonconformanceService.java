@@ -714,13 +714,15 @@ public class NonconformanceService {
                 throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
             }
 
-            if (aRequest.getNcLotQty() == null) {
-                aRequest.setNcLotQty(gWorkOrders.getOrderQty());
-            }
+            if (gWorkOrders != null) {
+                if (aRequest.getNcLotQty() == null) {
+                    aRequest.setNcLotQty(gWorkOrders.getOrderQty());
+                }
 
-            if (isNullorEmpty(aRequest.getNcPn())) {
-                aRequest.setNcPn(gWorkOrders.getPartNumber());
-                aRequest.setNcPnRev(gWorkOrders.getPartRevision());
+                if (isNullorEmpty(aRequest.getNcPn())) {
+                    aRequest.setNcPn(gWorkOrders.getPartNumber());
+                    aRequest.setNcPnRev(gWorkOrders.getPartRevision());
+                }
             }
 
             if (isNullorEmpty(aRequest.getNcSummary())) {
