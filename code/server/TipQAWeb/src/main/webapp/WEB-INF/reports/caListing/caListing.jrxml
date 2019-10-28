@@ -49,13 +49,22 @@
 		</band>
 	</pageHeader>
 	<detail>
-		<band height="44" splitType="Stretch">
-			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="1" y="0" width="554" height="44" uuid="9bb3671a-4bdb-4731-bcc4-0375ced1aa65">
-					<printWhenExpression><![CDATA[new Boolean($P{query} != null)]]></printWhenExpression>
+		<band height="127" splitType="Stretch">
+			<rectangle>
+				<reportElement stretchType="RelativeToBandHeight" x="1" y="10" width="549" height="117" uuid="a71a674f-48c1-4f09-beb0-9d441e1d79d2"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="10" y="10" width="68" height="15" uuid="e55e2070-3e83-446c-b307-4d632ca2e842">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
-				<textElement textAlignment="Left"/>
-				<textFieldExpression><![CDATA["Query: " + $P{query}]]></textFieldExpression>
+				<text><![CDATA[Query]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="10" y="26" width="540" height="93" uuid="69a1d023-2863-4245-ba62-f6e3ad6b3778"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{query}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
