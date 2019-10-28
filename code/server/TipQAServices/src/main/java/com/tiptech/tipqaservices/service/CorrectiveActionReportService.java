@@ -1,4 +1,4 @@
-// LINT_TAG B65FE90BDF8BA999A92AEEB55E344857F18C8679989AC1C976CFF2155971759E
+// LINT_TAG 3EB0A80E11CA9BE1498C5854E37C6B4162530B55706EB231F8FE4DF92D67AAAE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1258,6 +1258,7 @@ public class CorrectiveActionReportService {
         parameters.put("reportHeader", "Ca "+ ( request.isReportOptionResponse() ? "" : "Overdue " )+ "Response Pending");
         if(request.isShowSqlQuery()) {
             String sqlString = correctiveActionDAO.getCaResponsePendingSql(request);
+            sqlString+="\n";
             parameters.put("sqlString", sqlString);
         }
 

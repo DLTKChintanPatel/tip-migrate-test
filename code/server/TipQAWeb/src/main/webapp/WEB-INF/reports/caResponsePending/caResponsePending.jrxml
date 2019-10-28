@@ -3,7 +3,7 @@
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.0"/>
 	<property name="ireport.x" value="0"/>
-	<property name="ireport.y" value="0"/>
+	<property name="ireport.y" value="108"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<style name="BoldFont" isBold="true"/>
 	<parameter name="reportHeader" class="java.lang.String"/>
@@ -79,7 +79,7 @@
 		<band height="198">
 			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
 			<rectangle>
-				<reportElement stretchType="RelativeToTallestObject" x="10" y="14" width="540" height="47" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+				<reportElement stretchType="RelativeToTallestObject" x="10" y="14" width="540" height="39" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
 			</rectangle>
 			<staticText>
 				<reportElement x="21" y="14" width="68" height="15" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
@@ -88,7 +88,7 @@
 				<text><![CDATA[Query]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
-				<reportElement x="21" y="29" width="517" height="20" uuid="cc79d464-9e47-48c2-b434-c3b37db43f2c"/>
+				<reportElement x="21" y="29" width="517" height="14" uuid="cc79d464-9e47-48c2-b434-c3b37db43f2c"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$P{sqlString}]]></textFieldExpression>
 			</textField>

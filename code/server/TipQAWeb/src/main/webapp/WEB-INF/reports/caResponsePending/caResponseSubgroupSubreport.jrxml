@@ -18,7 +18,7 @@
 	</background>
 	<detail>
 		<band height="28">
-			<textField isBlankWhenNull="true">
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
 				<reportElement x="484" y="0" width="66" height="23" uuid="83004f85-0882-47e9-aeee-5fa5c9b76fb6"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
@@ -70,7 +70,7 @@
 				</textElement>
 				<textFieldExpression><![CDATA[$F{canumber}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="MM/dd/yyyy" isBlankWhenNull="true">
 				<reportElement x="414" y="0" width="60" height="23" uuid="e6b7c407-b390-42d2-982f-53ab19e1cfaa"/>
 				<box>
 					<topPen lineWidth="0.0" lineStyle="Solid" lineColor="#000000"/>
