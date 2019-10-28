@@ -1,4 +1,4 @@
-// LINT_TAG 38DE41F85F839CB0B7E670C232F5AE965452FB5DE8022CAD455C8809AC5667E1
+// LINT_TAG 6CE577DD4A7ECAE706390CDD1790C2DC95DEE44E998F28A8454778A87035BF39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,7 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -1680,6 +1681,34 @@ public class CorrectiveActionController {
             response = new CaTypesForReportResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+     
+    @RequestMapping(value = "/ca/report/actionPending", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadCaActionPending(@RequestBody CaReportsActionPendingRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = correctiveActionReportService.generateCaActionPendingReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }

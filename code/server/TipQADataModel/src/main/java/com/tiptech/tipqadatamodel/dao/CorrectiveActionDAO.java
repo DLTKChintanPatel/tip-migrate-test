@@ -1,4 +1,4 @@
-// LINT_TAG C6C242763B5E6DE4C1FFFE3ADB0A607CF7405801B2D2422CC5B69C91C24EC4B9
+// LINT_TAG 3429EA3EBD4D92FD279747FF5FD16E72342C37EFA0AEE5A437FA864DA5EB6EE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,6 +35,7 @@ import com.tiptech.tipqadatamodel.dto.CAToAMRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.Ca6MPopupDTO;
+import com.tiptech.tipqadatamodel.dto.CaActionPendingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingSubgroupDTO;
@@ -54,6 +55,7 @@ import com.tiptech.tipqadatamodel.dto.CaParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaVoidDTO;
@@ -71,6 +73,7 @@ import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
 import java.text.SimpleDateFormat;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
@@ -3745,5 +3748,178 @@ public class CorrectiveActionDAO extends BaseDAO {
         sql.append(" AND (CORRECT.CA_STATUS in :caStatus) ");
         sql.append(" ORDER BY CA_TYPE, CA_DATE_REQ, CASN ");
         return  sql.toString();
+    }
+    
+    public List<CaActionPendingReportPrintDTO> getCaActionPendingListForReport(CaReportsActionPendingRequestDTO req, String loginId, String businessUnit, List<String> businessUnits) throws SQLException {
+        String sql = generateSqlForCaActionPending(req, loginId, businessUnit);
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString() );
+        
+        if(req.getDateCreatedFrom() != null) {
+            query.setParameter("dateCreatedFrom", req.getDateCreatedFrom());
+        }
+        if(req.getDateCreatedTo() != null) {
+            query.setParameter("dateCreatedTo", dateUtils.addDay(req.getDateCreatedTo(), 1));
+        }
+
+        if(!isNullorEmpty(req.getCaNumber())) {
+            query.setParameter("caNumber", req.getCaNumber());
+        }
+        if(!isNullorEmpty(req.getCaPo())) {
+            query.setParameter("caPo", req.getCaPo());
+        }
+        if(req.getCaLn() != null) {
+            query.setParameter("caLn", req.getCaLn());
+        }
+	if(!isNullorEmpty(req.getCaSupplier())) {
+            query.setParameter("caSupplier", req.getCaSupplier());
+        }
+	if(!isNullorEmpty(req.getCaPo())) {
+            query.setParameter("getCaPo", req.getCaPo());
+        }
+	if(!isNullorEmpty(req.getCaPn())) {
+            query.setParameter("caPn", req.getCaPn());
+        }
+	if(!isNullorEmpty(req.getCaCommodity())) {
+            query.setParameter("caCommodity", req.getCaCommodity());
+        }
+	if(req.getCaPartStandardCost()!= null) {
+            query.setParameter("caPnCost", req.getCaPartStandardCost());
+        }
+	if(!isNullorEmpty(req.getCaWhoResp())) {
+            query.setParameter("caWhoResp", req.getCaWhoResp());
+        }
+	if(!isNullorEmpty(req.getCaContract())) {
+            query.setParameter("caContract", req.getCaContract());
+        }
+	if(!isNullorEmpty(req.getCaPriority())) {
+            query.setParameter("caPriority", req.getCaPriority());
+        }
+	if(!isNullorEmpty(req.getCaProgramcode())) {
+            query.setParameter("caProgramCode", req.getCaProgramcode());
+        }
+	if(!isNullorEmpty(req.getCaLocation())) {
+            query.setParameter("caLocation", req.getCaLocation());
+        }
+	if(!isNullorEmpty(req.getCustomerNumber())) {
+            query.setParameter("customerNumber", req.getCustomerNumber());
+        }
+	if(!isNullorEmpty(req.getCaFactoryCode())) {
+            query.setParameter("caFactoryCode", req.getCaFactoryCode());
+        }
+	if(!isNullorEmpty(req.getWorkCenter())) {
+            query.setParameter("workCenter", req.getWorkCenter());
+        }
+	if(!isNullorEmpty(req.getCaProject())) {
+            query.setParameter("caProject", req.getCaProject());
+        }
+        
+        //query.setParameterList("businessUnits", businessUnits);
+        query.setParameter("businessUnit", req.getBusinessUnit());
+        
+        query.setParameterList("caTypes", req.getCaTypes());
+        query.setParameterList("caStatus", req.getCaStatus());
+        
+        List<CaActionPendingReportPrintDTO> response = new ArrayList<>();
+        List<Object[]> queryResult =  query.list();
+        for(Object[] item : queryResult) {
+            CaActionPendingReportPrintDTO dto = new CaActionPendingReportPrintDTO();
+            int index = 0;
+            dto.setCanumber((String)item[index++]);
+            dto.setCaSummary((String)item[index++]);
+            dto.setDateActionDue((Date)item[index++]);
+            dto.setAssignedTo((String)item[index++]);
+            dto.setCaType((String)item[index++]);
+            Date currentDate = dateUtils.getCurrentDBDate();
+            if(currentDate.after(dto.getDateActionDue())) {
+                dto.setLateAction("LATE");
+            }
+            if("L".equals(req.getReportOption()) && !"LATE".equals(dto.getLateAction())) {
+                continue;
+            }
+            response.add(dto);
+        }
+        
+        return  response;
+    }
+    
+    public String generateSqlForCaActionPending(CaReportsActionPendingRequestDTO req, String loginId, String businessUnit) {
+        StringBuilder sql = new StringBuilder(2048);
+
+        sql.append("SELECT CORRECT.CANUMBER, CORRECT.CA_SUMMARY, CORRECT.CA_FLW_ACTION_DUE, CORRECT.CA_WHO_RESP, CORRECT.CA_TYPE FROM CORRECT\n");
+        sql.append("WHERE ");
+        
+        if(req.getDateCreatedFrom() != null) {
+            sql.append(" CORRECT.CA_FLW_ACTION_DUE  >= :dateCreatedFrom \n");
+            if(req.getDateCreatedTo() != null){
+                sql.append(" AND CORRECT.CA_FLW_ACTION_DUE  <= :dateCreatedTo \n");
+            } else {
+                sql.append(" AND CORRECT.CA_FLW_ACTION_DUE  <= :dateCreatedFrom \n");
+            }
+        }
+        
+        if(!isNullorEmpty(req.getCaNumber())) {
+            sql.append(" AND  (CORRECT.CANUMBER = :caNumber) ");
+        }
+        if(!isNullorEmpty(req.getCaPo())) {
+            sql.append(" AND  (CORRECT.CA_PO = :caPo) ");
+        }
+        if(req.getCaLn() != null) {
+            sql.append(" AND  (CORRECT.CA_LN = :caLn) ");
+        }
+	if(!isNullorEmpty(req.getCaSupplier())) {
+            sql.append(" AND  (CORRECT.CA_SUPPLIER = :caSupplier) ");
+        }
+	if(!isNullorEmpty(req.getCaPo())) {
+            sql.append(" AND  (CORRECT.CA_SUP_PN = :caSupPn) ");
+        }
+	if(!isNullorEmpty(req.getCaPn())) {
+            sql.append(" AND  (CORRECT.CA_PN = :caPn) ");
+        }
+	if(!isNullorEmpty(req.getCaCommodity())) {
+            sql.append(" AND  (CORRECT.CA_COMMODITY = :caCommodity) ");
+        }
+	if(req.getCaPartStandardCost()!= null) {
+            sql.append(" AND  (CORRECT.CA_PN_COST = :caPnCost) ");
+        }
+	if(!isNullorEmpty(req.getCaWhoResp())) {
+            sql.append(" AND  (CORRECT.CA_WHO_RESP = :caWhoResp) ");
+        }
+	if(!isNullorEmpty(req.getCaContract())) {
+            sql.append(" AND  (CORRECT.CA_CONTRACT = :caContract) ");
+        }
+	if(!isNullorEmpty(req.getCaPriority())) {
+            sql.append(" AND  (CORRECT.CA_PRIORITY = :caPriority) "); 
+        }
+	if(!isNullorEmpty(req.getCaProgramcode())) {
+            sql.append(" AND  (CORRECT.CA_PROGRAMCODE = :caProgramCode) ");
+        }
+	if(!isNullorEmpty(req.getCaLocation())) {
+            sql.append(" AND  (CORRECT.CA_LOCATION = :caLocation) ");
+        }
+	if(!isNullorEmpty(req.getCustomerNumber())) {
+            sql.append(" AND  (CORRECT.CUSTOMER_NUMBER = :customerNumber) ");
+        }
+	if(!isNullorEmpty(req.getCaFactoryCode())) {
+            sql.append(" AND  (CORRECT.CA_FACTORY_CODE = :caFactoryCode) ");
+        }
+	if(!isNullorEmpty(req.getWorkCenter())) {
+            sql.append(" AND  (CORRECT.WORK_CENTER = :workCenter) ");
+        }
+	if(!isNullorEmpty(req.getCaProject())) {
+            sql.append(" AND  ((CORRECT.CA_PROJECT = :caProject) ");
+        }
+        sql.append(" AND  (CORRECT.BUSINESS_UNIT = :businessUnit) ");
+        sql.append(" AND  (CORRECT.CA_TYPE in(:caTypes)) ");
+	sql.append(" AND  (CORRECT.CA_STATUS in (:caStatus)) ");
+        String cond = projectAccess.createProjectSQL("CORRECT.CA_PROJECT", loginId, businessUnit, true);
+        if(!isNullorEmpty(cond)) {
+            sql.append(cond); 
+        }
+        sql.append(" ORDER BY CORRECT.CA_TYPE, CA_FLW_ACTION_DUE, CANUMBER");
+
+        return sql.toString();
+                
     }
 }

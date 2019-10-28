@@ -1,4 +1,4 @@
-// LINT_TAG 77858404CF10D332CA8EA843403A89FB5F498A48703B0338B89325A6A0628241
+// LINT_TAG B65FE90BDF8BA999A92AEEB55E344857F18C8679989AC1C976CFF2155971759E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.CAResponsePendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToAMRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaActionPendingReportPrintDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaHistoryReportPrintDTO;
@@ -48,6 +49,7 @@ import com.tiptech.tipqadatamodel.dto.CaProcessReportFullDTO;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
 import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
 import com.tiptech.tipqadatamodel.dto.CaResponsePendingResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
@@ -1294,6 +1296,44 @@ public class CorrectiveActionReportService {
         return response;
     }
 
+    public ReportResponseDTO generateCaActionPendingReport(CaReportsActionPendingRequestDTO request) throws JRException, IllegalArgumentException, SQLException {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caActionPending" + File.separator + "caActionPending.jasper";
+        response = this.fillCaActionPendingReport(compiledReportFilePath, request);
+        return response;
+    }
 
-
+    public ReportResponseDTO fillCaActionPendingReport(String compiledReportFilePath, CaReportsActionPendingRequestDTO request) throws  JRException, IllegalArgumentException, SQLException {
+        ArrayList<CaActionPendingReportPrintDTO> caActionPendingList = new ArrayList<>();
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        caActionPendingList.addAll(correctiveActionDAO.getCaActionPendingListForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits));
+        JRBeanCollectionDataSource caActionPendingReportDataSource = new JRBeanCollectionDataSource(caActionPendingList);
+        String sqlString = correctiveActionDAO.generateSqlForCaActionPending(request, userInfo.getLoginId(), userInfo.getBusinessUnit());
+        DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
+        String dateTo = df.format(request.getDateCreatedFrom());
+        String dateFrom = df.format(request.getDateCreatedTo());
+        String dateRange = dateFrom + " TO " + dateTo;
+        Map parameters = new HashMap();
+        if("L".equals(request.getReportOption())) {
+            parameters.put("reportHeader", "Late Corrective Actions Pending");
+        } else {
+            parameters.put("reportHeader", "Corrective Actions Pending");
+        }
+        parameters.put("dateRange", dateRange);
+        if("T".equals(request.getShowSqlQuery())) {
+            parameters.put("sqlString", sqlString);
+        }   
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, caActionPendingReportDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        if(request.isIsReportTypePDF()) {
+            reportService.exportToPdf(jasperPrint, response, "CA Action Pending.pdf");
+        } else {
+            reportService.exportToExcel(jasperPrint, response, "CA Action Pending.xls");
+        }
+        return response;
+    }
 }
