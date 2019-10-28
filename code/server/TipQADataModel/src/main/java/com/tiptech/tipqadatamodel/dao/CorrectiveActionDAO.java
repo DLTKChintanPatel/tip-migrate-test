@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -2242,7 +2243,12 @@ public class CorrectiveActionDAO extends BaseDAO {
             joinCa = "";
             sb.append(" \n");
         } else if("actionDate".equals(request.getGroupBy())) {
-            joinCa = ", CONVERT(nvarchar(12), aging.ACTION_DATE, 111) ";
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                joinCa = ", TO_CHAR(aging.ACTION_DATE, 'yyyy/mm/dd') ";
+            } else {
+                joinCa = ", CONVERT(nvarchar(12), aging.ACTION_DATE, 111) ";
+            }
+
             sb.append(joinCa + "as actionDate \n");
         }
         else {
@@ -2251,10 +2257,10 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(showGroupInfo) {
             sb.append(" , grp." + groupByMap.get("groupDesc") + " \n");
         }
-        sb.append(" FROM CORRECT AS ca \n");
-        sb.append(" INNER JOIN CA_AGING as aging ON ca.casn = aging.casn and ca.BUSINESS_UNIT = aging.BUSINESS_UNIT \n");
+        sb.append(" FROM CORRECT ca \n");
+        sb.append(" INNER JOIN CA_AGING aging ON ca.casn = aging.casn and ca.BUSINESS_UNIT = aging.BUSINESS_UNIT \n");
         if(showGroupInfo) {
-            sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " as grp ON " + groupByMap.get("joinCa") + " = grp." + groupByMap.get("joinGroup") + " and ca.BUSINESS_UNIT = grp.BUSINESS_UNIT \n");
+            sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " grp ON " + groupByMap.get("joinCa") + " = grp." + groupByMap.get("joinGroup") + " and ca.BUSINESS_UNIT = grp.BUSINESS_UNIT \n");
         }
         sb.append(" WHERE aging.ACTION_DATE >= (:dateOfActionFrom) AND aging.ACTION_DATE <= (:dateOfActionTo) \n");
         sb.append(" AND ca.CA_TYPE in (:caTypes)");
