@@ -43,7 +43,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_NUMBER}}">{{vm.vari[0].NC_NUMBER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncNumber" name="none" autocomplete="off">
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.ncNumber" name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -61,7 +61,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.ncLocation" name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" capitalize="true" ng-model="vm.record.ncLocation" name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -141,7 +141,7 @@
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.reportOption" ng-disabled='false' value="R"/>
+                                        <input type="radio" ng-model="vm.record.reportOption" ng-disabled='true' value="R"/>
                                         <label>{{vm.vari[0].VIEW_REPORT}}</label>
                                     </div>
                                 </div>
@@ -149,7 +149,7 @@
                             <div class="col-md-6">
                                 <div class="row">
                                     <div class="col-md-12">
-                                        <input type="radio" ng-model="vm.record.reportOption" ng-disabled='false' value="C"/>
+                                        <input type="radio" ng-model="vm.record.reportOption" ng-disabled='true' value="C"/>
                                         <label>{{vm.vari[0].VIEW_CHART}}</label>
                                     </div>
                                 </div>
