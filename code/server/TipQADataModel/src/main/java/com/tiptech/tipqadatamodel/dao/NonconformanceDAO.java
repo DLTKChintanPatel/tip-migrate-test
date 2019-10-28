@@ -1,4 +1,4 @@
-// LINT_TAG B8E02D24658D9482BBDBD71FC9F75D413CB857BC9FB1F0FD667C3457D55D804C
+// LINT_TAG 5B9447C63F231A769EDCC85622EE6FC90F0C86E1AE7A5E02D63C5711B9CB1BC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4153,8 +4153,13 @@ public class NonconformanceDAO extends BaseDAO {
                 subgroupDTO.setAvgDaysDelay((BigDecimal)result[5]);
                 String groupValue = null;
                 String groupDesc = null;
+                if("aging.BEFORE_STAT".equals(groupByMap.get("joinNc"))) {
+                     groupValue = null;
+                }else{
+                     groupValue = (result[6] != null) ? result[6].toString() : "";
+                }
                 if(showGroupInfo) {
-                    groupValue = (result[6] != null) ? result[6].toString() : "";
+                   
                     groupDesc = (String)result[7];
                 }
                 
@@ -4192,6 +4197,27 @@ public class NonconformanceDAO extends BaseDAO {
         }
         
         response = new ArrayList<>(ncAgingGroupMap.values());
+        if(response.isEmpty()){
+            NcAgingSubGroupDTO subgroupDTO = new NcAgingSubGroupDTO();
+            subgroupDTO.setBeforeStatus("");
+            subgroupDTO.setAfterStatus("");
+            subgroupDTO.setNcQty(0L);
+            subgroupDTO.setDelayTime(new BigDecimal(0.00));
+            subgroupDTO.setAvgHoursDelay(new BigDecimal(0.00));
+            subgroupDTO.setAvgDaysDelay(new BigDecimal(0.00));
+            
+            NcagingGroupDTO groupDTO = new NcagingGroupDTO();
+            List<NcAgingSubGroupDTO> ncAgingList = new ArrayList<>();
+            ncAgingList.add(subgroupDTO);
+            groupDTO.setNcAgingList(ncAgingList);
+            groupDTO.setTotalNcQty(0L);
+            groupDTO.setAvgHoursDelay(new BigDecimal(0.00));
+            groupDTO.setAvgDaysDelay(new BigDecimal(0.00));
+            groupDTO.setTotalDelayTime(new BigDecimal(0.00));
+            
+            response.add(groupDTO);
+        }
+        
             
         return response;
     }
@@ -4291,16 +4317,16 @@ public class NonconformanceDAO extends BaseDAO {
         }
         if(!StringHelper.isNullorEmpty(request.getNcLocation())) {
             if(request.getNcLocation().contains("%") || request.getNcLocation().contains("_")) {
-               sb.append(" AND nc.NC_LONCTION LIKE (:ncLocation) \n"); 
+               sb.append(" AND nc.NC_LOCATION LIKE (:ncLocation) \n"); 
             } else {
-               sb.append(" AND nc.NC_LONCTION = (:ncLocation) \n");
+               sb.append(" AND nc.NC_LOCATION = (:ncLocation) \n");
             }
         }
         if(!StringHelper.isNullorEmpty(request.getNcFactoryCode())) {
             if(request.getNcFactoryCode().contains("%") || request.getNcFactoryCode().contains("_")) {
-               sb.append(" AND nc.FACTORY_CODE LIKE (:ncFactoryCode) \n"); 
+               sb.append(" AND nc.NC_FACTORY_CODE LIKE (:ncFactoryCode) \n"); 
             } else {
-               sb.append(" AND nc.FACTORY_CODE = (:ncFactoryCode) \n");
+               sb.append(" AND nc.NC_FACTORY_CODE = (:ncFactoryCode) \n");
             }
         }
         if(!StringHelper.isNullorEmpty(request.getNcProject())) {

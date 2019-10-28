@@ -80,7 +80,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{hasSqlString} == true)]]></printWhenExpression>
 				</reportElement>
 			</rectangle>
-			<textField isStretchWithOverflow="true">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement stretchType="RelativeToTallestObject" x="10" y="27" width="540" height="126" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af">
 					<printWhenExpression><![CDATA[new Boolean($P{hasSqlString} == true)]]></printWhenExpression>
 				</reportElement>
@@ -88,8 +88,8 @@
 					<font size="10"/>
 				</textElement>
 			</textField>
-			<textField isStretchWithOverflow="true">
-				<reportElement x="16" y="38" width="524" height="102" uuid="b11df37c-c6fa-4b7a-8d28-7eec30d23560"/>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="10" y="27" width="540" height="126" uuid="b11df37c-c6fa-4b7a-8d28-7eec30d23560"/>
 				<textElement textAlignment="Center"/>
 				<textFieldExpression><![CDATA[$P{sqlString}]]></textFieldExpression>
 			</textField>

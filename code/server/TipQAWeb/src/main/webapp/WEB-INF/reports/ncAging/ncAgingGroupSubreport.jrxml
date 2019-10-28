@@ -22,12 +22,12 @@
 		<band height="89" splitType="Immediate">
 			<rectangle>
 				<reportElement x="50" y="10" width="410" height="21" backcolor="#BFBFBF" uuid="2c8bf345-daaa-466e-b900-bcc0c5521aab">
-					<printWhenExpression><![CDATA[new Boolean(!"No Grouping".equals($F{groupHeader}) == true)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean("No Grouping".equals($F{groupHeader}) == false )]]></printWhenExpression>
 				</reportElement>
 			</rectangle>
 			<textField>
 				<reportElement x="80" y="13" width="110" height="18" uuid="ca1d2f26-d415-4ea7-91d3-2a4b4f873052">
-					<printWhenExpression><![CDATA[new Boolean(!"No Grouping".equals($F{groupHeader}) == true)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean(!"No Grouping".equals($F{groupHeader}) == true )]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font isBold="true"/>
@@ -36,7 +36,7 @@
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="190" y="13" width="110" height="18" uuid="6ebab01b-834c-456d-9728-341720110855">
-					<printWhenExpression><![CDATA[new Boolean(!"No Grouping".equals($F{groupHeader}) == true)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean(!"No Grouping".equals($F{groupHeader}) == true )]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font isBold="false"/>
@@ -110,7 +110,7 @@
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement x="310" y="13" width="150" height="18" uuid="0f3e83ed-595d-404f-8f5e-1b96b0e90a5f">
-					<printWhenExpression><![CDATA[new Boolean(!"No Grouping".equals($F{groupHeader}) == true)]]></printWhenExpression>
+					<printWhenExpression><![CDATA[new Boolean(!"No Grouping".equals($F{groupHeader}) == true )]]></printWhenExpression>
 				</reportElement>
 				<textElement>
 					<font isBold="false"/>
