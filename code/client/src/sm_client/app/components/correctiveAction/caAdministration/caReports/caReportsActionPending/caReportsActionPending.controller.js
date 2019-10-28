@@ -1,4 +1,4 @@
-// LINT_TAG 432895B99436DAB29ABCFE367DF4829A2D56200B0CED3C4D18B58F19A7B450A6
+// LINT_TAG 185DA885CC67A620E6F06931CA032264B942EA6230B0B05956A01D05E54D8490
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -41,16 +41,17 @@ class caReportsActionPendingController extends caReportsController {
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
         this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
         this.caTypes = [];
-        this.caReportsActionPendingService.getCaTypeCurrentList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.caTypes = data.caTypeList;
-                    // this.record.caType = angular.copy(data.caTypeList);
-                }
-            } );
+        this.getCaTypes().done(() => {
+            this.caTypes = this.domain.activeCaTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive == "T") {
+            this.caTypes = this.domain.allCaTypes;
+        } else {
+            this.caTypes = this.domain.activeCaTypes;
+        }
     }
 
     validateDates(a, b) {
@@ -180,20 +181,13 @@ class caReportsActionPendingController extends caReportsController {
         for (let i = 0; i < this.record.caStatus.length; i++) {
             status.push(this.record.caStatus[i].value);
         }
-
-        let types = [];
-        if (this.record.caType) {
-            for (let i = 0; i < this.record.caType.length; i++) {
-                types.push(this.record.caType[i].type);
-            }
-        }
-        if (types.length == 0) {
+        if (!this.record.caType || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaActionPending").modal("show");
             return;
         }
         let params = {
-            "caTypes":            types,
+            "caTypes":            this.record.caType,
             "dateCreatedFrom":    this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
             "dateCreatedTo":      this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
             //dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
@@ -270,6 +264,7 @@ class caReportsActionPendingController extends caReportsController {
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
+        this.includeInactiveChanged();
     }
 
     openLocationFindForm() {
