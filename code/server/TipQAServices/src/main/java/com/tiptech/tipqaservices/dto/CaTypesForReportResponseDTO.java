@@ -1,4 +1,4 @@
-// LINT_TAG 581B3835504F809455F5A1BC7514CE10F0DE32061F0684AB2E6991A9309C320D
+// LINT_TAG 12E07999761ACA1D63F8141F1A5760C4E3FFF1AF3FB003E586ABCEAAF8147AED
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -6,7 +6,7 @@ import java.util.List;
 
 public class CaTypesForReportResponseDTO extends BaseDTO{
     private List<String> activeCaTypes;    
-    private List<String> inactiveCaTypes;
+    private List<String> allCaTypes;
 
     public List<String> getActiveCaTypes() {
         return activeCaTypes;
@@ -16,12 +16,12 @@ public class CaTypesForReportResponseDTO extends BaseDTO{
         this.activeCaTypes = activeCaTypes;
     }
 
-    public List<String> getInactiveCaTypes() {
-        return inactiveCaTypes;
+    public List<String> getAllCaTypes() {
+        return allCaTypes;
     }
 
-    public void setInactiveCaTypes(List<String> inactiveCaTypes) {
-        this.inactiveCaTypes = inactiveCaTypes;
+    public void setAllCaTypes(List<String> allCaTypes) {
+        this.allCaTypes = allCaTypes;
     }
 
 }
