@@ -1,4 +1,4 @@
-// LINT_TAG BE29B6D4F4046F310FFCD536677C1D20B9426D02AFCAD2791FEBD8D9178988AC
+// LINT_TAG E59ADC57CC3FC337CD6798CEEB8EABC3716BFFECD999CB1F55D1C80BFDD27832
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -56,6 +56,8 @@ import com.tiptech.tipqadatamodel.dto.FindFormTaskCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcAgingSubGroupDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultDTO;
 import com.tiptech.tipqadatamodel.dto.NcApprovalResultListDTO;
 import com.tiptech.tipqadatamodel.dto.NcAssocWorkOrder;
@@ -68,6 +70,7 @@ import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.enums.RecordStatus;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
@@ -75,12 +78,14 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.lang.reflect.InvocationTargetException;
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -542,7 +547,7 @@ public class NonconformanceDAO extends BaseDAO {
             throw e;
         }
     }
-
+    
     public NclineC getNclineCaCo(long ncsn, String businessUnit, String ncLetter) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NclineC.class);
@@ -3994,6 +3999,277 @@ public class NonconformanceDAO extends BaseDAO {
         }
         
         return response;
+    }
+    
+    public List<NcagingGroupDTO> getNcAging(NcAgingRequestDTO req, List<String> businessUnitList, Map<String, String> groupByMap){
+        List<NcagingGroupDTO> response = new ArrayList<>();
+        Session session = sessionFactory.getCurrentSession();
+        String sb = getNcAgingSql(req, businessUnitList, groupByMap);
+        
+        NativeQuery query = session.createNativeQuery(sb);
+        
+        query.setParameter("dateOfActionFrom", req.getDateCreatedFrom());
+        query.setParameter("dateOfActionTo", req.getDateCreatedTo());
+        query.setParameterList("businessUnits", businessUnitList);
+        List<String> ncTypeList = req.getNcType();
+        query.setParameterList("ncTypes", ncTypeList);
+        query.setParameterList("ncStatuses", req.getNcStatus());
+        
+        if(!StringHelper.isNullorEmpty(req.getNcNumber())) {
+            query.setParameter("ncnumber", req.getNcNumber());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcPo())) {
+            query.setParameter("ncPo", req.getNcPo());
+        }
+        if(!isNull(req.getNcLn())) {
+            query.setParameter("ncLn", req.getNcLn());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcSupplier())) {
+            query.setParameter("ncSupplier", req.getNcSupplier());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcPn())) {
+            query.setParameter("ncPn", req.getNcPn());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcCommodity())) {
+            query.setParameter("ncCommodity", req.getNcCommodity());
+        }
+        if(!StringHelper.isNullorEmpty(req.getWhoModified())) {
+            query.setParameter("ncWhoResp", req.getWhoModified());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcContract())) {
+            query.setParameter("ncContract", req.getNcContract());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcLocation())) {
+            query.setParameter("ncLocation", req.getNcLocation());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcFactoryCode())) {
+            query.setParameter("ncFactoryCode", req.getNcFactoryCode());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcProject())) {
+            query.setParameter("ncProject", req.getNcProject());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcPriority())) {
+            query.setParameter("ncPriority", req.getNcPriority());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcProgramcode())) {
+            query.setParameter("ncProgramcode", req.getNcProgramcode());
+        }
+        if(!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
+            query.setParameter("customerNumber", req.getCustomerNumber());
+        }
+        if(!StringHelper.isNullorEmpty(req.getWorkCenter())) {
+            query.setParameter("workCenter", req.getWorkCenter());
+        }
+        if(!StringHelper.isNullorEmpty(req.getNcRecNum())) {
+             query.setParameter("ncRecNum", req.getNcRecNum());
+        }
+        
+        boolean showGroupInfo = groupByMap.get("groupTable") != null && groupByMap.get("joinGroup") != null && groupByMap.get("groupDesc") != null;
+        
+        List<Object[]> results = query.list();
+                 
+        Map<String, NcagingGroupDTO> ncAgingGroupMap = new HashMap<>();
+        if(results != null && !results.isEmpty()) {
+            for(Object[] result : results) {
+                NcAgingSubGroupDTO subgroupDTO = new NcAgingSubGroupDTO();
+                subgroupDTO.setBeforeStatus((String)result[0]);
+                subgroupDTO.setAfterStatus((String)result[1]);
+                subgroupDTO.setNcQty(Long.parseLong(((Number)result[2]).toString()));
+                subgroupDTO.setDelayTime((BigDecimal)result[3]);
+                subgroupDTO.setAvgHoursDelay((BigDecimal)result[4]);
+                subgroupDTO.setAvgDaysDelay((BigDecimal)result[5]);
+                String groupValue = (result[6] != null) ? result[6].toString() : "";
+                String groupDesc = null;
+                if(showGroupInfo) {
+                    groupDesc = (String)result[7];
+                }
+                
+                NcagingGroupDTO groupDTO = ncAgingGroupMap.get(groupValue);
+                if(groupDTO == null) {
+                    groupDTO = new NcagingGroupDTO();
+                    groupDTO.setGroupHeader(groupByMap.get("groupHeader"));
+                    groupDTO.setGroup(groupValue);
+                    groupDTO.setGroupDesc(groupDesc);
+                    groupDTO.setNcAgingList(new ArrayList<NcAgingSubGroupDTO>());
+                    ncAgingGroupMap.put(groupValue, groupDTO);
+                }
+                groupDTO.getNcAgingList().add(subgroupDTO);
+            }
+        }
+        
+        for(Map.Entry<String, NcagingGroupDTO> entry : ncAgingGroupMap.entrySet()) {
+            long totalCaQty = 0;
+            BigDecimal totalHoursDelay = BigDecimal.ZERO;
+            BigDecimal totalDaysDelay = BigDecimal.ZERO;
+            NcagingGroupDTO group = entry.getValue();
+            for(NcAgingSubGroupDTO subgroup : group.getNcAgingList()) {
+                totalCaQty += subgroup.getNcQty();
+                BigDecimal weightedAvgHoursDelay =
+                        subgroup.getAvgHoursDelay().multiply(BigDecimal.valueOf(subgroup.getNcQty()));
+                totalHoursDelay = totalHoursDelay.add(weightedAvgHoursDelay);
+                BigDecimal weightedAvgDaysDelay =
+                        subgroup.getAvgDaysDelay().multiply(BigDecimal.valueOf(subgroup.getNcQty()));
+                totalDaysDelay = totalDaysDelay.add(weightedAvgDaysDelay);
+            }
+            group.setTotalNcQty(totalCaQty);
+            group.setAvgHoursDelay(totalHoursDelay.divide(BigDecimal.valueOf(totalCaQty), 2, RoundingMode.HALF_UP));
+            group.setAvgDaysDelay(totalDaysDelay.divide(BigDecimal.valueOf(totalCaQty), 2, RoundingMode.HALF_UP));
+            group.setTotalDelayTime(totalHoursDelay);
+        }
+        
+        response = new ArrayList<>(ncAgingGroupMap.values());
+            
+        return response;
+    }
+    
+    public String getNcAgingSql(NcAgingRequestDTO request, List<String> businessUnitList, Map<String, String> groupByMap) {
+        StringBuilder sb = new StringBuilder( 2048 );
+        boolean showGroupInfo = groupByMap.get("groupTable") != null && groupByMap.get("joinGroup") != null && groupByMap.get("groupDesc") != null;
+        String joiNc = (", " + groupByMap.get("joinNc"));
+        sb.append(" SELECT aging.BEFORE_STAT as beforeStatus, aging.AFTER_STAT as afterStatus, \n"
+                + " COUNT(*) as statusChangeQty, SUM(aging.DELAY_MIN) / 60.0 as dailyTimeHours, \n"
+                + "AVG(aging.DELAY_MIN) / 60.0 as averageHoursDelay, AVG(aging.DELAY_MIN) / 480.0 as averageDaysDelay \n");
+        if("aging.BEFORE_STAT".equals(groupByMap.get("joinNc"))) {
+            joiNc = "";
+        }
+        else if("dateOfAction".equals(request.getGroupBy())) {
+            joiNc = ", CONVERT(nvarchar(12), aging.ACTION_DATE, 111) ";
+            sb.append(joiNc + "as actionDate \n");
+        }
+        else {
+            sb.append(joiNc + " \n");
+        }
+        
+        if(showGroupInfo) {
+            sb.append(" , grp." + groupByMap.get("groupDesc") + " \n");
+        }
+        sb.append(" FROM NONCONFORM AS nc INNER JOIN NC_AGING as aging ON nc.ncsn = aging.ncsn \n"
+                + "INNER JOIN NC_TYPE as ncType ON nc.NC_TYPE = ncType.TYPE_CODE \n");
+        
+        if(showGroupInfo) {
+            sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " as grp ON " + groupByMap.get("joinNc") + " = grp." + groupByMap.get("joinGroup")
+            +" AND nc.BUSINESS_UNIT = grp.BUSINESS_UNIT \n");
+        }
+        sb.append(" WHERE aging.ACTION_DATE >= :dateOfActionFrom AND aging.ACTION_DATE <= :dateOfActionTo \n");
+        sb.append(" AND aging.BEFORE_STAT <> '-'");
+        sb.append(" AND nc.NC_TYPE in (:ncTypes) \n");
+        sb.append(" AND nc.NC_STATUS in (:ncStatuses) ");
+        sb.append(" AND nc.BUSINESS_UNIT IN (:businessUnits) \n");
+        
+        if(!StringHelper.isNullorEmpty(request.getNcNumber())) {
+            if(request.getNcNumber().contains("%") || request.getNcNumber().contains("_")) {
+               sb.append(" AND nc.NCNUMBER LIKE (:ncnumber) \n"); 
+            } else {
+               sb.append(" AND nc.NCNUMBER = (:ncnumber) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcPo())) {
+            if(request.getNcPo().contains("%") || request.getNcPo().contains("_")) {
+               sb.append(" AND nc.NC_PO LIKE (:ncPo) \n"); 
+            } else {
+               sb.append(" AND nc.NC_PO = (:ncPo) \n");
+            }
+        }
+        if(!isNull(request.getNcLn())) {
+            sb.append(" AND nc.NC_LN = (:ncLn) \n");
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcSupplier())) {
+            if(request.getNcSupplier().contains("%") || request.getNcSupplier().contains("_")) {
+               sb.append(" AND nc.NC_SUPPLIER LIKE (:ncSupplier) \n"); 
+            } else {
+               sb.append(" AND nc.NC_SUPPLIER = (:ncSupplier) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcPn())) {
+            if(request.getNcPn().contains("%") || request.getNcPn().contains("_")) {
+               sb.append(" AND nc.NC_PN LIKE (:ncPn) \n"); 
+            } else {
+               sb.append(" AND nc.NC_PN = (:ncPn) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcCommodity())) {
+            if(request.getNcCommodity().contains("%") || request.getNcCommodity().contains("_")) {
+               sb.append(" AND nc.NC_COMMODITY LIKE (:ncCommodity) \n"); 
+            } else {
+               sb.append(" AND nc.NC_COMMODITY = (:ncCommodity) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcRecNum())) {
+            if(request.getNcRecNum().contains("%") || request.getNcRecNum().contains("_")) {
+               sb.append(" AND nc.NC_REC_NUM LIKE (:ncRecNum) \n"); 
+            } else {
+               sb.append(" AND nc.NC_REC_NUM = (:ncRecNum) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getWhoModified())) {
+            if(request.getWhoModified().contains("%") || request.getWhoModified().contains("_")) {
+               sb.append(" AND nc.NC_WHO_RESP LIKE (:ncWhoResp) \n"); 
+            } else {
+               sb.append(" AND nc.NC_WHO_RESP = (:ncWhoResp) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcContract())) {
+            if(request.getNcContract().contains("%") || request.getNcContract().contains("_")) {
+               sb.append(" AND nc.NC_CONTRACT LIKE (:ncContract) \n"); 
+            } else {
+               sb.append(" AND nc.NC_CONTRACT = (:ncContract) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcLocation())) {
+            if(request.getNcLocation().contains("%") || request.getNcLocation().contains("_")) {
+               sb.append(" AND nc.NC_LONCTION LIKE (:ncLocation) \n"); 
+            } else {
+               sb.append(" AND nc.NC_LONCTION = (:ncLocation) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcFactoryCode())) {
+            if(request.getNcFactoryCode().contains("%") || request.getNcFactoryCode().contains("_")) {
+               sb.append(" AND nc.FACTORY_CODE LIKE (:ncFactoryCode) \n"); 
+            } else {
+               sb.append(" AND nc.FACTORY_CODE = (:ncFactoryCode) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcProject())) {
+            if(request.getNcProject().contains("%") || request.getNcProject().contains("_")) {
+               sb.append(" AND nc.NC_PROJECT LIKE (:ncProject) \n"); 
+            } else {
+               sb.append(" AND nc.NC_PROJECT = (:ncProject) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcPriority())) {
+            if(request.getNcPriority().contains("%") || request.getNcPriority().contains("_")) {
+               sb.append(" AND nc.NC_PRIORITY LIKE (:ncPriority) \n"); 
+            } else {
+               sb.append(" AND nc.NC_PRIORITY = (:ncPriority) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getNcProgramcode())) {
+            if(request.getNcProgramcode().contains("%") || request.getNcProgramcode().contains("_")) {
+               sb.append(" AND nc.NC_PROGRAMCODE LIKE (:ncProgramcode) \n"); 
+            } else {
+               sb.append(" AND nc.NC_PROGRAMCODE = (:ncProgramcode) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getCustomerNumber())) {
+            if(request.getCustomerNumber().contains("%") || request.getCustomerNumber().contains("_")) {
+               sb.append(" AND nc.CUSTOMER_NUMBER LIKE (:customerNumber) \n"); 
+            } else {
+               sb.append(" AND nc.CUSTOMER_NUMBER = (:customerNumber) \n");
+            }
+        }
+        if(!StringHelper.isNullorEmpty(request.getWorkCenter())) {
+            if(request.getWorkCenter().contains("%") || request.getWorkCenter().contains("_")) {
+               sb.append(" AND nc.WORK_CENTER LIKE (:workCenter) \n"); 
+            } else {
+               sb.append(" AND nc.WORK_CENTER = (:workCenter) \n");
+            }
+        }
+        
+        sb.append(" GROUP BY aging.BEFORE_STAT, aging.AFTER_STAT "+ joiNc);
+        if(showGroupInfo) {
+            sb.append(" , grp." + groupByMap.get("groupDesc") + " \n");
+        }
+        return sb.toString();
     }
     
     private String ncParetoCountColumn(NcParetoRequestDTO req){

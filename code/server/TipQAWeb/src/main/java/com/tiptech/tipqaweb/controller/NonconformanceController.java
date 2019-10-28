@@ -1,4 +1,4 @@
-// LINT_TAG 49C1513EAB1A2031526F709579A65448E26A8F97BE83CF452532AA558F209B1F
+// LINT_TAG E3800B68E60B09B9B7F29AA0CA6EEAF0D144CD8AD308AC7555EDC1A2D18D65F4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -100,6 +100,7 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqaservices.service.ValidationService;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCaCoLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
@@ -1477,10 +1478,38 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/ncToChRelation", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> downloadNcToChRelationReport(@RequestBody NCToCHRelationRequestDTO req) {
+    public ResponseEntity<byte[]> downloadNcToChRelationReport(@ModelAttribute NCToCHRelationRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
                 ReportResponseDTO attachment = nonconformanceReportService.generateNcToChRelationReport(req);
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                .filename(filename)
+                .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/nc/aging", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadNcAgingReport(@RequestBody NcAgingRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+                ReportResponseDTO attachment = nonconformanceReportService.generateAgingReport(req);
                 byte[] contents = attachment.getAttachment();
 
                 HttpHeaders headers = new HttpHeaders();

@@ -1,4 +1,4 @@
-// LINT_TAG FF4BAFE9A0CA3743C9E1E7EFA3B39BCD4FAF6CBA7637A350D3F50699310F386E
+// LINT_TAG F30809F173AA2C660231BB283CEFFB07FE76B5659DDF0BD59B9B58357F34D81A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,12 +26,14 @@ import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcAgingRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcCreatePreDispReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoCountDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoListDTO;
 import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanReportDTO;
+import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
@@ -370,6 +372,103 @@ public class NonconformanceReportService {
         String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncToChRelation" + File.separator + "ncToChRelation.jasper";
         response = this.fillNcToChRelationReport(compiledReportFilePath, request);
         return response;
+    }
+    
+    public ReportResponseDTO generateAgingReport(NcAgingRequestDTO request) throws JRException, IOException, Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncAging" + File.separator + "ncAging.jasper";
+        response = this.fillAging(compiledReportFilePath, request);
+
+        return response;
+    }
+    
+    public ReportResponseDTO fillAging(String compiledReportFilePath, NcAgingRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
+
+        List<String> businessUnits = new ArrayList<>();
+        businessUnits.add(request.getBusinessUnit());
+        
+        Map<String, String> groupMap = getNcAgingGroupBy(request.getGroupBy());
+        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        
+        List<NcagingGroupDTO> ncAgingGroupData = nonconformanceDAO.getNcAging(request, businessUnits, groupMap);
+        JRBeanCollectionDataSource ncAgingGroupDataSource = new JRBeanCollectionDataSource(ncAgingGroupData);
+        
+        Map parameters = new HashMap();
+
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat("M/d/yyyy");
+        
+        parameters.put("dateRange", simpleDateFormat.format(request.getDateCreatedFrom()) + " to "
+                + simpleDateFormat.format(request.getDateCreatedTo()));
+        parameters.put("groupByName", groupMap.get("groupHeader"));
+        parameters.put("reportHeader", "NC Aging");
+        parameters.put("ncAgingGroupDataSource", ncAgingGroupDataSource);
+        if(request.isShowSqlQuery()) {
+            parameters.put("sqlString", nonconformanceDAO.getNcAgingSql(request, businessUnits, groupMap));
+            parameters.put("hasSqlString", true);            
+        }else{
+             parameters.put("hasSqlString", false); 
+        }
+        
+        long start = System.currentTimeMillis();
+
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters,  new JREmptyDataSource());
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        
+        if(request.isIsReportTypePDF()){
+            reportService.exportToPdf(jasperPrint, response, "NC Aging.pdf");
+        }else{
+            reportService.exportToExcel(jasperPrint, response, "NC Aging.pdf");
+        }
+        
+        return response;
+    }
+    
+        private Map<String,String> getNcAgingGroupBy(String groupBy){
+        Map<String,String> map = new HashMap<>();
+        switch(groupBy){
+            case "department":
+                map.put("joinNc", "nc.NC_DEPT_RESP");
+                map.put("groupTable", "G_DEPARTMENTS");
+                map.put("joinGroup", "DEPT_NUMBER");
+                map.put("groupDesc", "DEPT_NAME");
+                map.put("groupHeader", "Department");
+                break;
+            case "factoryCode":
+                map.put("joinNc", "nc.NC_FACTORY_CODE");
+                map.put("groupTable", "G_FACTORY_CODE");
+                map.put("joinGroup", "FACTORY_CODE");
+                map.put("groupDesc", "FACTORY_DESC");
+                map.put("groupHeader", "Factory Code");
+                break;
+            case "ncType":
+                map.put("joinNc", "nc.NC_TYPE");
+                map.put("groupTable", null);
+                map.put("joinGroup", null);
+                map.put("groupDesc", null);
+                map.put("groupHeader", "NC Type");
+                break;
+            case "dateOfAction":
+                map.put("joinNc", "aging.ACTION_DATE");
+                map.put("groupTable", null);
+                map.put("joinGroup", null);
+                map.put("groupDesc", null);
+                map.put("groupHeader", "Date of Action");
+                break;
+            case "noGrouping":
+                map.put("joinNc", "aging.BEFORE_STAT");
+                map.put("groupTable", null);
+                map.put("joinGroup", null);
+                map.put("groupDesc", null);
+                map.put("groupHeader", "No Grouping");
+                break;
+            default:
+                break;
+        }
+        
+        return map;
     }
     
     public ReportResponseDTO fillDailyActivityReport(String compiledReportFilePath, NCDailyActivityLogRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {
