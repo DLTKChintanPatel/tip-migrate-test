@@ -1,4 +1,4 @@
-// LINT_TAG D3EBF3B43688BC7963B269D98994732F4292B33E7D7EF291B55B8154738B06E8
+// LINT_TAG 36D35879ADC2E88DDD9083629D1914CCF8C7780435A68F4C8A11CCF050E03876
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqadatamodel.dto.GetNcMultipleReceiverResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetReceiverTracebilityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
@@ -16,7 +15,6 @@ import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcProcessReportTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformListRequestDTO;
@@ -33,12 +31,15 @@ import com.tiptech.tipqaservices.dto.ApprovalGroupResponseDTO;
 import com.tiptech.tipqaservices.dto.BaseNonconformanceDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CheckModifyDTO;
+import com.tiptech.tipqaservices.dto.CreateMultiNcDTO;
 import com.tiptech.tipqaservices.dto.DefectCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.DefectLocationResponseDTO;
 import com.tiptech.tipqaservices.dto.DispositionCodeResponseDTO;
 import com.tiptech.tipqaservices.dto.FindFormDispositionResponseDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodeFromProcessCodeAndDefLocRequestDTO;
 import com.tiptech.tipqaservices.dto.GDefectCodesListDTO;
+import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
+import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
 import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCRequestDTO;
 import com.tiptech.tipqaservices.dto.GetTotalNcQtyForLinkedNCResponseDTO;
 import com.tiptech.tipqaservices.dto.NCApprovalCommentsRequestDTO;
@@ -47,6 +48,7 @@ import com.tiptech.tipqaservices.dto.NcActionHistoryResponseDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcApprovalsListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListRequestDTO;
+import com.tiptech.tipqaservices.dto.NcAssocWorkOrdersListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcCreateAndUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.NcHoldOrReleaseRequestDTO;
@@ -56,24 +58,31 @@ import com.tiptech.tipqaservices.dto.NcKeyDataUpdateListRequestDTO;
 import com.tiptech.tipqaservices.dto.NcLetterAndLineRequestDTO;
 import com.tiptech.tipqaservices.dto.NcLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NcMultipleNcsnRequestDTO;
+import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusRequestDTO;
 import com.tiptech.tipqaservices.dto.NcProcessToNextStatusResponseDTO;
+import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcReverseRequestDTO;
 import com.tiptech.tipqaservices.dto.NcSerialClsListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialCreateListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialDispListDTO;
 import com.tiptech.tipqaservices.dto.NcSerialMasterListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcSortApprovalRequestDTO;
-import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
-import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeListResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeObjectResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.NcTypeSaveRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.NclineCListDTO;
 import com.tiptech.tipqaservices.dto.NclineClsListDTO;
 import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
@@ -87,6 +96,8 @@ import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SimpleCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardClosureRequestDTO;
 import com.tiptech.tipqaservices.dto.StandardClosureResponseDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
+import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberRequestDTO;
 import com.tiptech.tipqaservices.dto.ValidatePartNumberResponseDTO;
@@ -109,16 +120,6 @@ import com.tiptech.tipqadatamodel.dto.NcListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcPopup75ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialCreateListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
-import com.tiptech.tipqaservices.dto.GDllFormsRequestDTO;
-import com.tiptech.tipqaservices.dto.GDllFormsResponseDTO;
-import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveRequestDTO;
-import com.tiptech.tipqaservices.dto.NcPopup75DetailDataSaveResponseDTO;
-import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
-import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
-import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
-import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
-import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.service.NcPopupService;
 import com.tiptech.tipqaservices.service.NcTypeService;
 import com.tiptech.tipqaservices.service.NonconformSplitService;
@@ -2072,6 +2073,21 @@ public class NonconformanceController {
             headers.setContentDispositionFormData("", "");
             byte[] contents = new byte[0];
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/nc/getNcTypesForReport", method = RequestMethod.PUT)
+    public @ResponseBody NcTypesForReportResponseDTO getNcTypesForReport(@RequestBody BaseRequestDTO req) {
+        NcTypesForReportResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = nonconformanceReportService.getNcTypesForReport(req);
+            }
+        } catch (Exception e) {
+            response = new NcTypesForReportResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
         }
         return response;
     }

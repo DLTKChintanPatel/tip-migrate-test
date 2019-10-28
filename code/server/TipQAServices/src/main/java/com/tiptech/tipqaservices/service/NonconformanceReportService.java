@@ -1,4 +1,4 @@
-// LINT_TAG CDB97A4BDD299A8A141E52A5589AB906202A2CD0EDC1BA79897DB52C5AF4B58D
+// LINT_TAG 16BC3C0C1BD1033EFAFA22105FC60CC85E8B709D282EE428F45CE8B7FB0E5AAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -9,12 +9,13 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
-import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.DefectCodesDAO;
 import com.tiptech.tipqadatamodel.dao.DispositionCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GCauseCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
+import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -30,13 +31,14 @@ import com.tiptech.tipqadatamodel.domain.NcAging;
 import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcProcessReport;
 import com.tiptech.tipqadatamodel.domain.NcSerialMaster;
+import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
+import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Ncline;
 import com.tiptech.tipqadatamodel.domain.NclineC;
 import com.tiptech.tipqadatamodel.domain.NclineCls;
 import com.tiptech.tipqadatamodel.domain.NclineD;
-import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
-import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.NCDailyActivityLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NCToCHRelationRequestDTO;
@@ -54,16 +56,13 @@ import com.tiptech.tipqadatamodel.dto.NcParetoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcTaskPlanReportDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaRelDataSourceDTO;
 import com.tiptech.tipqadatamodel.dto.NcToCaReportRequestDTO;
+import com.tiptech.tipqadatamodel.dto.NcToChRelationDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeExtDTO;
 import com.tiptech.tipqadatamodel.dto.SubassyComponentPartInfoDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.NcBaseDTO;
-import com.tiptech.tipqaservices.dto.NcClosureReportDTO;
-import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
-import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
-import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
@@ -85,6 +84,14 @@ import java.util.Map;
 import static java.util.Objects.isNull;
 import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
+
+import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.NcBaseDTO;
+import com.tiptech.tipqaservices.dto.NcClosureReportDTO;
+import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
+import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
+import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -94,6 +101,8 @@ import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+
+import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
 import org.apache.commons.io.FileUtils;
 
@@ -148,6 +157,9 @@ public class NonconformanceReportService {
     
     @Autowired
     private CorrectiveActionDAO correctiveActionDAO;
+
+    @Autowired
+    private NcTypeDAO ncTypeDAO;
     
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -1683,4 +1695,17 @@ public class NonconformanceReportService {
         }
         return response;
     }
+
+    public NcTypesForReportResponseDTO getNcTypesForReport(BaseRequestDTO request) {
+        NcTypesForReportResponseDTO response = new NcTypesForReportResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<NcTypeExtDTO> activeNcTypeRecords = ncTypeDAO.getNcTypeList(businessUnitList);
+        List<String> activeNcTypes = activeNcTypeRecords.stream().map(NcTypeExtDTO::getTypeCode).distinct().sorted().collect(Collectors.toList());
+        response.setActiveNcTypes(activeNcTypes);
+        List<NcTypeHist> inactiveNcTypeRecords = ncTypeDAO.getNcTypeHistoryList(businessUnitList);
+        List<String> inactiveNcTypes = inactiveNcTypeRecords.stream().map(NcTypeHist::getTypeCode).distinct().sorted().collect(Collectors.toList());
+        response.setAllNcTypes(inactiveNcTypes);
+        return response;
+    }
+
 }
