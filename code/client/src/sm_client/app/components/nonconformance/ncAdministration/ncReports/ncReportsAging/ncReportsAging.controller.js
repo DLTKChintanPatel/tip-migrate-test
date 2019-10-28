@@ -1,4 +1,4 @@
-// LINT_TAG 2AA84F74BEA39C55E742E67C27F4EE4460F3D82BD50F8BC5C109A1301713682E
+// LINT_TAG BF73E6DCD417ECA44BE36D761D62FFD18C4C38EF0C1390ED1C7DB0225055988A
 
 'use strict';
 import $log from 'hlog';
@@ -86,7 +86,7 @@ class ncReportsAgingController extends ncReportsController {
             this.domain.downloadReportScope = this;
             angular.element('#downloadCommentsModel').modal('show');
         } else {
-            this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING);
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING);
             angular.element('#warningMess').modal('show');
             return;
         }
