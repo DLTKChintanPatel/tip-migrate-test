@@ -1,4 +1,4 @@
-// LINT_TAG 221E4D59F8DA6715A6D01406D0DF87FAE1270969F7E4C6943F2AB2D3A04B0218
+// LINT_TAG AD21592D0738CEEDC2B11045F12F336EDA00C0FA451AF4AAB646EE67C0CDEE7F
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -48,7 +48,7 @@ class CaReportsToAmRelationController extends caReportsController {
     }
     resetFields() {
         this.record.caNumber = null;
-        this.record.calocationCode = null;
+        this.record.caLocation = null;
         this.record.caPartNumber = null;
         this.record.showSqlQuery = false;
         this.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
