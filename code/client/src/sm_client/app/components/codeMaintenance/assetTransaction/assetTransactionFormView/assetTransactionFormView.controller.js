@@ -1,4 +1,4 @@
-// LINT_TAG EA2A0A59C5CC766C863F7C10D35AD15221037C308165BF9F528DA103DA2D673
+// LINT_TAG BF3480BE1DF9602EAD438817D4B04C15FCAD5113D8A55958FA7CECDDA47CB111
 'use strict';
 import AssetTransactionController from '../assetTransaction.controller';
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
@@ -26,6 +26,10 @@ class AssetTransactionFormViewController extends AssetTransactionController {
             this.record = {
                 "businessUnit": this.userData.businessUnit,
             };
+        }
+
+        if (this.userData.restrictCustomer) {
+            this.record.customerName = this.userData.restrictCustomer;
         }
 
         let self = this;

@@ -1,4 +1,4 @@
-// LINT_TAG 3EEEB3CE008185C9CED92CE76A1AFFAAD7BD42D0993C2B25D0593C30798B1BF2
+// LINT_TAG 41939A9BEFF86C21AEF96CD64D0C9EBD957F7A6A7414FBB749E8CC9FA5193A66
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -174,6 +174,9 @@ class ncReportsListingController extends ncReportsController {
             { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
             { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
         ];
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     openLocationFindForm() {

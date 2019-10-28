@@ -1,4 +1,4 @@
-// LINT_TAG F758D1311CF6DEAFE034BA744885C8E8D75D04878FCD016DF09C9D943909775C
+// LINT_TAG D785AE9F5AD89119094B7D7F104D76613D4EAF3F0F220C66C118C884B9AC3608
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -233,6 +233,9 @@ class caReportsListingController extends caReportsController {
             { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
         ];
         this.domain.reportType = { "value": 'PDF', "text": '{{vm.vari[0].PDF_FILE}}' };
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     allOpenCaStatus() {

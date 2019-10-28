@@ -1,4 +1,4 @@
-// LINT_TAG 8C7F8006E4FFEB979E90F4ACE684E35401BB9BC9491B6C385EAB18733A77C671
+// LINT_TAG 1C98D7F3DE1457837C2467104D8005CC82AC11D5C1983D88F36A14F24C9B3536
 
 'use strict';
 import $log from 'hlog';
@@ -199,6 +199,9 @@ class ncReportsAgingController extends ncReportsController {
         this.record.reportOption = "R";
         this.record.includeInactive = false;
         this.record.showSqlQuery = false;
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     setNcStatus() {

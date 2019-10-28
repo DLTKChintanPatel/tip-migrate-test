@@ -1,4 +1,4 @@
-// LINT_TAG F9575103D1E5BFF559F8E9D06059385CC9E9BE8CA7EC6D34310734970BF75686
+// LINT_TAG 27940761B20EC7E1A36296E3BE25003D00EE847B0B2E2033D397F6752AD1CB84
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -350,7 +350,7 @@ class AuditProcessController extends ComponentController {
                 "businessUnit":         this.userData.businessUnit,
                 "contract":             null,
                 "customerName":         null,
-                "customerNumber":       null,
+                "customerNumber":       this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
                 "dateApproved":         null,
                 "dateCompleted":        null,
                 "dateStarted":          null,

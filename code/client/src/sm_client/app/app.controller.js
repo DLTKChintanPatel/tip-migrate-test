@@ -1,4 +1,4 @@
-// LINT_TAG 5BFD40887352C5FDA5D3D1380BBDE0100E2732C7373EF41195A9F45F112A1638
+// LINT_TAG 19C2182D1DD42B4BBCB997509E7A59F1A7A4475BF3DA7214854BA60BC0FC3157
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3947,7 +3947,7 @@ class AppController extends ComponentController {
                                         "accessType": (this.userData.menuAccessMap.CHfrmChCostWorkType509 ? this.userData.menuAccessMap.CHfrmChCostWorkType509.accessType : "N")
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('CHfrmChCustomerTypeCode509'),
+                                        "isVisible":  this.userCanViewPage('CHfrmChCustomerTypeCode509') && !this.userData.restrictCustomer,
                                         "name":       lang.CUSTOMER_TYPE,
                                         "url":        "app.codemaintenance.customertype.customertypequery",
                                         "parentName": "app.codemaintenance.customertype",
@@ -4535,7 +4535,7 @@ class AppController extends ComponentController {
                             {
                                 "li": [
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmCustomerMaster953'),
+                                        "isVisible":  this.userCanViewPage('MDfrmCustomerMaster953') && !this.userData.restrictCustomer,
                                         "name":       lang.CUSTOMER_MASTER,
                                         "url":        "app.codemaintenance.customermaster.customermasterquery",
                                         "parentName": "app.codemaintenance.customermaster",

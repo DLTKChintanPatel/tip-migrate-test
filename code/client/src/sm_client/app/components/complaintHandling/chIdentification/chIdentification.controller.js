@@ -1,4 +1,4 @@
-// LINT_TAG 17F6A07735543E7F7857B438034197FE7AAD7D2DD336BEA3CB724669C35ADA57
+// LINT_TAG E1F12C4A36E190C791883DD4A2540D1C7FC0271279E2DB3608ED095472732B93
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -1189,8 +1189,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         let lotQtyReadonly = (this.chType.lockChLotQty == 'T' && !this.domain.isChCreating) || (this.chType.lockChLotQty == 'T' && this.isFromChUIConfig) ? 'T' : 'F';
         this.setElementState("chSummary", "F", "O", this.chType.forceChSummary);
         this.setElementState("chQtyCh", "F", "O", this.chType.reqComplaintQuantity);
-        this.setElementState("customerNumber", "F", this.chType.customerValidate, "F");
-        this.setElementState("customerType", "F", this.chType.customerTypeValidate, "F");
+        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : "F", this.chType.customerValidate, "F");
+        this.setElementState("customerType", this.userData.restrictCustomer ? "T" : "F", this.chType.customerTypeValidate, "F");
         this.setElementState("sourceCode", "F", this.chType.sourceValidate, "F");
         this.setElementState("fracasIdentifier", "F", this.chType.validateFracasIdentifier, "F");
         this.setElementState("institution", "F", this.chType.institutionValidate, this.chType.reqInstitution);

@@ -1,4 +1,4 @@
-// LINT_TAG A76BC7B52C2DF8080E137C47EDC8FF37F3931FDAC49293418D6A5D4012EDB9F5
+// LINT_TAG 9A1761CB476C30464C31013C1D54130528CBC77E0ED0E94EE91C9EAD9EA30BA5
 'use strict';
 import RepairOrderController from '../repairOrder.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -74,7 +74,8 @@ class RepairOrderFormViewController extends RepairOrderController {
                 "appliesToFracas":     "F",
                 "useAutogenTraceInRi": "F",
                 "useProgramMrbAppr":   "F",
-                "RStatus":             "A"
+                "RStatus":             "A",
+                "customerNumber":      this.userData.restrictCustomer ? this.userData.restrictCustomer : ""
             };
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {

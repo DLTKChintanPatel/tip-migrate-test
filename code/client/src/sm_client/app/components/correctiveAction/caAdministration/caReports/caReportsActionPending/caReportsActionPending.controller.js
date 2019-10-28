@@ -1,4 +1,4 @@
-// LINT_TAG E8F9D9352DC9935184A941DD6AB6243B9536A34CA4A8C8CF25F7AB438EA7AAE
+// LINT_TAG FCE0E70E5F126C27DF9EF396BBE743C91DDE33B183BA70EFB3E70EF4C35D3138
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -254,6 +254,9 @@ class caReportsActionPendingController extends caReportsController {
         this.record.caStatus = [
             { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' }
         ];
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     openLocationFindForm() {

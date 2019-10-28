@@ -1,4 +1,4 @@
-// LINT_TAG 5F9DEB0F14443795FDE4618B7F62E26E6F0EB8D893176C35446E80D325E4E2C4
+// LINT_TAG 7EB429767C418EF26F805F6BED6070753E900B027493E3EFD649B51BA5A0BB9D
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -224,6 +224,9 @@ class caReportsHistoryController extends caReportsController {
             { "value": 'CLS', "text": '{{vm.vari[0].CLS_MULTI_SELECT}}' },
             { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
         ];
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     allOpenCaStatus() {

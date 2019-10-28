@@ -1,4 +1,4 @@
-// LINT_TAG FB534E5D63FAC1DC5CC927497A4980539E9170EA3CAA9CA90CB79A665F44FE9F
+// LINT_TAG 50E5565359EA2C442454B2096605BB2C6A31096A4BD5CCD9E7F897A43D69BE1
 
 'use strict';
 import $log from 'hlog';
@@ -196,6 +196,9 @@ class ncReportsHistoryController extends ncReportsController {
         this.record.groupBy = "partNumber";
         this.record.includeInactive = false;
         this.record.showSqlQuery = false;
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     setNcStatus() {

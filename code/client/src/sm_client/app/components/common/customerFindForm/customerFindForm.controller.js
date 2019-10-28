@@ -1,4 +1,4 @@
-// LINT_TAG E0E7F37AC1239AAFC0B95C0DF262E1AE5036DD00B9149D02B33A6768443912C
+// LINT_TAG E7D825081D0223F512F59573008F57CAD4D5FC3188210C28EC04FF3E218AC95B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -156,9 +156,14 @@ class CustomerFindFormController {
 }
 
 export function openCustomerFindForm ( pageScope, type ) {
-    angular.element( '#customer_Query' ).trigger( 'click' );
-    parentScope = pageScope;
-    moduleType = type;
+    if (pageScope.userData.restrictCustomer) {
+        angular.element( '#customerQuery' ).modal( 'hide' );
+        angular.element("#customerRestrictedQueryPrevent").modal('show');
+    } else {
+        angular.element( '#customer_Query' ).trigger( 'click' );
+        parentScope = pageScope;
+        moduleType = type;
+    }
 }
 
 export default CustomerFindFormController;

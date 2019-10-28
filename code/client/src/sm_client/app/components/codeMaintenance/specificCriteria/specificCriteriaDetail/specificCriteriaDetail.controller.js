@@ -1,4 +1,4 @@
-// LINT_TAG 9F1CD36E7E2324D64A8308B95A07F62B073CBB701EB4E88431EB0DC9577FB329
+// LINT_TAG F1333440810CD1C824F5D847FD9759A13656BE46C8D09EBA5188B72D52EBF872
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -802,7 +802,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.partNumber = this.getPartNumberBasedOnState();
         this.critRecord.operationCode = null;
         this.critRecord.processCode = null;
-        this.critRecord.customerNumber = null;
+        this.critRecord.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : null;
         this.critRecord.preloadQtyType = "1";
         this.critRecord.forceCompReplacementCount = 0;
         this.critRecord.attachmentGrpViewable = 0;
