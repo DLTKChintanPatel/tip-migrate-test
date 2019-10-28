@@ -55,7 +55,7 @@
 					<printWhenExpression><![CDATA[new Boolean($P{query} != null)]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Left"/>
-				<textFieldExpression><![CDATA["Query:" + $P{query}]]></textFieldExpression>
+				<textFieldExpression><![CDATA["Query: " + $P{query}]]></textFieldExpression>
 			</textField>
 		</band>
 	</detail>
