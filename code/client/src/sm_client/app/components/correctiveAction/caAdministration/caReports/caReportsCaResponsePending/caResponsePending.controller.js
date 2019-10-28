@@ -1,4 +1,4 @@
-// LINT_TAG 36004F44AB62810B43148AE4B407D84B508B167E4C68987AB191F90A5B918A62
+// LINT_TAG E248164E01A7E141B9E006518E14E3E4A6831F0851003B51E5C7F5CF69C60CC9
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -43,16 +43,17 @@ class caResponsePendingController extends caReportsController {
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
         this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
         this.caTypes = [];
-        this.caResponsePendingService.getCaTypeCurrentList()
-            .then(data => {
-                $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
-                } else {
-                    this.caTypes = data.caTypeList;
-                    // this.record.caType = angular.copy(data.caTypeList);
-                }
-            });
+        this.getCaTypes().done(() => {
+            this.caTypes = this.domain.activeCaTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.caTypes = this.domain.allCaTypes;
+        } else {
+            this.caTypes = this.domain.activeCaTypes;
+        }
     }
 
     // prepPramasForReport() {
@@ -170,13 +171,7 @@ class caResponsePendingController extends caReportsController {
             status.push(this.record.caStatus[i].value);
         }
 
-        let types = [];
-        if (this.record.caType) {
-            for (let i = 0; i < this.record.caType.length; i++) {
-                types.push(this.record.caType[i].type);
-            }
-        }
-        if (types.length == 0) {
+        if (!this.record.caType || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaPareto").modal("show");
             return;
@@ -184,7 +179,7 @@ class caResponsePendingController extends caReportsController {
         let params = {};
         params.dateCreatedFrom = this.record.dateCreatedFrom;
         params.dateCreatedTo =  this.record.dateCreatedTo;
-        params.caType = types;
+        params.caType = this.record.caType;
         params.caStatus = status;
         params.isReportTypePDF = this.domain.reportType.value == "PDF";
         params.showSqlQuery = this.record.showSqlQuery;
@@ -238,7 +233,7 @@ class caResponsePendingController extends caReportsController {
         this.record.reportOptionResponse = "T";
         //this.record.reportOption = "D";
         // this.record.showBlank = false;
-        //this.record.includeInactive = "F";
+        this.record.includeInactive = false;
 
         this.record.caStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
@@ -249,6 +244,7 @@ class caResponsePendingController extends caReportsController {
             { "value": 'CLS', "text": '{{vm.vari[0].CLS_MULTI_SELECT}}' },
             { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
         ];
+        this.includeInactiveChanged();
     }
 
     allOpenCaStatus() {
