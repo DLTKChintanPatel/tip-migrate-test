@@ -1,4 +1,4 @@
-// LINT_TAG 58C6A8EE5A8185271F17360AF36CC75F362C4784BEF09FF7027E9D619E14DFFE
+// LINT_TAG 138981FBD845C86E22E5B549A14E28AF722E1AA2B9219561B7685520AE43B668
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -33,16 +33,17 @@ class ncReportsListingController extends ncReportsController {
 
     activate() {
         this.ncTypes = [];
-        this.ncReportsListingService.getNcTypeList( "", "" )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.ncTypes = data.ncTypeList;
-                    this.record.ncType = data.ncTypeList;
-                }
-            } );
+        this.getNcTypes().done(() => {
+            this.ncTypes = this.domain.activeNcTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactiveTypes) {
+            this.ncTypes = this.domain.allNcTypes;
+        } else {
+            this.ncTypes = this.domain.activeNcTypes;
+        }
     }
 
     downloadReport () {
@@ -98,13 +99,8 @@ class ncReportsListingController extends ncReportsController {
             status.push(this.record.ncStatus[i].value);
         }
 
-        let type = [];
-        for (let i = 0; i < this.record.ncType.length; i++) {
-            type.push(this.record.ncType[i].typeCode);
-        }
-
         let params = {
-            "ncTypes":           type,
+            "ncTypes":           this.record.ncType,
             "dateCreatedFrom":   this.record.dateCreatedFrom,
             "dateCreatedTo":     this.record.dateCreatedTo,
             // dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
@@ -182,7 +178,7 @@ class ncReportsListingController extends ncReportsController {
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
-        this.domain.reportType.value = "PDF";
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
         this.record.groupBy = "partNumber";
         this.record.showBlank = true;
         this.record.ncStatus = [

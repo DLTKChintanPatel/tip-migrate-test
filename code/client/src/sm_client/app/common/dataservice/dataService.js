@@ -1,4 +1,4 @@
-// LINT_TAG 1DE93CD84006BB74D9EA011638DE52FB10654E4CBA5D3565D2065D986EB73CFC
+// LINT_TAG 11B93BB465A3A44D10B9291357B908C5104C50EB0BE5063E45C23292BBA4122F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8356,6 +8356,10 @@ class DataService {
 
     getCaTypesForReport(params) {
         return this.doPut("ca/getCaTypesForReport", params);
+    }
+
+    getNcTypesForReport(params) {
+        return this.doPut("/nc/getNcTypesForReport", params);
     }
 
     static factory($q, $http, restService) {

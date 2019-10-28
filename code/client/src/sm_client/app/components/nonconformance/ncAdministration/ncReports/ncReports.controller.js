@@ -1,4 +1,4 @@
-// LINT_TAG 223B5959E4182B99C52742F07F1FE92CC625EFFC15AD10FA99A3D48ABAA66B7C
+// LINT_TAG 6E0E330990C19F5B6A1377F0D3F265B245E1BF7E732A13247B88EDDAA213838C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -42,6 +42,29 @@ class NcReportsController extends ComponentController {
         if (this.domain.downloadReportScope) {
             this.domain.downloadReportScope.downloadReport();
         }
+    }
+
+    getNcTypes() {
+        var deferred =  jQuery.Deferred();
+        this.domain.activeNcTypes  = [];
+        this.domain.allNcTypes = [];
+        var params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getNcTypesForReport(params).then(result => result.data).then(data => {
+            $log.info( 'Received: ', data );
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningModal').modal('show');
+                deferred.reject();
+            } else {
+                this.domain.activeNcTypes = data.activeNcTypes;
+                this.domain.allNcTypes = data.allNcTypes;
+                deferred.resolve();
+            }
+        });
+
+        return deferred.promise();
     }
 }
 export default NcReportsController;
