@@ -1,4 +1,4 @@
-// LINT_TAG F6856D7044390D1F37CC6618D03C79FE24E416C03A1E3174F1AB4915D985AA7E
+// LINT_TAG DC2C94E49923A47F6FA62ABF461D808586DBF96E75D43BC2C19720AE3C5A8C
 
 'use strict';
 import $log from 'hlog';
@@ -48,16 +48,17 @@ class ncReportsHistoryController extends ncReportsController {
 
     activate() {
         this.ncTypes = [];
-        this.ncReportsHistoryService.getNcTypeList( "", "" )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.ncTypes = data.ncTypeList;
-                    this.record.ncType = data.ncTypeList;
-                }
-            } );
+        this.getNcTypes().done(() => {
+            this.ncTypes = this.domain.activeNcTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.ncTypes = this.domain.allNcTypes;
+        } else {
+            this.ncTypes = this.domain.activeNcTypes;
+        }
     }
 
     validateDates(a, b) {
@@ -116,13 +117,14 @@ class ncReportsHistoryController extends ncReportsController {
             status.push(this.record.ncStatus[i].value);
         }
 
-        let type = [];
-        for (let i = 0; i < this.record.ncType.length; i++) {
-            type.push(this.record.ncType[i].typeCode);
+        if (!this.record.ncType || this.record.ncType.length == 0 || status.length == 0) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING;
+            angular.element("#warningMessNcHistory").modal("show");
+            return;
         }
 
         let params = {
-            "ncTypes":              type,
+            "ncTypes":              this.record.ncType,
             "dateCreatedFrom":      this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             "dateCreatedTo":        this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
             "ncNumber":             this.record.ncNumber != undefined ? this.record.ncNumber : "",
@@ -194,6 +196,7 @@ class ncReportsHistoryController extends ncReportsController {
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
+        this.includeInactiveChanged();
     }
 
     setNcStatus() {
@@ -377,6 +380,10 @@ class ncReportsHistoryController extends ncReportsController {
         if (selectedRowsData && selectedRowsData.length > 0) {
             this.record.whoModified = selectedRowsData[0].loginId;
         }
+    }
+
+    warningClickOk() {
+        angular.element("#warningMessNcHistory").modal("hide");
     }
 }
 
