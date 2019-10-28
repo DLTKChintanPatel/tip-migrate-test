@@ -1,4 +1,4 @@
-// LINT_TAG 7016E5C4B2AF7A906D9A1EBCFA2C67D758A78383FCFFA9982A7E9CAE3D219911
+// LINT_TAG FC17AD6217C8074EB0EFB73C4D5F272EDC6E42A438976BBB901CF5926E3765F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1329,12 +1329,11 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caResponsePendingDataSource = new JRBeanCollectionDataSource(caResponsePendingReport);
 
         Map parameters = new HashMap();
-        parameters.put("reportHeader", "CA Response Pending");
         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("MM/dd/yyyy");
         String dateRange = simpleDateFormat.format(request.getDateCreatedFrom()) +" TO "+ simpleDateFormat.format(request.getDateCreatedTo());
         parameters.put("dateRange", dateRange);
         parameters.put("caResponsePendingDataSource", caResponsePendingDataSource);
-        parameters.put("reportHeader", "Ca "+ ( request.isReportOptionResponse() ? "" : "Overdue " )+ "Response Pending");
+        parameters.put("reportHeader", "CA "+ ( request.isReportOptionResponse() ? "" : "Overdue " )+ "Response Pending");
         if(request.isShowSqlQuery()) {
             String sqlString = correctiveActionDAO.getCaResponsePendingSql(request);
             sqlString+="\n";
