@@ -1,4 +1,4 @@
-// LINT_TAG 838ECC3D4E64132799971E742AD8F05CD31EDF2A3ECAED6BE5CB20515BCF147E
+// LINT_TAG 58C6A8EE5A8185271F17360AF36CC75F362C4784BEF09FF7027E9D619E14DFFE
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -20,11 +20,11 @@ import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCe
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class ncReportsListingController extends ncReportsController {
-    constructor(ncReportsListingService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
-        super('ncReportsListing', dataService, ncprocessreporttypedomain, ncReportsListingService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(ncReportsListingService, dataService, $state, ncreportsdomain, $stateParams, $q, $scope, $timeout) {
+        super('ncReportsListing', dataService, ncreportsdomain, ncReportsListingService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = ncprocessreporttypedomain;
+        this.domain = ncreportsdomain;
         this.ncReportsListingService = ncReportsListingService;
         this.record = {};
         this.setupReport();
@@ -43,10 +43,6 @@ class ncReportsListingController extends ncReportsController {
                     this.record.ncType = data.ncTypeList;
                 }
             } );
-    }
-
-    triggerReport() {
-        this.downloadReport();
     }
 
     downloadReport () {
@@ -138,10 +134,20 @@ class ncReportsListingController extends ncReportsController {
             "showSqlQuery":      this.record.showSqlQuery === true ? true : false,
             "withInactiveTypes": this.record.includeInactiveTypes === true ? true : false,
             "withLineAndDesc":   this.record.includeLineNumber === true ? true : false,
-            "isReportTypePDF":   true,
+            "isReportTypePDF":   this.domain.reportType.value == "PDF" ? true : false,
         };
 
         return params;
+    }
+
+    chooseDownloadReportType() {
+        if (this.record.ncStatus.length <= 0 || this.record.ncType.length <= 0) {
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING);
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+        this.domain.downloadReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
     }
 
     resetFields() {
@@ -176,6 +182,7 @@ class ncReportsListingController extends ncReportsController {
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
+        this.domain.reportType.value = "PDF";
         this.record.groupBy = "partNumber";
         this.record.showBlank = true;
         this.record.ncStatus = [
@@ -272,7 +279,7 @@ class ncReportsListingController extends ncReportsController {
 
     receiverFindFormGridClickOK ( selectedRow ) {
         angular.element( '#receiverQuery' ).modal( 'hide' );
-        this.record.ncReceivernumber = selectedRow[0].receiverNum;
+        this.record.ncReceivernumber = selectedRow.receiverNum;
     }
 
     openDepartmentFindForm () {

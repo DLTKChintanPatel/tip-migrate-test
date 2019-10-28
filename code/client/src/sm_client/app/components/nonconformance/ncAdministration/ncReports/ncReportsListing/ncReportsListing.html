@@ -6,7 +6,7 @@
         <div class="col-md-4">
             <div class="pull-right">
                 <button class="btn btn-md" ng-click="vm.resetFields()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.triggerReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-click="vm.chooseDownloadReportType()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
             </div>
         </div>
     </div>
@@ -130,7 +130,7 @@
             <div class="row">
                 <div class="col-md-12">
                     <input type="checkbox" ng-model="vm.record.includeLineNumber"/>
-                    <label>{{vm.vari[0].INCLUDE_LINE_NUMBER}}</label>
+                    <label>{{vm.vari[0].INCLUDE_LINE_ITEM_DETAIL_AND_NC_DESCRIPTION}}</label>
                 </div>
             </div>
         </div>
@@ -232,12 +232,6 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <select ng-model="vm.record.ncStatus" style="height:200px" multiple class="form-control" ng-options="obj.text for obj in [{'value': 'NEW', 'text':'{{vm.vari[0].NEW_MULTI_SELECT}}'},{'value': 'SPR', 'text':'{{vm.vari[0].SPR_MULTI_SELECT}}'},{'value': 'WCA', 'text':'{{vm.vari[0].WCA_MULTI_SELECT}}'},{'value': 'WPD', 'text':'{{vm.vari[0].WPD_MULTI_SELECT}}'},{'value': 'WD', 'text':'{{vm.vari[0].WD_MULTI_SELECT}}'},{'value': 'WA', 'text':'{{vm.vari[0].WA_MULTI_SELECT}}'},{'value': 'WCL', 'text':'{{vm.vari[0].WCL_MULTI_SELECT}}'},{'value': 'CLS', 'text':'{{vm.vari[0].CLS_MULTI_SELECT}}'},{'value': 'VD', 'text':'{{vm.vari[0].VD_MULTI_SELECT}}'}] track by obj.value"></select>
-                            </div>
-                        </div>
-                        <div class="row">
-                            <div class="col-md-12">
-                                <input type="checkbox" ng-model="vm.record.showSqlQuery"/>
-                                <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
                             </div>
                         </div>
                     </div>
