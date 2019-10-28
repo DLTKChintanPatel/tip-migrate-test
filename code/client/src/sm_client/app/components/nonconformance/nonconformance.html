@@ -425,8 +425,8 @@
                 <div class="modal-title text-right">
                     <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
                     <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
-                    <input type="checkbox" ng-model="vm.processReport.showPrinterOptions"/>
-                    <label>{{vm.vari[0].SHOW_PRINTER_OPTIONS}}</label>
+                    <!-- <input type="checkbox" ng-model="vm.processReport.showPrinterOptions"/>
+                    <label>{{vm.vari[0].SHOW_PRINTER_OPTIONS}}</label> -->
                 </div>
             </div>
             <div class="modal-body">
@@ -470,14 +470,14 @@
                                     <select ng-disabled="vm.reportTypeDisable" class="form-control" ng-model="vm.processReport.reportType" ng-change="vm.ncProcessReportTypeChanged()" ng-options="x for x in vm.reportTypeList"></select>
                                 </div>
                             </div>
-                            <div class="row">
+                            <!-- <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
                                         <input ng-disabled="vm.includePopUpInfoDisable" type="checkbox" ng-model="vm.processReport.includePopUpInformation"/>
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="row"> 
                                 <div class="col-sm-12">
                                     <div class="pull-right">
