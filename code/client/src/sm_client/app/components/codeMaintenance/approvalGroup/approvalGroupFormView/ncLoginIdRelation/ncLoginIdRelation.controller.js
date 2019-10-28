@@ -1,4 +1,4 @@
-// LINT_TAG A58FA2304567F5655327DB2D3D16977426C828DA8202A5552FCE73C45324208E
+// LINT_TAG E005E5EC8FDB54CD13AD7058209B652B3E4F12B8C5CBB680CF07FC7D4F8B8249
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -191,6 +191,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
                 this.relationNewRecord = true;
                 this.saveNcLoginIdRel(newRows);
             }
+            this.multiSelectFindForm = false;
         } else {
             //For Single
             if ( data && data[0] ) {
@@ -205,6 +206,7 @@ class NcLoginIdRelationController extends ApprovalGroupController {
     }
 
     saveRelation() {
+        $log.info("saveRelation");
         let data = [];
         let param = angular.copy(this.selectedRelation);
         data.push(param);

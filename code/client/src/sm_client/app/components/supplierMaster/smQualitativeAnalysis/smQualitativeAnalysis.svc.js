@@ -1,3 +1,4 @@
+// LINT_TAG AED70562A91548EE1669C1BF5E4FD264613E94AC5CFE78177F70B944D5C746E8
 'use strict';
 import $log from 'hlog';
 
@@ -14,48 +15,48 @@ class smQAService {
     //     return this.dataService.validatePO(params).then(result => result.data);
     // }
 
-    getQualitativeAnanlysisData(request){
-        return this.dataService.getQualitativeAnanlysisData(request).then(result => result.data);
+    getQualitativeAnalysisData(request) {
+        return this.dataService.getQualitativeAnalysisData(request).then(result => result.data);
     }
 
-    saveSmQICRanks(request){
-        return this.dataService.saveQualitativeAnanlysisData(request).then(result => result.data);
+    saveSmQICRanks(request) {
+        return this.dataService.saveQualitativeAnalysisData(request).then(result => result.data);
     }
 
-    getListGridColumns(lang, viewonly){
+    getListGridColumns(lang, viewonly) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'qicCode',
-                caption: lang.QIC_CODE,
-                allowEditing: false,
-                cssClass: 'readonly'
-            }, 
             {
-                alignment: 'center',
-                dataField: 'qicWeight',
-                caption: lang.QIC_WEIGHT,
-                allowEditing: false,
-                cssClass: 'readonly'
-            }, 
-            {
-                alignment: 'center',
-                dataField: 'rank',
-                caption: lang.QIC_RANK,
-                dataType: 'number',
-                format: "#,##0.##",
-                allowEditing: !viewonly
+                "alignment":    'center',
+                "dataField":    'qicCode',
+                "caption":      lang.QIC_CODE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'score',
-                caption: lang.SCORE,
-                dataType: 'number',
-                format: "#,##0.##",
-                allowEditing: false,
-                cssClass: 'readonly'
-            } 
-            
+                "alignment":    'center',
+                "dataField":    'qicWeight',
+                "caption":      lang.QIC_WEIGHT,
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'rank',
+                "caption":      lang.QIC_RANK,
+                "dataType":     'number',
+                "format":       "#,##0.##",
+                "allowEditing": !viewonly
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'score',
+                "caption":      lang.SCORE,
+                "dataType":     'number',
+                "format":       "#,##0.##",
+                "allowEditing": false,
+                "cssClass":     'readonly'
+            }
+
         ];
         return columns;
     }
@@ -65,5 +66,5 @@ class smQAService {
     }
 }
 
-smQAService.factory.$inject = ['dataService'];
+smQAService.factory.$inject = [ 'dataService' ];
 export default smQAService;

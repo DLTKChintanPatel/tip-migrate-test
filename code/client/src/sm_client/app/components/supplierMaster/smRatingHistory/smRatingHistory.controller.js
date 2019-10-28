@@ -1,4 +1,4 @@
-// LINT_TAG 84F1DC8E18DC7F186CC7B947B402B634145DD658B997DC45438AD929D5692F67
+// LINT_TAG 35532A4B29B428B2CBD4AABDCD373BB770BF06ABA30511B46DA3BB80B8D0F260
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -146,7 +146,7 @@ class SmRatingHistoryController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
-                    this.$state.go('error', { "data": this.warningMessage });
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.smRatingHistoryGridData = data.supplierRatingList;
                     // this.smPwadmin = data.smPwadmin;

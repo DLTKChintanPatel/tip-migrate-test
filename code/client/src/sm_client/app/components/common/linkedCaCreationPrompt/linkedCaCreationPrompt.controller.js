@@ -1,4 +1,4 @@
-// LINT_TAG 84013B80B960E8B371C6DAB209C84F845998395AE0E117B604AF1E156305D753
+// LINT_TAG CCC4A558D1BB0FBCB31CEF540C6CE7DCEC3F575B02F3AC27CAC805FBBDAAE2DD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -158,6 +158,7 @@ class LinkedCaCreationPromptController {
     selectedCaType() {
         let rows = getGridInstance(this.caTypeGridContainerLinkedCa).getSelectedRowsData();
         if (rows.length > 0) {
+            angular.element("#caTypeModal").modal("hide");
             this.createCaWithCaType(rows[0]);
         }
     }

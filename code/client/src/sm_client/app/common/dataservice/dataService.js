@@ -1,4 +1,4 @@
-// LINT_TAG D4CFDC248056FF0E62D4CB780E885B930A932E13B86B8B6A26E34DCDAB3F8F80
+// LINT_TAG EC0FEC1092DD5A4D5EA5D543B3735D669ACC283D562E4EFAAC01CC0441A752B4
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3402,7 +3402,7 @@ class DataService {
         return this.doPut('sm/deletePartStatus', params);
     }
 
-    saveQualitativeAnanlysisData(params) {
+    saveQualitativeAnalysisData(params) {
         return this.doPut('sm/updateSrQICRanks', params);
     }
 
@@ -3445,8 +3445,8 @@ class DataService {
         return this.doPut('sm/getCommCodeList', params);
     }
 
-    getQualitativeAnanlysisData(params) {
-        return this.doPut('sm/getQualitativeAnanlysisData', params);
+    getQualitativeAnalysisData(params) {
+        return this.doPut('sm/getQualitativeAnalysisData', params);
     }
 
     getDmDocumentList(params) {
@@ -8314,6 +8314,10 @@ class DataService {
         return this.doPut("ca/caToAmRelation", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    printCaHistory(params) {
+        return this.doPut("ca/report/history", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printNcToCa(params) {
         return this.doPut("nc/ncToCaRelation", params, undefined, { "responseType": "arraybuffer" });
     }
@@ -8324,6 +8328,14 @@ class DataService {
 
     printCaToNc(params) {
         return this.doPut("ca/CAtoNCRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcListing(params) {
+        return this.doPut("nc/report/listing", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaResponsePending(params) {
+        return this.doPut("ca/caResponsePending", params, undefined, { "responseType": "arraybuffer" });
     }
 
     static factory($q, $http, restService) {
