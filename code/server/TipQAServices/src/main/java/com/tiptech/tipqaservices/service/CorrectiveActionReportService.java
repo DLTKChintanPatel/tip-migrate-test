@@ -1,4 +1,4 @@
-// LINT_TAG 715960A37F93E914ACA74F5559062AE21D61E6AA4EC4782A8B214165AAAC6A98
+// LINT_TAG 7016E5C4B2AF7A906D9A1EBCFA2C67D758A78383FCFFA9982A7E9CAE3D219911
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1334,7 +1334,7 @@ public class CorrectiveActionReportService {
         String dateRange = simpleDateFormat.format(request.getDateCreatedFrom()) +" TO "+ simpleDateFormat.format(request.getDateCreatedTo());
         parameters.put("dateRange", dateRange);
         parameters.put("caResponsePendingDataSource", caResponsePendingDataSource);
-        parameters.put("reportHeader", "CA "+ ( request.isReportOptionResponse() ? "" : "Overdue " )+ "Response Pending");
+        parameters.put("reportHeader", "Ca "+ ( request.isReportOptionResponse() ? "" : "Overdue " )+ "Response Pending");
         if(request.isShowSqlQuery()) {
             String sqlString = correctiveActionDAO.getCaResponsePendingSql(request);
             sqlString+="\n";
@@ -1391,8 +1391,8 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caActionPendingReportDataSource = new JRBeanCollectionDataSource(caActionPendingList);
         String sqlString = correctiveActionDAO.generateSqlForCaActionPending(request, userInfo.getLoginId(), userInfo.getBusinessUnit());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateTo = df.format(request.getDateCreatedFrom());
-        String dateFrom = df.format(request.getDateCreatedTo());
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
         Map parameters = new HashMap();
         if("L".equals(request.getReportOption())) {
