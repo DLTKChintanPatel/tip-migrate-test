@@ -70,7 +70,7 @@
 					<textFieldExpression><![CDATA["Summary"]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="290" y="24" width="79" height="29" uuid="624bf091-e823-4c4b-8994-173331913448"/>
+					<reportElement positionType="Float" x="290" y="30" width="79" height="20" uuid="624bf091-e823-4c4b-8994-173331913448"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -90,7 +90,7 @@
 					<textFieldExpression><![CDATA["CA Number"]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="380" y="21" width="99" height="29" uuid="95960a85-2466-4721-b0e1-090d1fdd94f9"/>
+					<reportElement positionType="Float" x="380" y="30" width="99" height="20" uuid="95960a85-2466-4721-b0e1-090d1fdd94f9"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>
@@ -100,7 +100,7 @@
 					<textFieldExpression><![CDATA["Date Action Due"]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
-					<reportElement positionType="Float" x="489" y="21" width="80" height="29" uuid="15870536-7cd6-4c48-bc74-8d8d4b6a6ac1"/>
+					<reportElement positionType="Float" x="489" y="30" width="80" height="20" uuid="15870536-7cd6-4c48-bc74-8d8d4b6a6ac1"/>
 					<box>
 						<bottomPen lineWidth="1.0"/>
 					</box>

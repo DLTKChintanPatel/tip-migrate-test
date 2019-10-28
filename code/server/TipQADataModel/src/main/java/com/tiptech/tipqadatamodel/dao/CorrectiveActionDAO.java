@@ -1,4 +1,4 @@
-// LINT_TAG 3429EA3EBD4D92FD279747FF5FD16E72342C37EFA0AEE5A437FA864DA5EB6EE2
+// LINT_TAG 7F9E640469E0F25862EE2421F255D3FBD19C0E099C949F16360C22671E575623
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
 import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -2242,7 +2243,12 @@ public class CorrectiveActionDAO extends BaseDAO {
             joinCa = "";
             sb.append(" \n");
         } else if("actionDate".equals(request.getGroupBy())) {
-            joinCa = ", CONVERT(nvarchar(12), aging.ACTION_DATE, 111) ";
+            if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                joinCa = ", TO_CHAR(aging.ACTION_DATE, 'yyyy/mm/dd') ";
+            } else {
+                joinCa = ", CONVERT(nvarchar(12), aging.ACTION_DATE, 111) ";
+            }
+
             sb.append(joinCa + "as actionDate \n");
         }
         else {
@@ -2251,10 +2257,10 @@ public class CorrectiveActionDAO extends BaseDAO {
         if(showGroupInfo) {
             sb.append(" , grp." + groupByMap.get("groupDesc") + " \n");
         }
-        sb.append(" FROM CORRECT AS ca \n");
-        sb.append(" INNER JOIN CA_AGING as aging ON ca.casn = aging.casn and ca.BUSINESS_UNIT = aging.BUSINESS_UNIT \n");
+        sb.append(" FROM CORRECT ca \n");
+        sb.append(" INNER JOIN CA_AGING aging ON ca.casn = aging.casn and ca.BUSINESS_UNIT = aging.BUSINESS_UNIT \n");
         if(showGroupInfo) {
-            sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " as grp ON " + groupByMap.get("joinCa") + " = grp." + groupByMap.get("joinGroup") + " and ca.BUSINESS_UNIT = grp.BUSINESS_UNIT \n");
+            sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " grp ON " + groupByMap.get("joinCa") + " = grp." + groupByMap.get("joinGroup") + " and ca.BUSINESS_UNIT = grp.BUSINESS_UNIT \n");
         }
         sb.append(" WHERE aging.ACTION_DATE >= (:dateOfActionFrom) AND aging.ACTION_DATE <= (:dateOfActionTo) \n");
         sb.append(" AND ca.CA_TYPE in (:caTypes)");
@@ -2497,7 +2503,7 @@ public class CorrectiveActionDAO extends BaseDAO {
     public String getCaListingSql(CaListingReportRequestDTO request) {
         StringBuilder sb = new StringBuilder(2048);
         sb.append(" SELECT ca.CANUMBER, ca.CA_PN, ca.CA_QTY_NC, ca.CA_SUMMARY, ca.CA_DATE_CREAT, ca.CUSTOMER_DUE_DATE, ca.CA_EXTENSION, ca.CA_TYPE, ca.CA_STATUS \n");
-        sb.append(" FROM CORRECT AS ca \n");
+        sb.append(" FROM CORRECT ca \n");
         sb.append(" WHERE ca.CA_DATE_CREAT >= (:caDateCreatFrom) AND ca.CA_DATE_CREAT <= (:caDateCreatTo) \n");
         sb.append(" AND ca.CA_TYPE in (:caTypes)");
         sb.append(" AND ca.CA_STATUS in (:caStatuses)");
@@ -3737,9 +3743,16 @@ public class CorrectiveActionDAO extends BaseDAO {
             sql.append(" AND ( ( CORRECT.CA_PROJECT = :caProject) ");
         }
 
-        sql.append(" AND ( SUBSTRING(CORRECT.CA_PROJECT,1,25) not in (select " +
-                "SUBSTRING(PROJECT,1,25) from G_PROJECT_ID_REL WHERE (LOGINID = 'admin') " +
-                "AND (BUSINESS_UNIT = :businessUnit ))) ");
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+            sql.append(" AND ( SUBSTR(CORRECT.CA_PROJECT,1,25) not in (select " +
+                    "SUBSTR(PROJECT,1,25) from G_PROJECT_ID_REL WHERE (LOGINID = 'admin') " +
+                    "AND (BUSINESS_UNIT = :businessUnit ))) ");
+        } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+            sql.append(" AND ( SUBSTRING(CORRECT.CA_PROJECT,1,25) not in (select " +
+                    "SUBSTRING(PROJECT,1,25) from G_PROJECT_ID_REL WHERE (LOGINID = 'admin') " +
+                    "AND (BUSINESS_UNIT = :businessUnit ))) ");
+        }
+
         if (!isNullorEmpty(correct.getCaProject())) {
             sql.append(" ) ");
         }
