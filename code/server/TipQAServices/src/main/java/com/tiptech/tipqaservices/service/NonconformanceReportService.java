@@ -1,4 +1,4 @@
-// LINT_TAG 16BC3C0C1BD1033EFAFA22105FC60CC85E8B709D282EE428F45CE8B7FB0E5AAB
+// LINT_TAG E6396B0197BFF45AC4A1416021C94C4ED57232BB7F644382B9C92D340D8B96BA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -232,7 +232,12 @@ public class NonconformanceReportService {
     }
     
     public ReportResponseDTO fillJasperReportFromUI(String compiledReportFilePath, NcReportRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
+        GItemMaster itemMaster = itemDAO.getItemMaster(ncRecord.getNcPn(), buList);
+        if(itemMaster != null) {
+            ncRecord.setNcPnDesc(itemMaster.getPartDesc());
+        }
         //Using a default ncProcessReportType. Will use type from request DTO after that is completed.
         NcProcessReport ncProcessReport = ncProcessReportDAO.getNcProcessReportRecordData(request.getReportType(), request.getBusinessUnit()); 
         List<String> selectedLetters = null;
