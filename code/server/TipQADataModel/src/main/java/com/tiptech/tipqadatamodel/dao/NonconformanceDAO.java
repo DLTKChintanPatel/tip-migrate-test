@@ -1,4 +1,4 @@
-// LINT_TAG 5B9447C63F231A769EDCC85622EE6FC90F0C86E1AE7A5E02D63C5711B9CB1BC2
+// LINT_TAG 34D76C7207F6F5FA822F2DB27164CBC9826DADE85A236E3C15B5D25C8EC0440A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4202,18 +4202,18 @@ public class NonconformanceDAO extends BaseDAO {
             subgroupDTO.setBeforeStatus("");
             subgroupDTO.setAfterStatus("");
             subgroupDTO.setNcQty(0L);
-            subgroupDTO.setDelayTime(new BigDecimal(0.00));
-            subgroupDTO.setAvgHoursDelay(new BigDecimal(0.00));
-            subgroupDTO.setAvgDaysDelay(new BigDecimal(0.00));
+            subgroupDTO.setDelayTime(new BigDecimal("0.00"));
+            subgroupDTO.setAvgHoursDelay(new BigDecimal("0.00"));
+            subgroupDTO.setAvgDaysDelay(new BigDecimal("0.00"));
             
             NcagingGroupDTO groupDTO = new NcagingGroupDTO();
             List<NcAgingSubGroupDTO> ncAgingList = new ArrayList<>();
             ncAgingList.add(subgroupDTO);
             groupDTO.setNcAgingList(ncAgingList);
             groupDTO.setTotalNcQty(0L);
-            groupDTO.setAvgHoursDelay(new BigDecimal(0.00));
-            groupDTO.setAvgDaysDelay(new BigDecimal(0.00));
-            groupDTO.setTotalDelayTime(new BigDecimal(0.00));
+            groupDTO.setAvgHoursDelay(new BigDecimal("0.00"));
+            groupDTO.setAvgDaysDelay(new BigDecimal("0.00"));
+            groupDTO.setTotalDelayTime(new BigDecimal("0.00"));
             
             response.add(groupDTO);
         }
@@ -4226,15 +4226,20 @@ public class NonconformanceDAO extends BaseDAO {
         StringBuilder sb = new StringBuilder( 2048 );
         boolean showGroupInfo = groupByMap.get("groupTable") != null && groupByMap.get("joinGroup") != null && groupByMap.get("groupDesc") != null;
         String joiNc = (", " + groupByMap.get("joinNc"));
-        sb.append(" SELECT aging.BEFORE_STAT as beforeStatus, aging.AFTER_STAT as afterStatus, \n"
-                + " COUNT(*) as statusChangeQty, SUM(aging.DELAY_MIN) / 60.0 as dailyTimeHours, \n"
-                + "AVG(aging.DELAY_MIN) / 60.0 as averageHoursDelay, AVG(aging.DELAY_MIN) / 480.0 as averageDaysDelay \n");
+        sb.append(" SELECT aging.BEFORE_STAT beforeStatus, aging.AFTER_STAT afterStatus, \n"
+                + " COUNT(*) statusChangeQty, SUM(aging.DELAY_MIN) / 60.0 dailyTimeHours, \n"
+                + "AVG(aging.DELAY_MIN) / 60.0 averageHoursDelay, AVG(aging.DELAY_MIN) / 480.0 averageDaysDelay \n");
         if("aging.BEFORE_STAT".equals(groupByMap.get("joinNc"))) {
             joiNc = "";
         }
         else if("dateOfAction".equals(request.getGroupBy())) {
-            joiNc = ", CONVERT(nvarchar(12), aging.ACTION_DATE, 111) ";
-            sb.append(joiNc + "as actionDate \n");
+            if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+                joiNc = ", TO_CHAR(aging.ACTION_DATE, 'yyyy/mm/dd') ";
+                sb.append(joiNc + " actionDate \n");
+            } else if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+                joiNc = ", CONVERT(nvarchar(12), aging.ACTION_DATE, 111) ";
+                sb.append(joiNc + " actionDate \n");
+            }
         }
         else {
             sb.append(joiNc + " \n");
@@ -4243,11 +4248,11 @@ public class NonconformanceDAO extends BaseDAO {
         if(showGroupInfo) {
             sb.append(" , grp." + groupByMap.get("groupDesc") + " \n");
         }
-        sb.append(" FROM NONCONFORM AS nc INNER JOIN NC_AGING as aging ON nc.ncsn = aging.ncsn \n"
-                + "INNER JOIN NC_TYPE as ncType ON nc.NC_TYPE = ncType.TYPE_CODE \n");
+        sb.append(" FROM NONCONFORM nc INNER JOIN NC_AGING aging ON nc.ncsn = aging.ncsn \n"
+                + "INNER JOIN NC_TYPE ncType ON nc.NC_TYPE = ncType.TYPE_CODE \n");
         
         if(showGroupInfo) {
-            sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " as grp ON " + groupByMap.get("joinNc") + " = grp." + groupByMap.get("joinGroup")
+            sb.append(" LEFT JOIN " + groupByMap.get("groupTable") + " grp ON " + groupByMap.get("joinNc") + " = grp." + groupByMap.get("joinGroup")
             +" AND nc.BUSINESS_UNIT = grp.BUSINESS_UNIT \n");
         }
         sb.append(" WHERE aging.ACTION_DATE >= :dateOfActionFrom AND aging.ACTION_DATE <= :dateOfActionTo \n");
@@ -5180,10 +5185,15 @@ public class NonconformanceDAO extends BaseDAO {
         else{
             query.append("AND NONCONFORM.NC_PROJECT is null ");
         }
-        
-        query.append("AND ( SUBSTRING(NONCONFORM.nc_project,1,25)  not in (select  \n" 
+        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
+           query.append("AND ( SUBSTR(NONCONFORM.nc_project,1,25)  not in (select  \n" 
+                    +"	SUBSTR(PROJECT,1,25)  from G_PROJECT_ID_REL WHERE  (LOGINID = :loginId)\n" 
+                    +"	 AND (BUSINESS_UNIT = :businessUnit))) ");
+       } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
+           query.append("AND ( SUBSTRING(NONCONFORM.nc_project,1,25)  not in (select  \n" 
                     +"	SUBSTRING(PROJECT,1,25)  from G_PROJECT_ID_REL WHERE  (LOGINID = :loginId)\n" 
                     +"	 AND (BUSINESS_UNIT = :businessUnit))) ");
+       }
         
         if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
             query.append("AND NONCONFORM.CUSTOMER_NUMBER = :customerNumber ");

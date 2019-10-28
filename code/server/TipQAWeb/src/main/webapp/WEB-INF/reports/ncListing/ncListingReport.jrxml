@@ -46,7 +46,7 @@
 	<field name="ncPo" class="java.lang.String"/>
 	<field name="workOrder" class="java.lang.String"/>
 	<field name="ncWhoResp" class="java.lang.String"/>
-	<field name="ncDueDate" class="java.lang.String"/>
+	<field name="ncDueDate" class="java.util.Date"/>
 	<field name="ncNCSN" class="java.lang.String"/>
 	<field name="newGroup" class="java.lang.Boolean"/>
 	<group name="dynamicGroup">
@@ -218,7 +218,7 @@
 				<reportElement x="277" y="0" width="39" height="15" uuid="94e00df8-2211-4e8b-a13c-fb00557cafd0"/>
 				<textFieldExpression><![CDATA[$F{ncStatus}]]></textFieldExpression>
 			</textField>
-			<textField isBlankWhenNull="true">
+			<textField pattern="M/d/yy" isBlankWhenNull="true">
 				<reportElement x="320" y="0" width="60" height="15" uuid="51b4b4ad-53e7-4e99-bcdc-fcc36f2860dc"/>
 				<textFieldExpression><![CDATA[$F{ncDueDate}]]></textFieldExpression>
 			</textField>
