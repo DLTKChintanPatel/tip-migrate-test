@@ -31,6 +31,9 @@
 	<parameter name="introText" class="java.lang.String"/>
 	<parameter name="closingText" class="java.lang.String"/>
 	<parameter name="sqlQuery" class="java.lang.String"/>
+	<parameter name="showGraphicHeader" class="java.lang.String">
+		<defaultValueExpression><![CDATA["F"]]></defaultValueExpression>
+	</parameter>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -61,6 +64,7 @@
 				<reportElement x="0" y="0" width="130" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showGraphicHeader}))]]></printWhenExpression>
 				</reportElement>
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
