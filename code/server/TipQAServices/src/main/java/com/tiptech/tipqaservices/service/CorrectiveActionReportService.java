@@ -1,4 +1,4 @@
-// LINT_TAG 583FF97B0D8082050FA48B46ED3A474074C30D29A408EFB48A9EBE0C793186A1
+// LINT_TAG 2C8B74EC001C9210778DD220970AD9CB1B1EE42341E37E1AAE7A7AE759CC8E85
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.CaAppr;
 import com.tiptech.tipqadatamodel.domain.CaLetter;
 import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaTaskPlan;
+import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
@@ -1094,7 +1095,9 @@ public class CorrectiveActionReportService {
     }
 
     public ReportResponseDTO fillCaToChRelationReport(String compiledReportFilePath, CAToCHRelationRequestDTO request) throws Exception {
-        List<CaToChRelationDTO> caToChRelationDto = correctiveActionDAO.caToChRelationList(request);
+        List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
+
+        List<CaToChRelationDTO> caToChRelationDto = correctiveActionDAO.caToChRelationList(request, caTypes);
 
         JRBeanCollectionDataSource caToChRelationDataSource = new JRBeanCollectionDataSource(caToChRelationDto);
         String sqlString = correctiveActionDAO.getCaToChRelationListSql(request);
@@ -1254,6 +1257,17 @@ public class CorrectiveActionReportService {
             reportService.exportToExcel(jasperPrint, response, "CA Response Pending.xls");
         }
         return response;
+    }
+
+    private List<String> getCaTypeStringListByBU(String businessUnit) {
+        List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
+        List<CaType> caTypeList = caTypeDAO.getCaTypeList("", businessUnits);
+        List<String> caTypeStringList = new ArrayList<>();
+
+        for(CaType caType: caTypeList) {
+            caTypeStringList.add(caType.getType());
+        }
+        return caTypeStringList;
     }
 
 

@@ -1,4 +1,4 @@
-// LINT_TAG D5262222B476BBC421FF05C5AF36422844C247B63E1F7045086915F18AE70F48
+// LINT_TAG BCD27F6881F3FBCDDC9059EAF1AF55DBA50C8ECC3983345B269637B4D59279A0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3225,14 +3225,19 @@ public class CorrectiveActionDAO extends BaseDAO {
         return response;
     }
 
-    public List<CaToChRelationDTO> caToChRelationList(CAToCHRelationRequestDTO req){
+    public List<CaToChRelationDTO> caToChRelationList(CAToCHRelationRequestDTO req, List<String> caTypes){
         List<CaToChRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
+
+        if (caTypes.size() == 0) {
+            caTypes.add("");
+        }
 
         String sql = getCaToChRelationListSql(req);
 
         NativeQuery query = session.createNativeQuery( sql );
         query.setParameter("businessUnit", req.getBusinessUnit());
+        query.setParameterList("caTypes", caTypes);
 
         if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){
             query.setParameter("caNumber", req.getCaNumber());
@@ -3268,6 +3273,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 + " WHERE CH_IDENTIFICATION.CHSN = CH_PRODUCT.CHSN AND CH_IDENTIFICATION.BUSINESS_UNIT = CH_PRODUCT.BUSINESS_UNIT"
                 + " AND CH_PRODUCT.CASN = CORRECT.CASN AND CH_PRODUCT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT\n");
 
+        sb.append(" AND (CORRECT.CA_TYPE IN (:caTypes)) \n");
         sb.append(" AND (CORRECT.BUSINESS_UNIT = :businessUnit) \n");
         if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){
             sb.append(" AND (CORRECT.CANUMBER = :caNumber) \n");
