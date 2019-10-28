@@ -1,4 +1,4 @@
-// LINT_TAG EB877FEBC251F0B135C9ED75BEFE58E38A6DA5A7AA48357FA28E255F0B695602
+// LINT_TAG C8FDDA51F441356097341BDC0067FDFDE400CEFA8E43EAF8C46DE2D069A26211
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -36,6 +36,7 @@ class BusinessUnitListController extends BusinessUnitSetupController {
         if (!this.$state.previousState.name.includes("app.accesscontrol.businessunitsetup") || !this.domain.businessUnitList || this.domain.businessUnitList.length == 0 ) {
             this.domain.showBuHistory = false;
             this.businessUnitListService.getAllBusinessUnitList().then(data => {
+                $log.info("getAllBusinessUnitList result: ", data);
                 if (data.message) {
                     this.warningMessage = data.message;
                     angular.element('#buSetupListWarningModal').modal('show');
@@ -57,6 +58,7 @@ class BusinessUnitListController extends BusinessUnitSetupController {
 
     getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
+        var self = this;
         gridConfig['columns'] = this.businessUnitListService.getBusinessUnitListColumns(this.vari[0]);
         gridConfig['height'] = 550;
         gridConfig['allowColumnReordering'] = true;
@@ -77,6 +79,14 @@ class BusinessUnitListController extends BusinessUnitSetupController {
             $log.info('onSelectionChanged', e);
             this.domain.setCurrentRecord(e.selectedRowsData[0]);
             this.domain.currentRecordIndex = this.getRowIndex(e.currentSelectedRowKeys[0]);
+        };
+        gridConfig['onContentReady'] = (e) => {
+            $log.info('onContentReady', e, self);
+            if (self.domain.currentBuRecord && self.domain.currentBuRecord.businessUnit) {
+                e.component.selectRows([ self.domain.currentBuRecord.businessUnit ], false);
+            } else {
+                e.component.selectRows([ self.userData.businessUnit ], false);
+            }
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info( 'onRowClick', e );
