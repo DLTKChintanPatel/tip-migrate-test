@@ -1,4 +1,4 @@
-// LINT_TAG 3E9784354F51BF97AE07BFBB3A8830B512715724143F9EF90CA450AFF8D9AD9D
+// LINT_TAG 6468D3460A3685908FBE8237C209F98B7ABC38FDA94439E56EB381802AD2E5A5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3631,6 +3631,7 @@ class NonconformanceController extends ComponentController {
                 this.processReport.reportType = this.reportTypeList[0];
             }
         }
+        this.ncProcessReportTypeChanged();
     }
 
     ncReportOptionChanged() {
@@ -3661,6 +3662,12 @@ class NonconformanceController extends ComponentController {
             this.useSupEmailDisable = true;
             this.setNcTypeToNcProcessReportType();
         }
+    }
+
+    ncProcessReportTypeChanged() {
+        console.log('NC Process Setup Changed');
+        let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
+        this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 }
 
