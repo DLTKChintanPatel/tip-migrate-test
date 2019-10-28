@@ -1,4 +1,4 @@
-// LINT_TAG ED1F086E0D99721821462C67FB9C04FD7EE1838FBAEFEEE729B5A7CDCEF47A0F
+// LINT_TAG A88C3AF069CD2809F0C3381EC2D18F6ABCCFF180C57E2EFC723CC86A01F9ABA1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3595,7 +3595,11 @@ class NonconformanceController extends ComponentController {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.ncProcessTypeList = data.data.processReportList;
+                    let tempNcProcessTypeList = [];
+                    if (data.data.processReportList) {
+                        tempNcProcessTypeList = data.data.processReportList.sort((a, b) => a.ncRptTypeOrder - b.ncRptTypeOrder);
+                    }
+                    this.domain.ncProcessTypeList = tempNcProcessTypeList;
                     if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
                         this.dataService.getNcTypeToNcProcessReportType(params).then(data => {
                             console.log(data);
@@ -3619,17 +3623,17 @@ class NonconformanceController extends ComponentController {
         let dataGrid = getGridInstance("ncListGridContainer");
         let selectedRows = dataGrid.getSelectedRowsData();
         let selectedNcType = selectedRows.map(item => item.ncType);
-        this.reportTypeList = this.domain.ncTypeToNcProcessReportList
+        let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
             .filter(item => selectedNcType.includes(item.ncType))
             .map(item => item.ncRptType);
 
+        this.reportTypeList = this.domain.ncProcessTypeList.map(item => item.ncRptType);
+        if (reportTypeRelList != null && reportTypeRelList.length > 0) {
+            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+        }
+
         if (this.reportTypeList != null && this.reportTypeList.length > 0) {
             this.processReport.reportType = this.reportTypeList[0];
-        } else {
-            this.reportTypeList = this.domain.ncProcessTypeList.map(item => item.ncRptType);
-            if (this.reportTypeList != null && this.reportTypeList.length > 0) {
-                this.processReport.reportType = this.reportTypeList[0];
-            }
         }
         this.ncProcessReportTypeChanged();
     }
