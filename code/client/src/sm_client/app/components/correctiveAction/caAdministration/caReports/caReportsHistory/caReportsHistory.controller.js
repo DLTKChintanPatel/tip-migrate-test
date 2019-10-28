@@ -1,4 +1,4 @@
-// LINT_TAG 41D92B8CE423B95A3B3D25CFB87CE2C439FF90F56B200DB7FA430844E80A5821
+// LINT_TAG E0CDE4B4E1B95B7420097A77EA4A68B9CA8CE78394ADBF800F8F2E145524962F
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -203,6 +203,7 @@ class caReportsHistoryController extends caReportsController {
         if (this.userData.restrictCustomer) {
             this.record.customerNumber = this.userData.restrictCustomer;
         }
+        this.includeInactiveChanged();
     }
 
     allOpenCaStatus() {
