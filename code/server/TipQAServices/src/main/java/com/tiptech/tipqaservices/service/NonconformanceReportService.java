@@ -1,4 +1,4 @@
-// LINT_TAG 83274187E1DFA1F488AB7B687E4E9B524E10CD68C48FDE3880E63E304EDC78F3
+// LINT_TAG 3CA2110586E3AE12FD2927617BB9F5458D27AB6C457A3572974779F7DAEC3563
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -103,6 +103,8 @@ import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
 import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperFillManager;
@@ -189,20 +191,31 @@ public class NonconformanceReportService {
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
             String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
-            if("allNcInCq".equals(request.getReportOption()) || "selectedNc".equals(request.getReportOption())) {
-                String folderName = "NonconformanceProcessReports";
+            File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
+            if(("allNcInCq".equals(request.getReportOption()) || "selectedNc".equals(request.getReportOption()))) {
+                String strDate = getCurrentLocalDateTimeStamp();
+                String zipFileName = "NonconformanceProcessReports";
+                String folderName = zipFileName+ "_" +strDate;
                 String actualfolderPath = reportTempFolder+File.separator + folderName;
                 File file = new File(actualfolderPath);
-                if(file.mkdirs()) {
+                if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
                     List<Long> ncSnList = request.getNcsnList();
                     for(Long ncsn : ncSnList) {
                         NcReportRequestDTO req = new NcReportRequestDTO();
                         PropertyHelper.copyProperties(request, req);
                         req.setNcsn(ncsn);
                         ReportResponseDTO responsePdf = this.fillJasperReportFromUI(compiledReportFilePath, req);
-                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + responsePdf.getFilename());
-                        pdfOutStream.write(responsePdf.getAttachment());
-                        pdfOutStream.close();
+                        String insideFolderName = responsePdf.getFilename().replace(".pdf","");
+                        File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                        if(insideFolder.mkdir()) {
+                            OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                    +File.separator + responsePdf.getFilename());
+                            pdfOutStream.write(responsePdf.getAttachment());
+                            pdfOutStream.close();
+                        } else {
+                            //TODO
+                            throw new IOException("No write permission");
+                        }
                     }
                     ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
                     reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
@@ -210,13 +223,16 @@ public class NonconformanceReportService {
                     File zipFile = new File(actualfolderPath+".zip");
                     byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
                     response.setAttachment(zipByteArr);
-                    response.setFilename(folderName+".zip");
+                    response.setFilename(zipFileName+".zip");
                     if (file.exists()) {
                         FileUtils.forceDelete(file);
                     }
                     if (zipFile.exists()) {
                         FileUtils.forceDelete(zipFile);
                     }
+                } else {
+                    //TODO
+                    throw new IOException("No write permission");
                 }
             } else {
                 NcReportRequestDTO req = new NcReportRequestDTO();
@@ -1948,6 +1964,10 @@ public class NonconformanceReportService {
         List<String> inactiveNcTypes = inactiveNcTypeRecords.stream().map(NcTypeHist::getTypeCode).distinct().sorted().collect(Collectors.toList());
         response.setAllNcTypes(inactiveNcTypes);
         return response;
+    }
+    
+    private String getCurrentLocalDateTimeStamp() {
+        return LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyy-MM-dd HH-mm-ss-SSS"));
     }
 
 }
