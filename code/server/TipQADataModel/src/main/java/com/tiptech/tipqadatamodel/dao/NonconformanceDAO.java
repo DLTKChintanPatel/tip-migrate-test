@@ -1,8 +1,4 @@
-<<<<<<< HEAD
-// LINT_TAG 91616B5169A8407145BA67F148F18B3268B3871533932A12FE49D8D68B02FA3
-=======
 // LINT_TAG D617A8F804771EA46D523337F08F419B89469D88A544968A91C867AE2BDB44D6
->>>>>>> af766fcba5e866e87726425223ad299200d96116
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
