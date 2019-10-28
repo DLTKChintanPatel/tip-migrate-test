@@ -1,4 +1,4 @@
-// LINT_TAG BF73E6DCD417ECA44BE36D761D62FFD18C4C38EF0C1390ED1C7DB0225055988A
+// LINT_TAG FA7D711DF20356E78CC8E2F6920C2EA0BC90C96183A7337560F7B384A9596E81
 
 'use strict';
 import $log from 'hlog';
@@ -48,16 +48,17 @@ class ncReportsAgingController extends ncReportsController {
 
     activate() {
         this.ncTypes = [];
-        this.ncReportsAgingService.getNcTypeList( "", "" )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.ncTypes = data.ncTypeList;
-                    this.record.ncType = data.ncTypeList;
-                }
-            } );
+        this.getNcTypes().done(() => {
+            this.ncTypes = this.domain.activeNcTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.ncTypes = this.domain.allNcTypes;
+        } else {
+            this.ncTypes = this.domain.activeNcTypes;
+        }
     }
 
     validateDates(a, b) {
@@ -80,9 +81,7 @@ class ncReportsAgingController extends ncReportsController {
     }
 
     chooseDownloadReportType() {
-        let ncStatusLength = this.record.ncStatus != undefined ? this.record.ncStatus.length : 0;
-
-        if ( ncStatusLength > 0 && this.record.ncType.length > 0) {
+        if (this.record.ncStatus && this.record.ncStatus.length > 0 && this.record.ncType && this.record.ncType.length > 0) {
             this.domain.downloadReportScope = this;
             angular.element('#downloadCommentsModel').modal('show');
         } else {
@@ -140,18 +139,14 @@ class ncReportsAgingController extends ncReportsController {
 
     prepParamsForReport () {
         let status = [];
+
         let ncStatusLength = this.record.ncStatus != undefined ? this.record.ncStatus.length : 0;
         for (let i = 0; i < ncStatusLength; i++) {
             status.push(this.record.ncStatus[i].value);
         }
 
-        let type = [];
-        for (let i = 0; i < this.record.ncType.length; i++) {
-            type.push(this.record.ncType[i].typeCode);
-        }
-
         let params = {
-            "ncType":          type,
+            "ncType":          this.record.ncType,
             "dateCreatedFrom": this.record.dateCreatedFrom,
             "dateCreatedTo":   this.record.dateCreatedTo,
             "ncNumber":        this.record.ncNumber != undefined ? this.record.ncNumber : "",

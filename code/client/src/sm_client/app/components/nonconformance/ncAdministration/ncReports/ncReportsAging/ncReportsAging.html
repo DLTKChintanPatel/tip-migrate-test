@@ -13,7 +13,7 @@
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: -webkit-fill-available">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
-            <select ng-model="vm.record.ncType" style="height:inherit" multiple class="form-control" ng-options="x.typeCode for x in vm.ncTypes"></select>
+            <select ng-model="vm.record.ncType" style="height:inherit" multiple class="form-control" ng-options="x for x in vm.ncTypes"></select>
         </div>
         <div class="col-md-10 col-lg-5">
             <div class="row">
@@ -120,7 +120,7 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-md-6">
-                                <input ng-disabled='false' type="checkbox" ng-model="vm.record.includeInactive"/>
+                                <input ng-disabled='false' type="checkbox" ng-model="vm.record.includeInactive" ng-change="vm.includeInactiveChanged()"/>
                                 <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
                             <div class="col-md-6">
@@ -250,7 +250,7 @@
                             <button class="btn btn-md" ng-hide="vm.hasSetNcStatus" ng-click="vm.setNcStatus()" ng-attr-title="{{vm.vari[0].ALL_OPEN}}">{{vm.vari[0].ALL_OPEN}}</button>
                             <button class="btn btn-md" ng-hide="!vm.hasSetNcStatus" ng-click="vm.clearNcStatus()" ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
                         </div>
-                    </div>                   
+                    </div>
                 </div>
                 <div class="col-md-6">
                     <div class="tipitem margin-betn-divs">
