@@ -1,4 +1,4 @@
-// LINT_TAG 4B3381B0FA6B4775A30728A4BEC9D177EF0E8D07F4977491868309CCF290225E
+// LINT_TAG 84FA5621E696D388E32169C84D83F592B458D9A09FA22713F3DF9E10DC5CE165
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -28,6 +28,29 @@ class CaReportsController extends ComponentController {
                 self.springlogout();
             }
         });
+    }
+
+    getCaTypes() {
+        var deferred =  jQuery.Deferred();
+        this.domain.activeCaTypes  = [];
+        this.domain.allCaTypes = [];
+        var params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getCaTypesForReport(params).then(result => result.data).then(data => {
+            $log.info( 'Received: ', data );
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningModalCaReports').modal('show');
+                deferred.reject();
+            } else {
+                this.domain.activeCaTypes = data.activeCaTypes;
+                this.domain.allCaTypes = data.allCaTypes;
+                deferred.resolve();
+            }
+        });
+
+        return deferred.promise();
     }
 
     getDownloadOptions() {

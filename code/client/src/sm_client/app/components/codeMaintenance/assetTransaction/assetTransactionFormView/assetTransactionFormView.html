@@ -210,7 +210,7 @@
                     <div class="col-md-6">
                         <div class="equal-margin has-feedback form-group">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                            <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off">
+                            <input type="text" class="form-control  has-feedback" ng-model="vm.record.customerName" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.userData.restrictCustomer || vm.domain.screenIsViewOnly" name="none" autocomplete="off">
                         </div>
                     </div>
                     <div class="col-md-6">

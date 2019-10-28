@@ -151,7 +151,7 @@
                                 <label class="wrap-lablel" style="width:170px;float: right" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6 has-feedback">
-                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.customerNumber" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isSerialNumAssignmentsViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control"  ng-model="vm.domain.selectedListRow.customerNumber" ng-disabled="vm.userData.restrictCustomer" capitalize="true" ng-change="vm.dataModified()" ng-disabled="vm.isSerialNumAssignmentsViewOnly()" name="none" autocomplete="off"><span ng-click="!vm.isSerialNumAssignmentsViewOnly() && vm.openCustomerFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">

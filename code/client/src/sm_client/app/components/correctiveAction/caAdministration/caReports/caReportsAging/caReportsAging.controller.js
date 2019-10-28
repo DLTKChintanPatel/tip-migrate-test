@@ -1,4 +1,4 @@
-// LINT_TAG 63B241A6FF9CFD51414EF2F0A5803DCA3E2F2B5F0E971BA4F0D095EB3AB48A8
+// LINT_TAG 971C32EEF007E39F309098274B53E31876EA364F57D8065C01126960F6268B87
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -41,30 +41,37 @@ class caReportsAgingController extends caReportsController {
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
         this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
         this.caTypes = [];
-        this.caReportsAgingService.getCaTypeCurrentList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.caTypes = data.caTypeList;
-                    // this.record.caType = angular.copy(data.caTypeList);
-                }
-            } );
+        this.getCaTypes().done(() => {
+            this.caTypes = this.domain.activeCaTypes;
+        });
     }
 
-    triggerReport() {
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.caTypes = this.domain.allCaTypes;
+        } else {
+            this.caTypes = this.domain.activeCaTypes;
+        }
+    }
+
+    chooseDownloadReportType() {
+        this.domain.downloadReportScope = this;
+        angular.element('#downloadCommentsModel').modal('show');
+    }
+
+    downloadReport() {
         this.updateMRUs();
-        this.downloadReport();
+        this.performDownloadReport();
     }
 
-    downloadReport () {
+    performDownloadReport () {
         let form = this.constructDownloadForm();
         if (form) {
             form.submit();
             document.body.removeChild( form );
         }
-        return;
+        this.domain.downloadReportScope = undefined;
+        angular.element('#downloadCommentsModel').modal('hide');
     }
 
     constructDownloadForm () {
@@ -155,40 +162,36 @@ class caReportsAgingController extends caReportsController {
             status.push(this.record.caStatus[i].value);
         }
 
-        let types = [];
-        if (this.record.caType) {
-            for (let i = 0; i < this.record.caType.length; i++) {
-                types.push(this.record.caType[i].type);
-            }
-        }
-        if (types.length == 0) {
+        if (this.objectIsEmpty(this.record.caType) || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaAging").modal("show");
             return;
         }
         let params = {
-            "caTypes":          types,
-            "dateOfActionFrom": this.record.dateOfActionFrom,
-            "dateOfActionTo":   this.record.dateOfActionTo,
-            "caNumber":         this.record.caNumber != undefined ? this.record.caNumber : "",
-            "caPo":             this.record.caPo != undefined ? this.record.caPo : "",
-            "caSupplier":       this.record.caSupplier != undefined ? this.record.caSupplier : "",
-            "caSupPn":          this.record.caSupPn != undefined ? this.record.caSupPn : "",
-            "caPn":             this.record.caPn != undefined ? this.record.caPn : "",
-            "caCommodity":      this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caLocation":       this.record.caLocation != undefined ? this.record.caLocation : "",
-            "caWhoResp":        this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
-            "factoryCode":      this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
-            "customerNumber":   this.record.customerNumber != undefined ? this.record.customerNumber : "",
-            "caContract":       this.record.caContract != undefined ? this.record.caContract : "",
-            "caProject":        this.record.caProject != undefined ? this.record.caProject : "",
-            "caPriority":       this.record.caPriority != undefined ? this.record.caPriority : "",
-            "caProgramcode":    this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
-            "workCenter":       this.record.workCenter != undefined ? this.record.workCenter : "",
-            "caStatuses":       status,
-            "groupBy":          this.record.groupBy,
-            "includeInactive":  this.record.includeInactive,
-            "businessUnit":     this.userData.businessUnit,
+            "caTypes":              this.record.caType,
+            "dateOfActionFrom":     this.record.dateOfActionFrom,
+            "dateOfActionTo":       this.record.dateOfActionTo,
+            "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
+            "caPo":                 this.record.caPo != undefined ? this.record.caPo : "",
+            "caSupplier":           this.record.caSupplier != undefined ? this.record.caSupplier : "",
+            "caSupPn":              this.record.caSupPn != undefined ? this.record.caSupPn : "",
+            "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
+            "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
+            "caLocation":           this.record.caLocation != undefined ? this.record.caLocation : "",
+            "caWhoResp":            this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
+            "factoryCode":          this.record.caFactoryCode != undefined ? this.record.caFactoryCode : "",
+            "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
+            "caContract":           this.record.caContract != undefined ? this.record.caContract : "",
+            "caProject":            this.record.caProject != undefined ? this.record.caProject : "",
+            "caPriority":           this.record.caPriority != undefined ? this.record.caPriority : "",
+            "caProgramcode":        this.record.caProgramcode != undefined ? this.record.caProgramcode : "",
+            "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
+            "caStatuses":           status,
+            "groupBy":              this.record.groupBy,
+            "includeInactive":      this.record.includeInactive,
+            "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
+            "businessUnit":         this.userData.businessUnit,
+            "exportType":           this.domain.reportType.value
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
@@ -204,22 +207,26 @@ class caReportsAgingController extends caReportsController {
 
     setupReport() {
         this.record = {};
-        // this.record.dateOfActionTo = new Date();
-        // let fromDate = new Date();
-        // fromDate.setDate(fromDate.getDate() - 180);
-        // this.record.dateOfActionFrom = fromDate;
+        this.record.dateOfActionTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180);
+        this.record.dateOfActionFrom = fromDate;
         this.record.groupBy = "caDeptResp";
-        this.record.includeInactive = "F";
-        this.record.caStatus = [];
-        // this.record.caStatus = [
-        //     { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
-        //     { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
-        //     { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
-        //     { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' },
-        //     { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
-        //     { "value": 'CLS', "text": '{{vm.vari[0].CLS_MULTI_SELECT}}' },
-        //     { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
-        // ];
+        this.record.includeInactive = false;
+        this.record.showSqlQueryOnReport = false;
+        this.record.caStatus = [
+            { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
+            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
+            { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
+            { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' },
+            { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
+            { "value": 'CLS', "text": '{{vm.vari[0].CLS_MULTI_SELECT}}' },
+            { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
+        ];
+        this.domain.reportType = { "value": 'PDF', "text": '{{vm.vari[0].PDF_FILE}}' };
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     allOpenCaStatus() {

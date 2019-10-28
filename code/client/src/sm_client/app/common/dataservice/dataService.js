@@ -1,4 +1,4 @@
-// LINT_TAG 11B987F7E6048E1F2B209C52333D9AA140BF635494C7D90A1AE587383E2B15C8
+// LINT_TAG 11B93BB465A3A44D10B9291357B908C5104C50EB0BE5063E45C23292BBA4122F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8310,12 +8310,32 @@ class DataService {
     printNcToCh(params) {
         return this.doPut("nc/ncToChRelation", params, undefined, { "responseType": "arraybuffer" });
     }
+
+    printNcHistory(params) {
+        return this.doPut("nc/report/history", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printCaToAm(params) {
         return this.doPut("ca/caToAmRelation", params, undefined, { "responseType": "arraybuffer" });
     }
 
+    printCaHistory(params) {
+        return this.doPut("ca/report/history", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaReportsActionPending(params) {
+        return this.doPut("ca/report/actionPending", params, undefined, { "responseType": "arraybuffer" });
+    }
+
     printNcToCa(params) {
         return this.doPut("nc/ncToCaRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+    printNcAging(params) {
+        return this.doPut("nc/aging", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcWorkOrderSpecificRouter(params) {
+        return this.doPut("nc/ncWorkOrderSpecificRouter", params, undefined, { "responseType": "arraybuffer" });
     }
 
     printCaToCh(params) {
@@ -8324,6 +8344,22 @@ class DataService {
 
     printCaToNc(params) {
         return this.doPut("ca/CAtoNCRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcListing(params) {
+        return this.doPut("nc/report/listing", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaResponsePending(params) {
+        return this.doPut("ca/caResponsePending", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getCaTypesForReport(params) {
+        return this.doPut("ca/getCaTypesForReport", params);
+    }
+
+    getNcTypesForReport(params) {
+        return this.doPut("/nc/getNcTypesForReport", params);
     }
 
     static factory($q, $http, restService) {

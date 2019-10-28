@@ -1,4 +1,4 @@
-// LINT_TAG D27452D54B133E15E3D0ABC888DB1573A43EB7998CE62CF0E182499567DF6518
+// LINT_TAG 772E02687BC9FD564AB8BA304BBDBB26E59C5E619DFB73422D136B3CEC4EFA0C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -98,9 +98,9 @@ class SmSurveyResultsController extends SupplierMasterController {
         if (this.domain.smRecords.smResults) {
             $log.info("supplier:" + this.domain.smRecords.smResults.supplier);
             let vendorSurveyRequestDTO = {
-                "businessUnit":   curBU,
-                "siteCode":       curSite,
-                "supplierNumber": curSup,
+                "businessUnit":             curBU,
+                "siteCode":                 curSite,
+                "supplierNumber":           curSup,
                 "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
             };
             this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
@@ -132,7 +132,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                         }
                         this.updateViews();
                     }
-            });
+                });
         } else {
             this.smRecord.isSmUpdating = "F";
             this.smRecord.isSmCreating = "T";

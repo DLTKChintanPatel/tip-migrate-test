@@ -1,4 +1,4 @@
-// LINT_TAG 5F9DEB0F14443795FDE4618B7F62E26E6F0EB8D893176C35446E80D325E4E2C4
+// LINT_TAG E0CDE4B4E1B95B7420097A77EA4A68B9CA8CE78394ADBF800F8F2E145524962F
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -43,66 +43,42 @@ class caReportsHistoryController extends caReportsController {
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
         this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
         this.caTypes = [];
-        this.caReportsHistoryService.getCaTypeCurrentList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.caTypes = data.caTypeList;
-                    // this.record.caType = angular.copy(data.caTypeList);
-                }
-            } );
+        this.getCaTypes().done(() => {
+            this.caTypes = this.domain.activeCaTypes;
+        });
     }
 
-    triggerReport() {
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.caTypes = this.domain.allCaTypes;
+        } else {
+            this.caTypes = this.domain.activeCaTypes;
+        }
+    }
+
+    chooseDownloadReportType() {
+        this.domain.downloadReportScope = this;
         this.updateMRUs();
-        this.downloadReport();
+        angular.element('#downloadCommentsModel').modal('show');
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        if (form) {
-            form.submit();
-            document.body.removeChild( form );
+        var params = this.prepParamsForReport();
+        if (params) {
+            this.dataService.printCaHistory(params).then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                this.domain.downloadReportScope = undefined;
+                angular.element('#downloadCommentsModel').modal('hide');
+            });
         }
-        return;
-    }
-
-    constructDownloadForm () {
-        this.API_BASE_URL = this.dataService.API_BASE_URL;
-        var url = this.API_BASE_URL + 'ca/history';
-        var form = document.createElement( "form" );
-        form.method = "POST";
-        form.action = url;
-        form.encoding = "application/x-www-form-urlencoded";
-
-        if (this.addFieldsToDownloadForm( form )) {
-            document.body.appendChild( form );
-
-            return form;
-        } else {
-            return null;
-        }
-    }
-
-    addFieldsToDownloadForm ( form ) {
-        let params = this.prepParamsForReport();
-        if (!params) {
-            return false;
-        }
-
-        Object.keys( params ).forEach( function ( key ) {
-            var value = params[key];
-
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
-
-            form.appendChild( hiddenField );
-        } );
-        return true;
     }
 
     warningClickOk() {
@@ -160,26 +136,24 @@ class caReportsHistoryController extends caReportsController {
         for (let i = 0; i < this.record.caStatus.length; i++) {
             status.push(this.record.caStatus[i].value);
         }
-
-        let types = [];
-        if (this.record.caType) {
-            for (let i = 0; i < this.record.caType.length; i++) {
-                types.push(this.record.caType[i].type);
-            }
-        }
-        if (types.length == 0) {
+        if (!this.record.caType || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaHistory").modal("show");
             return;
         }
+        if (status.length == 0) {
+            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
+            angular.element("#warningMessCaHistory").modal("show");
+            return;
+        }
         let params = {
-            "caType":               types,
-            "dateCreatedFrom":      this.record.dateCreatedFrom,
-            "dateCreatedTo":        this.record.dateCreatedTo,
+            "caTypes":              this.record.caType,
+            "dateCreatedFrom":      this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
+            "dateCreatedTo":        this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
             "caNumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
             "caPn":                 this.record.caPn != undefined ? this.record.caPn : "",
             "caCommodity":          this.record.caCommodity != undefined ? this.record.caCommodity : "",
-            "caPartStandardCost":   this.record.caPartStandardCost != undefined ? this.record.caPartStandardCost : "",
+            "caPnCost":             this.record.caPnCost != undefined ? this.record.caPnCost : "",
             "caLocation":           this.record.caLocation != undefined ? this.record.caLocation : "",
             "caWhoResp":            this.record.caWhoResp != undefined ? this.record.caWhoResp : "",
             "caPo":                 this.record.caPo != undefined ? this.record.caPo : "",
@@ -195,8 +169,9 @@ class caReportsHistoryController extends caReportsController {
             "caStatus":             status,
             "groupBy":              this.record.groupBy,
             "includeInactive":      this.record.includeInactive,
-            "showSqlQueryOnReport": this.record.showSqlQueryOnReport,
+            "showSqlQuery":         this.record.showSqlQuery,
             "businessUnit":         this.userData.businessUnit,
+            "isReportTypePDF":      this.domain.reportType.value == "EXCEL" ? false : true
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
@@ -212,9 +187,10 @@ class caReportsHistoryController extends caReportsController {
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
-        this.record.groupBy = "partNumber";
-        this.record.showSqlQueryOnReport = "F";
-        this.record.includeInactive = "F";
+        this.record.groupBy = "caPn";
+        this.record.showSqlQuery = false;
+        this.record.includeInactive = false;
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
         this.record.caStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
@@ -224,6 +200,10 @@ class caReportsHistoryController extends caReportsController {
             { "value": 'CLS', "text": '{{vm.vari[0].CLS_MULTI_SELECT}}' },
             { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
         ];
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
+        this.includeInactiveChanged();
     }
 
     allOpenCaStatus() {

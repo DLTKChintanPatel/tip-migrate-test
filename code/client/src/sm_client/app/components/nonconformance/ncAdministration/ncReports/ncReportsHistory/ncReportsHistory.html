@@ -13,7 +13,7 @@
     <div class="row">
         <div class="col-md-2 col-lg-1" style="height: -webkit-fill-available">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_TYPE}}">{{vm.vari[0].NC_TYPE}}</label>
-            <select ng-model="vm.record.ncType" style="height:inherit" multiple class="form-control" ng-options="x.typeCode for x in vm.ncTypes"></select>
+            <select ng-model="vm.record.ncType" style="height:inherit" multiple class="form-control" ng-options="x for x in vm.ncTypes"></select>
         </div>
         <div class="col-md-10 col-lg-5">
             <div class="row">
@@ -109,7 +109,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.customerNumber" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" ng-model="vm.record.customerNumber" ng-disabled="vm.userData.restrictCustomer" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </div>
@@ -120,7 +120,7 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-md-6">
-                                <input ng-disabled='false' type="checkbox" ng-model="vm.record.includeInactive"/>
+                                <input ng-disabled='false' type="checkbox" ng-model="vm.record.includeInactive" ng-change="vm.includeInactiveChanged()"/>
                                 <label>{{vm.vari[0].INCLUDE_INACTIVE_TYPES}}</label>
                             </div>
                             <div class="col-md-6">
@@ -236,6 +236,50 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Download model -->
+<div class="modal" id="downloadCommentsModel" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info">
+                <div class="modal-header">
+                    <div class="modal-title text-center">{{vm.vari[0].Export_Report}}</div>
+                </div>
+                <div style="padding-top:30px" class="panel-body">
+                    <div class="row" style="margin-left: 10px;">
+                        <div class="col-sm-6">
+                            <select ng-model="vm.record.reportType" style="height:inherit" style="height:200px" class="form-control" ng-options="obj.text for obj in vm.getDownloadOptions() track by obj.value"></select>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px; float:right" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <a href="#" class="btn btn-primary" data-dismiss="modal"
+                                ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a href="#" class="btn btn-success" ng-click="vm.downloadReport()"
+                                ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- General warning model -->
+
+<div class="modal2" id="warningMessNcHistory" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.warningClickOk()"><div class="fixed-length" style="width: 30px;">{{ vm.vari[0].OK }}</div></button>
             </div>
         </div>
     </div>

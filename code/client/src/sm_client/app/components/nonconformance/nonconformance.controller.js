@@ -1,4 +1,4 @@
-// LINT_TAG 2177EF7D25DA302DA575A5659BAC8289A3CBCD25E05748AD34CE16351C45EB4C
+// LINT_TAG D230D4F17DA188C6AAFA4D1084490B29B82B571FE14660EF87EEB1B1B3D0D797
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -461,9 +461,11 @@ class NonconformanceController extends ComponentController {
             ...this.processReport,
             'businessUnit': this.userData.businessUnit
         };
-        if (this.processReport.reportOption == "selectedCurNc" || this.processReport.reportOption == "selectedNc") {
-            let dataGrid = getGridInstance("ncListGridContainer");
-            let selectedRows = dataGrid.getSelectedRowsData();
+        if (this.processReport.reportOption == "selectedCurNc") {
+            params.ncsnList = [];
+            params.ncsnList.push(this.domain.ncData.ncsn);
+        } else if (this.processReport.reportOption == "selectedNc") {
+            let selectedRows = this.domain.allSelectedListRows;
             params.ncsnList = selectedRows.map(item => item.ncsn);
         } else {
             params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
@@ -3586,18 +3588,33 @@ class NonconformanceController extends ComponentController {
     }
 
     setNcTypeToNcProcessReportType() {
-        if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
-            let params = {
-                "businessUnit": this.userData.businessUnit
-            };
-            this.dataService.getNcTypeToNcProcessReportType(params).then(data => {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        if (this.domain.ncProcessTypeList == null || this.domain.ncProcessTypeList.length < 1) {
+            this.dataService.getNcProcessReportTypeList(params).then(data => {
                 console.log(data);
                 if (data.message) {
                     let warningMessage = data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.ncTypeToNcProcessReportList = data.data.ncTypeToNcProcessReportList;
-                    this.filterReportSetup();
+                    let tempNcProcessTypeList = [];
+                    if (data.data.processReportList) {
+                        tempNcProcessTypeList = data.data.processReportList.sort((a, b) => a.ncRptTypeOrder - b.ncRptTypeOrder);
+                    }
+                    this.domain.ncProcessTypeList = tempNcProcessTypeList;
+                    if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
+                        this.dataService.getNcTypeToNcProcessReportType(params).then(data => {
+                            console.log(data);
+                            if (data.message) {
+                                let warningMessage = data.message;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.ncTypeToNcProcessReportList = data.data.ncTypeToNcProcessReportList;
+                                this.filterReportSetup();
+                            }
+                        });
+                    }
                 }
             });
         } else {
@@ -3606,22 +3623,35 @@ class NonconformanceController extends ComponentController {
     }
 
     filterReportSetup() {
-        let dataGrid = getGridInstance("ncListGridContainer");
-        let selectedRows = dataGrid.getSelectedRowsData();
-        let selectedNcType = selectedRows.map(item => item.ncType);
-        this.reportTypeList = this.domain.ncTypeToNcProcessReportList
+        let selectedNcType = [];
+        if (this.processReport.reportOption == "selectedCurNc") {
+            selectedNcType.push(this.domain.ncData.ncType);
+        } else if (this.processReport.reportOption == "selectedNc") {
+            selectedNcType = this.domain.allSelectedListRows.map(item => item.ncType);
+        } else {
+            selectedNcType = this.domain.ncResults.map(item => item.ncType);
+        }
+
+        let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
             .filter(item => selectedNcType.includes(item.ncType))
             .map(item => item.ncRptType);
+
+        this.reportTypeList = this.domain.ncProcessTypeList.map(item => item.ncRptType);
+        if (reportTypeRelList != null && reportTypeRelList.length > 0) {
+            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+        }
 
         if (this.reportTypeList != null && this.reportTypeList.length > 0) {
             this.processReport.reportType = this.reportTypeList[0];
         }
+        this.ncProcessReportTypeChanged();
     }
 
     ncReportOptionChanged() {
         console.log("ncReportOptionChanged");
         this.reportTypeList = [];
         this.processReport.reportType = '';
+        this.processReport.onlySelectedLines = false;
         if (this.processReport.reportOption == "listOfAllNc") {
             this.reportTypeDisable = true;
             this.includePopUpInfoDisable = true;
@@ -3646,6 +3676,12 @@ class NonconformanceController extends ComponentController {
             this.useSupEmailDisable = true;
             this.setNcTypeToNcProcessReportType();
         }
+    }
+
+    ncProcessReportTypeChanged() {
+        console.log('NC Process Setup Changed');
+        let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
+        this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 }
 

@@ -1,0 +1,33 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vm.vari[0].WORK_ORDER_SPECIFIC_ROUTER}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn btn-md" ng-click="vm.resetFields()"
+                    ng-attr-title="{{vm.vari[0].CLEAR}}">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn" title="Download" ng-click="vm.chooseDownloadReportType()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-8 has-feedback">
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER}}">{{vm.vari[0].WORK_ORDER}}</label>
+            <input type="text" class="form-control" ng-model="vm.record.workOrder" name="none" autocomplete="off"><span
+                ng-click="vm.openWorkOrderFindForm()"
+                style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i
+                    class="fa fa-ellipsis-v"></i></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <input type="checkbox" ng-model="vm.record.showSqlQuery" />
+            <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+        </div>
+    </div>
+</div>
+
+<!-- Find Form -->
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>

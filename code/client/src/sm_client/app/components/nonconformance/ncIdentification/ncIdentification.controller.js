@@ -1,4 +1,4 @@
-// LINT_TAG B560434C27316422C366123251C457D7C74C01FCE511313B16D2BFFE5C8F28A7
+// LINT_TAG 7B725444C06AEB918426676B8A8D2C20EAD12154578E6D207419DA762DC52EC8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1791,7 +1791,7 @@ class NcIdentificationController extends NonconformanceController {
 
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
         this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");
-        this.setElementState("customerNumber", this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
+        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F");
         this.setElementState("dmDocRev", "T", "O", "F");
         this.setElementState("fracasIdentifier", "F", this.ncType.validateFracasIdentifier, "F");

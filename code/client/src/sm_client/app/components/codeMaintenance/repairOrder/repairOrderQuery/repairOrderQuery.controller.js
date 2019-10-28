@@ -1,4 +1,4 @@
-// LINT_TAG 7882CEE5B8F21790689BB39FD461EBD701C30B54BC96E48F2A1269F7A566B0E4
+// LINT_TAG 4B368B3680AE598B9825BD640265E2728429512A0C0435B255CA75E1A320EDD3
 'use strict';
 import $log from 'hlog';
 import RepairOrderController from '../repairOrder.controller';
@@ -28,11 +28,18 @@ class RepairOrderQueryController extends RepairOrderController {
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } );
+
+        if (this.userData.restrictCustomer) {
+            this.domain.queryData.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        if (this.userData.restrictCustomer) {
+            this.domain.queryData.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     queryData() {

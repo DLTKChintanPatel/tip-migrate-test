@@ -1,4 +1,4 @@
-// LINT_TAG 911D1063CC7DB96F8DF398374CF279BCB46DF7842E9A83253F8C238F2336FEAD
+// LINT_TAG 6D661CEFC0B850AB6E38656745D97A66E72564682D065E3EF7AFBC5D94CA06BC
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -148,6 +148,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "purchAttachmentGrp": 0,
                 "usedIn1916Samp":     'F',
                 "snPattern":          '',
+                "customerNumber":     this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
                 "businessUnit":       this.userData.businessUnit
             },
             "trace": {
@@ -1816,7 +1817,7 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
                 "elementType":             "searchableinput",
                 "displayLabelID":          "CUSTOMER",
                 "isVisible":               true,
-                "isReadOnly":              this.domain.isFieldsReadOnly,
+                "isReadOnly":              this.userData.restrictCustomer || this.domain.isFieldsReadOnly,
                 "isRequired":              false,
                 "drawRedBorder":           false,
                 "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",

@@ -1,4 +1,4 @@
-// LINT_TAG 3BF1F853106DCDB9F9C56B4C5DE2E8B8730F69FEC06D386B8BE3F52F79FCB659
+// LINT_TAG 37A61BA1F309516F862B86A2ED9A171290B8912484A79D46AFB69658B6A05F0D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -30,7 +30,7 @@ class QueryBuilderController extends ComponentController {
         this.counter = 1;
         this.showActive = false;
         this.isQueryViewOnly = false;
-        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        this.internalUser = (this.userData.restrictSupplier == null && this.userData.restrictCustomer == null ? true : false);
         this.queryType = null;
         this.useDefault = true;
         this.showList = true;
@@ -393,8 +393,12 @@ class QueryBuilderController extends ComponentController {
                 });
                 if ( this.internalUser ) {
                     this.getUserSavedQueries();
-                } else {
+                } else if (this.userData.restrictSupplier && this.userData.restrictAccessToCustomer == null) {
                     this.getSupplierQuery();
+                } else if (this.userData.restrictSupplier == null && this.userData.restrictCustomer) {
+                    this.getCustomerQuery();
+                } else {
+                    this.getSupplierAndCustomerQuery();
                 }
                 // run the default
                 if ( this.qbContext.autoLoad ) {
@@ -586,6 +590,28 @@ class QueryBuilderController extends ComponentController {
         let query = {
             "id":        -1,
             "name":      "defaultSupplier",
+            "isDefault": 'F'
+        };
+        query.details = { "conditions": [] } ;
+        this.defaultQuery = query;
+        this.defaultQueryId = -1;
+    }
+
+    getCustomerQuery() {
+        let query = {
+            "id":        -1,
+            "name":      "defaultCustomer",
+            "isDefault": 'F'
+        };
+        query.details = { "conditions": [] } ;
+        this.defaultQuery = query;
+        this.defaultQueryId = -1;
+    }
+
+    getSupplierAndCustomerQuery() {
+        let query = {
+            "id":        -1,
+            "name":      "defaultSupplierAndCustomer",
             "isDefault": 'F'
         };
         query.details = { "conditions": [] } ;
@@ -1335,80 +1361,80 @@ class QueryBuilderController extends ComponentController {
             //break;
         }
         if (isValid) {
-        switch ( valType ) {
-            case "doublenumber":
-                if ( !criteriaValue[0] || !criteriaValue[1] ) {
-                    isValid = false;
+            switch ( valType ) {
+                case "doublenumber":
+                    if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                        isValid = false;
                     //break validate;
-                }
-                if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
-                    isValid = false;
+                    }
+                    if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                        isValid = false;
                     //break validate;
-                }
-                if ( !(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1])) ) {
-                    isValid = false;
+                    }
+                    if ( !(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1])) ) {
+                        isValid = false;
                     //break validate;
-                }
-                break;
-            case "doubledate":
-                if ( !criteriaValue[0] || !criteriaValue[1] ) {
-                    isValid = false;
+                    }
+                    break;
+                case "doubledate":
+                    if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                        isValid = false;
                     //break validate;
-                }
-                if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
+                    }
+                    if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
                         (typeof criteriaValue[1] === 'string' || criteriaValue[1] instanceof String) ) {
-                    if ( !dateRegExp.test(criteriaValue[0]) || !dateRegExp.test(criteriaValue[1]) ) {
-                        isValid = false;
+                        if ( !dateRegExp.test(criteriaValue[0]) || !dateRegExp.test(criteriaValue[1]) ) {
+                            isValid = false;
                         //break validate;
-                    }
-                } else {
-                    isValid = false;
-                    //break validate;
-                }
-                break;
-            case "number":
-                if ( !criteriaValue[0] ) {
-                    isValid = false;
-                    //break validate;
-                }
-                if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
-                    isValid = false;
-                    // break validate;
-                }
-                break;
-            case "date":
-                if ( !criteriaValue[0] ) {
-                    isValid = false;
-                    // break validate;
-                }
-                if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
-                    if ( !dateRegExp.test(criteriaValue[0]) ) {
+                        }
+                    } else {
                         isValid = false;
-                        //break validate;
-                    }
-                } else {
-                    isValid = false;
                     //break validate;
-                }
-                break;
-            default:
+                    }
+                    break;
+                case "number":
+                    if ( !criteriaValue[0] ) {
+                        isValid = false;
+                    //break validate;
+                    }
+                    if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                        isValid = false;
+                    // break validate;
+                    }
+                    break;
+                case "date":
+                    if ( !criteriaValue[0] ) {
+                        isValid = false;
+                    // break validate;
+                    }
+                    if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
+                        if ( !dateRegExp.test(criteriaValue[0]) ) {
+                            isValid = false;
+                        //break validate;
+                        }
+                    } else {
+                        isValid = false;
+                    //break validate;
+                    }
+                    break;
+                default:
                 // covers "text", "listtext", "choice", and "choicemulti"
-                if ( !criteriaValue[0] ) {
-                    isValid = false;
-                    // break validate;
-                }
-                if ( criteriaValue[0] == null ) {
-                    isValid = false;
-                    //break validate;
-                }
-                for ( let j = 0; j < criteriaValue.length; j++ ) {
-                    if ( !(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String) ) {
+                    if ( !criteriaValue[0] ) {
                         isValid = false;
-                        //break validate;
+                    // break validate;
                     }
-                }
-                break;
-        }
+                    if ( criteriaValue[0] == null ) {
+                        isValid = false;
+                    //break validate;
+                    }
+                    for ( let j = 0; j < criteriaValue.length; j++ ) {
+                        if ( !(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String) ) {
+                            isValid = false;
+                        //break validate;
+                        }
+                    }
+                    break;
+            }
         }
         return isValid;
     }

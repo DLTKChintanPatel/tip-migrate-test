@@ -1,4 +1,4 @@
-// LINT_TAG CC32EA666915EA66538F8E227DB7396EFF726F263D5445C34EA9D6F5732F0561
+// LINT_TAG CB9C90B2A6F84963564052C2CE1439056EF50C346C56AC6A264EA912B8695E7C
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -610,10 +610,10 @@ class NonTraceableResultController extends RIResultController {
         this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers;
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
                     this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
                         .then(data => {
                             $log.info('Received: ', data);

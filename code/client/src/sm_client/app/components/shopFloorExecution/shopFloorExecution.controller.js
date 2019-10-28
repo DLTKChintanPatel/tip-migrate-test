@@ -1,4 +1,4 @@
-// LINT_TAG A96305D8220D27E648AE0F35A21F5BC6A851F8E9970A1A8EBE8F2B2134FE5398
+// LINT_TAG B68B3E05507C33F7883AB10F45E9FD0C79C2646B3DC3757C3B64546FDC22563
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -5833,28 +5833,52 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowUpdating = (e) => {
             $log.info('onRowUpdating', e);
-            if (this.newData && this.newData.rowId && this.newData.data && angular.equals(this.newData.rowId, e.oldData.id) && angular.equals(this.newData.data, e.newData)) {
-                e.cancel = true;
-            } else {
-                let tempData = angular.copy(e.oldData);
-                let keys = Object.keys(e.newData);
-                for (let i = 0; i < keys.length; i++) {
-                    tempData[keys[i]] = e.newData[keys[i]];
-                }
-                if (!angular.equals(tempData, this.currentLowerRecord)) {
-                    if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
-                        this.newData.data = angular.copy(e.newData);
-                        this.newData.rowId = angular.copy(e.oldData.id);
-                        this.tcDetailService.rowUpdating(e, this);
-                        this.traceabilityEdited = true;
-                    } else {
-                        if ( !e.oldData.isInserted ) {
-                            e.oldData.isModified = true;
-                            this.traceabilityEdited = true;
-                        }
-                    }
-                }
+            // if (this.newData && this.newData.rowId && this.newData.data && angular.equals(this.newData.rowId, e.oldData.id) && angular.equals(this.newData.data, e.newData)) {
+            //     e.cancel = true;
+            // } else {
+            let tempData = angular.copy(e.oldData);
+            let keys = Object.keys(e.newData);
+            for (let i = 0; i < keys.length; i++) {
+                tempData[keys[i]] = e.newData[keys[i]];
             }
+            if (!angular.equals(tempData, this.currentLowerRecord)) {
+                // for (let column of gridConfig.columns) {
+                //     if (column.allowEditing) {
+                //         if (column.dataField === 'stepOrder') {
+                //             let stepOrder = e.newData.stepOrder;
+                //             if (stepOrder === undefined) {
+                //                 stepOrder = e.oldData.stepOrder;
+                //             }
+                //             let stepOrderSub = e.newData.stepOrderSub;
+                //             if (stepOrderSub === undefined) {
+                //                 stepOrderSub = e.oldData.stepOrderSub;
+                //             }
+                //             if ((stepOrder || stepOrder === 0) && !stepOrderSub && stepOrderSub !== 0) {
+                //                 e.newData.stepOrderSub = 1;
+                //             } else if (!stepOrder && stepOrder !== 0) {
+                //                 e.newData.stepOrderSub = null;
+                //             }
+                //         } else if ((!column.dataType || column.dataType === 'string') && column.dataField !== 'buildComment' && column.dataField !== 'whoConfirmed' && column.dataField !== 'whoQaConfirmed' && column.dataField !== 'llPartPlanner' && column.dataField !== 'rawUid' && column.dataField !== 'concatenatedUid') {
+                //             if (e.newData[column.dataField]) {
+                //                 e.newData[column.dataField] = angular.uppercase(e.newData[column.dataField]);
+                //             }
+                //         }
+                //     }
+                // }
+
+                // if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
+                this.newData.data = angular.copy(e.newData);
+                this.newData.rowId = angular.copy(e.oldData.id);
+                this.tcDetailService.rowUpdating(e, this);
+                //     this.traceabilityEdited = true;
+                // } else {
+                //     if ( !e.oldData.isInserted ) {
+                //         e.oldData.isModified = true;
+                //         this.traceabilityEdited = true;
+                //     }
+                // }
+            }
+            // }
 
             if (e.newData.llSerialNumber) {
                 e.newData.llSerialNumber = e.newData.llSerialNumber ? e.newData.llSerialNumber.toUpperCase() : null;
@@ -5879,18 +5903,38 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
         gridConfig.onRowUpdated = (e) => {
-            if (!this.skipDupRowValidation) {
-                let rowdata = {};
-                getGridInstance(this.tcLowerLevelGridContainer).byKey(e.key).then(result => {
-                    rowdata = result;
-                });
-                if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
-                    this.tcDetailService.checkDoubles(rowdata).then(rtn => {
-                        this.tcDetailService.checkDupCount(rtn, rowdata, this);
-                    });
+            let rowdata = {};
+            e.component.byKey( e.key ).then( result => {
+                rowdata = result;
+                if (!this.skipDupRowValidation) {
+                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
+                        this.tcDetailService.checkDoubles(rowdata).then(rtn => {
+                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
+                        });
+                    }
                 }
-            }
+                if (this.llSerialNumberChanged) {
+                    this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
+                        e.component.refresh();
+                        e.component.repaint();
+                    });
+                    this.llSerialNumberChanged = false;
+                }
+                if (this.llPartNumberChanged) {
+                    this.tcDetailService.updateTraceByFields(rowdata).then(() => {
+                        e.component.refresh();
+                        e.component.repaint();
+                    });
+                    this.llPartNumberChanged = false;
+                }
+                this.traceabilityEdited = this.traceabilityEdited || rowdata.isModified;
+            } );
         };
+
+        // gridConfig.onRowRemoved = ( e ) => {
+        //     this.traceabilityEdited = true;
+        //     e.component.refresh();
+        // };
 
         gridConfig.onCellPrepared = (options) => {
             if (options.row && options.row.data && options.column.dataField == 'shelfLifeExpiration') {
@@ -5923,6 +5967,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     clickApplyChanges() {
+        for (let row of this.tcLowerLevelList) {
+            row.validateSerialNumber = row.traceBySerialNumber == 'T';
+        }
         this.tcDetailService.validateChanges(false, this).then(result => { //mob 7/15/16 #32909
             if (result) {
                 this.recordTraceabilityIsApplyClicked = false;

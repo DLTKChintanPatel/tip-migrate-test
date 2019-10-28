@@ -1,4 +1,4 @@
-// LINT_TAG E8F9D9352DC9935184A941DD6AB6243B9536A34CA4A8C8CF25F7AB438EA7AAE
+// LINT_TAG 185DA885CC67A620E6F06931CA032264B942EA6230B0B05956A01D05E54D8490
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -41,16 +41,17 @@ class caReportsActionPendingController extends caReportsController {
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
         this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
         this.caTypes = [];
-        this.caReportsActionPendingService.getCaTypeCurrentList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.caTypes = data.caTypeList;
-                    // this.record.caType = angular.copy(data.caTypeList);
-                }
-            } );
+        this.getCaTypes().done(() => {
+            this.caTypes = this.domain.activeCaTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive == "T") {
+            this.caTypes = this.domain.allCaTypes;
+        } else {
+            this.caTypes = this.domain.activeCaTypes;
+        }
     }
 
     validateDates(a, b) {
@@ -62,11 +63,12 @@ class caReportsActionPendingController extends caReportsController {
     }
 
     triggerReport() {
+        this.domain.downloadReportScope = this;
         let dateDifference = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(dateDifference);
         if (dateDifference >= 0) {
             this.updateMRUs();
-            this.downloadReport();
+            angular.element('#downloadCommentsModel').modal('show');
         } else {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
@@ -74,12 +76,22 @@ class caReportsActionPendingController extends caReportsController {
     }
 
     downloadReport () {
-        let form = this.constructDownloadForm();
-        if (form) {
-            form.submit();
-            document.body.removeChild( form );
+        var params = this.prepParamsForReport();
+        if (params) {
+            this.dataService.printCaReportsActionPending(params).then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                this.domain.downloadReportScope = undefined;
+                angular.element('#downloadCommentsModel').modal('hide');
+            });
         }
-        return;
     }
 
     constructDownloadForm () {
@@ -169,22 +181,15 @@ class caReportsActionPendingController extends caReportsController {
         for (let i = 0; i < this.record.caStatus.length; i++) {
             status.push(this.record.caStatus[i].value);
         }
-
-        let types = [];
-        if (this.record.caType) {
-            for (let i = 0; i < this.record.caType.length; i++) {
-                types.push(this.record.caType[i].type);
-            }
-        }
-        if (types.length == 0) {
+        if (!this.record.caType || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaActionPending").modal("show");
             return;
         }
         let params = {
-            "caType":             types,
-            "dateCreatedFrom":    this.record.dateCreatedFrom,
-            "dateCreatedTo":      this.record.dateCreatedTo,
+            "caTypes":            this.record.caType,
+            "dateCreatedFrom":    this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : this.record.dateCreatedFrom,
+            "dateCreatedTo":      this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : this.record.dateCreatedTo,
             //dateCreatedFrom: this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
             //dateCreatedTo: this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
             "caNumber":           this.record.caNumber != undefined ? this.record.caNumber : "",
@@ -208,6 +213,7 @@ class caReportsActionPendingController extends caReportsController {
             "showSqlQuery":       this.record.showSqlQuery,
             "includeInactive":    this.record.includeInactive,
             "businessUnit":       this.userData.businessUnit,
+            "isReportTypePDF":    this.domain.reportType.value == "EXCEL" ? false : true
         };
 
         if (this.record.caLn != undefined && this.record.caLn != null) {
@@ -251,9 +257,14 @@ class caReportsActionPendingController extends caReportsController {
         this.record.reportOption = "A";
         this.record.includeInactive = "F";
         this.record.showSqlQuery = "F";
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
         this.record.caStatus = [
             { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' }
         ];
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
+        this.includeInactiveChanged();
     }
 
     openLocationFindForm() {

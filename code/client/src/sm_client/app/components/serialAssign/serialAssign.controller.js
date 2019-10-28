@@ -1,4 +1,4 @@
-// LINT_TAG EE35A767EA9807BAFE387F42E73F5BC729A255AD1E60246561C75AFB6F8C27C2
+// LINT_TAG D8579C164D213E35B427E9779F1D347C1A1558F856DD572CA36490F66D418E53
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -600,7 +600,7 @@ class SerialAssignController extends ComponentController {
                 "elementType":       "searchableinput",
                 "displayLabelID":    "CUSTOMER",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        this.userData.restrictCustomer,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "customerData",

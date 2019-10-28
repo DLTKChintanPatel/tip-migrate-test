@@ -52,7 +52,7 @@
                         <div class="equal-margin has-feedback">
                             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER_NUMBER}}">{{vm.vari[0].CUSTOMER_NUMBER}}</label>
                             <div class="input-group add-on" style="width: 100%;">
-                                <input type="text" maxlength="30" class="form-control" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.customerNumber" capitalize="true" name="none" autocomplete="off">
+                                <input type="text" maxlength="30" class="form-control" ng-disabled="vm.userData.restrictCustomer" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.customerNumber" capitalize="true" name="none" autocomplete="off">
                                 <span ng-click="vm.openCustomerFind()" style="pointer-events: auto;cursor:pointer" class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
                                 </span>

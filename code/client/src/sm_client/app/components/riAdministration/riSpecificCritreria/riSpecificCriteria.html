@@ -95,7 +95,7 @@
         </div>
         <div class="col-md-3 col-sm-3">
             <label>{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-disabled="true" name="none" autocomplete="off">
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="vm.userData.restrictCustomer || !vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-disabled="true" name="none" autocomplete="off">
         </div>
     </div>
 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG 1035B5FDD2DC2E8F15E242583F0D24733F8FC9D6DA4C4CC07760DD4D3E0AEEFD
+// LINT_TAG 48423DC1A6B262B5E69F00C3C606CE91027A8D0893E80F2E5930B10CC60E6D19
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1304,6 +1304,9 @@ class CaIdentificationController extends CorrectiveActionController {
         this.populateCodes();
         if (this.domain.getIsCaCreating()) {
             this.caRecord.caDateCreat = this.dateToFrmtDate(new Date());
+            if (this.userData.restrictCustomer) {
+                this.caRecord.customerNumber = this.userData.restrictCustomer;
+            }
         }
         this.loadUILayout();
         if (this.userData.restrictSupplier) {
@@ -2060,7 +2063,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", this.caType.editAssocPartsWoReverse);
             this.setElementState("customerCanumber", "F", this.caType.custCaNumberValidate, (this.caType.requireCanumber == "P") ? "T" : "F");
             this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
-            this.setElementState("customerNumber", this.caType.lockCustomerNumber, this.caType.customerNumberValidate, "F");
+            this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
             this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified, this.caType.editDateSubCustWoReverse);
             this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F", this.caType.editFracasWoReverse);
             this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");

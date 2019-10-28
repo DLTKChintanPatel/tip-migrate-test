@@ -1,4 +1,4 @@
-// LINT_TAG F232B52F01D3B9AE931C285FF5B5E18B5125C2AC1D64B3309ED3068A330E332
+// LINT_TAG A9B316865C8167199D6363B8CCD51E3A61513DBEA5FE1117AFCF12D8EEA5A90C
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1461,6 +1461,11 @@ class AuditIdentificationController extends AuditProcessController {
             if (this.auditIdentificationData.amRecord.dateModified) {
                 this.auditIdentificationData.amRecord.dateModified = this.frmtDateDetailedToDate(this.auditIdentificationData.amRecord.dateModified, true);
             }
+
+            if (this.userData.restrictCustomer) {
+                this.auditIdentificationData.amRecord.customerNumber = this.userData.restrictCustomer;
+            }
+
             this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly;
 
             let params = {
@@ -2511,7 +2516,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.setElementState( "12", "F", amType.programValidate, "F" ); //PROGRAM_CODE
         this.setElementState( "15", amType.lockProjectFld, amType.projectValidate, "F" ); //PROJECT
         this.setElementState( "16", "F", amType.fracasValidate, "F" ); //FRACAS_IDENTIFIER
-        this.setElementState( "20", "F", amType.customerValidate, "F" ); //CUSTOMER
+        this.setElementState( "20", this.userData.restrictCustomer ? "T" : "F", amType.customerValidate, "F" ); //CUSTOMER
 
         this.uiConfigSetup();
     }

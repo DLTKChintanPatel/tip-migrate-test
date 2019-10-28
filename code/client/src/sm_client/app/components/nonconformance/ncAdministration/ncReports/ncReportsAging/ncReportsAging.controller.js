@@ -1,4 +1,4 @@
-// LINT_TAG 8C7F8006E4FFEB979E90F4ACE684E35401BB9BC9491B6C385EAB18733A77C671
+// LINT_TAG FA7D711DF20356E78CC8E2F6920C2EA0BC90C96183A7337560F7B384A9596E81
 
 'use strict';
 import $log from 'hlog';
@@ -21,11 +21,11 @@ import { openDefectLocationFindForm } from '../../../../common/defectLocationFin
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class ncReportsAgingController extends ncReportsController {
-    constructor(ncReportsAgingService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
-        super('ncReportsAging', dataService, ncprocessreporttypedomain, ncReportsAgingService, $state, $stateParams, $q, $scope, $timeout);
+    constructor(ncReportsAgingService, dataService, $state, ncreportsdomain, $stateParams, $q, $scope, $timeout) {
+        super('ncReportsAging', dataService, ncreportsdomain, ncReportsAgingService, $state, $stateParams, $q, $scope, $timeout);
         this.dataService = dataService;
         this.scope = $scope;
-        this.domain = ncprocessreporttypedomain;
+        this.domain = ncreportsdomain;
         this.ncReportsAgingService = ncReportsAgingService;
         this.record = {};
         this.setupReport();
@@ -48,16 +48,17 @@ class ncReportsAgingController extends ncReportsController {
 
     activate() {
         this.ncTypes = [];
-        this.ncReportsAgingService.getNcTypeList( "", "" )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.ncTypes = data.ncTypeList;
-                    this.record.ncType = data.ncTypeList;
-                }
-            } );
+        this.getNcTypes().done(() => {
+            this.ncTypes = this.domain.activeNcTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.ncTypes = this.domain.allNcTypes;
+        } else {
+            this.ncTypes = this.domain.activeNcTypes;
+        }
     }
 
     validateDates(a, b) {
@@ -72,18 +73,38 @@ class ncReportsAgingController extends ncReportsController {
         let dateDifference = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
         console.log(dateDifference);
         if (dateDifference >= 0) {
-            this.downloadReport();
+            this.chooseDownloadReportType();
         } else {
             this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
             angular.element('#warningMess').modal('show');
         }
     }
 
+    chooseDownloadReportType() {
+        if (this.record.ncStatus && this.record.ncStatus.length > 0 && this.record.ncType && this.record.ncType.length > 0) {
+            this.domain.downloadReportScope = this;
+            angular.element('#downloadCommentsModel').modal('show');
+        } else {
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING);
+            angular.element('#warningMess').modal('show');
+            return;
+        }
+    }
+
     downloadReport () {
-        let form = this.constructDownloadForm();
-        form.submit();
-        document.body.removeChild( form );
-        return;
+        var params = this.prepParamsForReport();
+        this.dataService.printNcAging(params).then(result => {
+            var contentDispositionHeader = result.headers('Content-Disposition');
+            var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+            var file = new Blob([ result.data ], { "type": 'octet/stream' });
+            let dllink = document.createElement('a');
+            dllink.href = window.URL.createObjectURL(file);
+            dllink.setAttribute("download", fileName);
+            document.body.appendChild(dllink);
+            dllink.click();
+            document.body.removeChild(dllink);
+            angular.element('#downloadCommentsModel').modal('hide');
+        });
     }
 
     constructDownloadForm () {
@@ -118,18 +139,14 @@ class ncReportsAgingController extends ncReportsController {
 
     prepParamsForReport () {
         let status = [];
+
         let ncStatusLength = this.record.ncStatus != undefined ? this.record.ncStatus.length : 0;
         for (let i = 0; i < ncStatusLength; i++) {
             status.push(this.record.ncStatus[i].value);
         }
 
-        let type = [];
-        for (let i = 0; i < this.record.ncType.length; i++) {
-            type.push(this.record.ncType[i].typeCode);
-        }
-
         let params = {
-            "ncType":          type,
+            "ncType":          this.record.ncType,
             "dateCreatedFrom": this.record.dateCreatedFrom,
             "dateCreatedTo":   this.record.dateCreatedTo,
             "ncNumber":        this.record.ncNumber != undefined ? this.record.ncNumber : "",
@@ -156,6 +173,7 @@ class ncReportsAgingController extends ncReportsController {
             "includeInactive": this.record.includeInactive,
             "showSqlQuery":    this.record.showSqlQuery,
             "businessUnit":    this.userData.businessUnit,
+            "isReportTypePDF": this.domain.reportType.value == "PDF" ? true : false
         };
 
         return params;
@@ -199,6 +217,7 @@ class ncReportsAgingController extends ncReportsController {
         this.record.reportOption = "R";
         this.record.includeInactive = false;
         this.record.showSqlQuery = false;
+        this.domain.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
     }
 
     setNcStatus() {

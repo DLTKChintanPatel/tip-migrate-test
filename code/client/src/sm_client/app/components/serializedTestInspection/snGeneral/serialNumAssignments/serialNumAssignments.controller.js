@@ -1,4 +1,4 @@
-// LINT_TAG DFAB159E4CEDB43DB3C6EF1BA9BCBEF55BC988E97F9C205C06B5FCD149C039A4
+// LINT_TAG 91A5B68AAD7C9821C2B26F746E23DF850ABC9DF9A7DAB83B28CC617D5688A72F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -223,7 +223,7 @@ class SerialNumAssignmentsController extends ComponentController {
         this.domain.selectedListRow.contract = "";
         this.domain.selectedListRow.contractLine = null;
         this.domain.selectedListRow.assetId = "";
-        this.domain.selectedListRow.customerNumber = "";
+        this.domain.selectedListRow.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : "";
         this.domain.selectedListRow.assetNumber = "";
         this.domain.selectedListRow.locateCode = "";
         this.domain.selectedListRow.custSnMtsn = 0;

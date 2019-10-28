@@ -1,4 +1,4 @@
-// LINT_TAG 10F2CC016A5BE2C436962F8F95D6483A77185DA231BD8DC112F19E730347D225
+// LINT_TAG 150476225EE9DA587720AB2B4BE389808A8881D8AFB0A9799B8EC822107E8A21
 'use strict';
 import $log from 'hlog';
 
@@ -92,6 +92,7 @@ class ncListService {
                 "alignment": 'center',
                 "dataField": 'ncNumber',
                 "dataType":  'string',
+                "sortOrder": 'asc',
                 "caption":   lang.NC_NUMBER
             },
             {

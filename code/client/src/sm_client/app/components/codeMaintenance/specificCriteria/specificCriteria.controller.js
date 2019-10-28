@@ -1,4 +1,4 @@
-// LINT_TAG F1081EF052F170EA70197CC02278B7521AB0C2357F87CD792BA923E25DE511C3
+// LINT_TAG 46B9926FF7BD9502B932A7932DBB8A74EB576B5CC335F55676D97AE682CC1A46
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -64,6 +64,10 @@ class SpecificCriteriaController extends ComponentController {
         this.isCritCreated = false;
 
         this.showError = false;
+
+        if (this.userData.restrictCustomer) {
+            this.domain.headerData.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     getIpSetup () {
@@ -337,6 +341,9 @@ class SpecificCriteriaController extends ComponentController {
         this.domain.recordCreationInProcess = false;
         this.domain.headerDisable = false;
         this.domain.headerData = {};
+        if (this.userData.restrictCustomer) {
+            this.domain.headerData.customerNumber = this.userData.restrictCustomer;
+        }
         this.critCodeScope.$broadcast( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED' );
     }
 

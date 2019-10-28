@@ -1,4 +1,4 @@
-// LINT_TAG F758D1311CF6DEAFE034BA744885C8E8D75D04878FCD016DF09C9D943909775C
+// LINT_TAG 8115D0A0136C748D4F5553B2455968621FEE9DA721B0178426331BBD26A87D39
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -43,16 +43,17 @@ class caReportsListingController extends caReportsController {
         this.programCodeMRUValues = this.dataService.getMRUList('programCodeMRU');
         this.workCenterMRUValues = this.dataService.getMRUList('workCenterMRU');
         this.caTypes = [];
-        this.caReportsListingService.getCaTypeCurrentList()
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
-                } else {
-                    this.caTypes = data.caTypeList;
-                    // this.record.caType = angular.copy(data.caTypeList);
-                }
-            } );
+        this.getCaTypes().done(() => {
+            this.caTypes = this.domain.activeCaTypes;
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.caTypes = this.domain.allCaTypes;
+        } else {
+            this.caTypes = this.domain.activeCaTypes;
+        }
     }
 
     chooseDownloadReportType() {
@@ -167,19 +168,18 @@ class caReportsListingController extends caReportsController {
             status.push(this.record.caStatus[i].value);
         }
 
-        let types = [];
-        if (this.record.caType) {
-            for (let i = 0; i < this.record.caType.length; i++) {
-                types.push(this.record.caType[i].type);
-            }
-        }
-        if (types.length == 0) {
+        if (!this.record.caType || this.record.caType.length == 0) {
             this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_TYPE;
             angular.element("#warningMessCaListing").modal("show");
             return;
         }
+        if (status.length == 0) {
+            this.warningMessage = this.vari[0].SELECT_AT_LEAST_ONE_STATUS;
+            angular.element("#warningMessCaListing").modal("show");
+            return;
+        }
         let params = {
-            "caTypes":              types,
+            "caTypes":              this.record.caType,
             "caDateCreatFrom":      this.record.dateCreatedFrom,
             "caDateCreatTo":        this.record.dateCreatedTo,
             "canumber":             this.record.caNumber != undefined ? this.record.caNumber : "",
@@ -233,6 +233,10 @@ class caReportsListingController extends caReportsController {
             { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
         ];
         this.domain.reportType = { "value": 'PDF', "text": '{{vm.vari[0].PDF_FILE}}' };
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
+        this.includeInactiveChanged();
     }
 
     allOpenCaStatus() {
