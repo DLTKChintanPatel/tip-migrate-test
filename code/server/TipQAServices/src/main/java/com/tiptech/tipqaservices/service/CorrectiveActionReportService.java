@@ -1,4 +1,4 @@
-// LINT_TAG 3EB0A80E11CA9BE1498C5854E37C6B4162530B55706EB231F8FE4DF92D67AAAE
+// LINT_TAG 715960A37F93E914ACA74F5559062AE21D61E6AA4EC4782A8B214165AAAC6A98
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -148,16 +148,16 @@ public class CorrectiveActionReportService {
         //get report header dto
         CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(request.getReportType(), businessUnitList);
         if("T".equals(reportType.getAddPageHeader())){
-            reportType.setPageHeaderText(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getPageHeaderMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml());
+            reportType.setPageHeaderText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getPageHeaderMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml()));
         }
         if("T".equals(reportType.getShowIntroMtsn())){
-            reportType.setIntroText(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getIntroMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml());
+            reportType.setIntroText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getIntroMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml()));
         }
         if("T".equals(reportType.getAddPageFooter())){
-            reportType.setPageFooterText(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getPageFooterMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml());
+            reportType.setPageFooterText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getPageFooterMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml()));
         }
         if("T".equals(reportType.getShowCloseMtsn())){
-            reportType.setCloseText(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getCloseMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml());
+            reportType.setCloseText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getCloseMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml()));
         }
         //
         if(request.getReportOption().equals("selectedCurCa")) {
@@ -238,7 +238,7 @@ public class CorrectiveActionReportService {
         List<CaAppr> approvalRows = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
         fillApprovalData(approvalRows, approvalAttachments, caRecord);
-        String approvalComments = (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getApprovalMtsn())? 0 : caRecord.getApprovalMtsn()), caRecord.getBusinessUnit()).getText());
+        String approvalComments = (StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getApprovalMtsn())? 0 : caRecord.getApprovalMtsn()), caRecord.getBusinessUnit()).getText()));
         if("T".equals(reportType.getShowBlankWa()) && isNull(approvalRows) || approvalRows.size() == 0){
             CaAppr showBlankAppr = new CaAppr();
             approvalRows.add(showBlankAppr);
@@ -404,10 +404,10 @@ public class CorrectiveActionReportService {
             letter.setLetterContents2(letterContent2);
             letter.setLetterContents3(letterContent3);
             letter.setLetterContents4(letterContent4);
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getDiscrepMtsn())? 0 : caLetter.getDiscrepMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getEraMtsn())? 0 : caLetter.getEraMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getContainMtsn())? 0 : caLetter.getContainMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText4(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getRiskMtsn())? 0 : caLetter.getRiskMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getDiscrepMtsn())? 0 : caLetter.getDiscrepMtsn()), caRecord.getBusinessUnit()).getText()));
+            letter.setDescriptionText2(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getEraMtsn())? 0 : caLetter.getEraMtsn()), caRecord.getBusinessUnit()).getText()));
+            letter.setDescriptionText3(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getContainMtsn())? 0 : caLetter.getContainMtsn()), caRecord.getBusinessUnit()).getText()));
+            letter.setDescriptionText4(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getRiskMtsn())? 0 : caLetter.getRiskMtsn()), caRecord.getBusinessUnit()).getText()));
             //attachments
             if(!isNull(caLetter.getAttachmentGrp()) && (caLetter.getAttachmentGrp() > 0)){
                 letter.setAttachmentNames1(reportService.getAttachmentFileNameList(caLetter.getAttachmentGrp(), caLetter.getBusinessUnit(), "A", "CA"));
@@ -449,9 +449,9 @@ public class CorrectiveActionReportService {
             letter.setLetterContents1(letterContent1);
             letter.setLetterContents2(letterContent2);
             letter.setLetterContents3(letterContent3);
-            letter.setDescriptionText2(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCauseMtsn())? 0 : caLetter.getCauseMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCorrectMtsn())? 0 : caLetter.getCorrectMtsn()), caRecord.getBusinessUnit()).getText());
-            letter.setDescriptionText4(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getPreventMtsn())? 0 : caLetter.getPreventMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText2(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCauseMtsn())? 0 : caLetter.getCauseMtsn()), caRecord.getBusinessUnit()).getText()));
+            letter.setDescriptionText3(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCorrectMtsn())? 0 : caLetter.getCorrectMtsn()), caRecord.getBusinessUnit()).getText()));
+            letter.setDescriptionText4(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getPreventMtsn())? 0 : caLetter.getPreventMtsn()), caRecord.getBusinessUnit()).getText()));
             //attachments
             if(!isNull(caLetter.getAttachGrpCause()) && (caLetter.getAttachGrpCause() > 0)){
                 letter.setAttachmentNames2(reportService.getAttachmentFileNameList(caLetter.getAttachGrpCause(), caLetter.getBusinessUnit(), "A", "CA"));
@@ -481,8 +481,8 @@ public class CorrectiveActionReportService {
         followupData.setLetterContents1(section1);
         followupData.setLetterContents2(section2);
         followupData.setLetterContents3(section3);
-        followupData.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getFollowupMtsn())? 0 : caRecord.getFollowupMtsn()), caRecord.getBusinessUnit()).getText());
-        followupData.setDescriptionText3(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getEffectMtsn())? 0 : caRecord.getEffectMtsn()), caRecord.getBusinessUnit()).getText());
+        followupData.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getFollowupMtsn())? 0 : caRecord.getFollowupMtsn()), caRecord.getBusinessUnit()).getText()));
+        followupData.setDescriptionText3(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getEffectMtsn())? 0 : caRecord.getEffectMtsn()), caRecord.getBusinessUnit()).getText()));
             
         //attachment
         if(!isNull(caRecord.getAttachGrpFlw()) && (caRecord.getAttachGrpFlw() > 0)){
@@ -510,7 +510,7 @@ public class CorrectiveActionReportService {
             
             letter.setLetterContents1(letterContent1);
             letter.setLetterContents2(letterContent2);
-            letter.setDescriptionText1(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getClosureMtsn())? 0 : caLetter.getClosureMtsn()), caRecord.getBusinessUnit()).getText());
+            letter.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getClosureMtsn())? 0 : caLetter.getClosureMtsn()), caRecord.getBusinessUnit()).getText()));
             //Todo attachments
             if(!isNull(caLetter.getAttachmentGrp()) && (caLetter.getAttachmentGrp() > 0)){
                 letter.setAttachmentNames1(reportService.getAttachmentFileNameList(caLetter.getAttachmentGrp(), caLetter.getBusinessUnit(), "A", "CA"));
@@ -542,8 +542,8 @@ public class CorrectiveActionReportService {
         for(CaTaskPlan caTaskPlan : getCaTaskPlans){
             CaTaskPlanReportDTO row = new CaTaskPlanReportDTO();
             BeanUtils.copyProperties(caTaskPlan, row);
-            row.setTaskPlanText(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getTaskPlanMtsn())? 0 : caTaskPlan.getTaskPlanMtsn()), caRecord.getBusinessUnit()).getText());
-            row.setFollowUpText(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getFollowupMtsn())? 0 : caTaskPlan.getFollowupMtsn()), caRecord.getBusinessUnit()).getText());
+            row.setTaskPlanText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getTaskPlanMtsn())? 0 : caTaskPlan.getTaskPlanMtsn()), caRecord.getBusinessUnit()).getText()));
+            row.setFollowUpText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getFollowupMtsn())? 0 : caTaskPlan.getFollowupMtsn()), caRecord.getBusinessUnit()).getText()));
             //attachments
             if(!isNull(caTaskPlan.getAttachGrpTaskPlan()) && (caTaskPlan.getAttachGrpTaskPlan() > 0)){
                 row.setTaskPlanAttachmentNames(reportService.getAttachmentFileNameList(caTaskPlan.getAttachGrpTaskPlan(), caTaskPlan.getBusinessUnit(), "A", "CA"));
@@ -962,13 +962,13 @@ public class CorrectiveActionReportService {
         parameters.put("attention", caLetter.getAttention());
         parameters.put("subjectLine", caLetter.getSubjectLine());
         parameters.put("salutation", caLetter.getSalutation());
-        parameters.put("intro", (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getIntroMtsn())? 0 : caLetter.getIntroMtsn()), caLetter.getBusinessUnit()).getText()));
+        parameters.put("intro", (StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getIntroMtsn())? 0 : caLetter.getIntroMtsn()), caLetter.getBusinessUnit()).getText())));
         parameters.put("columnHeader1", "CA Number");
         parameters.put("columnHeader2", "CA Summary");
         parameters.put("columnHeader3", "Date Created");
         parameters.put("columnHeader4", "Due Date");
         parameters.put("columnHeader5", "NC Number");
-	parameters.put("close", (memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCloseMtsn())? 0 : caLetter.getCloseMtsn()), caLetter.getBusinessUnit()).getText()));
+	parameters.put("close", (StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getCloseMtsn())? 0 : caLetter.getCloseMtsn()), caLetter.getBusinessUnit()).getText())));
         parameters.put("compClose", caLetter.getCompClose());
 	parameters.put("author", caLetter.getAuthor());
 	parameters.put("authTitle", caLetter.getAuthTitle());

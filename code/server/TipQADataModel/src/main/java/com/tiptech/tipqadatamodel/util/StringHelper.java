@@ -1,4 +1,4 @@
-// LINT_TAG 23DA2401074ACE23F3E3219B0429E9BD39A65B6B152CC5B3141FC061E732B4F5
+// LINT_TAG CC566FE7F374681A2EB69A0D506033A56F853092DAF0C7770A3D335A4E4E6A7B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -248,6 +248,13 @@ public final class StringHelper {
 
     public static String getStringValueFromQueryResult(Object queryResult, String replacedStr) {
         return queryResult == null ? replacedStr : (String) queryResult;
+    }
+    
+    public static String filterMemoTextForPdf(String memoHtml) {
+        if(memoHtml == null) {
+            return null;
+        }
+        return memoHtml.replaceAll("&quot;", "&quot#&").replaceAll("font-family\\s*:.*?;","").replaceAll("&quot#&", "&quot;");
     }
 
 }
