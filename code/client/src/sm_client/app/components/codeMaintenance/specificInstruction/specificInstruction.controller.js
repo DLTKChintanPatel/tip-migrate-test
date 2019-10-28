@@ -1,4 +1,4 @@
-// LINT_TAG EB73C996420AD6EAE232909D03778FFCB9F91DC7A60D0615BEBB0D643C70F04E
+// LINT_TAG F9C6D911EDDCF6D9D4184D817BEA38F370DEC40F1E4AE1C78C323EBB19F5DC26
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -264,11 +264,13 @@ class SpecificInstructionController extends ComponentController {
     }
 
     disableAddToPlan () {
-        return this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
-        || this.domain.currentSelectedSpecificInstructionRecord.planNumber != null
-        || this.objectIsEmpty(this.mdManufacturingPlanDomain)
-        || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
-        || this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW";
+        let isDisable = (
+            (this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord))
+        || (this.objectIsEmpty(this.mdManufacturingPlanDomain))
+        || (this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
+        || (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"));
+
+        return isDisable;
     }
 
     goToRoutingOperationSteps() {

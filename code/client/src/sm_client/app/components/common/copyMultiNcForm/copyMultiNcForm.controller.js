@@ -584,6 +584,7 @@ class CopyMultiNcFormController {
                 this.handleValidationErrors(data.data.message);
             } else {
                 this.saveToList();
+                this.refreshCmnfGrid();    
             }
         });
     }

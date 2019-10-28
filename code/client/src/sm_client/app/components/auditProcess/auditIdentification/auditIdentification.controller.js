@@ -1,4 +1,4 @@
-// LINT_TAG A9B316865C8167199D6363B8CCD51E3A61513DBEA5FE1117AFCF12D8EEA5A90C
+// LINT_TAG 35E7E92F406CA3D6B667A2A27CFD3D8AF8C038D90DF35BC20B5EFDFDEC21FC4B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -988,7 +988,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "elementType":             "searchableinput",
                 "displayLabelID":          "CUSTOMER",
                 "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
+                "isReadOnly":              this.setFieldReadOnlyStatus() || this.userData.restrictCustomer,
                 "dataSourceName":          "auditIdentificationData.amRecord",
                 "ngChangeEventName":       "dataUpdated",
                 "bindValue":               "customerNumber",
@@ -1100,12 +1100,13 @@ class AuditIdentificationController extends AuditProcessController {
                 "amAuditToPgrpTabDTO":     [],
                 "amAuditToProcTabDTO":     [],
                 "amRecord":                {
-                    "auditType":    auditType.auditTypeCode,
-                    "auditTypeRev": auditType.typeRev,
-                    "auditStatus":  "W",
-                    "businessUnit": this.userData.businessUnit,
-                    "supplier":     this.userData.restrictSupplier,
-                    "siteCode":     this.userData.restrictedSupplierSite,
+                    "auditType":      auditType.auditTypeCode,
+                    "auditTypeRev":   auditType.typeRev,
+                    "auditStatus":    "W",
+                    "businessUnit":   this.userData.businessUnit,
+                    "supplier":       this.userData.restrictSupplier,
+                    "siteCode":       this.userData.restrictedSupplierSite,
+                    "customerNumber": this.userData.restrictCustomer ? this.userData.restrictCustomer : null
                 },
                 "objCommentText": "",
                 /*"commCodeTabVisible":  (('T' == auditType.showTabCommCode) ? true : false),
@@ -1460,10 +1461,6 @@ class AuditIdentificationController extends AuditProcessController {
 
             if (this.auditIdentificationData.amRecord.dateModified) {
                 this.auditIdentificationData.amRecord.dateModified = this.frmtDateDetailedToDate(this.auditIdentificationData.amRecord.dateModified, true);
-            }
-
-            if (this.userData.restrictCustomer) {
-                this.auditIdentificationData.amRecord.customerNumber = this.userData.restrictCustomer;
             }
 
             this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly;
