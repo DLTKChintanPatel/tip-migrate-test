@@ -1,4 +1,4 @@
-// LINT_TAG 310773CA104B348950CF25DF2EE428462A504626978B37586DBB9D453AB22640
+// LINT_TAG E9BDD6816D2AA864E974E57099AAA4E378F0F28268ED0765B2E900D4D3745436
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8332,6 +8332,10 @@ class DataService {
     }
     printNcAging(params) {
         return this.doPut("nc/aging", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaToCh(params) {
+        return this.doPut("ca/caToChRelation", params, undefined, { "responseType": "arraybuffer" });
     }
 
     printCaToNc(params) {
