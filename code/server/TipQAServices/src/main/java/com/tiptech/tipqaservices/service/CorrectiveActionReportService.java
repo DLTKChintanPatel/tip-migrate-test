@@ -1,4 +1,4 @@
-// LINT_TAG 2C8B74EC001C9210778DD220970AD9CB1B1EE42341E37E1AAE7A7AE759CC8E85
+// LINT_TAG 22B0032688BED9210EC73B1721308690E972CE4F2276511BC1977DA18691FD6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1194,8 +1194,9 @@ public class CorrectiveActionReportService {
         return response;
     }
 
-    public ReportResponseDTO fillCaToAmRelationReport(String compiledReportFilePath, CAToAMRelationRequestDTO request) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
-        List<CaToAmRelationDTO> caToAmRelationDto = correctiveActionDAO.caToAmRelationList(request);
+    public ReportResponseDTO fillCaToAmRelationReport(String compiledReportFilePath, CAToAMRelationRequestDTO request) throws Exception{
+        List<String> caTypes = getCaTypeStringListByBU(request.getBusinessUnit());
+        List<CaToAmRelationDTO> caToAmRelationDto = correctiveActionDAO.caToAmRelationList(request, caTypes);
         
         JRBeanCollectionDataSource ncDailyActivityDataSource = new JRBeanCollectionDataSource(caToAmRelationDto);
         String sqlString = correctiveActionDAO.getCaToAmRelationListSql(request);

@@ -1,4 +1,4 @@
-// LINT_TAG BCD27F6881F3FBCDDC9059EAF1AF55DBA50C8ECC3983345B269637B4D59279A0
+// LINT_TAG 2F717C33F4D263C392441FBD9A19DBC7DA233B3891C96C8FBCEDA2E38DEB9BF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -129,6 +129,7 @@ public class CorrectiveActionDAO extends BaseDAO {
                 " AND AM_RECORD.BUSINESS_UNIT = AM_RESULT.BUSINESS_UNIT AND AM_RESULT.CA_NUMBER = CORRECT.CANUMBER \n" +
                 " AND AM_RESULT.BUSINESS_UNIT = CORRECT.BUSINESS_UNIT \n" +
                 " AND (CORRECT.BUSINESS_UNIT = :businessUnit) ");
+        sb.append(" AND (CORRECT.CA_TYPE IN (:caTypes)) \n");
         if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){           
             sb.append(" AND (CORRECT.CANUMBER = :caNumber) \n");
         }
@@ -145,15 +146,20 @@ public class CorrectiveActionDAO extends BaseDAO {
         return sb.toString();
     }
     
-    public List<CaToAmRelationDTO> caToAmRelationList(CAToAMRelationRequestDTO req){
+    public List<CaToAmRelationDTO> caToAmRelationList(CAToAMRelationRequestDTO req, List<String> caTypes){
         List<CaToAmRelationDTO> response = new ArrayList<>();
         Session session = sessionFactory.getCurrentSession();
+
+        if (caTypes.size() == 0) {
+            caTypes.add("");
+        }
         
         String sql = getCaToAmRelationListSql(req);
         
         NativeQuery query = session.createNativeQuery( sql );
         query.setParameter("businessUnit", req.getBusinessUnit());
-        
+        query.setParameterList("caTypes", caTypes);
+
         if(req.getCaNumber() != null && !req.getCaNumber().isEmpty()){           
             query.setParameter("caNumber", req.getCaNumber());
         }
