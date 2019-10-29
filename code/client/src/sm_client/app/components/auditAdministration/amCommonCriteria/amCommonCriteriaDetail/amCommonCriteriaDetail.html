@@ -99,9 +99,15 @@
     </div>
     <div class="margin-btn-rows">
         <div class="row">
-            <div class="col-sm-12" style="height:215px;">
+            <div class="col-sm-12">
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="true" class="required">*</span>
+                <span class="pull-right">
+                    <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
+                        <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
+                        <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
+                    </button>
+                </span>
                 <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
