@@ -1,4 +1,4 @@
-// LINT_TAG 27081E14093E154ADB4EE28948140A84A35E39D2C9A77658D229BF0769A3A211
+// LINT_TAG CA87A680C8396DF55777601ABFBD73E1AB9FE62737CC1319717F6C1C856472F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -944,7 +944,7 @@ class CorrectiveActionController extends ComponentController {
         this.addFieldsToDownloadForm( form );
 
         document.body.appendChild( form );
-
+        this.processReport.reportOption = "selectedCurCa";
         return form;
     }
 
