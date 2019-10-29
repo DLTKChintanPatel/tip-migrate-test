@@ -1,4 +1,4 @@
-// LINT_TAG F92DC36B1369BF629F7E3501BBEF2DC4D69CF31BF71E453454B8AEE7452C6A9F
+// LINT_TAG D2235ACC8D48C26FC050476130D4228C1729FF58A061307D8C6468C982C66D84
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3395,44 +3395,59 @@ class ShopFloorExecutionController extends ComponentController {
     //completion call
     updateCompletionQuantities(serialNumberList) {
         this.traceabilityValidation(serialNumberList).done(() => {
-            let workOrderOperationStep = {
-                "workOrder":             this.domain.selectedWorkOrderData.workOrder,
-                "operationCode":         this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
-                "operationStatus":       this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty + this.scrapQty) ? "C" : "S",
-                "whoModifiedStep":       this.userData.loginId,
-                "stepOrder":             this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
-                "stepOrderSub":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
-                "businessUnit":          this.userData.businessUnit,
-                "routeRev":              this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
-                "mfgQty":                this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty,
-                "partNumber":            this.domain.selectedWorkOrderData.partNumber,
-                "partRevision":          this.domain.selectedWorkOrderData.partRevision,
-                "dateCodeQuantity":      this.completionQty,
-                "hostOrganization":      this.domain.selectedWorkOrderData.hostOrganization,
-                "storedUID":             this.domain.selectedWorkOrderData.storedUID ? this.domain.selectedWorkOrderData.storedUID : "",
-                "concatenatedUID":       this.domain.selectedWorkOrderData.concatenatedUid ? this.domain.selectedWorkOrderData.concatenatedUid : "",
-                "heatCode":              this.domain.selectedWorkOrderData.heatCode ? this.domain.selectedWorkOrderData.heatCode : "",
-                "dateCode":              this.domain.selectedWorkOrderData.dateCode ? this.domain.selectedWorkOrderData.dateCode : "",
-                "lotCode":               this.domain.selectedWorkOrderData.lotCode ? this.domain.selectedWorkOrderData.lotCode : "",
-                "traceCode":             this.domain.selectedWorkOrderData.traceCode ? this.domain.selectedWorkOrderData.traceCode : "",
-                "overrideBy":            this.domain.currentOperationInfo.hasBeenOverridden ? this.domain.currentOperationInfo.hasBeenOverridden : "",
-                "overrideComment":       this.domain.currentOperationInfo.overrideComments ? this.domain.currentOperationInfo.overrideComments : "",
-                "overrideAttachmentGrp": this.domain.currentOperationInfo.overrideAttachmentGrp ? this.domain.currentOperationInfo.overrideAttachmentGrp : 0,
-            };
-            this.checkForToolUsage().then(() => {
-                if (this.validateCustomElementData(serialNumberList, this.completionQty, this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)) {
-                    //success
-                    if (workOrderOperationStep.operationStatus === 'C') {
-                        this.submitAllSpcData().then(() => {
-                            this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
-                        });
+            if (this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+                };
+                this.shopFloorExecutionService.getWorkOrderOperationStep(params).then(data => {
+                    let message = data.message;
+                    if (message) {
+                        this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        angular.element('#warningModalParent').modal('show');
                     } else {
-                        this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
+                        let qtyMfg = data.qtyMfg ? data.qtyMfg : this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg;
+                        let workOrderOperationStep = {
+                            "workOrder":             this.domain.selectedWorkOrderData.workOrder,
+                            "operationCode":         this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
+                            "operationStatus":       this.domain.currentOperationInfo.woOperationStepRecord.workOrderQty == (this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg + this.completionQty + this.scrapQty) ? "C" : "S",
+                            "whoModifiedStep":       this.userData.loginId,
+                            "stepOrder":             this.domain.currentOperationInfo.woOperationStepRecord.stepOrder,
+                            "stepOrderSub":          this.domain.currentOperationInfo.woOperationStepRecord.stepOrderSub,
+                            "businessUnit":          this.userData.businessUnit,
+                            "routeRev":              this.domain.currentOperationInfo.woOperationStepRecord.routeRev,
+                            "mfgQty":                qtyMfg + this.completionQty,
+                            "partNumber":            this.domain.selectedWorkOrderData.partNumber,
+                            "partRevision":          this.domain.selectedWorkOrderData.partRevision,
+                            "dateCodeQuantity":      this.completionQty,
+                            "hostOrganization":      this.domain.selectedWorkOrderData.hostOrganization,
+                            "storedUID":             this.domain.selectedWorkOrderData.storedUID ? this.domain.selectedWorkOrderData.storedUID : "",
+                            "concatenatedUID":       this.domain.selectedWorkOrderData.concatenatedUid ? this.domain.selectedWorkOrderData.concatenatedUid : "",
+                            "heatCode":              this.domain.selectedWorkOrderData.heatCode ? this.domain.selectedWorkOrderData.heatCode : "",
+                            "dateCode":              this.domain.selectedWorkOrderData.dateCode ? this.domain.selectedWorkOrderData.dateCode : "",
+                            "lotCode":               this.domain.selectedWorkOrderData.lotCode ? this.domain.selectedWorkOrderData.lotCode : "",
+                            "traceCode":             this.domain.selectedWorkOrderData.traceCode ? this.domain.selectedWorkOrderData.traceCode : "",
+                            "overrideBy":            this.domain.currentOperationInfo.hasBeenOverridden ? this.domain.currentOperationInfo.hasBeenOverridden : "",
+                            "overrideComment":       this.domain.currentOperationInfo.overrideComments ? this.domain.currentOperationInfo.overrideComments : "",
+                            "overrideAttachmentGrp": this.domain.currentOperationInfo.overrideAttachmentGrp ? this.domain.currentOperationInfo.overrideAttachmentGrp : 0,
+                        };
+                        this.checkForToolUsage().then(() => {
+                            if (this.validateCustomElementData(serialNumberList, this.completionQty, this.domain.currentOperationInfo.woOperationStepRecord.qtyMfg)) {
+                                //success
+                                if (workOrderOperationStep.operationStatus === 'C') {
+                                    this.submitAllSpcData().then(() => {
+                                        this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
+                                    });
+                                } else {
+                                    this.actuallyUpdateCompletionQuantities(workOrderOperationStep, serialNumberList);
+                                }
+                            }
+                        }, () => {
+                            //fail
+                        });
                     }
-                }
-            }, () => {
-                //fail
-            });
+                });
+            }
         });
     }
 
