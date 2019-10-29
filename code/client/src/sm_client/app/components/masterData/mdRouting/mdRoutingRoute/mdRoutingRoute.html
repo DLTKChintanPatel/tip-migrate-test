@@ -68,7 +68,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
-                                <input type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-change="vm.startedEditing()" ng-model="vm.routeCode.planApprovalStatus">
+                                <input type="text" class="form-control" ng-change="vm.startedEditing()" ng-model="vm.routeCode.planApprovalStatus" readonly>
                             </div>
                         </div>
                     </div>
