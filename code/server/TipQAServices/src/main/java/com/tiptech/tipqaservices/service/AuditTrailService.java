@@ -187,6 +187,7 @@ public class AuditTrailService {
         // GT Audit Trail
         Map gtToolCritHistTables = new LinkedHashMap();
         gtToolCritHistTables.put( GtCalResultHist.class, "gtCalResultPk" );
+        addMemoAttach(GtCalResultHist.class.getSimpleName(), "RESULTS", "calResultMtsn", "resultAttachmentGrp");
         auditTrailTableByModule.put("GT_CAL_RESULT", gtToolCritHistTables);
         
         //TCM audit trail config
