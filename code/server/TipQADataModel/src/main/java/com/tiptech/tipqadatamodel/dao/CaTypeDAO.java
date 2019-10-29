@@ -1,4 +1,4 @@
-// LINT_TAG 4B58523F48622D4AA60CF74115C6E1661156D9D54851977512487C2331E7872
+// LINT_TAG 249F839CC822FD995001D99193E91EA21469EBE305A40701601D14239AF2BBCE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,7 +31,6 @@ import com.tiptech.tipqadatamodel.dto.CaTypeStdLnRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeTaskPlanTempRelDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.HashMap;
@@ -1346,7 +1345,7 @@ public class CaTypeDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("caTypes", caTypes);
         query.setParameterList("businessUnitList", businessUnitList);
-        return ((BigDecimal)query.uniqueResult()).longValue();
+        return ((Integer)query.uniqueResult()).longValue();
     }
     
     public List<CaTypeRptTypeRel> getCaType(List<String> businessUnitList, List<String> caTypes ){
