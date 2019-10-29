@@ -358,7 +358,6 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                     this.gridDataKey.firstname = selectedRowData[0].firstName;
                     this.gridDataKey.lastname = selectedRowData[0].lastName;
                     this.dataChangedInGrid();
-                    // this.updateDomainRelationRecords();
                     this.selectMultiple = false;
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST;
