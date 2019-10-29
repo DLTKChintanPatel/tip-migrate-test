@@ -1,4 +1,4 @@
-// LINT_TAG F1333440810CD1C824F5D847FD9759A13656BE46C8D09EBA5188B72D52EBF872
+// LINT_TAG 4D967B1A95A93413B4C28E235D54E07F2588C02E532F2DC304463C0209AC8C14
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -1630,12 +1630,14 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.width = '100%';
         // editorConfig.readOnly = 'vm.isScreenReadOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.instTextEdited();
                 }
@@ -1648,6 +1650,15 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 

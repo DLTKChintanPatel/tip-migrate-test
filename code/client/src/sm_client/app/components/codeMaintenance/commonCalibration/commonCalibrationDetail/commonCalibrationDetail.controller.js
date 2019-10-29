@@ -1,4 +1,4 @@
-// LINT_TAG FF3D088AB06EA314C930A4C7E3019BB3ADCD49DC31298079F67BB9804CC89657
+// LINT_TAG 9AA5A0E419F0BAFEBC08A7767F776B1D1935F3D167FD09D148CD11C2196758FE
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -1172,11 +1172,13 @@ class CommonCalibrationListController extends CommonCalibrationController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.width = '100%';
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.instTextEdited();
                 }
@@ -1189,6 +1191,15 @@ class CommonCalibrationListController extends CommonCalibrationController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 
