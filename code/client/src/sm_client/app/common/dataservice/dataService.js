@@ -1,4 +1,4 @@
-// LINT_TAG 11B93BB465A3A44D10B9291357B908C5104C50EB0BE5063E45C23292BBA4122F
+// LINT_TAG D9D8ECDB67E91CE535F9E0397E27C438E024998F6EABDFA54694DCA6DC10077C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -4537,6 +4537,10 @@ class DataService {
 
     getMinStepSn(params) {
         return this.doPut('sf/getMinStepSn', params);
+    }
+
+    getWorkOrderOperationStep(params) {
+        return this.doPut('sf/getWorkOrderOperationStep', params);
     }
 
     retriveDMDocuments(params) {
