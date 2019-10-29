@@ -984,7 +984,7 @@ class CorrectiveActionController extends ComponentController {
             });
         } else if (this.processReport.reportOption == "allCaInCq") {
             angular.forEach(this.domain.currentGridResults, function (value) {
-                casnTempList.push(value.casn);
+                params.casnList.push(value.casn);
             });
         }
 
