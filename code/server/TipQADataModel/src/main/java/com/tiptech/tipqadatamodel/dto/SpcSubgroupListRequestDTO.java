@@ -1,4 +1,4 @@
-// LINT_TAG D1B2DDE9988A77165956AA7DDD33C8CFA1F25BA10BF974FFAFC99AD36F4989EB
+// LINT_TAG CCC4C054FC40B6D3C03A3AAD933D299FF852E88C8854066331C7F428F895773C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.util.Date;
@@ -29,8 +28,7 @@ public class SpcSubgroupListRequestDTO extends BaseRequestDTO {
     private String employee;
     private Long stepOrder;
     private Long stepOrderSub;
-    private String critCode;
-
+    
     public Long getSessionSn() {
         return sessionSn;
     }
@@ -126,14 +124,4 @@ public class SpcSubgroupListRequestDTO extends BaseRequestDTO {
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
     }
-
-    public String getCritCode() {
-        return critCode;
-    }
-
-    public void setCritCode(String critCode) {
-        this.critCode = critCode;
-    }
-
-
 }
