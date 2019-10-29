@@ -975,12 +975,19 @@ class CorrectiveActionController extends ComponentController {
         params.useEmail = this.processReport.useEmail;
         params.headerImage = this.processReport.headerImage;
         let  casnTempList = [];
-        angular.forEach(this.domain.allSelectedListRows, function (value) {
-            casnTempList.push(value.casn);
-        });
-        $.each(casnTempList, function(i, el) {
-            if ($.inArray(el, params.casnList) === -1) params.casnList.push(el);
-        });
+        if (this.processReport.reportOption == "selectedCa") {
+            angular.forEach(this.domain.allSelectedListRows, function (value) {
+                casnTempList.push(value.casn);
+            });
+            $.each(casnTempList, function(i, el) {
+                if ($.inArray(el, params.casnList) === -1) params.casnList.push(el);
+            });
+        } else if (this.processReport.reportOption == "allCaInCq") {
+            angular.forEach(this.domain.currentGridResults, function (value) {
+                casnTempList.push(value.casn);
+            });
+        }
+
         return params;
     }
 
