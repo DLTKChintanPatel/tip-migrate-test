@@ -1,4 +1,4 @@
-// LINT_TAG 31B4E19B961BE69EECB755E2E0C548D8EB4EF254E224C71400AF1827039FE5C8
+// LINT_TAG B85E3B3CB5AE2F6C5274A31C29182BB1D5E5B4578D7BE7F532C996DEFB72C6CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,6 +93,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
@@ -231,11 +232,19 @@ public class WorkOrderService {
         WorkOrderOperationsListResponseDTO response = new WorkOrderOperationsListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         // Update route revision
-        request.setRouteRev(workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit()).getRouteRev().longValue());
+        GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
+        request.setRouteRev(gWorkOrder.getRouteRev().longValue());
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList);
         // for each response
         Map<String, NcTypeExtDTO> tmap = new HashMap<>();
 
+        if (!isNull(gWorkOrder.getPlanApprovalStatus()) && !"APPROVED".equals(gWorkOrder.getPlanApprovalStatus())) {
+            List<WorkOrderOperationStepModifiedResponseDTO> modifiedOperations = workOrderDAO.getOperationStepsModifiedNotApproved(request.getWorkOrder(), request.getBusinessUnit(), request.getRouteRev());
+            if(!isNull(modifiedOperations) && modifiedOperations.size() > 0) {
+                response.setOperationListModifiedNotApproved(modifiedOperations);
+            }
+        }
+        
         WorkOrderOperationsResponseDTO previous = null;
         for(WorkOrderOperationsResponseDTO item : resultList) {
             // Get NCs for each

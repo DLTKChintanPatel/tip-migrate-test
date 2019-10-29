@@ -1,4 +1,4 @@
-// LINT_TAG B484860BB93BEAF223190D01FA8183FAB64699F6A5BEB9E6AF11661731EA83CC
+// LINT_TAG 9089F944C87FDE3767580C18A649A2E5A056A5154CFA39053BC469CBA97CF2D1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.WorkListResults;
 import com.tiptech.tipqadatamodel.dto.WorkListRouting;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationStepModifiedResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderQueryRequestDTO;
@@ -2343,5 +2344,58 @@ public class WorkOrderDAO extends BaseDAO {
             resultList.add(record);
         }
         return resultList;
+    }
+    
+    public List<WorkOrderOperationStepModifiedResponseDTO> getOperationStepsModifiedNotApproved(String workOrder, String businessUnit, Long routeRev) {
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, GWOA.WHO_MODIFIED_ROUTING, \n");
+        sb.append("     AC_IDS.FIRSTNAME, AC_IDS.LASTNAME \n");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append("     LEFT JOIN (SELECT GWOA_2.WORK_ORDER, GWOA_2.BUSINESS_UNIT, WHO_MODIFIED_ROUTING, GWOA_2.DATE_MODIFIED \n ");
+        sb.append("         FROM G_WORK_ORDERS_AUDIT INNER JOIN \n ");
+        sb.append("             (SELECT WORK_ORDER, PLAN_APPROVAL_STATUS, BUSINESS_UNIT, MAX(DATE_MODIFIED_ROUTING) DATE_MODIFIED \n ");
+        sb.append("              FROM G_WORK_ORDERS_AUDIT WHERE PLAN_APPROVAL_STATUS = 'APPROVED' \n ");
+        sb.append("              GROUP BY WORK_ORDER, PLAN_APPROVAL_STATUS, BUSINESS_UNIT) GWOA_2 \n ");
+        sb.append("          ON (G_WORK_ORDERS_AUDIT.WORK_ORDER = GWOA_2.WORK_ORDER  \n ");
+        sb.append("             AND G_WORK_ORDERS_AUDIT.BUSINESS_UNIT = GWOA_2.BUSINESS_UNIT  \n ");
+        sb.append("             AND G_WORK_ORDERS_AUDIT.PLAN_APPROVAL_STATUS = GWOA_2.PLAN_APPROVAL_STATUS  \n ");
+        sb.append("             AND G_WORK_ORDERS_AUDIT.DATE_MODIFIED_ROUTING = GWOA_2.DATE_MODIFIED)) GWOA  \n ");
+        sb.append("       ON (G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = GWOA.WORK_ORDER \n ");
+        sb.append("         AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = GWOA.BUSINESS_UNIT)  \n ");
+        sb.append("      LEFT JOIN AC_IDS ON GWOA.WHO_MODIFIED_ROUTING = AC_IDS.LOGINID  \n ");
+        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN   \n ");
+        sb.append("     (  SELECT MAX (STEP_SN) \n ");
+        sb.append("         FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append("         WHERE     WORK_ORDER = :workOrder \n ");
+        sb.append("             AND BUSINESS_UNIT = :businessUnit \n ");
+        sb.append("             AND ROUTE_REV <= :routeRev \n ");
+        sb.append("         GROUP BY GROUP_ID) \n ");
+        sb.append("     AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n ");
+        sb.append("     AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n ");
+        sb.append("     AND (GWOA.DATE_MODIFIED <= G_WORK_ORDER_OPERATION_STEPS.DATE_MODIFIED_STEP) ");
+
+        String sql = sb.toString();
+
+        logger.debug(sql);
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
+        List<Object[]> queryResult = query.list();
+        List<WorkOrderOperationStepModifiedResponseDTO> modifiedOpInfoList = new ArrayList<>();
+        for (Object[] item : queryResult) {
+            int index = 0;
+            WorkOrderOperationStepModifiedResponseDTO modifiedOpInfo = new WorkOrderOperationStepModifiedResponseDTO();
+            modifiedOpInfo.setOperationStep(( item[index] != null ) ? ( (BigDecimal) item[index] ).longValue() : 0);
+            index++;
+            modifiedOpInfo.setLoginId((String) item[index++]);
+            modifiedOpInfo.setFirstName((String) item[index++]);
+            modifiedOpInfo.setLastName((String) item[index++]);
+            modifiedOpInfoList.add(modifiedOpInfo);
+        }
+        return modifiedOpInfoList;
     }
 }
