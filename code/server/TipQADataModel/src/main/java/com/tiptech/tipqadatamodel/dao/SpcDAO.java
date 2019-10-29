@@ -1,4 +1,4 @@
-// LINT_TAG 89CA98418DE5B5B98F5BF00C173D1B94916E3EAAB35E24296217B3C767FCDBF4
+// LINT_TAG ADF1D662A3FC34104DD6B7CE8A2B1CB8DFA1E98DB3C166D2E958672DC853280F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -930,13 +930,6 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getStepOrderSub())) {
             sb.append("      AND X.STEP_ORDER_SUB = :stepOrderSub\n");
         }
-        if (!isNullorEmpty(request.getCritCode())) {
-            if (request.getCritCode().contains("%") || request.getCritCode().contains("_")) {
-                sb.append("      AND C.CRIT_CODE LIKE :critCode OR CC.CRIT_CODE LIKE :critCode\n");
-            } else {
-                sb.append("      AND C.CRIT_CODE = :critCode OR CC.CRIT_CODE = :critCode\n");
-            }
-        }
         sb.append("ORDER BY R.RESULT_ID\n");
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnits", businessUnits);
@@ -977,9 +970,7 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getStepOrderSub())) {
             query.setParameter("stepOrderSub", request.getStepOrderSub());
         }
-        if (!isNullorEmpty(request.getCritCode())) {
-            query.setParameter("critCode", request.getCritCode());
-        }
+        
         List<Object[]> results = query.list();
         List<SpcSubgroupDTO> response = new ArrayList<>();
         if (!isNull(results) && !results.isEmpty()) {
