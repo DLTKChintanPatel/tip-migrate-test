@@ -1,4 +1,4 @@
-// LINT_TAG D6A2F0C551FAC280EF0577E5855401FEE01CAECF19BD88B11905D0756805A5D
+// LINT_TAG 72DCA4E2AF309D650C8503C236F9E5A996A4C7EEF1DD909F36F31360B1637C0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1431,6 +1431,10 @@ public class ShopFloorService {
                     assignStep.setOperationStatus("C");
                     assignStep.setWhoModifiedStep(userInfo.getLoginId());
                     assignStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    if(assignStep.getQtyMfg() == null) {
+                        assignStep.setQtyMfg(BigDecimal.ZERO);
+                    }
+                    assignStep.setQtyMfg(BigDecimal.valueOf(tmpList.size()));
                     workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
                 }
             } else {
@@ -1438,6 +1442,18 @@ public class ShopFloorService {
                     assignStep.setOperationStatus("S");
                     assignStep.setWhoModifiedStep(userInfo.getLoginId());
                     assignStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    if(assignStep.getQtyMfg() == null) {
+                        assignStep.setQtyMfg(BigDecimal.ZERO);
+                    }
+                    assignStep.setQtyMfg(BigDecimal.valueOf(tmpList.size()));
+                    workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
+                } else if(assignStep.getQtyMfg() == null || assignStep.getQtyMfg().compareTo(BigDecimal.valueOf(tmpList.size())) != 0) {
+                    assignStep.setWhoModifiedStep(userInfo.getLoginId());
+                    assignStep.setDateModifiedStep(dateUtils.getCurrentDBDate());
+                    if(assignStep.getQtyMfg() == null) {
+                        assignStep.setQtyMfg(BigDecimal.ZERO);
+                    }
+                    assignStep.setQtyMfg(BigDecimal.valueOf(tmpList.size()));
                     workOrderOperationStepsDAO.saveOrUpdateWOOperationSteps(assignStep, false, session);
                 }
             }
