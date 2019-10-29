@@ -1,4 +1,4 @@
-// LINT_TAG E6BE1955CF4738F882649008055C717FE1A9A171DB4D114C519A28011EC3E262
+// LINT_TAG 38391A114C3E8EF739E13C5F738AEC52405A5BCCB26FFC2234473D4BA8762681
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -1674,11 +1674,13 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.width = '100%';
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.instTextEdited();
                 }
@@ -1691,6 +1693,15 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 

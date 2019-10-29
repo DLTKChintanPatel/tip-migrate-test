@@ -1,4 +1,4 @@
-// LINT_TAG 82F86378A503BCE6530383E771AE2DB26307F5E8D9E36C1925C9CE01E7792355
+// LINT_TAG A0581A768598499FD352912F1836CA01D0C2BEEAED4D010EC7BB81ECC8E3B2E8
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -404,11 +404,13 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.width = '100%';
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.dataChanged();
                 }
@@ -421,6 +423,15 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 
