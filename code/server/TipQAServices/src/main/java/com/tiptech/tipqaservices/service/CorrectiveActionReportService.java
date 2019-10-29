@@ -244,7 +244,9 @@ public class CorrectiveActionReportService {
 //                            OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + (String) attach.getKey());
                             OutputStream attachOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
                                 +File.separator + (String) attach.getKey());
-                            attachOutStream.write((byte[]) attach.getValue());
+                            if(attach != null && attach.getValue() != null) {
+                                attachOutStream.write((byte[]) attach.getValue());
+                            }
                             attachOutStream.close();
                         }
                     } else {
