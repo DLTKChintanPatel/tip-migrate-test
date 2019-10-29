@@ -1,4 +1,4 @@
-// LINT_TAG AC719AEAEFFF93D349C3D55EB775AC262F95EE847CE0E3925EDF78D6F489306E
+// LINT_TAG 914B490084CFC6D35A00DCE641CA5793DB12055E2C23EC369A5E6CFAF45E7D07
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -947,11 +947,13 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.width = '100%';
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.critRecord.isInstTextRevised = 'T';
                     self.dataChanged();
@@ -965,6 +967,15 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 

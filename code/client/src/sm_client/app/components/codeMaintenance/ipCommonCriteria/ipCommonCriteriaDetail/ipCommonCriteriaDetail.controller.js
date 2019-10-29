@@ -1,4 +1,4 @@
-// LINT_TAG AC4A396AAFA1FD3AB85B865FDD4CE3AE123DF98DBA81530F0ED36C63646B4DBC
+// LINT_TAG A50311EC8379C748B6E2E5F54B61889B484FF13F93FC2E7D1D60569A071825EF
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -1603,11 +1603,13 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 250;
+        editorConfig.width = '100%';
         // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
         editorConfig.onContentReady = (e) => {
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.instTextEdited();
                 }
@@ -1620,6 +1622,15 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 

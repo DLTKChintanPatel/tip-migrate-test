@@ -158,10 +158,12 @@
                     <div class="row has-feedback" style="">
                         <div class="col-md-12">
                             <label>{{vm.vari[0].APPROVAL_GROUP_ALLOWED_TO_REVIEWAPPROVE_CRITERIA}}</label>
-                            <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
-                                class="form-control" max-length="8" ng-model="vm.domain.currentSelectedRevision.approvalGroup"
-                                ng-change="vm.valueChanged()" style="width: 10%;" name="none" autocomplete="off"/><span ng-hide="vm.isFieldDisabled()" ng-click="vm.openPersonApprovalGroupModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
-                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            <div class="input-group add-on">
+                                <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
+                                    class="form-control" max-length="8" ng-model="vm.domain.currentSelectedRevision.approvalGroup"
+                                    ng-change="vm.valueChanged()" sname="none" autocomplete="off"/>
+                                <span ng-hide="vm.isFieldDisabled()" ng-click="vm.openPersonApprovalGroupModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                            </div>
                         </div>
                     </div>
                 </fieldset>

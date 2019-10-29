@@ -65,7 +65,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         //let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disableDeleteButton;
         this.dispCommentAttachSettings = {
             "isViewOnly": true,
-            "moduleType": "G",
+            "moduleType": "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
@@ -391,9 +391,9 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                         "dateModified": this.getCurrentDate(),
                         "businessUnit": data[i].businessUnit,
                         "origBusinessUnit": data[i].businessUnit,
-                        "attachmentGrp": this.selectedRelation.attachmentGrp,
-                        "memoText": this.dispCommentNotes,
-                        "textEdited": this.selectedRelation.textEdited
+                        // "attachmentGrp": this.selectedRelation.attachmentGrp,
+                        // "memoText": this.dispCommentNotes,
+                        // "textEdited": this.selectedRelation.textEdited
                     };
                     params.gFactoryDispositionRel.push(FactoryDispRel);
                     params.oldRecordKey = this.oldRecord.ncStdDspToFctPk ? this.oldRecord.ncStdDspToFctPk : 0;
@@ -435,7 +435,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                         this.relationNewRecord = false;
                         this.multiSelectDispCommentFindForm = false;
                     }
-                    this.selectedRelation.textEdited = false;
+                    // this.selectedRelation.textEdited = false;
                     this.factoryToDispositionRelationGridData = result.data.factoryDispositionData;
                     getGridInstance(this.gridListContainer).refresh();
                 }

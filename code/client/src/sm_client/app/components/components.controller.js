@@ -1143,7 +1143,7 @@ class ComponentController {
 
         this.allAuditTrails = [];
         this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
-            this.auditTrailModule = moduleName;
+            this.auditTrailModule = (moduleName == "GT_CAL_RESULT") ? "GT" : moduleName;
             this.initAuditTrailGridHeader();
             this.initAuditTrailGridContainers();
             this.initAuditTrailGridConfigs();
