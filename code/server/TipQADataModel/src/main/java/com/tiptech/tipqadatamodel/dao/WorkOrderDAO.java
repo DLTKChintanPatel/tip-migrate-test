@@ -1,4 +1,4 @@
-// LINT_TAG B2E219E092101D093CFE9D93CCDFE8D36A407C0E134CCB901F190F72C9663A46
+// LINT_TAG 6D4748B69B81A24ED316F215A3DB956B1A8F1A0683CF3743AA442F9E471A9D3C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -708,7 +708,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER, \n");              // 40
         sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION, \n");
-        sb.append("'' AS PLAN_APPROVAL_STATUS, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, \n");
         sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n");               // 43
         sb.append("         (SELECT ORDER_QTY\n");
         sb.append("          FROM G_WORK_ORDERS\n");
