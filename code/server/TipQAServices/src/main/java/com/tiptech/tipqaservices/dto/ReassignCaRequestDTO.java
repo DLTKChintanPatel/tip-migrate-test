@@ -1,3 +1,4 @@
+// LINT_TAG E9FD321BE26D140E98A440612C66B7170DF1B3E76B5886780BDC1FF9659FECD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +17,7 @@ public class ReassignCaRequestDTO {
     private String reassignComntText;
     private String newCaWhoResp;
     private boolean isSupplier;
+    private String ccLoginId;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -64,6 +66,16 @@ public class ReassignCaRequestDTO {
     public void setIsSupplier(boolean isSupplier) {
         this.isSupplier = isSupplier;
     }
+
+    public String getCcLoginId() {
+        return ccLoginId;
+    }
+
+    public void setCcLoginId(String ccLoginId) {
+        this.ccLoginId = ccLoginId;
+    }
+    
+    
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.

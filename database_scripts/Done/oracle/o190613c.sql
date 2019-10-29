@@ -9,9 +9,39 @@
  New Fields: 
 */
 
-create table SN_BOM_LOWER_EXT (
-  SN_BOM_LOWER_PK number(10,0) NOT NULL,
-  TRACE_BY_INVENTORY_ITEM_NUMBER varchar2(1 char) DEFAULT ('F') NOT NULL
-);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190613c';
+  res := update_begin_step(filename, '7.10.9');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate 
+	  'create table SN_BOM_LOWER_EXT (
+	    SN_BOM_LOWER_PK number(10,0) NOT NULL,
+		TRACE_BY_INVENTORY_ITEM_NUMBER varchar2(1 char) DEFAULT (''F'') NOT NULL
+	  )'; 
 
-alter table SN_BOM_LOWER_EXT add CONSTRAINT SN_BOM_LOWER_EXT_PK PRIMARY KEY (SN_BOM_LOWER_PK);
+	  Execute Immediate
+	  'alter table SN_BOM_LOWER_EXT add CONSTRAINT SN_BOM_LOWER_EXT_PK PRIMARY KEY (SN_BOM_LOWER_PK)';
+	
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
+/

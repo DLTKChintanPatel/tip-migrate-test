@@ -1,4 +1,4 @@
-// LINT_TAG 8F231392CF28292CCF4CC1E14841F346C7C43B66532357E727ABDF24BE20370E
+// LINT_TAG 3A45AE666A0AC1DD50D4A9E5E6870F1F861EB227AF5838EBBAF5458142A64FD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -380,6 +380,11 @@ public class BusinessUnitService {
             buFromDbOld.setRStatus("I");
             businessUnitDao.updateBusinessUnit(session, buFromDb, request.getStrReportHeaderImage(), buFromDbOld);
             
+            if ("F".equals(buFromDbOld.getActivateSupplierBySiteCode()) && "T".equals(buFromDb.getActivateSupplierBySiteCode())) {
+                //whole nine yards!
+                //businessUnitDao.migrateSupplierSiteData(reqBuObj.getBusinessUnit());
+            }
+            
         }
         else if(request.isIsCreating()){
             //TODO
@@ -401,12 +406,14 @@ public class BusinessUnitService {
             BusinessUnitDTO buDTO = new BusinessUnitDTO();
             PropertyHelper.copyProperties(buFromDb, buDTO);
             buDTO.setReportHeaderImageFromBlob(buFromDb.getReportHeaderImage());
+            buFromDb.setReportHeaderImage(null);
             if(buDTO.getBuIsMasterBu().equals("T") || isNullorEmpty(buDTO.getParentBu()) || buDTO.getParentBu().equals(buDTO.getBusinessUnit())){
                 buDTO.setParentId("0");
             } else{
                 buDTO.setParentId(buDTO.getParentBu());
             }
             response.setBusinessUnitResponseObj(buDTO);
+            response.setBusinessUnitObj(buFromDb);
         }
         return response;        
     }

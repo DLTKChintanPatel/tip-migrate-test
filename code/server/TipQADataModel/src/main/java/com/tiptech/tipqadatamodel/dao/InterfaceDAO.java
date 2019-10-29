@@ -1,4 +1,4 @@
-// LINT_TAG BE607F350A2FEEA765C958E277C1CF765733DF77B62FDB1EA525ECED6E60CB50
+// LINT_TAG EEF866B419B1C74AE4673C24DA5B4BF4DF27688526D16052FCB96E1AACC13ABD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -482,10 +482,13 @@ public class InterfaceDAO {
             try {
                 AgentInfoDTO dto = new AgentInfoDTO(queryResult);
                 response.add(dto);
+            } catch (IOException ioe) {
+                //ioe.printStackTrace();
+                //Ignore unrecognized property exception.
             } catch (Exception ex) {
                 logger.error(ex);
             }
-        }    
+        }
 
         return response;
     }
@@ -511,7 +514,12 @@ public class InterfaceDAO {
         return response == null || response.isEmpty() ? null : response.get(0);
     }
     
-    public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws SQLException, IOException {
+    public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return getAgentInfo(session, businessUnit, serviceType, interfaceAgent, interfaceType);
+    }
+    
+    public AgentInfoDTO getAgentInfo(Session session, String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
 
         if (interfaceType.equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()) || interfaceType.equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
@@ -531,8 +539,7 @@ public class InterfaceDAO {
             sql.append("  and AGENT_TYPE = :agentType ");
         }
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
         query.setParameter("agentType", interfaceAgent);

@@ -1,4 +1,4 @@
-// LINT_TAG F6D924109D07F47D4CD280A1EC8C140DAEA9A8866C457B3AB4D220CB65D6D2E9
+// LINT_TAG 2FB628D4574E4EF08224C6BFDFB50ADBD0863CDC0450A04E25A7FB4D8540B588
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -574,6 +574,7 @@ public class TrainingManagementService {
                 tmTrainingClass.setTiMtsn(instMtsn);
             }
             trainingManagementDAO.updateSaveTrainingClass(tmTrainingClass, req.isIsNew());
+            PropertyHelper.copyProperties(tmTrainingClass, tmClassScheduleDTO, getNullPropertyNames(tmTrainingClass));
         }else{
         //Save Scheduling Data
             List<TmSchedulingDTO> tmSchedulingDTOList = new ArrayList();

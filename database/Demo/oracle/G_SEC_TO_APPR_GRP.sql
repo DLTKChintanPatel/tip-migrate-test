@@ -1,0 +1,12 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('G_SEC_TO_APPR_GRP');
+end;
+/
+ALTER TABLE G_SEC_TO_APPR_GRP DISABLE ALL TRIGGERS;
+Insert into G_SEC_TO_APPR_GRP (SECURITY_GROUP,APPROVAL_GROUP,BUSINESS_UNIT,G_SEC_TO_APPR_GRP_PK,WHO_MODIFIED,DATE_MODIFIED) values ('SUPERUSER','QENG','PRD',1,null,null);
+ALTER TABLE G_SEC_TO_APPR_GRP ENABLE ALL TRIGGERS;
+Commit;
+Exit;

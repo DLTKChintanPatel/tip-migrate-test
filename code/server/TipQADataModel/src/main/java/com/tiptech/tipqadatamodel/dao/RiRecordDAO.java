@@ -1,4 +1,4 @@
-// LINT_TAG 6A6F4FB447F8DC870CD7EBF45F9807C929EB49A7263DB5AD0CBD576C3E3082B4
+// LINT_TAG A5C4AB4B7EE6C20A601583BBBC33CFDFAD776884EA7D6DA43B4CB7AC52C0E0E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
 import javax.persistence.criteria.Predicate;
@@ -496,7 +497,7 @@ public class RiRecordDAO extends BaseDAO{
     }
     
      @Transactional
-    public List<ReceivingInspectionRecordReportDTO> queryRiList(ReceivingInspectionRecordRequestDTO req, List<String> buList) throws Exception {
+    public List<ReceivingInspectionRecordReportDTO> queryRiList(ReceivingInspectionRecordRequestDTO req, List<String> buList, String customer) throws Exception {
         //List<ReceivingInspectionRecordReportDTO> results = new ArrayList<>();
         //ReceivingInspectionRecordReportDTO result =new ReceivingInspectionRecordReportDTO();
         StringBuilder sql = new StringBuilder(6144);
@@ -518,8 +519,13 @@ public class RiRecordDAO extends BaseDAO{
                 + "LEFT JOIN AC_IDS A2 ON (RIR.STARTED_BY=A2.LOGINID)\n"
                 + "LEFT JOIN AC_IDS A3 ON (RIR.WHO_MODIFIED=A3.LOGINID)\n"
                 + "LEFT JOIN G_PART_CRITICALITY PC ON(pc.part_criticality_code=RIR.part_criticality_code and pc.BUSINESS_UNIT=RIR.BUSINESS_UNIT)"
-                + "WHERE RIR.BUSINESS_UNIT=:BUSINESS_UNIT\n"
-                + "AND (\n"
+                + "WHERE RIR.BUSINESS_UNIT=:BUSINESS_UNIT\n");
+        
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND (RIR.CUSTOMER_NUMBER = :customer)\n");
+        }
+        
+        sql.append("AND (\n"
                 + "(RIR.RISN =:RISN)\n"
                 + ")\n"
                 + "order by RIR.RISN");
@@ -530,6 +536,9 @@ public class RiRecordDAO extends BaseDAO{
         query.setParameter("RISN", req.getRisn());
         query.setParameter("businessUnitLis", buList); 
         query.setParameter("BUSINESS_UNIT", req.getBusinessUnit());
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
         List<Object[]> resultList = query.list();
         String SEPARATOR = ",";
         StringBuilder commaBuilder = new StringBuilder();

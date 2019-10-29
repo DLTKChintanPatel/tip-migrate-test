@@ -1,4 +1,4 @@
-// LINT_TAG FCD0D128CE4D784A825A7E8872732933FE415A19D3468FACB8F5C20BA3042AB9
+// LINT_TAG CAC304AB8AF140F52058EA599ABB1FF03EF8BF222C428A2B4C091617E762B633
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -662,7 +660,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.planningGroup = planningGroup;
     }
     
-    public Long getPlanNumber() {
+    public long getPlanNumber() {
         return (planNumber != null ? planNumber : 0L);
     }
 
@@ -670,7 +668,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
-    public Long getPlanRevision() {
+    public long getPlanRevision() {
         return (planRevision != null ? planRevision : 0L);
     }
 

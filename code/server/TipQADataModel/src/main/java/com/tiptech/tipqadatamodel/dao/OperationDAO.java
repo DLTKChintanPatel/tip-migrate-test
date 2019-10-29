@@ -1,4 +1,4 @@
-// LINT_TAG D1BEFEA9764CC573830A5175BF4B6019F8C6DE581506F7670D5C3754A86C6FC2
+// LINT_TAG AACCFF20487CA55D0102E1C34B4BC5418381BEF219891115EEBB0475EAE9E570
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -634,13 +634,7 @@ public class OperationDAO extends BaseDAO {
         
         if(request.getPlanNumber() != null){
             operations = operations.stream()
-                .filter(item -> {
-                    if(item.getPlanNumber() == 0){
-                        return false;
-                    } else {
-                        return request.getPlanNumber().equals(item.getPlanNumber());
-                    }
-                })
+                .filter(item -> { return request.getPlanNumber().equals(item.getPlanNumber()); })
                 .collect(Collectors.toList());
         }
         if(request.getCommonOperation() != null){
@@ -899,7 +893,7 @@ public class OperationDAO extends BaseDAO {
     public Boolean saveOrUpdateOperationCode(Session session, GOperation operationRecord, boolean isNew) {
         GOperationHist gOperationHist = new GOperationHist();
 
-        GOperationExt extensionProperties = new GOperationExt(operationRecord.getOperationCode(), operationRecord.getBusinessUnit(), operationRecord.getRevision(), operationRecord.getReqSfeWitness());
+        GOperationExt extensionProperties = new GOperationExt();
             
         if(isNew) {
             session.save(operationRecord);
@@ -907,6 +901,7 @@ public class OperationDAO extends BaseDAO {
             session.update(operationRecord);
         }
         BeanUtils.copyProperties(operationRecord, gOperationHist);
+        BeanUtils.copyProperties(operationRecord, extensionProperties);
         session.saveOrUpdate(extensionProperties);//changed to saveOrUpdate to handle sql exception where operation is not updating in revision
         session.save(gOperationHist);
         
@@ -1144,6 +1139,9 @@ public class OperationDAO extends BaseDAO {
         }
         GOperation gOp = new GOperation();
         GOperation gOperationCode = getOperation(opStep.getOperationCode(), opStep.getPlanNumber(), opStep.getPlanRevision(), businessUnitList);
+        if(gOperationCode == null) {
+            gOperationCode = getOperation(opStep.getOperationCode(), 0L, 0L, businessUnitList);
+        }
         boolean isRequiredWithPlan = false;
         
         
@@ -1154,7 +1152,7 @@ public class OperationDAO extends BaseDAO {
             if(cloneCommon && "T".equals(gOperationByPlanCheck.getCommonOperation())) {
                 gOperationByPlanCheck.setCommonOperation("F");
             }
-            gOperationByPlanCheck.setRevision(gOperationByPlanCheck.getRevision() + 1);
+            gOperationByPlanCheck.setRevision(1);
             return gOperationByPlanCheck;
         }
 
@@ -1180,12 +1178,13 @@ public class OperationDAO extends BaseDAO {
         }
 
         Long oldOpPk = gOp.getGOperationPk();
+        Long oldRevision = gOp.getRevision();
         // If the operation is already added to the planNumber(comes as parameter in this funciton), then we donot need to add this operation to plan (it will violates unique constraint)
         if(gOp.getOperationCode() != null && (cloneCommon == true || !"T".equals(gOp.getCommonOperation())) && (!Objects.equals(gOp.getPlanNumber(), planNumber) || !Objects.equals(gOp.getPlanRevision(), planRevision))) {
             if(!isRequiredWithPlan){
                 GOperation existingOp = getOperation(opStep.getOperationCode(), planNumber, planRevision, businessUnitList);
                 if(existingOp != null) {
-                    existingOp.setRevision(existingOp.getRevision() + 1);
+                    existingOp.setRevision(1);
                     BeanUtils.copyProperties(existingOp, gOp);
                     gOp.setWhoModified(whoModified);
                     gOp.setDateModified(dateUtils.getCurrentDBDate());
@@ -1197,7 +1196,7 @@ public class OperationDAO extends BaseDAO {
                 gOp.setCommonOperation("F");
                 gOp.setRevision(1);
             }else{
-                gOp.setRevision(gOp.getRevision() + 1);
+                gOp.setRevision(1);
             }
             gOp.setPlanNumber(planNumber);
             gOp.setPlanRevision(planRevision);
@@ -1231,17 +1230,12 @@ public class OperationDAO extends BaseDAO {
                     newDefect.setGOperationToSnDefectPk(0);
                     saveObjectList.add(newDefect);
                 });
-                
-                List<Long> operationPkList = new ArrayList<>();
-                operationPkList.add(oldOpPk);
-                List<GUiCustomRecords> customRecords = new ArrayList<>();
-                customRecords = customElementDao.getCustomRecordsByList(operationPkList, "SN");
-                for(GUiCustomRecords customRecord: customRecords) {
-                    GUiCustomRecords newCustomeRecord = new GUiCustomRecords();
-                    BeanUtils.copyProperties(customRecord, newCustomeRecord);
-                    newCustomeRecord.setGUiCustomRecordsPk(0);
-                    captureList.add(newCustomeRecord);
-                }
+                // mocking to reuse the previous parameter to reduce changes
+                // cloning data segment will be handled in different function
+                GUiCustomRecords customRecord = new GUiCustomRecords();
+                customRecord.setModuleFk(oldOpPk);
+                customRecord.setModuleRev(oldRevision);
+                captureList.add(customRecord);
             }
             gOp = newOp;
         } else {
@@ -1283,16 +1277,16 @@ public class OperationDAO extends BaseDAO {
                 
                 session.save(ext);
                 session.save(hist);
-                
-                if(captureList != null){
-                    List<GUiCustomRecords> customRecords = captureList.get(i);
-                    if(customRecords != null) {
-                        for(GUiCustomRecords capture: customRecords) {
-                            capture.setModuleFk(gOp.getGOperationPk());
-                            session.save(capture);
-                        }
-                    }
-                }
+                // process of clone data capture has been changed.
+//                if(captureList != null){
+//                    List<GUiCustomRecords> customRecords = captureList.get(i);
+//                    if(customRecords != null) {
+//                        for(GUiCustomRecords capture: customRecords) {
+//                            capture.setModuleFk(gOp.getGOperationPk());
+//                            session.save(capture);
+//                        }
+//                    }
+//                }
             }
             if(instructions != null && !instructions.isEmpty()) {
                 for(SnSpecInstructions instruction: instructions) {

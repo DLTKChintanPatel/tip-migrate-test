@@ -13,7 +13,7 @@
         <column name="RI_RECORD_PK" precision="10" scale="0"/>
       </property>
       <property name="businessUnit" type="string">
-        <column name="BUSINESS_UNIT" length="3" />
+        <column name="BUSINESS_UNIT" length="3" not-null="true"/>
       </property>
       <property name="subTierName" type="string">
         <column name="SUB_TIER_SUPPLIER_NAME" length="80"/>

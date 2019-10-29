@@ -1,4 +1,4 @@
-// LINT_TAG 5BC21862F5FEC085D4184C8677948D9D847A535AD0F5B933EDDFC8C11EBBB87E
+// LINT_TAG BE3173095C33329997AE53EA1F7ACA00E0D0F9A6DA071BF3674744FD9C4DA780
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -11,6 +11,7 @@ import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
@@ -831,7 +832,10 @@ public class ManufacturingPlanDAO extends BaseDAO{
             workOrder.setDateModifiedRouting(now);
             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
             item.setRevision(String.valueOf(workOrder.getRouteRev()));
+            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.update(workOrder);
+            PropertyHelper.copyProperties(workOrder, gWorkOrdersAudit);
+            session.save(gWorkOrdersAudit);
             // apply routing
         }
         item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision
@@ -877,7 +881,7 @@ public class ManufacturingPlanDAO extends BaseDAO{
         return response;
     }
 
-    public GWorkOrders updateGWorkOrders(String workOrder, Long planNumber, Long planRevision,String businessUnit, String loginId, Session session) throws Exception {
+    public GWorkOrders updateGWorkOrders(String workOrder, Long planNumber, Long planRevision,String businessUnit, String planningApprovalType, String loginId, Session session) throws Exception {
         if(session == null) {
             session = sessionFactory.getCurrentSession();
         }
@@ -897,7 +901,11 @@ public class ManufacturingPlanDAO extends BaseDAO{
             gWorkOrders.setDateModifiedRouting(dateUtils.getCurrentDBDate());
             gWorkOrders.setWhoModifiedRouting(loginId);
             gWorkOrders.setRouteRev(routeRev + 1);
+            gWorkOrders.setPlanningApprovalType(planningApprovalType);
+            GWorkOrdersAudit gWorkOrdersAudit = new GWorkOrdersAudit();
             session.saveOrUpdate(gWorkOrders);
+            PropertyHelper.copyProperties(gWorkOrders, gWorkOrdersAudit);
+            session.save(gWorkOrdersAudit);
             response = querySingle(session, GWorkOrders.class, conditions);
 
         } catch (Exception e) {
@@ -1066,5 +1074,29 @@ public class ManufacturingPlanDAO extends BaseDAO{
         sql.append(" G_ITEM_MASTER.MSDS_NUMBER,");
         sql.append(" G_ROUTE_CODE.ROUTE_CODE,");
         sql.append(" G_ROUTE_CODE.ROUTE_NUMBER");
+    }
+    
+   public List<SnSpecInstructions> getSpecificInstructionsByOperationCodeAndPlanNumber(String operationCode, Long planNumber, Long PlanRevision, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("    SELECT DISTINCT SI.*\n");
+        sql.append("    FROM SN_SPEC_INSTRUCTIONS AS SI\n");
+        sql.append("    JOIN SN_SPEC_INSTRUCTIONS_EXT AS SIE ON SI.SPEC_INST_SN = SIE.SPEC_INST_SN\n");
+        sql.append("    JOIN G_ROUTE_OPERATION_STEPS AS OPS ON SI.OPERATION_CODE = OPS.OPERATION_CODE\n");
+        sql.append("    AND OPS.PLAN_NUMBER = SIE.PLAN_NUMBER\n");
+        sql.append("    AND OPS.PLAN_REVISION = SIE.PLAN_REVISION\n");
+        sql.append("    WHERE OPS.OPERATION_CODE = :operationCode\n");
+        sql.append("    AND OPS.PLAN_NUMBER = :planNumber\n");
+        sql.append("    AND OPS.PLAN_REVISION = :planRevision\n");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnSpecInstructions.class);
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", PlanRevision);
+        query.setParameter("operationCode", operationCode);
+        
+        List<SnSpecInstructions> snSpecInstructions = query.list();
+        
+        return snSpecInstructions;       
     }
 }

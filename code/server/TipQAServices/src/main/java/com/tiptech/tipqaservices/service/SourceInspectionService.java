@@ -1,4 +1,4 @@
-// LINT_TAG 9ED267A2F28A21D0AF3F499B43A17753755E321ED7276FC34A5D86886966D244
+// LINT_TAG D32B1EE40BA4538C9B0530B33CDF99C4E0BB6D9F10910FC4C056BCC7D8E3D739
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,6 @@ import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
-import com.tiptech.tipqadatamodel.domain.PsPwadmin;
 import com.tiptech.tipqadatamodel.domain.RiCommCrit;
 import com.tiptech.tipqadatamodel.domain.RiCriteria;
 import com.tiptech.tipqadatamodel.domain.RiNumResult;
@@ -307,12 +306,9 @@ public class SourceInspectionService {
         
         //Set RiPwadmin object for SI in response
         RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
-        //Set PsPwadmin object for SI in response
-        PsPwadmin psPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), PsPwadmin.class);
         //get RiSetup 
         RiSetup riSetup = riSetupDAO.getSiConfig(userInfo.getBusinessUnit());
         response.setRiPwadmin(riPwadmin);
-        response.setPsPwadmin(psPwadmin);
         response.setRiSetup(riSetup);
         response.setSiRecords(siResults);
         return response;
@@ -398,6 +394,9 @@ public class SourceInspectionService {
                 errorMessage = siConfig.getDfltContact1();
             }
             if(!siConfig.getDfltContact2().equals("")){
+                if(errorMessage.length() > 0) {
+                    errorMessage = errorMessage.concat(" ");
+                }
                 errorMessage = errorMessage.concat( siConfig.getDfltContact2());
                         
             }
@@ -2071,10 +2070,8 @@ public class SourceInspectionService {
     
     public SiPwAdminResponseDTO getPwAdmin(pwAdminRequestDTO req) throws Exception{
         
-        PsPwadmin psPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), PsPwadmin.class);
         RiPwadmin riPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), RiPwadmin.class);
         SiPwAdminResponseDTO response = new SiPwAdminResponseDTO();
-        response.setPsPwAdmin(psPwadmin);
         response.setRiPwAdmin(riPwadmin);
         return response;
     }

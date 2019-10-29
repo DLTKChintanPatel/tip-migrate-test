@@ -18,7 +18,7 @@
       </column>
     </property>
     <property name="ulPartRev" type="string">
-      <column length="6" name="UL_PART_REV">
+      <column length="10" name="UL_PART_REV">
         <comment>Upper Level Part Revision that corresponds to the Upper Level Part Number (UL_PART_NUMBER).</comment>
       </column>
     </property>

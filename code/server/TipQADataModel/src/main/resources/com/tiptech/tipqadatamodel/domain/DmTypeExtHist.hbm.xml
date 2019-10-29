@@ -3,7 +3,8 @@
 <!-- Generated Mar 28, 2019 6:13:00 PM -->
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.DmTypeExtHist" table="DM_TYPE_EXT_HIST">
-        <id name="dmTypeHistPk" column="DM_TYPE_HIST_PK">
+        <id name="dmTypeHistPk" type="long">
+            <column name="DM_TYPE_HIST_PK" precision="10" scale="0"/>
             <generator class="foreign">
                 <param name="property">dmTypeHist</param>
             </generator>
@@ -19,7 +20,7 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="dmTypeCode" type="string">
-            <column name="DM_TYPE_CODE" length="2" not-null="true"/>
+            <column name="DM_TYPE_CODE" length="30" not-null="true"/>
         </property>
         <property name="useEmailForDm" type="string">
             <column name="USE_EMAIL_FOR_DM" length="1"/>

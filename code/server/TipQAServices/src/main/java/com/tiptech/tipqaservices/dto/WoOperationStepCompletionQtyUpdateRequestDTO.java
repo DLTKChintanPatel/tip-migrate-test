@@ -1,4 +1,4 @@
-// LINT_TAG 50210BD2FA2C3BEDC2049BE8C61EC4AFFD3C11609D1FB3CA6B0BD6F02FDA1A5E
+// LINT_TAG 431B948F7A4850709A5E5C82FE2CF1E87C572D682B3057A9190F251E17417216
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,8 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     private boolean serializedWorkOrder;
     private List<String> serialNumbers;
     private List<SnCustomData> customElementsData;
+    private long planNumber;
+    private long planRevision;
     public WoOperationStepCompletionQtyUpdateRequestDTO() {
     }
     
@@ -73,5 +75,21 @@ public class WoOperationStepCompletionQtyUpdateRequestDTO {
     public void setCustomElementsData(List<SnCustomData> customElementsData) {
         this.customElementsData = customElementsData;
     }
-  
+
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
+    
 }

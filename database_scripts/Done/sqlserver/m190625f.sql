@@ -25,7 +25,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	ALTER TABLE SPC_WECO_SETUP ADD WECO_9_SUCC_IN_ZONE_C nvarchar(1) NOT NULL;
+	ALTER TABLE SPC_WECO_SETUP ADD WECO_9_SUCC_IN_ZONE_C nvarchar(1) NOT NULL DEFAULT 'F';
 	
 	-- ----------------------------------------------------------------------
 	-- This EXECUTE MUST be here to prevent this batch from running again

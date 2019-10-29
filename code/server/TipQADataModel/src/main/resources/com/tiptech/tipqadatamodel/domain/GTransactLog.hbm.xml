@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.GTransactLog" optimistic-lock="version" table="G_TRANSACT_LOG">
     <comment>Table to track transaction logs</comment>
     <id name="transactId" type="long">
-      <column name="TRANSACT_ID" precision="10" scale="0"/>
+      <column name="TRANSACT_ID" precision="10" scale="0" not-null="true"/>
         <generator class="native">
             <param name="sequence">G_TRANSACT_LOG_SEQ</param>
         </generator>
@@ -20,19 +20,19 @@
       <column name="RESPONSE"/>
     </property>
     <property name="operation" type="string">
-      <column length="255" name="OPERATION"/>
+      <column length="255" name="OPERATION" not-null="true"/>
     </property>
     <property name="userType" type="string">
-      <column length="20" name="USER_TYPE"/>
+      <column length="20" name="USER_TYPE" not-null="true"/>
     </property>
     <property name="sourceKey" type="string">
       <column length="255" name="SOURCE_KEY"/>
     </property>
     <property name="loginId" type="string">
-      <column length="255" name="LOGINID"/>
+      <column length="8" name="LOGINID" not-null="true"/>
     </property>
     <property name="transactDate" type="timestamp">
-      <column name="TRANSACT_DATE"/>
+      <column name="TRANSACT_DATE" not-null="true"/>
     </property>
     <property name="vNumber" type="string">
       <column length="30" name="V_NUMBER"/>

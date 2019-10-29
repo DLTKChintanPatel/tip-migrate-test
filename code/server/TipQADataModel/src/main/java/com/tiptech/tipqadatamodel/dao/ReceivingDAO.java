@@ -1,4 +1,4 @@
-// LINT_TAG 50F1D530796FC874F36B6216E374A535D07FB91423ABCD25E41741AEBCB20D0C
+// LINT_TAG 45D7BC8EBBB65064822C5C83EA60E4C966F73CEDDA884AD139D72F1AF06DF5A1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,9 +57,11 @@ import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Date;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
+import java.util.Set;
 import java.util.stream.Collectors;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -666,7 +668,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    G_VENDOR.V_NAME, \n");
         sql.append("    RI_PO_LINE_ITEM.CONTRACT_HEADER, \n");
         sql.append("    RI_PO_LINE_ITEM.CONTRACT_LINE_ITEM, \n");
-        sql.append("    RI_PO_LINE_ITEM.PRIORITY_RATING \n");
+        sql.append("    RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
+        sql.append("    G_ITEM_MASTER.TRACE_BY_SERIAL_NUMBER \n");
         sql.append("FROM RI_RECORD \n");
         sql.append("LEFT JOIN G_ITEM_MASTER ON G_ITEM_MASTER.PART_NUMBER = RI_RECORD.PART_NUMBER AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :buList ) \n");
         sql.append("LEFT JOIN G_PART_CRITICALITY ON G_PART_CRITICALITY.PART_CRITICALITY_CODE = RI_RECORD.PART_CRITICALITY_CODE AND G_PART_CRITICALITY.BUSINESS_UNIT IN ( :buList ) \n");
@@ -701,7 +704,7 @@ public class ReceivingDAO extends BaseDAO {
                 response.setContractLineItem(((BigDecimal)item[7]).longValue());
             }
             response.setPriorityRating((String)item[8]);
-
+            response.setTraceBySerialNumber((String)item[9]);
         }
 
         return response;
@@ -1142,87 +1145,87 @@ public class ReceivingDAO extends BaseDAO {
             sql.append(" AND (RIC.R_STATUS = 'A') \n");
             sql.append(" AND (RIC.CRIT_CODE = 'DFLT') \n");
 
-            if(!isNullorEmpty(request.getPartNumber())) {
-                sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
-                sql.append(" OR (RIC.PART_NUMBER IS NULL)) \n");
-            }
-
-            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
-                sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
-                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
-            }
-
-            if(!isNullorEmpty(request.getSupplier())) {
-                sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
-                sql.append(" OR (RIC.SUPPLIER IS NULL)) \n");
-            }
-
-            if(!isNullorEmpty(request.getSiteCode())) {
-                sql.append(" AND ((RIC.SITE_CODE = :siteCode) ");
-                sql.append(" OR (RIC.SITE_CODE IS NULL)) \n");
-            }
-
-            if(!isNullorEmpty(request.getPoNumber())) {
-                sql.append(" AND ((RIC.PO_NUMBER = :poNumber) ");
-                sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
-            }
-
-            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
-                sql.append(" AND ((RIC.PO_LINE = :poLine) ");
-                sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
-            }
-
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
-                sql.append(" AND (RIC.MANUFACTURER = :mfg OR RIC.MANUFACTURER IS NULL) \n");
-            }
-
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
-                sql.append(" AND (RIC.CUSTOMER = :customer OR RIC.CUSTOMER IS NULL) \n");
-            }
+//            if(!isNullorEmpty(request.getPartNumber())) {
+//                sql.append(" AND ((RIC.PART_NUMBER = :partNumber) ");
+//                sql.append(" OR (RIC.PART_NUMBER IS NULL)) \n");
+//            }
+//
+//            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
+//                sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
+//                sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
+//            }
+//
+//            if(!isNullorEmpty(request.getSupplier())) {
+//                sql.append(" AND ((RIC.SUPPLIER = :supplier) ");
+//                sql.append(" OR (RIC.SUPPLIER IS NULL)) \n");
+//            }
+//
+//            if(!isNullorEmpty(request.getSiteCode())) {
+//                sql.append(" AND ((RIC.SITE_CODE = :siteCode) ");
+//                sql.append(" OR (RIC.SITE_CODE IS NULL)) \n");
+//            }
+//
+//            if(!isNullorEmpty(request.getPoNumber())) {
+//                sql.append(" AND ((RIC.PO_NUMBER = :poNumber) ");
+//                sql.append(" OR (RIC.PO_NUMBER IS NULL)) \n");
+//            }
+//
+//            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
+//                sql.append(" AND ((RIC.PO_LINE = :poLine) ");
+//                sql.append(" OR (RIC.PO_LINE IS NULL) ) \n");
+//            }
+//
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
+//                sql.append(" AND (RIC.MANUFACTURER = :mfg OR RIC.MANUFACTURER IS NULL) \n");
+//            }
+//
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
+//                sql.append(" AND (RIC.CUSTOMER = :customer OR RIC.CUSTOMER IS NULL) \n");
+//            }
             
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
-                sql.append(" AND (RIC.COMM_REF_NUM = :customer OR RIC.COMM_REF_NUM IS NULL) \n");
-            }
-            
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
-                sql.append(" AND (RIC.PART_GROUP = :customer OR RIC.PART_GROUP IS NULL) \n");
-            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
+//                sql.append(" AND (RIC.COMM_REF_NUM = :customer OR RIC.COMM_REF_NUM IS NULL) \n");
+//            }
+//            
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
+//                sql.append(" AND (RIC.PART_GROUP = :customer OR RIC.PART_GROUP IS NULL) \n");
+//            }
 
             sql.append("ORDER BY DISPLAY_ORDER");
 
             NativeQuery query = session.createNativeQuery(sql.toString());
             query.setParameterList("businessUnits", businessUnits);
             query.setParameter("parentBU", parentBU);
-            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
-                query.setParameter("partRevision", request.getPartRev());
-            }
-            if(!isNullorEmpty(request.getSupplier())) {
-                query.setParameter("supplier", request.getSupplier());
-            }
-            if(!isNullorEmpty(request.getSiteCode())) {
-                query.setParameter("siteCode", request.getSiteCode());
-            }
-            if(!isNullorEmpty(request.getPoNumber())) {
-                query.setParameter("poNumber", request.getPoNumber());
-            }
-            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
-                query.setParameter("poLine", request.getPoLine());
-            }
-            if(!isNullorEmpty(request.getPartNumber())) {
-                query.setParameter("partNumber", request.getPartNumber());
-            }
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
-                query.setParameter("mfg", request.getManufacturer());
-            }
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
-                query.setParameter("customer", request.getCustomer());
-            }
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
-                query.setParameter("commRefNum", request.getCommodity());
-            }
-            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
-                query.setParameter("partGroup", request.getPartGroup());
-            }
+//            if(("F".equals(ignorePartRev)) && !isNullorEmpty(request.getPartRev())) {
+//                query.setParameter("partRevision", request.getPartRev());
+//            }
+//            if(!isNullorEmpty(request.getSupplier())) {
+//                query.setParameter("supplier", request.getSupplier());
+//            }
+//            if(!isNullorEmpty(request.getSiteCode())) {
+//                query.setParameter("siteCode", request.getSiteCode());
+//            }
+//            if(!isNullorEmpty(request.getPoNumber())) {
+//                query.setParameter("poNumber", request.getPoNumber());
+//            }
+//            if(request.getPoLine() != null && request.getPoLine() >= 0L) {
+//                query.setParameter("poLine", request.getPoLine());
+//            }
+//            if(!isNullorEmpty(request.getPartNumber())) {
+//                query.setParameter("partNumber", request.getPartNumber());
+//            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getManufacturer())) {
+//                query.setParameter("mfg", request.getManufacturer());
+//            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCustomer())) {
+//                query.setParameter("customer", request.getCustomer());
+//            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getCommodity())) {
+//                query.setParameter("commRefNum", request.getCommodity());
+//            }
+//            if(org.apache.commons.lang3.StringUtils.isNotEmpty(request.getPartGroup())) {
+//                query.setParameter("partGroup", request.getPartGroup());
+//            }
 
             List<Object[]> qryResponse = query.list();
 
@@ -1235,7 +1238,7 @@ public class ReceivingDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, QueryOptionsDTO qOptions, String def1, String def2) throws Exception {
+    public List<ReceivingInspectionRecordDTO> queryRiList(List<String> buList, String customer, QueryOptionsDTO qOptions, String def1, String def2) throws Exception {
         List<ReceivingInspectionRecordDTO> results = new ArrayList<>();
 
         String defVal = def1 == null ? "N/A" : def1;
@@ -1333,9 +1336,8 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  RI_PO_LINE_ITEM.PRIORITY_RATING, \n");
         sql.append("  G_VENDOR.V_NAME, \n");    // 87
         sql.append("  RI_RECORD.SHELF_LIFE_EXPIRE, \n");
-        sql.append("  RI_RECORD_EXT.CERT_NUM, \n");
-        sql.append("  G_VENDOR.SR_CATEGORY, \n"); // 90
-        sql.append("  RI_RECORD.RI_RECORD_PK, \n");
+        sql.append("  G_VENDOR.SR_CATEGORY, \n");
+        sql.append("  RI_RECORD.RI_RECORD_PK, \n"); // 90
         sql.append("  G_ITEM_MASTER.PROPRIETARY, \n");
         sql.append("  G_ITEM_MASTER.COUNTRY_CODE \n");
         // handle selection additions here
@@ -1372,9 +1374,7 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("    AND (RI_SKIP_LOT_TMPL.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT OR RI_SKIP_LOT_TMPL.BUSINESS_UNIT = 'NULL') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.R_STATUS = 'A') \n");
         sql.append("    AND (RI_SKIP_LOT_TMPL.SKIP_FREQUENCY > 0) \n");
-        sql.append("LEFT JOIN RI_RECORD_EXT ON (RI_RECORD_EXT.RI_RECORD_PK = RI_RECORD.RI_RECORD_PK) \n");
-        sql.append("    AND (RI_RECORD_EXT.BUSINESS_UNIT = RI_RECORD.BUSINESS_UNIT) \n");
-
+        
         for(String join : qOptions.getJoins()) {
             sql.append(join);
             sql.append("\n");
@@ -1382,14 +1382,32 @@ public class ReceivingDAO extends BaseDAO {
 
         sql.append("WHERE RI_RECORD.R_STATUS = 'A' \n");
         sql.append("  AND RI_RECORD.BUSINESS_UNIT = :busUnit \n");
-
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sql.append("    AND (RI_RECORD.CUSTOMER_NUMBER = :customer) \n");
+        }
+        //37429/37789 - Find out if query criterias has RECEIVER number
+        boolean hasReceiver = false;
         for(String crit : qOptions.getCriteria()) {
-//            if(crit.contains("G_VENDOR_SUBTIERS.V_NAME") 
-//                    || crit.contains("G_VENDOR_SUBTIERS.V_NUMBER")) {
-//                crit = crit.replace("G_VENDOR_SUBTIERS", "G_VENDOR");
-//            }
-            sql.append(crit);
-            sql.append("\n");
+            if(crit.contains("RI_RECORD.RECEIVER_NUM =")) {
+                sql.append("AND \n");  
+                hasReceiver = true;
+                break;
+            }
+        }
+        
+        for(String crit : qOptions.getCriteria()) {
+            if(hasReceiver) {
+                //37429/37789 - If querying by receiver number then ignore all other criteria except Project Control criteria
+                if(crit.contains("RI_RECORD.RECEIVER_NUM =") || crit.contains("RI_RECORD.WDS_PROJECT IN") ) {
+                    crit = crit.replace("AND RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
+                    crit = crit.replace("OR RI_RECORD.RECEIVER_NUM =", "RI_RECORD.RECEIVER_NUM =");
+                    sql.append(crit);
+                    sql.append("\n"); 
+                }
+            } else {
+                sql.append(crit);
+                sql.append("\n");          
+            }
         }
 
         logger.debug("queryRiList: " + sql.toString());
@@ -1399,7 +1417,10 @@ public class ReceivingDAO extends BaseDAO {
 
         query.setParameter("busUnit", buList.get(0));
         query.setParameterList("buList", buList);
-
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
+        
         Map<String, List> vars = qOptions.getLists();
         for(String key : vars.keySet()) {
             query.setParameterList(key, vars.get(key));
@@ -1410,12 +1431,20 @@ public class ReceivingDAO extends BaseDAO {
         }
 
         List<Object[]> queryResponse = query.list();
+        Set<Long> risnSet = new HashSet<Long>();
         Date d = dateUtils.getCurrentDBDate();
         for(Object item[] : queryResponse) {
             ReceivingInspectionRecordDTO dto = new ReceivingInspectionRecordDTO();
 
             dto.setReceiverNum((String)item[0]);
             dto.setRisn(((BigDecimal)item[1]).longValue());
+            
+            if(risnSet.contains(dto.getRisn())) {
+                continue;
+            }
+            
+            risnSet.add(dto.getRisn());
+            
             dto.setInspOrigin((String)item[2]);
             dto.setInspStatus((String)item[3]);
             dto.setInspPriority((String)item[4]);
@@ -1538,7 +1567,7 @@ public class ReceivingDAO extends BaseDAO {
             Date firstDate = item[77] != null ? (Date)item[77] : null;
             Long tSkipFreq = item[78] != null ? ((BigDecimal)item[78]).longValue() : null;
             Long tQualLotsReq = item[79] != null ? ((BigDecimal)item[79]).longValue() : null;
-            Long riRecordPk = item[91]!= null ? ((BigDecimal)item[91]).longValue() : null;
+            Long riRecordPk = item[90]!= null ? ((BigDecimal)item[90]).longValue() : null;
             boolean skipQualified = false;
             LocalDateTime now = LocalDateTime.ofInstant(d.toInstant(), ZoneId.systemDefault());
             if(useAsSkipLot != null) {
@@ -1590,7 +1619,6 @@ public class ReceivingDAO extends BaseDAO {
             if(item[88] != null) {
                 dto.setShelfLifeExpire((Date)item[88]);
             }
-            dto.setCertNum((String)item[89]);
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
@@ -1605,9 +1633,9 @@ public class ReceivingDAO extends BaseDAO {
                 }
             }
             dto.setAdditionalFields(addFields);
-            dto.setSrCategory((String) item[90]);
-            dto.setProprietary((String) item[92]);
-            dto.setCountryCode((String) item[93]);
+            dto.setSrCategory((String) item[89]);
+            dto.setProprietary((String) item[91]);
+            dto.setCountryCode((String) item[92]);
 
             results.add(dto);
         }
@@ -2870,5 +2898,16 @@ public class ReceivingDAO extends BaseDAO {
         } finally {
             session.close();
         }
+    }
+    
+    @Transactional
+    public RiSubTierAssociation getRiSubTierAssociationRecord(long riRecordPk, String businessUnit, String subTierSupplierName, String subTierSupplierNumber){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riRecordPk", riRecordPk));
+        conditions.add(new QueryCondition(ConditionType.EQ, "businessUnit", businessUnit));
+        conditions.add(new QueryCondition(ConditionType.EQ, "subTierSupplierName", subTierSupplierName));
+        conditions.add(new QueryCondition(ConditionType.EQ, "subTierSupplierNumber", subTierSupplierNumber));
+        RiSubTierAssociation response = querySingle(RiSubTierAssociation.class, conditions);
+        return response;
     }
 }

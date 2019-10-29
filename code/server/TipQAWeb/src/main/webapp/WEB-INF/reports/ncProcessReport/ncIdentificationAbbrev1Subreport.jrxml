@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="192" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.1000000000000039"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="ncSummary" class="java.lang.String"/>
+	<field name="ncRecNum" class="java.lang.String"/>
+	<field name="ncSupplier" class="java.lang.String"/>
+	<field name="workOrder" class="java.lang.String"/>
+	<field name="ncPn" class="java.lang.String"/>
+	<field name="ncLn" class="java.lang.Long"/>
+	<field name="ncPnDesc" class="java.lang.String"/>
+	<detail>
+		<band height="152" splitType="Stretch">
+			<staticText>
+				<reportElement x="43" y="106" width="71" height="20" uuid="57f8910a-e43c-4328-827d-22c18a95d11d"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Part Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="43" y="85" width="71" height="20" uuid="4e439b17-140c-4859-b36f-c9d52e788046"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Work Order]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="29" y="53" width="86" height="20" uuid="64eb5ef7-a203-4c29-81a9-1aef598bab0e"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Supplier]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="44" y="33" width="71" height="20" uuid="33148dbd-bbc1-40b4-9799-b91374eb51da"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Receiver Number]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="121" y="52" width="100" height="20" uuid="50b99552-a5e2-4f6f-85ce-0b460cb4e2e5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncSupplier}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="121" y="33" width="100" height="20" uuid="dad4c4fa-6368-4fcb-bfa4-cf83116b80bd"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncRecNum}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="87" y="5" width="100" height="20" uuid="69c56f8d-1950-4de7-b3f9-cd93b6358c70"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncSummary}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="19" y="5" width="60" height="20" uuid="1a8bec29-149e-4c7c-a71b-2301105d4394"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Summary]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="85" width="100" height="20" uuid="45440d27-fe80-4bd5-a8ea-9614a9652dc5"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{workOrder}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="120" y="106" width="100" height="20" uuid="1b58451a-90a5-4f99-9a93-0de5589d2aa4"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncPn}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="409" y="43" width="93" height="20" uuid="b3dc2176-a795-4dfb-a467-f4a98e5a981a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncLn}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="312" y="43" width="87" height="20" uuid="0d6b216b-1310-4d1f-ace5-ad0c9c56f856"/>
+				<textElement textAlignment="Right" verticalAlignment="Middle">
+					<font size="8" isBold="true"/>
+				</textElement>
+				<text><![CDATA[Po/LineNumber]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="121" y="126" width="100" height="17" uuid="6f87b3f3-2fbc-4349-b9e4-63f0b7b2659a"/>
+				<textElement verticalAlignment="Middle">
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncPnDesc}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

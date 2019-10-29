@@ -1,7 +1,8 @@
-// LINT_TAG E68ABE5D5B30210C4C65BA3D4DC16D910D5C6EDDEA0AD6C5C82CD95AAA324E55
+// LINT_TAG DE745136402BA6DBC1A5BE943300AC4F6E04F43ABF7F9C13F34B295B52F6EE8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import java.util.List;
 import org.hibernate.Criteria;
@@ -14,7 +15,7 @@ import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "gHostTransDAO")
-public class GHostTransDAO {
+public class GHostTransDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -26,6 +27,10 @@ public class GHostTransDAO {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             if(isNew) {
+                if (gHostTrans.getTransId() == 0) {
+                    ZNextId nextId = getNext("G_HOST_TRANS", gHostTrans.getBusinessUnit(), "TRANS_ID");
+                    gHostTrans.setTransId(nextId.getNextId());
+                }
                 session.save(gHostTrans);
             } else {
                 session.update(gHostTrans);

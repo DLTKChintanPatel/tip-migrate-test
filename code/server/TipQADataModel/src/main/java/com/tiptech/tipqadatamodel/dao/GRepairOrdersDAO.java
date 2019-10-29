@@ -1,4 +1,4 @@
-// LINT_TAG 1BE1EFBE4BB783E302586772017152FD341E13FF101C211527F830FEEDEDDD22
+// LINT_TAG C3A80A1DF021C61D2E17F30B7A15BA0964DC7EF7FF196CF54D4E923FE6528439
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
@@ -7,6 +7,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -32,7 +33,7 @@ public class GRepairOrdersDAO extends BaseDAO {
     @Autowired
     private SessionFactory sessionFactory;
     
-    public List<GRepairOrders> findRepairOrderList ( String bu, List<String> criteria) {
+    public List<GRepairOrders> findRepairOrderList ( String bu, String customer, List<String> criteria) {
         List<GRepairOrders> response = new ArrayList<>();
 
         StringBuilder sb = new StringBuilder( 4092 );
@@ -59,6 +60,9 @@ public class GRepairOrdersDAO extends BaseDAO {
 
         sb.append( "WHERE G_REPAIR_ORDERS.R_STATUS = 'A' \n" );
         sb.append( "AND G_REPAIR_ORDERS.BUSINESS_UNIT = :businessUnit \n" );
+        if(!isNull(customer) && !customer.isEmpty()) {
+            sb.append("AND G_REPAIR_ORDERS.CUSTOMER_NUMBER = :customer \n");
+        }
         for ( String line : criteria ) {
             sb.append( "AND " );
             sb.append( line );
@@ -73,6 +77,9 @@ public class GRepairOrdersDAO extends BaseDAO {
         NativeQuery query = session.createNativeQuery( sb.toString() );
 
         query.setParameter( "businessUnit", bu );
+        if(!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
+        }
         
         List<Object[]> qlist = query.list();
 

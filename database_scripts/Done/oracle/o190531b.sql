@@ -8,8 +8,42 @@
        desc: Request maximum description text limit be increased to 80 characters
 */
 
-ALTER TABLE CA_TASK_PLAN MODIFY CORRECT_LONG_DESC VARCHAR2(80 CHAR);
-ALTER TABLE CA_TASK_PLAN_HIST MODIFY CORRECT_LONG_DESC VARCHAR2(80 CHAR);
-ALTER TABLE CA_TASK_PLAN_TEMPLATE_LOWER MODIFY CORRECT_LONG_DESC VARCHAR2(80 CHAR);
-
-ALTER TABLE G_HOST_VENDOR_PROCESS MODIFY PROCESS_DESC VARCHAR2(80 CHAR);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190531b';
+  res := update_begin_step(filename, '7.10.9');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'ALTER TABLE CA_TASK_PLAN MODIFY CORRECT_LONG_DESC VARCHAR2(80 CHAR)';
+	  
+	  Execute Immediate
+	  'ALTER TABLE CA_TASK_PLAN_HIST MODIFY CORRECT_LONG_DESC VARCHAR2(80 CHAR)';
+	  
+	  Execute Immediate
+	  'ALTER TABLE CA_TASK_PLAN_TEMPLATE_LOWER MODIFY CORRECT_LONG_DESC VARCHAR2(80 CHAR)';
+	  
+	  Execute Immediate
+	  'ALTER TABLE G_HOST_VENDOR_PROCESS MODIFY PROCESS_DESC VARCHAR2(80 CHAR)';
+	
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

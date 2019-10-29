@@ -1,0 +1,234 @@
+// LINT_TAG 588F73AB134D85C2FB1B052FB9B89D6A8B122CDFD2B7F0086F245AEF6D4509A9
+package com.tiptech.tipqadatamodel.dto;
+
+import java.util.List;
+
+public class NcCreatePreDispPrintDTO {
+    private String letter;
+    private List<SubassyComponentPartInfoDTO> subassyInfo;
+    private String descriptionText1;
+    private String descriptionText2;
+    private List<String> attachmentNames1;
+    private List<String> attachmentNames2;
+    private String traceableItems;
+    private String quantity;
+    private String loginid;
+    private String fullName;
+    private String revisedDate;
+    private String defectCode;
+    private String defectCodeDesc;
+    private String defectQty;
+    private String disposition;
+    private String dispositionDesc;
+    private String causeCode;
+    private String causeCodeDesc;
+    private String processCode;
+    private String processCodeDesc;
+    private String revision;
+    private String canumber;
+    private String defectLocation;
+    private String parentDocumentModule;
+    private String parentDocumentSN;
+
+    public String getLetter() {
+        return letter;
+    }
+
+    public void setLetter(String letter) {
+        this.letter = letter;
+    }
+
+    public List<SubassyComponentPartInfoDTO> getSubassyInfo() {
+        return subassyInfo;
+    }
+
+    public void setSubassyInfo(List<SubassyComponentPartInfoDTO> subassyInfo) {
+        this.subassyInfo = subassyInfo;
+    }
+
+    public String getDescriptionText1() {
+        return descriptionText1;
+    }
+
+    public void setDescriptionText1(String descriptionText1) {
+        this.descriptionText1 = descriptionText1;
+    }
+
+    public String getDescriptionText2() {
+        return descriptionText2;
+    }
+
+    public void setDescriptionText2(String descriptionText2) {
+        this.descriptionText2 = descriptionText2;
+    }
+
+    public List<String> getAttachmentNames1() {
+        return attachmentNames1;
+    }
+
+    public void setAttachmentNames1(List<String> attachmentNames1) {
+        this.attachmentNames1 = attachmentNames1;
+    }
+
+    public List<String> getAttachmentNames2() {
+        return attachmentNames2;
+    }
+
+    public void setAttachmentNames2(List<String> attachmentNames2) {
+        this.attachmentNames2 = attachmentNames2;
+    }
+
+    public String getTraceableItems() {
+        return traceableItems;
+    }
+
+    public void setTraceableItems(String traceableItems) {
+        this.traceableItems = traceableItems;
+    }
+
+    public String getQuantity() {
+        return quantity;
+    }
+
+    public void setQuantity(String quantity) {
+        this.quantity = quantity;
+    }
+
+    public String getLoginid() {
+        return loginid;
+    }
+
+    public void setLoginid(String loginid) {
+        this.loginid = loginid;
+    }
+
+    public String getFullName() {
+        return fullName;
+    }
+
+    public void setFullName(String fullName) {
+        this.fullName = fullName;
+    }
+
+    public String getRevisedDate() {
+        return revisedDate;
+    }
+
+    public void setRevisedDate(String revisedDate) {
+        this.revisedDate = revisedDate;
+    }
+
+    public String getDefectCode() {
+        return defectCode;
+    }
+
+    public void setDefectCode(String defectCode) {
+        this.defectCode = defectCode;
+    }
+
+    public String getDefectCodeDesc() {
+        return defectCodeDesc;
+    }
+
+    public void setDefectCodeDesc(String defectCodeDesc) {
+        this.defectCodeDesc = defectCodeDesc;
+    }
+
+    public String getDefectQty() {
+        return defectQty;
+    }
+
+    public void setDefectQty(String defectQty) {
+        this.defectQty = defectQty;
+    }
+
+    public String getDisposition() {
+        return disposition;
+    }
+
+    public void setDisposition(String disposition) {
+        this.disposition = disposition;
+    }
+
+    public String getDispositionDesc() {
+        return dispositionDesc;
+    }
+
+    public void setDispositionDesc(String dispositionDesc) {
+        this.dispositionDesc = dispositionDesc;
+    }
+
+    public String getCauseCode() {
+        return causeCode;
+    }
+
+    public void setCauseCode(String causeCode) {
+        this.causeCode = causeCode;
+    }
+
+    public String getCauseCodeDesc() {
+        return causeCodeDesc;
+    }
+
+    public void setCauseCodeDesc(String causeCodeDesc) {
+        this.causeCodeDesc = causeCodeDesc;
+    }
+
+    public String getProcessCode() {
+        return processCode;
+    }
+
+    public void setProcessCode(String processCode) {
+        this.processCode = processCode;
+    }
+
+    public String getProcessCodeDesc() {
+        return processCodeDesc;
+    }
+
+    public void setProcessCodeDesc(String processCodeDesc) {
+        this.processCodeDesc = processCodeDesc;
+    }
+
+    public String getRevision() {
+        return revision;
+    }
+
+    public void setRevision(String revision) {
+        this.revision = revision;
+    }
+
+    public String getCanumber() {
+        return canumber;
+    }
+
+    public void setCanumber(String canumber) {
+        this.canumber = canumber;
+    }
+
+    public String getDefectLocation() {
+        return defectLocation;
+    }
+
+    public void setDefectLocation(String defectLocation) {
+        this.defectLocation = defectLocation;
+    }
+
+    public String getParentDocumentModule() {
+        return parentDocumentModule;
+    }
+
+    public void setParentDocumentModule(String parentDocumentModule) {
+        this.parentDocumentModule = parentDocumentModule;
+    }
+
+    public String getParentDocumentSN() {
+        return parentDocumentSN;
+    }
+
+    public void setParentDocumentSN(String parentDocumentSN) {
+        this.parentDocumentSN = parentDocumentSN;
+    }
+
+    
+}

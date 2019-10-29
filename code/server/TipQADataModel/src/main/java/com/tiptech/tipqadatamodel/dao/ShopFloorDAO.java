@@ -1,4 +1,4 @@
-// LINT_TAG 794843F0F11856FA3E5FE7D9A88DA5EDF440ECB7049532BEC23E7411160797D9
+// LINT_TAG 2762B336A982D1F6D440814CD473B9455FFF46E19EE6BE36DD595DA0B3AC7EEC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -606,10 +606,11 @@ public class ShopFloorDAO extends BaseDAO {
             }
         }
         
-        if(request.getPlanNumber() != null) {
+        if(request.getPlanNumber() != null && request.getPlanNumber() > 0L) {
             specificInstructions = specificInstructions.stream()
                     .filter(item -> {
-                        if(item.getPlanNumber() == null){
+                        if(item.getPlanNumber() == null || 
+                                (item.getPlanNumber() == 0L)){
                             return false;
                         } else {
                             return item.getPlanNumber().equals(request.getPlanNumber());
@@ -1284,7 +1285,7 @@ public class ShopFloorDAO extends BaseDAO {
             }
             temp.setProject( (String) item[80] );
             temp.setTemplateRouteCodeUsed( (String) item[81] );
-            if ( item[79] != null ) {
+            if ( item[82] != null ) {
                 temp.setTemplateRouteRevUsed( ( (Number) item[82] ).longValue() );
             }
             temp.setPlanner( (String) item[83] );
@@ -1714,11 +1715,27 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add(Restrictions.eq("partNumber", requestObject.getPartNumber()));
         
         if (requestObject.getProjectId() != null) {
-            cr.add(Restrictions.eq("projectId", requestObject.getProjectId()));
+            if (requestObject.getPlanningGroup() != null) {
+                cr.add(Restrictions.eq("projectId", requestObject.getProjectId()));
+            } 
+            else {
+                cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("projectId", requestObject.getProjectId()))
+                    .add(Restrictions.isNull("projectId"))
+                );
+            }
         }
 
         if (requestObject.getTaskId() != null) {
-            cr.add(Restrictions.eq("taskId", requestObject.getTaskId()));
+            if (requestObject.getPlanningGroup() != null) {
+                cr.add(Restrictions.eq("taskId", requestObject.getTaskId()));
+            }
+            else {
+               cr.add(Restrictions.disjunction()
+                    .add(Restrictions.eq("taskId", requestObject.getTaskId()))
+                    .add(Restrictions.isNull("taskId")) 
+               );
+            }
         }
         if (requestObject.getWarehouse() != null) {
             cr.add(Restrictions.eq("warehouse", requestObject.getWarehouse()));
@@ -1812,5 +1829,57 @@ public class ShopFloorDAO extends BaseDAO {
         }
 
         return specificInstructions;
+    }
+    
+    public List<SnSpecInstructionsExt> getSpecificInstructionExtByPlan(long planNumber, long planRevision, List<String> businessUnitList) {
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria( SnSpecInstructionsExt.class );
+        cr.add( Restrictions.eq( "planRevision", planRevision ) );
+        cr.add( Restrictions.eq( "planNumber", planNumber) );
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        List<SnSpecInstructionsExt> response = cr.list();
+        return response;
+    }
+    
+    public List<SnSpecInstructionsExt> getSpecInstructionExtByInstSnAndPlan(long planNumber, long planRevision, List<Long> specInstSnList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "planNumber", planNumber));
+        conditions.add(new QueryCondition(ConditionType.EQ, "planRevision", planRevision));
+        conditions.add(new QueryCondition(ConditionType.IN, "specInstSn", specInstSnList));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<SnSpecInstructionsExt> response = queryList(SnSpecInstructionsExt.class, conditions);
+        return response;
+    }
+    
+    public List<SnSpecInstructions> getWorkinstructionListWithWoNA ( String operationCode, String partNumber, String partRevision, String workOrder, Long stepOrder, Long stepOrderSub, List<String> businessUnitList, String routeCode, Long routeNumber) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria( SnSpecInstructions.class );
+        List<String> partRevList = new ArrayList<>();
+            partRevList.add(!isNullorEmpty(partRevision) ? partRevision : "NULL");
+            partRevList.add("N/A");
+        List<String> woList = new ArrayList<>();
+            woList.add(!isNullorEmpty(workOrder) ? workOrder : "NULL");
+            woList.add("N/A");
+            
+        List<String> pnList = new ArrayList<>();
+            pnList.add(!isNullorEmpty(partNumber) ? partNumber : "NULL");
+            pnList.add("N/A");
+        cr.add( Restrictions.in( "businessUnit", businessUnitList ) );
+        cr.add( Restrictions.eq( "RStatus", "A" ) );
+        cr.add( Restrictions.eq( "operationCode", operationCode ) );
+        cr.add( Restrictions.in( "partNumber", pnList ) );
+        cr.add( Restrictions.in( "partRevision", partRevList ) );
+        cr.add( Restrictions.in( "workOrder", woList ) );
+        cr.add( Restrictions.eq( "stepOrder", stepOrder ) );
+        cr.add( Restrictions.eq( "stepOrderSub", stepOrderSub ) );
+        if(!isNullorEmpty(routeCode)) {
+            cr.add( Restrictions.eq( "routeCode", routeCode ) );
+        }
+        if(routeNumber != null) {
+            cr.add( Restrictions.eq( "routeNumber", routeNumber ) );
+        }
+        List<SnSpecInstructions> RouteCodeList = cr.list();
+        return RouteCodeList;
     }
 }

@@ -4,7 +4,7 @@
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.IntSnTransTmp" optimistic-lock="version" table="INT_SN_TRANS_TMP">
     <id name="intSnTransTmpPk" type="long">
-      <column name="SN_TRANS_TMP_ID" precision="10" scale="0"/>
+      <column name="SN_TRANS_TMP_ID" precision="10" scale="0" not-null="true"/>
         <generator class="native">
           <param name="sequence">INT_SN_TRANS_TMP_SEQ</param>
         </generator>
@@ -50,7 +50,7 @@
       </column>
     </property>
     <property name="designate" type="string">
-      <column name="DESIGNATE">
+      <column length="255" name="DESIGNATE">
         <comment>Designate: Component Designator such as R6, C14, D3</comment>
       </column>
     </property>
@@ -543,7 +543,7 @@
       <column name="STEP_ORDER_SUB" precision="10" scale="0"/>
     </property>
     <property name="project" type="string">
-      <column length="30" name="PROJECT"/>
+      <column length="50" name="PROJECT"/>
     </property>
     <property name="createConfiguration" type="string">
       <column length="1" name="CREATE_CONFIGURATION"/>

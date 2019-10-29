@@ -1,4 +1,4 @@
-// LINT_TAG A7BAD374547FB887F6B8F8BB4007D787883FF19CFC07D92A81F768A8F2B956EC
+// LINT_TAG 6CE577DD4A7ECAE706390CDD1790C2DC95DEE44E998F28A8454778A87035BF39
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -12,13 +12,21 @@ import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CACategorySaveUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CAHumanFactoryCategorySaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAResponsePendingRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAToAMRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAToCHRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CAToNCRelationRequestDTO;
+import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
 import com.tiptech.tipqadatamodel.dto.CaAgingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCategoryListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaCreateOrUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaFactoryCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.CaHistoryReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaHumanFactoryCategoryListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaLateLetterRequestDTO;
@@ -31,6 +39,8 @@ import com.tiptech.tipqadatamodel.dto.CaLinkedDocumentUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListEscalationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaListingReportRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaParetoRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupRequest;
+import com.tiptech.tipqadatamodel.dto.CaProcessReportSetupResponse;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanCaCodeTemplateSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CaTaskPlanTemplateNameDeleteRequestDTO;
@@ -44,6 +54,13 @@ import com.tiptech.tipqadatamodel.dto.CorrectListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionVerifyResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.caPwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -51,7 +68,6 @@ import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -77,12 +93,6 @@ import com.tiptech.tipqaservices.dto.CaTaskPlanUpdateDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForAmRequestDTO;
 import com.tiptech.tipqaservices.dto.CorrectiveActionCleanupRequestDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RiskAssessmentLevelSaveUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveCaEscalationDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveCaTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqaservices.dto.CaActionHistoryListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaCodeListResponseDTO;
@@ -119,11 +129,9 @@ import com.tiptech.tipqaservices.service.UserService;
 import com.tiptech.tipqadatamodel.aspect.LoggableList;
 import com.tiptech.tipqadatamodel.aspect.LoggableProcessScreen;
 import com.tiptech.tipqadatamodel.domain.Correct;
-import com.tiptech.tipqadatamodel.dto.CaClsLetterRequestDTO;
-import com.tiptech.tipqadatamodel.dto.CaClsLetterResponseDTO;
-import com.tiptech.tipqadatamodel.dto.Ca6MPopupDataDTO;
-import com.tiptech.tipqadatamodel.dto.ResponseDTO;
-import static com.tiptech.tipqaweb.controller.NonconformanceListController.logger;
+import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
+import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
+import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -133,6 +141,7 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
+import org.springframework.http.ContentDisposition;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
@@ -166,7 +175,9 @@ public class CorrectiveActionController {
 
     @Autowired
     private ApprovalGroupService approvalGroupService;
-
+    
+    
+    
     @LoggableList
     @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
     public @ResponseBody
@@ -753,7 +764,7 @@ public class CorrectiveActionController {
     }
 
     @RequestMapping(value = "/ca/getReport", consumes = APPLICATION_FORM_URLENCODED_VALUE, method = RequestMethod.POST)
-    public ResponseEntity<byte[]> downloadReport(@ModelAttribute CaBaseDTO req) {
+    public ResponseEntity<byte[]> downloadReport(@ModelAttribute CaReportRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
 
@@ -1024,6 +1035,7 @@ public class CorrectiveActionController {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -1054,6 +1066,7 @@ public class CorrectiveActionController {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -1084,6 +1097,7 @@ public class CorrectiveActionController {
             }
 
         } catch (Exception e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
             HttpHeaders headers = new HttpHeaders();
             headers.setContentDispositionFormData("", "");
@@ -1091,6 +1105,35 @@ public class CorrectiveActionController {
             response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
             //response.setMessage("Service failed due to unexpected exception.");
 
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ca/caToChRelation", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadCaToChRelationReport(@RequestBody CAToCHRelationRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = correctiveActionReportService.generateCaToChRelationReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
         }
         return response;
     }
@@ -1503,4 +1546,170 @@ public class CorrectiveActionController {
         }
         return response;
     }
-}
+    
+    @RequestMapping(value = "/ca/getCaProcessReportSetup", method = RequestMethod.PUT)
+    public @ResponseBody CaProcessReportSetupResponse getCaProcessReportSetup(@RequestBody CaProcessReportSetupRequest req) {
+        CaProcessReportSetupResponse response = null;
+        try {
+            response = correctiveActionReportService.getCaProcessReportSetup(req);
+        } catch (Exception e) {
+            response = new CaProcessReportSetupResponse();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ca/CAtoNCRelation", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadCaToNcRelationReport(@RequestBody CAToNCRelationRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = correctiveActionReportService.generateCaToNcRelationReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/report/history", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadCahistory(@RequestBody CaHistoryReportRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = correctiveActionReportService.generateCaHistoryReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ca/caToAmRelation", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadNcToChRelationReport(@RequestBody CAToAMRelationRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            
+                ReportResponseDTO attachment = correctiveActionReportService.generateCaToAmRelationReport(req);
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                .filename(filename)
+                .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "/ca/caResponsePending", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadCaResponsePendingReport(@RequestBody CAResponsePendingRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = correctiveActionReportService.generateCaResponsePendingReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/ca/getCaTypesForReport", method = RequestMethod.PUT)
+    public @ResponseBody CaTypesForReportResponseDTO getCaTypesForReport(@RequestBody BaseRequestDTO req) {
+        CaTypesForReportResponseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = correctiveActionReportService.getCaTypesForReport(req);
+            }
+        } catch (Exception e) {
+            response = new CaTypesForReportResponseDTO();
+            response.setMessage(e.getMessage());
+            logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+
+     
+    @RequestMapping(value = "/ca/report/actionPending", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> downloadCaActionPending(@RequestBody CaReportsActionPendingRequestDTO req) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            ReportResponseDTO attachment = correctiveActionReportService.generateCaActionPendingReport(req);
+            byte[] contents = attachment.getAttachment();
+
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentType(MediaType.APPLICATION_PDF);
+            String filename = attachment.getFilename();
+            ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                    .filename(filename)
+                    .build();
+            headers.setContentDisposition(contentDisposition);
+            headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+            headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+            response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
+    }
+ }

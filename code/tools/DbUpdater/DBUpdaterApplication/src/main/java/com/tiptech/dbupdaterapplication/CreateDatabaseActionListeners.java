@@ -155,11 +155,13 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 }
             }
             else {
-                DatabaseConnection.runSql(connection,"alter session set \"_ORACLE_SCRIPT\"=true");
+                //DatabaseConnection.runSql(connection,"alter session set \"_ORACLE_SCRIPT\"=true");
                 DatabaseConnection.runSql(connection,userSql);
-                DatabaseConnection.runSql(connection,"grant create session, create table, create view TO  " + username);
+                DatabaseConnection.runSql(connection,"grant create session, create table, create view, CONNECT, RESOURCE, alter session TO  " + username);
+                DatabaseConnection.runSql(connection,"alter user " + username + " default role ALL");
                 DatabaseConnection.runSql(connection,"alter user "+ username+ " default tablespace users\n" +
                         "quota unlimited on users");
+                DatabaseConnection.runSql(connection,"grant DBA to " + username);
                 connectionSettings.setUserName(username);
                 connectionSettings.setPassword(password);
                 connection = DatabaseConnection.makeConnection(connectionSettings);
@@ -221,6 +223,8 @@ public class CreateDatabaseActionListeners implements ActionListener {
         sql.append(" IDENTIFIED BY \"");
         sql.append(password);
         sql.append("\"");
+        sql.append(" profile DEFAULT ");
+        sql.append(" account unlock ");
         System.out.println(sql.toString());
         return  sql.toString();
     }

@@ -9,22 +9,51 @@
  New Fields: 
 */
 
-CREATE TABLE SN_CUST_DATA_CALC_HIST (
-  SN_CUST_DATA_CALC_HIST_PK NUMBER (10,0) NOT NULL,
-  WHO_MODIFIED VARCHAR2(8 char) NOT NULL,
-  DATE_MODIFIED date NOT NULL,
-  REVISION NUMBER(10,0) NOT NULL,
-  OP_CODE_PK NUMBER(10,0) NOT NULL,
-  G_UI_ELEMENTS_FK NUMBER(10,0) NOT NULL,
-  ELEMENT_ID NUMBER(10,0) NOT NULL,
-  BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
-  CUSTOM_DATA_CALC CLOB,
-  SNSN NUMBER(10,0) NOT NULL,
-  MODULE_NAME VARCHAR(10 char)
-);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190807c';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate 
+	  'CREATE TABLE SN_CUST_DATA_CALC_HIST (
+	    SN_CUST_DATA_CALC_HIST_PK NUMBER (10,0) NOT NULL,
+	    WHO_MODIFIED VARCHAR2(8 char) NOT NULL,
+	    DATE_MODIFIED date NOT NULL,
+	    REVISION NUMBER(10,0) NOT NULL,
+	    OP_CODE_PK NUMBER(10,0) NOT NULL,
+	    G_UI_ELEMENTS_FK NUMBER(10,0) NOT NULL,
+	    ELEMENT_ID NUMBER(10,0) NOT NULL,
+	    BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
+	    CUSTOM_DATA_CALC CLOB,
+	    SNSN NUMBER(10,0) NOT NULL,
+	    MODULE_NAME VARCHAR(10 char)
+	  )'; 
 
-Alter Table SN_CUST_DATA_CALC_HIST Add Constraint SN_CUST_DATA_CALC_HIST_PK Primary Key (SN_CUST_DATA_CALC_HIST_PK);
-
-CREATE SEQUENCE SN_CUST_DATA_CALC_HIST_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20;
-
-Insert Into SQL_UPDATE values ('o190807c', '7.10.10', SYSDATE, SYSDATE);
+	  Execute Immediate
+	  'Alter Table SN_CUST_DATA_CALC_HIST Add Constraint SN_CUST_DATA_CALC_HIST_PK Primary Key (SN_CUST_DATA_CALC_HIST_PK)';
+	  
+	  Execute Immediate
+	  'CREATE SEQUENCE SN_CUST_DATA_CALC_HIST_SEQ MINVALUE 0 START WITH 1 INCREMENT BY 1 CACHE 20';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
+/

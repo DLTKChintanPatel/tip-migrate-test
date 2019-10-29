@@ -9,7 +9,7 @@
       </generator>
     </id>
     <property name="casn" type="long">
-      <column name="CASN" not-null="true" precision="10" scale="0">
+      <column name="CASN" precision="10" scale="0">
         <comment>The Corrective Action number which excludes the Alpha characters and left most zeros in a CA number, i.e.: CA number IS00000456 would show a
                 456.</comment>
       </column>

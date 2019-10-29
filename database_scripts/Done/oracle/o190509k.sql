@@ -9,16 +9,46 @@
  New Fields: 
 */
 
-create table SN_SPEC_INSTRUCTIONS_EXT (
-  SPEC_INST_SN number(10,0) not null,
-  SPEC_INST_REV number(10,0) not null,
-  BUSINESS_UNIT varchar2(3 char) not null,
-  SN_SPEC_INSTRUCTIONS_PK number(10,0) not null,
-  PLAN_NUMBER number(10,0),
-  PLAN_REVISION number(10,0),
-  PLAN_APPROVAL_STATUS varchar2(8 char),
-  APPROVAL_MTSN number(10,0),
-  ATTACH_GRP_APPR number(10,0) 
-);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190509k';
+  res := update_begin_step(filename, '7.10.9');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate 
+	  'create table SN_SPEC_INSTRUCTIONS_EXT (
+	    SPEC_INST_SN number(10,0) not null,
+	    SPEC_INST_REV number(10,0) not null,
+	    BUSINESS_UNIT varchar2(3 char) not null,
+	    SN_SPEC_INSTRUCTIONS_PK number(10,0) not null,
+	    PLAN_NUMBER number(10,0),
+	    PLAN_REVISION number(10,0),
+	    PLAN_APPROVAL_STATUS varchar2(8 char),
+	    APPROVAL_MTSN number(10,0),
+	    ATTACH_GRP_APPR number(10,0) 
+	  )'; 
 
-create unique index SN_SPEC_INSTRUCTIONS_EXT001 on SN_SPEC_INSTRUCTIONS_EXT (SPEC_INST_SN, SPEC_INST_REV, BUSINESS_UNIT);
+	  Execute Immediate
+	  'create unique index SN_SPEC_INSTRUCTIONS_EXT001 on SN_SPEC_INSTRUCTIONS_EXT (SPEC_INST_SN, SPEC_INST_REV, BUSINESS_UNIT)';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
+/

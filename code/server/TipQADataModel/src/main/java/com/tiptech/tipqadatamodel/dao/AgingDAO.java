@@ -1,4 +1,4 @@
-// LINT_TAG F3A50A14E29495551B9DA2C822A28F47BC4AEE6D54244391FBAA1D424F5AB403
+// LINT_TAG C08467E2289871C086B07976C0148D4070CE61777FC94A367F2CBEACC842E897
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,11 @@ public class AgingDAO extends BaseDAO {
     final static Logger logger = LogManager.getLogger( AgingDAO.class );
 
     public Date getPreviousActionDate ( String module, long sequenceNumber, String businessUnit ) {
+        Session session = sessionFactory.getCurrentSession();
+        return getPreviousActionDate(session, module, sequenceNumber, businessUnit);
+    }
+    
+    public Date getPreviousActionDate (Session session, String module, long sequenceNumber, String businessUnit ) {
         String agingTableName = module + "_AGING";
         String agingSeqFieldName = module + "SN";
 
@@ -44,7 +49,6 @@ public class AgingDAO extends BaseDAO {
         } else {
             sql.append( "BUSINESS_UNIT = :BUSINESS_UNIT" );
         }
-        Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery( sql.toString() );
         query.setParameter( "BUSINESS_UNIT", businessUnit );
 

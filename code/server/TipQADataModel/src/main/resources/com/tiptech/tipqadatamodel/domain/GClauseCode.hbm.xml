@@ -42,7 +42,7 @@
     </property>
 
     <property name="hostMrpType" type="string">
-      <column name="HOST_MRP_TYPE" length="12"/>
+      <column name="HOST_MRP_TYPE" length="20"/>
     </property>
     <property name="hostOrganization" type="string">
       <column name="HOST_ORGANIZATION" length="10"/>

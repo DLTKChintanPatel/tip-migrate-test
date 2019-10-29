@@ -13,7 +13,7 @@
       </generator>
     </id>
     <property name="ncProject" type="string">
-      <column length="30" name="NC_PROJECT" not-null="true"/>
+      <column length="50" name="NC_PROJECT" not-null="true"/>
     </property>
     <property name="loginid" type="string">
       <column length="8" name="LOGINID" not-null="true">

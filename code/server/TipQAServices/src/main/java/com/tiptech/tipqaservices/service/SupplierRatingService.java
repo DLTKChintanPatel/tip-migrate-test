@@ -1,18 +1,14 @@
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.SupplierRatingDAO;
-import com.tiptech.tipqadatamodel.domain.SrVendorRate;
 import com.tiptech.tipqadatamodel.domain.SupplierRating;
-import com.tiptech.tipqadatamodel.dto.PortalRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMonthlyResultRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.EnumTypes.SUPPLIER_PERFORMANCE_BY_CALC_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
-import static com.tiptech.tipqadatamodel.util.PropertyHelper.copyProperties;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.BaseSupplierRequestDTO;
-import com.tiptech.tipqaservices.dto.SupplierRatingCurrentRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingHistoryRequestDTO;
 import com.tiptech.tipqaservices.dto.SupplierRatingListDTO;
 import java.math.BigDecimal;
@@ -39,7 +35,7 @@ public class SupplierRatingService {
     public SupplierRatingDTO getCurrentRating(BaseSupplierRequestDTO request){
         SupplierRatingDTO response = new SupplierRatingDTO();
         if ( request.isManageSupplierBySiteCode() && StringUtils.isEmpty(request.getSiteCode()) ) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
             response.setMessage("MANAGE_BY_SITE_ERR");
             return response;
         }
@@ -69,7 +65,7 @@ public class SupplierRatingService {
     public SupplierRatingListDTO getRatingHistory(SupplierRatingHistoryRequestDTO request){
         SupplierRatingListDTO response = new SupplierRatingListDTO();
         if ( request.isManageSupplierBySiteCode() && StringUtils.isEmpty(request.getSiteCode()) ) {
-            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.WARNING);
             response.setMessage("MANAGE_BY_SITE_ERR");
             return response;
         }

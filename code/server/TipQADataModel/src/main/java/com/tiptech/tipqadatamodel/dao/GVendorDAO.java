@@ -1,4 +1,4 @@
-// LINT_TAG B670CD71648EE0F56FF2A85B8C9D8312970B55459E614EDF0DDEE0F84B53CFB3
+// LINT_TAG 98D5ED360E74C6E35DC14F05D7001D949785CE81E13786E1AA38607476A3653D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,10 @@ public class GVendorDAO {
     @Transactional
     public GVendor getGVendor(String supplier, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getGVendor(session, supplier, businessUnit);
+    }
+    
+    public GVendor getGVendor(Session session, String supplier, String businessUnit) {
         Criteria cr = session.createCriteria(GVendor.class);
         cr.add(Restrictions.eq("VNumber", supplier));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -787,5 +791,16 @@ public class GVendorDAO {
             siteStatusSelect = "ISNULL(SSC.NEW_STATUS, 'U') AS NEW_STATUS, \n";
         }
         return siteStatusSelect;
+    }
+    
+    @Transactional
+    public GVendor getGVendorRecord(String supplier, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GVendor vendor = (GVendor) cr.uniqueResult();
+        return vendor;
     }
 }

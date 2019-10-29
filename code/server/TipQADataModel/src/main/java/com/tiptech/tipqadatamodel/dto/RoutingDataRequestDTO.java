@@ -1,3 +1,4 @@
+// LINT_TAG 5DDD482DE8668A8917FF412758458BE68D90B1428A5F700F497402C48420940
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -15,6 +16,24 @@ public class RoutingDataRequestDTO extends BaseRequestDTO{
     private Long routeRev;
     private long routeNumber;
     private long routingSequenceId;
+    private long planNumber;
+    private long planRevision;
+
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
 
     public long getRoutingSequenceId() {
         return routingSequenceId;

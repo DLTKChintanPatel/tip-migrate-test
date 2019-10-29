@@ -1,0 +1,12 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('SPC_RESULT_ID');
+end;
+/
+ALTER TABLE SPC_RESULT_ID DISABLE ALL TRIGGERS;
+Insert into SPC_RESULT_ID (CRIT_SN,OPERATION_CODE,PART_NUMBER,MACHINE,NEXT_ID,BUSINESS_UNIT,SPC_RESULT_ID_PK) values (1,'FROM RI','DEMO-PN-BUY-1','FROMRI',1,'PRD',1);
+ALTER TABLE SPC_RESULT_ID ENABLE ALL TRIGGERS;
+Commit;
+Exit;

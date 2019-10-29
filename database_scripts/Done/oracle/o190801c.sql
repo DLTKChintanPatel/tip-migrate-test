@@ -9,18 +9,46 @@
  New Fields: 
 */
 
-CREATE TABLE DM_TYPE_EXT_HIST (
-  DM_TYPE_HIST_PK NUMBER(10,0) NOT NULL,
-  DM_TYPE_PK NUMBER(10,0) NOT NULL,
-  TYPE_REV NUMBER(10,0) NOT NULL,
-  BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
-  TYPE_CODE VARCHAR2(2 char) NOT NULL,		
-  USE_EMAIL_FOR_DM VARCHAR2(1 char),	
-  NOTI_TEMPLT_WARN_USER VARCHAR2(100 char),
-  NOTI_TEMPLT_REASSIGNED VARCHAR2(100 char),
-  NOTI_TEMPLT_ESCALATION VARCHAR2(100 char)
-);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190801c';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate 
+	  'CREATE TABLE DM_TYPE_EXT_HIST (
+	    DM_TYPE_HIST_PK NUMBER(10,0) NOT NULL,
+	    DM_TYPE_PK NUMBER(10,0) NOT NULL,
+	    TYPE_REV NUMBER(10,0) NOT NULL,
+	    BUSINESS_UNIT VARCHAR2(3 char) NOT NULL,
+	    TYPE_CODE VARCHAR2(2 char) NOT NULL,		
+	    USE_EMAIL_FOR_DM VARCHAR2(1 char),	
+	    NOTI_TEMPLT_WARN_USER VARCHAR2(100 char),
+	    NOTI_TEMPLT_REASSIGNED VARCHAR2(100 char),
+	    NOTI_TEMPLT_ESCALATION VARCHAR2(100 char)
+	  )'; 
 
-ALTER TABLE DM_TYPE_EXT_HIST add constraint DM_TYPE_EXT_HIST_PK primary key (DM_TYPE_HIST_PK);
-
-Insert Into SQL_UPDATE values ('o190801c', '7.10.10', SYSDATE, SYSDATE);
+	  Execute Immediate
+	  'ALTER TABLE DM_TYPE_EXT_HIST add constraint DM_TYPE_EXT_HIST_PK primary key (DM_TYPE_HIST_PK)';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
+/

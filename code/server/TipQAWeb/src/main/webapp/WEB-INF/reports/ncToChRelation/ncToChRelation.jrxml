@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToChRelation" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" isTitleNewPage="true" whenResourceMissingType="Error" uuid="12002686-2a82-4cbc-b936-0627f7374671">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="sqlString" class="java.lang.String"/>
+	<field name="chnumber" class="java.lang.String"/>
+	<field name="chStatus" class="java.lang.String"/>
+	<field name="ncQtyNc" class="java.math.BigDecimal"/>
+	<field name="chDateCreat" class="java.util.Date"/>
+	<field name="chWhoResp" class="java.lang.String"/>
+	<field name="ncnumber" class="java.lang.String"/>
+	<group name="byNcnumber">
+		<groupExpression><![CDATA[$F{ncnumber}]]></groupExpression>
+		<groupHeader>
+			<band height="62">
+				<rectangle>
+					<reportElement x="10" y="10" width="206" height="24" backcolor="#CCCCCC" uuid="ead205c8-8770-43f4-9d1d-f55c6b546762"/>
+				</rectangle>
+				<textField isBlankWhenNull="false">
+					<reportElement x="10" y="15" width="90" height="15" uuid="7a9ef900-30e8-4df7-a905-251f6c01618e"/>
+					<textElement>
+						<font isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["NC Number"]]></textFieldExpression>
+				</textField>
+				<textField pattern="M/d/yy" isBlankWhenNull="true">
+					<reportElement positionType="Float" x="100" y="15" width="116" height="15" uuid="11783002-ec77-4aa2-b480-ad4df1345b3a"/>
+					<textElement textAlignment="Center">
+						<font size="10" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement positionType="Float" x="100" y="40" width="90" height="20" uuid="c96da1d5-4621-42b7-9d43-66c33355ef5c"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["CH Status"]]></textFieldExpression>
+				</textField>
+				<textField>
+					<reportElement positionType="Float" x="10" y="40" width="80" height="20" uuid="abf4b53d-ddf2-4423-9d70-a83dcb2408f0"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["CH Number"]]></textFieldExpression>
+				</textField>
+				<textField pattern="M/d/yy">
+					<reportElement positionType="Float" x="300" y="40" width="80" height="20" uuid="c093b20a-9a51-4943-8e5c-0386203d2e58"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Date Created"]]></textFieldExpression>
+				</textField>
+				<textField isBlankWhenNull="true">
+					<reportElement positionType="Float" x="390" y="40" width="160" height="20" uuid="c822cd1c-e8c1-4e6d-b946-9947c73db582"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
+				</textField>
+				<textField pattern="M/d/yy">
+					<reportElement positionType="Float" x="200" y="40" width="90" height="20" uuid="cf9e4d44-43b6-4ffc-b60a-1a3365d5abea"/>
+					<box>
+						<bottomPen lineWidth="1.0"/>
+					</box>
+					<textElement textAlignment="Center" verticalAlignment="Bottom">
+						<font size="11" isBold="true"/>
+					</textElement>
+					<textFieldExpression><![CDATA["Quantity Nonconforming"]]></textFieldExpression>
+				</textField>
+			</band>
+		</groupHeader>
+	</group>
+	<pageHeader>
+		<band height="69">
+			<rectangle>
+				<reportElement x="78" y="17" width="395" height="39" forecolor="#CCCCCC" backcolor="#CCCCCC" uuid="c64799f5-598a-4801-a272-23b600d944ab"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="160" y="28" width="227" height="18" forecolor="#000000" uuid="b0bdd6b1-76a0-4d16-a026-5f221ac6d88c"/>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true"/>
+				</textElement>
+				<text><![CDATA[NC TO CH Relation]]></text>
+			</staticText>
+			<line>
+				<reportElement x="57" y="60" width="436" height="1" uuid="7f566188-c976-40f0-8f62-a0815dcdbeeb"/>
+			</line>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="28" splitType="Stretch">
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="90" y="10" width="100" height="15" uuid="be62a960-b52b-47e5-9110-74221bf952e6"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{chStatus}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="10" y="10" width="80" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{chnumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="380" y="10" width="170" height="15" uuid="7a3c23c3-4313-4eb4-82c2-e2e069c120c8"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{chWhoResp}]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy h:mm a" isBlankWhenNull="true">
+				<reportElement positionType="Float" x="290" y="10" width="90" height="15" uuid="86f9dffd-0690-429a-bdd6-3bea058e2537"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{chDateCreat}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="190" y="10" width="100" height="15" uuid="23567dc8-55ca-470a-aa64-24b58af51109"/>
+				<textElement textAlignment="Center">
+					<font size="10"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncQtyNc}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<pageFooter>
+		<band height="34" splitType="Stretch">
+			<textField>
+				<reportElement x="413" y="9" width="80" height="20" uuid="9afec9d9-fd86-42b2-b9eb-6916dc13d1fb"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="493" y="9" width="40" height="20" uuid="fb774156-cb86-47d3-8cb6-2aeabae907d5"/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM dd, yyyy HH:mm">
+				<reportElement x="10" y="10" width="130" height="18" uuid="a353723f-b3ca-4d23-af28-22502c3ad942"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+	<summary>
+		<band height="182">
+			<printWhenExpression><![CDATA[new Boolean($P{sqlString} != "" && $P{sqlString} != null)]]></printWhenExpression>
+			<rectangle>
+				<reportElement x="10" y="44" width="540" height="125" uuid="cdbc76ce-8b52-41a1-bddf-1dd47b2dda71"/>
+			</rectangle>
+			<staticText>
+				<reportElement x="10" y="44" width="68" height="15" uuid="18459a67-5bcd-4f17-b095-d48b4cbcbe41">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</reportElement>
+				<text><![CDATA[Query]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="10" y="60" width="540" height="110" uuid="e1e4f55a-e5d6-4147-a84d-c40c13a083af"/>
+				<textElement>
+					<font size="8"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{sqlString}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

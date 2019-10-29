@@ -44,7 +44,7 @@
       </column>
     </property>
     <property name="allowMaintainPublicGrids" type="string">
-      <column length="10" name="ALLOW_MAINTAIN_PUBLIC_GRIDS">
+      <column length="1" name="ALLOW_MAINTAIN_PUBLIC_GRIDS"  not-null="true">
         <comment></comment>
       </column>
     </property>

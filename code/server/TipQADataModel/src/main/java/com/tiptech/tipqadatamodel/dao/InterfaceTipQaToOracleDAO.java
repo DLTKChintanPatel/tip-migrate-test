@@ -1,4 +1,4 @@
-// LINT_TAG D0A6588DCE3E63169F49D182A7DA8AC49338672FC176405098A765130ABDCC07
+// LINT_TAG A1632481527EE3B4FFC8DE50DF1B21D4D8E5F6B07676F7A7A89974C9B95D4CB5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,10 +24,12 @@ import com.tiptech.tipqadatamodel.util.HostConnectionUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MRP_TYPE;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.type.StandardBasicTypes;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -39,9 +41,11 @@ import java.sql.CallableStatement;
 import java.sql.Connection;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
-import org.hibernate.Criteria;
+
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.internal.SessionImpl;
 
@@ -127,7 +131,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setTimestamp("lastUpdateDate", now);
             query.setTimestamp("creationDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
             query.setLong("createdBy",-1L);
-            query.setTimestamp("transactionDate",(java.sql.Timestamp) now);
+            query.setTimestamp("transactionDate",(java.sql.Timestamp) gHostTrans.getDateCompleted());
             query.setLong("organizationId",Long.parseLong(gHostTrans.getWarehouse())); 
             query.setLong("transactionQuantity",gHostTrans.getQtyAccepted().longValue()); 
             query.setString("transactionUom",gHostTrans.getInventoryUom());
@@ -194,11 +198,11 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             query.setParameter("processFlag",1L);
             query.setParameter("lastUpdatedBy",-1L);
             query.setParameter("lastUpdateDate",now);
-            query.setParameter("creationDate",(Date)gHostTrans.getDateCompleted());
+            query.setParameter("creationDate", gHostTrans.getDateCompleted());
             query.setParameter("createdBy",-1L);
             query.setParameter("transactionQuantity",gHostTransDisp.getQuantity());
-            query.setParameter("lotNumber",gHostTransDisp.getLotCode()); 
-            query.setParameter("lotExpirationDate",(Date)gHostTransDisp.getShelfLifeExpire());
+            query.setParameter("lotNumber",gHostTransDisp.getLotCode());
+            query.setParameter("lotExpirationDate",gHostTransDisp.getShelfLifeExpire(), StandardBasicTypes.DATE);
             query.executeUpdate();
             
         } catch (Exception e) {
@@ -227,7 +231,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" ");
             
             SQLQuery query = sessionOra.createSQLQuery(sql.toString());
-            
+
             query.setParameter("transactionInterfaceId",id);
             query.setParameter("sourceCode","TIPQA");
             query.setParameter("sourceLineId",1L);
@@ -273,19 +277,17 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                            tx.setTimeout(1000);
                            
                            id = insertIntoTransactionsInterface (session, sessionOra,gHostTrans,gHostTransDisp,tx);
-                           
-                           if(gHostTransDisp.getLotCode() != null) {
-                           insertIntoTransactionsLotInterface(session, sessionOra,gHostTrans,gHostTransDisp,tx,id);
-                           }
-                           if(gHostTransDisp.getSerialNum() != null) {
-                           insertIntoSerialNumbersInterface(session, sessionOra,gHostTrans,gHostTransDisp,tx,id);
-                           }
+
+                            if (gHostTransDisp.getLotCode() != null) {
+                                insertIntoTransactionsLotInterface(session, sessionOra, gHostTrans, gHostTransDisp, tx, id);
+                            }
+                            if (gHostTransDisp.getSerialNum() != null) {
+                                insertIntoSerialNumbersInterface(session, sessionOra, gHostTrans, gHostTransDisp, tx, id);
+                            }
                            gHostTrans.setTranstat("C");
                            gHostTransDisp.setTranstat("C");
-                           gHostTransDAO.updateGHostTrans(gHostTrans);
-                           gHostTransDispDAO.updateGHostTransDisp(gHostTransDisp);
-                           
                            tx.commit();
+                           response = true;
                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                                 "Processed TCM Material Allocation Record: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID"
                                     + id + "  for Work "
@@ -293,16 +295,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                     + gHostTrans.getQtyAccepted() +" Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: " ///Lot Code Naai...
                                     + " Lot Expiration Date:  " + gHostTransDisp.getShelfLifeExpire(),logs);
                         } catch (Exception e) {
-                            tx.rollback();
-                            
+                            if(tx != null) {
+                                tx.rollback();
+                            }
+                            gHostTrans.setTranstat("E");
+                            gHostTransDisp.setTranstat("E");
                             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "TCM Material Allocation Record Failed: TCM Allocation Status used Transaction Type ID "+ gHostTrans.getHostOrderNumber() +" Interface Transaction ID "
                                         + id +" for Work Order  " + gHostTrans.getHostOrderNumber()
                                         + ",Component Part Number " + gHostTrans.getPartNumber() + " Quantity: " + gHostTrans.getQtyAccepted() +"Serial Number: "+ gHostTransDisp.getSerialNum() +" Lot Code: <LOT> Lot "
                                         + "Expiration Date: " + gHostTransDisp.getShelfLifeExpire() + " " + e.getMessage() ,logs);
                         }
-                    } 
-                    
+                        gHostTransDAO.updateGHostTrans(gHostTrans);
+                        gHostTransDispDAO.updateGHostTransDisp(gHostTransDisp);
+                    }
                 } catch(Exception e) {
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                         "Exception in MaterialTransactions : " + e.getMessage(),logs);
@@ -2483,8 +2489,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Long insertIntoWipMoveTransInterface(Session sessionOra, GHostTrans record,
-                                                   long logId, List<AgentLogDTO> logs) throws Exception {
+    public Long insertIntoWipMoveTransInterface(
+            Session sessionOra, GHostTrans record,long logId, 
+            List<AgentLogDTO> logs, boolean isLastOperation) throws Exception {
         Long response = null;
         Transaction tx = null;
         try {
@@ -2513,7 +2520,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlValue(sql, record.getDateCompleted(), true);
             addSqlValue(sql, transQty, true);
             addSqlValue(sql, notNull(record.getInventoryUom()) ? record.getInventoryUom() : "Ea", true);
-            sql.append(" 1, ");
+            
+            if(isLastOperation){
+                sql.append(" 2, ");
+            }
+            else{
+                sql.append(" 1, ");
+            }
+            
             addSqlValue(sql, record.getStepOrder(), true);
             sql.append(" 1 ");
             sql.append(" ) ");
@@ -2531,7 +2545,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         return response;
     }
-
+    Map<String,Integer> getHighestStepOrder() {
+        Session session = sessionFactory.getCurrentSession();
+        Map<String, Integer> highestStepOrder = new HashMap<String, Integer>();
+        StringBuilder sql = new StringBuilder();
+        sql.append("SELECT QA_ORDER_NUMBER ,MAX(STEP_ORDER) FROM G_HOST_TRANS WHERE MODULE_CODE = 'SFE' GROUP BY QA_ORDER_NUMBER");
+        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        List<Object[]> listOfStepOrder = sqlQuery.list();
+        for(Object[] stepOrder : listOfStepOrder) {
+            highestStepOrder.put((String) stepOrder[0], Integer.parseInt(stepOrder[1].toString()));
+        }
+        return highestStepOrder;
+    }
     public Boolean processAgentOperation(AgentInfoDTO agentInfo, long logId) throws Exception {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
@@ -2542,8 +2567,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sessionOra = sessionFactoryORA.openSession();
             session = sessionFactory.openSession();
             List<GHostTrans> gHostTrans = getGHostTransRecords("SFE", "R", logId, logs);
+            
+            Map<String,Integer> hishestStepOrder = getHighestStepOrder();
+            Boolean isHighest = false;
             for (GHostTrans record: gHostTrans) {
-                Long interfaceTransId = insertIntoWipMoveTransInterface(sessionOra, record, logId, logs);
+                isHighest = hishestStepOrder.get((String)record.getQaOrderNumber())==record.getStepOrder().intValue();
+                Long interfaceTransId = insertIntoWipMoveTransInterface(sessionOra, record, logId, logs, isHighest);
 
                 record.setTranstat(notNull(interfaceTransId) ? "C" : "E");
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);

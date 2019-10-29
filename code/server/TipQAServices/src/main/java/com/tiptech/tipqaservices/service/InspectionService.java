@@ -1,4 +1,4 @@
-// LINT_TAG 165CFD92EB5F84976F3DBA027EF1809427ABF0EDA8FB966EAFE94FEA3DC99044
+// LINT_TAG 9B5CB739052EE813A222732D0C0B59CAE6338106D803D3EE4BF16B0E6AA838FB
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -130,7 +130,10 @@ import com.tiptech.tipqadatamodel.dto.FaiDTO;
 import com.tiptech.tipqadatamodel.dto.GetDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCommonCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IPLotResultSubReportDTO;
+import com.tiptech.tipqadatamodel.dto.IpCriteriaSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
+import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
@@ -182,6 +185,7 @@ import com.tiptech.tipqaservices.dto.QIFStatisticalDataDTO;
 import com.tiptech.tipqaservices.dto.QIFTraceabilityDataDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RecordToolUsageRequestDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveIpMaintenanceRequestDTO;
@@ -193,8 +197,8 @@ import com.tiptech.tipqaservices.dto.UploadIpCriteriaResponseDTO;
 import com.tiptech.tipqaservices.enums.ValidationType;
 import com.tiptech.tipqaservices.service.utils.InspectionUtilService;
 import com.tiptech.tipqaservices.util.DebugUtility;
-import com.tiptech.tipqaservices.util.HtmlToRtfConverter;
 import com.tiptech.tipqaservices.util.ResultAndMessage;
+import java.io.File;
 import java.io.IOException;
 import java.io.StringReader;
 import java.math.RoundingMode;
@@ -207,8 +211,12 @@ import java.util.Locale;
 import static java.util.Objects.isNull;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.servlet.ServletContext;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.logging.log4j.Level;
 import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
@@ -324,8 +332,8 @@ public class InspectionService {
     @Autowired
     private AttachmentsService attachmentService;
     
-    @Autowired
-    private HtmlToRtfConverter htmlToRtfConverter;
+//    @Autowired
+//    private HtmlToRtfConverter htmlToRtfConverter;
     
     @Autowired
     private SpcService spcService;
@@ -350,6 +358,12 @@ public class InspectionService {
     
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
+    
+    @Autowired
+    private ServletContext context;
+    
+    @Autowired
+    private ReportService reportService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -384,7 +398,7 @@ public class InspectionService {
         IpSetup ipSetup = inspectionDAO.getIpSetup( userInfo.getBusinessUnit() );
         response.setIpSetup( ipSetup );
         
-        IPInspectRecord ipRec = inspectionDAO.getIPInspect( req.getIpRecordPk(), businessUnits );
+        IPInspectRecord ipRec = inspectionDAO.getIPInspect( req.getIpRecordPk(), userInfo.getRestrictCustomer(), businessUnits );
         if ( ipRec == null ) {
             logger.error( "Could not load IP Record data. ip_record_pk = " + req.getIpRecordPk() );
             response.setMessage( "Could not load IP Record data." );
@@ -1557,6 +1571,10 @@ public class InspectionService {
         if ( inputInspectionCriteriaDTO.getPreloadQtyType() != null ) {
             switch ( inputInspectionCriteriaDTO.getPreloadQtyType() ) {
                 case "1":
+                    // 37411 : setting serial num if only one
+                    if(serialsList != null && serialsList.size() == 1){
+                        serialnum = serialsList.get(0);
+                    }
                     ipNumResult = appendMeasurement( dto, serialnum, ipsn, 0, displayNum++ );
                     critList.add( mergeBackIpNumResult( dto, ipNumResult ) );
                     addNewIpNumCustomDataCalc(dto, ipNumResult);
@@ -1868,6 +1886,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMachineCapable(ipCriteria.getMachineCapable());
                     inspectionCriteriaDTO.setMachineDataDeviceId(ipCriteria.getMachineDataDeviceId());
                     inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCriteria.getMachineDataRetrievalMethod());
+                    inspectionCriteriaDTO.setReferenceLocation(ipCriteria.getReferenceLocation());
                 }
                 
             } else {  //Common Criteria. 
@@ -1903,6 +1922,7 @@ public class InspectionService {
                     inspectionCriteriaDTO.setMachineCapable(ipCommCrit.getMachineCapable());
                     inspectionCriteriaDTO.setMachineDataDeviceId(ipCommCrit.getMachineDataDeviceId());
                     inspectionCriteriaDTO.setMachineDataRetrievalMethod(ipCommCrit.getMachineDataRetrievalMethod());
+                    inspectionCriteriaDTO.setReferenceLocation(ipCommCrit.getReferenceLocation());
                 }
             }
             
@@ -3086,12 +3106,22 @@ public class InspectionService {
         String inspectLevel = this.getInspectionLevel(session, crit.getPlanCode(), currentLevel, req.getBusinessUnit(), crit.getInspectionLevel());
         BigDecimal sampleSize = this.getSampleSizeByCalulation(session, crit.getPlanCode(), currentLevel, inspectLevel, crit.getAql(), req.getBusinessUnit(), crit.getPercentQty(), crit.getMeasurementType(), ipRec.getLotQty());
         
+        List<IpResult> ipResultList = inspectionDAO.getIpResultList( ipRec.getBusinessUnit(), ipRec.getIpsn() );
+        
+        for(IpResult result : ipResultList) {
+            if(result.getCritCode().equals(crit.getCritCode()) && result.getCritSn() == crit.getCritSn() && result.getCritType().equals("I")) {
+                response.setMessage("DUPLICATE_COMMON_CRITERIA");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                return response;
+            }
+        }
+        
         IpResult ipResult = new IpResult();
         copyProperties( crit, ipResult );
         
         ipResult.setRevision( 1L );
         ipResult.setBlankInstMtsn( 0L );
-        ipResult.setCritSn( 0L );
+        ipResult.setCritSn( crit.getCritSn() );
         ipResult.setIpsn( ipRec.getIpsn() );
         ipResult.setBusinessUnit( ipRec.getBusinessUnit() );
         ipResult.setOriginatingBusinessUnit(crit.getBusinessUnit());
@@ -3115,6 +3145,8 @@ public class InspectionService {
         InspectionCriteriaDTO dto = new InspectionCriteriaDTO();
         copyProperties(crit, dto);
         dto.setCritSN(0L);
+        dto.setPk(ipResult.getIpResultPk());
+        dto.setInstructionsMTSN(crit.getInstMtsn());
         dto.setCritType( ipResult.getCritType() );
         
         dto.setSampleSize(sampleSize.longValue());
@@ -3489,7 +3521,7 @@ public class InspectionService {
         ipRec.setBusinessUnit( userInfo.getBusinessUnit() );
         List<String> businessUnits = businessUnitService.getBusinessUnitList( req.getIpRec().getBusinessUnit() );
         
-        List<IPInspectRecord> ipListData = inspectionDAO.getIPInspectList( businessUnits, ipRec.getWorkOrder(), ipRec.getOperationCode(), ipRec.getStepOrder(), ipRec.getStepOrderSub(), ipRec.getPartNumber() );
+        List<IPInspectRecord> ipListData = inspectionDAO.getIPInspectList( businessUnits, ipRec.getWorkOrder(), ipRec.getOperationCode(), ipRec.getStepOrder(), ipRec.getStepOrderSub(), ipRec.getPartNumber(), userInfo.getRestrictCustomer() );
         List<Long> ipsnList = new ArrayList<>();
         for ( IPInspectRecord ipListData1 : ipListData ) {
             ipsnList.add( ipListData1.getIpsn() );
@@ -4440,7 +4472,7 @@ public class InspectionService {
     }
     
     private long saveMemoText(String htmlStringMemo, String businessUnit, Long instMtsn) throws InvalidParameterException, IOException{
-        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlToRtfConverter.covertHTMLToRTF(htmlStringMemo);
+        String instTextInRtf = isNullorEmpty(htmlStringMemo)? "" : htmlStringMemo; //htmlToRtfConverter.covertHTMLToRTF(htmlStringMemo);
         long tempMtsn;
 
         if (instMtsn == null) {
@@ -5436,4 +5468,114 @@ public class InspectionService {
         }
     }
     
+    public ReportResponseDTO generateRiReport(Long ipsn, String businessUnit) throws Exception {
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ipInProcessInspectionReport" + File.separator + "IPInProcessInspectionReport.jasper";
+        IPInspectDetailRequestDTO request = new IPInspectDetailRequestDTO();
+        request.setIpsn(ipsn);
+        request.setBusinessunit(businessUnit);
+        request.setLockRecord(false);
+        response = this.fillRiReport(compiledReportFilePath, request);
+        return response;
+    }
+    
+    public ReportResponseDTO fillRiReport(String compiledReportFilePath, IPInspectDetailRequestDTO request) throws Exception { 
+        IPInspectionResponseDTO ipRecordDetail = getIPInspectDetail(request);
+//        BigDecimal ipsn = null;
+//        String receiverNu=null;
+        Map parameters = new HashMap();
+        List<IPInspectRecord> ipRecordDataSource = new ArrayList<>();
+        if(!isNull(ipRecordDetail)){
+            List <String> attachmentFileNames = new ArrayList<>();
+            String inspectorRemarks = "";
+            List <IpCriteriaSubReportDTO> ipCriteriaSubReportList = new ArrayList<>();
+            IPInspectRecord ipRecord = ipRecordDetail.getIpRec();
+            ipRecordDataSource.add(ipRecord);
+            AttachmentRequestDTO attachmentRequest = new AttachmentRequestDTO();
+            attachmentRequest.setAttachmentGrp(ipRecord.getAttachmentGrp());
+            attachmentRequest.setModuleType("IP");
+            attachmentRequest.setrStatus("A");
+            attachmentRequest.setBusinessUnit(ipRecord.getBusinessUnit());
+            List<AttachmentResponseDTO> attachments= attachmentsDAO.getAttachmentList(attachmentRequest);
+            for (AttachmentResponseDTO attachment : attachments) {
+                attachmentFileNames.add(attachment.getFilename());
+            }
+            if (!isNull(ipRecord.getLotResultMtsn())) {
+                MemoRequestDTO memoRequest = new MemoRequestDTO();
+                memoRequest.setModuleType("IP");
+                memoRequest.setMtsn(ipRecord.getLotResultMtsn());
+                memoRequest.setrStatus("A");
+                memoRequest.setBusinessUnit(ipRecord.getBusinessUnit());
+                MemoResponseDTO memoResponseDTO = memoService.getMemoText( memoRequest, ipRecord.getBusinessUnit(), false );
+                if (!isNull(memoResponseDTO) && !isNullorEmpty(memoResponseDTO.getText())) {
+                    inspectorRemarks = memoResponseDTO.getText();
+                }
+            }
+            for (InspectionCriteriaDTO ipCriteria : ipRecordDetail.getSpecificCriteriaDTOList()) {
+                IpCriteriaSubReportDTO ipCriteriaRecord = new IpCriteriaSubReportDTO();
+                BeanUtils.copyProperties( ipCriteriaRecord, ipCriteria );
+                attachmentRequest.setAttachmentGrp(ipCriteria.getAttachmentGrp());
+                attachmentRequest.setModuleType("IP");
+                attachmentRequest.setrStatus("A");
+                attachmentRequest.setBusinessUnit(ipRecord.getBusinessUnit());
+                attachments= attachmentsDAO.getAttachmentList(attachmentRequest);
+                List <String> attachmentFileNamesForCriteriaSubReport = new ArrayList<>();
+                for (AttachmentResponseDTO attachment : attachments) {
+                    attachmentFileNamesForCriteriaSubReport.add(attachment.getFilename());
+                }
+                ipCriteriaRecord.setAttachmentList(attachmentFileNamesForCriteriaSubReport);
+                List<IpNumResult> ipNumResultRecords = inspectionDAO.getIpNumResultByCrit(ipRecord.getIpsn(), 
+                        ipRecord.getBusinessUnit(), ipCriteria.getCritCode(), ipCriteria.getCritSN(), ipCriteria.getCritType());
+                List <IpMeasurementDetailSubReportDTO> measurementDetailDataSource = new ArrayList<>();
+                for (IpNumResult ipNumResult : ipNumResultRecords) {
+                    IpMeasurementDetailSubReportDTO measurementDetail = new IpMeasurementDetailSubReportDTO();
+                    measurementDetail.setCritCode(ipCriteria.getCritCode());
+                    measurementDetail.setMeasure(ipNumResult.getMeasure());
+                    measurementDetail.setPiece(ipNumResult.getPiece());
+                    measurementDetail.setSerialNum(ipNumResult.getSerialNum());
+                    measurementDetail.setMin(ipCriteria.getSpecMin());
+                    measurementDetail.setMax(ipCriteria.getSpecMax());
+                    measurementDetail.setTarget(ipCriteria.getTarget());    
+                    measurementDetailDataSource.add(measurementDetail);
+                }
+                ipCriteriaRecord.setIpMeasurementDetailRecords(measurementDetailDataSource);
+                ipCriteriaSubReportList.add(ipCriteriaRecord);
+            }
+            
+            List <IPLotResultSubReportDTO> ipLotResultRecords = new ArrayList<>();
+            IPLotResultSubReportDTO ipLotResultrecord = new IPLotResultSubReportDTO();
+            ipLotResultrecord.setLotQty(ipRecord.getLotQty());
+            ipLotResultrecord.setQtyAccepted(ipRecord.getQtyAccepted());
+            ipLotResultrecord.setQtyScrap(ipRecord.getQtyScrap());
+            ipLotResultrecord.setQtyMrb(ipRecord.getQtyMrb());
+            ipLotResultrecord.setDateCompleted(ipRecord.getDateCompleted());
+            ipLotResultrecord.setDateInsp(ipRecord.getDateInsp());
+            ipLotResultrecord.setInspBy(ipRecord.getInspBy());
+            ipLotResultrecord.setCountry(ipRecord.getCountry());
+            ipLotResultrecord.setAdditionalChanges(ipRecord.getAdditionalChanges());
+            ipLotResultrecord.setNcList(ipRecordDetail.getLinkedNcRecords());
+            ipLotResultRecords.add(ipLotResultrecord);
+            JRBeanCollectionDataSource ipCriteriaSubReportDataSource = new JRBeanCollectionDataSource(ipCriteriaSubReportList);
+            JRBeanCollectionDataSource ipLotResultSubReportDataSource = new JRBeanCollectionDataSource(ipLotResultRecords);
+            JRBeanCollectionDataSource ipTraceabilityDataSource = new JRBeanCollectionDataSource(ipRecordDetail.getSerialList());
+            parameters.put("ipInspectionCriteriaRecords", ipCriteriaSubReportDataSource);
+            parameters.put("remarks", inspectorRemarks);
+            parameters.put("attachmentList", attachmentFileNames);
+            parameters.put("ipLotResultData", ipLotResultSubReportDataSource);
+            parameters.put("ipTraceabilityRecords", ipTraceabilityDataSource);
+        }
+        
+        JRBeanCollectionDataSource ipReportDataSource = new JRBeanCollectionDataSource(ipRecordDataSource);
+        parameters.put("reportHeader", "In-Process Inspection");
+        
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(compiledReportFilePath, parameters, ipReportDataSource);
+        System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
+        ReportResponseDTO response = new ReportResponseDTO();
+        reportService.exportToPdf(jasperPrint, response, "Receiving Inspection.pdf");
+        
+        return response;
+   
+    }
 }

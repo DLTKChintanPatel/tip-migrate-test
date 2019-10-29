@@ -469,7 +469,7 @@ public class InterfaceController {
         try {
             if (request != null && request.validate()) {
                 if (interfaceToTipQaService.processAgent(request)) {
-                    response.setMessage("processed Agent successfully!");
+                    response.setMessage("The process has started. Please Click refresh button to see the updates.");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
                 else {

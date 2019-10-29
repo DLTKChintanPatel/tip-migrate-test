@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncToCaRelReportsubreport" pageWidth="555" pageHeight="802" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="89625a8c-54c8-45f3-a2e9-ac253547d0b6">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<field name="ncNumber" class="java.lang.String"/>
+	<field name="caData" class="java.util.ArrayList"/>
+	<detail>
+		<band height="94">
+			<textField isBlankWhenNull="true">
+				<reportElement positionType="Float" x="397" y="47" width="150" height="20" uuid="9cb59e31-5bdd-43cb-810d-60a17a639d75"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Summary"]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="261" y="31" width="47" height="36" uuid="f9b23940-a769-4a21-9c55-598018b2e18e"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date Created"]]></textFieldExpression>
+			</textField>
+			<rectangle>
+				<reportElement x="10" y="0" width="155" height="26" backcolor="#CCCCCC" uuid="95e7e318-6cbe-4995-a655-4374b5b26426"/>
+			</rectangle>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="169" y="31" width="86" height="36" uuid="facb83c1-40bc-4242-9edf-e86ac19dd4e2"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Quality Nonconforming"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="10" y="0" width="80" height="25" uuid="101d8641-dff5-4fb2-9eca-6974f2da6787"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11" isBold="true" isItalic="false"/>
+				</textElement>
+				<text><![CDATA[NC Number]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" x="10" y="47" width="80" height="20" uuid="972aa591-13c9-49d2-825b-58561ca935d6"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Number"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="90" y="0" width="75" height="25" uuid="b14ec342-0d15-4274-9625-01382e613b34"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="11"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{ncNumber}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" x="95" y="47" width="70" height="20" uuid="0a8de00c-7452-4ddb-b477-c4f43a5eb284"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Status"]]></textFieldExpression>
+			</textField>
+			<textField pattern="M/d/yy">
+				<reportElement positionType="Float" x="313" y="47" width="80" height="20" uuid="85f202ab-1984-46e3-9491-b43a5fb729ea"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font size="11" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Assigned To"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement x="10" y="70" width="537" height="20" uuid="cffea829-ec38-4a34-a058-c7b10fe5f9a0"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{caData})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncToCaRelReportsubreport2jrxml.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+	</detail>
+</jasperReport>

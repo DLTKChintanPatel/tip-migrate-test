@@ -1,0 +1,248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<!-- Generated Oct 13, 2019 7:59:59 AM by Hibernate Tools 4.3.1 -->
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit" optimistic-lock="version" table="G_WORK_ORDERS_AUDIT">
+        <comment>Work Order Master Table.</comment>
+        <id name="gWorkOrdersAuditPk" type="long">
+            <column name="G_WORK_ORDERS_AUDIT_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">G_WORK_ORDERS_AUDIT_SEQ</param>
+            </generator>
+        </id>
+        <property name="GWorkOrdersPk" type="long">
+            <column name="G_WORK_ORDERS_PK" precision="10" scale="0" not-null="true"/>
+        </property>
+        <property name="workOrder" type="string">
+            <column length="50" name="WORK_ORDER" not-null="true">
+                <comment>Work Order: The reference number of the work order.</comment>
+            </column>
+        </property>
+        <property name="partNumber" type="string">
+            <column length="50" name="PART_NUMBER"/>
+        </property>
+        <property name="subjobNum" type="string">
+            <column length="10" name="SUBJOB_NUM">
+                <comment>Subjob Number: A unique field provided for a specific customer's use. Data element is not used for any type of validation within TIPQA(TM)</comment>
+            </column>
+        </property>
+        <property name="adddate" type="timestamp">
+            <column length="7" name="ADDDATE">
+                <comment>Date Added to System: The date this field requirement was added to the system.</comment>
+            </column>
+        </property>
+        <property name="jobdate" type="timestamp">
+            <column length="7" name="JOBDATE">
+                <comment>Date Released: The date item to be released.</comment>
+            </column>
+        </property>
+        <property name="project" type="string">
+            <column length="50" name="PROJECT">
+                <comment>Project: Project that the product is ordered for (from host system).</comment>
+            </column>
+        </property>
+        <property name="orderQty" type="big_decimal">
+            <column name="ORDER_QTY">
+                <comment>Work Order Quantity: The number of items in the Work Order.</comment>
+            </column>
+        </property>
+        <property name="partRevision" type="string">
+            <column length="10" name="PART_REVISION">
+                <comment>Part Revision: Revision number for the part number.</comment>
+            </column>
+        </property>
+        <property name="planner" type="string">
+            <column length="12" name="PLANNER">
+                <comment>Planner: The ID of the person assigned to generate/oversee the planning for a part.</comment>
+            </column>
+        </property>
+        <property name="RStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true"/>
+        </property>
+        <property name="schCompleteDate" type="timestamp">
+            <column length="7" name="SCH_COMPLETE_DATE">
+                <comment>Date Completion Scheduled: The date scheduled for this field / item to be completed.</comment>
+            </column>
+        </property>
+        <property name="templateRouteCodeUsed" type="string">
+            <column length="32" name="TEMPLATE_ROUTE_CODE_USED"/>
+        </property>
+        <property name="templateRouteRevUsed" type="java.lang.Long">
+            <column name="TEMPLATE_ROUTE_REV_USED" precision="10" scale="0"/>
+        </property>
+        <property name="customerId" type="string">
+            <column length="30" name="CUSTOMER_ID">
+                <comment>Customer Code : Customer Code developed and used by the Software Vendor</comment>
+            </column>
+        </property>
+        <property name="woPriority" type="java.lang.Long">
+            <column name="WO_PRIORITY" precision="10" scale="0">
+                <comment>Work Order Priority: A user-defined priority to expedite the work order relative to others in the system.</comment>
+            </column>
+        </property>
+        <property name="woOffset" type="big_decimal">
+            <column name="WO_OFFSET" precision="10" scale="4">
+                <comment>Work Order Offset: The number of days the quantity of parts generally must be started prior to the scheduled completion date.</comment>
+            </column>
+        </property>
+        <property name="snPattern" type="string">
+            <column length="40" name="SN_PATTERN">
+                <comment>SN Pattern Format: The serialized pattern format position, alpha</comment>
+            </column>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true">
+                <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                    system.</comment>
+            </column>
+        </property>
+        <property name="partStdCost" type="big_decimal">
+            <column name="PART_STD_COST" precision="15" scale="4">
+                <comment>Part Standard Cost: The standard cost of the part. Generally derived from the host system if interfaced. Otherwise, can be assigned by the user at the
+                    Item Master level.</comment>
+            </column>
+        </property>
+        <property name="workOrderType" type="string">
+            <column length="10" name="WORK_ORDER_TYPE" not-null="true">
+                <comment>Defines what the type of Work Order. Possible values are: 'P' for Production Work Orders. 'S' for Service Work Orders.</comment>
+            </column>
+        </property>
+        <property name="configEffDate" type="timestamp">
+            <column length="7" name="CONFIG_EFF_DATE">
+                <comment>Date Configuration Effectve.</comment>
+            </column>
+        </property>
+        <property name="bomConfigId" type="string">
+            <column length="20" name="BOM_CONFIG_ID">
+                <comment>BOM Configuration ID; Might be used as WORK_ORDER.</comment>
+            </column>
+        </property>
+        <property name="productGroup" type="string">
+            <column length="10" name="PRODUCT_GROUP"/>
+        </property>
+        <property name="productSubgroup" type="string">
+            <column length="10" name="PRODUCT_SUBGROUP"/>
+        </property>
+        <property name="fracasIdentifier" type="string">
+            <column length="15" name="FRACAS_IDENTIFIER">
+                <comment>FRACAS (Failure Reporting, Analysis, and Corrective Action System) Identifier code. Used to assist in the classification of the document for FRACAS
+                    purposes.</comment>
+            </column>
+        </property>
+        <property name="actualCost" type="big_decimal">
+            <column name="ACTUAL_COST" precision="15" scale="4">
+                <comment>Actual costs incurred for the specific course.</comment>
+            </column>
+        </property>
+        <property name="workSupervisor" type="string">
+            <column length="8" name="WORK_SUPERVISOR">
+                <comment>TIPQA LoginID of person supervising work. Initial value on Work Order, but can be changed to differ from Work Order value on individual records in NC, CA,
+                    IP and CH.</comment>
+            </column>
+        </property>
+        <property name="mrpRouteRev" type="string">
+            <column length="6" name="MRP_ROUTE_REV"/>
+        </property>
+        <property name="woRoutingTemplate" type="string">
+            <column length="50" name="WO_ROUTING_TEMPLATE"/>
+        </property>
+        <property name="woRoutingTemplateRev" type="java.lang.Long">
+            <column name="WO_ROUTING_TEMPLATE_REV" precision="10" scale="0"/>
+        </property>
+        <property name="whoModifiedRouting" type="string">
+            <column length="8" name="WHO_MODIFIED_ROUTING"/>
+        </property>
+        <property name="dateModifiedRouting" type="timestamp">
+            <column length="7" name="DATE_MODIFIED_ROUTING"/>
+        </property>
+        <property name="routeRev" type="java.lang.Long">
+            <column name="ROUTE_REV" precision="10" scale="0">
+                <comment>Route Revision: Routing Revision for that part number.</comment>
+            </column>
+        </property>
+        <property name="routingFromHost" type="string">
+            <column length="1" name="ROUTING_FROM_HOST" not-null="true"/>
+        </property>
+        <property name="acctClassCode" type="string">
+            <column length="20" name="ACCT_CLASS_CODE"/>
+        </property>
+        <property name="totalIncurredCost" type="big_decimal">
+            <column name="TOTAL_INCURRED_COST" precision="15" scale="4"/>
+        </property>
+        <property name="repairNumber" type="string">
+            <column length="30" name="REPAIR_NUMBER"/>
+        </property>
+        <property name="hostMrpType" type="string">
+            <column length="12" name="HOST_MRP_TYPE">
+                <comment>Host MRP Type. This contains the name of the MRP system related for the current record.</comment>
+            </column>
+        </property>
+        <property name="hostOrganization" type="string">
+            <column length="10" name="HOST_ORGANIZATION"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+            <column length="7" name="HOST_LAST_IMPORT_DATE">
+                <comment>Host System Last Import Date: This denotes the last time the record has been imported from the host ERP system.</comment>
+            </column>
+        </property>
+        <property name="workOrderNoteMtsn" type="long">
+            <column name="WORK_ORDER_NOTE_MTSN" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="attachmentGrp" type="long">
+            <column name="ATTACHMENT_GRP" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="workOrderStatus" type="string">
+            <column length="3" name="WORK_ORDER_STATUS" not-null="true"/>
+        </property>
+        <property name="routeType" type="string">
+            <column length="1" name="ROUTE_TYPE" not-null="true"/>
+        </property>
+        <property name="routeReleased" type="string">
+            <column length="1" name="ROUTE_RELEASED" not-null="true"/>
+        </property>
+        <property name="templateRouteNumberUsed" type="long">
+            <column name="TEMPLATE_ROUTE_NUMBER_USED" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="contract" type="string">
+            <column length="130" name="CONTRACT"/>
+        </property>
+        <property name="factoryCode" type="string">
+            <column length="10" name="FACTORY_CODE"/>
+        </property>
+        <property name="templateRoutingSeqIdUsed" type="java.lang.Long">
+            <column name="TEMPLATE_ROUTING_SEQ_ID_USED" precision="10" scale="0"/>
+        </property>
+        <property name="warehouse" type="string">
+            <column length="8" name="WAREHOUSE"/>
+        </property>
+        <property name="alternate" type="string">
+            <column length="10" name="ALTERNATE"/>
+        </property>
+        <property name="planNumber" type="long">
+            <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true">
+            </column>
+        </property>
+        <property name="planRevision" type="long">
+            <column name="PLAN_REVISION" precision="10" scale="0" not-null="true">
+            </column>
+        </property>
+        <property name="planApprovalStatus" type="string">
+            <column length="8" name="PLAN_APPROVAL_STATUS"/>
+        </property>
+        <property name="completionSubinventory" type="string">
+            <column name="COMPLETION_SUBINVENTORY" length="10"/>
+        </property>
+         <property name="planningGroup" type="string">
+            <column name="PLANNING_GROUP" length="30"/>
+        </property>
+        <property name="projectId" type="java.lang.Long">
+            <column name="PROJECT_ID" precision="10" scale="0"/>
+        </property>
+        <property name="taskId" type="java.lang.Long">
+            <column name="TASK_ID" precision="10" scale="0"/>
+        </property>
+        <property name="planningApprovalType" type="string">
+            <column name="PLANNING_APPROVAL_TYPE" length="50"/>
+        </property>
+    </class>
+</hibernate-mapping>

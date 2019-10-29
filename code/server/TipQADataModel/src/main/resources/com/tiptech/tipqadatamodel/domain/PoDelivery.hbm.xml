@@ -5,12 +5,12 @@
   <class name="com.tiptech.tipqadatamodel.domain.PoDelivery" optimistic-lock="version" table="PO_DELIVERY">
     <comment>PO Delivery Table for PO Delivery Rating Calculations</comment>
     <composite-id>
-        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
-        <key-property name="poNumber" column="PO_NUMBER" type="string" length="20"/>
-        <key-property name="releaseNum" column="RELEASE_NUM" type="long" length="10" />
-        <key-property name="poLine" column="PO_LINE" type="long" length="10" />
-        <key-property name="shipmentNum" column="SHIPMENT_NUM" type="long" length="10"/>
-        <key-property name="siteCode" column="SITE_CODE" type="string" length="15"/>
+        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
+        <key-property name="poNumber" column="PO_NUMBER" type="string" length="20" />
+        <key-property name="releaseNum" column="RELEASE_NUM" type="long" />
+        <key-property name="poLine" column="PO_LINE" type="long" />
+        <key-property name="shipmentNum" column="SHIPMENT_NUM" type="long" />
+        <key-property name="siteCode" column="SITE_CODE" type="string" length="15" />
     </composite-id>
     <property name="daysEarly" type="big_decimal">
       <column name="DAYS_EARLY" precision="12"/>

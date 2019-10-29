@@ -9,6 +9,33 @@
  New Fields: CLAUSE_TEXT 
 */
 
-ALTER TABLE STG_CLAUSE_CODE ADD CLAUSE_TEXT CLOB;
-
-Insert Into SQL_UPDATE values ('o190731c', '7.10.10', SYSDATE, SYSDATE);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190731c';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'ALTER TABLE STG_CLAUSE_CODE ADD CLAUSE_TEXT CLOB';
+	
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

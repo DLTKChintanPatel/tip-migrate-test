@@ -1100,7 +1100,7 @@
       <column name="RI_GOOD_DAYS_1916" precision="10" scale="0"/>
     </property>
     <property name="promptToAssociateInventory" type="string">
-      <column length="1" name="PROMPT_TO_ASSOCIATE_INVENTORY" not-null="true">
+      <column length="2" name="PROMPT_TO_ASSOCIATE_INVENTORY">
         <comment>Prompt User To Associate Inventory Master Records with Receiving Inspection</comment>
       </column>
     </property>

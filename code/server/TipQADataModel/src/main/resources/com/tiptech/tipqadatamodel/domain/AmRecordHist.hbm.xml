@@ -47,7 +47,7 @@
       </column>
     </property>
     <property name="project" type="string">
-      <column length="30" name="PROJECT">
+      <column length="50" name="PROJECT">
         <comment>Project: Project that the product is ordered for (from host system).</comment>
       </column>
     </property>
@@ -233,10 +233,10 @@
       <column name="ESCSN" precision="10" scale="0"/>
     </property>
     <property name="summary" type="string">
-      <column name="SUMMARY"/>
+      <column length="255" name="SUMMARY"/>
     </property>
     <property name="scheduleComments" type="string">
-      <column name="SCHEDULE_COMMENTS"/>
+      <column length="255" name="SCHEDULE_COMMENTS"/>
     </property>
     <property name="auditApproved" type="string">
       <column length="1" name="AUDIT_APPROVED" not-null="true"/>

@@ -43,7 +43,7 @@ Contributor(s):
     <class name="com.tiptech.tipqadatamodel.domain.IpSampLevel" optimistic-lock="version" table="IP_SAMP_LEVEL">
         <composite-id>
             <key-property name="planCode" type="string">
-                <column length="20" name="PLAN_CODE" not-null="false">
+                <column length="20" name="PLAN_CODE">
                     <comment>Plan code one of %, F, AUTO, F14, 1916</comment>
                 </column>
             </key-property>
@@ -96,13 +96,13 @@ Contributor(s):
             <column name="USE_AS_SAMP" not-null="true" length="1" />
         </property>
         <property name="ncStartDate" type="timestamp">
-            <column length="7" name="NC_START_DATE" />
+            <column length="7" name="NC_START_DATE" not-null="true"/>
         </property>
         <property name="ipStartDate" type="timestamp">
-            <column length="7" name="IP_START_DATE" />
+            <column length="7" name="IP_START_DATE" not-null="true"/>
         </property>
         <property name="scrStartDate" type="timestamp">
-            <column length="7" name="SCR_START_DATE" />
+            <column length="7" name="SCR_START_DATE" not-null="true"/>
         </property>
     </class>
 </hibernate-mapping>

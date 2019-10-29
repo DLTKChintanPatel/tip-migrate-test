@@ -1,4 +1,4 @@
-// LINT_TAG 8B9F57A362E78B3320F1095843E7E36D7D9E9F364EC7CFDFC57E4E99F37C3651
+// LINT_TAG 3BBE7A14653D4BEC07F9E60ABB181C334350B06631697EB46028D055B979D763
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -639,6 +639,9 @@ public class LookupService {
     public FindFormCustomerListResponseDTO getCustomerList(FindFormCustomerRequestDTO req) {
         FindFormCustomerListResponseDTO response = new FindFormCustomerListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            req.setCustomer(userInfo.getRestrictCustomer());
+        }
         response.setCustomerList(customerDAO.getCustomerList(req, businessUnitList));
         return response;
     }
@@ -834,7 +837,7 @@ public class LookupService {
             String str = "G_REPAIR_ORDERS.QTY_IN_WIP = '" + req.getQtyInWip() + "'";
             criteria.add(str);
         }
-        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList(bu, criteria);
+        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList(bu, userInfo.getRestrictCustomer(), criteria);
 
         response.setRepairOrderList(repairOrderList);
 
@@ -844,7 +847,7 @@ public class LookupService {
     public FindFormNCResponseDTO getNonconformanceList(FindFormNCRequestDTO req) {
         FindFormNCResponseDTO response = new FindFormNCResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<Nonconform> ncList = nonconformanceDAO.lookUpNonconform(req, businessUnits);
+        List<Nonconform> ncList = nonconformanceDAO.lookUpNonconform(req, businessUnits, userInfo.getRestrictCustomer());
         response.setNonconformanceList(ncList);
         return response;
 
@@ -1107,6 +1110,9 @@ public class LookupService {
 
     public FindFormCorrectiveActionListResponseDTO getCorrectiveActionList(FindFormCorrectiveActionRequestDTO req) {
         FindFormCorrectiveActionListResponseDTO response = new FindFormCorrectiveActionListResponseDTO();
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            req.setCustomer(userInfo.getRestrictCustomer());
+        }
         List<Correct> correctiveActionList = correctiveActionDAO.getCorrectiveActionList(req);
         response.setCorrectiveActionList(correctiveActionList);
         return response;
@@ -1204,6 +1210,9 @@ public class LookupService {
         ComplaintFindFormResponseDTO response = new ComplaintFindFormResponseDTO();
         List<String> businessUnitList = new ArrayList<String>();
         businessUnitList.add(request.getBusinessUnit());
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
         List<String> chTypeList = chTypeDAO.getChTypeList(null, "A", businessUnitList).stream().map(ChType::getChType).collect(Collectors.toList());;
         response.setComplaintList(complaintHandlingDAO.getComplaintsForFindForm(chTypeList, request.getChnumber(), request.getChSummary(),
                 request.getCustomerNumber(), request.getChDateCreatFrom(), request.getChDateCreatTo(), request.getDateModifiedFrom(),
@@ -1245,6 +1254,9 @@ public class LookupService {
     public AuditFindFormResponseDTO getAuditListForFindForm(AuditFindFormRequestDTO request) {
         AuditFindFormResponseDTO response = new AuditFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
         response.setAuditList(auditDAO.getAuditListForFindForm(request, businessUnitList));
         return response;
     }

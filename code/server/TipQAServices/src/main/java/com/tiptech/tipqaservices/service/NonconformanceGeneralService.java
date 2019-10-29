@@ -1,4 +1,4 @@
-// LINT_TAG 3A4175BAE39CD9C67A0CCA8049A71E3705F320077639C1D530F35CC3251B992E
+// LINT_TAG 7C8FEB140A283401F4616780157C522A7618AA9B5F95D2073D313B98D2AACE6E
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -65,6 +65,7 @@ import com.tiptech.tipqadatamodel.dto.ProjectProgramRelDTO;
 import com.tiptech.tipqadatamodel.dto.SaveNcTaskPlanTemplateUpperDTO;
 import com.tiptech.tipqadatamodel.dto.TaskPlanTemplateLowerDTO;
 import com.tiptech.tipqadatamodel.dto.TemplateNameListResponseDTO;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MESSAGE_TYPE;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqaservices.dto.ContractListRequestDTO;
@@ -117,6 +118,7 @@ import com.tiptech.tipqaservices.dto.ProjectProgramRelSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveDayOfWeekRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveEscalationDataRequestDTO;
 import com.tiptech.tipqaservices.dto.TemplateNameListRequestDTO;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -153,6 +155,9 @@ public class NonconformanceGeneralService extends BaseDAO {
 
     @Autowired
     private NonconformanceGeneralDAO nonconformanceGeneralDAO;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     public ContractListResponseDTO getContractList(ContractListRequestDTO request) {
         ContractListResponseDTO response = new ContractListResponseDTO();
@@ -398,7 +403,7 @@ public class NonconformanceGeneralService extends BaseDAO {
         return response;
     }
 
-    public TemplateNameListResponseDTO saveTaskPlanUpperData(SaveNcTaskPlanTemplateUpperDTO request) {
+    public TemplateNameListResponseDTO saveTaskPlanUpperData(SaveNcTaskPlanTemplateUpperDTO request) throws SQLException {
         TemplateNameListResponseDTO response = new TemplateNameListResponseDTO();
         ZNextId ncTaskPlanTemplateUpperNext = null;
         NcTaskPlanTemplateUpper obj = new NcTaskPlanTemplateUpper();
@@ -419,7 +424,7 @@ public class NonconformanceGeneralService extends BaseDAO {
             ncTaskPlanTemplateUpperNext = getNext("NC_TASK_PLAN_TEMPLATE_UPPER", obj.getBusinessUnit(), "TEMPLATE_ULSN");
             obj.setTemplateUlsn(ncTaskPlanTemplateUpperNext.getNextId());
         }
-
+        obj.setDateModified(dateUtils.getCurrentDBDate());
         nonconformanceGeneralDAO.saveTaskPlanUpperData(obj);
         TemplateNameListRequestDTO res = new TemplateNameListRequestDTO();
         res.setTemplateName(request.getLastQueriedTemplateName());

@@ -1,4 +1,4 @@
-// LINT_TAG 943D1E0E7BE4825D39D47005359866C7BD64D23C059853002FE39A05C669041A
+// LINT_TAG 3B6967A3A70300E74436778A08B209B4514ED8BA0C4ADE97DE44F22ECE2AFD9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,6 +31,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1287,7 +1288,7 @@ public class GtMasterDAO extends BaseDAO {
     }
     
     public List<GtTransactionInFromCustomerDTO> getTransactionInFromCustomerList(List<String> toolNumList, 
-            String businessUnit, List<String> businessUnitList, String gtype, String stockRoom){
+            String businessUnit, List<String> businessUnitList, String gtype, String stockRoom, String customer){
         List<GtTransactionInFromCustomerDTO> response = new ArrayList<>();
         List<String> allToolNumList = new ArrayList<>();
         List<String> parentToolNumList = new ArrayList<>();
@@ -1351,7 +1352,10 @@ public class GtMasterDAO extends BaseDAO {
           } else {
             sql.append(" AND GT_MASTER.TEST_STATION_NUM IN :parentToolNumList ");
             sql.append(" AND GT_MASTER.TOOL_NUM NOT IN :allToolNumList ");
-          } 
+          }
+          if (!isNull(customer) && !customer.isEmpty()) {
+              sql.append(" AND GT_CUST_TRANS.CUSTOMER_NUMBER = :customer");
+          }
           Session session = sessionFactory.getCurrentSession();
           NativeQuery query = session.createNativeQuery(sql.toString());
           query.setParameter("gtype", gtype);
@@ -1363,6 +1367,9 @@ public class GtMasterDAO extends BaseDAO {
           } else {
               query.setParameterList("parentToolNumList", parentToolNumList);
               query.setParameterList("allToolNumList", allToolNumList);
+          }
+          if (!isNull(customer) && !customer.isEmpty()) {
+              query.setParameter("customer", customer);
           }
           firstLoop = false;
           List<Object[]> queryList = query.list();

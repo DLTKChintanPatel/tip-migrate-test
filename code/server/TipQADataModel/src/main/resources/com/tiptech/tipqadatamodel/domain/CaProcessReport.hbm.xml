@@ -174,27 +174,27 @@
       <column length="1" name="SHOW_BLANK_WCL" not-null="true"/>
     </property>
     <property name="caHeaderFrom" type="string">
-      <column name="CA_HEADER_FROM">
+      <column length="255" name="CA_HEADER_FROM">
         <comment>Corrective Action Header From E-mail Address. Indicates the From address for the Process Report E-mail.</comment>
       </column>
     </property>
     <property name="caHeaderSubject" type="string">
-      <column name="CA_HEADER_SUBJECT">
+      <column length="255" name="CA_HEADER_SUBJECT">
         <comment>Corrective Action Header Subject. Indicates the Header Subject for the Process Report E-mail.</comment>
       </column>
     </property>
     <property name="caHeaderCc" type="string">
-      <column name="CA_HEADER_CC">
+      <column length="255" name="CA_HEADER_CC">
         <comment>Corrective Action Header Carbon Copy E-mail Address. Indicates the CC address for the Process Report E-mail.</comment>
       </column>
     </property>
     <property name="caHeaderMessage" type="string">
-      <column name="CA_HEADER_MESSAGE">
+      <column length="255" name="CA_HEADER_MESSAGE">
         <comment>Corrective Action Header Message. Indicates the Header Message for the Process Report E-mail.</comment>
       </column>
     </property>
     <property name="caFooterMessage" type="string">
-      <column name="CA_FOOTER_MESSAGE">
+      <column length="255" name="CA_FOOTER_MESSAGE">
         <comment>Corrective Action Footer Message. Indicates the Footer Message for the Process Report E-mail.</comment>
       </column>
     </property>
@@ -209,7 +209,7 @@
       </column>
     </property>
     <property name="caHeaderReplyTo" type="string">
-      <column name="CA_HEADER_REPLY_TO">
+      <column length="255" name="CA_HEADER_REPLY_TO">
         <comment>Corrective Action Header Reply To Copy E-mail Address. Indicates the Reply To address for the Process Report E-mail.</comment>
       </column>
     </property>

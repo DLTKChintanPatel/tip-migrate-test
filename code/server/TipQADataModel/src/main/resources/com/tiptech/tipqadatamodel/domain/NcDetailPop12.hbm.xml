@@ -72,7 +72,7 @@
       </column>
     </property>
     <property name="comments" type="string">
-      <column name="COMMENTS">
+      <column length="255" name="COMMENTS">
         <comment>Custom Popup Field</comment>
       </column>
     </property>

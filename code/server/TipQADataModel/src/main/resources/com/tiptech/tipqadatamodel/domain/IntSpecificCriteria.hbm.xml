@@ -119,7 +119,7 @@
       </column>
     </property>
     <property name="inspectionLevel" type="string">
-      <column length="8" name="INSPECTION_LEVEL">
+      <column length="20" name="INSPECTION_LEVEL">
         <comment>Inspection Level: The level of Inspection associated with Mil Std 105E or ANSI Spec for sampling inspection characteristics. This parameter establishes a
                 default Inspection Level that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the
                 criteria screen. This functionality is simply a time saving technique.</comment>
@@ -195,7 +195,7 @@
       </column>
     </property>
     <property name="planCode" type="string">
-      <column length="4" name="PLAN_CODE">
+      <column length="20" name="PLAN_CODE">
         <comment>Sample Method: A user-defined field that indicates within an inspection criteria the selected sample method. This parameter establishes a default Sample
                 Method that will fill in automatically when generating a new Common or Specific criteria. If desired, the user can change the sample setup on the criteria screen.
                 This functionality is simply a time saving technique.</comment>

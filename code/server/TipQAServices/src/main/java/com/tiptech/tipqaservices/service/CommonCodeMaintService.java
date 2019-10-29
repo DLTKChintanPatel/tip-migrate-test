@@ -1,4 +1,4 @@
-// LINT_TAG 8547770927F538AC6C1EEDF4BF62BE6ACA04B4BF732F4E07F1C4E94EF5F350A8
+// LINT_TAG B492377D478DEE56BB12476C7FA7B1B1101535CAFA9477FAE17B037785E4B61F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,15 +36,12 @@ import com.tiptech.tipqadatamodel.dao.GDllCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GDllFormsDAO;
 import com.tiptech.tipqadatamodel.dao.GFindingCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GInspSkillLevelDAO;
-import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GLocationCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GManufacturerDAO;
-//import com.tiptech.tipqadatamodel.dao.GProjectProgramRelDAO;
+import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
+import com.tiptech.tipqadatamodel.dao.GPartGroupDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanApprTypeApprGrpDAO;
 import com.tiptech.tipqadatamodel.dao.GPlanningApprovalTypeDAO;
-import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
-import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
-import com.tiptech.tipqadatamodel.dao.GOperationStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GProcessCodesDAO;
 import com.tiptech.tipqadatamodel.dao.GRepairOrdersDAO;
 import com.tiptech.tipqadatamodel.dao.GSampleLettersDAO;
@@ -52,13 +49,14 @@ import com.tiptech.tipqadatamodel.dao.GSampleLevelsDAO;
 import com.tiptech.tipqadatamodel.dao.GSamplePlanDAO;
 import com.tiptech.tipqadatamodel.dao.GStandardTextDAO;
 import com.tiptech.tipqadatamodel.dao.GTransactLogDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalCriteriaSpecificCalibrationDAO;
+import com.tiptech.tipqadatamodel.dao.GtCalCriteriahstDAO;
 import com.tiptech.tipqadatamodel.dao.GtCalRecordDAO;
 import com.tiptech.tipqadatamodel.dao.GtCategoryDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommCritHistDAO;
 import com.tiptech.tipqadatamodel.dao.GtCommToCritDAO;
-//import com.tiptech.tipqadatamodel.dao.GtCommToCritandComcodeDAO;
 import com.tiptech.tipqadatamodel.dao.GtCustTransDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyClassDAO;
 import com.tiptech.tipqadatamodel.dao.GtFedSupplyCodeDAO;
@@ -74,6 +72,7 @@ import com.tiptech.tipqadatamodel.dao.GtProcessDAO;
 import com.tiptech.tipqadatamodel.dao.GtProgramToLoginDAO;
 import com.tiptech.tipqadatamodel.dao.GtRepairCdDAO;
 import com.tiptech.tipqadatamodel.dao.GtRepairDAO;
+import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 import com.tiptech.tipqadatamodel.dao.GtStatusDAO;
 import com.tiptech.tipqadatamodel.dao.GtStdUsedDAO;
 import com.tiptech.tipqadatamodel.dao.GtStockRoomDAO;
@@ -93,6 +92,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SfeWorkOrderPriorityDAO;
 import com.tiptech.tipqadatamodel.dao.StandardClosureDAO;
 import com.tiptech.tipqadatamodel.dao.StandardDispDAO;
 import com.tiptech.tipqadatamodel.dao.SubscriptionDAO;
@@ -108,11 +108,6 @@ import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
-import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.AcPersonnelTitle;
 import com.tiptech.tipqadatamodel.domain.ChCostWorkType;
 import com.tiptech.tipqadatamodel.domain.ChCustomerType;
@@ -120,6 +115,12 @@ import com.tiptech.tipqadatamodel.domain.ChEnvironment;
 import com.tiptech.tipqadatamodel.domain.ChEventLocation;
 import com.tiptech.tipqadatamodel.domain.ChManufacturerSite;
 import com.tiptech.tipqadatamodel.domain.ChSource;
+import com.tiptech.tipqadatamodel.domain.SfeWorkOrderPriority;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
+import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
 import com.tiptech.tipqadatamodel.domain.GActionCodes;
 import com.tiptech.tipqadatamodel.domain.GAqlSample;
 import com.tiptech.tipqadatamodel.domain.GAqlSampleExt;
@@ -147,14 +148,14 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFindingCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.domain.GPartGroup;
-import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
 import com.tiptech.tipqadatamodel.domain.GManufacturerExt;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GPartCriticality;
+import com.tiptech.tipqadatamodel.domain.GPartGroup;
+import com.tiptech.tipqadatamodel.domain.GPartGroupToClauseRel;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
@@ -267,23 +268,16 @@ import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.DeleteGPlanApprTypeApprGrpRequestDTO;
-import com.tiptech.tipqadatamodel.dto.DeleteOrReactivatePlannApprTypeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectLocationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteGPlanApprTypeApprGrpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.DeleteOrReactivatePlannApprTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DesignAuthorityUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DispositionCodeUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanApprTypeApprGrpRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FactoryCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormManufacturerRequestDTO;
@@ -292,6 +286,10 @@ import com.tiptech.tipqadatamodel.dto.FindingCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindingCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GAqlSampleDTO;
 import com.tiptech.tipqadatamodel.dto.GDllCodeTypesDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLettersDTO;
 import com.tiptech.tipqadatamodel.dto.GSampleLevelsDTO;
 import com.tiptech.tipqadatamodel.dto.GSamplePlansDTO;
@@ -355,15 +353,6 @@ import com.tiptech.tipqadatamodel.dto.InspectionLevelListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
@@ -376,6 +365,15 @@ import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PopupSetupDataSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PopupSetupResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
@@ -403,8 +401,15 @@ import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanApprTypeApprGrpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -564,8 +569,6 @@ import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
-import java.sql.SQLException;
-import java.util.List;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
@@ -581,10 +584,12 @@ import java.nio.file.Files;
 import java.nio.file.Paths;
 import static java.nio.file.StandardCopyOption.REPLACE_EXISTING;
 import java.security.InvalidParameterException;
+import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
@@ -599,7 +604,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.bind.annotation.RequestBody;
-import com.tiptech.tipqadatamodel.dao.GtResultToolUsageDAO;
 
 /**
  *
@@ -929,6 +933,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+    
+    @Autowired
+    private SfeWorkOrderPriorityDAO sfeWorkOrderPriorityDAO;
     
     @Transactional
     public GtPwadminResponseDTO getGtPwadmin(GtPwadminRequestDTO req) throws Exception {
@@ -1627,9 +1634,9 @@ public class CommonCodeMaintService {
             }
         } else {
             GDepartments departmentRecord = departmentDAO.saveOrUpdateDepartmentRecord(request.getDepartmentRecord(), request.isIsNew());
-            if(request.isIsNew()) {
-                departmentRecord.setGdepartmentsPk(departmentRecord.getGdepartmentsPk() + 1);
-            }
+//            if(request.isIsNew()) {
+//                departmentRecord.setGdepartmentsPk(departmentRecord.getGdepartmentsPk() );
+//            }
             response.setDepartmentRecord(departmentRecord);
         }
         return response;
@@ -1663,7 +1670,7 @@ public class CommonCodeMaintService {
         } else {
             GSubscriptionIdent subscriptionIdentifierRecord = subscriptionDAO.saveOrUpdateSubscriptionIdentRecord(request.getSubscriptionIdentifierRecord(), request.isIsNew());
             if(request.isIsNew()) {
-                subscriptionIdentifierRecord.setGSubscriptionIdentPk(subscriptionIdentifierRecord.getGSubscriptionIdentPk() + 1);
+                subscriptionIdentifierRecord.setGSubscriptionIdentPk(subscriptionIdentifierRecord.getGSubscriptionIdentPk());
             }
             response.setSubscriptionIdentifierRecord(subscriptionIdentifierRecord);
         }
@@ -2927,7 +2934,7 @@ public class CommonCodeMaintService {
         GtCalCriteriaSpecificCalibrationResponseDTO response = new GtCalCriteriaSpecificCalibrationResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         GtCalCriteria gtCalCriteria = null;
-        if(req.getCritCode().equals("DFLT")){
+        if("DFLT".equals(req.getCritCode())){
             businessUnits.clear();
             businessUnits.add(req.getBusinessUnit());
         }
@@ -3077,9 +3084,10 @@ public class CommonCodeMaintService {
         for(GtCommToCrit toCrit : gtCommToCrit) {
 
             GtCommToCritResponseDTO gtCommToCritResponseDTO = new GtCommToCritResponseDTO();
-
+            GtCommCrit comCrit = gtCommCritDAO.getCommonCalibration(toCrit.getCritCode(), businessUnits);
             gtCommToCritResponseDTO.setCritCode(toCrit.getCritCode());
             gtCommToCritResponseDTO.setCritCodeOrder(toCrit.getCritCodeOrder());
+            gtCommToCritResponseDTO.setCritCodeDesc(comCrit.getCritDesc());
             gtCommToCritResponseDTO.setCommRefNum(toCrit.getCommRefNum());
             gtCommToCritResponseDTO.setBusinessUnit(toCrit.getBusinessUnit());
 
@@ -3110,6 +3118,7 @@ public class CommonCodeMaintService {
                     response.setMessage("ENTER_A_VALID_CRITERIA_CODE");
                     return response;
                 }
+                gtCommToCritRequest.setCritCodeDesc(comCrit.getCritDesc());
                 if(gtCommToCritRequest.isIsNew()) {
                     gtCommToCrit = new GtCommToCrit(0, commRefNum, gtCommToCritRequest.getCritCode(), gtCommToCritRequest.getCritCodeOrder(), gtCommToCritRequest.getBusinessUnit());
                     gtCommToCritDAO.saveOrUpdateCommonRelation(gtCommToCrit, gtCommToCritRequest.isIsNew());
@@ -5500,8 +5509,10 @@ public class CommonCodeMaintService {
         return response;
     }
 
-    public BaseDTO saveUpdateGPlanApprTypeApprGrp(SaveUpdateGPlanApprTypeApprGrpRequestDTO request) throws SQLException{
-        BaseDTO response = new BaseDTO();
+    public SaveUpdateGPlanningApprovalTypeRequestDTO saveUpdateGPlanApprTypeApprGrp(
+            SaveUpdateGPlanApprTypeApprGrpRequestDTO request) throws SQLException{
+        SaveUpdateGPlanningApprovalTypeRequestDTO response = 
+                new SaveUpdateGPlanningApprovalTypeRequestDTO();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         List<GPlanApprTypeApprGrp> gPlanApprTypeApprGrpList = request.getPlanApprTypeApprGrpList();
         if(gPlanApprTypeApprGrpList != null && gPlanApprTypeApprGrpList.size() > 0) {
@@ -5528,6 +5539,17 @@ public class CommonCodeMaintService {
                     gPlanApprTypeApprGrp.setDateModified(currentDate);
                     saveObjectList.add(gPlanApprTypeApprGrp);
                 }
+                //Also update the Approval type
+                GPlanApprTypeApprGrp item = gPlanApprTypeApprGrpList.get(0);
+                GPlanningApprovalType gPlanningApprovalType = 
+                        planningApprovalTypeDAO.getGPlanningApprovalType(
+                                item.getPlanningApprovalType(), 
+                                request.getBusinessUnit());
+                
+                 gPlanningApprovalType.setWhoModified(loginId);
+                 gPlanningApprovalType.setDateModified(currentDate);
+                planningApprovalTypeDAO.saveOrUpdate(gPlanningApprovalType);
+                response.setApprovalType(gPlanningApprovalType);
                 approvalGroupDAO.saveOrUpdateObjects(saveObjectList);
             }
         }
@@ -5646,6 +5668,33 @@ public class CommonCodeMaintService {
         CapabilityCodesListResponseDTO response = new CapabilityCodesListResponseDTO();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         response.setCapabilityCodes(processCapabilityDAO.getCapabilityCodesList(businessUnits, req.getrStatus(), req.getStatusCode(), req.getStatusDesc()));
+        return response;
+    }
+    
+    public SfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(SfeWorkOrderPriorityListRequestDTO request) {
+        SfeWorkOrderPriorityListResponseDTO response = new SfeWorkOrderPriorityListResponseDTO();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        response.setSfeWorkOrderPriorityList(sfeWorkOrderPriorityDAO.getSfeWorkOrderPriorityList(request.getPriority(), request.getRStatus(), businessUnitList));
+        return response;
+    }
+    
+    public SfeWorkOrderPriorityUpdateResponseDTO saveOrUpdateSfeWorkOrderPriority(SfeWorkOrderPriorityUpdateRequestDTO request) throws SQLException {
+        SfeWorkOrderPriorityUpdateResponseDTO response = new SfeWorkOrderPriorityUpdateResponseDTO();
+        SfeWorkOrderPriority record = sfeWorkOrderPriorityDAO.getSfeWorkOrderPriority(request.getSfeWorkOrderPriority().getPriority());
+        if (record != null && request.getSfeWorkOrderPriority().getSfeWorkOrderPriorityPk() == 0) {
+            if (record.getRStatus().equals("I")) {
+                response.setMessage("DUPLICATE_INACTIVE_WORK_ORDER_PRIORITY");
+            } else {
+                response.setMessage("DUPLICATE_WORK_ORDER_PRIORITY");
+            }
+        } else {
+            SfeWorkOrderPriority recordToSave = request.getSfeWorkOrderPriority();
+            if (recordToSave != null) {
+                if (sfeWorkOrderPriorityDAO.saveOrUpdateSfeWorkOrderPriority(recordToSave, recordToSave.getSfeWorkOrderPriorityPk() == 0)) {
+                    response.setSfeWorkOrderPriority(recordToSave);
+                }
+            }
+        }
         return response;
     }
 }

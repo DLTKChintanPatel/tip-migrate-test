@@ -1,4 +1,4 @@
-// LINT_TAG 272E364BB4E604739F5091DAAA7EBCAE51347A4D83E322DD01F429218F2CCAEE
+// LINT_TAG B2E002CD96622D215F3DB336197E40BCC75195A31B4FA8DC1F271C71957AABCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -740,17 +740,18 @@ public class CustomDataCaptureService {
             boolean success = customElementDao.createOrUpdateCustomRecord(customRecord);
             //Copy custom_records to elements relations
             if(success){
-                List<Long> allElementsPk = oldElements.stream().map(CustomElementDTO::getGUiElementsPk).collect(Collectors.toList());
+                // Since GUiRecordsToElements Element PK is actually Element ID; for reference see: getElementsByCustomRecord funciton in this class
+                List<Long> allElementsPk = oldElements.stream().map(CustomElementDTO::getElementId).collect(Collectors.toList());
                 Map<Long, GUiRecordsToElements> elementsMap = new HashMap<>();
                 for(CustomElementDTO elementDto : oldElements){
                     GUiRecordsToElements elementProp = new GUiRecordsToElements();
                     elementProp.setIsRequired(elementDto.getIsRequired());
                     elementProp.setScreenName(elementDto.getScreenName());
-                    elementsMap.put(elementDto.getGUiElementsPk(), elementProp);
+                    elementsMap.put(elementDto.getElementId(), elementProp);
                 }
                 GUiRecordsToElements operationToCustomRecordRelation = null;
                 for(long elmentPk: allElementsPk) {
-                    long maxRev = customElementDao.getUiElementByPk(elmentPk).getRevision();
+                    long maxRev = customElementDao.getUiElementByElementId(elmentPk).getRevision();
                     operationToCustomRecordRelation = new GUiRecordsToElements(customRecord.getGUiCustomRecordsPk(), elmentPk, elementsMap.get(elmentPk).getIsRequired(), elementsMap.get(elmentPk).getScreenName(), maxRev);
                     customElementDao.updateRecordsToElementsRelation(operationToCustomRecordRelation);
                 }
@@ -1312,18 +1313,6 @@ public class CustomDataCaptureService {
             SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn, elementData.getSerialNum(), businessUnit);
             SnCustomData snCustomData = new SnCustomData();
             if(snCustomDataOld != null) {
-                if((StringHelper.isNullorEmpty(snCustomDataOld.getTextValue())? StringHelper.isNullorEmpty(elementData.getTextValue()) : snCustomDataOld.getTextValue().equals(elementData.getTextValue()))
-                && ((snCustomDataOld.getNumberValue() == null) ? (elementData.getNumberValue() == null) : (snCustomDataOld.getNumberValue().compareTo(elementData.getNumberValue()) == 0))
-                && ((snCustomDataOld.getTextMtsn()== 0) ? (elementData.getTextMtsn() == 0) : snCustomDataOld.getTextMtsn() == elementData.getTextMtsn())
-                && ((snCustomDataOld.getAttachmentGrp()== 0) ? (elementData.getAttachmentGrp() == 0) : snCustomDataOld.getAttachmentGrp() == elementData.getAttachmentGrp())
-                && ((snCustomDataOld.getStartTime() == null) ? (elementData.getStartTime() == null) : (elementData.getStartTime() != null) && (snCustomDataOld.getStartTime().compareTo(elementData.getStartTime()) == 0))
-                && ((snCustomDataOld.getEndTime()== null) ? (elementData.getEndTime() == null) : (elementData.getEndTime() != null) && (snCustomDataOld.getEndTime().compareTo(elementData.getEndTime()) == 0))
-                && ((snCustomDataOld.getElapsedTime()== null) ? (elementData.getElapsedTime() == null) : (snCustomDataOld.getElapsedTime().compareTo(elementData.getElapsedTime()) == 0))
-                && (!elementData.isIsMemoTextChanged())        
-                && ((snCustomDataOld.getDateValue() == null) ? (elementData.getDateValue() == null) : (snCustomDataOld.getDateValue().compareTo(elementData.getDateValue()) == 0))){
-                    //skip the iteration without saving data if data is not being modified
-                    continue;
-                }
                 BeanUtils.copyProperties(snCustomDataOld, snCustomData);
                 snCustomData.setSnCustomDataPk(0);
                 snCustomData.setRevision(snCustomData.getRevision() + 1);
@@ -2116,6 +2105,50 @@ public class CustomDataCaptureService {
             String attributes = mapper.writeValueAsString(rows);
             customElementDao.saveOrUpdateGUiElement(element, attributes);
         }
+    }
+    
+    public void copyOperationTimeLapseEventData(List<GOperation> oldOperationList, List<GOperation> newOperationList) throws SQLException {
+        List<OperationTimeLapseData> timeLapseDataToSave = new ArrayList<>();
+        for(int i=0 ;i<oldOperationList.size();i++) { 
+            GOperation oldOperationRecord = oldOperationList.get(i);
+            GOperation newOperationRecord = newOperationList.get(i);
+            if(oldOperationRecord != null && newOperationRecord != null) {
+                CustomElementGetRequestDTO customElementRequest = new CustomElementGetRequestDTO();
+                customElementRequest.setModuleFk(oldOperationRecord.getGOperationPk());
+                customElementRequest.setModuleRev(oldOperationRecord.getRevision());
+                customElementRequest.setModuleName("SN");
+                CustomElementGetResponseDTO customElementsForOldOperation = getElementsByCustomRecord(customElementRequest);
+                List<CustomElementDTO> timeLapseElements = customElementsForOldOperation.getElements()
+                        .stream().filter(e -> "timeLapseEvent".equals(e.getElementType()))
+                        .collect(Collectors.toList());
+                if(timeLapseElements.size() > 0) {
+                    for(CustomElementDTO element : timeLapseElements) {
+                        List<OperationTimeLapseData> timeLapseData = customElementDao.getOperationTimeLapseList(oldOperationRecord.getGOperationPk(), 
+                                element.getGUiElementsPk(), oldOperationRecord.getRevision());
+                        for (int j = 0; j < timeLapseData.size(); j++) {
+                            OperationTimeLapseData item = timeLapseData.get(j);
+                            item.setOperationTimeLapseDataPk(0);
+                            item.setgOperationPk(newOperationRecord.getGOperationPk());
+                            if(j == 0) { // DateTime Row
+                                for(int k=0; k<oldOperationList.size(); k++) {
+                                    if(oldOperationList.get(k).getGOperationPk() == item.getOperationCodeCollectionPk()){
+                                        item.setOperationCodeCollectionPk(newOperationList.get(k).getGOperationPk());
+                                        break;
+                                    }
+                                }
+                            }
+                            else {
+                                item.setOperationCodeCollectionPk(newOperationRecord.getGOperationPk());
+                            }
+                        }
+                        
+                        timeLapseDataToSave.addAll(timeLapseData);
+                    }
+                }
+            }
+        }
+        
+        customElementDao.saveOrUpdateObjects(timeLapseDataToSave);
     }
     
 }

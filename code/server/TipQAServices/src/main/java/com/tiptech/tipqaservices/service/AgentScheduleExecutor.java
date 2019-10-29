@@ -1,4 +1,4 @@
-// LINT_TAG 4C7E82BF0A784980189DC52679F500A4FBA7422563411A983031A3D2DF57AF6B
+// LINT_TAG 8030996F8BB3505C5319072F6F2C2917C83E072BF69B9B22A4CDAC590054C25A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -156,15 +156,8 @@ public class AgentScheduleExecutor implements Runnable {
                     }
                 }
 
-                if (scheduleInfo.getLapse() <= 0L) { 
-                   Date nextStartTime = null;
-                   nextStartTime = AgentUtil.calculateNextRunTime(null, scheduleType, scheduleInterval);
-                   interfaceDAO.updateAgentStatusForAgent(agent.getAgentStatusPk(), agent.getAgentStatus(), nextStartTime);
-                   scheduleInfo = AgentUtil.calculateSchedule(
-                        agent.getNextStartTime().getTime(),
-                        scheduleType,
-                        scheduleInterval
-                    );
+                if (scheduleInfo.getLapse() <= 0L) {
+                    scheduleInfo.setLapse(5L);
                 }
                 threadMap.putIfAbsent(k,
                         scheduler.scheduleWithFixedDelay(
@@ -174,7 +167,7 @@ public class AgentScheduleExecutor implements Runnable {
                                 scheduleInfo.getUnit()));
             
                 } catch (Exception e) {
-                    logger.error(String.format("%s: %s", AgentScheduleExecutor.class.getName(), e));
+                    logger.error("Exception Occured in AgentScheduleExecutor", e);
                 } 
         }
 

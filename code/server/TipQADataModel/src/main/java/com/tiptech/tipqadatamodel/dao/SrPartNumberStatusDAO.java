@@ -1,4 +1,4 @@
-// LINT_TAG D2E0386BB7D1FE56754B408FF8578E8F51D038288934AC3197974B8369033D85
+// LINT_TAG EF72015DCDDECF05A2FD16E5A995FBC290AC440E73346E4C5B57CF68C13008EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,8 @@ import com.tiptech.tipqadatamodel.domain.GHostVendorPartStatus;
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -145,6 +147,38 @@ public class SrPartNumberStatusDAO extends BaseDAO {
         return isSuccess;
     }
 
+    private List<SrPartNumberStatus> getPNStatuses(String supplierNumber, String siteCode, String businessUnit) { 
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SrPartNumberStatus.class);
+        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        List response = cr.list();
+        return response;
+    }
+    
+    private SrPartNumberStatus getRecordByPNStatus(String businessUnit, String partNumber, String supplierNumber, String siteCode) {
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(SrPartNumberStatus.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("partNumber", partNumber));
+       cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+       cr.add(Restrictions.eq("siteCode", siteCode));
+       SrPartNumberStatus response = (SrPartNumberStatus) cr.uniqueResult();
+       return response;
+    }
+    
+    public void processPNStatus(Session session, String supplierNumber, String defaultSiteCode, String siteCode, String businessUnit) {
+        List<SrPartNumberStatus> pnStatuses = getPNStatuses(supplierNumber, defaultSiteCode, businessUnit);
+        for (SrPartNumberStatus pnStatus : pnStatuses) {
+            String partNumber = pnStatus.getPartNumber();
+            if (!isNull(getRecordByPNStatus(businessUnit, partNumber, supplierNumber, siteCode))) {
+                pnStatus.setSiteCode(siteCode);
+                session.save(pnStatus);
+            }
+        }
+    }
+    
     public GHostVendorPartStatus getGHostVendorPartStatus(String supplierNumber, String partNumber, String businessUnit, String siteCode, String hostOrganization) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GHostVendorPartStatus.class);

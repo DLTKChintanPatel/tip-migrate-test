@@ -1,4 +1,4 @@
-// LINT_TAG 1A79A1059F56E2C6B0BE17497811A29D9B0DC592F68CED19207F5BD9C03079C0
+// LINT_TAG E20EC58D015426A7A802B783B4A922BBDA4500075C5AB3D7CEC7FF8456510CB9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -125,7 +125,9 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
                     "                  G_ROUTE_OPERATION_STEPS.REWORK_STEP,\n" +
                     "                  G_ROUTE_OPERATION_STEPS.BUSINESS_UNIT, \n" +
                     "                  G_ROUTE_OPERATION_STEPS.OPCODE_REVISION, \n" +
-                    "                  G_ROUTE_OPERATION_STEPS.HOST_ORGANIZATION \n" +
+                    "                  G_ROUTE_OPERATION_STEPS.HOST_ORGANIZATION, \n" +
+                    "                  G_ROUTE_CODE.PLAN_NUMBER,\n" +
+                    "                  G_ROUTE_CODE.PLAN_REVISION\n" +
                     "    FROM G_ROUTE_CODE \n" +
                     "         LEFT JOIN G_ROUTE_OPERATION_STEPS\n" +
                     "             ON     (G_ROUTE_CODE.ROUTE_CODE = \n" +
@@ -152,7 +154,7 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         return response;
     }
     
-    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit, String hostOrganization){
+    public List<GRouteOperationSteps> getGRouteOperationStepsRecord(String routeCode, long routeNumber, long routeRev, String busniessUnit, String hostOrganization, Long planNumber, Long planRevision){
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GRouteOperationSteps.class);
         cr.add(Restrictions.eq("businessUnit", busniessUnit));
@@ -165,7 +167,8 @@ public class WorkOrderOperationStepsDAO extends BaseDAO{
         else{
             cr.add(Restrictions.isNull("hostOrganization"));
         }
-        
+        cr.add(Restrictions.eq("planNumber", planNumber));
+        cr.add(Restrictions.eq("planRevision", planRevision));
         List<GRouteOperationSteps> record = cr.list(); 
         return record;
     }

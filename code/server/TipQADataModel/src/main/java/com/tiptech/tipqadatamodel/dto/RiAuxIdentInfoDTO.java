@@ -1,4 +1,4 @@
-// LINT_TAG C16D4FCE9A591A535491EE8E0C3AD6EC0469404920C62B5AD850B85D4D7A0120
+// LINT_TAG 2F5C9703DE8CE5BC0E712173EE15E66FA0DE2D6AFB1A80DA8845352A94B6DD5A
 package com.tiptech.tipqadatamodel.dto;
 
 /**
@@ -14,6 +14,7 @@ public class RiAuxIdentInfoDTO {
     private String contractHeader;
     private Long contractLineItem;
     private String priorityRating;
+    private String traceBySerialNumber;
 
     public RiAuxIdentInfoDTO() {
     }
@@ -72,6 +73,14 @@ public class RiAuxIdentInfoDTO {
 
     public void setPriorityRating(String priorityRating) {
         this.priorityRating = priorityRating;
+    }
+
+    public String getTraceBySerialNumber() {
+        return traceBySerialNumber;
+    }
+
+    public void setTraceBySerialNumber(String traceBySerialNumber) {
+        this.traceBySerialNumber = traceBySerialNumber;
     }
 
 }

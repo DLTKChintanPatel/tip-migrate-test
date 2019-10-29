@@ -1,4 +1,4 @@
-// LINT_TAG DD84EC734C9C66B8F821957A184F8F9AB0FD9F315F85D7B7FDD7640A94BBC60D
+// LINT_TAG FF93BDD0BF07B42C28442B6DBAE5E662EC6BFDAC1AC370950404FAC932B409C4
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -91,6 +91,7 @@ import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -1118,6 +1119,21 @@ public class ReceivingInspectionController {
                 response = receivingInspectionService.getAssociatedSupplierSubtiersList(request);
             }
         } catch(Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/saveRiSubtierSuppliers", method = RequestMethod.PUT)
+    public BaseDTO SaveRiSubtierSuppliers(@RequestBody SaveRiSubtierSuppliersRequestDTO request){
+        BaseDTO response = new BaseDTO();
+        try {
+            if (request != null) {
+                response = receivingInspectionService.SaveRiSubtierSuppliers(request);
+            }
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

@@ -536,21 +536,21 @@ public class AccessController {
         return response;
     }
 
-//    @RequestMapping(value = "/getMotdQueryResult", method = RequestMethod.PUT)
-//    public @ResponseBody
-//    MotdQueryResponseDTO getMotdList(@RequestBody MotdQueryRequestDTO request) {
-//        MotdQueryResponseDTO response = null;
-//        try {
-//            if (request != null && request.validate()) {
-//                response = accessControlService.getMotdQueryResult(request);
-//}
-//        } catch (Exception e) {
-//            response = new MotdQueryResponseDTO();
-//            logger.error(e.getMessage(), e);
-//            response.setMessage(e.getMessage());
-//        }
-//        return response;
-//    }
+    @RequestMapping(value = "/getMotdQueryResult", method = RequestMethod.PUT)
+    public @ResponseBody
+    MotdQueryResponseDTO getMotdList(@RequestBody MotdQueryRequestDTO request) {
+        MotdQueryResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = accessControlService.getMotdQueryResult(request);
+}
+        } catch (Exception e) {
+            response = new MotdQueryResponseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
     
     @RequestMapping(value = "/saveOrUpdateMotd", method = RequestMethod.PUT)
     public SaveMotdDTO saveOrUpdateMotd(@RequestBody SaveMotdDTO request) {

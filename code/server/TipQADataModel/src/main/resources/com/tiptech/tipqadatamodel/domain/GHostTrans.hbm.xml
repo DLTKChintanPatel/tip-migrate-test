@@ -193,7 +193,7 @@
       <column length="10" name="AUTO_RECEIVED_METHOD"/>
     </property>
     <property name="ncSummary" type="string">
-      <column name="NC_SUMMARY">
+      <column length="255" name="NC_SUMMARY">
         <comment>Summary: Description of the CA or NC Document. Used extensively for reports and query screens to save space.</comment>
       </column>
     </property>

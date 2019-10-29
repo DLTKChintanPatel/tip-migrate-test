@@ -13,14 +13,11 @@ and open the template in the editor.
           <param name="sequence">TCM_INV_REQUALIFICATION_SEQ</param>
       </generator>
     </id>
-    <property name="inventoryItemNumber" type="string">
-      <column name="INVENTORY_ITEM_NUMBER" length="100" not-null="true"/>
-    </property>
     <property name="dateOfRequalification" type="timestamp">
-      <column name="DATE_OF_REQUALIFICATION" length="8"/>
+      <column name="DATE_OF_REQUALIFICATION" length="8" not-null="true"/>
     </property>
     <property name="requalifiedBy" type="string">
-      <column name="REQUALIFIED_BY" length="50"/>
+      <column name="REQUALIFIED_BY" length="50" not-null="true"/>
     </property>
     <property name="authorizingDocument" type="string">
       <column name="AUTHORIZING_DOCUMENT" length="200"/>
@@ -32,10 +29,10 @@ and open the template in the editor.
       <column name="CURRENT_REMAINING_ROOM_MINUTES" precision="18" scale="0"/>
     </property>
     <property name="newShelfLifeExpirationDate" type="timestamp">
-      <column name="NEW_SHELF_LIFE_EXPIRATION_DATE" length="8"/>
+      <column name="NEW_SHELF_LIFE_EXPIRATION_DATE" length="8" not-null="true"/>
     </property>
     <property name="newRemainingRoomMinutes" type="java.lang.Long">
-      <column name="NEW_REMAINING_ROOM_MINUTES" precision="18" scale="0"/>
+      <column name="NEW_REMAINING_ROOM_MINUTES" precision="18" scale="0" not-null="true"/>
     </property>
     <property name="commentMtsn" type="long">
       <column name="COMMENT_MTSN" precision="18" scale="0"/>
@@ -44,10 +41,13 @@ and open the template in the editor.
       <column name="ATTACHMENT_GRP" precision="18" scale="0"/>
     </property>
     <property name="rStatus" type="string">
-      <column name="R_STATUS" length="1" not-null="true"/>
+      <column name="R_STATUS" length="2" not-null="true"/>
     </property>
     <property name="businessUnit" type="string">
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+    </property>
+    <property name="tcmInventoryPk" type="long">
+        <column name="TCM_INVENTORY_PK" precision="10" scale="0" not-null="true"/>
     </property>
   </class>
 </hibernate-mapping>

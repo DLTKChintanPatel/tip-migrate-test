@@ -20,10 +20,10 @@
             <column name="DATE_MODIFIED"/>
         </property>
         <property name="RStatus" type="string">
-            <column name="R_STATUS" length="4" not-null="true" />
+            <column name="R_STATUS" length="1" not-null="true" />
         </property>
         <property name="moduleName" type="string">
-            <column name="MODULE_NAME" length="12" not-null="true" />
+            <column name="MODULE_NAME" length="3" not-null="true" />
         </property>
         <property name="moduleFk" type="long">
             <column name="MODULE_FK" precision="10" scale="0" not-null="true" />

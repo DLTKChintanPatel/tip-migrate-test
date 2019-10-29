@@ -1,4 +1,4 @@
-// LINT_TAG DDF345F0C059358D88B261929E4BB60AD98FC14650BDD987DB550A6FEDABC631
+// LINT_TAG 89CA98418DE5B5B98F5BF00C173D1B94916E3EAAB35E24296217B3C767FCDBF4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -581,7 +581,7 @@ public class SpcDAO extends BaseDAO {
         sb.append("       CC.CRIT_CODE AS CRIT_CODE2\n");
         sb.append("FROM SPC_NUM_RESULT N LEFT JOIN SPC_SESSION S ON N.SESSION_SN = S.SESSION_SN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN SPC_CRITERIA C ON N.CRIT_SN = C.CRIT_SN AND N.BUSINESS_UNIT = C.BUSINESS_UNIT\n");
-        sb.append("     LEFT JOIN SPC_CRITERIA CC ON N.CRIT_SN = CC.CRIT_SN AND N.BUSINESS_UNIT = CC.BUSINESS_UNIT\n");
+        sb.append("     LEFT JOIN SPC_COMM_CRIT CC ON N.CRIT_SN = CC.CRIT_SN AND N.BUSINESS_UNIT = CC.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN SPC_CRITERIA_EXT X ON N.CRIT_SN = X.CRIT_SN AND S.BUSINESS_UNIT = X.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN RI_RECORD RI ON S.MOD_LINK_SN = RI.RISN AND S.MOD_LINK_FROM = 'RI' AND S.BUSINESS_UNIT = RI.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN G_ITEM_MASTER I ON S.PART_NUMBER = I.PART_NUMBER AND S.BUSINESS_UNIT = I.BUSINESS_UNIT\n");
@@ -914,7 +914,8 @@ public class SpcDAO extends BaseDAO {
             }
         }
         if (!isNull(request.getSessionDate())) {
-            sb.append("      AND S.SESSION_DATE = :sessionDate\n");
+            sb.append("      AND S.SESSION_DATE >= :sessionDateFrom\n");
+            sb.append("      AND S.SESSION_DATE < :sessionDateTo\n");
         }
         if (!isNullorEmpty(request.getEmployee())) {
             if (request.getEmployee().contains("%") || request.getEmployee().contains("_")) {
@@ -964,7 +965,8 @@ public class SpcDAO extends BaseDAO {
             query.setParameter("machine", request.getMachine());
         }
         if (!isNull(request.getSessionDate())) {
-            query.setParameter("sessionDate", request.getSessionDate());
+            query.setParameter("sessionDateFrom", request.getSessionDate());
+            query.setParameter("sessionDateTo", dateUtils.addDay(request.getSessionDate(), 1));
         }
         if (!isNullorEmpty(request.getEmployee())) {
             query.setParameter("employee", request.getEmployee());

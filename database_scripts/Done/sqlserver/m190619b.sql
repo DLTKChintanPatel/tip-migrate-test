@@ -25,7 +25,7 @@ Begin
 	-- ----------------------------------------------------------------------
 	--			Put all SQL statements here
 	-- ----------------------------------------------------------------------
-	sp_rename 'G_PROJECT.PROJECT_ID', 'HOST_PROJECT_ID', 'COLUMN';
+	EXEC sp_rename 'G_PROJECT.PROJECT_ID', 'HOST_PROJECT_ID', 'COLUMN';
 	
 end
 go

@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgProject" optimistic-lock="version" table="STG_PROJECT">
         <comment>stg table for TIPQA Project Interface</comment>
         <id name="projectId" type="long">
-          <column name="PROJECT_ID" precision="10" scale="0"/>
+          <column name="PROJECT_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_PROJECT_SEQ</param>
             </generator>
@@ -53,7 +53,7 @@
   <column name="ERROR_MSG"/>
 </property>
 <property name="hostLastImportDate" type="timestamp">
-  <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+  <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
 </property>
 <property name="hostMrpType" type="string">
   <column name="HOST_MRP_TYPE" length="12"/>

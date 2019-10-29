@@ -1,4 +1,4 @@
-// LINT_TAG 2DCB397A7F966C9856C9A630900E9697216F899B546130991C53D1CFAC52235A
+// LINT_TAG 7FD80599A727455B9D8EFB51F5E67E7B17D3CD67A2E29E35574A12DE8CA79CC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -294,6 +295,59 @@ public class SupplierProcessCapabilityDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    private List<SrPCodes> getProcessCapabilityCodes(String supplierNumber, String siteCode, String businessUnit) { 
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(SrPCodes.class);
+        cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        List response = cr.list();
+        return response;
+    }
+    
+    private SrPCodes getRecordByProcessCode(String businessUnit, String processCode, String supplierNumber, String siteCode){
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(SrPCodes.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("processCode", processCode));
+       cr.add(Restrictions.eq("supplierNumber", supplierNumber));
+       cr.add(Restrictions.eq("siteCode", siteCode));
+       SrPCodes response = (SrPCodes) cr.uniqueResult();
+       return response;
+    }
+    
+    public void processCapabalityCodes(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
+        List<SrPCodes> pCodes = getProcessCapabilityCodes(vendorNum, defaultSiteCode, businessUnit);
+        for (SrPCodes pCode : pCodes) {
+            String processCode = pCode.getProcessCode();
+            if (!isNull(getRecordByProcessCode(businessUnit, processCode, vendorNum, siteCode))) {
+                pCode.setSiteCode(siteCode);
+                session.save(pCode);
+            }
+        }
+    }
+    
+    /**
+     *DELETE FROM SR_P_CODES
+     *  BUSINESS_UNIT = 'DEM'
+     *   AND SITE_CODE = DEFAULT_SITE_CODE
+     *   AND R_STATUS = 'A'
+     *   AND SUPPLIER_NUMBER IN (SELECT V_NUMBER FROM G_VENDOR_SITES WHERE (BUSINESS_UNIT = 'DEM') AND (SITE_CODE <> DEFAULT_SITE_CODE));
+     */ 
+    public void deleteCapabalityCodes(Session session, String defaultSiteCode, String businessUnit) {
+        String sql = "delete from SR_P_CODES "
+                + " where BUSINESS_UNIT = :businessUnit "
+                + " and SITE_CODE = :defaultSiteCode "
+                + " and R_STATUS = 'A' "
+                + " and SUPPLIER_NUMBER in (select V_NUMBER from G_VENDOR_SITES where (BUSINESS_UNIT = :businessUnit) and (SITE_CODE <> :defaultSiteCode))"; 
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("defaultSiteCode", defaultSiteCode);
+        query.executeUpdate();
     }
     
     public GHostVendorProcess getGHostVendorProcess(String supplierNumber, String processCode, String businessUnit){

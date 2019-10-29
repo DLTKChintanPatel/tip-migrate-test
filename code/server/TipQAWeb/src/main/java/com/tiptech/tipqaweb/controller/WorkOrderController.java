@@ -1,4 +1,4 @@
-// LINT_TAG EDD469737AC1CA0033A028C432E4CC2B41C46F86B1FCE3E2088608F5E8F18452
+// LINT_TAG 46D089B871573177B3E95F0896A512F6AB82332767F379611B0CC18B904A1A28
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +40,7 @@ import com.tiptech.tipqaservices.dto.WorkOrderSerialsResponseDTO;
 import com.tiptech.tipqaservices.service.ItemMasterService;
 import com.tiptech.tipqaservices.service.WorkOrderService;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosRequest;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignRecordsForWosResponse;
 import com.tiptech.tipqaservices.dto.ActiveWorkOrderRequestDTO;
@@ -53,6 +54,7 @@ import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderApprovalValidationResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderOperationResponseDTO;
 import com.tiptech.tipqaservices.dto.GetGWorkOrderOperationStepsListRequestDTO;
+import com.tiptech.tipqaservices.dto.GetSfeWorkOrderPriorityListResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import javax.servlet.http.HttpServletRequest;
@@ -497,6 +499,38 @@ public class WorkOrderController {
         } catch (Exception e) {
             logger.error("Exception Occured : " + e.getMessage(), e);
             response = new GSerialAssignRecordsForWosResponse();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/checkForPrintableWorkOrderTravelerReports", method = RequestMethod.PUT)
+    public ReportResponseDTO checkForPrintableWOTravelerReports(@RequestBody WorkOrderQueryRequestDTO request) {
+        ReportResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = workOrderService.checkForPrintableTravellerReports(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new ReportResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/getSfeWorkOrderPriorityList", method = RequestMethod.PUT)
+    public GetSfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(@RequestBody BaseRequestDTO request) {
+        GetSfeWorkOrderPriorityListResponseDTO response = null;
+        try {
+            if (request != null && request.validate()) {
+                response = workOrderService.getSfeWorkOrderPriorityList(request);
+            }
+        } catch (Exception e) {
+            logger.error("Exception Occured : " + e.getMessage(), e);
+            response = new GetSfeWorkOrderPriorityListResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,9 +1,12 @@
-// LINT_TAG D750010112CB827A7F32EEADE6EF98F7129817B5BC8221AD07CAD1FE7F3FC8FF
+// LINT_TAG 27C5805771F10164A3DF4E388DAD1B8AD90E97A654CAA661610FF7A3D2956DE4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
+import com.tiptech.tipqadatamodel.dto.ValidateGLotTransRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ValidateGLotTransResponseDTO;
 import org.hibernate.Criteria;
+import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -11,6 +14,9 @@ import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
+
+import java.math.BigDecimal;
+import java.util.List;
 
 
 @Repository(value = "GLotTransactionsDAO")
@@ -23,15 +29,58 @@ public class GLotTransactionsDAO {
     public GLotTransactions getGLotTransactionFromStg(StgLotTransactions stgLotTransactions) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GLotTransactions.class);
-        cr.add(Restrictions.eq("lotNumber",stgLotTransactions.getLotNumber()));
-        cr.add(Restrictions.eq("warehouse",stgLotTransactions.getWarehouse()));
+        if(stgLotTransactions.getLotNumber() != null) {
+            cr.add(Restrictions.eq("lotNumber", stgLotTransactions.getLotNumber()));
+        }
+        else {
+            cr.add(Restrictions.isNull("lotNumber"));
+        }
+        if(stgLotTransactions.getWarehouse() != null) {
+            cr.add(Restrictions.eq("warehouse", stgLotTransactions.getWarehouse()));
+        }
+        else {
+            cr.add(Restrictions.isNull("warehouse"));
+        }
         cr.add(Restrictions.eq("partNumber",stgLotTransactions.getPartNumber()));
-        cr.add(Restrictions.eq("subinventory",stgLotTransactions.getSubinventory()));
-        cr.add(Restrictions.eq("row",stgLotTransactions.getRow()));
-        cr.add(Restrictions.eq("rack",stgLotTransactions.getRack()));
-        cr.add(Restrictions.eq("bin",stgLotTransactions.getBin()));
-        cr.add(Restrictions.or( Restrictions.eq("projectId",stgLotTransactions.getProjectId()),
-                Restrictions.eq("taskId",stgLotTransactions.getTaskId())));
+        if(stgLotTransactions.getSubinventory() != null) {
+            cr.add(Restrictions.eq("subinventory", stgLotTransactions.getSubinventory()));
+        }
+        else {
+            cr.add(Restrictions.isNull("subinventory"));
+        }
+        if(stgLotTransactions.getRow() != null) {
+            cr.add(Restrictions.eq("row", stgLotTransactions.getRow()));
+        }
+        else {
+            cr.add(Restrictions.isNull("row"));
+        }
+        if(stgLotTransactions.getRack() != null) {
+            cr.add(Restrictions.eq("rack", stgLotTransactions.getRack()));
+        }  else {
+            cr.add(Restrictions.isNull("rack"));
+        }
+        if(stgLotTransactions.getBin() != null) {
+            cr.add(Restrictions.eq("bin", stgLotTransactions.getBin()));
+        }  else {
+            cr.add(Restrictions.isNull("bin"));
+        }
+
+        if(stgLotTransactions.getProjectId() != null && stgLotTransactions.getTaskId() != null) {
+            cr.add(Restrictions.or(Restrictions.eq("projectId", stgLotTransactions.getProjectId()),
+                    Restrictions.eq("taskId", stgLotTransactions.getTaskId())));
+        }
+        else if(stgLotTransactions.getProjectId() == null && stgLotTransactions.getTaskId() == null) {
+            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
+                    Restrictions.isNull("taskId")));
+        }
+        else if(stgLotTransactions.getProjectId() == null) {
+            cr.add(Restrictions.or(Restrictions.isNull("projectId"),
+                    Restrictions.eq("taskId", stgLotTransactions.getTaskId())));
+        }
+        else {
+            cr.add(Restrictions.or(Restrictions.eq("projectId", stgLotTransactions.getProjectId()),
+                    Restrictions.isNull("taskId")));
+        }
 
         GLotTransactions gLotTransactions =  (GLotTransactions) cr.uniqueResult();
         if(gLotTransactions == null) {
@@ -62,6 +111,63 @@ public class GLotTransactionsDAO {
             throw e;
         } finally {
             session.close();
+        }
+        return response;
+    }
+
+    public ValidateGLotTransResponseDTO validateGLotTransactions(ValidateGLotTransRequestDTO request) {
+        ValidateGLotTransResponseDTO response = new ValidateGLotTransResponseDTO();
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" SELECT * FROM G_LOT_TRANSACTIONS WHERE PART_NUMBER ");
+            if (request.getPartNumber() == null) {
+                sql.append(" IS NULL ") ;
+            } else {
+                sql.append(" = '" + request.getPartNumber() + "' ");
+            }
+            sql.append(" AND LOT_NUMBER ");
+            if (request.getLotNumber() == null) {
+                sql.append(" IS NULL ");
+            } else {
+                sql.append(" = '" + request.getLotNumber() + "' ");
+            }
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            sqlQuery.addEntity(GLotTransactions.class);
+            List<GLotTransactions> queryResult = sqlQuery.list();
+            if (queryResult.size() > 0) {
+                response.setgLotTransactions(queryResult.get(0));
+                response.setValid(true);
+            } else {
+                response.setValid(false);
+            }
+        } catch (Exception e) {
+            response.setValid(false);
+            response.setMessage(e.getMessage());
+        }
+        return response;
+    }
+
+    public Boolean decrementTransactQuantity(String lotNumber, BigDecimal transactionQuantity, String tableName) {
+        Boolean response = false;
+        try {
+            Session session = sessionFactory.getCurrentSession();
+            StringBuilder sql = new StringBuilder(1024);
+            sql.append(" UPDATE ");
+            sql.append(tableName);
+            sql.append(" SET TRANSACTION_QUANTITY = (TRANSACTION_QUANTITY - ");
+            sql.append(transactionQuantity.doubleValue() + ") ");
+            sql.append(" WHERE TRANSACTION_QUANTITY IS NOT NULL AND LOT_NUMBER ");
+            if (lotNumber == null) {
+                sql.append(" IS NULL ");
+            } else {
+                sql.append(" = '" + lotNumber + "' ");
+            }
+            SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+            sqlQuery.executeUpdate();
+            response = true;
+        } catch (Exception e) {
+            throw e;
         }
         return response;
     }

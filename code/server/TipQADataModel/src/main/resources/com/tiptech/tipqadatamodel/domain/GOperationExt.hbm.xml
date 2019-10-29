@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.GOperationExt" optimistic-lock="version" table="G_OPERATION_EXT">
         <comment>G_OPERATION EXTENSION TABLE FOR NEW WEB CRITEIA</comment>
         <id name="operationExtId" type="long">
-            <column length="10" scale="0" name="OPERATION_EXT_ID" not-null="true">
+            <column precision="10" scale="0" name="OPERATION_EXT_ID">
                 <comment>Operation Ext ID</comment>
             </column>
             <generator class="native">

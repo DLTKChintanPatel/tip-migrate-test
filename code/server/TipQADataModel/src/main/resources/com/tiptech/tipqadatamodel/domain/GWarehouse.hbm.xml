@@ -97,19 +97,19 @@
       <column length="60" name="LOCATION_DIT"/>
     </property>
     <property name="locationAcceptBin" type="string">
-      <column length="60" name="LOCATION_ACCEPT_BIN"/>
+      <column length="81" name="LOCATION_ACCEPT_BIN"/>
     </property>
     <property name="locationRejectBin" type="string">
-      <column length="60" name="LOCATION_REJECT_BIN"/>
+      <column length="81" name="LOCATION_REJECT_BIN"/>
     </property>
     <property name="locationMrbBin" type="string">
-      <column length="60" name="LOCATION_MRB_BIN"/>
+      <column length="81" name="LOCATION_MRB_BIN"/>
     </property>
     <property name="locationScrapBin" type="string">
-      <column length="60" name="LOCATION_SCRAP_BIN"/>
+      <column length="81" name="LOCATION_SCRAP_BIN"/>
     </property>
     <property name="locationDitBin" type="string">
-      <column length="60" name="LOCATION_DIT_BIN"/>
+      <column length="81" name="LOCATION_DIT_BIN"/>
     </property>
   </class>
 </hibernate-mapping>

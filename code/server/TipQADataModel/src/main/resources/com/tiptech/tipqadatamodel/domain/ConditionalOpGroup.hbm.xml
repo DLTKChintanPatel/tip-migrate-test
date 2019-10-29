@@ -42,7 +42,7 @@ Contributor(s):
 <hibernate-mapping>
     <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.ConditionalOpGroup" optimistic-lock="version" table="CONDITIONAL_OP_GROUP">
         <id name="name" type="string">
-            <column name="NAME" length="20"/>
+            <column name="NAME" length="20" not-null="true" />
         </id>
         <property name="query" type="string">
             <column name="QUERY" length="999999" />

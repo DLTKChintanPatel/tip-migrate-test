@@ -1,4 +1,4 @@
-// LINT_TAG C44D1D8F7B91B7713BBD6F33F6288D472B97FE4F7C969528CC571011E1F556D4
+// LINT_TAG C848CDE19B8822246BFF445DEE2F89336E232EA495F61661E3EA9ED16297E954
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -31,23 +31,27 @@ public class ProjectAccess {
     private BusinessUnitDAO businessUnitDAO;
 
     public String createProjectSQL ( String projectField, String loginId, String businessUnit, boolean clean ) {
-        AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBum( loginId, businessUnit );
         GBusinessUnit busUnit = businessUnitDAO.getGBusinessUnit( businessUnit );
 
-        if ( userBuInfo == null || busUnit == null ) {
-            return null;
-        }
+        if(busUnit != null && "T".equals(busUnit.getActivateProjAccs())) {
+            AcIdsBum userBuInfo = businessUnitDAO.getAcIdsBum( loginId, businessUnit );
+            if ( userBuInfo == null ) {
+                return null;
+            }
 
-        Long leftSignificantDigits = busUnit.getSigNumOfPrjCh();
-        if ( leftSignificantDigits == null ) {
-            leftSignificantDigits = Long.valueOf(0L);
-        }
-        String includeNull = busUnit.getInclNullProjects();
-        String accessType = userBuInfo.getProjectAccess();
+            Long leftSignificantDigits = busUnit.getSigNumOfPrjCh();
+            if ( leftSignificantDigits == null ) {
+                leftSignificantDigits = Long.valueOf(0L);
+            }
+            String includeNull = busUnit.getInclNullProjects();
+            String accessType = userBuInfo.getProjectAccess();
 
-        String sub = ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ? "SUBSTR" : "SUBSTRING";
-        
-        return CreateProjectSQL(projectField, accessType, loginId, businessUnit, leftSignificantDigits, includeNull, sub, clean);
+            String sub = ConnectionStats.USED_DATABASE.equals( ConnectionStats.SUPPORTED_DATABASES.ORACLE ) ? "SUBSTR" : "SUBSTRING";
+
+            return CreateProjectSQL(projectField, accessType, loginId, businessUnit, leftSignificantDigits, includeNull, sub, clean);
+        } else {
+            return "";
+        }
     }
     
     public String createProjectSQL( String projectField, String loginId, String businessUnit) {

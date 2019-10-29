@@ -1811,7 +1811,7 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
 
         if (!isNullorEmpty(motdTitle)) {
-            cr.add(Restrictions.eq("motdTitle", motdTitle));
+            cr.add(Restrictions.like("motdTitle", motdTitle));
         }
 
         if (expireDateFrom != null) {

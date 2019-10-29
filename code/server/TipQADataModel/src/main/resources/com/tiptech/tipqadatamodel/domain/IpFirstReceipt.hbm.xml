@@ -183,7 +183,7 @@
       <column length="1" name="PRODUCTION_LAPSE" not-null="true"/>
     </property>
     <property name="faiOther" type="string">
-      <column name="FAI_OTHER"/>
+      <column length="255" name="FAI_OTHER"/>
     </property>
     <property name="customerApprovalReq" type="string">
       <column length="1" name="CUSTOMER_APPROVAL_REQ" not-null="true"/>

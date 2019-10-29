@@ -1,12 +1,13 @@
-// LINT_TAG 577F088CF7AE0CAC58A30B73B2DC7BC5013ECD72558C1D584FED07BD4D54680D
+// LINT_TAG C8B0A7788686780E892D3C27AE89EAA2EAB643E7B2A7863BF994FDF90F72AB15
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
-import com.tiptech.tipqadatamodel.domain.RiRecordExt;
 import com.tiptech.tipqadatamodel.domain.RiTransactExt;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRecordDTO;
 import com.tiptech.tipqadatamodel.dto.AssociatedInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -1180,20 +1181,6 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public RiRecordExt getRiRecordExt(long riRecordPk) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<RiRecordExt> criteria = builder.createQuery(RiRecordExt.class);
-        Root<RiRecordExt> root = criteria.from(RiRecordExt.class);
-        final List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("riRecordPk"), riRecordPk));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        RiRecordExt queryResult = null;
-        queryResult = session.createQuery(criteria).uniqueResult();
-        return queryResult;
-    }
-    
-    @Transactional
     public List<TcmInventory> getAssociatedInvetoryForTransact(String inventoryNumber, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         return getAssociatedInventoryForTransact(session, inventoryNumber, businessUnitList);
@@ -1444,5 +1431,48 @@ public class TcmInventoryDAO extends BaseDAO{
             response = new ArrayList<>();
         }
         return response;
+    }
+
+    @Transactional
+    public SnLowerLevel getSnLowerLevel(String workOrder, String llPartNumber, List<String> businessUnitList) {
+        SnLowerLevel response = null;
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", llPartNumber));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        List<SnLowerLevel> snLowerLevelList = queryList(SnLowerLevel.class, conditions);
+        if (snLowerLevelList.size() > 0) {
+            response = snLowerLevelList.get(0);
+        }
+        return response;
+    }
+
+    @Transactional
+    public Boolean saveSnLowerLevel(SnLowerLevel record, boolean isNew){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            if (isNew) {
+                if (record.getLlsn() == 0) {
+                    ZNextId zNextIdSnUpperLevel = getNext("SN_LOWER_LEVEL", record.getBusinessUnit(), "LLSN");
+                    record.setLlsn(zNextIdSnUpperLevel.getNextId());
+                }
+                session.save(record);
+            } else {
+                session.update(record);
+            }
+            tx.commit();
+            isSuccess = true;
+        } catch (Exception e) {
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 }

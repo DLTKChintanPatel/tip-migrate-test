@@ -236,7 +236,7 @@ public class AgentUtil {
             default :
                 InterfaceAgentOptions agentOptions;
                 agentOptions = agent.getAgentOptions().interfaceAgentOptions;
-                scheduleType = agentOptions.scheduleType;
+                scheduleType = (agentOptions!= null) ? agentOptions.scheduleType : "";
                 break;
         }
         return scheduleType;

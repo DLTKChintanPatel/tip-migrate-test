@@ -11,7 +11,9 @@ import java.awt.FileDialog;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
@@ -20,6 +22,10 @@ import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.*;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 
 
 public class MainMenuActionListeners implements ActionListener {
@@ -46,8 +52,15 @@ public class MainMenuActionListeners implements ActionListener {
                 applyLicense();
                 break;
             case "compare":
-                compareDatabase();
+            {
+                try {
+                    compareDatabase();
+                } catch (Throwable ex) {
+                    Logger.getLogger(MainMenuActionListeners.class.getName()).log(Level.SEVERE, null, ex);
+                }
+            }
                 break;
+
             default:
                 break;
         }
@@ -89,7 +102,7 @@ public class MainMenuActionListeners implements ActionListener {
         }
     }
 
-    private void compareDatabase() {
+    private void compareDatabase() throws Throwable {
         Log.appendLog("\n");
         Log.appendLog("Reading Database Properties\n\n");
         List<File> list = new ArrayList<>();
@@ -109,24 +122,52 @@ public class MainMenuActionListeners implements ActionListener {
             return;
         }
 
-        String domainlFolderPath = null;
-
+        String xmlFolderPath = null;
+        final String domainPath = "com/tiptech/tipqadatamodel/domain";
+        
         for(File file : listOfFiles) {
             if(file.getName().toLowerCase().contains("tipqadatamodel")) {
-                domainlFolderPath = file.getAbsolutePath() + "\\com\\tiptech\\tipqadatamodel\\domain";
+                xmlFolderPath = Settings.directory+ "\\WEB-INF\\domainXmlFiles";
                 if(Settings.os.contains("linux")) {
-                    domainlFolderPath = domainlFolderPath.replaceAll("\\\\","/");
+                    xmlFolderPath = xmlFolderPath.replaceAll("\\\\","/");
+                } 
+                File createDir = new File(xmlFolderPath);
+                createDir.mkdirs();
+                final JarFile jar = new JarFile(file);
+                final Enumeration<JarEntry> entries = jar.entries();
+                while(entries.hasMoreElements()) {
+                    JarEntry entry = entries.nextElement();
+                    final String name = entry.getName();
+                    final String pathName = name.replaceAll("/", "\\\\");
+                    final String fileName = pathName.substring(pathName.lastIndexOf("\\")+1);
+                    String xmlFilePath = xmlFolderPath + File.separator + fileName;
+                    if(Settings.os.contains("linux")) {
+                        xmlFilePath = xmlFilePath.replaceAll("\\\\","/");
+                    } 
+                    if ((name.startsWith(domainPath + "/")) && (name.endsWith("xml"))) { //filter according to the path
+                        System.out.println(name);
+                        try(InputStream inputStream = jar.getInputStream(entry);
+                                FileOutputStream outputStream = new FileOutputStream(xmlFilePath);)
+                        {
+                            int fileData = inputStream.read();
+                            while(fileData != -1){
+                                outputStream.write(fileData);
+                                fileData = inputStream.read();
+                            }
+                        }
+                    }
                 }
+                jar.close();
                 break;
             }
         }
-        if(domainlFolderPath == null) {
+        if(xmlFolderPath == null) {
             showError("TipQaDataModel.jar Not Found");
             return;
         }
-        File domainFolder = new File(domainlFolderPath);
+        File domainFolder = new File(xmlFolderPath);
         if(!domainFolder.exists()) {
-            showError(domainFolder+ "Directory Not Found");
+            showError("Directory Not Found: " + domainFolder);
         }
 
         File[] listofHbmFiles = domainFolder.listFiles();
@@ -145,9 +186,12 @@ public class MainMenuActionListeners implements ActionListener {
 
         HashMap<String, HashMap<String, DatabaseColumnProperties> >  sourceDatabase =  getSourceDatabaseProperties ();
         List<String> tableMismatch = new ArrayList<>();
+        
+        ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+        String databaseType = connectionSettings.getDatabaseType();
         Log.appendLog("Comparing Database");
 
-        long totalScriptDone = list.parallelStream().peek( file ->{
+        list.forEach((file) -> {
             try {
                 DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
                 DocumentBuilder builder = factory.newDocumentBuilder();
@@ -161,13 +205,40 @@ public class MainMenuActionListeners implements ActionListener {
                 List<DatabaseColumnProperties> columnsList =  new ArrayList<>();
 
                 NodeList idList = classNode.getElementsByTagName("id");
-                int columnCount = 1 ;
+                NodeList compositeIdList = classNode.getElementsByTagName("composite-id");
+                NodeList manyToOneList = classNode.getElementsByTagName("many-to-one");
+                int columnCount = 1;
 
                 if(idList.getLength() > 0) {
                     Element id = (Element) idList.item(0);
                     DatabaseColumnProperties idProperty = getPropertiesFromElement(id);
-                    if(idProperty!=null) {
+                    if(idProperty != null) {
                         columnsList.add(idProperty);
+                    }
+                }
+                
+                if(compositeIdList.getLength() > 0) {
+                    Element compositeId = (Element) compositeIdList.item(0);
+                    NodeList keyPropertyList = compositeId.getElementsByTagName("key-property");
+                    for(int i = 0; i < keyPropertyList.getLength(); i++) {
+                        Element keyPropertyElement = (Element) keyPropertyList.item(i);
+                        DatabaseColumnProperties keyProperty = getKeyPropertiesFromElement(keyPropertyElement);
+                        if(keyProperty != null) {
+                            columnsList.add(keyProperty);
+                        } else {
+                            keyProperty = getPropertiesFromElement(keyPropertyElement);
+                            if(keyProperty != null) {
+                                columnsList.add(keyProperty);
+                            }
+                        }
+                    }
+                }
+                
+                if(manyToOneList.getLength() > 0) {
+                    Element manyToOneRecord = (Element) manyToOneList.item(0);
+                    DatabaseColumnProperties manyToOneProperty = getPropertiesFromElement(manyToOneRecord);
+                    if(manyToOneProperty != null) {
+                        columnsList.add(manyToOneProperty);
                     }
                 }
 
@@ -193,7 +264,11 @@ public class MainMenuActionListeners implements ActionListener {
                             columnCount++;
                         } else {
 
-                            if (properties.getColumnSize() != sourceProperty.getColumnSize() && !sourceProperty.getColmunType().toLowerCase().contains("date") && sourceProperty.getColumnSize() != 2147483647 ) {
+                            if (properties.getColumnSize() != sourceProperty.getColumnSize() && 
+                                    !sourceProperty.getColmunType().toLowerCase().contains("date") && 
+                                    !sourceProperty.getColmunType().toLowerCase().contains("blob") &&
+                                    !sourceProperty.getColmunType().toLowerCase().contains("clob") &&
+                                    sourceProperty.getColumnSize() != 2147483647 ) {
                                 misMatchList.add(columnCount + ") Column Name: " + properties.getColumnName());
                                 alReadyErrorFound = true;
 
@@ -212,26 +287,45 @@ public class MainMenuActionListeners implements ActionListener {
                             if (properties.getColmunType().toLowerCase().contains("long") ||
                                     properties.getColmunType().toLowerCase().contains("int") ||
                                     properties.getColmunType().toLowerCase().contains("decimal") ||
-                                    properties.getColmunType().toLowerCase().contains("short")
+                                    properties.getColmunType().toLowerCase().contains("short") ||
+                                    properties.getColmunType().toLowerCase().contains("byte") ||
+                                    properties.getColmunType().toLowerCase().contains("integer")
                             ){
-                                if (!sourceProperty.getColmunType().contains("numeric")
-                                ) {
-                                    dataTypeMismatch = true;
+                                if("mssql".equalsIgnoreCase(databaseType)) {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("numeric")) {
+                                        dataTypeMismatch = true;
+                                    }
+                                } else {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("number")) {
+                                        dataTypeMismatch = true;
+                                    }                                    
                                 }
                             } else if (properties.getColmunType().toLowerCase().contains("string")) {
-                                if (!sourceProperty.getColmunType().contains("varchar")) {
-                                    dataTypeMismatch = true;
+                                if("mssql".equalsIgnoreCase(databaseType)) {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("nvarchar")) {
+                                        dataTypeMismatch = true;
+                                    }
+                                } else {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("varchar2")) {
+                                        dataTypeMismatch = true;
+                                    }                                    
                                 }
                             } else if (properties.getColmunType().toLowerCase().contains("timestamp")) {
-                                if (!sourceProperty.getColmunType().contains("datetime")) {
-                                    dataTypeMismatch = true;
+                                if("mssql".equalsIgnoreCase(databaseType)) {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("datetime")) {
+                                        dataTypeMismatch = true;
+                                    }
+                                } else {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("date")) {
+                                        dataTypeMismatch = true;
+                                    }                                    
                                 }
                             }
                             if(dataTypeMismatch) {
                                 if(!alReadyErrorFound) {
                                     misMatchList.add( columnCount + ") Column Name" + properties.getColumnName());
                                 }
-                                misMatchList.add("\tData Type Mismatch\n\t\t\tSource Column Type: " + sourceProperty.getColmunType() + "\n\t\t\tTarget Column Type: "+ convertType(properties.getColmunType()));
+                                misMatchList.add("\tData Type Mismatch\n\t\t\tSource Column Type: " + sourceProperty.getColmunType() + "\n\t\t\tTarget Column Type: "+ convertType(properties.getColmunType(), databaseType));
                             }
                             if(alReadyErrorFound) columnCount++;
                             sourceColumnProperty.remove(tableName + ":" + properties.getColumnName());
@@ -260,7 +354,7 @@ public class MainMenuActionListeners implements ActionListener {
             catch (Exception ex) {
                 Log.appendLog("File Parsing Error " + file.getName());
             }
-        }).count();
+        });
 
         if(!tableMismatch.isEmpty()) {
             String mismatch = "Tables Found Only In Target database \n\t" + String.join("\n\t", tableMismatch) +"\n";
@@ -287,12 +381,14 @@ public class MainMenuActionListeners implements ActionListener {
             Connection connection = DatabaseConnection.makeConnection(connectionSettings);
             DatabaseMetaData metadata = connection.getMetaData();
             String[] types = {"TABLE"};
-            ResultSet tableResults = metadata.getTables(null, null, "%", types);
+            String schemaName = connection.getSchema();
+            String catalogName = connection.getCatalog();
+            ResultSet tableResults = metadata.getTables(catalogName, schemaName, null, types);
 
 
             while (tableResults.next()) {
                 String tableName =  tableResults.getString(3);
-                ResultSet columnResultSet = metadata.getColumns(null, null, tableName, null);
+                ResultSet columnResultSet = metadata.getColumns(catalogName, schemaName, tableName, null);
                 HashMap<String, DatabaseColumnProperties>  tableProperTies = new HashMap<>();
                 while (columnResultSet.next()) {
                     String columnName = columnResultSet.getString("COLUMN_NAME");
@@ -302,6 +398,7 @@ public class MainMenuActionListeners implements ActionListener {
                     tableProperTies.put(tableName +":" +columnName, new DatabaseColumnProperties(columnName,columnSize,columnType,  isNullable == 1 ));
                 }
                 databaseProperties.put(tableName, tableProperTies);
+                columnResultSet.close();
             }
         } catch (Exception e) {
             System.out.println(e.getMessage());
@@ -320,6 +417,8 @@ public class MainMenuActionListeners implements ActionListener {
             String columnName = c.getAttribute("name");
             String columnSize = null;
             if (dataType.toLowerCase().contains("integer") ||
+                dataType.toLowerCase().contains("int") ||
+                dataType.toLowerCase().contains("byte") ||
                 dataType.toLowerCase().contains("decimal") ||
                 dataType.toLowerCase().contains("long") ||
                 dataType.toLowerCase().contains("short") ||
@@ -335,6 +434,39 @@ public class MainMenuActionListeners implements ActionListener {
                 columnSize = "0";
             }
             return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable);
+        } catch (Exception e) {
+            //System.out.println(e.getMessage());
+            return  null;
+        }
+    }
+    
+    private DatabaseColumnProperties getKeyPropertiesFromElement(Element columnElement) {
+        try {
+            String columnName = columnElement.getAttribute("column");
+            if(columnName.length() > 0){
+                String dataType = columnElement.getAttribute("type");
+                String columnSize = null;
+                if (dataType.toLowerCase().contains("integer") ||
+                    dataType.toLowerCase().contains("int") ||  
+                    dataType.toLowerCase().contains("byte") ||     
+                    dataType.toLowerCase().contains("decimal") ||
+                    dataType.toLowerCase().contains("long") ||
+                    dataType.toLowerCase().contains("short") ||
+                    dataType.toLowerCase().contains("boolean") )
+                {
+                    columnSize = columnElement.getAttribute("precision");
+                } else {
+                    columnSize = columnElement.getAttribute("length");
+                }
+                boolean isNullable = columnElement.getAttribute("not-null").isEmpty();
+
+                if (columnSize.isEmpty()) {
+                    columnSize = "0";
+                }
+                return new DatabaseColumnProperties(columnName, Integer.parseInt(columnSize), dataType, isNullable);
+            } else {
+                return null;
+            }
         } catch (Exception e) {
             //System.out.println(e.getMessage());
             return  null;
@@ -366,21 +498,32 @@ public class MainMenuActionListeners implements ActionListener {
         return;
     }
 
-    private String convertType(String type) {
+    private String convertType(String type, String databaseType) {
         if(type.toLowerCase().contains("long") ||
             type.toLowerCase().contains("short") ||
             type.toLowerCase().contains("numeric") ||
-            type.toLowerCase().contains("decimal")
-        ) {
-            return "NUMERIC";
+            type.toLowerCase().contains("decimal")) {
+             if("mssql".equalsIgnoreCase(databaseType)) {
+                 return "NUMERIC";
+             } else {
+                 return "NUMBER";
+             }
         }
 
         if(type.toLowerCase().contains("time")) {
-            return "DATE";
+            if("mssql".equalsIgnoreCase(databaseType)) {
+                return "DATETIME";
+            } else {
+                return "DATE";
+            }
         }
 
         if(type.toLowerCase().contains("string") || type.toLowerCase().contains("bool")) {
-            return "NVARCHAR";
+            if(type.toLowerCase().contains("time")) {
+                return "NVARCHAR";
+            } else {
+                return "VARCHAR2";
+            }
         }
         return "";
     }

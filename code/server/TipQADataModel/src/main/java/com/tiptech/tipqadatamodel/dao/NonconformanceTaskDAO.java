@@ -1,4 +1,4 @@
-// LINT_TAG 6F1367E23C6CC4096F6B670D976695A3A3EF8AEFEFDA1A3CA77130F0E70060E6
+// LINT_TAG B2EDACFD766770427D90CAB8327D2CCB7EB9AEFA2E61A9111BD7FF2AB3F010D1
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -546,6 +546,16 @@ public class NonconformanceTaskDAO extends BaseDAO{
         Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ncType", ncType));
+        List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = cr.list();   
+        return ncTaskPlanTemplateList;
+    }
+    
+    public List<NcTypeTaskPlanTemplate> getTaskPlanTemplate(String ncType, String disposition, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeTaskPlanTemplate.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("ncType", ncType));
+        cr.add(Restrictions.eq("disposition", disposition));
         List<NcTypeTaskPlanTemplate> ncTaskPlanTemplateList = cr.list();   
         return ncTaskPlanTemplateList;
     }

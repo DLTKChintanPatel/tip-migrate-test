@@ -33,7 +33,7 @@
       </column>
     </property>
     <property name="warehouse" type="string">
-      <column length="8" name="WAREHOUSE" not-null="false">
+      <column length="8" name="WAREHOUSE">
         <comment>Warehouse</comment>
       </column>
     </property>

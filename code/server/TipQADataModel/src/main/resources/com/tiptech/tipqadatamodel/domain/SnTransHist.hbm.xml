@@ -46,7 +46,7 @@
       </column>
     </property>
     <property name="designate" type="string">
-      <column name="DESIGNATE">
+      <column length="255" name="DESIGNATE">
         <comment>Designate: Component Designator such as R6, C14, D3</comment>
       </column>
     </property>

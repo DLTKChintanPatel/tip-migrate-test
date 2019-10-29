@@ -1,0 +1,12 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('DM_TYPE_TO_CAT_REL');
+end;
+/
+ALTER TABLE DM_TYPE_TO_CAT_REL DISABLE ALL TRIGGERS;
+Insert into DM_TYPE_TO_CAT_REL (DM_TYPE_CODE,DM_CATEGORY,BUSINESS_UNIT,DM_TYPE_TO_CAT_REL_PK) values ('QMS-TEMPLATE','DEMO-TEMPLATES','PRD',1);
+ALTER TABLE DM_TYPE_TO_CAT_REL ENABLE ALL TRIGGERS;
+Commit;
+Exit;

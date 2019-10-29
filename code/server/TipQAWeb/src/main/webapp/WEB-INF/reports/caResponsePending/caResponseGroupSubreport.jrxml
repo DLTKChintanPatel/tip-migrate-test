@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="caResponseGroupSubreport" pageWidth="555" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="5" uuid="25e9e7a4-fea2-4296-9b0e-0452286e2858">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="correctList" class="java.util.ArrayList"/>
+	<field name="caType" class="java.lang.String"/>
+	<group name="ReportContents"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="79" splitType="Stretch">
+			<rectangle>
+				<reportElement x="0" y="10" width="150" height="21" backcolor="#BFBFBF" uuid="2c8bf345-daaa-466e-b900-bcc0c5521aab"/>
+			</rectangle>
+			<textField>
+				<reportElement x="11" y="13" width="59" height="18" uuid="ca1d2f26-d415-4ea7-91d3-2a4b4f873052"/>
+				<textElement>
+					<font isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Type"]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="80" y="13" width="70" height="18" uuid="6ebab01b-834c-456d-9728-341720110855"/>
+				<textElement>
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{caType}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" stretchType="RelativeToBandHeight" x="0" y="60" width="550" height="17" isRemoveLineWhenBlank="true" uuid="278a4acf-bc02-418a-b757-b28b2aec6571"/>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{correctList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["caResponseSubgroupSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement x="0" y="37" width="70" height="23" uuid="af7304b8-e6af-4a23-916b-4a3605070240"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["CA Number"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="80" y="37" width="238" height="23" uuid="db7a3577-e84f-4215-93fb-642804a496a5"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Summary"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="328" y="37" width="73" height="23" uuid="fa0a3f30-8e38-48af-93cb-70915edb52f2"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Assinged To"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="411" y="37" width="62" height="23" uuid="d5503b71-c255-464a-8b29-83f0eb0f197c"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Required"]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="483" y="31" width="67" height="29" uuid="d9b0cced-5ad1-4b74-9065-794fbb922371"/>
+				<box>
+					<bottomPen lineWidth="1.0"/>
+				</box>
+				<textElement textAlignment="Center" verticalAlignment="Bottom">
+					<font isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Date Extended"]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="24"/>
+	</detail>
+</jasperReport>

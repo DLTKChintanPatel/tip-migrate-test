@@ -1,4 +1,4 @@
-// LINT_TAG E94443348640EE25A63820630C7269800550FB944634A02E513D435D974E9CBE
+// LINT_TAG A7D7497D679D71D1792E4F0A53C0690CFC4F12CD64183EB55568AE562771D39C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,13 +27,20 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipOutputStream;
+import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JRException;
 import net.sf.jasperreports.engine.JasperExportManager;
+import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import net.sf.jasperreports.engine.export.JRPdfExporter;
+import net.sf.jasperreports.engine.export.JRXlsExporter;
 import net.sf.jasperreports.export.SimpleExporterInput;
 import net.sf.jasperreports.export.SimpleOutputStreamExporterOutput;
 import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
+import net.sf.jasperreports.export.SimpleXlsReportConfiguration;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,6 +56,9 @@ public class ReportService {
 
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+    
+    @Autowired
+    private ServletContext context;
     
     /**
      * Convert only one report to pdf stream
@@ -83,6 +93,38 @@ public class ReportService {
         response.setAttachment(report);
         response.setFilename(outPutFileName);
         logger.info("PDF creation time : "+ (System.currentTimeMillis() - start));
+        return success;
+    }
+    
+    /**
+     * Convert multiple report to pdf stream
+     */
+    public boolean exportToExcel(JasperPrint jasperPrint, ReportResponseDTO response, String outPutFileName) throws JRException{
+        boolean success = false;
+        long start = System.currentTimeMillis();
+        ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
+        JRXlsExporter exporter = new JRXlsExporter();	
+
+//      exporter.setParameter(JRExporterParameter.JASPER_PRINT, jasperPrint);
+//      exporter.setParameter(JRXlsExporterParameter.OUTPUT_STREAM, outputStream);
+//	exporter.setParameter(JRExporterParameter.OUTPUT_FILE_NAME, outPutFileName);
+//	exporter.setParameter(JRXlsExporterParameter.IS_ONE_PAGE_PER_SHEET, Boolean.TRUE);
+
+        exporter.setExporterInput(new SimpleExporterInput(jasperPrint));    
+        exporter.setExporterOutput(new SimpleOutputStreamExporterOutput(outputStream));
+        SimpleXlsReportConfiguration configuration = new SimpleXlsReportConfiguration();
+        configuration.setOnePagePerSheet(true);
+        configuration.setDetectCellType(true);
+        configuration.setCollapseRowSpan(false);
+        exporter.setConfiguration(configuration);
+        exporter.exportReport();
+        byte[] report = outputStream.toByteArray();
+        response.setAttachment(report);
+        if(outPutFileName.endsWith(".pdf")) {
+            outPutFileName = outPutFileName.replace(".pdf",".xls");
+        }
+        response.setFilename(outPutFileName);   
+        logger.info("Excel creation time : "+ (System.currentTimeMillis() - start));
         return success;
     }
     
@@ -145,5 +187,55 @@ public class ReportService {
         }
         return attachmentFileNameList;
    }
-
+   
+   public ReportResponseDTO generateJasperReport(
+           String templateFolderName, 
+           String templateName, 
+           String fileName, 
+           List<Object> dataList,
+           Map parameters) throws JRException{
+       
+        fileName = fileName+".pdf";
+        ReportResponseDTO response = new ReportResponseDTO();
+        String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = webAppContextPath 
+                + "WEB-INF"+File.separator+"reports"+File.separator
+                + templateFolderName + File.separator + templateName+".jasper";
+        
+        JRBeanCollectionDataSource dataSource = 
+                new JRBeanCollectionDataSource(dataList);
+        long start = System.currentTimeMillis();
+        JasperPrint jasperPrint = JasperFillManager.fillReport(
+                compiledReportFilePath, parameters, dataSource);
+        System.out.println("Report filling time : "
+                + (System.currentTimeMillis() - start));
+        exportToPdf(jasperPrint, response, fileName);
+        response.setFilename(fileName);
+        return response;
+   } 
+   
+   public void convertToZipIncludingSubFolders(File topLevelDir, ZipOutputStream zipOut, String topLevelTempFolderPath) throws FileNotFoundException, IOException {
+        File[] filesInTopFolder = topLevelDir.listFiles();
+        if(filesInTopFolder.length == 0) {
+            zipOut.putNextEntry(new ZipEntry(topLevelDir.getPath().replace(topLevelTempFolderPath + File.separator, "") + File.separator));
+            return;
+        }
+        byte[] fileBuff = new byte[1024]; //Need to be dynamic
+        for(int i=0; i<filesInTopFolder.length; i++) {
+            if(filesInTopFolder[i].isDirectory()) {
+                convertToZipIncludingSubFolders(filesInTopFolder[i], zipOut, topLevelTempFolderPath);
+                continue;
+            }
+            FileInputStream fileInputStream = new FileInputStream(filesInTopFolder[i].getAbsolutePath());
+            zipOut.putNextEntry(new ZipEntry(filesInTopFolder[i].getPath().replace(topLevelTempFolderPath + File.separator, "")));
+            int currentFileLen = fileInputStream.read(fileBuff);
+            while(currentFileLen > 0) {
+                zipOut.write(fileBuff, 0, currentFileLen);
+                currentFileLen = fileInputStream.read(fileBuff);
+            }
+            zipOut.closeEntry();
+            fileInputStream.close();
+        }
+    }
+   
 }

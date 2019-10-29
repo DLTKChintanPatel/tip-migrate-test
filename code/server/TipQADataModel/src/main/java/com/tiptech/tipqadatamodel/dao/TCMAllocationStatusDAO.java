@@ -1,4 +1,4 @@
-// LINT_TAG 202B219078A35BC890BBA1B48C68ED057B581CD727AAD82B29EB1EC89F0B5D87
+// LINT_TAG 3290C3185313AEDE0CB897F6674D1BB8E87718A708FB84B77D7EB626F8A87865
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
@@ -116,5 +116,13 @@ public class TCMAllocationStatusDAO extends BaseDAO{
         logger.debug(q.getQueryString());
 
         return q.getResultList();
+    }
+
+    public TCMAllocationStatus getAllocationStatus(String title, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "title", title));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+
+        return querySingle(TCMAllocationStatus.class, conditions);
     }
 }

@@ -9,18 +9,31 @@
  New Fields: 
 */
 
-
-Insert Into SQL_UPDATE values ('o190509a', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190509b', '7.10.9', SYSDATE, SYSDATE); 
-Insert Into SQL_UPDATE values ('o190509c', '7.10.9', SYSDATE, SYSDATE); 
-Insert Into SQL_UPDATE values ('o190509d', '7.10.9', SYSDATE, SYSDATE); 
-Insert Into SQL_UPDATE values ('o190509e', '7.10.9', SYSDATE, SYSDATE);  
-Insert Into SQL_UPDATE values ('o190509f', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190509g', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190509h', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190509i', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190509j', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190509k', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190509l', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190509m', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190509n', '7.10.9', SYSDATE, SYSDATE);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190509n';
+  res := update_begin_step(filename, '7.10.9');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

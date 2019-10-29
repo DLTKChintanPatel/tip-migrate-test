@@ -1,0 +1,13 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('G_WORK_ORDER_TYPE');
+end;
+/
+ALTER TABLE G_WORK_ORDER_TYPE DISABLE ALL TRIGGERS;
+
+Insert into G_WORK_ORDER_TYPE (WORK_ORDER_TYPE,BUSINESS_UNIT,WORK_ORDER_TYPE_DESC,AUTO_ASSIGN_SERIAL_NUMBERS,R_STATUS,G_WORK_ORDER_TYPE_PK,SUPPRESS_AUTO_CREATE_TC,UPDATE_UID_ON_REASSIGN) values ('P','PRD','Production Work/Manufacturing Order','F','A',1,'F',null);
+ALTER TABLE G_WORK_ORDER_TYPE ENABLE ALL TRIGGERS;
+Commit;
+Exit;

@@ -1,3 +1,4 @@
+// LINT_TAG 3E6C34DC9E0AAB7F89A7B7A145AB4E3F94D1DD37D0363F53132AE88431C9863
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +24,7 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Repository(value = "GVendorSubtiersDAO")
 @Transactional
-public class GVendorSubtiersDAO {
+public class GVendorSubtiersDAO extends BaseDAO{
 
     @Autowired
     private SessionFactory sessionFactory;
@@ -81,5 +82,15 @@ public class GVendorSubtiersDAO {
             response = (gVendorSubtiersList.size() > 0);
         }
         return response;
+    }
+    
+    public GVendorSubtiers getGVendorSubtiersRecord(long GVendorPk, long GVendorSitesPk){
+        GVendorSubtiers gVendorSubtiers = new GVendorSubtiers();
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendorSubtiers.class);
+        cr.add(Restrictions.eq("GVendorPk", GVendorPk));
+        cr.add(Restrictions.eq("GVendorSitesPk", GVendorSitesPk));
+        gVendorSubtiers = (GVendorSubtiers) cr.uniqueResult();
+        return gVendorSubtiers;
     }
 }

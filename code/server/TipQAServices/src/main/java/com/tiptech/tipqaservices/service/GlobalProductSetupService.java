@@ -182,7 +182,7 @@ public class GlobalProductSetupService {
         PropertyHelper.copyProperties(request, newSetup, propertiesToIgnore);
         if(request.isIsCommentsUpdating()) {
             //businessUnit is not used for gSetup, so we use a hard coded business unit of '???'
-            long mtsn = memosDAO.updateMemo(session, "AC", request.getCommentsText(), "???", request.getCommentsMtsn());
+            long mtsn = memosDAO.updateMemo(session, "AC", request.getCommentsText(), "???", request.getCommentsMtsn()!= null ? request.getCommentsMtsn() : 0L);
             newSetup.setCommentsMtsn(mtsn);
         }
         List<GSetupModule> modList = request.getClientModuleList();

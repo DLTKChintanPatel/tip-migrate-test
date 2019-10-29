@@ -865,7 +865,7 @@ public class CriteriaDAO extends BaseDAO{
             record.setWhoModified((String)element[7]);
             record.setDateModified(element[8] != null ? (Date)element[8] : null);
 //            record.setrStatus((String)element[8]);
-//            record.setCritDesc((String)element[9]);
+            record.setCritDesc((String)element[9]);
             response.add(record);
         }
         return response;
@@ -2077,6 +2077,7 @@ public class CriteriaDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProcessCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("appliesToAm", "T"));
         if(!isNullorEmpty(processCode)){
             cr.add(Restrictions.like("processCode", processCode));
         }

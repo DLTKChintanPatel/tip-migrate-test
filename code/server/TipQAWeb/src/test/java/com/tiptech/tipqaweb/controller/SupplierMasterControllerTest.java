@@ -1,4 +1,4 @@
-// LINT_TAG 7BAF4C1249065E11A113A2FD5222D6BBAC60D679004FFA37CDD7D34E573A7B1C
+// LINT_TAG ABA01826D07F3325AF005064DD13636F4B8F2D981DA4E68213864A70AC6115EA
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -135,7 +135,7 @@ public class SupplierMasterControllerTest {
     private final String testSaveCommodityStatus = "testSaveCommodityStatus";
     private final String testGetCommodityStatusRecord = "testGetCommodityStatusRecord";
     private final String testProcessCommodityStatusMassUpdate = "testProcessCommodityStatusMassUpdate";
-    private final String testGetQualitativeAnanlysisData = "testGetQualitativeAnanlysisData";
+    private final String testGetQualitativeAnalysisData = "testGetQualitativeAnalysisData";
     private final String testUpdateSrQICRanks = "testUpdateSrQICRanks";
     private final String testDeleteCommodityStatus = "testDeleteCommodityStatus";
     private final String testGetCommCodeList = "testGetCommCodeList";
@@ -1690,12 +1690,12 @@ public class SupplierMasterControllerTest {
     }
 
     /**
-     * Test of getQualitativeAnanlysisData method, of class
+     * Test of getQualitativeAnalysisData method, of class
      * SupplierMasterController.
      */
     //@Ignore
     @Test
-    public void testGetQualitativeAnanlysisData() {
+    public void testGetQualitativeAnalysisData() {
         try {
             //Arrange
             SrQICRanksRequestDTO req = null;
@@ -1703,37 +1703,37 @@ public class SupplierMasterControllerTest {
             SrQICRanksResponseDTO expResult = null;
 
             //Act
-            SrQICRanksResponseDTO result = instance.getQualitativeAnanlysisData(req);
+            SrQICRanksResponseDTO result = instance.getQualitativeAnalysisData(req);
 
             //Assert
             assertEquals(expResult, result);
-            System.out.println(testGetQualitativeAnanlysisData + nullRequest + testPassed);
+            System.out.println(testGetQualitativeAnalysisData + nullRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetQualitativeAnanlysisData + nullRequest + testFailed + e);
+            fail(testGetQualitativeAnalysisData + nullRequest + testFailed + e);
         }
     }
 
     /**
-     * Test of getQualitativeAnanlysisData method, of class
+     * Test of getQualitativeAnalysisData method, of class
      * SupplierMasterController.
      */
     //@Ignore
     @Test
-    public void testGetQualitativeAnanlysisData_EmptyRequest() {
+    public void testGetQualitativeAnalysisData_EmptyRequest() {
         try {
             //Arrange
             SrQICRanksRequestDTO req = new SrQICRanksRequestDTO();
             SupplierMasterController instance = new SupplierMasterController();
 
             //Act
-            SrQICRanksResponseDTO result = instance.getQualitativeAnanlysisData(req);
+            SrQICRanksResponseDTO result = instance.getQualitativeAnalysisData(req);
             resultValue = result.getMessage();
 
             //Assert
             assertTrue(resultValue.contains(expValue));
-            System.out.println(testGetQualitativeAnanlysisData + emptyRequest + testPassed);
+            System.out.println(testGetQualitativeAnalysisData + emptyRequest + testPassed);
         } catch (AssertionError e) {
-            fail(testGetQualitativeAnanlysisData + emptyRequest + testFailed + e);
+            fail(testGetQualitativeAnalysisData + emptyRequest + testFailed + e);
         }
     }
 

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncSubassyComponentInfo" pageWidth="550" pageHeight="842" columnWidth="550" leftMargin="0" rightMargin="0" topMargin="0" bottomMargin="0" uuid="6ea70d1e-1462-4a6e-905a-eeab83eae67d">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="partNumber" class="java.lang.String"/>
+	<field name="partDescription" class="java.lang.String"/>
+	<field name="serialNumber" class="java.lang.String"/>
+	<field name="childNcNumber" class="java.lang.String"/>
+	<field name="referenceDesignator" class="java.lang.String"/>
+	<field name="assignedTo" class="java.lang.String"/>
+	<field name="status" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<detail>
+		<band height="120" splitType="Stretch">
+			<rectangle>
+				<reportElement x="1" y="15" width="549" height="105" uuid="8404d2d3-43dc-4bb7-acec-32bcb5e4a8a7"/>
+			</rectangle>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="0" width="550" height="15" backcolor="#CCCCCC" uuid="c8d3606f-3780-4954-9e83-8f94187a78ac">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<textElement>
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+					<paragraph leftIndent="5"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Subassembly/Component Part Information"]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement x="1" y="25" width="146" height="18" uuid="9577b548-0b81-43d4-bb00-a0bb5ccad2c3"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Part Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="61" width="146" height="18" uuid="737fb67d-51c8-472c-ad8b-de1adddb6642"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Serial Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="0" y="79" width="147" height="18" uuid="2bafa713-0380-48ad-81ed-2d5ce70d6a47"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Child NC Number]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="97" width="146" height="18" uuid="25190a0f-3f25-4793-96bd-d6400dce4fb2"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Reference Designator]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="344" y="79" width="91" height="18" uuid="cb3ccefd-91c9-49ba-89ca-317d44dcc7e4"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Status]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="344" y="61" width="91" height="18" uuid="2fee96b1-efea-459c-b0d9-effacfbd97db"/>
+				<textElement textAlignment="Right">
+					<font isBold="true"/>
+				</textElement>
+				<text><![CDATA[Assigned To]]></text>
+			</staticText>
+			<textField isBlankWhenNull="true">
+				<reportElement x="157" y="25" width="187" height="18" uuid="70260685-76d8-498c-b0bc-c147fd34db32"/>
+				<textFieldExpression><![CDATA[$F{partNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="157" y="61" width="187" height="18" uuid="3301b091-0b3a-43e9-b3ef-0bb04e6e3303"/>
+				<textFieldExpression><![CDATA[$F{serialNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="157" y="79" width="187" height="18" uuid="8f0f7a02-9c19-48c0-acd3-241eb0b971ff"/>
+				<textFieldExpression><![CDATA[$F{childNcNumber}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="157" y="97" width="187" height="18" uuid="2edd6685-c232-40bb-87e4-ffc8bdb80e0e"/>
+				<textFieldExpression><![CDATA[$F{referenceDesignator}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="157" y="43" width="393" height="18" uuid="3097e5fb-bc12-4bbd-9e74-a253b2b12577"/>
+				<textFieldExpression><![CDATA[$F{partDescription}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="442" y="61" width="108" height="18" uuid="cd09b48b-d769-41c1-9bea-396f0ddca778"/>
+				<textFieldExpression><![CDATA[$F{assignedTo}]]></textFieldExpression>
+			</textField>
+			<textField isBlankWhenNull="true">
+				<reportElement x="442" y="79" width="108" height="18" uuid="8ed1169e-41b5-48c9-ba40-377cd91a3169"/>
+				<textFieldExpression><![CDATA[$F{status}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

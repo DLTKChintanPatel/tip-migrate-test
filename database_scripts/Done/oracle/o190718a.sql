@@ -9,16 +9,43 @@
  New Fields: 
 */
 
-create table MATERIAL_EXPIR_SUP_OVERRIDE (
-  MOD_LINK_FROM varchar2(20 char) not null,
-  MOD_LINK_PK number(10, 0) not null,
-  MOD_LINK_REV number(10, 0),
-  OVERRIDE_MTSN number(10, 0) not null,
-  OVERRIDE_ATTACHMENT_GRP number(10, 0) not null,
-  WHO_APPROVED varchar2(8 char) not null,
-  DATE_APPROVED date not null,
-  BUSINESS_UNIT varchar2(3 char) not null,
-  OVERRIDDEN_FOR varchar2(8 char)
-);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190718a';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate 
+	  'create table MATERIAL_EXPIR_SUP_OVERRIDE (
+	    MOD_LINK_FROM varchar2(20 char) not null,
+		MOD_LINK_PK number(10, 0) not null,
+		MOD_LINK_REV number(10, 0),
+		OVERRIDE_MTSN number(10, 0) not null,
+		OVERRIDE_ATTACHMENT_GRP number(10, 0) not null,
+		WHO_APPROVED varchar2(8 char) not null,
+		DATE_APPROVED date not null,
+		BUSINESS_UNIT varchar2(3 char) not null,
+		OVERRIDDEN_FOR varchar2(8 char)
+	  )'; 
 
-Insert Into SQL_UPDATE values ('o190718a', '7.10.10', SYSDATE, SYSDATE);
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
+/

@@ -1,3 +1,4 @@
+// LINT_TAG EB7B2B1B5EDFCE913E15ABF1754FC9A057117C6DA2A914367BD1E2DBD896CF4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,11 +12,10 @@ import java.util.List;
  *
  * @author jmc
  */
-public class SrCommodityStatusListResponseDTO {
+public class SrCommodityStatusListResponseDTO extends BaseDTO {
  
     private List<SrCommodityStatusResponseDTO> commodityStatusResponseDTO;
     private String businessUnit;
-    private String message;
 
     public SrCommodityStatusListResponseDTO() {
     }
@@ -36,13 +36,4 @@ public class SrCommodityStatusListResponseDTO {
         this.businessUnit = businessUnit;
     }
 
-    public String getMessage() {
-        return message;
-    }
-
-    public void setMessage(String message) {
-        this.message = message;
-    }
-    
-    
 }

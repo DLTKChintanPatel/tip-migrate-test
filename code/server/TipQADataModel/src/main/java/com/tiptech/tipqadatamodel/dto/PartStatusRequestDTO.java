@@ -1,3 +1,4 @@
+// LINT_TAG AA513F60993DB2C53168BFD56177A0AEF3B84D0F8E1A5ED15E3C565E8E10A8BE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ public class PartStatusRequestDTO {
     private String siteCode;
     private String partNumber;
     private String srCategory;
+    private boolean manageSupplierBySiteCode;
 
     public PartStatusRequestDTO() {
     }
@@ -67,6 +69,14 @@ public class PartStatusRequestDTO {
 
     public void setSrCategory(String srCategory) {
         this.srCategory = srCategory;
+    }
+
+    public boolean isManageSupplierBySiteCode() {
+        return manageSupplierBySiteCode;
+    }
+
+    public void setManageSupplierBySiteCode(boolean manageSupplierBySiteCode) {
+        this.manageSupplierBySiteCode = manageSupplierBySiteCode;
     }
 
     public boolean validate() throws Exception {

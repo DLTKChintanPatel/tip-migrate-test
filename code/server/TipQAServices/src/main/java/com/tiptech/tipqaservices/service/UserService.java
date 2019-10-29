@@ -1,4 +1,4 @@
-// LINT_TAG FF6075E6722DA51324FB8F8829D5D939534204615FA9AB605A6B0DA0ADA69040
+// LINT_TAG 9D2675E67DB76B07D810654D1A2B9334A07A7A04E0E32C42932E3998FB8AE837
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -203,15 +203,20 @@ public class UserService {
         }
 
         GSetup gSetup = gSetupDAO.getGSetup();
-        if(gSetup.getPasswdInactiveNumDays() != null && gSetup.getPasswdInactiveNumDays() > 0) {
-            Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdInactiveNumDays());
-            Date today = dateUtils.getCurrentDBDate();
-            if(dateNeeded.before(today)) {
-                userLoginResponseDTO.setLoginId(loginId);
-                userLoginResponseDTO.setMessage("Expired login id");
-                return userLoginResponseDTO;
-            }
-        }
+        gSetup.setFrcPasswordChg(new Long(90));
+        short inactiveDays = 365; 
+        gSetup.setPasswdInactiveNumDays(inactiveDays);
+        
+        //Commented incorrect logic to check inactive login id we need to use Last Login Date (instead of last password change date)
+//        if(gSetup.getPasswdInactiveNumDays() != null && gSetup.getPasswdInactiveNumDays() > 0) {
+//            Date dateNeeded = dateUtils.addDay(acIds.getPasswordChgDate(), gSetup.getPasswdInactiveNumDays());
+//            Date today = dateUtils.getCurrentDBDate();
+//            if(dateNeeded.before(today)) {
+//                userLoginResponseDTO.setLoginId(loginId);
+//                userLoginResponseDTO.setMessage("Expired login id");
+//                return userLoginResponseDTO;
+//            }
+//        }
 
         if(StringHelper.isNullorEmpty(businessUnitName)) {
             businessUnitName = acIds.getDfltBusinessUnit();
@@ -304,7 +309,9 @@ public class UserService {
         // only check if we don't already have to change pw
         if(!"T".equals(userLoginResponseDTO.getForcePasswordChange())
                 && gSetup.getFrcPasswordChg() != null
-                && gSetup.getFrcPasswordChg() > 0) {
+                && gSetup.getFrcPasswordChg() > 0
+                && !applicationId.equals(EnumTypes.APPLICATION_ID.SQM_AUTHENTICATED)
+                && !applicationId.equals(EnumTypes.APPLICATION_ID.SFE_AUTHENTICATED)) { //Do not check if user is login through 3rd party
             Date chgDate = acIds.getPasswordChgDate();
             Date today = dateUtils.getCurrentDBDate();
             Date target = dateUtils.addDay(chgDate, gSetup.getFrcPasswordChg().intValue());

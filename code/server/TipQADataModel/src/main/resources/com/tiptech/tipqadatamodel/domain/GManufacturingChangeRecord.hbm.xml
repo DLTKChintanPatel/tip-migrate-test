@@ -11,10 +11,10 @@
             </generator>
         </id>
         <property name="planNumber" type="long">
-            <column length="10" scale="0" name="PLAN_NUMBER" not-null="true"/>
+            <column precision="10" scale="0" name="PLAN_NUMBER" not-null="true"/>
         </property>
         <property name="planRevision" type="long">
-            <column length="10" scale="0" name="PLAN_REVISION" not-null="true"/>
+            <column precision="10" scale="0" name="PLAN_REVISION" not-null="true"/>
         </property>
         <property name="changeEvent" type="string">
             <column name="CHANGE_EVENT" length="1" not-null="true">
@@ -34,7 +34,7 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="approvalStatus" type="string">
-            <column name="APPROVAL_STATUS" length="8" not-null="true"/>
+            <column name="APPROVAL_STATUS" length="8"/>
         </property>
     </class>
 </hibernate-mapping>

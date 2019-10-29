@@ -40,7 +40,7 @@
             </column>
         </property>
         <property name="componentRev" type="string">
-            <column length="6" name="COMPONENT_REV">
+            <column length="10" name="COMPONENT_REV">
                 <comment>Component Item Revision.</comment>
             </column>
         </property>

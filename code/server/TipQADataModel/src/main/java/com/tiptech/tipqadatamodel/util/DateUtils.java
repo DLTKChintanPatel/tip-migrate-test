@@ -11,9 +11,12 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.EnumSet;
 import java.util.Objects;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Component;
+import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -28,6 +31,9 @@ public class DateUtils {
     
     @Autowired
     GWorkDaysDAO gWorkDaysDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
 
     
     public static final String oracleISOSql = "YYYY-MM-DD HH24:MI:SS";
@@ -79,7 +85,6 @@ public class DateUtils {
      * @return workingTimeInMinutes
      */
     public int getWorkingTimeBetweenTheDates(Date startDate, Date endDate, String businessUnit) {
-        
         if(startDate == null || endDate == null || (endDate.compareTo(startDate) < 0)) {
             throw new IllegalArgumentException("Date parameters are incorrect");
         }
@@ -186,6 +191,118 @@ public class DateUtils {
         }
         return workingTimeInMins;
     }
+    
+    public int getWorkingTimeBetweenTheDates(Session session, Date startDate, Date endDate, String businessUnit) {
+        if(startDate == null || endDate == null || (endDate.compareTo(startDate) < 0)) {
+            throw new IllegalArgumentException("Date parameters are incorrect");
+        }
+        
+        Date startDateWithoutTime = truncate(startDate);
+        Date endDateWithoutTime = truncate(endDate);
+        int workingTimeInMins = 0;
+        
+        /**
+         * STEP 1: Determine the sum of working hours between the start and end dates [exclusive sum]
+         */
+        Calendar cal = Calendar.getInstance();
+        cal.setTime(startDateWithoutTime);
+        cal.add(Calendar.DATE, 1);
+        while((cal.getTime().compareTo(endDateWithoutTime)) < 0) {
+            workingTimeInMins += (
+                    gWorkDaysDAO.checkWorkDayAndGetGAgeHoursForDate(session, cal.getTime(), cal.get(Calendar.DAY_OF_WEEK), businessUnit) * 60);
+            cal.add(Calendar.DATE, 1);
+        }
+
+        /**
+         * STEP 2 : Determine the sum of working hours on the start date
+         */
+        cal.setTime(startDate);
+        int startedHr = cal.get(Calendar.HOUR_OF_DAY);
+        int startedMin = cal.get(Calendar.MINUTE);
+
+        /**
+         * If the start time minute value is > 0, increment the hour. We will
+         * account for the worked minutes in step : 3
+         */
+        if (startedMin > 0) {
+            startedHr++;
+        }
+
+        /**
+         * This can happen only if the start time is after 11 PM ie., the minute
+         * value is > 0. Hence discard the start day. If not calculate the work
+         * hours in the start day. (Only if startDate is less than endDate)
+         */
+        if (startedHr <= 23 && startDateWithoutTime.compareTo(endDateWithoutTime) < 0) {
+
+            GAgeHoursEnum startedHourValue = GAgeHoursEnum.values()[startedHr];
+            workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
+                    session,
+                    truncate(cal.getTime()),
+                    cal.get(Calendar.DAY_OF_WEEK),
+                    businessUnit,
+                    EnumSet.range(startedHourValue, GAgeHoursEnum.H24).toArray()) * 60);
+        }
+        /**
+         * STEP3 : Account for the minute value in start time. This captures the
+         * minutes worked before the next hour 
+         * ( Only if startDate is less than endDate 
+         *  or 
+         *  startDate is same as endDate and but action hours are not same)
+         */
+        if(startDateWithoutTime.compareTo(endDateWithoutTime) < 0 || (startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() != endDate.getHours())) {
+            workingTimeInMins += (59 - startedMin);
+        }
+
+        /**
+         * STEP 4 : Determine the sum of working hours on the end date
+         */
+        cal.setTime(endDate);
+        int endedHr = cal.get(Calendar.HOUR_OF_DAY);
+        int endedMin = cal.get(Calendar.MINUTE);
+
+        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && (startedHr < endedHr)) {
+            /**
+            * IF START AND END IS ON SAME DAY BUT NO IN SAME HOURS
+            */
+            GAgeHoursEnum startedHourValue = GAgeHoursEnum.values()[startedHr];
+            GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[endedHr];
+                workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
+                    session,
+                    truncate(cal.getTime()),
+                    cal.get(Calendar.DAY_OF_WEEK),
+                    businessUnit,
+                    EnumSet.range(startedHourValue, endedHourValue).toArray()) * 60);
+        } else if( startDateWithoutTime.compareTo(endDateWithoutTime) < 0 ){
+            /**
+            * IF END HOUR IS BY MIDNIGHT, IGNORE CALCULATING FOR THE DAY SINCE WE
+            * NEED TO ACCOUNT ONLY FOR THE MINUTES
+            */
+           GAgeHoursEnum endedHourValue = GAgeHoursEnum.values()[endedHr];
+           if (!GAgeHoursEnum.H1.equals(endedHourValue)) {
+               workingTimeInMins += (gWorkDaysDAO.getNumberOfWorkHoursInAWorkDay(
+                       session,
+                       truncate(cal.getTime()),
+                       cal.get(Calendar.DAY_OF_WEEK),
+                       businessUnit,
+                       EnumSet.range(GAgeHoursEnum.H1, endedHourValue).toArray()) * 60);
+           }
+        }
+        /**
+         * STEP5 : Account for the minute value in end time. This captures the
+         * minutes worked before the next hour
+         */
+        workingTimeInMins += endedMin;
+
+        /**
+         * IF START AND END DATE IS SAME AS WELL AS HOURS ARE ALSO SAME THAN REMOVE MINUTE ON WHICH NOONE WORKED
+         */
+        if(startDateWithoutTime.compareTo(endDateWithoutTime) == 0 && startDate.getHours() == endDate.getHours()){
+            workingTimeInMins -= startedMin;
+        }
+        return workingTimeInMins;
+    }
+    
 
     public Date getDateTime() {
         Calendar cal = Calendar.getInstance();

@@ -8,13 +8,41 @@
        desc: Add new Export Classification table
 */
 
-Create Table AC_EXPORT_CLASSIFICATION (
-  EXPORT_CLASSIFICATION VARCHAR2(50 char) NOT NULL,
-  EXPORT_CLASSIFICATION_DESC VARCHAR2(255 char),
-  R_STATUS VARCHAR2(1 char) NOT NULL,
-  BUSINESS_UNIT VARCHAR2(3 char) NOT NULL
-);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190718d';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate 
+	  'Create Table AC_EXPORT_CLASSIFICATION (
+	    EXPORT_CLASSIFICATION VARCHAR2(50 char) NOT NULL,
+		EXPORT_CLASSIFICATION_DESC VARCHAR2(255 char),
+		R_STATUS VARCHAR2(1 char) NOT NULL,
+		BUSINESS_UNIT VARCHAR2(3 char) NOT NULL
+	  )'; 
 
-ALTER TABLE AC_EXPORT_CLASSIFICATION ADD CONSTRAINT AC_EXPORT_CLASSIFICATION_PK PRIMARY KEY (EXPORT_CLASSIFICATION, BUSINESS_UNIT);
-
-Insert Into SQL_UPDATE values ('o190718d', '7.10.10', SYSDATE, SYSDATE);
+	  Execute Immediate
+	  'ALTER TABLE AC_EXPORT_CLASSIFICATION ADD CONSTRAINT AC_EXPORT_CLASSIFICATION_PK PRIMARY KEY (EXPORT_CLASSIFICATION, BUSINESS_UNIT)';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+      commit;
+	  
+    end;
+  End If;	 
+END;
+/

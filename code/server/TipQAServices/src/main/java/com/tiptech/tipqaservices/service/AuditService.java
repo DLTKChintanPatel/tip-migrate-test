@@ -1,4 +1,4 @@
-// LINT_TAG 1CB54AD1E4F26BA327D5483F961A86134038350076C659182CBE58D68878C17E
+// LINT_TAG 67CCEBF92F844789C653E6111555751715CA32AC8C8B1AE5361E1A620EB86FF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -165,6 +165,7 @@ import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCaTypeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateAmTypeToCommCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ViewableAuditTypeListRequestDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AmApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.AmApprovalResponseDTO;
@@ -344,6 +345,9 @@ public class AuditService {
     
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectAccess projectAccess;
     
     public AuditIdentificationResponseDTO getAuditIdentification(AuditIdentificationRequestDTO req) throws Exception{
         
@@ -698,7 +702,11 @@ public class AuditService {
             specialHandling(qOptions);
         }
         
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus());
+        //Project access
+        String cond = projectAccess.createProjectSQL("AM_RECORD.PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
+        
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, req.getrStatus(), userInfo.getRestrictCustomer());
         List<AuditListResultDTO> resultList = new ArrayList<>();
         
         for(AuditListResultDTO audit: tempList){
@@ -750,7 +758,7 @@ public class AuditService {
         List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
         List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
-        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, null);
+        List<AuditListResultDTO> tempList = auditDAO.getAuditList(userInfo.getSuppliers(), businessUnitList, auditTypesToView, qOptions, null, userInfo.getRestrictCustomer());
         List<AuditListResultDTO> resultList = new ArrayList<>();
         for(AuditListResultDTO audit: tempList){
             boolean isAllowedToView = true;
@@ -2065,6 +2073,9 @@ public class AuditService {
 //        List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
 //        List<String> auditTypesToEdit = allowDenyMap.get("AMTypesEdit");//            partNumbers = auditDAO.getPartsByAudit(audit.getAmSn(), audit.getBusinessUnit());
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomer(userInfo.getRestrictCustomer());
+        }
         List<AmRecord> tempList = auditDAO.getAuditSchedulingList(request, businessUnitList);
 //        List<AuditListResultDTO> resultList = new ArrayList<>();
 //        for(AuditListResultDTO audit: tempList){

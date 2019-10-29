@@ -1,4 +1,4 @@
-// LINT_TAG 94E8DA8EF0A16F0483096E4502C3CF5567BFE8AAB434EDAC392A18676AEBEAD1
+// LINT_TAG 6E00ABFB72DC6E1C2B04CE71714960A42FC7F4663D6F7A0AFBEE0876932B6A6A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -52,6 +52,9 @@ public class GWorkOrderOperationSteps  extends DomainBase {
      private BigDecimal qtyNcr;
      private BigDecimal qtyMfg;
      private long opcodeRevision;
+     private long planNumber;
+     private long planRevision;
+     private String planApprovalStatus;
 
     public GWorkOrderOperationSteps() {
     }
@@ -128,6 +131,15 @@ public class GWorkOrderOperationSteps  extends DomainBase {
         if (queryResponse[39] != null) {
             this.opcodeRevision = ((BigDecimal)queryResponse[39]).longValueExact();
         }
+        if (queryResponse[40] != null) {
+            this.planNumber = ((BigDecimal) queryResponse[40]).longValue();
+        }
+        if (queryResponse[41] != null) {
+            this.planRevision = ((BigDecimal) queryResponse[41]).longValue();
+        }
+        if (queryResponse[42] != null) {
+            this.planApprovalStatus = (String) queryResponse[42];
+        }
     }
     
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId, long routeRev, String operationCode, long stepOrder, String altOperation, String businessUnit, String operationStatus, String launchExternalType, String RStatus, long hostItemid, long stepOrderSub, String fromHost, String reworkStep, long stepOrderMtsn, long stepOrderAttachmentGrp, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
@@ -195,6 +207,14 @@ public class GWorkOrderOperationSteps  extends DomainBase {
        this.qtyNcr = qtyNcr;
        this.qtyMfg = qtyMfg;
        this.opcodeRevision = opcodeRevision;
+    }
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
     }
    
     public long getGWorkOrderOperStepsPk() {
@@ -478,9 +498,21 @@ public class GWorkOrderOperationSteps  extends DomainBase {
         this.opcodeRevision = opcodeRevision;
     }
 
+    public long getPlanNumber() {
+        return planNumber;
+    }
 
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
 
+    public long getPlanRevision() {
+        return planRevision;
+    }
 
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
 }
 
 

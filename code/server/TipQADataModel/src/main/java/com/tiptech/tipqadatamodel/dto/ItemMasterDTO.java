@@ -1,4 +1,4 @@
-// LINT_TAG D57B7A7DA2253F93291AFFA6EA25EE930CE58A953BC885A7D9CFF1CAA98C8A5
+// LINT_TAG 8FB61F22F4AB0B0D87E297C14B1A93FF827F31C33873E99B83906B59600D029E
 /*
  */
 package com.tiptech.tipqadatamodel.dto;
@@ -7,6 +7,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
@@ -45,8 +47,8 @@ public class ItemMasterDTO {
     private String traceByDateCode;
     private String traceByReceiverNumber;
     private String whoModified;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
     private String unitOfMeasure;
     private String modelNumber;

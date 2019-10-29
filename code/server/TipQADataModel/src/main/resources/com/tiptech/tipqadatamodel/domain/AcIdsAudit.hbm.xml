@@ -193,18 +193,18 @@
             <comment>Password Salt</comment>
         </column>
     </property>
-<!--    <property name="partEngineer" type="string">
+    <property name="partEngineer" type="string">
       <column length="12" name="PART_ENGINEER">
         <comment>Part Engineer</comment>
       </column>
-    </property>-->
+    </property>
     <property name="mobilePhone" type="string">
       <column length="25" name="MOBILE_PHONE">
         <comment>Vendor Site Mobile Phone Number.</comment>
       </column>
     </property>
     <property name="attachmentGrpSignature" type="long">
-      <column name="ATTACHMENT_GRP_SIGNATURE" not-null="true" precision="10" scale="0">
+      <column name="ATTACHMENT_GRP_SIGNATURE" precision="10" scale="0">
         <comment>Attachment Group: Digital Signature.</comment>
       </column>
     </property>

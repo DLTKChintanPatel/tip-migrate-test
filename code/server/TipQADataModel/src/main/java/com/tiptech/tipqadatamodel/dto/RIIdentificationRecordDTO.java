@@ -1,4 +1,4 @@
-// LINT_TAG E823D5603C0C8EF26D30E062328D32121320319F73BCCC3FB5D382BD8EB315FA
+// LINT_TAG 370766B12842C1E8152C723E2C0DE7A4ABB4B5054DC354A922279A3AF12E69B8
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.RiRecord;
@@ -19,6 +19,7 @@ public class RIIdentificationRecordDTO extends BaseDTO {
     private List<RiTransactDTO> transactList;
     private List<LinkedNcDTO> linkedNcRecords;
     private String auditCommentsText;
+    private String traceBySerialNumber;
 
     private List<String> userAcceptedWarnings;
 
@@ -127,6 +128,14 @@ public class RIIdentificationRecordDTO extends BaseDTO {
 
     public void setLinkedNcRecords(List<LinkedNcDTO> linkedNcRecords) {
         this.linkedNcRecords = linkedNcRecords;
+    }
+    
+    public String getTraceBySerialNumber() {
+        return traceBySerialNumber;
+    }
+
+    public void setTraceBySerialNumber(String traceBySerialNumber) {
+        this.traceBySerialNumber = traceBySerialNumber;
     }
 
     @Override
