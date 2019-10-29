@@ -189,10 +189,21 @@ public class CorrectiveActionReportService {
                 String actualfolderPath = reportTempFolder+File.separator + folderName;
                 File file = new File(actualfolderPath);
                 if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-                    for( Map.Entry attach : attatchmentsList.entrySet()){
-                        OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + (String) attach.getKey());
-                        attachOutStream.write((byte[]) attach.getValue());
-                        attachOutStream.close();
+                    for (Map.Entry attach : attatchmentsList.entrySet()) {
+                        OutputStream attachOutStream = null;
+                        try {
+                            attachOutStream = new FileOutputStream(actualfolderPath + File.separator + (String) attach.getKey());
+                            if (attach != null && attach.getValue() != null) {
+                                attachOutStream.write((byte[]) attach.getValue());
+                            }
+                            attachOutStream.close();
+                        } catch (FileNotFoundException fnfe) {
+                            fnfe.printStackTrace(); //File does not exist
+                            if (attachOutStream != null) {
+                                attachOutStream.close();
+                            }
+                            attachOutStream = null;
+                        }
                     }
                     OutputStream pdfOutStream = new FileOutputStream(actualfolderPath + File.separator + responseRelatedAttachments.getFilename());
                     pdfOutStream.write(responseRelatedAttachments.getAttachment());
