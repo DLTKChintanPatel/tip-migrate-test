@@ -21,6 +21,8 @@ import { openManufacturerFindForm } from '../manufacturerFindForm/manufacturerFi
 import { openSupplierFindForm } from '../supplierFindForm/supplierFindForm.controller';
 import { openProgramFindForm } from '../programFindForm/programFindForm.controller';
 import { openProcessCodeFindForm } from '../processCodeFindForm/processCodeFindForm.controller';
+import { getDefaultHtmlEditorConfig } from '../../components.controller';
+
 import Enums from '../enums';
 
 var parentScope = {};
@@ -1737,6 +1739,29 @@ class CopyMultiNcFormController {
             }
         ];
         return columns;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.setChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.newNcLines[0].description',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 
