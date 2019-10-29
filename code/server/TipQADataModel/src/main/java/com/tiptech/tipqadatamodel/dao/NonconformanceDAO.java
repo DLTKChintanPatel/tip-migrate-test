@@ -1,4 +1,4 @@
-// LINT_TAG C39BC8A8BAFB6BAA7839E144FE83F9DAE5FE416080608267CDA910BEC8444047
+// LINT_TAG BB07F6DF31EC819428F398F242A1F575DF10BBC220800D44BD60EC5BDFC0ADB0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -5047,10 +5047,6 @@ public class NonconformanceDAO extends BaseDAO {
             ncListingQuery.setParameter("ncProgramCode", request.getNcProgramcode());
         }
         
-        if(!StringHelper.isNullorEmpty(request.getBusinessUnit())){
-            ncListingQuery.setParameter("businessUnit", request.getBusinessUnit());
-        }
-        
         if(!StringHelper.isNullorEmpty(request.getNcReceivernumber())){
             ncListingQuery.setParameter("ncReceiverNumber", request.getNcReceivernumber());
         }
@@ -5063,8 +5059,6 @@ public class NonconformanceDAO extends BaseDAO {
             ncListingQuery.setParameter("ncWorkCenter", request.getWorkCenter());
         }
         
-        ncListingQuery.setParameter("loginId", loginId);
-        ncListingQuery.setParameter("businessUnit", request.getBusinessUnit());
         ncListingQuery.setParameterList("ncTypes", request.getNcTypes());
         ncListingQuery.setParameterList("ncStatuses", request.getNcStatus());
         ncListingQuery.setParameterList("businessUnits", businessUnits);
@@ -5189,18 +5183,11 @@ public class NonconformanceDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(request.getNcProject())){
             query.append("AND NONCONFORM.NC_PROJECT = :ncProject ");
         }
-        else{
-            query.append("AND NONCONFORM.NC_PROJECT is null ");
+        
+        String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", loginId, businessUnit, true);
+        if(!StringHelper.isNullorEmpty(cond)) {
+            query.append(cond); 
         }
-        if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)) {
-           query.append("AND ( SUBSTR(NONCONFORM.nc_project,1,25)  not in (select  \n" 
-                    +"	SUBSTR(PROJECT,1,25)  from G_PROJECT_ID_REL WHERE  (LOGINID = :loginId)\n" 
-                    +"	 AND (BUSINESS_UNIT = :businessUnit))) ");
-       } else if (ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.MSSQL)) {
-           query.append("AND ( SUBSTRING(NONCONFORM.nc_project,1,25)  not in (select  \n" 
-                    +"	SUBSTRING(PROJECT,1,25)  from G_PROJECT_ID_REL WHERE  (LOGINID = :loginId)\n" 
-                    +"	 AND (BUSINESS_UNIT = :businessUnit))) ");
-       }
         
         if(!StringHelper.isNullorEmpty(request.getCustomerNumber())){
             query.append("AND NONCONFORM.CUSTOMER_NUMBER = :customerNumber ");
