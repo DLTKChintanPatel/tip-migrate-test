@@ -1,4 +1,4 @@
-// LINT_TAG 7E2DACC3697E5CE7C7108FC3C014FB2E7231DC447331F9CFAF27ED45C784BB55
+// LINT_TAG F48F8AB84942944328A31E379B3145ED4EA7B9A19283C535B0E252C2ABB1577
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -558,6 +558,7 @@ class SmGeneralController extends SupplierMasterController {
                             this.domain.dataEdited = false;
                             this.domain.isCreating = false;
                             this.domain.setSupplierSelected(true);
+                            this.domain.setSupplierReadOnly(false);
                         }
                     });
             } else {

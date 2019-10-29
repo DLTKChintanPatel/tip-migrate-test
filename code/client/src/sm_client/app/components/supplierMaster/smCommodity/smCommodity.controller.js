@@ -1,4 +1,4 @@
-// LINT_TAG 91AED695716677701AEC6466276F5FCB02BB8E27599B021C449B72A69E5BC01F
+// LINT_TAG 5C6779AEA8DEEB94FAC5B692E076EF95298B5F1CDEB5E7AEADA5D42EC99155B2
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -39,7 +39,9 @@ class SmCommodityController extends SupplierMasterController {
         this.comodityCodeList = [];
         this.supplierStatusList1 = [];
         this.smCommodityGridData = [];
+
         let self = this;
+        this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -93,11 +95,12 @@ class SmCommodityController extends SupplierMasterController {
         });
 
         $scope.$on('SR_RECORD_SAVE', function () {
-            self.processMassUpdate();
+            self.saveCommodityStatus();
+            //self.processMassUpdate();
         });
 
         $scope.$on('SR_RECORD_CANCEL', function () {
-            //self.activate();
+            $log.info("cancel");
         });
 
         this.checkPrerequisites();
@@ -163,7 +166,6 @@ class SmCommodityController extends SupplierMasterController {
             }
             // this.domain.setDomainData(e.data);
         };
-
         gridConfig['onRowUpdating'] = (e) => {
             $log.info('onRowUpdating: ', e);
             e.cancel = true;
@@ -194,6 +196,9 @@ class SmCommodityController extends SupplierMasterController {
 
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
+            let defer = $.Deferred();
+            this.validateNewCommodity(e.data, defer);
+            e.cancel = defer.promise();
         };
         let superCustomizeColumns = gridConfig['customizeColumns'];
         gridConfig['customizeColumns'] = ( columns, refreshColumnOnly) => {
@@ -255,10 +260,15 @@ class SmCommodityController extends SupplierMasterController {
                 }
             });
         };
-        gridConfig['onRowRemoving'] = (e) => {
-            $log.info('onRowRemoving', e);
-            let rowToDelete = e.data;
-            this.deleteGridRows(rowToDelete);
+        // gridConfig['onRowRemoving'] = (e) => {
+        //     $log.info('onRowRemoving', e);
+        //     let rowToDelete = e.data;
+        //     this.deleteGridRows(rowToDelete);
+        // };
+        gridConfig['onRowRemoved'] = (e) => {
+            $log.info('onRowRemoved', e);
+            gridSaveEditData(this.smCommodityGridContainer);
+            this.saveCommodityStatus(true);
         };
         gridConfig['onInitNewRow'] = (e) => {
             let newRow = {};
@@ -281,7 +291,10 @@ class SmCommodityController extends SupplierMasterController {
 
             this.newRow.dateModified = this.newRow.dateModified ? this.dateToFrmtDate(this.newRow.dateModified) : null;
         };
-
+        gridConfig['onRowInserted'] = (e) => {
+            $log.info('onRowInserted', e);
+            this.saveCommodityStatus(e.data);
+        };
         gridConfig['stateStoring'] = initGridStateStoring(this, this.smCommodityGridContainer, this.smCommodityGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smCommodityGridContainer, this.smCommodityGenericName, this.gridConfigList, this.vari[0]);
         return gridConfig;
@@ -414,6 +427,7 @@ class SmCommodityController extends SupplierMasterController {
         $log.info('clickAdd');
         this.shadowGrid = this.smCommodityGridData;
         this.gridInstance.addRow(this.smCommodityGridContainer);
+        this.domain.dataEdited = true;
     }
 
     setDomainData(result) {
@@ -436,13 +450,13 @@ class SmCommodityController extends SupplierMasterController {
         }
 
         if (!this.newRow.supplierStatus) {
-            this.warningMessage = this.vari[0].ENTER_SUUPLIER_STATUS;
+            this.warningMessage = this.vari[0].ENTER_SUPPLIER_STATUS;
             angular.element('#warningMess').modal('show');
         }
         return true;
     }
 
-    // saveData(){
+    // saveData() {
     //     this.gridInstance.saveEditData();
 
     //     let obj = this.shadowGrid.find(o => o.commRefNum === this.newRow.commRefNum && o.commDesc );
@@ -466,10 +480,74 @@ class SmCommodityController extends SupplierMasterController {
     //             }
     //         this.loadSMCommodityGrid();
     //         });
-
     //     }
-
     // }
+
+    saveCommodityStatus(rowData) {
+        $log.info("saveCommodityStatus->rowData:" + rowData);
+        let dataGrid = getGridInstance(this.smCommodityGridContainer);
+        dataGrid.saveEditData().then( () => {
+            if (rowData) {
+                rowData.VNumber = this.suppliermasterSelectedRow.supplier;
+                rowData.siteCode = this.suppliermasterSelectedRow.siteCode;
+                let request = {
+                    "supplierNumber":           this.suppliermasterSelectedRow.supplier,
+                    "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+                    "businessUnit":             this.userData.businessUnit,
+                    "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+                    "commRefNum":               rowData.commRefNum,
+                    "supplierStatus":           rowData.supplierStatus,
+                    "dateModified":             rowData.dateModified ? this.dateToFrmtDate(rowData.dateModified) : null,
+                    "whoModified":              rowData.whoModified,
+                    "isSmUpdating":             'T',
+                    "isSmCreating":             'F'
+                };
+                return this.dataService.saveCommodityStatus(request)
+                    .then(data => {
+                        $log.info('Received: ', data);
+                        let message = data.data.message;
+                        if (message) {
+                            if (message.indexOf("exception") >= 0) {
+                                this.warningMessage = message;
+                            } else {
+                                this.warningMessage = this.vari[0][message];
+                            }
+                            angular.element('#warningMess').modal('show');
+                            if (data.data.messageType == 'INFO' && data.data.refreshGrid) {
+                                this.smCommodityGridData = data.data.smRecord;
+                                this.domain.dataEdited = false;
+                            }
+                        } else {
+                            if (data.data.refreshGrid) {
+                                this.smCommodityGridData = data.data.smRecord;
+                                this.domain.dataEdited = false;
+                            }
+                        }
+                    });
+            }
+        });
+    }
+
+    validateNewCommodity(rowData, defer) {
+        this.warningMessage = '';
+        if (!rowData.commRefNum) {
+            this.warningMessage = this.vari[0].ENTER_COMM_CODE;
+        }
+        if (!rowData.supplierStatus) {
+            this.warningMessage = this.vari[0].ENTER_SUPPLIER_STATUS;
+        }
+        if (this.warningMessage) {
+            defer.reject(this.warningMessage);
+        } else {
+            // defer.resolve();
+            // If row data is valid we need to insert the record in first position of the grid. grid doesn't have any inbuild function to do that. In order to do that we need to cancel row insert if all data are valid and Insert the new row manually at 1st position and save it in database.
+            defer.reject();
+            let dataGrid = getGridInstance(this.smCommodityGridContainer);
+            dataGrid.cancelEditData();
+            this.smCommodityGridData.unshift(rowData);
+            this.saveCommodityStatus(rowData);
+        }
+    }
 
     clickDelete() {
         $log.info('clickDelete getSelectedRowKeys', this.gridInstance.getSelectedRowKeys());
