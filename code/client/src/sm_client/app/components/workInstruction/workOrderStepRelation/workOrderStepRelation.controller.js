@@ -1,4 +1,4 @@
-// LINT_TAG C3D9690AE1AD04F3567AE1948E4D99E9E79CD5E3C5B6675650EC4F6B9F136417
+// LINT_TAG 1E6990B58F4B65F76C4B224391257DA2C89B936DF6FE9374421ECABD6791FD48
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -427,7 +427,7 @@ class WOOpStepRelController extends WorkInstructionController {
     }
 
     updateSaveStepsList(selectedStep) {
-        if (this.newRec == true) {
+        if (this.opNewRecord == true) {
             this.updatedOpSteps.push(angular.copy(selectedStep));
         } else {
             let recordAdded = false;
@@ -509,7 +509,7 @@ class WOOpStepRelController extends WorkInstructionController {
                 "businessUnit":         this.userData.businessUnit,
                 "isNew":                false,
                 "workOrderRecord":      this.convertDatesForServer(this.domain.workInstructions.selectedWo),
-                "woOperationStepsList": [ ...this.opStepListGridData, ...this.deletedStepRelationList ],
+                "woOperationStepsList": this.updatedOpSteps,
                 //skip adding a template
                 "skipSpecificRouting":  true,
             };
