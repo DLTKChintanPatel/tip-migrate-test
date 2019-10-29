@@ -1,4 +1,4 @@
-// LINT_TAG 9E069569F692A181CE6AA44CAFF28E08787F766F9CEE70164225EAF2EA4D14FF
+// LINT_TAG EAEDDC8637CAFF991DB108D74155B864574C7D096397185C223D2ABD36203473
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,8 @@ public class WorkOrderOperationsResponseDTO {
     private BigDecimal qtyMfg;
     private long GWorkOrderOperStepsPk;
     private long opcodeRevision;
+    private long planNumber;
+    private long planRevision;
     private String operationDesc;
     private BigDecimal workOrderQty;
     private BigDecimal ipCompletedQty;
@@ -80,8 +82,6 @@ public class WorkOrderOperationsResponseDTO {
     private String preventIfPriorIncomplete;
     private String reqToolUsage;
     private Long minToolsRequired;
-    private long planNumber;
-    private long planRevision;
     private String planApprovalStatus;
     
     public WorkOrderOperationsResponseDTO () {
