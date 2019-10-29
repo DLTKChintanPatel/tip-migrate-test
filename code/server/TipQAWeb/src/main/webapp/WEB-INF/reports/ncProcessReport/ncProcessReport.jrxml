@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2019-10-28T21:51:36 -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncProcessReport" pageWidth="595" pageHeight="1000" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="1.1000000000000005"/>
@@ -34,6 +36,9 @@
 	<parameter name="showGraphicHeader" class="java.lang.String">
 		<defaultValueExpression><![CDATA["F"]]></defaultValueExpression>
 	</parameter>
+	<parameter name="supplierName" class="java.lang.String"/>
+	<parameter name="supplierAddress" class="java.lang.String"/>
+	<parameter name="supplierState" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
@@ -59,9 +64,9 @@
 	<field name="printTaskPlanEnd" class="java.lang.String"/>
 	<field name="reportIdType" class="java.lang.String"/>
 	<columnHeader>
-		<band height="108" splitType="Stretch">
+		<band height="130" splitType="Stretch">
 			<image>
-				<reportElement x="0" y="0" width="130" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
+				<reportElement positionType="Float" x="0" y="20" width="130" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showGraphicHeader}))]]></printWhenExpression>
@@ -69,7 +74,7 @@
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
 			<subreport>
-				<reportElement positionType="Float" mode="Transparent" x="1" y="87" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="107" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 				</reportElement>
 				<subreportParameter name="headerDataSource">
@@ -79,7 +84,7 @@
 				<subreportExpression><![CDATA["ncProcessReportHeaderSubreport1.jasper"]]></subreportExpression>
 			</subreport>
 			<textField>
-				<reportElement positionType="Float" mode="Opaque" x="0" y="70" width="555" height="17" backcolor="#A1A1A1" uuid="407cfbe5-6bb6-4f7f-9abc-9bdc7fb2256a">
+				<reportElement positionType="Float" mode="Opaque" x="0" y="90" width="555" height="17" backcolor="#A1A1A1" uuid="407cfbe5-6bb6-4f7f-9abc-9bdc7fb2256a">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showReportTitle}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center">
@@ -88,14 +93,14 @@
 				<textFieldExpression><![CDATA[$F{reportTitle}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="0" y="50" width="554" height="20" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
+				<reportElement x="0" y="70" width="554" height="20" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageHeader}))]]></printWhenExpression>
 				</reportElement>
 				<textElement textAlignment="Center" markup="html"/>
 				<textFieldExpression><![CDATA[$P{headerText}]]></textFieldExpression>
 			</textField>
 			<subreport>
-				<reportElement positionType="Float" mode="Transparent" x="0" y="30" width="555" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="f2ecfacd-4151-4235-b86c-2261b597c2ee">
+				<reportElement positionType="Float" mode="Transparent" x="0" y="50" width="555" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="f2ecfacd-4151-4235-b86c-2261b597c2ee">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<printWhenExpression><![CDATA[new Boolean($P{supplierAddressDataSource} != null)]]></printWhenExpression>
 				</reportElement>
@@ -105,6 +110,33 @@
 				<dataSourceExpression><![CDATA[$P{supplierAddressDataSource}]]></dataSourceExpression>
 				<subreportExpression><![CDATA["ncSupplierAddress.jasper"]]></subreportExpression>
 			</subreport>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="4" width="374" height="2" isRemoveLineWhenBlank="true" uuid="293124b8-d5ba-42f4-9c0a-c34e64dd8d5b">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{supplierName}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="8" width="374" height="2" isRemoveLineWhenBlank="true" uuid="25847403-3189-47fe-9d6f-ddfe5f7e5e7f">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{supplierAddress}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="12" width="374" height="2" isRemoveLineWhenBlank="true" uuid="db473952-77dd-45a4-9e29-244b0424e29a">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{supplierState}]]></textFieldExpression>
+			</textField>
 		</band>
 	</columnHeader>
 	<detail>
