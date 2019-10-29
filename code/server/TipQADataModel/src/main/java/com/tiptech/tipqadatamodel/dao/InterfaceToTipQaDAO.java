@@ -1,4 +1,4 @@
-// LINT_TAG 2454CF3E1A6B1AC40C11D059DBF58ED0BDBF4BFA8CB51FE9D249A578A6B7DF66
+// LINT_TAG 63A04984619F319B5CD232A93ED46BBEE23149713D01653D2D918170D059DCF0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2870,7 +2870,7 @@ public class InterfaceToTipQaDAO {
                         } else {
                             vendorSites.setUseForReports("F");
                         }
-                        String[] nullPropertyNames = getNullPropertyNames(vendorSites);
+                        String[] nullPropertyNames = getNullPropertyNames(stgSites);
                         String[] propertiesToSkip = null;
                         if (newRecord) {
                             vendorSites.setIacDCageCode("F");
