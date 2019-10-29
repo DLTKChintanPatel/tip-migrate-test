@@ -20,7 +20,7 @@ class StandardDispositionFindFormController {
 
         this.dispositionDataAttachSettings = {
             "isViewOnly": true,
-            "moduleType": "G",
+            "moduleType": "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize": 0,
             "allowProprietary": false,
