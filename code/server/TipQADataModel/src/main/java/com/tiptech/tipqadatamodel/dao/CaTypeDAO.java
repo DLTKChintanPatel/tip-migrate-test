@@ -1,4 +1,4 @@
-// LINT_TAG 249F839CC822FD995001D99193E91EA21469EBE305A40701601D14239AF2BBCE
+// LINT_TAG 235AD6B2EE17DF195D16394A2CF3F7FC374548F770EE7FC6898DEC08D28B9F50
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1345,7 +1345,7 @@ public class CaTypeDAO {
         NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("caTypes", caTypes);
         query.setParameterList("businessUnitList", businessUnitList);
-        return ((Integer)query.uniqueResult()).longValue();
+        return ((Number) query.uniqueResult()).longValue();
     }
     
     public List<CaTypeRptTypeRel> getCaType(List<String> businessUnitList, List<String> caTypes ){
