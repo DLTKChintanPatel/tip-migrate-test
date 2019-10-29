@@ -1,4 +1,4 @@
-// LINT_TAG 51302DCAF6521FE8F7E991BD867C0793C065B89999EC5DC80E6436127DA05DB4
+// LINT_TAG 27081E14093E154ADB4EE28948140A84A35E39D2C9A77658D229BF0769A3A211
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -982,7 +982,7 @@ class CorrectiveActionController extends ComponentController {
             $.each(casnTempList, function(i, el) {
                 if ($.inArray(el, params.casnList) === -1) params.casnList.push(el);
             });
-        } else if (this.processReport.reportOption == "allCaInCq") {
+        } else if (this.processReport.reportOption == "allCaInCq" || this.processReport.reportOption == "listOfAllCa") {
             angular.forEach(this.domain.currentGridResults, function (value) {
                 params.casnList.push(value.casn);
             });
