@@ -1,4 +1,4 @@
-// LINT_TAG 7C652A2168ED7864F3AA0CF969F5D350B0FF4E51D4594F07CCBAA83E59799B35
+// LINT_TAG 9254D2312956ED538945A96E74909557945BBB3CB253AB4031895C84A79A65F3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -166,7 +166,7 @@ public class TemperatureControlledMaterialService {
         if (inventoryRecordList.isEmpty()) {
             success = false;
             if("WorkOrder".equals(req.getTransactionType())) {
-                response.setMessage("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+                response.setMessage("PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER");
             } else {
                 response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
             }
@@ -404,7 +404,7 @@ public class TemperatureControlledMaterialService {
         if (inventoryRecordList.isEmpty()) {
             success = false;
             if("WorkOrder".equals(req.getTransactionType())) {
-                response.setMessage("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+                response.setMessage("PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER");
             } else {
                 response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
             }
