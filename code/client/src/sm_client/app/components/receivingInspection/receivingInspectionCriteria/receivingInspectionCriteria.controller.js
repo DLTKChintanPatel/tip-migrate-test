@@ -1,4 +1,4 @@
-// LINT_TAG DAB704658D30017D9584848039746464950EC217E35C6B3CFF77AC756B884941
+// LINT_TAG 5807C06A46016C305BA79B03AF2328C03122F4889EEF3BC0FCDB7E8A6E1B5CFD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -421,14 +421,16 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.setupAttachBars(this.resultAttachSettings);
     }
 
-    criteriaStatusUpdate(rowData) {
-        // if (rowData.row.data.failQty > 0) {
-        //     rowData.row.data.operationStatus = this.domain.riSetup.dfltCritStatus;
-        // } else if (rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0) {
-        //     rowData.row.data.operationStatus = this.domain.riSetup.dfltCritStatus;
-        // } else if (rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0) {
-        //     rowData.row.data.operationStatus = "";
-        // }
+    criteriaStatusUpdate(row) {
+        if (!row.operationStatus) {
+            if (row.failQty > 0) {
+                row.operationStatus = this.domain.riSetup.dfltCritStatus;
+            } else if (row.failQty < 1 && row.passQty > 0) {
+                row.operationStatus = this.domain.riSetup.dfltCritStatus;
+            }
+        } else if (row.operationStatus == this.domain.riSetup.dfltCritStatus && row.failQty == 0 && row.passQty == 0) {
+            row.operationStatus = "";
+        }
     }
 
     loadInspectionData() {
@@ -721,9 +723,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     }
                     e.component.selectRows([ e.row.data ], false);
                 };
-                //had issues with focus after grid was updating
-                // e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
-                self.criteriaStatusUpdate(e);
             }
         };
 
@@ -2450,6 +2449,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             if (this.domain.RICriteriaListData[c].riResultPk == data.riResultPk) {
                 this.domain.RICriteriaListData[c].passQty = data.passQty;
                 this.domain.RICriteriaListData[c].failQty = data.failQty;
+            }
+        }
+
+        for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
+            if (this.domain.RICriteriaListData[c].riResultPk == data.riResultPk) {
+                this.criteriaStatusUpdate(this.domain.RICriteriaListData[c]);
             }
         }
     }

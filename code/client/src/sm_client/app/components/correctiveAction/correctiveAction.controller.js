@@ -1,4 +1,4 @@
-// LINT_TAG 51302DCAF6521FE8F7E991BD867C0793C065B89999EC5DC80E6436127DA05DB4
+// LINT_TAG CA87A680C8396DF55777601ABFBD73E1AB9FE62737CC1319717F6C1C856472F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -944,7 +944,7 @@ class CorrectiveActionController extends ComponentController {
         this.addFieldsToDownloadForm( form );
 
         document.body.appendChild( form );
-
+        this.processReport.reportOption = "selectedCurCa";
         return form;
     }
 
@@ -966,6 +966,7 @@ class CorrectiveActionController extends ComponentController {
     prepParamsForReport () {
         let params = {};
         params.casn = this.casn;
+        params.caNumber = "";
         params.businessUnit = this.userData.businessUnit;
         params.casnList = [];
         params.reportType = this.processReport.reportType;
@@ -973,9 +974,20 @@ class CorrectiveActionController extends ComponentController {
         params.printRelatedAttachments = this.processReport.printRelatedAttachments;
         params.useEmail = this.processReport.useEmail;
         params.headerImage = this.processReport.headerImage;
-        angular.forEach(this.domain.allSelectedListRows, function (value) {
-            params.casnList.push(value.casn);
-        });
+        let  casnTempList = [];
+        if (this.processReport.reportOption == "selectedCa") {
+            angular.forEach(this.domain.allSelectedListRows, function (value) {
+                casnTempList.push(value.casn);
+            });
+            $.each(casnTempList, function(i, el) {
+                if ($.inArray(el, params.casnList) === -1) params.casnList.push(el);
+            });
+        } else if (this.processReport.reportOption == "allCaInCq" || this.processReport.reportOption == "listOfAllCa") {
+            angular.forEach(this.domain.currentGridResults, function (value) {
+                params.casnList.push(value.casn);
+            });
+        }
+
         return params;
     }
 
