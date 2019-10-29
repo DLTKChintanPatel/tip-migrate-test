@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.NcProcessReportDAO;
 import com.tiptech.tipqadatamodel.dao.NcTypeDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
+import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GCaCode;
 import com.tiptech.tipqadatamodel.domain.GCauseCodes;
@@ -73,6 +74,7 @@ import com.tiptech.tipqadatamodel.dto.NcagingGroupDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderSpecificRouterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -192,6 +194,9 @@ public class NonconformanceReportService {
     
     @Autowired
     private AttachmentsDAO attachmentsDAO;
+    
+    @Autowired 
+    private SupplierMasterDAO supplierMasterDAO;
     
     public ReportResponseDTO generateNcReportFromUI(NcReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
@@ -452,6 +457,15 @@ public class NonconformanceReportService {
         parameters.put("ncNumber", ncRecord.getNcnumber());
         parameters.put("revision", String.valueOf(ncRecord.getRevision()));
         parameters.put("assignedTo", ncRecord.getNcWhoResp());
+        
+        if("N".equals(ncProcessReport.getNcRptIntExt()) && !StringHelper.isNullorEmpty(ncRecord.getNcSupplier())){
+            parameters.put("supplierName", ncRecord.getNcSupplier());
+            if(!StringHelper.isNullorEmpty(ncRecord.getSiteCode())){
+                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), ncRecord.getSiteCode());
+                parameters.put("supplierAddress", site.getAdd1());
+                parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
+            } 
+        }
 //        parameters.put("assignedToName", "Niraj Patel");
         parameters.put("initiatedBy", ncRecord.getNcInspector());
 //        parameters.put("initiatedByName", "Niraj Patel");
