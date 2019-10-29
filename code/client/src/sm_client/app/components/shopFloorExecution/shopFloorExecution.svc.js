@@ -1,4 +1,4 @@
-// LINT_TAG 8FE1CABF031E52CADD7E76A3446ACF832B0C50F2D1617C3923C9CC06CF15848E
+// LINT_TAG B11336DCCF72809DD9F1E13A953CD0EC694E3855147369120468E342AC18230
 'use strict';
 import $log from 'hlog';
 
@@ -268,6 +268,15 @@ class ShopFloorExecutionService {
 
     getLowerLevelGridColumns(lang, userCanEdit, isSerialized) {
         $log.info("getLowerLevelGridColumns: ", userCanEdit);
+        let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
+        let serialNumberLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
+        let lotCodeLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
         let columns = [
             {
                 "alignment":    'center',
@@ -327,10 +336,7 @@ class ShopFloorExecutionService {
                 "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                },
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.llSerialNumber;
                     if (options.data.traceBySerialNumber === 'T') {
@@ -343,6 +349,7 @@ class ShopFloorExecutionService {
                 "dataField":    'lotCode',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOT_CODE,
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.lotCode;
                     if (options.data.traceByLotCode === 'T') {

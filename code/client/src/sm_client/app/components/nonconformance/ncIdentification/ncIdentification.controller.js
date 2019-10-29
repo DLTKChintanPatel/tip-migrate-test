@@ -1,13 +1,14 @@
-// LINT_TAG 652AB492A9597890FB7F1789C8D93E2B5E560ADB2E90BF07EDDCD4D48DA34D01
+// LINT_TAG 7B725444C06AEB918426676B8A8D2C20EAD12154578E6D207419DA762DC52EC8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
+import { openBinLocationFindForm } from '../../common/binLocationFindForm/binLocationFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
-import { openBinLocationFindForm } from '../../common/binLocationFindForm/binLocationFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -18,14 +19,13 @@ import { openProductSubGroupFindForm } from '../../common/productSubGroupFindFor
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
-import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
-import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes, gridDoubleClick } from '../../grid/grid.controller';
+import GridController, { getGridInstance, gridDeleteRow, gridDoubleClick, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
 import NonconformanceController from '../nonconformance.controller';
 
 class NcIdentificationController extends NonconformanceController {
@@ -346,6 +346,9 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.modLinkFrom = 'NC';
                 this.ncRecord.modLinkTransactSn = 0;
                 this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
+                this.ncRecord.ncLotQty = this.dataService.tempNcData.lineQty;
+                this.ncRecord.ncQtyInsp = this.dataService.tempNcData.lineQty;
+                this.ncRecord.ncQtyNc = this.dataService.tempNcData.lineQty;
                 /**
                  * Clearing this value is necessary or
                  * else we will be saving the child NC with the parent's NCSN and corrupt the data.
@@ -1788,7 +1791,7 @@ class NcIdentificationController extends NonconformanceController {
 
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
         this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");
-        this.setElementState("customerNumber", this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
+        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F");
         this.setElementState("dmDocRev", "T", "O", "F");
         this.setElementState("fracasIdentifier", "F", this.ncType.validateFracasIdentifier, "F");
@@ -1836,6 +1839,11 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
 
+        //TODO - Remove this in future once we support all modules not just parent NC
+        if (this.ncRecord && this.ncRecord.modLinkFrom != 'NC') {
+            this.lookUpUIElementById.modLinkSn.externalLinkEventName = null;
+        }
+
         // let canViewCost = this.userData.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
         this.setElementState("ncPnCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
         this.setElementState("partExtendedCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
@@ -1872,7 +1880,7 @@ class NcIdentificationController extends NonconformanceController {
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
         this.setElementState("ncPnDesc", "T", this.ncType.pnValidate, "F");
-        this.setElementState("ncPnRev", "T", this.ncType.pnValidate, this.ncType.forcePartRevision);
+        this.setElementState("ncPnRev", this.ncType.lockPnRevFldGen, this.ncType.pnValidate, this.ncType.forcePartRevision);
         this.setElementState("ncModelNumber", "T", this.ncType.pnValidate, "F");
 
         this.setElementState("ncCommodity", this.ncType.lockCommodity, this.ncType.commodityValidate, "F");
@@ -1976,6 +1984,7 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.poValidate = self.lookUpUIElementById.ncLn.validationType;
         self.ncType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
         self.ncType.lockPnFldGen = self.lookUpUIElementById.ncPn.isLocked ? "T" : "F";
+        self.ncType.lockPnRevFldGen = self.lookUpUIElementById.ncPnRev.isLocked ? "T" : "F";
         self.ncType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
         self.ncType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
         self.ncType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
@@ -2634,7 +2643,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              true, // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncPnRev",
-            "isLockIconVisible":       false,
+            "isLockIconVisible":       true,
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
@@ -3192,7 +3201,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "externalLinkEventName":   "navigateToChildNc"
         },
         {
             "id":                      "dmDocRev",
@@ -5745,6 +5755,27 @@ class NcIdentificationController extends NonconformanceController {
         this.saveMultiRow(selectedFailedCriteria);
         this.saveRiTransactForTraceable();
         this.getNcRecordInfoAfterDescrpCreation();
+    }
+
+    navigateToParentDoc() {
+        if (this.ncRecord && this.ncRecord.modLinkSn && this.ncRecord.modLinkFrom) {
+            switch (this.ncRecord.modLinkFrom) {
+                case "NC":
+                    this.navigateToChildNc();
+                    break;
+                case "RI"://Or any other module
+                    //TODO
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    navigateToChildNc() {
+        if (this.ncRecord.modLinkSn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncRecord.modLinkSn, "stateToReturn": this.$state.current.name });
+        }
     }
 
     saveRiTransactForTraceable() {

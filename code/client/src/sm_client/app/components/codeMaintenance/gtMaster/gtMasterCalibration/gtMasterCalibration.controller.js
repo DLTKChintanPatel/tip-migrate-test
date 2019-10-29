@@ -1,10 +1,11 @@
-// LINT_TAG 4444A068285145CF796E6EB7E7B8AFDE361E3F6BF42EFB467BE47DA6E9326AA8
+// LINT_TAG 7FFB8AF2975E19148540C521872908F5F0F73F2F47CA43A61B1BF41B9F59F3C
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
 import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openSupplierFindForm } from './../../../common/supplierFindForm/supplierFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class GTMasterCalibrationController extends GTMasterController {
     constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
@@ -599,7 +600,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "supplierDrillDownOpen"
             },
             {
                 "id":                      "siteCode",
@@ -890,6 +893,24 @@ class GTMasterCalibrationController extends GTMasterController {
                 this.domain.gtMaster.siteCode = "";
             }
         });
+    }
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.domain.gtMaster.vnumber, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.gtMaster.siteCode);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            //this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

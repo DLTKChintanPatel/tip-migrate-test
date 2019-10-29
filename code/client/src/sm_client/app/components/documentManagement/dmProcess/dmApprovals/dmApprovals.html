@@ -106,8 +106,9 @@
                 <div style="display:none" class="alert alert-danger col-sm-12"></div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.descriptionTextUpdate"
-                            ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                        <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorModelConfig()"></div>
+                        <!-- <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.descriptionTextUpdate"
+                            ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea> -->
                     </div>
                 </div>
                 <div class="row">

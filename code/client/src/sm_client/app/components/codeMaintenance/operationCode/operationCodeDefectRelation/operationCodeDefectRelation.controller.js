@@ -1,4 +1,4 @@
-// LINT_TAG D08F03C0AEBD3E0ADAD7386628F805E8C1BD01267891A642B29D300BBF4F6438
+// LINT_TAG 1AB99FE9B2B491F77C0F76A8049B9B3EA01198234091E6515B802AC16CC45A3C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -103,7 +103,9 @@ class OperationCodeDefectController extends OperationCodeController {
 
     loadDefectRelationList () {
         this.screenIsViewOnly = false;
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        || (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED")) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;

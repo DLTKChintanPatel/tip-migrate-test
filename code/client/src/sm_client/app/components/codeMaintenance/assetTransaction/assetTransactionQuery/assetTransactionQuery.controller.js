@@ -1,4 +1,4 @@
-// LINT_TAG 1152DB893B5E43AFA614DE4F8BA3040C67AB5EB33C0AC250C4AF1C2AE89271A9
+// LINT_TAG 7217EF76A37AECFD653265194187B863C8B7A849D1EBEFE75ED7119E50B4F620
 'use strict';
 import $log from 'hlog';
 import AssetTransactionController from '../assetTransaction.controller';
@@ -63,7 +63,7 @@ class AssetTransactionQueryController extends AssetTransactionController {
             "supplier":              "",
             "inToolType":            "",
             "outToolType":           "",
-            "customer":              "",
+            "customer":              !this.userData.restrictCustomer ? "" : this.userData.restrictCustomer,
             "owningContract":        "",
             "receivingDoc":          "",
             "authDoc":               "",
@@ -79,6 +79,9 @@ class AssetTransactionQueryController extends AssetTransactionController {
     clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
+        if (this.userData.restrictCustomer) {
+            this.domain.queryData.customer = this.userData.restrictCustomer;
+        }
     }
 
     queryData() {

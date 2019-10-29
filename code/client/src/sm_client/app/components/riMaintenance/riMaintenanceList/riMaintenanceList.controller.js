@@ -1,4 +1,4 @@
-// LINT_TAG 9D59AB2BB882D1E421063A24726985732D8BE52D6E65B8F7AEC3E71C71E33EDF
+// LINT_TAG 915FFB9D1980C42EE8450A9FA1E967CF15FF2801DA52AC175E0FBF4590BFA112
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -37,9 +37,9 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             "paginate": false
         });
         this.riMaintenanceGridConfig = this.getListGridConfig(this);
-
+        0;
         this.queryArg = {
-            "queryType":    'RI',
+            "queryType":    'RI_M',
             "accessName":   '',
             "useDefault":   true,
             "loadFunction": this.handleQuery,

@@ -22,6 +22,8 @@
                         ng-disabled="!vm.allowTaskPlanning()" ng-click="vm.showTaskPlanning()">{{vm.vari[0].TASK_PLANNING}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromUIConfiguration || vm.userData.menuAccessMap.DMfrmDmType651.accessType != 'E'"
                     ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" 
+                        ng-disabled="!vm.allowPrintReportHeader()" ng-click="vm.clickDownload()">{{vm.vari[0].PRINT}}</button>
                 </div>
             </div>
         </div>

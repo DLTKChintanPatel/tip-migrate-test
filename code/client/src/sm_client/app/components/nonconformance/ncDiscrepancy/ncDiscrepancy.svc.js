@@ -1,4 +1,4 @@
-// LINT_TAG A33E00DFF1822899895A07680E2633347A2006C5FFB449B01A137FDAE1B5ACF5
+// LINT_TAG A423683D645F976876ADC90E04A0D45DCE3DA482B519F305A043B7AC5660C53D
 'use strict';
 
 class ncDiscrepancyService {
@@ -76,6 +76,10 @@ class ncDiscrepancyService {
 
     checkModifyNcline(request) {
         return this.dataService.checkModifyNcline(request).then(result => result.data);
+    }
+
+    getNcCaCoLetter(request) {
+        return this.dataService.getNcCaCoLetter(request).then(result => result.data);
     }
 
     getNcTypeList ( modLinkFrom, typeSrClass ) {

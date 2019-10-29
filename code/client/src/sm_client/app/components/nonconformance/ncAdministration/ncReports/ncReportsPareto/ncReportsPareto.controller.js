@@ -1,4 +1,4 @@
-// LINT_TAG 5170E13ED2FB88F20BA45CD9F0DF4A04B342ADD7A5531A9B664082EFA86939E8
+// LINT_TAG D8263659FA4937A4B9BF3BC651876859529385E9DABECC28A4360DC00B5E4791
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -209,6 +209,9 @@ class ncReportsParetoController extends ncReportsController {
             { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
             { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
         ];
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     minQuantity() {

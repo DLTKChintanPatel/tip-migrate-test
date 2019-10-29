@@ -1,4 +1,4 @@
-// LINT_TAG 4B3B416395B4DA3BCC075D9A89BC4A360EA3BE3D9AE03CF73153750DCF931851
+// LINT_TAG B7CD93BD54CC6C7FF3F5E8288D6339D452A58D19900CDBBA669819DB672F1909
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -445,11 +445,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
             this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
+        // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+        // }
     }
 
     setActiveRecord ( index ) {

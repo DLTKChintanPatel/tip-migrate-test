@@ -1,4 +1,4 @@
-// LINT_TAG 5B0A0DFFDEAB84D8231BA570C89BAB5C1F5CFE381E8CD57C1C9E1CD0A0EF2B3D
+// LINT_TAG BD0D7734C04A506965E1C950333537101D0BC5CD9B67DCCA3B0AFF168501E546
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -79,6 +79,7 @@ class ncTypeSetupDomain {
             "lockProjectFld":             "F",
             "lockContractFld":            "F",
             "lockCommodity":              "F",
+            "lockPnRevFldGen":            "T",
             "lockPriorityFld":            "F",
             "lockDateCreFld":             "F",
             "lockBuyerFld":               "F",

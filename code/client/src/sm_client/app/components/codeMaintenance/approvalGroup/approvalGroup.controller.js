@@ -1,4 +1,4 @@
-// LINT_TAG 46BA2B2554C9944FB6D384958C555936F7A6442EC2A397ED60D36A7893960935
+// LINT_TAG F2E393484F11470FF451337E3F91F179ECF4842BAF2CCF19A00388B9A1DDF8FA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -59,7 +59,7 @@ class ApprovalGroupController extends ComponentController {
             $log.info("updateApprovalGroup:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
+                angular.element("#warningModal").modal("show");
             } else {
                 done = data.data.success;
                 if (done) {

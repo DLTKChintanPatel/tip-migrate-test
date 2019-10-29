@@ -1,4 +1,4 @@
-// LINT_TAG 356B61328982288EE2F4EE6EB3BA6155A047B2B2EC04C5967A7FF0299CFE70C5
+// LINT_TAG 4EB44EABDA26EC3AE4568F522105ED365A42BC462718A4BD9D88D1686249460B
 'use strict';
 
 class MdManufacturingPlanRoutingOpStepService {
@@ -26,6 +26,11 @@ class MdManufacturingPlanRoutingOpStepService {
             "alignment": 'center',
             "dataField": 'operationCode',
             "caption":   lang.OPERATION_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationDesc',
+            "caption":   lang.OPERATION_CODE_DESCRIPTION
         },
         {
             "alignment":          'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 5562D70F7D08FB0ADC945256860203FBE4EE52F1EEEFBBB1C717781EE32D3489
+// LINT_TAG F949A1F0569C594D30643836A1CFCE664E30C205A364BBE63513AD3A252C8B8C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -264,6 +264,14 @@ class SupplierCategoryController extends ComponentController {
             "D03": this.vari[0].DELIVERY_3_MONTH,
             "D06": this.vari[0].DELIVERY_6_MONTH,
             "D12": this.vari[0].DELIVERY_12_MONTH
+        };
+
+        this.caStatusRates = {
+            "WCA": this.vari[0].WCA,
+            "WA":  this.vari[0].WA,
+            "WFL": this.vari[0].WFL,
+            "WCL": this.vari[0].WCL,
+            "CLS": this.vari[0].CLS
         };
     }
 
@@ -1175,7 +1183,7 @@ class SupplierCategoryController extends ComponentController {
         $('#generalSrCategory').on('keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault();
+                //e.preventDefault();
                 let params = {
                     "loginId":          this.userData.loginId,
                     "businessUnit":     this.userData.businessUnit,
@@ -1187,9 +1195,11 @@ class SupplierCategoryController extends ComponentController {
                     this.dupplicateCategoryResponse = data;
                     if (this.dupplicateCategoryResponse.isActiveCategoryExist) {
                         this.warningMessage = this.vari[0][data.message];
+                        e.preventDefault();
                         angular.element('#warningMess').modal('show');
                     } else if (this.dupplicateCategoryResponse.isInActiveCategoryExist) {
                         this.dupplicateCategotWarningMessage = this.vari[0][data.message];
+                        e.preventDefault();
                         angular.element('#dupplicateCategotyModal').modal('show');
                     }
                     // else{
@@ -1250,6 +1260,7 @@ class SupplierCategoryController extends ComponentController {
         this.poLateShipDays = 3;
         this.usePoDatePromised = "T";
         this.poNullDateOntime = "T";
+        this.caStatusRate = "CLS";
         //this.poDelivPieces = 100;
         this.qualitativeTotal(this.qicWeightsData);
     }
@@ -1270,6 +1281,20 @@ class SupplierCategoryController extends ComponentController {
 
     onDefaultContact2Blur() {
         this.validateInternalContact("defaultInternalContact2");
+    }
+
+    onCarryOverPrevMonthNoActivity() {
+        if ((this.carryoverForNoActiv == "T") && (this.valueForNoActiv != "") && (this.valueForNoActiv != 0)) {
+            this.valueForNoActiv = "";
+            this.isSrCategroyUpdated = true;
+        }
+    }
+
+    onCarryOverPrevMonthNoReceipt() {
+        if ((this.carryoverForNoRecpt == "T") && (this.valueForNoRecpt != "") && (this.valueForNoActiv != 0)) {
+            this.valueForNoRecpt = "";
+            this.isSrCategroyUpdated = true;
+        }
     }
 
     isSingleCase(value) {

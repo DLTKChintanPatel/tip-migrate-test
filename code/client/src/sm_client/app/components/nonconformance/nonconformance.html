@@ -50,8 +50,8 @@
                 <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('NC', vm.ncsn)"><i class="fa fa-history"></i></button>
                 <!-- future report button -->
-                <!-- <button class="btn" title="Report" ng-disabled="vm.allowPrintReport()" ng-click="vm.processReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
-                <button class="btn" title="Download" ng-disabled="!vm.allowPrintReport()" ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <button class="btn" title="Report" ng-disabled="!vm.allowPrintReport()" ng-click="vm.openReportModal()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                <!-- <button class="btn" title="Download" ng-disabled="!vm.allowPrintReport()" ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
                 <!-- <button class="btn" title="Download" ng-click="vm.downloadDailyActivity()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
             </div>
         </h4>
@@ -263,12 +263,8 @@
                                                     <div class="col-sm-12">
                                                         <label>{{vm.vari[0][memo.caption]}}</label>
                                                         <!-- <span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span> -->
-                                                        <textarea id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px" ng-readonly="true"></textarea>
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-sm-12" style="height:24px;">
-                                                        <attachmentbar class="dropdown" settings="memo.attachmentSettings"></attachmentbar>
+                                                        <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px" contenteditable="false"></div>
+                                                        <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
                                                     </div>
                                                 </div>
                                             </div>
@@ -286,7 +282,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -419,62 +415,94 @@
     </div>
 </div>
 
+
 <!-- NC Process Print -->
 <div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 850px">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 1000px">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title text-center">{{vm.vari[0].NC_PROCESS_REPORTING}}</h5>
+                <h5 class="modal-title text-center">{{vm.vari[0].NC_PROCESS}}</h5>
+                <div class="modal-title text-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadReport('Report')"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+                    <!-- <input type="checkbox" ng-model="vm.processReport.showPrinterOptions"/>
+                    <label>{{vm.vari[0].SHOW_PRINTER_OPTIONS}}</label> -->
+                </div>
             </div>
             <div class="modal-body">
                 <div class="row">
                     <div class="col-sm-6">
-                        <div class="tipitem margin-betn-divs">
-                            <p>{{vm.vari[0].REPORT_OPTION}}</p>
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption" value="selectedNc"/>
+                                    <input type="radio" ng-model="vm.processReport.reportOption" ng-change="vm.ncReportOptionChanged()" value="selectedCurNc"/>
                                     <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_NONCONFORMANCE}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption" value="listOfAllNc"/>
+                                    <input type="radio" ng-model="vm.processReport.reportOption" ng-change="vm.ncReportOptionChanged()" value="listOfAllNc"/>
                                     <label>{{vm.vari[0].PRINT_LIST_OF_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:60px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption" value="I"/>
+                                    <input type="radio" ng-model="vm.processReport.reportOption" ng-change="vm.ncReportOptionChanged()" value="allNcInCq"/>
                                     <label>{{vm.vari[0].PRINT_ALL_NONCONFORMANCES_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row" style="margin-bottom:5px">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-model="vm.processReport.reportOption" value="I"/>
+                                    <input type="radio" ng-model="vm.processReport.reportOption" ng-change="vm.ncReportOptionChanged()" value="selectedNc"/>
                                     <label>{{vm.vari[0].PRINT_SELECTED_NONCONFORMANCES}}</label>
                                 </div>
                             </div>
-                        </div>
+                        </fieldset>
                     </div>
                     <div class="col-sm-6">
-                        <div class="tipitem margin-betn-divs">
+                        <fieldset class="scheduler-border">
                             <div class="row">
+                                <div class="col-sm-6" style="text-align: right;">
+                                    <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <select ng-disabled="vm.reportTypeDisable" class="form-control" ng-model="vm.processReport.reportType" ng-change="vm.ncProcessReportTypeChanged()" ng-options="x for x in vm.reportTypeList"></select>
+                                </div>
+                            </div>
+                            <!-- <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
-                                        <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
-                                        <select class="form-control" ng-model="vm.processReport.reportType" ng-change="vm.domain.recordIsEdited()" ng-options="x for x in ['N','M','P']" style="width:auto; display:inline"></select>
+                                        <label>{{vm.vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
+                                        <input ng-disabled="vm.includePopUpInfoDisable" type="checkbox" ng-model="vm.processReport.includePopUpInformation"/>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="row"> 
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                        <input ng-disabled="vm.printRelAttachDisable" type="checkbox" ng-model="vm.processReport.printRelatedAttachments"/>
                                     </div>
                                 </div>
                             </div>
                             <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                                        <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- DDD: Badri asked to hide this  -->
+                            <!-- <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                        <input type="checkbox" ng-model="vm.processReport.useEmail"/>
+                                        <input ng-disabled="vm.useSupEmailDisable" type="checkbox" ng-model="vm.processReport.useEmail"/>
                                     </div>
                                 </div>
-                            </div>
+                            </div> -->
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
@@ -493,11 +521,11 @@
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <div class="tipitem margin-betn-divs">
-                                        <p>{{vm.vari[0].TRACEABILITY}}</p>
+                                    <fieldset class="scheduler-border">
+                                        <legend class="scheduler-border">{{vm.vari[0].TRACEABILITY}}</legend>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <div class="pull-right">
+                                                <div style="text-align: right;">
                                                     <label>{{vm.vari[0].INCLUDE_SERIAL_NUMBERS_IF_THEY_EXIST}}</label>
                                                     <input type="checkbox" ng-model="vm.processReport.includeSerials"/>
                                                 </div>
@@ -505,35 +533,31 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-12">
-                                                <div class="pull-right">
+                                                <div style="text-align: right;">
                                                     <label>{{vm.vari[0].INCLUDE_NON_SERIAL_TRACEABLE_ELEMENTS_IF_THEY_EXIST}}</label>
                                                     <input type="checkbox" ng-model="vm.processReport.includeNonSerials"/>
                                                 </div>
                                             </div>
                                         </div>
-                                    </div>
+                                    </fieldset>
                                 </div>
                             </div>
-                        </div>
+                        </fieldset>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <div class="pull-right">
+                        <div>
+                            <input ng-disabled="vm.processReport.reportOption != 'selectedCurNc'" type="checkbox" ng-model="vm.processReport.onlySelectedLines"/>
                             <label>{{vm.vari[0].ONLY_PRINT_SELECTED_LINES_ON_REPORT}}</label>
-                            <input type="checkbox" ng-model="vm.processReport.onlySelectedLines"/>
                         </div>
                     </div>
                 </div>
                 <div class="row">
                     <div class="col-sm-12">
-                        <textarea id="processReportText" ng-readonly='true' ng-model="vm.processReport.text" class="form-control" rows="2"></textarea>
+                        <select multiple ng-model="vm.processReport.selectedLetters" ng-options="x for x in vm.processReport.letters" ng-disabled="!vm.processReport.onlySelectedLines" class="form-control"></select>
                     </div>
-                </div>
-            </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].OK}}</button>
+                </div> 
             </div>
         </div>
     </div>
@@ -625,7 +649,7 @@
 </div>
 
 <!-- workflow data modal -->
-<div class="modal fade" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -745,7 +769,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

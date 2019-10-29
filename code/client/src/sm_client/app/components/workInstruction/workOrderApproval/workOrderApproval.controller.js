@@ -1,10 +1,10 @@
-// LINT_TAG AE127E9E8E9C72E1AEA690BF0912A108FEFF88E13F1A87AD4D31DC8272550C6B
+// LINT_TAG 838B4532C96A5EB5262E92C6FFC6573C4A8CDADED147287CCBDA9B338A4BAF13
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 
 class WorkOrderApprovalController extends WorkInstructionController {
-    constructor(dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile) {
+        super(dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile);
         const self = this;
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;

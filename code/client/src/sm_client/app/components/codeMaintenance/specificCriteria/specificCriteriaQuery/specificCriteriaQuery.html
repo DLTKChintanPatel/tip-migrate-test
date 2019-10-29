@@ -32,7 +32,7 @@
             <div class="equal-margin has-feedback">
                 <label class="wrap-lablel" style="width:170px;" >{{vm.vari[0].CUSTOMER }}</label>
                 <div class="input-group" style="width: 100%;">
-                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.customer" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none" autocomplete="off"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-model="vm.specificcriteriadomain.queryObject.customer" ng-disabled="vm.userData.restrictCustomer" class="input form-control" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" name="none" autocomplete="off"/><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="equal-margin">
@@ -163,7 +163,7 @@
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="specCriteriaQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="specCriteriaQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

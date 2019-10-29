@@ -1,4 +1,4 @@
-// LINT_TAG E23697081AA6F0EA758CFCBFF1E63E78112ADA0477C9B05383B1D0F3B409206D
+// LINT_TAG C280729B7E858B2EDC1C36018956E4A3D06BD7D3E410CCDF8EEE335280A8920F
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -66,7 +66,15 @@ class dmReleaseController extends dmProcessController {
         });
 
         $scope.$on('DM_PROCESS_SAVE', () => {
-            this.process();
+            self.process();
+        });
+
+        $scope.$on('DM_SAVE_CHANGES', () => {
+            self.saveData();
+        });
+
+        $scope.$on('DM_CANCEL_CHANGES', () => {
+            self.cancelChanges();
         });
 
         this.ncStdDisElement = {
@@ -370,6 +378,18 @@ class dmReleaseController extends dmProcessController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isStatusViewOnly" ng-click="vm.openDmCategoryFormView(${options.rowIndex})"></i>`)(self.dmScope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        cellElement.append(self.$compile(`<i style="margin-top:4px;margin-right:5px" class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isStatusViewOnly" ng-click="vm.openDmCategoryFormView(${cellInfo.rowIndex})"></i>`)(self.dmScope));
+                        $("<div class='cell-findform-editbox'>")
+                            .dxTextBox({
+                                "value":          cellInfo.data.approvalGroup,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value);
+                                    self.notificationEdited = true;
+                                },
+                            })
+                            .appendTo(cellElement);
+                    };
                 }
             } );
         };
@@ -434,7 +454,7 @@ class dmReleaseController extends dmProcessController {
             case "stateChange":
                 if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.notificationEdited && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
+                    if ((!this.domain.saveDataDisable || this.notificationEdited) && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -444,6 +464,7 @@ class dmReleaseController extends dmProcessController {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                     if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
+                                        this.notificationEdited = false;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
                                     }
@@ -516,6 +537,68 @@ class dmReleaseController extends dmProcessController {
                 this.viewInfoDrilldown(fieldValue, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
             }
         }, 0);
+    }
+
+    dataUpdated() {
+        this.domain.saveDataDisable = false;
+    }
+
+    saveData() {
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn) {
+            this.unlockDocument();
+        }
+        let params = angular.copy(this.domain.dmData.dmRecord);
+        params.keywordsUpdated = false;
+        if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
+            params.createAttach = this.domain.dmData.attachedDocuments[0];
+            params.filename = this.domain.dmData.attachedDocuments[0].filename;
+        }
+
+        this.dataService.saveOrUpdateDmDocument(params).then(data => {
+            if (data.data.message && data.data.message != "AUTO_PROCESS") {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#warningMess").modal("show");
+            } else if (data.data.dmDocument) {
+                if (!this.domain.dmData.dmRecord.dmsn) {
+                    this.domain.dmResults.push(data.data.dmDocument);
+                    this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                    this.domain.selectedListRow = data.data.dmDocument;
+                }
+                this.domain.dmData.dmRecord = data.data.dmDocument;
+                //Original copy for use
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.saveDataDisable = true;
+                this.domain.makeDmCopy();
+                // if (data.data.message && data.data.message === "AUTO_PROCESS") {
+                //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
+                // }
+                if (this.notificationEdited) {
+                    this.saveDmNotifications();
+                }
+            }
+        });
+    }
+
+    cancelChanges() {
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.domain.copyDmData.dmRecord.dmsn) {
+            this.domain.saveDataDisable = true;
+            this.domain.resetDmData();
+            this.dmReleaseGridData = angular.copy(this.domain.copyDmData.dmNotoficationsList);
+
+            if (this.dmReleaseGridData && this.dmReleaseGridData.length > 0) {
+                this.notificationSelectedIndex = 0;
+                this.notificationSelectedData = this.dmReleaseGridData[this.notificationSelectedIndex];
+                let dataGrid = getGridInstance(this.dmReleaseGridContainer);
+                dataGrid.selectRows(this.notificationSelectedData, false);
+            } else {
+                this.notificationSelectedIndex = null;
+                this.notificationSelectedData = null;
+            }
+            this.notificationEdited = false;
+        } else {
+            this.domain.saveDataDisable = true;
+        }
     }
 
     addNotification() {

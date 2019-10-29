@@ -1,4 +1,4 @@
-// LINT_TAG A1812207595005EE2322066DAFFFC9D57D695A2AA6555D0A78F83BBF92731BBE
+// LINT_TAG D7286B93F3D0DAC5E2637D8F6ACAE1A0E93594AE299D78EDE7B761E12E3EF342
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -59,9 +59,10 @@ class dmProcessController extends ComponentController {
 
         let self = this;
         //sets warning message
-        $scope.$on('PROCESS_DM', function (event, data) {
-            self.processDm();
-        });
+
+        // $scope.$on('PROCESS_DM', function (event, data) {
+        //     self.processDm();
+        // });
 
         $scope.$on('DM_Record_Selected', function (event, data, nav) {
             self.listGridSelect(data, nav);
@@ -794,6 +795,9 @@ class dmProcessController extends ComponentController {
                 if (data.data.dmApprGroup && data.data.dmApprGroup.length > 0) {
                     this.domain.dmData.approvals = data.data.dmApprGroup;
                 }
+                if (data.data.dmNotifications && data.data.dmNotifications.length > 0) {
+                    this.domain.dmData.dmNotoficationsList = data.data.dmNotifications;
+                }
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
                 if (this.domain.dmData.dmRecord) {
@@ -805,7 +809,7 @@ class dmProcessController extends ComponentController {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
                         for (var i = 0;i < data.data.childDocsFailures.length; i++) {
-                            childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                            childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
                         }
                         this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
                         this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
@@ -841,7 +845,7 @@ class dmProcessController extends ComponentController {
                     disable = true;
                 }
                 for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
-                    if (this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") {
+                    if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
                         disable = true;
                     }
                 }

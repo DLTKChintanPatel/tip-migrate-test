@@ -1,4 +1,4 @@
-// LINT_TAG CB73BDC02E61F286D6DA40FBE42939A4D6D20629D5AF45B634212B299F42ADD2
+// LINT_TAG 6B064A9A1133C79E48CFE1D1822BF62FD9B185962970DFC1F40C33BB14F1EDCF
 'use strict';
 
 class MaterialAllocationService {
@@ -120,6 +120,11 @@ class MaterialAllocationService {
                 "dataType":  'date',
                 "caption":   lang.SHELF_LIFE_WIP_EXPIRATION_DATE
             },
+            {
+                "alignment": 'center',
+                "dataField": 'transactionQuantity',
+                "caption":   lang.TRANSACTION_QUANTITY
+            }
         ];
         return columns;
     }
@@ -147,7 +152,7 @@ class MaterialAllocationService {
     saveData(params) {
         return this.dataService.saveMaterialAllocations(params).then(result => result.data);
     }
-    
+
     getPnListByInventoryNumber(params) {
         return this.dataService.getPnListByInventoryNumber(params).then(result => result.data);
     }

@@ -22,7 +22,7 @@
             </div>
         </div>
         <div class="panel-group margin-from-upperlower-divs" ng-hide="vm.domain.isFromUIConfiguration" id="accordion">
-            <div class="row margin-betn-panels" ng-show="vm.auditIdentificationData.partGroupTabVisible">
+            <div class="row margin-betn-panels" ng-show="vm.partGroupTabVisible">
                 <div class="col-sm-12 ">
                     <div class="panel panel-default panel-border" id="panel1">
                         <div class="panel-heading">
@@ -59,7 +59,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row margin-betn-panels" ng-show="vm.auditIdentificationData.procCodeTabVisible">
+            <div class="row margin-betn-panels" ng-show="vm.procCodeTabVisible">
                 <div class="col-md-12 ">
                     <div class="panel panel-default panel-border" id="panel2">
                         <div class="panel-heading">
@@ -96,7 +96,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row margin-betn-panels" ng-show="vm.auditIdentificationData.commCodeTabVisible">
+            <div class="row margin-betn-panels" ng-show="vm.commCodeTabVisible">
                 <div class="col-md-12 ">
                     <div class="panel panel-default panel-border" id="panel3">
                         <div class="panel-heading">
@@ -133,7 +133,7 @@
                     </div>
                 </div>
             </div>
-            <div class="row margin-betn-panels" ng-show="vm.auditIdentificationData.partNumTabVisible">
+            <div class="row margin-betn-panels" ng-show="vm.partNumTabVisible">
                 <div class="col-md-12 ">
                     <div class="panel panel-default panel-border" id="panel4">
                         <div class="panel-heading">
@@ -186,7 +186,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

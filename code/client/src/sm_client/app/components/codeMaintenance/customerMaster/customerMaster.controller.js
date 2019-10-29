@@ -1,4 +1,4 @@
-// LINT_TAG C1CE3D1B1904973A1F37330C8BADAF01B9AC661B2E2BF839F3639D03EE54FF8E
+// LINT_TAG 8D3A3B7D710341A7395443998F9A105BFD5DC9EBF8BFD7A179BD324FF2176FBC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -46,6 +46,10 @@ class CustomerMasterController extends ComponentController {
                 this.springlogout();
             }
         });
+
+        if (this.userData.restrictCustomer) {
+            this.$state.go( 'error', { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } );
+        }
     }
 
     triggerSave() {

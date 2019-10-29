@@ -1,4 +1,4 @@
-// LINT_TAG D5F2ADC3B5B0EE563AA7A605CB2A8E3A61A6FA9FE036F7E384E009C5BC64FBF3
+// LINT_TAG 4FDB9D5057325193C55CE8DD52CF45555514F33221646A88A28B7FDAC4856F72
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -37,6 +37,7 @@ import manufacturerFindForm from '../common/manufacturerFindForm/manufacturerFin
 import customerFindForm from '../common/customerFindForm/customerFindForm';
 import warehouseFindForm from '../common/warehouseFindForm/warehouseFindForm';
 import partFamilyFindForm from '../common/partFamilyFindForm/partFamilyFindForm';
+import SourceCreate from '../sourceInspection/sourceCreate/sourceCreate';
 
 import 'angular-ui-sortable';
 let riMaintenance = angular.module('app.rimaintenance', [
@@ -63,6 +64,7 @@ let riMaintenance = angular.module('app.rimaintenance', [
     partFamilyFindForm.name,
     RITraceability.name,
     RiAuditTrail.name,
+    SourceCreate.name,
     // RiNcHistory.name,
     // RiCommodityToCommonCrit.name,
     // RiPartGroupToCommonRelation.name,
@@ -73,12 +75,12 @@ let riMaintenance = angular.module('app.rimaintenance', [
 
         $stateProvider
             .state('app.rimaintenance', {
-                abstract: true,
-                url: '/rimaintenance',
-                template: '<rimaintenance></rimaintenance>'
+                "abstract": true,
+                "url":      '/rimaintenance',
+                "template": '<rimaintenance></rimaintenance>'
             });
     })
-.directive('rimaintenance', riMaintenanceComponent)
-.factory('riMaintenanceDomain', riMaintenanceDomain.factory)
-.factory('riMaintenanceService', riMaintenanceService.factory)
+    .directive('rimaintenance', riMaintenanceComponent)
+    .factory('riMaintenanceDomain', riMaintenanceDomain.factory)
+    .factory('riMaintenanceService', riMaintenanceService.factory);
 export default riMaintenance;

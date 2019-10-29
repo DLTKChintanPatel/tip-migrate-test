@@ -1,4 +1,4 @@
-// LINT_TAG 65A8E01255E6EFDE2CE2AEA96D1BD5385E7158E910745F727A0DD573DEDEA02A
+// LINT_TAG 64EED6ACC6C7891446F615451E0AAC221D29BF952512F283E51A84F17D5D3DBC
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -108,7 +108,7 @@ class DmParentDocumentController extends dmEvaluationController {
         });
 
         $scope.$on('DM_SAVE_CHANGES', () => {
-            this.saveData();
+            self.saveData();
         });
 
         $scope.$on('SAVE_CONFIGURATION', () => {
@@ -117,7 +117,7 @@ class DmParentDocumentController extends dmEvaluationController {
         });
 
         $scope.$on('DM_CANCEL_CHANGES', () => {
-            this.cancelChanges();
+            self.cancelChanges();
         });
 
         if (self.vari) {
@@ -757,7 +757,29 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     clickDownload() {
-        this.downloadFile(this.domain.dmData.dmRecord);
+        if (!this.domain.dmData.dmType.rptHeader) {
+            this.downloadFile(this.domain.dmData.dmRecord);
+            return;
+        }
+        let self = this;
+        let params = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "pageHeader":   this.domain.dmData.dmType.rptHeader,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.dmPrintReportHeader(params)
+            .then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                self.downloadFile(self.domain.dmData.dmRecord);
+            });
     }
 
     // downloadFile(data) {
@@ -1093,6 +1115,10 @@ class DmParentDocumentController extends dmEvaluationController {
 
     allowTaskPlanning() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
+    }
+
+    allowPrintReportHeader() {
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord);
     }
 
     viewDocFamily() {
@@ -2149,21 +2175,21 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
-            {
-                "id":                      11,
-                "elementType":             "checkbox",
-                "displayLabelID":          "PARENT_DOCUMENT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSourceName":          "domain.dmData.dmRecord",
-                "ngChangeEventName":       "dataUpdated",
-                "bindValue":               "parentDocument",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
+            // {
+            //     "id":                      11,
+            //     "elementType":             "checkbox",
+            //     "displayLabelID":          "PARENT_DOCUMENT",
+            //     "isVisible":               true,
+            //     "isReadOnly":              false,
+            //     "dataSourceName":          "domain.dmData.dmRecord",
+            //     "ngChangeEventName":       "dataUpdated",
+            //     "bindValue":               "parentDocument",
+            //     "isLockIconVisible":       false,
+            //     "isRequiredIconVisible":   false,
+            //     "isLookupIconVisible":     false,
+            //     "isNullIconVisible":       false,
+            //     "isValidationIconVisible": false
+            // },
             {
                 "id":                      17,
                 "elementType":             "checkbox",

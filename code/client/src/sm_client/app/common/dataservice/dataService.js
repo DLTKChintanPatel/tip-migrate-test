@@ -1,4 +1,4 @@
-// LINT_TAG 236CAD2B5F0225EFD05084A7EDBAB18D534A3B885DD0BB7ABCB74D0868F89510
+// LINT_TAG 11B93BB465A3A44D10B9291357B908C5104C50EB0BE5063E45C23292BBA4122F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -35,6 +35,8 @@ class DataService {
         this.listDelimiters = ',';
         this.mruMapLoaded = false;
         this.startMs = null;
+        this.lastUserActivityUpdated = new Date().getTime();
+        this.userActivityCheckInterval = 20 * 60 * 1000;
     }
 
     isUndefinedOrNull(obj) {
@@ -314,6 +316,9 @@ class DataService {
 
     updateLoggedInUsers(api) {
         // this.updateRequests(hideLoadPanel);
+        if (api === "ServiceCall" && (new Date().getTime() - this.lastUserActivityUpdated < this.userActivityCheckInterval)) {
+            return;
+        }
         if (this.getUser() == undefined) {
             return;
         }
@@ -335,7 +340,7 @@ class DataService {
             };
             let queryUrl = this.API_BASE_URL + "/saveOrUpdateLoggedInUsers";
             let queryParams = angular.toJson(params);
-
+            this.lastUserActivityUpdated = new Date().getTime();
             //$log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
             return HTTP.get(this).put(queryUrl, queryParams);
         }
@@ -346,7 +351,7 @@ class DataService {
         const queryJson = angular.toJson(queryData);
         //if (api === 'traceableConfiguration/configurationApplyChanges')
         //    debugger;
-        //this.updateLoggedInUsers(api);
+        this.updateLoggedInUsers("ServiceCall");
         let ms = new Date().getTime();
         $log.info('DataService::doPut Url and parameters: ', [ url, queryData ]);
         this.updateRequests(hideLoadPanel);
@@ -598,7 +603,7 @@ class DataService {
         return this.doPut('IPInspectionListing', this.getUser().getUserData());
     }
 
-    queryIPInspectList( params ) {
+    queryIPInspectList(params) {
         return this.doPut('ip/queryIPInspectList', params);
     }
 
@@ -2752,8 +2757,8 @@ class DataService {
         return this.doPut('nc/createOrUpdate', params);
     }
 
-    holdOrRelNc ( params ) {
-        return this.doPut( 'nc/holdOrRelease', params );
+    holdOrRelNc(params) {
+        return this.doPut('nc/holdOrRelease', params);
     }
 
     reverseNc(params) {
@@ -2884,6 +2889,13 @@ class DataService {
         return this.doPut('nc/saveClosure', params);
     }
 
+    getNcClsLetter(params) {
+        return this.doPut('nc/getClsLetter', params);
+    }
+
+    getNcCaCoLetter(params) {
+        return this.doPut('nc/getCaCoLetter', params);
+    }
     unlockNc(params, cleanup) {
         if (cleanup) {
             return this.doSyncPut('Nonconformances/Unlock', params);
@@ -3390,7 +3402,7 @@ class DataService {
         return this.doPut('sm/deletePartStatus', params);
     }
 
-    saveQualitativeAnanlysisData(params) {
+    saveQualitativeAnalysisData(params) {
         return this.doPut('sm/updateSrQICRanks', params);
     }
 
@@ -3433,8 +3445,8 @@ class DataService {
         return this.doPut('sm/getCommCodeList', params);
     }
 
-    getQualitativeAnanlysisData(params) {
-        return this.doPut('sm/getQualitativeAnanlysisData', params);
+    getQualitativeAnalysisData(params) {
+        return this.doPut('sm/getQualitativeAnalysisData', params);
     }
 
     getDmDocumentList(params) {
@@ -4111,6 +4123,10 @@ class DataService {
         return this.doPut('find/getModelNumber', params);
     }
 
+    getCaProcessReportSetup(params) {
+        return this.doPut('ca/getCaProcessReportSetup', params);
+    }
+
     findSkillLevelList(params) {
         return this.doPut('find/getSkillLevel', params);
     }
@@ -4711,6 +4727,11 @@ class DataService {
     deleteRoutingData(params) {
         return this.doPut('deleteRoutingData', params);
     }
+
+    getAllRoutingOpCodes(params) {
+        return this.doPut('getAllRoutingOpCodes', params);
+    }
+
     getRoutingOpCodes(params) {
         return this.doPut('getRoutingOpCodes', params);
     }
@@ -5707,6 +5728,14 @@ class DataService {
         return this.doPut('cm/deleteOrReactivateClauseCode', params);
     }
 
+    getSfeWorkOrderPriorityListResult(params) {
+        return this.doPut('cm/getSfeWorkOrderPriorityList', params);
+    }
+
+    saveOrUpdateSfeWorkOrderPriority(params) {
+        return this.doPut('cm/saveOrUpdateSfeWorkOrderPriority', params);
+    }
+
     listActionCodes(params) {
         return this.doPut('cm/listActionCodes', params);
     }
@@ -5834,19 +5863,19 @@ class DataService {
         return this.doPut('dm/updateDMCategory', params);
     }
 
-    saveUpdateDMTaskCode( params ) {
-        return this.doPut( 'cm/updateDMTaskCode', params );
+    saveUpdateDMTaskCode(params) {
+        return this.doPut('cm/updateDMTaskCode', params);
     }
 
-    getDmCategoryList( params ) {
+    getDmCategoryList(params) {
         return this.doPut('dm/getDMCategoryList', params);
     }
 
     deleteOrReactivateDmCategory(params) {
-        return this.doPut( 'dm/deleteOrReactivateDmCategory', params );
+        return this.doPut('dm/deleteOrReactivateDmCategory', params);
     }
 
-    getKeywordList( params ) {
+    getKeywordList(params) {
         return this.doPut('dm/getGKeyword', params);
     }
 
@@ -8003,7 +8032,7 @@ class DataService {
     }
 
     detectNewUserLogin() {
-        let firstLoginUser =  window.localStorage.getItem('loginId');
+        let firstLoginUser = window.localStorage.getItem('loginId');
 
         if (this.getUser() && firstLoginUser != this.getUser().getLoginId()) {
             $('#newuserDetectMessage').modal('show');
@@ -8272,6 +8301,65 @@ class DataService {
 
     checkForPrintableWOTravelerReports(params) {
         return this.doPut("checkForPrintableWorkOrderTravelerReports", params);
+    }
+
+    dmPrintReportHeader(params) {
+        return this.doPut("dm/printReportHeader", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcToCh(params) {
+        return this.doPut("nc/ncToChRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcHistory(params) {
+        return this.doPut("nc/report/history", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaToAm(params) {
+        return this.doPut("ca/caToAmRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaHistory(params) {
+        return this.doPut("ca/report/history", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaReportsActionPending(params) {
+        return this.doPut("ca/report/actionPending", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcToCa(params) {
+        return this.doPut("nc/ncToCaRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+    printNcAging(params) {
+        return this.doPut("nc/aging", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcWorkOrderSpecificRouter(params) {
+        return this.doPut("nc/ncWorkOrderSpecificRouter", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaToCh(params) {
+        return this.doPut("ca/caToChRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaToNc(params) {
+        return this.doPut("ca/CAtoNCRelation", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printNcListing(params) {
+        return this.doPut("nc/report/listing", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    printCaResponsePending(params) {
+        return this.doPut("ca/caResponsePending", params, undefined, { "responseType": "arraybuffer" });
+    }
+
+    getCaTypesForReport(params) {
+        return this.doPut("ca/getCaTypesForReport", params);
+    }
+
+    getNcTypesForReport(params) {
+        return this.doPut("/nc/getNcTypesForReport", params);
     }
 
     static factory($q, $http, restService) {

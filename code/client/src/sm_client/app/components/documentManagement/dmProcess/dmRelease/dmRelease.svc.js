@@ -1,4 +1,4 @@
-// LINT_TAG EA59DAB128D9D72828450C96BA55AC46FD65BCFB91A4FC29FAC55AD3414343D0
+// LINT_TAG 14297859F22A8A99EAAAFD220F700332051082E6D5EEC0458B1386F17B6C62E
 'use strict';
 import $log from 'hlog';
 
@@ -69,7 +69,7 @@ class dmReleaseService {
                 "alignment":    'center',
                 "dataField":    'approvalGroup',
                 "dataType":     'string',
-                "caption":      lang.APPROVAL_GROUP,
+                "caption":      lang.APPROVAL_GROUP_LOGIN_ID,
                 "allowEditing": true
             },
             {

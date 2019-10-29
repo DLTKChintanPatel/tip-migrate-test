@@ -1,4 +1,4 @@
-// LINT_TAG 9FB23A5BA6511DFED246D102F3A056A209EEBF0360593D6CC24E80FF77130357
+// LINT_TAG E6BE1955CF4738F882649008055C717FE1A9A171DB4D114C519A28011EC3E262
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -232,7 +232,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.methodChanged();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
-            } 
+            }
             this.updateHeaderInfo(this.critRecord);
             this.getRequiredToolsGridList(this.critRecord);
             this.requiredToolChanged ();
@@ -821,7 +821,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.critRecord.partNumber = this.getPartNumberBasedOnState();
         this.critRecord.operationCode = null;
         this.critRecord.processCode = null;
-        this.critRecord.customerNumber = null;
+        this.critRecord.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : null;
         this.critRecord.preloadQtyType = "1";
         this.critRecord.forceCompReplacementCount = 0;
         this.critRecord.attachmentGrpViewable = 0;

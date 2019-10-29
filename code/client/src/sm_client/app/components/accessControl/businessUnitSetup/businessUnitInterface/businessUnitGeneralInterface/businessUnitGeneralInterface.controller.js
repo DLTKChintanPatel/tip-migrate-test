@@ -1,4 +1,4 @@
-// LINT_TAG 18C71E40487D47E9E877200205B682C9DFC1671D40578E8B1C25254618CE1B25
+// LINT_TAG 7016CD8C9A6D07BC042F06A618FB53ADCAC9F67DE49F44E24B3312DB28B572A8
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -146,6 +146,11 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             params.revisedBy = this.userData.loginId;
             params.dateRevised = new Date();
             params.businessUnit = this.userData.businessUnit;
+            if (params.mrpType == 'TIPQA') {
+                params.dbConnUrl = "N/A";
+                params.interfaceDbType = "N/A";
+                params.mrpVersion = "N/A";
+            }
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;

@@ -1,4 +1,4 @@
-// LINT_TAG 168E6B45BFCAF335668D08E4B523D5AA751D2199F529911C8574523961C8B8C8
+// LINT_TAG 3354B2CD029801D7547A84E5CE4B812B393ECF624F4D1C29A314DCDA245753AF
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -17,6 +17,7 @@ import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierF
 import { openStandardTextFindForm } from '../../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class GtProcessCaliResultsController extends GtResultController {
     constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService) {
@@ -377,17 +378,19 @@ class GtProcessCaliResultsController extends GtResultController {
             "ngChangeEventName": "screenDataModified",
         },
         {
-            "id":                    "supplier",
-            "elementType":           "searchableinput",
-            "displayLabelID":        "SUPPLIER",
-            "isVisible":             true,
-            "isReadOnly":            true,
-            "dataSourceName":        "currentCalibRec",
-            "bindValue":             "supplier",
-            "ngClickEventName":      "handleSupplierFindForm",
-            "isRequiredIconVisible": false,
-            "ngChangeEventName":     "screenDataModified",
-            "ngBlurEventName":       "checkSupplier"
+            "id":                      "supplier",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "SUPPLIER",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "dataSourceName":          "currentCalibRec",
+            "bindValue":               "supplier",
+            "ngClickEventName":        "handleSupplierFindForm",
+            "isRequiredIconVisible":   false,
+            "ngChangeEventName":       "screenDataModified",
+            "ngBlurEventName":         "checkSupplier",
+            "isDrilldown":             true,
+            "drilldownClickEventName": "supplierDrillDownOpen"
 
         },
         {
@@ -1463,6 +1466,25 @@ class GtProcessCaliResultsController extends GtResultController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.currentCalibRec.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.currentCalibRec.siteCode);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            //this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

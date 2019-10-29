@@ -1,4 +1,4 @@
-// LINT_TAG 850A63A64A80BA6623980280425DCFB3D3070AA4331CC2FE5CA3A87D6A733B05
+// LINT_TAG 28BB3524E41FCBB195E0A0C189085E995D458EC199B6337AABE771FCFFCF49B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -78,9 +78,8 @@ class SourceCreateController extends ComponentController {
             if (data.data.message) {
                 this.$state.go('error', { "data": this.getVariMessage(data.data.message) });
             } else {
-                this.riPwadmin = data.data.riPwAdmin;
-                this.psPwadmin = data.data.psPwAdmin;
-                this.canCreateSiModule = ((this.psPwadmin && this.psPwadmin.allowCreateSi) == 'T');
+                this.riPwAdmin = data.data.riPwAdmin;
+                this.canCreateSiModule = (this.riPwAdmin && this.riPwAdmin.recordSourceInsp == 'T');
             }
         });
     }
@@ -378,8 +377,9 @@ class SourceCreateController extends ComponentController {
                 if (data.isSuccess) {
                     angular.element("#siCreate").modal('hide');
                     this.clearModelFields();
-                    this.siRecord = data;
-                    this.identificationOnCreate();
+                    // this.siRecord = data;
+                    parentScope.siCreateCallback(data);
+                    // this.identificationOnCreate();
                 }
             }
             $log.info('SI CREATE RESULTS: ', this.successCreate);
@@ -541,32 +541,32 @@ class SourceCreateController extends ComponentController {
         }
     }
 
-    identificationOnCreate() {
-        let siRecord = this.siRecord;
-        let reqParams = {
-            "risn":         siRecord.risn,
-            "supplier":     siRecord.supplier,
-            "siteCode":     siRecord.siteCode,
-            "lotQty":       siRecord.lotQty,
-            "poNumber":     angular.uppercase(siRecord.poNumber),
-            "poLine":       siRecord.lineNumber,
-            "partNumber":   siRecord.partNumber,
-            "manufacturer": siRecord.manufacturer,
-            "inspStatus":   siRecord.inspStatus,
-            "businessUnit": this.userData.businessUnit
-        };
-        let defer = this.getSiIdentification(reqParams, true);
-        defer.then(data => {
-            $log.info('Received Selected Row Data: ', data);
-            if (data.message) {
-                this.$state.go('error', { "data": data.message });
-            } else {
-                if (data) {
-                    parentScope.siCreateCallback(data);
-                }
-            }
-        });
-    }
+    // identificationOnCreate() {
+    //     let siRecord = this.siRecord;
+    //     let reqParams = {
+    //         "risn":         siRecord.risn,
+    //         "supplier":     siRecord.supplier,
+    //         "siteCode":     siRecord.siteCode,
+    //         "lotQty":       siRecord.lotQty,
+    //         "poNumber":     angular.uppercase(siRecord.poNumber),
+    //         "poLine":       siRecord.lineNumber,
+    //         "partNumber":   siRecord.partNumber,
+    //         "manufacturer": siRecord.manufacturer,
+    //         "inspStatus":   siRecord.inspStatus,
+    //         "businessUnit": this.userData.businessUnit
+    //     };
+    //     let defer = this.getSiIdentification(reqParams, false);
+    //     defer.then(data => {
+    //         $log.info('Received Selected Row Data: ', data);
+    //         if (data.message) {
+    //             this.$state.go('error', { "data": data.message });
+    //         } else {
+    //             if (data) {
+    //                 parentScope.siCreateCallback(data);
+    //             }
+    //         }
+    //     });
+    // }
 
     getSiIdentification(rowData, lockRecord) {
         if (rowData) {

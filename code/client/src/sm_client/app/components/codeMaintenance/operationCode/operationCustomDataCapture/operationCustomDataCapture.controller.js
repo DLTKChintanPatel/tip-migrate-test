@@ -1,4 +1,4 @@
-// LINT_TAG FF3894E3FB3416BD8043A37B097642852F495CE26CD1F15C48F0B8ED4B00C8B6
+// LINT_TAG 453316A9C2F1508E9E7CD39DBB32D0A0E9C33D55AB17FB2CE84E0735F8EB0C45
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -59,7 +59,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     applyUserAccess () {
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        || (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED")) {
             this.screenIsViewOnly = true;
             this.setScreenViewOnly();
             if ( !this.domain.accessType ) {
@@ -548,6 +550,13 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             if (dataSegments.length) {
                 this.getOperationCodes().then( data => {
                     this.operationCodeCollections = data;
+                    if (this.objectIsEmpty(this.mdManufacturingPlanDomain)
+                    || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                        this.operationCodeCollections.push({
+                            "operationCodeCollectionPk": this.domain.currentSelectedOperationRecord.goperationPk,
+                            "operationCode":             this.domain.currentSelectedOperationRecord.operationCode
+                        });
+                    }
                     timeLapseEvent.attributes = dataSegments;
 
                     if ( isNew ) {
@@ -963,8 +972,15 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     getOperationCodes() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
+
+        // get plan related op codes
+        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+        }
 
         return this.dataService.getRoutingOpCodes(params).then(data => {
             $log.info('routingList: ', data);

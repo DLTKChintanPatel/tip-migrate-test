@@ -1,4 +1,4 @@
-// LINT_TAG BA3D4B9327FBD0762090FE5508D34CDB6EC81BBFE469D8DA20C7DFACD2CAA2BE
+// LINT_TAG DA5A5FE084FBFBE195913956607C8E381015374A99D07BD361EE83CA9CE7E458
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -259,7 +259,7 @@ class MdManufacturingPlanController extends masterDataController {
 
     disabledPriorReleasedPlan() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-        || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue == 'T'
+        || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue === 'T'
         || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
         || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwPriorRlsPlan == 'F';
     }
@@ -267,7 +267,7 @@ class MdManufacturingPlanController extends masterDataController {
     disabledPriorReleasedPlanCheckbox() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord)
             || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-            || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwRmvHold == 'F';
+            || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwRmvHold == 'F' || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
     }
 
     canUpdatePlan() {
@@ -302,7 +302,7 @@ class MdManufacturingPlanController extends masterDataController {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold == 'T' ? true : false;
+                    data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
                     this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
@@ -393,13 +393,13 @@ class MdManufacturingPlanController extends masterDataController {
                     }
                     let routingData = data.data;
                     let findForm = {
-                        "partNumber":            this.domain.currentSelectedRecord.partNumber,
-                        "disablePartNumber":     true,
-                        "partRevision":          this.domain.currentSelectedRecord.partRevision,
-                        "disablePartRevision":   true,
-                        "alternate":             this.domain.currentSelectedRecord.alternate,
-                        "templateRouteCodeUsed": routingData.gRouteCode ? routingData.gRouteCode.routeCode : null,
-                        "disableRouteCodeUsed":  true
+                        "partNumber":          this.domain.currentSelectedRecord.partNumber,
+                        "disablePartNumber":   true,
+                        "partRevision":        this.domain.currentSelectedRecord.partRevision,
+                        "disablePartRevision": true,
+                        "alternate":           this.domain.currentSelectedRecord.alternate,
+                        // "templateRouteCodeUsed": routingData.gRouteCode ? routingData.gRouteCode.routeCode : null,
+                        // "disableRouteCodeUsed":  true
                     };
                     openWorkOrderFindForm(this, null, null, null, true, findForm, true);
                     angular.element('WorkOrderFind').modal('show');

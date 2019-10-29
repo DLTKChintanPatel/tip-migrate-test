@@ -1,4 +1,4 @@
-// LINT_TAG 13A9BFFB205CC4852B0CC99AA388508F935F6D7309AB00653D567DE348C9B19A
+// LINT_TAG A25E3FB31F25E5CAF31503A7A66AA69EE84EEE1FF78BC0E8F8593BA8AE0BF197
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -318,7 +318,8 @@ class NcListController extends NonconformanceController {
             "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.mode = 'infinite';
         gridConfig.height = 500;
 
         gridConfig.bindingOptions = {
@@ -447,6 +448,7 @@ class NcListController extends NonconformanceController {
                     self.domain.clear();
                 }
             }
+            this.domain.allSelectedListRows = e.selectedRowsData;
             self.setPhysAcctButtons(e);
         };
         gridConfig.onRowClick = (e) => {
@@ -457,11 +459,14 @@ class NcListController extends NonconformanceController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
-                self.listGridSelect(e.data, true);
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    self.listGridSelect(e.data, true);
+                }
             } else {
                 this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                    self.listGridSelect(e.data, false, true);
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                        self.listGridSelect(e.data, false, true);
+                    }
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
@@ -773,7 +778,11 @@ class NcListController extends NonconformanceController {
         }
         let dataGrid = getGridInstance(this.ncListGridContainer);
         if ( dataGrid ) {
-            dataGrid.selectRows(this.domain.getSelectedListRow(), false);
+            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
+                dataGrid.selectRows( this.domain.allSelectedListRows, false );
+            } else {
+                dataGrid.selectRows(this.domain.getSelectedListRow(), false);
+            }
             this.scrollToSelectedListRow(dataGrid, this.domain.currentGridResults.indexOf(this.domain.selectedListRow));
         }
         let ncData = this.domain.getNcData();

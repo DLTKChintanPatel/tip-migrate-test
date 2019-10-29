@@ -1,4 +1,4 @@
-// LINT_TAG 516D2AD78BF41A80FDC0CC27BEC57F70595E2562711787D1DB5E9F5883A5BA9F
+// LINT_TAG 8AA55872F76D2092EDF94CBC9BC82DC3B73D9160B7C0A00E6C3740E4BD763621
 'use strict';
 
 class woOpStepRelService {
@@ -15,6 +15,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrder',
+                "dataType":  'number',
                 "caption":   lang.STEP_ORDER
             },
             {
@@ -25,13 +26,15 @@ class woOpStepRelService {
             {
                 "alignment": 'center', //can edit
                 "dataField": 'stepOrderSub',
+                "dataType":  'number',
                 "caption":   lang.SUB_STEP_ORDER
             },
             {
-                "alignment": 'center', //can edit
-                "dataField": 'operationCode',
-                "caption":   lang.OPERATION_CODE,
-                "cssClass":  'uppercase'
+                "alignment":     'center', //can edit
+                "dataField":     'operationCode',
+                "caption":       lang.OPERATION_CODE,
+                //"cssClass":  'uppercase'
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
@@ -53,6 +56,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center',
                 "dataField": 'qtyAccepted',
+                "dataType":  'number',
                 // "allowEditing": false,
                 "caption":   lang.ACCEPTED_QTY,
                 // "cssClass":     'readonly'
@@ -60,6 +64,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center',
                 "dataField": 'qtyScrap',
+                "dataType":  'number',
                 // "allowEditing": false,
                 "caption":   lang.SCRAPPED_QTY,
                 // "cssClass":     'readonly'
@@ -67,6 +72,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center',
                 "dataField": 'qtyNcr',
+                "dataType":  'number',
                 // "allowEditing": false,
                 "caption":   lang.NCR_QTY,
                 // "cssClass":     'readonly'
@@ -74,6 +80,7 @@ class woOpStepRelService {
             {
                 "alignment": 'center',
                 "dataField": 'qtyMfg',
+                "dataType":  'number',
                 // "allowEditing": false,
                 "caption":   lang.MFG_COMPLETION_QTY,
                 // "cssClass":     'readonly'

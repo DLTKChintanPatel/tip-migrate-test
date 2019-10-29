@@ -1,4 +1,4 @@
-// LINT_TAG F1332B983F77F8D935E1FA8A51A06C9460A9D1A3B6EA12E9EC20D3DA9625EEBA
+// LINT_TAG 1471C7ED8B2F2BEEE39853D62D8E4823926BCA459DDE83DE595A0816DC3A7EB6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -293,7 +293,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 const params = {
                     "transactList": groupedInventories,
                     "businessUnit": self.userData.businessUnit,
-                    "certNum":      self.domain.currentSelectedRI.certNum,
                     "inspectedBy":  self.domain.currentSelectedRI.inspBy
                 };
                 self.dataService.updateAssociatedInventories(params);

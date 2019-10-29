@@ -1,4 +1,4 @@
-// LINT_TAG 3C11F80C5203532F5244156C01C2DFA848E7676EF6982279477926E837DE9EE
+// LINT_TAG B46BCBDCEE425797C8B9C7181177F82876E79BD78AFB3970BD0653092FE7029E
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -22,7 +22,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         // this.gridDataCopyBeforeInserting = [];
         if (this.domain.selectedTemplateName) {
             this.dataObject = this.domain.selectedTemplateName;
-            this.dataObject.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
+            // this.dataObject.dateModified = this.dataObject.dateModified;
         }
         if (!this.domain.templateNameList) {
             this.domain.templateNameList = [];
@@ -77,6 +77,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
 
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
             self.templateTaskCodeGridData = self.domain.taskPlanTemplateNameData;
+            self.taskCodeAttachSettings.attachmentGrp = 0;
+            self.taskCodeNotes = "";
             if (self.templateTaskCodeGridData && self.templateTaskCodeGridData.length > 0) {
                 self.selectedTaskCodeIndex = 0;
                 self.selectedTaskCode = self.templateTaskCodeGridData[self.selectedTaskCodeIndex];
@@ -85,7 +87,6 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 self.getTaskCodeNotesData(self.selectedTaskCode);
             }
             self.dataObject = self.domain.selectedTemplateName;
-            self.dataObject.dateModified = self.frmtDateToDate(self.dataObject.dateModified);
             self.taskCodeDataEdited = false;
         });
 
@@ -140,6 +141,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         this.templateTaskCodeGridData = [];
         this.dataObject = {};
         this.taskCodeNotes = "";
+        this.taskCodeAttachSettings.attachmentGrp = 0;
         this.disabledLowerDataField = true;
         this.disabledUpperDataField = false;
         this.dataObject.whoModified = this.userData.loginId;
@@ -188,7 +190,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                                     this.domain.templateNameList[i] = savedRow;
                                     this.dataObject = savedRow;
                                     this.domain.selectedTemplateName = savedRow;
-                                    this.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
+                                    this.dateModified = this.dataObject.dateModified;
                                     this.domain.selectedTemplateNameIndex = i;
                                     found = true;
                                     break;
@@ -204,7 +206,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                                 this.domain.templateNameList.push(savedRow);
                                 this.dataObject = savedRow;
                                 this.domain.selectedTemplateName = savedRow;
-                                this.dateModified = this.frmtDateToDate(this.dataObject.dateModified);
+                                this.dateModified = this.dataObject.dateModified;
                                 this.domain.selectedTemplateNameIndex = this.domain.templateNameList.length - 1;
                                 break;
                             }
@@ -237,7 +239,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     if (this.domain.templateNameList.length > 0) {
                         this.domain.selectedTemplateName = this.domain.templateNameList[this.domain.selectedTemplateNameIndex];
                         this.dataObject = this.domain.selectedTemplateName;
-                        this.dateModified = this.frmtDateToDate(this.domain.selectedTemplateName.dateModified);
+                        this.dateModified = this.domain.selectedTemplateName.dateModified;
                         this.loadTaskCodeTemplateData();
                     } else {
                         this.domain.selectedTemplateName = {};
@@ -294,6 +296,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         this.newRec = this.selectedTaskCodeIndex;
         let dataGrid = getGridInstance(this.gridListContainer);
         dataGrid.selectRowsByIndexes(this.selectedTaskCodeIndex);
+        this.taskCodeAttachSettings.attachmentGrp = 0;
+        this.taskCodeNotes = "";
     }
 
     deleteTaskCodeData() {
@@ -371,6 +375,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                 }
                 let dataGrid = getGridInstance(this.gridListContainer);
                 dataGrid.selectRows(this.selectedTaskCode, false);
+                this.getTaskCodeNotesData(this.selectedTaskCode);
             }
         } else {
             this.selectedTaskCode = this.selectedTaskCodeCopy;
@@ -472,6 +477,20 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        $("<div class='cell-findform-editbox'>")
+                            .dxTextBox({
+                                "value":          cellInfo.data.taskCode,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value.toUpperCase());
+                                    self.taskCodeDataEdited = true;
+                                    cellInfo.data.taskCode = e.value.toUpperCase();
+                                    self.loadTaskCodeDetails(cellInfo.data);
+                                },
+                            })
+                            .appendTo(cellElement);
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openGridTaskCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -524,8 +543,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             "businessUnit": this.userData.businessUnit,
         };
         let datagrid = getGridInstance(this.gridListContainer);
-        var index = datagrid.indexOf(newRow);
-        this.LocationGridkey = datagrid.getKeyByRowIndex(index);
+        let selectedRows = datagrid.getSelectedRowsData();
+        this.LocationGridkey = selectedRows[0];
+        //var index = datagrid.indexOf(newRow);
+        //this.LocationGridkey = datagrid.getKeyByRowIndex(index);
         //this.gridDataCopyBeforeInserting = angular.copy(this.templateTaskCodeGridData);
         this.oldRecord = this.LocationGridkey;
         this.dataService.findTaskCodeList(params).then(data => {
@@ -699,6 +720,29 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         }
         this.selectedTaskCode.attachGrpTaskPlan = grp;
         this.taskCodeDataEdited = true;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField';
+        editorConfig.bindingOptions = {
+            "value":    'vm.taskCodeNotes',
+            "readOnly": 'vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

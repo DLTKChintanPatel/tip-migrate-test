@@ -1,4 +1,4 @@
-// LINT_TAG 207133B29A9A5E41F6BF242CD4BA5377331F8A1D687B0E9E9A7D54C07974876
+// LINT_TAG 30127242949AE5D3A33E05CDAD44DC028A95FFD95EB50B62CB42AA83AE4CFD8C
 'use strict';
 import $log from 'hlog';
 import caVoidController from '../caVoid.controller';
@@ -371,6 +371,19 @@ class caVoidFormController extends caVoidController {
 
     warningClickOk() {
         angular.element('#warningMessNcVoidForm').modal('hide');
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.query.voidComment',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

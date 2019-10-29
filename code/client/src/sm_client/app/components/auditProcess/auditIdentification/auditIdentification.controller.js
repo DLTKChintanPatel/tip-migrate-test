@@ -1,4 +1,4 @@
-// LINT_TAG 5E2F6EB8EF3823E92E2499D3058915AE4A4383F4BF47889CB87A357605DA4EE1
+// LINT_TAG 35E7E92F406CA3D6B667A2A27CFD3D8AF8C038D90DF35BC20B5EFDFDEC21FC4B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -18,6 +18,7 @@ import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindFor
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { openCustomerFindForm } from "../../common/customerFindForm/customerFindForm.controller";
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class AuditIdentificationController extends AuditProcessController {
     constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService) {
@@ -55,6 +56,11 @@ class AuditIdentificationController extends AuditProcessController {
 
             this.setIsStatusViewOnly(true);
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
+        } else {
+            this.commCodeTabVisible = false;
+            this.partGroupTabVisible = false;
+            this.partNumTabVisible = false;
+            this.procCodeTabVisible = false;
         }
 
         //Check if fromState is Ui configuration state, if it is, load data without data
@@ -733,7 +739,9 @@ class AuditIdentificationController extends AuditProcessController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "supplierDrillDownOpen"
             },
             {
                 "id":                      5,
@@ -980,7 +988,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "elementType":             "searchableinput",
                 "displayLabelID":          "CUSTOMER",
                 "isVisible":               true,
-                "isReadOnly":              this.setFieldReadOnlyStatus(),
+                "isReadOnly":              this.setFieldReadOnlyStatus() || this.userData.restrictCustomer,
                 "dataSourceName":          "auditIdentificationData.amRecord",
                 "ngChangeEventName":       "dataUpdated",
                 "bindValue":               "customerNumber",
@@ -1092,18 +1100,19 @@ class AuditIdentificationController extends AuditProcessController {
                 "amAuditToPgrpTabDTO":     [],
                 "amAuditToProcTabDTO":     [],
                 "amRecord":                {
-                    "auditType":    auditType.auditTypeCode,
-                    "auditTypeRev": auditType.typeRev,
-                    "auditStatus":  "W",
-                    "businessUnit": this.userData.businessUnit,
-                    "supplier":     this.userData.restrictSupplier,
-                    "siteCode":     this.userData.restrictedSupplierSite,
+                    "auditType":      auditType.auditTypeCode,
+                    "auditTypeRev":   auditType.typeRev,
+                    "auditStatus":    "W",
+                    "businessUnit":   this.userData.businessUnit,
+                    "supplier":       this.userData.restrictSupplier,
+                    "siteCode":       this.userData.restrictedSupplierSite,
+                    "customerNumber": this.userData.restrictCustomer ? this.userData.restrictCustomer : null
                 },
-                "objCommentText":      "",
-                "commCodeTabVisible":  auditType.showTabCommCode,
-                "partGroupTabVisible": auditType.showTabPartGroup,
-                "partNumTabVisible":   auditType.showTabPartNumber,
-                "procCodeTabVisible":  auditType.showTabProcessCode
+                "objCommentText": "",
+                /*"commCodeTabVisible":  (('T' == auditType.showTabCommCode) ? true : false),
+                "partGroupTabVisible": (('T' == auditType.showTabPartGroup) ? true : false),
+                "partNumTabVisible":   (('T' == auditType.showTabPartNumber) ? true : false),
+                "procCodeTabVisible":  (('T' == auditType.showTabProcessCode) ? true : false)*/
             };
 
             this.bindDataToScreen(data);
@@ -1174,6 +1183,12 @@ class AuditIdentificationController extends AuditProcessController {
         if (!this.objectIsEmpty(this.amTypeData)) {
             this.domain.setAmType(this.amTypeData);
         }
+
+        this.commCodeTabVisible = (('T' == this.amTypeData.showTabCommCode) ? true : false);
+        this.partGroupTabVisible = (('T' == this.amTypeData.showTabPartGroup) ? true : false);
+        this.partNumTabVisible =  (('T' == this.amTypeData.showTabPartNumber) ? true : false);
+        this.procCodeTabVisible = (('T' == this.amTypeData.showTabProcessCode) ? true : false);
+
         this.amRecord = data.amRecord;
         this.amsn = data.amRecord.amsn;
         this.processCodeListData = this.auditIdentificationData.amAuditToProcTabDTO;
@@ -1447,6 +1462,7 @@ class AuditIdentificationController extends AuditProcessController {
             if (this.auditIdentificationData.amRecord.dateModified) {
                 this.auditIdentificationData.amRecord.dateModified = this.frmtDateDetailedToDate(this.auditIdentificationData.amRecord.dateModified, true);
             }
+
             this.auditIdentificationData.amRecord.isAuditViewOnly = this.domain.auditIdentificationTabParams.isAuditViewOnly;
 
             let params = {
@@ -2497,7 +2513,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.setElementState( "12", "F", amType.programValidate, "F" ); //PROGRAM_CODE
         this.setElementState( "15", amType.lockProjectFld, amType.projectValidate, "F" ); //PROJECT
         this.setElementState( "16", "F", amType.fracasValidate, "F" ); //FRACAS_IDENTIFIER
-        this.setElementState( "20", "F", amType.customerValidate, "F" ); //CUSTOMER
+        this.setElementState( "20", this.userData.restrictCustomer ? "T" : "F", amType.customerValidate, "F" ); //CUSTOMER
 
         this.uiConfigSetup();
     }
@@ -2598,6 +2614,25 @@ class AuditIdentificationController extends AuditProcessController {
         };
 
         return gridConfig;
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.auditIdentificationData.amRecord.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.auditIdentificationData.amRecord.siteCode);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

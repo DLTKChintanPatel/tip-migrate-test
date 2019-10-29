@@ -1,4 +1,4 @@
-// LINT_TAG 3D0B0585E28C7C9F2FB8F9844890D365719A4EDE56605DEB1CA8FE00D4A0689C
+// LINT_TAG FD5CD155A760E1618F12C6FA4AD043E85A75E7D681B18E5C4AC59CB3DD426A60
 'use strict';
 
 class ReceivingInspectionCriteriaService {
@@ -353,8 +353,6 @@ class ReceivingInspectionCriteriaService {
                         } else {
                             container.css('background-color', 'red');
                         }
-                    } else {
-                        container.css('background-color', 'yellow');
                     }
                 }
             }
@@ -414,8 +412,6 @@ class ReceivingInspectionCriteriaService {
                         container.css('background-color', '#01FF33' );
                     } else if (options.data.attribute == 'FAIL') {
                         container.css('background-color', 'red');
-                    } else {
-                        container.css('background-color', 'yellow');
                     }
                 }
             }

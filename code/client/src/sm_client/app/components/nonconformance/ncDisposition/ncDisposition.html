@@ -1,7 +1,7 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="NCDispositionId" class="white-bk" ng-show="!vm.useDispositionManager">
         <div class="row">
-            <div class="col-sm-4">
+            <div class="col-sm-3">
                 <button class="btn btn-default" ng-click="vm.clickFirst()" ng-attr-title="{{vm.vari[0].FIRST_LETTER}}">
                     <span class="glyphicon glyphicon-step-backward "></span>
                 </button>
@@ -25,7 +25,7 @@
                 </button>
             </div>
 
-            <div class="col-sm-8">
+            <div class="col-sm-9">
                 <div class="pull-right">
                     <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openNcLetterModal()" >{{vm.vari[0].LINE_LETTER_DETAILS}}</button>
@@ -33,6 +33,7 @@
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.allocatedDeallocate()" id="allocatedDeallocate" ng-disabled="vm.isNcNonTraceable || !vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine || vm.isMultiWorkWithZeroSplit">{{vm.vari[0].ALLOCATE_OR_DEALLOCATE}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.showStandardDispo()" ng-disabled="!vm.canEditThisStatus || !vm.ncLineItem || !vm.ncLineItem.letterAndLine">{{vm.vari[0].STANDARD_DISPOSITION}}</button>
                         <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.openTaskPlanning()"  ng-hide="vm.ncLineItem.detailTaskPlanReq == 'F'" ng-disabled="!vm.taskPlanEnable">{{vm.vari[0].TASK_PLANNING}}</button>
+                        <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.openClosureComments()" ng-disabled="!vm.isPrefillComment" ng-if="!vm.isStatusViewOnly && vm.ncRecord.ncStatus =='WD' && vm.ncPwAdmin.allowEarlyEditWclComments == 'T' ">{{vm.vari[0].PRE_FILL_CLOSURE_COMMENTS}}</button>
                     </div>
                 </div>
             </div>
@@ -175,7 +176,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNcDisp" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessNcDisp" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -309,7 +310,7 @@
 </div>
 
 <!-- Standard Dispo Modal -->
-<div class="modal fade" id="standardDispoSelect" tabindex="-1" role="dialog" data-backdrop="static" >
+<div class="modal" id="standardDispoSelect" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -351,7 +352,7 @@
 </div>
 
 <!-- Add Letter Modal -->
-<div class="modal fade" id="addLetter" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="addLetter" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
@@ -404,7 +405,7 @@
     </div>
 </div>
 <!-- Add Disposition Modal -->
-<div class="modal fade" id="addDisposition" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="addDisposition" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
@@ -441,7 +442,7 @@
     </div>
 </div>
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="auditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="auditTrail" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">
@@ -613,6 +614,27 @@
         </div>
     </div>
 </div>
+
+<!-- Warning Model -->
+<div class="modal" id="closureCommentModel" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vm.vari[0].CLOSURE_COMMENTS}}</h5>
+                </div>
+                <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
+                    <div class="row">
+                        <div id="closureCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                    </div>
+                    <attachmentbar class="dropup" settings="vm.closureAttachmentSettings" class="form-control input-md" save-parent="vm.saveClosureAttachment(attachmentGrp)"></attachmentbar>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-default" ng-click="vm.saveClosureComments()">{{vm.vari[0].OK}}</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="vm.cancelClosureComments()">{{vm.vari[0].CANCEL}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.partNumber"></tippartnumberfindform>
 

@@ -138,7 +138,7 @@ class SmListController extends SupplierMasterController {
         };
 
         gridConfig['bindingOptions'] = {
-            "dataSource":              'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
             'editing.allowDeleting': false
         };
@@ -345,7 +345,7 @@ class SmListController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                         e.component.cancelEditData();
-                    }else {
+                    } else {
                         e.cancel = false;
                     }
                 });
@@ -378,7 +378,7 @@ class SmListController extends SupplierMasterController {
     insertRow() {
         if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
             this.findPartNumberForm();
-        } else{
+        } else {
             gridAddRow(this.smPartCertificationGridContainer);
         }
     }
@@ -397,9 +397,9 @@ class SmListController extends SupplierMasterController {
     }
     */
     loadSupplierCertification() {
-        if (!this.suppliermasterSelectedRow) {
-            return;
-        }
+        // if (!this.suppliermasterSelectedRow) {
+        //     return;
+        // }
         let params = {
             "loginId":                     this.userData.loginId,
             "supplierNumber":              this.domain.currentSupplierNumber,
@@ -418,7 +418,6 @@ class SmListController extends SupplierMasterController {
                     //this.$state.go('error', { "data": self.vari[0][data.message] });
                     this.warningMessage = self.vari[0][data.message];
                     angular.element('#warningMess').modal('show');
-                
                 } else {
                     this.smPartCertificationGridData = data.pnCertifications;
                     // this.assingViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView);
@@ -456,7 +455,7 @@ class SmListController extends SupplierMasterController {
                     if (data.messageType == 'INFO' && data.refreshGrid) {
                         this.smPartCertificationGridData = data.pnCertifications;
                     }
-                } else{
+                } else {
                     if (data.refreshGrid) {
                         this.smPartCertificationGridData = data.pnCertifications;
                         this.domain.dataEdited = false;
@@ -592,7 +591,7 @@ class SmListController extends SupplierMasterController {
         if (!rowData.partNumber) {
             this.warningMessage = this.vari[0].PART_CERTIFICATION_BLANK_WARN;
             defer.reject(this.warningMessage);
-        }else {
+        } else {
             let params = {
                 "partNumber":    rowData.partNumber,
                 "mfgPartNumber": rowData.mfgPartNumber,
@@ -607,7 +606,7 @@ class SmListController extends SupplierMasterController {
                         this.warningMessage = this.vari[0][message];
                     }
                     defer.reject(this.warningMessage);
-                } else{
+                } else {
                     e.cancel = false;
                     defer.resolve();
                     this.savePartCertification(true);
@@ -631,7 +630,7 @@ class SmListController extends SupplierMasterController {
             this.isPartFindForm = false;
             return;
         }
-        this.isMassInsert = isMassInsert ? isMassInsert: false; //False = Mass update, True = Mass Insert
+        this.isMassInsert = isMassInsert ? isMassInsert : false; //False = Mass update, True = Mass Insert
         this.certificationFlagOptions = [
             { "key": 'T', "value": 'T' },
             { "key": 'F', "value": 'F' }

@@ -1,8 +1,27 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="tab_identification">
     <div class="row ">
-        <div class="col-xs-12">
+        <div class="col-md-8">
             <button class="btn btn-md btn-sm btn-primary ng-binding" ng-disabled="vm.screenIsViewOnly" ng-click="vm.openCommonCriteriaForm(false)">{{vm.vari[0].INSERT_MULTIPLE}}</button>
         </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="(!vm.domain.currentSelectedCommodityRecord || vm.relationDataEdited || vm.isScreenReadOnly)"
+                    ng-click="vm.addCommodityCommonCrit()">
+                    <i class="glyphicon glyphicon-plus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="(!vm.domain.currentSelectedCommodityRecord || vm.relationDataEdited  || vm.isScreenReadOnly)"
+                    ng-click="vm.openDeleteConfirmationModal()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.currentSelectedCommodityRecord || !vm.relationDataEdited || vm.isScreenReadOnly"
+                    ng-click="vm.saveCommodityToCommonCritData()">
+                    <i class="glyphicon glyphicon-ok noMargin"></i>
+                </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.currentSelectedCommodityRecord || !vm.relationDataEdited || vm.isScreenReadOnly"
+                    ng-click="vm.rowCancelChanges()">
+                    <i class="glyphicon glyphicon-remove noMargin"></i>
+                </button>
+            </div>
     </div>
     <div class="row">   
             <div class="col-md-12 col-sm-12 col-xs-12">
@@ -30,7 +49,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal fade" id="commodityToCommonRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="commodityToCommonRelWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

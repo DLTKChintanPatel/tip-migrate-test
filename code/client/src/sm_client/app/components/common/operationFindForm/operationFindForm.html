@@ -1,5 +1,5 @@
 <!-- Operation Find Form -->
-<div class="modal2 fade" id="OperationFind" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="OperationFind" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -54,7 +54,7 @@
                                 <label>{{vm.vari[0].PLAN_NUMBER}}</label>
                             </div>
                             <div class="col-sm-3">
-                                <input type="number" class="form-control input-sm " ng-model="vm.findForm.planNumber" autocomplete="off" name="none" />
+                                <input type="number" class="form-control input-sm " ng-disabled="vm.fixedPlanNumber" ng-model="vm.findForm.planNumber" autocomplete="off" name="none" />
                             </div>
                         </div>
                         <div class="row">

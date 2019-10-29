@@ -1,4 +1,4 @@
-// LINT_TAG E0E5CB17B06FA0B6362622011842B85A08354528A1ACC0B79B697F346E558342
+// LINT_TAG 5F2C9BA91F2196010385C9984C22BAA5378ED23AB48E1BAEE79249945D915028
 'use strict';
 
 import $log from 'hlog';
@@ -103,6 +103,7 @@ class AssetFamilyFormViewController extends AssetFamilyController {
             } else if (data) {
                 let assetFamilyRecord = data;
                 assetFamilyRecord.dateModifiedValue = self.dateToFrmtDateDetailed(assetFamilyRecord.dateModified);
+                assetFamilyRecord.gtCronRunDateValue = self.dateToFrmtDateDetailed(assetFamilyRecord.gtCronRunDate);
                 let index = self.domain.originalGridData.findIndex(item => item.toolFamily == assetFamilyRecord.toolFamily);
                 console.log("INDEX : " + index);
                 if (index != -1) {
@@ -121,6 +122,7 @@ class AssetFamilyFormViewController extends AssetFamilyController {
                 this.domain.headerAssetFamilyDesc = assetFamilyRecord.toolFamilyDesc;
                 self.changeRecordTo(assetFamilyRecord);
                 this.clearDomainFlags();
+                this.changeMovementFlags();
             }
         });
     }

@@ -1,4 +1,4 @@
-// LINT_TAG EFE8FFF39920B8C1DD359CFF2A18441C6014986D5EF117FB2DA9AE0160A3C762
+// LINT_TAG 48423DC1A6B262B5E69F00C3C606CE91027A8D0893E80F2E5930B10CC60E6D19
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -24,6 +24,7 @@ import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderF
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openAuditFindForm } from '../../common/auditFindForm/auditFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
     constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, nonconformancedomain, complainthandlingdomain ) {
@@ -461,7 +462,9 @@ class CaIdentificationController extends CorrectiveActionController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "supplierDrillDownOpen"
             },
             {
                 "id":                      "siteCode",
@@ -633,7 +636,9 @@ class CaIdentificationController extends CorrectiveActionController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "isDrilldown":             true,
+            "drilldownClickEventName": "partNumberDrillDownOpen"
         },
         {
             "id":                      "partDescription",
@@ -1299,6 +1304,9 @@ class CaIdentificationController extends CorrectiveActionController {
         this.populateCodes();
         if (this.domain.getIsCaCreating()) {
             this.caRecord.caDateCreat = this.dateToFrmtDate(new Date());
+            if (this.userData.restrictCustomer) {
+                this.caRecord.customerNumber = this.userData.restrictCustomer;
+            }
         }
         this.loadUILayout();
         if (this.userData.restrictSupplier) {
@@ -2055,7 +2063,7 @@ class CaIdentificationController extends CorrectiveActionController {
             this.setElementState("caSupPn", "F", this.caType.supplierPartValidate, "F", this.caType.editAssocPartsWoReverse);
             this.setElementState("customerCanumber", "F", this.caType.custCaNumberValidate, (this.caType.requireCanumber == "P") ? "T" : "F");
             this.setElementState("customerDueDate", "F", this.caType.custDueDateValidate, "F", this.caType.editCustDueDateWoReverse);
-            this.setElementState("customerNumber", this.caType.lockCustomerNumber, this.caType.customerNumberValidate, "F");
+            this.setElementState("customerNumber", !this.userData.restrictCustomer ? this.caType.lockCustomerNumber : "T", this.caType.customerNumberValidate, "F");
             this.setElementState("dateSubmitToCust", "F", this.caType.dateSubmitToCustValidate, this.caType.forceCaDateIdentified, this.caType.editDateSubCustWoReverse);
             this.setElementState("fracasIdentifier", "F'", this.caType.validateFracasIdentifier, "F", this.caType.editFracasWoReverse);
             this.setElementState("lotNumber", "F", this.caType.lotNumValidate, "F");
@@ -2811,7 +2819,6 @@ class CaIdentificationController extends CorrectiveActionController {
                             }
                         };
                         col.editCellTemplate = (cellElement, cellInfo) => {
-                            cellElement.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" style="padding-top: 10px;" ng-click="vm.openLinkedDocumentFindForm(${cellInfo.rowIndex})"></i>`)(this.identScope));
                             $("<div class='cell-findform-editbox'>")
                                 .dxTextBox({
                                     "value":          cellInfo.data.modLinkNum,
@@ -2820,6 +2827,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                     },
                                 })
                                 .appendTo(cellElement);
+                            cellElement.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openLinkedDocumentFindForm(${cellInfo.rowIndex})"></i>`)(this.identScope));
                         };
                     }
                 } else if (col.dataField === 'modLinkFrom') {
@@ -3758,6 +3766,29 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 }
             });
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.caRecord.caSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.caRecord.siteCode);
+    }
+
+    partNumberDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.caRecord.caPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

@@ -25,7 +25,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
-            <input type="number" ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
+            <input type="number" ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.domain.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" onKeyPress="if(this.value.length==10) return false;" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -114,7 +114,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="amCommonCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="amCommonCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -128,7 +128,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="amCommonCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="amCommonCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

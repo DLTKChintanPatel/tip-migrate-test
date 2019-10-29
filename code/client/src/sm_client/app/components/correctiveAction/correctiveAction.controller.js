@@ -1,4 +1,4 @@
-// LINT_TAG 2AA44F92E36D326D4E605B836C4F91AA7258EE6F192CA2EACE0675947056593
+// LINT_TAG CA87A680C8396DF55777601ABFBD73E1AB9FE62737CC1319717F6C1C856472F3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -38,6 +38,12 @@ class CorrectiveActionController extends ComponentController {
         this.caTypeListGridData = [];
         this.okAction = () => {
             angular.element('#warningMessNc').modal('hide');
+        };
+        this.processReport = {
+            "reportOption":            "selectedCurCa",
+            "printRelatedAttachments": false,
+            "useEmail":                false,
+            "headerImage":             true,
         };
         this.caSubscriptionSaveSuccessAction = null;
         this.focusId = null;
@@ -875,7 +881,7 @@ class CorrectiveActionController extends ComponentController {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element( '#reassignModel' ).modal( 'show' );
-                    openReassignModal( this.caType, this, "CA" );
+                    openReassignModal( this.caType, this, "CA", this.domain.getCaPwadmin().allowReassignEmailCc == 'T');
                 }, 0);
             }
         } else {
@@ -884,7 +890,7 @@ class CorrectiveActionController extends ComponentController {
         }
     }
 
-    reassignCa ( newWhoResp, reassignComntText ) {
+    reassignCa ( newWhoResp, reassignComntText, ccLoginId) {
         let caRecord = this.domain.getCaRecord();
         if ( !this.isNullOrEmpty( caRecord.casn ) && caRecord.casn != 0 ) {
             let params = {
@@ -893,7 +899,8 @@ class CorrectiveActionController extends ComponentController {
                 "casn":              caRecord.casn,
                 "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newCaWhoResp":      newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false
+                "isSupplier":        this.userData.restrictSupplier ? true : false,
+                "ccLoginId":         ccLoginId ? ccLoginId : ""
             };
             let self = this;
             this.dataService.reassignCa( params ).then( data =>{
@@ -937,7 +944,7 @@ class CorrectiveActionController extends ComponentController {
         this.addFieldsToDownloadForm( form );
 
         document.body.appendChild( form );
-
+        this.processReport.reportOption = "selectedCurCa";
         return form;
     }
 
@@ -959,7 +966,28 @@ class CorrectiveActionController extends ComponentController {
     prepParamsForReport () {
         let params = {};
         params.casn = this.casn;
+        params.caNumber = "";
         params.businessUnit = this.userData.businessUnit;
+        params.casnList = [];
+        params.reportType = this.processReport.reportType;
+        params.reportOption = this.processReport.reportOption;
+        params.printRelatedAttachments = this.processReport.printRelatedAttachments;
+        params.useEmail = this.processReport.useEmail;
+        params.headerImage = this.processReport.headerImage;
+        let  casnTempList = [];
+        if (this.processReport.reportOption == "selectedCa") {
+            angular.forEach(this.domain.allSelectedListRows, function (value) {
+                casnTempList.push(value.casn);
+            });
+            $.each(casnTempList, function(i, el) {
+                if ($.inArray(el, params.casnList) === -1) params.casnList.push(el);
+            });
+        } else if (this.processReport.reportOption == "allCaInCq" || this.processReport.reportOption == "listOfAllCa") {
+            angular.forEach(this.domain.currentGridResults, function (value) {
+                params.casnList.push(value.casn);
+            });
+        }
+
         return params;
     }
 
@@ -2187,6 +2215,38 @@ class CorrectiveActionController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    toggleReport() {
+        if (this.processReport.reportOption != "listOfAllCa") {
+            let params = {
+                "caList":       [],
+                "loginId":      this.userData.loginId,
+                "businessUnit": this.userData.businessUnit
+            };
+            if (this.processReport.reportOption == "selectedCurCa") {
+                params.caList.push(this.domain.selectedListRow.caType);
+            } else {
+                angular.forEach(this.domain.allSelectedListRows, function (value) {
+                    params.caList.push(value.caType);
+                });
+            }
+            this.dataService.getCaProcessReportSetup(params).then( data => {
+                data = data.data;
+                if (data.message) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#warningMessCa').modal('show');
+                } else {
+                    this.processReport.reportType = data.reportTypeList[0];
+                    this.reportTypeList = data.reportTypeList;
+                    angular.element( '#processReport' ).modal( 'show' );
+                }
+            } );
+        }
+    }
+
+    downloadProcessReport() {
+        this.downloadReport();
     }
 }
 

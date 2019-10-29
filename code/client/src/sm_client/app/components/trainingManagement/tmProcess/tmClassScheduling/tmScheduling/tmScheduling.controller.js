@@ -1,4 +1,4 @@
-// LINT_TAG 5EB07DDE35B050531885CCA8192DE477F29DBD34CF02338F772073F760EFA0F2
+// LINT_TAG 710E922974AEE74BD843998A347D721100018947D9FC6652045995E39CFBFCFB
 'use strict';
 import $log from 'hlog';
 import { openExpiredSkillSearchForm } from '../../../../common/expiredSkillSearchForm/expiredSkillSearchForm.controller';
@@ -113,7 +113,6 @@ class TmSchedulingController extends TmClassSchedulingController {
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited)" ng-click="vm.openPersonnelIdFindFormModal(${options.rowIndex})"></i>`)(self.$scope));
                     };
                     col.editCellTemplate = (cellElement, cellInfo) => {
-                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited )" style="padding-top: 10px;" ng-click="vm.openPersonnelIdFindFormModal(${cellInfo.rowIndex})"></i>`)(self.$scope));
                         $("<div class='cell-findform-editbox'>")
                             .dxTextBox({
                                 "value":          cellInfo.data.personnelId,
@@ -122,6 +121,7 @@ class TmSchedulingController extends TmClassSchedulingController {
                                 },
                             })
                             .appendTo(cellElement);
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited )" ng-click="vm.openPersonnelIdFindFormModal(${cellInfo.rowIndex})"></i>`)(self.$scope));
                     };
                 }
                 if ( col.dataField === 'attendance' ) {
@@ -600,7 +600,7 @@ class TmSchedulingController extends TmClassSchedulingController {
             this.gridDataKey.firstname = selectedRow.firstname;
             this.gridDataKey.lastname = selectedRow.lastname;
             this.domain.recordEdited = true;
-            this.domain.saveDataDisable = false;        
+            this.domain.saveDataDisable = false;
         }
     }
 

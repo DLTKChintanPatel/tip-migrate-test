@@ -1,4 +1,4 @@
-// LINT_TAG ABF76B9A9FF5C8C3A5BFE4F92796C9D32B54431BDD287B6541002FBBD7003CC2
+// LINT_TAG 7C7382D355BDEECA4D4E915AB9BA86FBD7B01A41AEF989EAF2E465A8C1FA1A71
 'use strict';
 import WorkInstructionSpecificInstructionsController from '../workInstructionSpecificInstructions.controller';
 import GridController from '../../../grid/grid.controller';
@@ -6,8 +6,8 @@ import {  gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConf
 import $log from 'hlog';
 
 class WorkInstructionSpecificInstructionsDataController extends WorkInstructionSpecificInstructionsController {
-    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, workinstructiondomain, workInstructionSpecificInstructionsDataservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
 

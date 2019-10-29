@@ -1,4 +1,4 @@
-// LINT_TAG D44DD76F8329BD374521725708C4CC37819304619F9D79D9302A63CFB68FE464
+// LINT_TAG 71AB938EBC8F3C6CC1E9E5280FA4776971250972304896E7B852DFBF6F8DEB0B
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -57,8 +57,12 @@ class CustomerMasterGeneralController extends CustomerMasterController {
         if (self.domain.newRecord) {
             self.generalDataObj = {};
             self.generalDataObj = {
-                "businessUnit": self.userData.businessUnit,
+                "businessUnit":    self.userData.businessUnit,
+                "GCustomerPk":     0,
+                "appliesToFracas": "F",
+                "RStatus":         "A",
             };
+            self.domain.newRecord = true;
         }
 
         $scope.$on( 'SAVE_DATA', function ( event, arg ) {
@@ -77,8 +81,12 @@ class CustomerMasterGeneralController extends CustomerMasterController {
             self.copyGeneralData  = angular.copy(self.generalDataObj);
             self.generalDataObj = {};
             self.generalDataObj = {
-                "businessUnit": self.userData.businessUnit,
+                "businessUnit":    self.userData.businessUnit,
+                "GCustomerPk":     0,
+                "appliesToFracas": "F",
+                "RStatus":         "A",
             };
+            self.domain.newRecord = true;
         } );
 
         $scope.$on('CUSTOMER_CHANGED', function (event, arg) {
@@ -120,12 +128,12 @@ class CustomerMasterGeneralController extends CustomerMasterController {
 
     saveData(record) {
         if (record.customerNumber && record.customerName) {
-            if (!record.GCustomerPk) {
-                record.GCustomerPk = 0;
-                record.appliesToFracas = "F";
-                record.RStatus = "A";
-                this.domain.newRecord = true;
-            }
+            // if (!record.GCustomerPk) {
+            //     record.GCustomerPk = 0;
+            //     record.appliesToFracas = "F";
+            //     record.RStatus = "A";
+            //     this.domain.newRecord = true;
+            // }
             let params = {
                 "gCustomer": record
             };

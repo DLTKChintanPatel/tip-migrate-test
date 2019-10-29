@@ -1,4 +1,4 @@
-// LINT_TAG 20C8010731255C7448FF849B327E7D78AD5104D44F5D12450D2A86835ED2D542
+// LINT_TAG CB9C90B2A6F84963564052C2CE1439056EF50C346C56AC6A264EA912B8695E7C
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -13,6 +13,7 @@ import {
 } from '../../../grid/grid.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
+import lodash from 'lodash';
 
 class NonTraceableResultController extends RIResultController {
     constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile) {
@@ -609,10 +610,10 @@ class NonTraceableResultController extends RIResultController {
         this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers;
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
                     this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
                         .then(data => {
                             $log.info('Received: ', data);
@@ -659,10 +660,12 @@ class NonTraceableResultController extends RIResultController {
                 // this.smPartStatusGridData = data.data;
                     this.smPartStatusData = data.data;
                     // countOfRecords += 1;
-                    if (this.domain.queryCheckBoxData.completedInspection ||
+                    let associatedRows = lodash.get(this, "domain.riAssociatedSubTierSuppliersGridData", [])
+                        .filter(row => row.associatedToReceipt == true);
+                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
                         this.smPartStatusData.usesSubTierSuppliers == 'F' ||
                         (this.domain.riSetup.activateSubTierSupplier == "R" &&
-                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
+                        associatedRows.length == 0)) {
                         let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
                         msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
                         this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);

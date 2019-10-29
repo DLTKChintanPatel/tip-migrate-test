@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG FB8697720D085043D189E86552A4ECD23B570D5B2C51E51411DA9892D8353158
+// LINT_TAG 694C95278C3022EFA746CC6743EF0B53391C6617AA1F056402537DA1E3A23A31
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -97,7 +97,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let tempData = data.manufacturingPlanList.map(item => {
-                    item.priorPlanOnHoldValue = item.priorPlanOnHold == 'T' ? true : false;
+                    item.priorPlanOnHoldValue = item.priorPlanOnHold === 'T' ? true : false;
                     return item;
                 });
                 this.domain.manufacturingPlanListGridData = tempData;
@@ -143,7 +143,6 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                     self.setRecord();
                     self.updateGridRow();
                 }
-                
             }
         };
 

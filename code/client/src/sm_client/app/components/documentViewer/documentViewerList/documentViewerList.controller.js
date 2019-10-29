@@ -1,4 +1,4 @@
-// LINT_TAG C7526E846041A63262B38FA6C84EE2251FE1E47A77F027B8485B366C8D21A438
+// LINT_TAG C64367F25F477370B9880C4FF0925A75EFB875F7A320DE47E9684CE42E3B9F5F
 'use strict';
 import $log from 'hlog';
 import DocumentViewerController from '../documentViewer.controller';
@@ -9,7 +9,7 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotG
 
 class DocumentViewerListController extends DocumentViewerController {
     constructor(documentViewerListService, dataService, $state, documentviewerdomain, $stateParams, $q, $scope, $location, $timeout, restService, $http) {
-        super('documentViewerList', dataService, documentviewerdomain,documentViewerListService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('documentViewerList', dataService, documentviewerdomain, documentViewerListService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.state = $state;
         this.location =  $location;
@@ -21,7 +21,7 @@ class DocumentViewerListController extends DocumentViewerController {
         this.gridContainer = this.enums.DV_LIST_GRID_CONTAINER;
         this.dmViewerListGenericName = this.enums.DV_LIST_GENERIC_NAME;
         this.dmViewerListgridCanEdit = false;
-        this.treeViewListGridContainer = 'treeViewListGridContainer';
+        // this.gridContainer = 'dmViewerListGridContainer';
         this.rowClickCount = 0;
         var self = this;
         this.$http = $http;
@@ -35,7 +35,7 @@ class DocumentViewerListController extends DocumentViewerController {
         if ( this.vari ) {
             this.dmViewerListGridConfig = this.getListGridConfig( this.vari[0] );
             self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
-            if(this.domain.dmViewerListGridData) {
+            if (this.domain.dmViewerListGridData) {
                 this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
             }
         } else {
@@ -43,7 +43,7 @@ class DocumentViewerListController extends DocumentViewerController {
                 self.vari = self.dataService.returnLanguage();
                 self.dmViewerListGridConfig = self.getListGridConfig( self.vari[0] );
                 self.domain.dmViewerListGridData = this.domain.dmViewerListGridData;
-                if(this.domain.dmViewerListGridData) {
+                if (this.domain.dmViewerListGridData) {
                     this.DMListRowSelectedData = this.domain.dmViewerListGridData[0];
                 }
             } );
@@ -62,7 +62,6 @@ class DocumentViewerListController extends DocumentViewerController {
                 self.springlogout();
             }
         });
-
     }
 
     getListGridConfig ( lang ) {
@@ -72,44 +71,44 @@ class DocumentViewerListController extends DocumentViewerController {
         gridConfig.columnAutoWidth = true;
         gridConfig.editing = {
             "mode": 'row'
-        }
+        };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
-        }
+        };
         gridConfig.paginate = false;
         gridConfig.scrolling = {
             "mode": 'virtual'
-        }
+        };
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if ( keys.length == 0 ) {
                 e.component.selectRowsByIndexes( 0 );
             }
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
-        }
+        };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.DMListRowSelectedData = e.data;
             var dmsn = e.data.dmsn;
             this.rowClickCount = this.rowClickCount + 1;
             this.parentDmNumber = dmsn;
-            if (dmsn === undefined){
+            if (dmsn === undefined) {
                 e.cancel = true;
-                return;                                
+                return;
             }
-            if(this.rowClickCount > 1 && this.temp_dmsn == dmsn){
-                this.validationBeforeDownload(e);  
+            if (this.rowClickCount > 1 && this.temp_dmsn == dmsn) {
+                this.validationBeforeDownload(e);
                 this.rowClickCount = 0;
-            }else{
+            } else {
                 this.temp_dmsn = dmsn;
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( self, self.gridContainer, self.dmViewerListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.gridContainer, self.dmViewerListGenericName, self.dmViewerListGridConfig, self.vari[0], self.qyeryButton );
@@ -117,11 +116,11 @@ class DocumentViewerListController extends DocumentViewerController {
         return gridConfig;
     }
 
-    validationBeforeDownload(e){
+    validationBeforeDownload(e) {
         let lang = this.vari[0];
-        let params= {
-            businessUnit:  e.data.businessUnit,
-            dmType: e.data.dmTypeCode
+        let params = {
+            "businessUnit": e.data.businessUnit,
+            "dmType":       e.data.dmTypeCode
         };
         this.documentViewerListService.getDmType(params).then(dmTypeRtn => {
             $log.info( 'DMType Received: ', dmTypeRtn.data );
@@ -136,41 +135,63 @@ class DocumentViewerListController extends DocumentViewerController {
             } else {
                 let dmType = data.dmType;
                 let dmDocumentDownloadRequestDTO = {
-                    dmsn: e.data.dmsn,
-                    docRev: e.data.docRev,
-                    fileName: e.data.filename,
-                    businessUnit:  e.data.businessUnit
+                    "dmsn":         e.data.dmsn,
+                    "docRev":       e.data.docRev,
+                    "fileName":     e.data.filename,
+                    "businessUnit": e.data.businessUnit
                 };
                 this.dmDocumentDownloadRequestDTO = dmDocumentDownloadRequestDTO;
                 let currDate = new Date();
-               if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "M")){
+                if ((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "M")) {
                     this.warningMessage = this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_YES_NO;
                     angular.element('#downloadWarningMessYesNo').modal('show');
-                }else if((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "P")){
+                } else if ((e.data.docSuperseded == "T") && (dmType.alwViewSupersededDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_SUPERSED_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
-                }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "M")){
+                } else if ((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "M")) {
                     this.warningMessage = this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_YES_NO;
                     angular.element('#downloadWarningMessYesNo').modal('show');
-                }else if((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "P")){
+                } else if ((e.data.dmStatus == "OBS") && (dmType.alwViewObsDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_OBS_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
-                }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "M")){
+                } else if ((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "M")) {
                     this.warningMessage = this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_YES_NO;
                     angular.element('#downloadWarningMessYesNo').modal('show');
-                }else if((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "P")){
+                } else if ((e.data.docReviewDate < this.dateToFrmtDate( currDate )) && (dmType.alwViewExpReviewDateDoc == "P")) {
                     this.warningMessage =  this.vari[0].DM_PERIODIC_DOCUMENT_DOWNLOAD_OK;
                     angular.element('#warningMess').modal('show');
-                }else if((e.data.dmStatus == "REL")){
-                    this.showDocument(dmDocumentDownloadRequestDTO);
+                } else if ((e.data.dmStatus == "REL")) {
+                    let rptHeader = dmType.rptHeader;
+                    this.showDocument(dmDocumentDownloadRequestDTO, rptHeader);
                 }
-        
             }
         });
-        
     }
-    showDocument(data) {
-        this.downloadFile(data);
+
+    showDocument(data, rptHeader) {
+        if (!rptHeader) {
+            this.downloadFile(data);
+        } else {
+            let self = this;
+            let params = {
+                "dmsn":         data.dmsn,
+                "pageHeader":   rptHeader,
+                "businessUnit": this.userData.businessUnit
+            };
+            this.dataService.dmPrintReportHeader(params)
+                .then(result => {
+                    var contentDispositionHeader = result.headers('Content-Disposition');
+                    var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                    var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                    let dllink = document.createElement('a');
+                    dllink.href = window.URL.createObjectURL(file);
+                    dllink.setAttribute("download", fileName);
+                    document.body.appendChild(dllink);
+                    dllink.click();
+                    document.body.removeChild(dllink);
+                    this.downloadFile(data);
+                });
+        }
     }
 
     // downloadFile(data) {
@@ -222,7 +243,7 @@ class DocumentViewerListController extends DocumentViewerController {
         let self = this;
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'downloadDMDocument';
-        let downloadFileParams = {}
+        let downloadFileParams = {};
         downloadFileParams.dmsn = data.dmsn;
         downloadFileParams.docRev = data.docRev;
         downloadFileParams.fileName = data.fileName;
@@ -231,14 +252,14 @@ class DocumentViewerListController extends DocumentViewerController {
         downloadFileParams._csrf = this.xsrf;
         this.dataService.updateRequests(false); //Show load panel
         return this.$http({
-            method: 'POST',
-            url: url,
-            data: 'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
-            headers: {
+            "method":  'POST',
+            "url":     url,
+            "data":    'dmsn=' + data.dmsn + '&docRev=' + data.docRev + '&fileName=' + data.fileName + '&businessUnit=' + data.businessUnit + '&useDmDocument=' + true + '&_csrf=' + data._csrf,
+            "headers": {
                 'Content-Type': 'application/x-www-form-urlencoded; charset=UTF-8',
-                'Accept': 'text/html, */*'
+                'Accept':       'text/html, */*'
             },
-            responseType: 'arraybuffer'
+            "responseType": 'arraybuffer'
         }).then(function (resp, status) {
             self.dataService.updateReponses(false); //Hide load panel
             let respData = resp.data;
@@ -250,15 +271,15 @@ class DocumentViewerListController extends DocumentViewerController {
 
             var linkElement = document.createElement('a');
             try {
-                var blob = new Blob([respData], { type: contentType });
+                var blob = new Blob([ respData ], { "type": contentType });
                 var downloadUrl = window.URL.createObjectURL(blob);
 
                 linkElement.setAttribute('href', downloadUrl);
                 linkElement.setAttribute("download", data.fileName);
 
                 var clickEvent = new MouseEvent("click", {
-                    "view": window,
-                    "bubbles": true,
+                    "view":       window,
+                    "bubbles":    true,
                     "cancelable": false
                 });
                 linkElement.dispatchEvent(clickEvent);
@@ -267,24 +288,22 @@ class DocumentViewerListController extends DocumentViewerController {
             }
             return true;
         },
-            function (response) {
-                self.dataService.updateReponses(false);
-                console.log('error');
-                return false;
-            }
-        );
+        function (response) {
+            self.dataService.updateReponses(false);
+            console.log('error');
+            return false;
+        });
     }
-    
 
-    modalContinue(){
+    modalContinue() {
         this.showDocument(this.dmDocumentDownloadRequestDTO);
     }
 
-    viewDocFamily(){
+    viewDocFamily() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            dmsn: this.DMListRowSelectedData.dmsn
-        }
+            "businessUnit": this.userData.businessUnit,
+            "dmsn":         this.DMListRowSelectedData.dmsn
+        };
 
         this.documentViewerListService.getDMFamilyViewerList(params)
             .then(data => {
@@ -303,60 +322,68 @@ class DocumentViewerListController extends DocumentViewerController {
             });
     }
 
-    getTreeListGridConfig(){
+    getTreeListGridConfig() {
         let gridConfig = new TreeListController().getGridDefaultConfig();
         gridConfig['columns'] = this.documentViewerListService.getIndentureGridColumns(this.vari[0]);
-        gridConfig['height'] = 550
+        gridConfig['height'] = 550;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results',
-        }
+            "dataSource": 'vm.results',
+        };
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['keyExpr'] = "keyId";
         gridConfig['parentIdExpr'] = "parentId";
-        gridConfig['showRowLines'] = true;    
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig['showRowLines'] = true;
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.traceableIndenturedListsData(e.selectedRowsData[0]);
-            this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0]
-            
-        }
+            this.traceableconfigurationdomain.manageIndenturedSelectedRow = e.selectedRowsData[0];
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            
-        }
+        };
 
-        return gridConfig;   
+        return gridConfig;
     }
 
-    traceableIndenturedListsData(data){
+    traceableIndenturedListsData(data) {
         let params = [];
-        if(data.ulsn){
-           params = {
-                ulsn: data.ulsn,
-                businessUnit: this.userData.businessUnit
-            } 
-        }else{
+        if (data.ulsn) {
             params = {
-                llPartNumber: data.llPartNumber,
-                llSerialNumber: data.llSerialNumber,
-                lotCode: data.lotCode,
-                heatCode: data.heatCode,
-                dateCode: data.dateCode,
-                businessUnit: data.businessUnit,
-            }
+                "ulsn":         data.ulsn,
+                "businessUnit": this.userData.businessUnit
+            };
+        } else {
+            params = {
+                "llPartNumber":   data.llPartNumber,
+                "llSerialNumber": data.llSerialNumber,
+                "lotCode":        data.lotCode,
+                "heatCode":       data.heatCode,
+                "dateCode":       data.dateCode,
+                "businessUnit":   data.businessUnit,
+            };
         }
-        
+
         this.tcManageIndentureService.getTraceableIndenturedLists(params)
-        .then(result => {
-            if (result.message) {
-                this.warningMessage = result.message;
-                angular.element('#warningMessageTcDetail').modal('show');
-            } else {
-                this.traceableconfigurationdomain.manageIndenturedListsData = result;
-                this.scope.$broadcast('tcManageIndentureRowChange');
-            }
-        });
+            .then(result => {
+                if (result.message) {
+                    this.warningMessage = result.message;
+                    angular.element('#warningMessageTcDetail').modal('show');
+                } else {
+                    this.traceableconfigurationdomain.manageIndenturedListsData = result;
+                    this.scope.$broadcast('tcManageIndentureRowChange');
+                }
+            });
+    }
+
+    printReportHeader() {
+        let dataGrid = getGridInstance(this.gridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData();
+        if (selectedRows && selectedRows.length > 0) {
+            let e = {};
+            e.data = selectedRows[0];
+            this.validationBeforeDownload(e);
+        }
     }
 }
 

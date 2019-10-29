@@ -1,4 +1,4 @@
-// LINT_TAG 73A2A3B147CE9D4EDC717E5A1B35F9C3D0D62B0C4CDB56138C36238BF93E4268
+// LINT_TAG D230D4F17DA188C6AAFA4D1084490B29B82B571FE14660EF87EEB1B1B3D0D797
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -92,6 +92,17 @@ class NonconformanceController extends ComponentController {
         if (this.objectIsEmpty(this.userData.menuAccessMap.NCfrmNcProcess65) || this.userData.menuAccessMap.NCfrmNcProcess65.accessType == 'N') {
             $state.go(this.$state.previousState.name);
         }
+
+        // Needed for NC Report
+        this.reportTypeList = [];
+        this.reportTypeDisable = false;
+        this.processReport = {
+            'reportType': ''
+        };
+        this.includePopUpInfoDisable = false;
+        this.printRelAttachDisable = false;
+        this.useSupEmailDisable = true;
+        this.processReport.letters = [];
     }
 
     getUserHasEditAccess(thisScope) {
@@ -373,7 +384,24 @@ class NonconformanceController extends ComponentController {
         return this.dataService.saveAndCleanupNc(request, cleanup);
     }
 
-    processReport() {
+    openReportModal() {
+        this.processReport = {
+            'reportOption':            'selectedCurNc',
+            'includePopUpInformation': false,
+            'printRelatedAttachments': false,
+            'showSqlQueryOnReport':    false,
+            'useEmail':                false,
+            'headerImage':             true,
+            'showSubassy':             true,
+            'includeSerials':          true,
+            'includeNonSerials':       true,
+            'onlySelectedLines':       false
+        };
+        this.ncReportOptionChanged();
+        this.processReport.letters = [];
+        if (this.domain.ncData && this.domain.ncData.ncline && this.domain.ncData.ncline.length > 0) {
+            this.processReport.letters = this.domain.ncData.ncline.map(item => item.ncLetter);
+        }
         angular.element('#processReport').modal('show');
     }
 
@@ -429,9 +457,19 @@ class NonconformanceController extends ComponentController {
     }
 
     prepParamsForReport() {
-        let params = {};
-        params.ncsn = this.ncsn;
-        params.businessUnit = this.userData.businessUnit;
+        let params = {
+            ...this.processReport,
+            'businessUnit': this.userData.businessUnit
+        };
+        if (this.processReport.reportOption == "selectedCurNc") {
+            params.ncsnList = [];
+            params.ncsnList.push(this.domain.ncData.ncsn);
+        } else if (this.processReport.reportOption == "selectedNc") {
+            let selectedRows = this.domain.allSelectedListRows;
+            params.ncsnList = selectedRows.map(item => item.ncsn);
+        } else {
+            params.ncsnList = this.domain.ncResults.map(item => item.ncsn);
+        }
         return params;
     }
 
@@ -1049,13 +1087,13 @@ class NonconformanceController extends ComponentController {
                 this.findFormLoaded.reassign = true;
                 setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
                     angular.element('#reassignModel').modal('show');
-                    openReassignModal(this.ncType, this, "NC");
+                    openReassignModal(this.ncType, this, "NC", this.domain.getPwadmin().allowReassignEmailCc == 'T');
                 }, 0);
             }
         }
     }
 
-    reassignNc(newWhoResp, reassignComntText) {
+    reassignNc(newWhoResp, reassignComntText, ccLoginId) {
         if (!this.isNullOrEmpty(this.ncRecord.ncsn)) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
@@ -1063,7 +1101,8 @@ class NonconformanceController extends ComponentController {
                 "ncsn":              this.ncRecord.ncsn,
                 "reassignComntText": reassignComntText ? reassignComntText : null,
                 "newNcWhoResp":      newWhoResp,
-                "isSupplier":        this.userData.restrictSupplier ? true : false
+                "isSupplier":        this.userData.restrictSupplier ? true : false,
+                "ccLoginId":         ccLoginId ? ccLoginId : ""
             };
             this.dataService.reassignNc(params).then(data => {
                 if (data.data.message) {
@@ -1074,6 +1113,7 @@ class NonconformanceController extends ComponentController {
                     this.domain.ncData.ncRecord = data.data.ncRecord;
                     this.setHeaderInfo(data.data.ncRecord, this);
                     this.warningMessage = this.vari[0].NC_REASSIGNED_TO + " " + data.data.ncRecord.ncWhoResp;
+                    angular.element( '#warningMessNc' ).modal( 'show' );
                     this.ncscope.$broadcast('NC_RECORD_CHANGED');
                 }
             });
@@ -1753,6 +1793,8 @@ class NonconformanceController extends ComponentController {
             let stateToGo = this.domain.stateToReturn;
             this.$state.go(stateToGo, params);
             this.domain.stateToReturn = null;
+            this.domain.previousState = null;
+            this.domain.siState = null;
         } else {
             if (this.domain.getNcData().ncRecord.modLinkFrom == "NC") {
                 let params = { 'ncsn': this.domain.getNcData().ncRecord.modLinkSn };
@@ -3543,6 +3585,103 @@ class NonconformanceController extends ComponentController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setNcTypeToNcProcessReportType() {
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        if (this.domain.ncProcessTypeList == null || this.domain.ncProcessTypeList.length < 1) {
+            this.dataService.getNcProcessReportTypeList(params).then(data => {
+                console.log(data);
+                if (data.message) {
+                    let warningMessage = data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let tempNcProcessTypeList = [];
+                    if (data.data.processReportList) {
+                        tempNcProcessTypeList = data.data.processReportList.sort((a, b) => a.ncRptTypeOrder - b.ncRptTypeOrder);
+                    }
+                    this.domain.ncProcessTypeList = tempNcProcessTypeList;
+                    if (this.domain.ncTypeToNcProcessReportList == null || this.domain.ncTypeToNcProcessReportList.length < 1) {
+                        this.dataService.getNcTypeToNcProcessReportType(params).then(data => {
+                            console.log(data);
+                            if (data.message) {
+                                let warningMessage = data.message;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.ncTypeToNcProcessReportList = data.data.ncTypeToNcProcessReportList;
+                                this.filterReportSetup();
+                            }
+                        });
+                    }
+                }
+            });
+        } else {
+            this.filterReportSetup();
+        }
+    }
+
+    filterReportSetup() {
+        let selectedNcType = [];
+        if (this.processReport.reportOption == "selectedCurNc") {
+            selectedNcType.push(this.domain.ncData.ncType);
+        } else if (this.processReport.reportOption == "selectedNc") {
+            selectedNcType = this.domain.allSelectedListRows.map(item => item.ncType);
+        } else {
+            selectedNcType = this.domain.ncResults.map(item => item.ncType);
+        }
+
+        let reportTypeRelList = this.domain.ncTypeToNcProcessReportList
+            .filter(item => selectedNcType.includes(item.ncType))
+            .map(item => item.ncRptType);
+
+        this.reportTypeList = this.domain.ncProcessTypeList.map(item => item.ncRptType);
+        if (reportTypeRelList != null && reportTypeRelList.length > 0) {
+            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+        }
+
+        if (this.reportTypeList != null && this.reportTypeList.length > 0) {
+            this.processReport.reportType = this.reportTypeList[0];
+        }
+        this.ncProcessReportTypeChanged();
+    }
+
+    ncReportOptionChanged() {
+        console.log("ncReportOptionChanged");
+        this.reportTypeList = [];
+        this.processReport.reportType = '';
+        this.processReport.onlySelectedLines = false;
+        if (this.processReport.reportOption == "listOfAllNc") {
+            this.reportTypeDisable = true;
+            this.includePopUpInfoDisable = true;
+            this.printRelAttachDisable = true;
+            this.useSupEmailDisable = true;
+        } else if (this.processReport.reportOption == "selectedCurNc") {
+            this.reportTypeDisable = false;
+            this.includePopUpInfoDisable = false;
+            this.printRelAttachDisable = false;
+            this.useSupEmailDisable = false;
+            this.setNcTypeToNcProcessReportType();
+        } else if (this.processReport.reportOption == "allNcInCq") {
+            this.reportTypeDisable = false;
+            this.includePopUpInfoDisable = true;
+            this.printRelAttachDisable = false;
+            this.useSupEmailDisable = true;
+            this.setNcTypeToNcProcessReportType();
+        } else if (this.processReport.reportOption == "selectedNc") {
+            this.reportTypeDisable = false;
+            this.includePopUpInfoDisable = true;
+            this.printRelAttachDisable = false;
+            this.useSupEmailDisable = true;
+            this.setNcTypeToNcProcessReportType();
+        }
+    }
+
+    ncProcessReportTypeChanged() {
+        console.log('NC Process Setup Changed');
+        let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
+        this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 }
 

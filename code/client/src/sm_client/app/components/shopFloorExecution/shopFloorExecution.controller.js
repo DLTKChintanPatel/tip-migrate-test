@@ -1,4 +1,4 @@
-// LINT_TAG 3FB8CA63B6487C9CAEEE9CC3CC54D2A879C2B144B1F8D85AD85583FA712CD4B2
+// LINT_TAG F92DC36B1369BF629F7E3501BBEF2DC4D69CF31BF71E453454B8AEE7452C6A9F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -309,11 +309,25 @@ class ShopFloorExecutionController extends ComponentController {
                 message = message.replace('%lname%', data.lastName);
 
                 this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    this.domain.selectedWorkOrderData.routeRev = data.routingRev;
-                    this.refreshCurrentData();
+                    this.setCurrentWorkOrderReadOnly(data);
+                    if (data.forApprStatus) {
+                        this.domain.selectedWorkOrderData.routeRev = data.routingRev;
+                        this.domain.selectedWorkOrderData.planApprovalStatus = 'APPROVED';
+                    } else {
+                        this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
+                    }
+                    this.refreshCurrentData(!data.forApprStatus);
+                    // if (!data.forApprStatus) {
+                    //     var steps = data.operationStep && data.operationStep.split(", ");
+                    //     this.stepsToColor = this.stepsToColor.concat(steps);
+                    // }
                 });
             }
         }
+    }
+
+    setCurrentWorkOrderReadOnly(data) {
+        this.enableCompletion(this, false);
     }
 
     cleanup(eventType, event) {
@@ -757,6 +771,12 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
         };
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == "data" && self.stepsToColor && self.stepsToColor.includes(e.data.stepOrder)) {
+                e.rowElement.css('background-color', '#b76e79');
+            }
+        };
         gridConfig.stateStoring = initGridStateStoring(this, this.domain.opGridController, self.domain.sfeOperationsListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.domain.opGridController, self.domain.sfeOperationsListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
@@ -981,12 +1001,12 @@ class ShopFloorExecutionController extends ComponentController {
             });
     }
 
-    refreshCurrentData() {
-        this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, this, false, this.domain.current.recordIndex);
+    refreshCurrentData(fromNotification) {
+        this.setSelectedWorkOrderData(this.domain.selectedWorkOrderData, this, false, this.domain.current.recordIndex, fromNotification);
         this.domain.refreshData = false;
     }
 
-    setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning, rowIndex) {
+    setSelectedWorkOrderData(rowData, thisScope, showItemHoldWarning, rowIndex, fromNotification) {
         var deferred = this.$q.defer();
         $log.info("setSelectedWorkOrderData enter");
         let self = thisScope;
@@ -994,6 +1014,7 @@ class ShopFloorExecutionController extends ComponentController {
         self.domain.selectedWorkOrderData = rowData;
         self.domain.currentOperationInfo = {};
         self.setHeaderInfo(rowData, self);
+        self.stepsToColor = [];
 
         self.sfeViewOnly = this.hasViewOnlyAccess() || (rowData && rowData.planApprovalStatus != null &&
             rowData.planApprovalStatus != 'APPROVED');
@@ -1152,6 +1173,16 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     self.scope.$broadcast('LOAD_OPERATIONS');
                     $log.info("broadcast LOAD_OPERATIONS");
+                    if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
+                        self.stepsToColor = data.data.operationListModifiedNotApproved.map(a => a.operationStep);
+                        let message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                        message = message.replace('%step%', data.data.operationListModifiedNotApproved[0].operationStep);
+                        message = message.replace('%wo%', selectedWorkOrderData.workOrder);
+                        message = message.replace('%loginid%', data.data.operationListModifiedNotApproved[0].loginId);
+                        message = message.replace('%fname%', data.data.operationListModifiedNotApproved[0].firstName);
+                        message = message.replace('%lname%', data.data.operationListModifiedNotApproved[0].lastName);
+                        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 }
                 deferred.resolve();
                 $log.info("loadWoOperationsList resolved");
@@ -1980,7 +2011,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.invItemNumberGridConfig = this.getListInvItemNumberGridConfig(this);
         this.timeLapseInfoGridDataCollection = this.timeLapseInfoGridDataCollection || {};
         this.timeLapseInfoGridConfig = this.getTimeLapseInfoGridConfig();
-        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly;
+        this.recordIsViewOnly = this.domain.currentOperationInfo.isOperationReadOnly || this.sfeViewOnly;
         this.operationAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelAttachSettings.isViewOnly = this.recordIsViewOnly;
         this.lowerLevelTransactionTypeList = [];
@@ -2661,6 +2692,13 @@ class ShopFloorExecutionController extends ComponentController {
             this.domain.opResIndex = this.domain.originalOperationGridData.indexOf(selectedRow);
             this.setCurrentOperation(selectedRow, this);
             this.changeSelectedOpRow(selectedRow);
+        };
+
+        gridConfig.onRowPrepared = (e) => {
+            $log.info('onRowPrepared', e);
+            if (e.rowType == "data" && this.stepsToColor && this.stepsToColor.includes(e.data.stepOrder)) {
+                e.rowElement.css('background-color', '#b76e79');
+            }
         };
 
         //gridConfig['selection'] = false;
@@ -3426,6 +3464,7 @@ class ShopFloorExecutionController extends ComponentController {
                     this.setWorkOrderToWIPIfStatusIsREL();
                 }
                 this.loadWoOperationsList(this.domain.selectedWorkOrderData, this);
+                this.moveNextOperation();
                 if (this.clockOnActive && data.data.isStepComplete == true) {
                     if (this.userData.businessUnitObj.allowMultiTime != "T") {
                         this.clockOff();
@@ -3681,6 +3720,17 @@ class ShopFloorExecutionController extends ComponentController {
         this.witnessAuthenticated = false;
         angular.element("#witnessModal").modal("show");
     }
+
+    disableWitness() {
+        return !this.domain.selectedWorkOrderData ||
+            !this.domain.selectedWorkOrderData.workOrder ||
+            ( this.domain.currentOperationInfo &&
+              this.domain.currentOperationInfo.woOperationStepRecord && (
+                this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'N' ||
+              this.domain.currentOperationInfo.woOperationStepRecord.reqSfeWitness == 'null')) ||
+            this.sfeViewOnly;
+    }
+
     checkWitnessLogin() {
         if (this.witnessLoginId == this.userData.loginId) {
             angular.element("#witnessSameUserPrevModal").modal("show");
@@ -4272,6 +4322,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         this.customElementsDataFromDb = data.customElementsData;
+                        this.preventReload = false;
                         this.updateView(data.customElementsData);
                         return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
                     }
@@ -4589,11 +4640,15 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.startOperationIfNotStarted();
                         this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
-                        let promise1 = this.loadCustomElements();
-                        Promise.all([ promise1 ]).then(data1 => {
+                        if (!this.preventReload) {
+                            let promise1 = this.loadCustomElements();
+                            Promise.all([ promise1 ]).then(data1 => {
+                                this.getSavedElementsData();
+                                this.loadUILayout();
+                            });
+                        } else {
                             this.getSavedElementsData();
-                            this.loadUILayout();
-                        });
+                        }
                         this.isCustomElementEdited = false;
                         this.materialExpirSupOverrides = [];
                     }
@@ -5200,7 +5255,7 @@ class ShopFloorExecutionController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 200;
+        gridConfig.height = 400;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
@@ -5790,31 +5845,58 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onEditorPrepared = (e) => {
             this.tcDetailService.onEditorPrepared(e);
+            // if (e.parentType == 'dataRow' && e.row.isSelected) {
+            //     e.rowElement.css('background', 'blue');
+            // }
         };
         gridConfig.onRowUpdating = (e) => {
             $log.info('onRowUpdating', e);
-            if (this.newData && this.newData.rowId && this.newData.data && angular.equals(this.newData.rowId, e.oldData.id) && angular.equals(this.newData.data, e.newData)) {
-                e.cancel = true;
-            } else {
-                let tempData = angular.copy(e.oldData);
-                let keys = Object.keys(e.newData);
-                for (let i = 0; i < keys.length; i++) {
-                    tempData[keys[i]] = e.newData[keys[i]];
-                }
-                if (!angular.equals(tempData, this.currentLowerRecord)) {
-                    if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
-                        this.newData.data = angular.copy(e.newData);
-                        this.newData.rowId = angular.copy(e.oldData.id);
-                        this.tcDetailService.rowUpdating(e, this);
-                        this.traceabilityEdited = true;
-                    } else {
-                        if ( !e.oldData.isInserted ) {
-                            e.oldData.isModified = true;
-                            this.traceabilityEdited = true;
-                        }
-                    }
-                }
+            // if (this.newData && this.newData.rowId && this.newData.data && angular.equals(this.newData.rowId, e.oldData.id) && angular.equals(this.newData.data, e.newData)) {
+            //     e.cancel = true;
+            // } else {
+            let tempData = angular.copy(e.oldData);
+            let keys = Object.keys(e.newData);
+            for (let i = 0; i < keys.length; i++) {
+                tempData[keys[i]] = e.newData[keys[i]];
             }
+            if (!angular.equals(tempData, this.currentLowerRecord)) {
+                // for (let column of gridConfig.columns) {
+                //     if (column.allowEditing) {
+                //         if (column.dataField === 'stepOrder') {
+                //             let stepOrder = e.newData.stepOrder;
+                //             if (stepOrder === undefined) {
+                //                 stepOrder = e.oldData.stepOrder;
+                //             }
+                //             let stepOrderSub = e.newData.stepOrderSub;
+                //             if (stepOrderSub === undefined) {
+                //                 stepOrderSub = e.oldData.stepOrderSub;
+                //             }
+                //             if ((stepOrder || stepOrder === 0) && !stepOrderSub && stepOrderSub !== 0) {
+                //                 e.newData.stepOrderSub = 1;
+                //             } else if (!stepOrder && stepOrder !== 0) {
+                //                 e.newData.stepOrderSub = null;
+                //             }
+                //         } else if ((!column.dataType || column.dataType === 'string') && column.dataField !== 'buildComment' && column.dataField !== 'whoConfirmed' && column.dataField !== 'whoQaConfirmed' && column.dataField !== 'llPartPlanner' && column.dataField !== 'rawUid' && column.dataField !== 'concatenatedUid') {
+                //             if (e.newData[column.dataField]) {
+                //                 e.newData[column.dataField] = angular.uppercase(e.newData[column.dataField]);
+                //             }
+                //         }
+                //     }
+                // }
+
+                // if (this.tcDetailService.needValidations(e, this.snSetupObj)) {
+                this.newData.data = angular.copy(e.newData);
+                this.newData.rowId = angular.copy(e.oldData.id);
+                this.tcDetailService.rowUpdating(e, this);
+                //     this.traceabilityEdited = true;
+                // } else {
+                //     if ( !e.oldData.isInserted ) {
+                //         e.oldData.isModified = true;
+                //         this.traceabilityEdited = true;
+                //     }
+                // }
+            }
+            // }
 
             if (e.newData.llSerialNumber) {
                 e.newData.llSerialNumber = e.newData.llSerialNumber ? e.newData.llSerialNumber.toUpperCase() : null;
@@ -5839,18 +5921,38 @@ class ShopFloorExecutionController extends ComponentController {
             }
         };
         gridConfig.onRowUpdated = (e) => {
-            if (!this.skipDupRowValidation) {
-                let rowdata = {};
-                getGridInstance(this.tcLowerLevelGridContainer).byKey(e.key).then(result => {
-                    rowdata = result;
-                });
-                if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
-                    this.tcDetailService.checkDoubles(rowdata).then(rtn => {
-                        this.tcDetailService.checkDupCount(rtn, rowdata, this);
-                    });
+            let rowdata = {};
+            e.component.byKey( e.key ).then( result => {
+                rowdata = result;
+                if (!this.skipDupRowValidation) {
+                    if ((rowdata.llSerialNumber) && (rowdata.llSerialNumber.trim())) { //JPC 8/2/16 ID#32909
+                        this.tcDetailService.checkDoubles(rowdata).then(rtn => {
+                            this.tcDetailService.checkDupCount(rtn, rowdata, this);
+                        });
+                    }
                 }
-            }
+                if (this.llSerialNumberChanged) {
+                    this.tcDetailService.checkSnChars(rowdata, this.oldLlSerialNumber, this).then(() => {
+                        e.component.refresh();
+                        e.component.repaint();
+                    });
+                    this.llSerialNumberChanged = false;
+                }
+                if (this.llPartNumberChanged) {
+                    this.tcDetailService.updateTraceByFields(rowdata).then(() => {
+                        e.component.refresh();
+                        e.component.repaint();
+                    });
+                    this.llPartNumberChanged = false;
+                }
+                this.traceabilityEdited = this.traceabilityEdited || rowdata.isModified;
+            } );
         };
+
+        // gridConfig.onRowRemoved = ( e ) => {
+        //     this.traceabilityEdited = true;
+        //     e.component.refresh();
+        // };
 
         gridConfig.onCellPrepared = (options) => {
             if (options.row && options.row.data && options.column.dataField == 'shelfLifeExpiration') {
@@ -5883,6 +5985,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     clickApplyChanges() {
+        for (let row of this.tcLowerLevelList) {
+            row.validateSerialNumber = row.traceBySerialNumber == 'T';
+        }
         this.tcDetailService.validateChanges(false, this).then(result => { //mob 7/15/16 #32909
             if (result) {
                 this.recordTraceabilityIsApplyClicked = false;
@@ -6290,7 +6395,7 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     isRecordSelected() {
-        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? true : false);
+        return ((this.domain.selectedWorkOrderData && this.domain.selectedWorkOrderData.workOrder) ? !this.sfeViewOnly : false);
     }
 
     //get SN PwAdmin Data
@@ -7380,22 +7485,27 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                     this.savedCustomDataCalcElementId = customCalcElement.id;
+                    this.preventReload = true;
                     this.saveInitCustomElementsData();
                 } else {
                     gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
+                    this.manipulateCustomGridData(gridData);
                 }
-                for (let i = 0 ;i < gridData.length;i++) {
-                    if (gridData[i].finalChekbox == "T") {
-                        gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
-                    } else {
-                        gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
-                    }
-                }
-                this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
-                this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
-                this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
             }
         });
+    }
+
+    manipulateCustomGridData(gridData) {
+        for (let i = 0 ;i < gridData.length;i++) {
+            if (gridData[i].finalChekbox == "T") {
+                gridData[i].measure = customCalcElement ? this.customElementData[customCalcElement.elementId] ? this.customElementData[customCalcElement.elementId] : "" : "";
+            } else {
+                gridData[i].measure = gridData[i].measure ? gridData[i].measure : "";
+            }
+        }
+        this.customDataCalcGridData[customCalcElement.id] = angular.copy(gridData);
+        this.numOfCustomRows[customCalcElement.id] = this.customDataCalcGridData[customCalcElement.id].length;
+        this.currentCustomGrid[customCalcElement.id] = angular.copy(this.customDataCalcGridData[customCalcElement.id]);
     }
 
     customDataCalc() {
@@ -7428,7 +7538,7 @@ class ShopFloorExecutionController extends ComponentController {
         let params = {
             "snsn":         stepSn,
             "gUiElementFk": customCalcElement.guiElementsPk,
-            "opCodePk":     this.domain.currentOperationInfo.operation.goperationPk,
+            "opCodePk":     this.domain.currentOperationInfo.woOperationStepRecord.goperationPk,
             "businessUnit": this.userData.businessUnit
 
         };
@@ -7682,7 +7792,7 @@ class ShopFloorExecutionController extends ComponentController {
             } else {
                 this.lowerLevelTransactMaterialGridData = [];
                 this.currentLowerRecord.availableQuantity = 0;
-                if (result.snTransactMaterialList && result.snTransactMaterialList.length > 0) {
+                if (this.currentLowerRecord.traceBySerialNumber && result.snTransactMaterialList && result.snTransactMaterialList.length > 0) {
                     result.snTransactMaterialList.forEach(element => {
                         element.isLotTransaction = false;
                         element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
@@ -7690,8 +7800,7 @@ class ShopFloorExecutionController extends ComponentController {
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
-                }
-                if (result.lotTransactMaterialList && result.lotTransactMaterialList.length > 0) {
+                } else if (this.currentLowerRecord.traceByLotCode && result.lotTransactMaterialList && result.lotTransactMaterialList.length > 0) {
                     result.lotTransactMaterialList.forEach(element => {
                         element.isLotTransaction = true;
                         element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;

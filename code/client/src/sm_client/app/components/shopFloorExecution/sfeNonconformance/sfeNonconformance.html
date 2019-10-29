@@ -46,6 +46,7 @@
                 <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].SUBSCRIPTION}}" ng-disabled="!vm.allowSubscription()" ng-click="vm.showNcSubscription()">{{vm.vari[0].SUBSCRIPTION}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].MODIFY_KEY_DATA}}" ng-disabled="!vm.allowModifyKeyData()" ng-click="vm.showModifyKeyData()">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
                 <button class="btn btn-sm btn-primary" type="button" name="button" title="{{vm.vari[0].PROCESS}}" ng-click="vm.process()" ng-disabled="!vm.isProcessEnabled()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].PROCESS}}</button>
+                <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.onDoneClick()" ng-disabled="vm.domain.isNcUpdating" ng-if="vm.canClickDone()">{{vm.vari[0].DONE}}</button>
             </div>
 		</div>
 
@@ -239,12 +240,8 @@
                                                 <div class="col-sm-12">
                                                     <label>{{vm.vari[0][memo.caption]}}</label>
                                                     <!-- <span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span> -->
-                                                    <textarea id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px" ng-readonly="true"></textarea>
-                                                </div>
-                                            </div>
-                                            <div class="row">
-                                                <div class="col-sm-12" style="height:24px;">
-                                                    <attachmentbar class="dropdown" settings="memo.attachmentSettings"></attachmentbar>
+                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px" contenteditable="false"></div>
+                                                    <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
                                                 </div>
                                             </div>
                                         </div>
@@ -261,7 +258,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

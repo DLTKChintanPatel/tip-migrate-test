@@ -1,4 +1,4 @@
-// LINT_TAG 6919FDD14160C1FA55A55071EF6D286811A66BA2158DBF401AAC644EFAB7AA7
+// LINT_TAG FE73DEA9253A577FF3ABD7F3D1F77B27F3DC00FAD802F61BE501D35DF6B07ECC
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -100,7 +100,7 @@ class AuditListController extends AuditProcessController {
         if (this.userData.menuAccessMap.AMfrmAMAudit384) {
             if (this.userData.menuAccessMap.AMfrmAMAudit384.accessType == "E") {
                 this.domain.isAuditReadOnly = false;
-    }
+            }
         }
     }
 
@@ -211,6 +211,8 @@ class AuditListController extends AuditProcessController {
 
             self.domain.currentAuditRecordIndex = self.domain.currentGridResults.indexOf(e.data);
             self.domain.setSelectedListRow(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+            self.domain.setAuditIdentificationParams(self.domain.currentGridResults[self.domain.currentAuditRecordIndex]);
+            this.setHeaderInfo(e.data, this.parentScope);
             if (gridDoubleClick(e)) {
                 this.navigateBasedOnStatus(e.data, this.fromState);
             }
@@ -264,7 +266,7 @@ class AuditListController extends AuditProcessController {
                     .done(function (items) {
                         $log.info('My filtered datasource', items);
                         self_.domain.setCurrentGridResults(items);
-                        if (!self_.firstLoad) {
+                        if (!self_.firstLoad && self_.domain.currentAuditRecordIndex > -1) {
                             self_.domain.currentAuditRecordIndex = 0;
                             self_.setRecord((self_.domain.getCurrentGridResults()[self_.domain.currentAuditRecordIndex]), self_.parentScope);
                             self.changeSelectedRow();

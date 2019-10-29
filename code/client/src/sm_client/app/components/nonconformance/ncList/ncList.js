@@ -1,4 +1,4 @@
-// LINT_TAG 9D93B735F07356263D1F5118D49E01C8DE1AD3DA12679D7F3826376741B2A7DD
+// LINT_TAG E49D7032F92FA3DB101812FB887975BB693A67CF299C1B3FA731263E8D1AD441
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,9 +10,10 @@ import Grid from '../../grid/grid';
 import ncListService from './ncList.svc';
 import ncListComponent from './ncList.component';
 import massReassCommForNcCa from '../../common/massReassCommForNcCa/massReassCommForNcCa';
+import copyMultiNcForm  from '../../common/copyMultiNcForm/copyMultiNcForm';
 
 let ncList = angular.module('ncList', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'massreasscommforncca', 'copymultincform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

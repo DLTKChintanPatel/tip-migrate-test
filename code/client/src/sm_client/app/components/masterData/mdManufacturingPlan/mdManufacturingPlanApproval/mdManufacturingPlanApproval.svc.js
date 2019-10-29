@@ -1,4 +1,4 @@
-// LINT_TAG A206B51D44B1F7B3EB55CF94277EB5C8992120CADE3973A718F213F6716DECE3
+// LINT_TAG 70A774050AC22720339E600ECE50C02D79D469B81AD40F79D2D12E3F2D160F14
 'use strict';
 
 class MdManufacturingPlanApprovalService {
@@ -40,41 +40,54 @@ class MdManufacturingPlanApprovalService {
 
     getApprovalsGridColumns(lang) {
         let columns = [ {
-            "alignment": 'center',
-            "dataField": 'planItem',
-            "caption":   lang.PLAN_ITEM
+            "alignment":    'center',
+            "dataField":    'planItem',
+            "caption":      lang.PLAN_ITEM,
+            "allowSorting": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'itemValue',
-            "caption":   lang.ITEM_VALUE
+            "alignment":    'center',
+            "dataField":    'itemValue',
+            "caption":      lang.ITEM_VALUE,
+            "allowSorting": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'revision',
-            "caption":   lang.REVISION
+            "alignment":    'center',
+            "dataField":    'revision',
+            "caption":      lang.RECORD_REVISION,
+            "allowSorting": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'approvedBy',
-            "caption":   lang.RESP_FOR_APPROVAL
+            "alignment":    'center',
+            "dataField":    'approvedBy',
+            "caption":      lang.RESP_FOR_APPROVAL,
+            "allowSorting": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'transactionCompleted',
-            "dataType":  'date',
-            "format":    'MM/dd/yyyy HH:mm',
-            "caption":   lang.TRANSACT_COMPLETE
+            "alignment":    'center',
+            "dataField":    'planRevision',
+            "caption":      lang.PLAN_REVISION,
+            "allowSorting": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'transactedBy',
-            "caption":   lang.TRANSACTED_BY
+            "alignment":    'center',
+            "dataField":    'transactionCompleted',
+            "dataType":     'date',
+            "format":       'MM/dd/yyyy HH:mm',
+            "caption":      lang.TRANSACT_COMPLETE,
+            "allowSorting": false
         },
         {
-            "alignment": 'center',
-            "dataField": 'planApprovalStatus',
-            "caption":   lang.APPROVAL_STATUS
+            "alignment":    'center',
+            "dataField":    'transactedBy',
+            "caption":      lang.TRANSACTED_BY,
+            "allowSorting": false
+        },
+        {
+            "alignment":    'center',
+            "dataField":    'planApprovalStatus',
+            "caption":      lang.APPROVAL_STATUS,
+            "allowSorting": false
         }
         ];
         return columns;

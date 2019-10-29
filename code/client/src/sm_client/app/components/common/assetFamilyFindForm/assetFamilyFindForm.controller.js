@@ -1,4 +1,4 @@
-// LINT_TAG 7A1ED0114B3F4C3A32B20C07BB0AE2948465BF4AB42243FEEA2D1C3964587546
+// LINT_TAG 98089AB58372C95CA13BE62B46842B558AA8230CAA15B44804FE61D5E3C7B437
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -26,35 +26,35 @@ class AssetFamilyFindFormController {
     initialize() {
         this.assetFamilyListGridConfig = this.getAssetFamilyListGridConfig();
         this.assetFamilyListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findAssetFamily() {
         angular.element('#assetFamilyListTab').trigger('click');
         this.assetFamilyListGridData = [];
         let params = {
-            assetFamily: this.findForm.assetFamily,
-            description: this.findForm.description,
-            businessUnit: this.userData.businessUnit,
-        }
+            "assetFamily":  this.findForm.assetFamily,
+            "description":  this.findForm.description,
+            "businessUnit": this.userData.businessUnit,
+            "status":       "A"
+        };
         this.dataService.getAssetFamilyList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#assetFamilyQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.assetFamilyListGridData = data.data.gtToolFamilyResponseList;
                 if (!this.assetFamilyListGridData || !(this.assetFamilyListGridData.length > 0)) {
-                    this.isOKDisabled = true
+                    this.isOKDisabled = true;
                 }
             }
         });
@@ -66,9 +66,9 @@ class AssetFamilyFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -84,25 +84,25 @@ class AssetFamilyFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.assetFamilyRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.assetFamilyRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
     getAssetFamilyListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'toolFamily',
-                caption: lang.ASSET_FAMILY,
+                "alignment": 'center',
+                "dataField": 'toolFamily',
+                "caption":   lang.ASSET_FAMILY,
             },
             {
-                alignment: 'center',
-                dataField: 'toolFamilyDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'toolFamilyDesc',
+                "caption":   lang.DESCRIPTION
             },
 
         ];
@@ -120,8 +120,8 @@ class AssetFamilyFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.assetFamilyRowData = {}
+        this.findForm = {};
+        this.assetFamilyRowData = {};
     }
 
     drilldownAssetFamily(index) {
@@ -164,13 +164,12 @@ class AssetFamilyFindFormController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }
     }
-
 }
 
 export function openAssetFamilyFindForm(pageScope, selectionModeMultiple) {

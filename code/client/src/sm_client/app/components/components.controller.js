@@ -1,4 +1,4 @@
-// LINT_TAG 70151D2E8985B030F72B3BDD8895D63470324514E545288C627EF0928229E80D
+// LINT_TAG D2DBB7592FA85E4F953A867CD91D19F8AA463B32EB6AB292A6383F7F451C52C8
 /**
  * Base controller class
  */
@@ -60,6 +60,8 @@ class ComponentController {
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
             self.buChanged = true;
+            var api = fromState.name !== "" ? "" : "login";
+            this.dataService.updateLoggedInUsers(api);
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
@@ -402,6 +404,7 @@ class ComponentController {
         $log.info("Component Logout");
         let user = this.getUser();
         if (dologout) {
+            this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit());
             this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
         }
         this.springlogout();
@@ -989,7 +992,7 @@ class ComponentController {
             return null;
         }
     }
-    
+
     //Convert date object into yyyy-mm-dd
     dateToFrmtDateYyyyMmDd(dateObj) {
         if (dateObj) {

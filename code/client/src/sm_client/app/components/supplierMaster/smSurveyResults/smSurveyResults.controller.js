@@ -1,4 +1,4 @@
-// LINT_TAG 428E6EDD1250E4608C326A378BADE3340AFE4A8C088971E3159FD0683BBE868
+// LINT_TAG 772E02687BC9FD564AB8BA304BBDBB26E59C5E619DFB73422D136B3CEC4EFA0C
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -95,33 +95,43 @@ class SmSurveyResultsController extends SupplierMasterController {
         var curSup = this.domain.getCurrentSupplierNumber();
         var curBU = this.domain.getSupplierBusinessUnit();
         $log.info(curSup + ":" + curBU + ":" + curSite);
-        if (this.domain.smRecords.smResults && curSite) {
+        if (this.domain.smRecords.smResults) {
             $log.info("supplier:" + this.domain.smRecords.smResults.supplier);
             let vendorSurveyRequestDTO = {
-                "businessUnit":   curBU,
-                "siteCode":       curSite,
-                "supplierNumber": curSup
+                "businessUnit":             curBU,
+                "siteCode":                 curSite,
+                "supplierNumber":           curSup,
+                "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false
             };
             this.dataService.getSurveyRecord(vendorSurveyRequestDTO)
                 .then(data => {
                     $log.info("loadSurveyResults: " + data);
-                    this.smRecord = data.data;
-                    this.smRecord.isSmUpdating = "T";
-                    this.smRecord.isSmCreating = "F";
-                    this.smRecord.isCommentsRevised = "F";
-                    this.smRecord.isAttachmentRevised = "F";
-                    this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
-                    this.loadMemoText();
-                    this.formatDateForScreen();
-                    if (data.data.supplier == null) {
-                        this.smRecord.isSmUpdating = "F";
-                        this.smRecord.isSmCreating = "T";
-                        this.emptySiteInfo();
+                    if (data.data.message) {
+                        if (data.data.message.indexOf("exception") >= 0) {
+                            this.warningMessage = data.data.message;
+                        } else {
+                            this.warningMessage = this.vari[0][data.data.message];
+                        }
+                        angular.element('#warningMess').modal('show');
+                    } else {
+                        this.smRecord = data.data;
+                        this.smRecord.isSmUpdating = "T";
+                        this.smRecord.isSmCreating = "F";
+                        this.smRecord.isCommentsRevised = "F";
+                        this.smRecord.isAttachmentRevised = "F";
+                        this.commentsAttachSettings.attachmentGrp = this.smRecord.attachmentGrp;
+                        this.loadMemoText();
+                        this.formatDateForScreen();
+                        if (data.data.supplier == null) {
+                            this.smRecord.isSmUpdating = "F";
+                            this.smRecord.isSmCreating = "T";
+                            this.emptySiteInfo();
+                        }
+                        if (this.isSmViewOnly) {
+                            this.setScreenViewOnly();
+                        }
+                        this.updateViews();
                     }
-                    if (this.isSmViewOnly) {
-                        this.setScreenViewOnly();
-                    }
-                    this.updateViews();
                 });
         } else {
             this.smRecord.isSmUpdating = "F";
@@ -321,7 +331,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "elementType":       "number",
                 "displayLabelID":    "SEQUENCE_NUMBER",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
@@ -333,7 +343,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "elementType":       "input",
                 "displayLabelID":    "PERCENT_MAX_WEIGHTED_SCORE",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
@@ -345,7 +355,7 @@ class SmSurveyResultsController extends SupplierMasterController {
                 "elementType":       "number",
                 "displayLabelID":    "PERCENT_QUANTITY_PASSED",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        true,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",

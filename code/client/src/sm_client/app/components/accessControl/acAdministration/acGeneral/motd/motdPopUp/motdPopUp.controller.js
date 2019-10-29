@@ -1,10 +1,11 @@
-// LINT_TAG F6DF4231CDE9C9DFC5CD4745BFB7E7469572339A34237D642E99E60D511A18B5
+// LINT_TAG 98D74577CFCDA32110BC8EA3BBB6CC0397D24EAD4860E94A4558E0387A1CA5FE
 'use strict';
 import $log from 'hlog';
 
 //var parentScope = {};
 var motdChildScope = {};
 var motdList = [];
+import { getDefaultHtmlEditorConfig } from '../../../../../components.controller';
 
 class MotdPopUpController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService) {
@@ -126,6 +127,18 @@ class MotdPopUpController {
         this.currMotd = this.motdList[this.currentRecordIndex];
         this.loadMotdMemo(this.currMotd, this.currentRecordIndex);
         //this.scope.$broadcast('MOTD_POP_RECORD_CHANGED');
+    }
+
+    getEditorConfig() {
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        editorConfig.readOnly = true;
+        editorConfig.bindingOptions = {
+            "value":    'vm.currMotdText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

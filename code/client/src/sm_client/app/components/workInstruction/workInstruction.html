@@ -130,20 +130,20 @@
                         {{vm.vari[0].LIST}}
                     </a>
                 </li>
-                <li id="workInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em">
+                <li id="workInstructionOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.queryType != 'routing'">
                     <a id="sfe_workinstruction_operationsteprelation" ng-attr-title="{{vm.vari[0].OPERATION_STEP_RELATION}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionsteprelation"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vm.vari[0].OPERATION_STEP_RELATION}}
                     </a>
                 </li>
-                <!-- <li id="workOrderOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.queryType != 'workOrder'">
+                <li id="workOrderOperationStepRelation" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.domain.workInstructions.queryType != 'workOrder'">
                     <a id="sfe_workorder_operationsteprelation" ng-attr-title="'Work Order Operation Step Relation'" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workordersteprelation"
                         aria-controls="tab_disposition"
                         role="tab">
                         {{vm.vari[0].OPERATION_STEP_RELATION}}
                     </a>
-                </li> -->
+                </li>
                 <li id="workInstructionSpecificInstructions" role="presentation" ui-sref-active="active" style="max-width:18em">
                     <a id="sfe_workinstruction_specificinstructions" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.workinstruction.workinstructionspecificinstructions.workinstructionspecificinstructionslist"
                         aria-controls="tab_disposition"

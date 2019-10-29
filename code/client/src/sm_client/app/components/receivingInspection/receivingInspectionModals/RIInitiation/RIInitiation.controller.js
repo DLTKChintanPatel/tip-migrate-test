@@ -1,23 +1,11 @@
-// LINT_TAG 2BBF6A59BBE6BA56C37C735B931733CF3C1E83E5C465ADE8B7761458C4C3A5E1
+// LINT_TAG 1D798AA829A8DFA7ADFA2E7105A98F9B36B438377D23122AACF15859F8047AB0
 'use strict';
 import $log from 'hlog';
+import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
+import { openManufacturerFindForm } from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import ReceivingInspectionController from '../../receivingInspection.controller';
-import {
-    openFactoryFindForm
-} from '../../../common/factoryFindForm/factoryFindForm.controller';
-
-import {
-    openLocationFindForm
-} from '../../../common/locationFindForm/locationFindForm.controller';
-
-import {
-    openManufacturerFindForm
-}
-    from '../../../common/manufacturerFindForm/manufacturerFindForm.controller';
-
-import {
-    showInfoDrilldown
-} from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openRISerialNumberModal } from '../RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../RITraceability/RITraceability.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
@@ -52,12 +40,8 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     clickOK() {
-        this.saveRiRecord().then(success => {
-            if (success) {
-                this.domain.initiationData = angular.copy(this.inspectionParams);
-                this.parentscope[this.okfunction]();
-            }
-        });
+        this.domain.initiationData = angular.copy(this.inspectionParams);
+        this.parentscope[this.okfunction]();
     }
 
     clickCancel() {
@@ -396,6 +380,7 @@ class RIInitiationController extends ReceivingInspectionController {
             this.domain.modifiedRiIdentRec.riRecord.isSerialized = (data.length) ? 'T' : 'F';
             this.domain.modifiedRiIdentRec.riRecord.isLotSerial = (data.length) ? 'T' : 'F';
             angular.element('#riserialnumber').modal('hide');
+            this.saveRiRecord();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riserialnumber').modal('hide');
@@ -423,6 +408,7 @@ class RIInitiationController extends ReceivingInspectionController {
             this.domain.modifiedRiIdentRec.transactList = res.transactList;
             this.domain.modifiedRiIdentRec.riRecord.isLotControlled = (data.length) ? 'T' : 'F';
             angular.element('#riTraceabilityModal').modal('hide');
+            this.saveRiRecord();
         }).catch(err => {
             if (err == this.enums.MESSAGE_DIALOG_BOX.NO) {
                 angular.element('#riTraceabilityModal').modal('hide');
@@ -438,7 +424,7 @@ class RIInitiationController extends ReceivingInspectionController {
         params.riRecord.dateCreated = this.dateToFrmtDateDetailed(new Date(params.riRecord.dateCreated));
         return this.receivingInspectionService.updateRiIdentificationRecord(params).then(data => {
             if (data.message) {
-                return this.messageDialogBoxService.show(this.getVariMessage('UNABLE_TO_SAVE_PRIOR_TO_INITIATION'), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
+                return this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK).then(result => false);
             } else {
                 this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
                 return true;
@@ -447,7 +433,7 @@ class RIInitiationController extends ReceivingInspectionController {
     }
 
     canAddOrRemoveTraceability() {
-        return this.isSerialized() && this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length;
+        return ((this.domain.riIdentRec && this.domain.riIdentRec.traceBySerialNumber == 'T') ? (this.domain.modifiedRiIdentRec.transactList && this.domain.modifiedRiIdentRec.transactList.length) : true);
     }
 
     openRIAssociatedSubTierModal() {
@@ -476,7 +462,23 @@ class RIInitiationController extends ReceivingInspectionController {
                             } else {
                                 this.domain.associatedSubtiers = associatedData.data.subtiers;
                                 this.domain.associatedSubtiersIndices = [];
-                                for (var i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
+                                /**
+                                 * Not sure why the team has two calls and two lists here. Adding this so the grid is displayed.
+                                 * As of now, the associatedSubtiers does not get displayed at all once the window is closed.
+                                 */
+                                if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length <= 0) {
+                                    for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
+                                        if (i == 0) {
+                                            this.domain.associatedSubtiers[i].associatedToReceipt = true;
+                                        }
+                                        this.domain.associatedSubtiers[i].supplierNumber = this.domain.associatedSubtiers[i].subTierNumber;
+                                        this.domain.associatedSubtiers[i].supplierName = this.domain.associatedSubtiers[i].subTierName;
+                                        //this.domain.associatedSubtiers[i].businessUnit = this.userData.businessUnit;
+                                        this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
+                                    }
+                                    this.domain.riAssociatedSubTierSuppliersGridData = this.domain.associatedSubtiers;
+                                }
+                                for (let i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                                     let findIndex = this.domain.associatedSubtiers.findIndex((record) => {
                                         return record.subTierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber;
                                     });

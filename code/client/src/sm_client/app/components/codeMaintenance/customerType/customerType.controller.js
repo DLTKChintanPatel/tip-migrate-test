@@ -1,4 +1,4 @@
-// LINT_TAG D58759929BA87423B2167FD4CE2331C0FB141655BB9423E34C4A08CB917B132C
+// LINT_TAG 93CF9E681022A4FBA34C9C19AFC5F62040AC2B07507760A8EC6F0528296A9D22
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -38,7 +38,12 @@ class CustomerTypeController extends ComponentController {
             }
         });
 
-        if(!this.$state.previousState.name.includes("app.codemaintenance.customertype")){
+        if (this.userData.restrictCustomer) {
+            this.$state.go( 'error', { "data": this.getVariMessage('ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS') } );
+            return;
+        }
+
+        if (!this.$state.previousState.name.includes("app.codemaintenance.customertype")) {
             this.domain.clear();
         }
 
@@ -46,7 +51,7 @@ class CustomerTypeController extends ComponentController {
     }
 
     setAccess() {
-        if(this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 && this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
+        if (this.userData.menuAccessMap.CHfrmChCustomerTypeCode509 && this.userData.menuAccessMap.CHfrmChCustomerTypeCode509.accessType == 'E' && this.userData.businessUnit == this.domain.currentSelectedRecord.businessUnit) {
             this.domain.isScreenReadOnly = false;
         } else {
             this.domain.isScreenReadOnly = true;
@@ -115,7 +120,7 @@ class CustomerTypeController extends ComponentController {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deleteOrReactivateSelectedRecord('I');
                 }
             });
@@ -123,12 +128,12 @@ class CustomerTypeController extends ComponentController {
 
     deleteOrReactivateSelectedRecord(rStatus) {
         let params = {
-            customerType: {
+            "customerType": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: rStatus
+                "rstatus": rStatus
             },
-            businessUnit: this.userData.businessUnit,
-            isNew: false
+            "businessUnit": this.userData.businessUnit,
+            "isNew":        false
         };
 
         this.customerTypeService.updateSaveCustomerType(params).then(data => {

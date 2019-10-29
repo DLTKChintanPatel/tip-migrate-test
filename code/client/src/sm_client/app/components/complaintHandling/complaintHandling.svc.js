@@ -1,4 +1,4 @@
-// LINT_TAG B9037D4F4B6968DFD74C4759F6F91D2AA2C800438AE70BAD4D4B12B8E32E858C
+// LINT_TAG D458850F168DEBDB01DAEA38F75EC21298F7BBF59589A8514C5658E3397EDBB
 'use strict';
 
 class ComplaintHandlingService {
@@ -76,7 +76,6 @@ class ComplaintHandlingService {
                 "dataField":        'loginId',
                 "caption":          lang.LOGIN_ID,
                 "editCellTemplate": function(cellElement, cellInfo) {
-                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" style="padding-top: 10px;" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLoginIdFindForm(${cellInfo.rowIndex})"></i>`)(self.chscope));
                     $("<div class='cell-findform-editbox'>")
                         .dxTextBox({
                             "value":          cellInfo.data.loginId,
@@ -87,6 +86,7 @@ class ComplaintHandlingService {
                             },
                         })
                         .appendTo(cellElement);
+                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLoginIdFindForm(${cellInfo.rowIndex})"></i>`)(self.chscope));
                 },
                 "width": "213px"
             },

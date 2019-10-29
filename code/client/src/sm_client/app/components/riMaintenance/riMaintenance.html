@@ -95,7 +95,7 @@
     <ui-view></ui-view>
 </div>
 
-<!-- Preview Criteria Modal-->
+<!-- Preview Criteria Modal
 <div class="modal" id="previewCriteria" tabindex="-1" role="dialog" data-backdrop="static" style="z-index: 1045">
     <div class="modal-dialog" role="document" style="margin-top: 40px;">
         <div class="modal-content">
@@ -262,7 +262,7 @@
             </div>
         </div>
     </div>
-</div>
+</div> -->
 
 <!-- Preview Criteria Modal-->
 <div class="modal" id="createRiModal" tabindex="-1" role="dialog" data-backdrop="static">
@@ -366,7 +366,7 @@
         </div>
     </div>
 </div>
-<div class="modal3 fade" id="riinspwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal3" id="riinspwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -384,7 +384,7 @@
 </div>
 
 <!-- Confirm Modal -->
-<div class="modal3 fade" id="riconfirmmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal3" id="riconfirmmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -447,5 +447,6 @@
 <tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.manufacturer"></tipmanufacturerfindform>
 <tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.customer"></tipcustomerfindform>
 <tippartfamilyfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.partFamily"></tippartfamilyfindform>
+<tipsourcecreate lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipsourcecreate"></tipsourcecreate>
 <!-- Initiation Modal -->
 <riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK"></riinitiationmodal>

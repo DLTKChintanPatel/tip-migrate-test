@@ -1,4 +1,4 @@
-// LINT_TAG 23D52727711B904FE8438A70B1AE96D5E77CBE907363080378580F1D64BEF73B
+// LINT_TAG FB5324E18F8E54EB054881E8AC598BB935F251023BBF1831E29AFA72C8ECF9EF
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -82,6 +82,7 @@ class ncDispositionController extends NonconformanceController {
         this.isMultipleWorkOrderAttachedWithNC = false;
         this.isMultiWorkWithZeroSplit = false;
         this.isQtyReadOnly = false;
+        this.isPrefillComment = false;
 
         this.getDefectCodes().then(data => {
             if (data && data.length) {
@@ -260,6 +261,10 @@ class ncDispositionController extends NonconformanceController {
                     }
                 }
             });
+        }
+
+        if (this.ncLineItem.lineNumber > 0) {
+            this.isPrefillComment = true;
         }
 
         this.ncStdDisElement = {
@@ -545,6 +550,18 @@ class ncDispositionController extends NonconformanceController {
             "attachmentGrp":       0,
             "viewingDoc":          false
         };
+
+        this.closureAttachmentSettings = {
+            "isViewOnly":          false,
+            "moduleType":          "NC",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
+        };
         // END FROM DISPOSITION MANAGER
 
         this.setupAttachBars( this.dispositionAttachSettings );
@@ -558,6 +575,7 @@ class ncDispositionController extends NonconformanceController {
         this.setupAttachBars( this.addLetterNcDescriptionAttachSettings );
         this.setupAttachBars( this.actionNeededAuditAttachSettings );
         this.setupAttachBars( this.actionTakenAuditAttachSettings );
+        this.setupAttachBars( this.closureAttachmentSettings );
         // END FROM DISPOSITION MANAGER
     }
 
@@ -875,14 +893,15 @@ class ncDispositionController extends NonconformanceController {
                 "bindValue":      "ncWhoResp"
             },
             {
-                "id":             "childNcsn",
-                "elementType":    "input",
-                "displayLabelID": "CHILD_NC",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "isRequired":     false,
-                "dataSourceName": "ncLineItem",
-                "bindValue":      "childDocNcsn"
+                "id":                    "childNcsn",
+                "elementType":           "input",
+                "displayLabelID":        "CHILD_NC",
+                "isVisible":             true,
+                "isReadOnly":            true,
+                "isRequired":            false,
+                "dataSourceName":        "ncLineItem",
+                "bindValue":             "childDocNcsn",
+                "externalLinkEventName": "navigateToChildNc"
             },
             {
                 "id":             "splitToNcnumber",
@@ -1486,6 +1505,9 @@ class ncDispositionController extends NonconformanceController {
                             resolve([]);
                         } else {
                             let self = this;
+                            if (data.ncLineCls) {
+                                this.ncData.nclinesCls = data.ncLineCls;
+                            }
                             this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
                                 this.ncData.nclinesD = data.ncLineDList;
                                 this.resetMemoTextFlags();
@@ -1683,6 +1705,7 @@ class ncDispositionController extends NonconformanceController {
                 this.dataService.tempNcData = this.ncData;
                 this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
                 this.dataService.tempNcData.lineNumber = this.ncLineItem.lineNumber;
+                this.dataService.tempNcData.lineQty = this.ncLineItem.lineQty;
                 this.dataService.childNcCreating = true;
                 this.dataService.priviousState = this.$state.current.name;
                 this.navigateToIdentification( null, true);
@@ -1718,11 +1741,12 @@ class ncDispositionController extends NonconformanceController {
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         } else if ( this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
             this.$state.go( 'app.shopfloorexecution.sfeipinspect.sfeipinspectresult' );
         }
+        // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+        // }
     }
 
     processToNextNcStatus () {
@@ -2172,6 +2196,12 @@ class ncDispositionController extends NonconformanceController {
         }
     }
 
+    navigateToChildNc() {
+        if (this.ncLineItem.childDocNcsn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncLineItem.childDocNcsn, "stateToReturn": this.$state.current.name });
+        }
+    }
+
     addLetter() {
         // this.scope.currentNumber = this.scope.currentNumber != -1 ? this.getNumberFromLetter(this.scope.letterHighest) + 1 : 0;
         let lineNum = this.getNextLineNumber(this.selectedLetter);
@@ -2189,6 +2219,11 @@ class ncDispositionController extends NonconformanceController {
             this.setElementState( "lineQty", !this.isNcNonTraceable ? 'T' : 'F', "O", "F" );
         }
         let lineQty = this.getLineQtyForInsertingLine(this.selectedLetter);
+        if (lineQty == 0 && this.domain.ncType.allowZeroSplit != 'T' ) {
+            this.warningMessage = this.vari[0].LINE_QTY_MUSTBE_GREATER_THAN_ZERO + ": " + this.selectedLetter + lineNum.toString();
+            this.displayErrorMessage(this.warningMessage);
+            return;
+        }
         let causeCode = this.getCauseCodeForInsertingLine(this.selectedLetter);
         this.ncLineItem =
             {
@@ -2241,6 +2276,11 @@ class ncDispositionController extends NonconformanceController {
             this.scope.highestLine = this.getHighestLine();
             let index = this.getLetterLineIndex(this.ncLineItem.letterAndLine);
             this.setActiveRecord(index);
+
+            if (this.ncLineItem.lineNumber > 0) {
+                this.isPrefillComment = true;
+            }
+
             if (this.isFirstLoad) {
                 this.determineCanEditThisStatus();
                 this.enableDisableFields();
@@ -2278,6 +2318,11 @@ class ncDispositionController extends NonconformanceController {
             this.updateViews();
             this.saveData(false, false);
             this.enableDisableFields();
+            if (this.ncLineItem.lineNumber > 0) {
+                this.isPrefillComment = true;
+            } else {
+                this.isPrefillComment = false;
+            }
         }
     }
 
@@ -4444,6 +4489,75 @@ class ncDispositionController extends NonconformanceController {
         editorConfig.bindingOptions = {
             "value":    'vm.actionTakenMemoTextAudit',
             "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    openClosureComments() {
+        this.closureCommentsModel = "";
+        this.closureAttachmentSettings.attachmentGrp = 0;
+        angular.element('#closureCommentModel').modal('show');
+
+        let params = {
+            "businessUnit": this.ncLineItem.businessUnit,
+            "ncsn":         this.ncLineItem.ncsn,
+            "ncLetter":     this.ncLineItem.ncLetter,
+            "lineNumber":   this.ncLineItem.lineNumber
+        };
+        this.ncDispositionService.getNcClsLetter( params )
+            .then( data => {
+                $log.info( 'Received: ', data );
+                if ( data.message ) {
+                    this.$state.go( 'error', { "data": data.message } );
+                } else {
+                    if (data && data.nclineCls) {
+                        this.closureAttachmentSettings.attachmentGrp = data.nclineCls.attachmentGrp;
+                        this.closureAttachmentSettings.businessUnit = data.nclineCls.businessUnit;
+                        let params1 = {
+                            "moduleType":   "NC",
+                            "rStatus":      "A",
+                            "mtsn":         data.nclineCls.closeMtsn,
+                            "businessUnit": data.nclineCls.businessUnit
+                        };
+                        if ( params1.mtsn != null && params1.mtsn != 0 ) {
+                            this.ncDispositionService.getMemoText(params1).then(data1 => {
+                                if ( data1.message ) {
+                                    this.$state.go( 'error', { "data": data1.message } );
+                                } else {
+                                    this.closureCommentsModel = data1.text;
+                                }
+                            });
+                        }
+                    }
+                }
+            } );
+    }
+
+    saveClosureComments() {
+        angular.element('#closureCommentModel').modal('hide');
+        this.ncLineItem.closureComments = this.closureCommentsModel;
+        this.ncLineItem.closureCommentsEdited = true;
+        this.ncLineItem.clsAttachmentGrp = this.closureAttachmentSettings.attachmentGrp;
+        this.saveData();
+    }
+
+    cancelClosureComments() {
+        this.ncLineItem.closureCommentsEdited = false;
+    }
+
+    saveClosureAttachment(attach) {
+        this.closureAttachmentSettings.attachmentGrp = attach;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.closureCommentsModel',
+            "readOnly": 'false',
             "disabled": 'false'
         };
         return editorConfig;
