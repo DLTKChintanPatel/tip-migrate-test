@@ -1,4 +1,4 @@
-// LINT_TAG 17E16ED1E5D0071073E2C6EE41E52C2B594FDB1B6F0FC1EF0E2FD5B4258CE8BA
+// LINT_TAG E2FAA652E21F4A0F7A30B58882750C38139236C52E8C1D44349A8F638DCB134F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -23,7 +23,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.parentScope = $scope.$parent.$parent.vm;
         var self = this;
         this.$compile = $compile;
-        this.isTcDetailFromChange = false;wea;
+        this.isTcDetailFromChange = false;
         this.UlCompleteDefer = [];
         this.haveChangesBeenMade = false;
         this.lowerLevelPartNumberEditingStart = false;

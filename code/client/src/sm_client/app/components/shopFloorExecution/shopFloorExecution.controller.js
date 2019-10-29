@@ -1,4 +1,4 @@
-// LINT_TAG B68B3E05507C33F7883AB10F45E9FD0C79C2646B3DC3757C3B64546FDC22563
+// LINT_TAG F92DC36B1369BF629F7E3501BBEF2DC4D69CF31BF71E453454B8AEE7452C6A9F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -317,10 +317,10 @@ class ShopFloorExecutionController extends ComponentController {
                         this.domain.selectedWorkOrderData.planApprovalStatus = 'NEW';
                     }
                     this.refreshCurrentData(!data.forApprStatus);
-                    if (!data.forApprStatus) {
-                        var steps = data.operationStep && data.operationStep.split(", ");
-                        this.stepsToColor = this.stepsToColor.concat(steps);
-                    }
+                    // if (!data.forApprStatus) {
+                    //     var steps = data.operationStep && data.operationStep.split(", ");
+                    //     this.stepsToColor = this.stepsToColor.concat(steps);
+                    // }
                 });
             }
         }
@@ -773,7 +773,7 @@ class ShopFloorExecutionController extends ComponentController {
         };
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
-            if (e.rowType == "data" && this.stepsToColor.includes(e.data.stepOrder + '')) {
+            if (e.rowType == "data" && self.stepsToColor && self.stepsToColor.includes(e.data.stepOrder)) {
                 e.rowElement.css('background-color', '#b76e79');
             }
         };
@@ -1173,6 +1173,16 @@ class ShopFloorExecutionController extends ComponentController {
                     }
                     self.scope.$broadcast('LOAD_OPERATIONS');
                     $log.info("broadcast LOAD_OPERATIONS");
+                    if (data.data.operationListModifiedNotApproved && data.data.operationListModifiedNotApproved.length > 0) {
+                        self.stepsToColor = data.data.operationListModifiedNotApproved.map(a => a.operationStep);
+                        let message = this.vari[0].WO_INSTRUCTION_CHANGED_NOTIFICATION_MESSAGE;
+                        message = message.replace('%step%', data.data.operationListModifiedNotApproved[0].operationStep);
+                        message = message.replace('%wo%', selectedWorkOrderData.workOrder);
+                        message = message.replace('%loginid%', data.data.operationListModifiedNotApproved[0].loginId);
+                        message = message.replace('%fname%', data.data.operationListModifiedNotApproved[0].firstName);
+                        message = message.replace('%lname%', data.data.operationListModifiedNotApproved[0].lastName);
+                        this.domain.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
                 }
                 deferred.resolve();
                 $log.info("loadWoOperationsList resolved");
@@ -2686,7 +2696,7 @@ class ShopFloorExecutionController extends ComponentController {
 
         gridConfig.onRowPrepared = (e) => {
             $log.info('onRowPrepared', e);
-            if (e.rowType == "data" && this.stepsToColor && this.stepsToColor.includes(e.data.stepOrder + '')) {
+            if (e.rowType == "data" && this.stepsToColor && this.stepsToColor.includes(e.data.stepOrder)) {
                 e.rowElement.css('background-color', '#b76e79');
             }
         };
@@ -4311,6 +4321,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         this.customElementsDataFromDb = data.customElementsData;
+                        this.preventReload = false;
                         this.updateView(data.customElementsData);
                         return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
                     }
@@ -4628,11 +4639,15 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.startOperationIfNotStarted();
                         this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
-                        let promise1 = this.loadCustomElements();
-                        Promise.all([ promise1 ]).then(data1 => {
+                        if (!this.preventReload) {
+                            let promise1 = this.loadCustomElements();
+                            Promise.all([ promise1 ]).then(data1 => {
+                                this.getSavedElementsData();
+                                this.loadUILayout();
+                            });
+                        } else {
                             this.getSavedElementsData();
-                            this.loadUILayout();
-                        });
+                        }
                         this.isCustomElementEdited = false;
                         this.materialExpirSupOverrides = [];
                     }
@@ -7467,6 +7482,7 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                     this.savedCustomDataCalcElementId = customCalcElement.id;
+                    this.preventReload = true;
                     this.saveInitCustomElementsData();
                 } else {
                     gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
