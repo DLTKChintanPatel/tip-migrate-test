@@ -76,6 +76,7 @@ import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
@@ -240,14 +241,22 @@ public class CorrectiveActionReportService {
                                 +File.separator + responseRelatedAttachments.getFilename());
                         pdfOutStream.write(responseRelatedAttachments.getAttachment());
                         pdfOutStream.close();
-                        for( Map.Entry attach : attatchmentsList.entrySet()){
-//                            OutputStream attachOutStream = new FileOutputStream(actualfolderPath + File.separator + (String) attach.getKey());
-                            OutputStream attachOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
-                                +File.separator + (String) attach.getKey());
-                            if(attach != null && attach.getValue() != null) {
-                                attachOutStream.write((byte[]) attach.getValue());
+                        for (Map.Entry attach : attatchmentsList.entrySet()) {
+                            OutputStream attachOutStream = null;
+                            try {
+                                attachOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
+                                        + File.separator + (String) attach.getKey());
+                                if (attach != null && attach.getValue() != null) {
+                                    attachOutStream.write((byte[]) attach.getValue());
+                                }
+                                attachOutStream.close();
+                            } catch (FileNotFoundException fnfe) {
+                                fnfe.printStackTrace(); //File does not exist
+                                if (attachOutStream != null) {
+                                    attachOutStream.close();
+                                }
+                                attachOutStream = null;
                             }
-                            attachOutStream.close();
                         }
                     } else {
                         //TODO
