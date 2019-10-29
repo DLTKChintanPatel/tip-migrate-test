@@ -1,4 +1,4 @@
-// LINT_TAG B68B3E05507C33F7883AB10F45E9FD0C79C2646B3DC3757C3B64546FDC22563
+// LINT_TAG FE790DED029F13C1D09BB56EBBEB7EEED28666DABFEAE9519FE0921C6E5AE199
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -4311,6 +4311,7 @@ class ShopFloorExecutionController extends ComponentController {
                     $log.info('customElementsData', data.customElementsData);
                     if (data.customElementsData) {
                         this.customElementsDataFromDb = data.customElementsData;
+                        this.preventReload = false;
                         this.updateView(data.customElementsData);
                         return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
                     }
@@ -4628,11 +4629,15 @@ class ShopFloorExecutionController extends ComponentController {
                     } else {
                         this.startOperationIfNotStarted();
                         this.initSaveMaterialAllocationCustomData(dataToSave, angular.copy(this.customElementMaterialAllocation), angular.copy(this.deletedMaterialAllocation));
-                        let promise1 = this.loadCustomElements();
-                        Promise.all([ promise1 ]).then(data1 => {
+                        if (!this.preventReload) {
+                            let promise1 = this.loadCustomElements();
+                            Promise.all([ promise1 ]).then(data1 => {
+                                this.getSavedElementsData();
+                                this.loadUILayout();
+                            });
+                        } else {
                             this.getSavedElementsData();
-                            this.loadUILayout();
-                        });
+                        }
                         this.isCustomElementEdited = false;
                         this.materialExpirSupOverrides = [];
                     }
@@ -7467,6 +7472,7 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                     this.savedCustomDataCalcElementId = customCalcElement.id;
+                    this.preventReload = true;
                     this.saveInitCustomElementsData();
                 } else {
                     gridData = this.sortCustomDataByDisplayOrder(this.customDataCalcGridData[customCalcElement.id]);
