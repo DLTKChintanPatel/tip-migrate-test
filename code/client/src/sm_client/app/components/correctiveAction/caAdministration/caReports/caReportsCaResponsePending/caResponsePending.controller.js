@@ -1,4 +1,4 @@
-// LINT_TAG E248164E01A7E141B9E006518E14E3E4A6831F0851003B51E5C7F5CF69C60CC9
+// LINT_TAG 5DB46727B1033D465C5B50E21046FD78A27392795FA8B24A7C83609288E59AA4
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -70,11 +70,11 @@ class caResponsePendingController extends caReportsController {
             return;
         }
 
-        if (!params.caStatus || params.caStatus.length == 0) {
-            this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_STATUS;
-            angular.element("#warningMessCaPareto").modal("show");
-            return;
-        }
+        // if (!params.caStatus || params.caStatus.length == 0) {
+        //     this.warningMessage = this.vari[0].PLEASE_SELECT_ATLEAST_ONE_CA_STATUS;
+        //     angular.element("#warningMessCaPareto").modal("show");
+        //     return;
+        // }
 
         this.dataService.printCaResponsePending(params).then( result => {
             var contentDispositionHeader = result.headers('Content-Disposition');
@@ -182,7 +182,7 @@ class caResponsePendingController extends caReportsController {
         params.dateCreatedFrom = this.record.dateCreatedFrom;
         params.dateCreatedTo =  this.record.dateCreatedTo;
         params.caType = this.record.caType;
-        params.caStatus = status;
+        params.caStatus = status ? status : [ 'WCA' ];
         params.isReportTypePDF = this.domain.reportType.value == "PDF";
         params.showSqlQuery = this.record.showSqlQuery;
         params.reportOptionResponse = this.record.reportOptionResponse == "T";
@@ -238,24 +238,14 @@ class caResponsePendingController extends caReportsController {
         this.record.includeInactive = false;
 
         this.record.caStatus = [
-            { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
-            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
-            { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
-            { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' },
-            { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
-            { "value": 'CLS', "text": '{{vm.vari[0].CLS_MULTI_SELECT}}' },
-            { "value": 'VD', "text": '{{vm.vari[0].VD_MULTI_SELECT}}' }
+            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' }
         ];
         this.includeInactiveChanged();
     }
 
     allOpenCaStatus() {
         this.record.caStatus = [
-            { "value": 'NEW', "text": '{{vm.vari[0].NEW_CA_MULTI_SELECT}}' },
-            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
-            { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
-            { "value": 'WFL', "text": '{{vm.vari[0].WFL_MULTI_SELECT}}' },
-            { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' }
+            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' }
         ];
     }
 
