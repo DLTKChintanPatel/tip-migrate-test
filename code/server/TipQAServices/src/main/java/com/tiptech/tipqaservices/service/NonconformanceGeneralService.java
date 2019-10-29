@@ -932,12 +932,12 @@ public class NonconformanceGeneralService extends BaseDAO {
                 }
                 NcStdDspToFct ncStdDspToFct = new NcStdDspToFct();
                 PropertyHelper.copyProperties(request.getgFactoryDispositionRel().get(i), ncStdDspToFct);
-                if(request.getgFactoryDispositionRel().get(i).isTextEdited()){
-                    dispCommentData.setStandDispMtsn(memoService.saveMemo("NC", request.getgFactoryDispositionRel().get(i).getBusinessUnit(), request.getgFactoryDispositionRel().get(i).getMemoText(), request.getgFactoryDispositionRel().get(i).getStandDispMtsn()));
-                }
+//                if(request.getgFactoryDispositionRel().get(i).isTextEdited()){
+//                    dispCommentData.setStandDispMtsn(memoService.saveMemo("NC", request.getgFactoryDispositionRel().get(i).getBusinessUnit(), request.getgFactoryDispositionRel().get(i).getMemoText(), request.getgFactoryDispositionRel().get(i).getStandDispMtsn()));
+//                }
                 ncStdDspToFct.setUniquesn(dispCommentData.getUniquesn());
                 nonconformanceGeneralDAO.saveUpdateFactoryToDispComment(ncStdDspToFct);
-                nonconformanceGeneralDAO.saveUpdateStandardDispComment(dispCommentData);
+//                nonconformanceGeneralDAO.saveUpdateStandardDispComment(dispCommentData);
                 FactoryListRequestDTO factoryListRequestDTO = new FactoryListRequestDTO();
                 factoryListRequestDTO.setFactoryCode(request.getFactoryCode());
                 response = getFactoryDispCommentsData(factoryListRequestDTO);
