@@ -15,7 +15,8 @@ class AmCommodityCodeListService
             {
                 alignment: 'center',
                 dataField: 'commRefNum',
-                caption: lang.COMMODITY_CODE
+                caption: lang.COMMODITY_CODE,
+                sortOrder: 'asc'
             }, 
             {
                 alignment: 'center',
