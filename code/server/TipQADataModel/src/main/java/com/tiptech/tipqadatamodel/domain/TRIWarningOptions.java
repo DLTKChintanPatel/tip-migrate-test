@@ -1,5 +1,6 @@
 // LINT_TAG 46E9D4FEB6077C799F506B8C016EC2B0943EB7851CB9F45839547B483C86D164
 package com.tiptech.tipqadatamodel.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 //@JsonIgnoreType
@@ -23,8 +24,13 @@ public class TRIWarningOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
+    
+    @JsonIgnore
+    public String HostProfileName;
      
-
+    @JsonIgnore
+    public String TableName;
+    
     public TRIWarningOptions() {
     }
 
