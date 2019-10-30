@@ -1,4 +1,4 @@
-// LINT_TAG EAEDDC8637CAFF991DB108D74155B864574C7D096397185C223D2ABD36203473
+// LINT_TAG 975A842D9038A49349FF8FFCCAD4E35F0920A1A227DF4FADFEDF5130942029EA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,7 +82,6 @@ public class WorkOrderOperationsResponseDTO {
     private String preventIfPriorIncomplete;
     private String reqToolUsage;
     private Long minToolsRequired;
-    private String planApprovalStatus;
     
     public WorkOrderOperationsResponseDTO () {
 
@@ -131,27 +130,18 @@ public class WorkOrderOperationsResponseDTO {
         this.opcodeRevision = ( element[39] != null ) ? ( (BigDecimal) element[39] ).longValue() : 0;
         this.planNumber = element[40] == null ? 0L : ((BigDecimal) element[40]).longValue();
         this.planRevision = element[41] == null ? 0L : ((BigDecimal) element[41]).longValue();
-        this.planApprovalStatus = (String) element[42];
-        this.operationDesc = (String) element[43];
-        this.workOrderQty = (element[44] != null) ? new BigDecimal((Double) element[44]) : BigDecimal.ZERO;
-        this.ipCompletedQty = ( element[45] != null ) ? new BigDecimal(((Number)element[45]).toString()) : BigDecimal.ZERO;
-        this.prevFailedCount = ( element[46] != null ) ? new BigDecimal( ( (Number) element[46] ).toString() ) : BigDecimal.ZERO;
-        this.openNcCount = ( element[47] != null ) ? new BigDecimal( ( (Number) element[47] ).toString() ) : BigDecimal.ZERO;
-        this.closedNcCount = ( element[48] != null ) ? new BigDecimal( ( (Number) element[48] ).toString() ) : BigDecimal.ZERO;
-        this.openFailchainNcCount = ( element[49] != null ) ? new BigDecimal( ( (Number) element[49] ).toString() ) : BigDecimal.ZERO;
-        this.reqSfeWitness = ( element[50] == null ) ? "N" : (String) element[50];
-        this.GOperationPk = ( element[51] != null ) ? ( (BigDecimal) element[51] ).longValue() : 0;
-        this.preventIfPriorIncomplete = ((element[52] != null) ? ((String)element[52]) : "F");
-        this.reqToolUsage = ((element[53] != null) ? ((String)element[53]) : "F");
-        this.minToolsRequired = ( element[54] != null ) ? ( (BigDecimal) element[54] ).longValue() : 0;
-    }
-
-    public String getPlanApprovalStatus() {
-        return planApprovalStatus;
-    }
-
-    public void setPlanApprovalStatus(String planApprovalStatus) {
-        this.planApprovalStatus = planApprovalStatus;
+        this.operationDesc = (String) element[42];
+        this.workOrderQty = (element[43] != null) ? new BigDecimal(((Number)element[43]).toString()) : BigDecimal.ZERO;
+        this.ipCompletedQty = ( element[44] != null ) ? (BigDecimal) element[44] : BigDecimal.ZERO;
+        this.prevFailedCount = ( element[45] != null ) ? new BigDecimal( ( (Number) element[45] ).toString() ) : BigDecimal.ZERO;
+        this.openNcCount = ( element[46] != null ) ? new BigDecimal( ( (Number) element[46] ).toString() ) : BigDecimal.ZERO;
+        this.closedNcCount = ( element[47] != null ) ? new BigDecimal( ( (Number) element[47] ).toString() ) : BigDecimal.ZERO;
+        this.openFailchainNcCount = ( element[48] != null ) ? new BigDecimal( ( (Number) element[48] ).toString() ) : BigDecimal.ZERO;
+        this.reqSfeWitness = ( element[49] == null ) ? "N" : (String) element[49];
+        this.GOperationPk = ( element[50] != null ) ? ( (BigDecimal) element[50] ).longValue() : 0;
+        this.preventIfPriorIncomplete = ((element[51] != null) ? ((String)element[51]) : "F");
+        this.reqToolUsage = ((element[52] != null) ? ((String)element[52]) : "F");
+        this.minToolsRequired = ( element[53] != null ) ? ( (BigDecimal) element[53] ).longValue() : 0;
     }
 
     public long getGWorkOrderOperStepsPk () {

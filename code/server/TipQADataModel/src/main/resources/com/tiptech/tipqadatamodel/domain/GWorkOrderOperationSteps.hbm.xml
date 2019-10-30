@@ -169,8 +169,5 @@
     <property name="planRevision" type="long">
       <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
-    <property name="planApprovalStatus" type="string">
-      <column length="8" name="PLAN_APPROVAL_STATUS"/>
-    </property>
   </class>
 </hibernate-mapping>
