@@ -26,6 +26,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -52,6 +53,7 @@ public class GPartGroupDAO {
        Criteria cr = session.createCriteria(GPartGroup.class);
        cr.add(Restrictions.in("businessUnit", businessUnitList));
        cr.add(Restrictions.eq("RStatus", "A"));
+       cr.addOrder(Order.asc("partGroup"));
        if(!isNullorEmpty(partGroup)){
            cr.add(Restrictions.like("partGroup", partGroup));
        }
