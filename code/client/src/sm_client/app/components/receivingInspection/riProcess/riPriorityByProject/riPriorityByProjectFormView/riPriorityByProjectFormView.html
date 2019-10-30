@@ -1,52 +1,74 @@
 <div class=" white-bk" style="padding:20px">
-    <div class="row equal-margin">
-        <div class="col-sm-12 col-md-6">
-            <label>{{vm.vari[0].PRIORITY}}</label>
-            <select ng-model="vm.record.inspPriority" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()" ng-options="item for item in vm.domain.priorityComboList" style="width: 100px;"></select>
-        </div>
-    </div>
-    <div class="row equal-margin">
-        <div class="col-sm-12 col-md-6 has-feedback">
-            <label>{{vm.vari[0].PROJECT}}</label>
-            <div class="input-group add-on" style="width: 100%;">
-                <input type="text" class="form-control" list="projectMRUList" ng-model="vm.record.project" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord" ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off"/>
-                <span ng-click="vm.openProjectFindForm()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback">
-                    <i class="fa fa-ellipsis-v"></i>
-                </span>
-                <datalist id="projectMRUList">
-                    <option ng-repeat="mruData in vm.projectMRUValues" value="{{mruData}}"></option>
-                </datalist>
+    <div class="row">
+        <div class="col-md-12">
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-4">
+                    <label class="pull-right">{{vm.vari[0].PRIORITY}}</label>
+                </div>
+                <div class="col-sm-4 col-md-3">
+                    <select ng-model="vm.record.inspPriority" class="form-control" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                        ng-options="item for item in vm.domain.priorityComboList"></select>
+                </div>
             </div>
-        </div>
-    </div>
-    <div class="row equal-margin">
-        <div class="col-md-2 col-sm-4">
-            <label>{{vm.vari[0].DATE_PRIORITY_ENDS}}</label>
-            <input type="date" class="form-control" ng-model="vm.record.clearDate" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"/>
-        </div>
-    </div>
-    <div class="row equal-margin">
-        <div class="col-md-2 col-sm-4">
-            <label>{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.dateAdded" readonly name="none" autocomplete="off"/>
-        </div>
-    </div>
-    <div class="row equal-margin">
-        <div class="col-md-3 col-sm-5">
-            <label>{{vm.vari[0].ADDED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.addedBy" readonly name="none" autocomplete="off"/>
-        </div>
-    </div>
-    <div class="row equal-margin">
-        <div class="col-md-2 col-sm-4">
-            <label>{{vm.vari[0].DATE_REVISED}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.editDate" readonly name="none" autocomplete="off"/>
-        </div>
-    </div>
-    <div class="row equal-margin">
-        <div class="col-md-3 col-sm-5">
-            <label>{{vm.vari[0].REVISED_BY}}</label>
-            <input type="text" class="form-control" ng-model="vm.record.editBy" readonly name="none" autocomplete="off"/>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-4">
+                    <label class="pull-right">{{vm.vari[0].PROJECT}}</label>
+                </div>
+                <div class="col-sm-4 col-md-3 has-feedback">
+                    <div class="input-group add-on" style="width: 100%;">
+                        <input type="text" class="form-control" list="projectMRUList" ng-model="vm.record.project" ng-disabled="vm.domain.isScreenReadOnly || !vm.domain.newRecord"
+                            ng-change="vm.dataModified()" capitalize="true" name="none" autocomplete="off" />
+                        <span ng-click="vm.openProjectFindForm()" ng-hide="vm.domain.isScreenReadOnly || !vm.domain.newRecord" style="pointer-events: auto;cursor:pointer;"
+                            class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
+                        <datalist id="projectMRUList">
+                            <option ng-repeat="mruData in vm.projectMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                    </div>
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-4">
+                    <label class="pull-right">{{vm.vari[0].DATE_PRIORITY_ENDS}}</label>
+                </div>
+                <div class="col-md-2 col-sm-4">
+                    <input type="date" class="form-control" ng-model="vm.record.clearDate" ng-disabled="vm.domain.isScreenReadOnly" ng-change="vm.dataModified()"
+                    />
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-4">
+                    <label class="pull-right">{{vm.vari[0].DATE_ADDED_TO_SYSTEM}}</label>
+                </div>
+                <div class="col-md-2 col-sm-4">
+                    <input type="text" class="form-control" ng-model="vm.record.dateAdded" readonly name="none" autocomplete="off" />
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-4 ">
+                    <label class="pull-right">{{vm.vari[0].ADDED_BY}}</label>
+                </div>
+                <div class="col-md-2 col-sm-4">
+                    <input type="text" class="form-control" ng-model="vm.record.addedBy" readonly name="none" autocomplete="off" />
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-4">
+                    <label class="pull-right">{{vm.vari[0].DATE_REVISED}}</label>
+                </div>
+                <div class="col-md-2 col-sm-4">
+                    <input type="text" class="form-control" ng-model="vm.record.editDate" readonly name="none" autocomplete="off" />
+                </div>
+            </div>
+            <div class="row margin-btn-rows">
+                <div class="col-md-2 col-sm-4">
+                    <label class="pull-right">{{vm.vari[0].REVISED_BY}}</label>
+                </div>
+                <div class="col-md-2 col-sm-4">
+                    <input type="text" class="form-control" ng-model="vm.record.editBy" readonly name="none" autocomplete="off" />
+                </div>
+            </div>
         </div>
     </div>
 </div>
