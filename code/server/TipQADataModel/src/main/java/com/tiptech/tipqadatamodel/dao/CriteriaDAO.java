@@ -1,4 +1,4 @@
-// LINT_TAG 7B3AA0EFF39CFFAF8EE3FC81ED0BF60551ACCAD46638EA8F58A98571EA1C0799
+// LINT_TAG 2A36BA7CC5F61ED59EA808373477F23E12943F49E4755A8B374F25A1CD0DFC3A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -882,7 +882,7 @@ public class CriteriaDAO extends BaseDAO{
             if (isNewRecord) {
                 session.save(amPartGroupToCrit);
             } else {
-                if(amPartGroupToCrit.getrStatus().equals("I")){
+                if(("I").equals(amPartGroupToCrit.getrStatus())){
                     session.delete(amPartGroupToCrit);
                 } else {
                     session.update(amPartGroupToCrit);

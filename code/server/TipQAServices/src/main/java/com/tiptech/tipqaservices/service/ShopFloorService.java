@@ -2199,6 +2199,11 @@ public class ShopFloorService {
         }
         return response;
     }
+    
+    public GWorkOrderOperationSteps getWorkOrderOperationStep ( MinStepSnRequestDTO request ) {
+        GWorkOrderOperationSteps operationSteps = shopFloorDAO.getOperationSteps( request.getStepSn(), request.getBusinessUnit() );
+        return operationSteps;
+    }
 
     public SFEOperationNotesResponseDTO getOperationNotes ( SFEOperationNotesRequestDTO req ) {
         SFEOperationNotesResponseDTO response = new SFEOperationNotesResponseDTO();

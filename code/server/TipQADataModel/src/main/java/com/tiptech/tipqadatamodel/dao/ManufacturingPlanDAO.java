@@ -1,4 +1,4 @@
-// LINT_TAG BE3173095C33329997AE53EA1F7ACA00E0D0F9A6DA071BF3674744FD9C4DA780
+// LINT_TAG 44BF5D7676725B7BA75E003BAF723ACEC00435C802297DC6C3C07B3BAF08C758
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersAudit;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
@@ -53,6 +54,9 @@ public class ManufacturingPlanDAO extends BaseDAO{
     
     @Autowired
     private GRouteCodeDAO routeCodeDAO;
+    
+    @Autowired
+    private WorkOrderDAO workOrderDAO;
     
     public List<ManufacturingPlanDTO> getManufacturingPlanQueryList(QueryOptionsDTO qOptions, String rStatus, String businessUnit, List<String> businessUnitList) {
         StringBuilder sql = new StringBuilder(4096);
@@ -836,6 +840,21 @@ public class ManufacturingPlanDAO extends BaseDAO{
             session.update(workOrder);
             PropertyHelper.copyProperties(workOrder, gWorkOrdersAudit);
             session.save(gWorkOrdersAudit);
+            
+            List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(workOrder.getWorkOrder(), 
+                    businessUnitList, 
+                    workOrder.getRouteRev());
+            if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
+                gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
+                        .filter(element -> !element.getPlanApprovalStatus().equals("APPROVED"))
+                        .collect(Collectors.toList());
+
+                if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
+                    gWorkOrderOperationStepses.forEach(element -> element.setPlanApprovalStatus("APPROVED"));
+                }
+                workOrderDAO.saveOrUpdateObjects(gWorkOrderOperationStepses);
+            }
+            
             // apply routing
         }
         item.setPlanApprovalStatus("APPROVED"); // This item will be sent to client so that client can know the plan item is approved along with the revision

@@ -1,4 +1,4 @@
-// LINT_TAG B85E3B3CB5AE2F6C5274A31C29182BB1D5E5B4578D7BE7F532C996DEFB72C6CC
+// LINT_TAG 6BB8FD1CAEE2672CCF05C61392A974F94E0542B9B0BD575E7B18EFAC1BAD05A6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -235,6 +235,11 @@ public class WorkOrderService {
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
         request.setRouteRev(gWorkOrder.getRouteRev().longValue());
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList);
+        if(resultList != null && resultList.size() > 0){
+            resultList = resultList.stream()
+                    .filter(item -> !StringHelper.isNullorEmpty(item.getPlanApprovalStatus()) && item.getPlanApprovalStatus().equals("APPROVED"))
+                    .collect(Collectors.toList());            
+        }
         // for each response
         Map<String, NcTypeExtDTO> tmap = new HashMap<>();
 
@@ -653,6 +658,9 @@ public class WorkOrderService {
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
+                        if(gWorkOrderOperationSteps.getGWorkOrderOperStepsPk() == 0){
+                            gWorkOrderOperationSteps.setPlanApprovalStatus("NEW");
+                        }
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
                     }
                 }

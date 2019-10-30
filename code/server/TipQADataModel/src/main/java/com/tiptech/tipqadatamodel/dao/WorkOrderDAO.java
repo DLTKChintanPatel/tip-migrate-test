@@ -1,4 +1,4 @@
-// LINT_TAG 9089F944C87FDE3767580C18A649A2E5A056A5154CFA39053BC469CBA97CF2D1
+// LINT_TAG 667256F4E28A47D79E9A758F2F2533BCA6C539C2A0013ACAC56D99C2E3058CB7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -666,8 +666,50 @@ public class WorkOrderDAO extends BaseDAO {
             long planRevision) {
     
         StringBuffer sb = new StringBuffer(11000);
-        sb.append("  SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.*,\n");
-        sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n");
+        sb.append("SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER, \n");  //0
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_SN, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.GROUP_ID, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ROUTE_REV, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER, \n");  // 5
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.ALT_OPERATION, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_HOURS, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WORK_CENTER, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPERATION_STATUS, \n");   // 10
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.DEPT_CODE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_TYPE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PROCESS_CODE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.TOOL_NUM, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PRIORITY_OVERRIDE_TYPE, \n");  // 15
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.SKILL_LEVEL, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.LAUNCH_EXTERNAL_TYPE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_DESC, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.R_STATUS, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.WHO_MODIFIED_STEP, \n");  // 20
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.DATE_MODIFIED_STEP, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_MRP_TYPE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_ORGANIZATION, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_LAST_IMPORT_DATE, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.HOST_ITEMID, \n");              // 25
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.FROM_HOST, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.REWORK_STEP, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_MTSN, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_ATTACHMENT_GRP, \n"); // 30
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_INSPECTION, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_MANUFACTURING, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OP_CONTROL_OSP, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_ACCEPTED, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_SCRAP, \n");                // 35
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_NCR, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.QTY_MFG, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.G_WORK_ORDER_OPER_STEPS_PK, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.OPCODE_REVISION, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_NUMBER, \n");              // 40
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_REVISION, \n");
+        sb.append("G_WORK_ORDER_OPERATION_STEPS.PLAN_APPROVAL_STATUS, \n");
+        sb.append("         G_OPERATION_HIST.OPERATION_DESC,\n");               // 43
         sb.append("         (SELECT ORDER_QTY\n");
         sb.append("          FROM G_WORK_ORDERS\n");
         sb.append("          WHERE G_WORK_ORDERS.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER \n");
@@ -675,7 +717,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND G_WORK_ORDERS.WORK_ORDER = :workOrder \n");
         sb.append("          AND G_WORK_ORDERS.PLAN_NUMBER = :planNumber \n");
         sb.append("          AND G_WORK_ORDERS.PLAN_REVISION = :planRevision \n");
-        sb.append("          ) AS WORK_ORDER_QTY,\n");
+        sb.append("          ) AS WORK_ORDER_QTY,\n");                          // 44
         sb.append("         (SELECT SUM (QTY_ACCEPTED + QTY_SCRAP) \n");
         sb.append("          FROM IP_RECORD \n");
         sb.append("          WHERE OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
@@ -684,7 +726,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB \n");
         sb.append("          AND BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
         sb.append("          AND (INSP_STATUS = 'C') \n");
-        sb.append("          AND (REINSPECT = 'F')) AS IP_COMPLETED_QTY, \n");
+        sb.append("          AND (REINSPECT = 'F')) AS IP_COMPLETED_QTY, \n");  // 45
         sb.append("         (SELECT COUNT (*) \n");
         sb.append("          FROM SN_TRANS_HIST \n");
         sb.append("          WHERE SN_TRANS_HIST.OPERATION = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE \n");
@@ -694,7 +736,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND SN_TRANS_HIST.BUSINESS_UNIT = G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT \n");
         sb.append("          AND (SN_TRANS_HIST.SERIALNUM IS NOT NULL) \n");
         sb.append("          AND (SN_TRANS_HIST.R_STATUS = 'A') \n");
-        sb.append("          AND (SN_TRANS_HIST.DEFECTNUM <> '0')) AS PREV_FAILED_COUNT, \n");
+        sb.append("          AND (SN_TRANS_HIST.DEFECTNUM <> '0')) AS PREV_FAILED_COUNT, \n");  // 46
         sb.append("         (SELECT COUNT (*)\n");
         sb.append("          FROM NONCONFORM\n");
         sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
@@ -733,7 +775,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("                             AND OPERATION_CODE = NONCONFORM.OPERATION_CODE\n");
         sb.append("                             AND STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
         sb.append("                             AND STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB))))\n");
-        sb.append("             AS OPEN_NC_COUNT, \n");
+        sb.append("             AS OPEN_NC_COUNT, \n"); // 47
         sb.append("         (SELECT COUNT (*)\n");
         sb.append("          FROM NONCONFORM\n");
         sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
@@ -741,7 +783,7 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND NONCONFORM.OPERATION_CODE = G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE\n");
         sb.append("          AND NONCONFORM.STEP_ORDER = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER\n");
         sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
-        sb.append("          AND (NONCONFORM.NC_STATUS = 'CLS')) AS CLOSED_NC_COUNT,\n");
+        sb.append("          AND (NONCONFORM.NC_STATUS = 'CLS')) AS CLOSED_NC_COUNT,\n");  // 48
         sb.append("         (SELECT COUNT (*) \n");
         sb.append("          FROM NONCONFORM\n");
         sb.append("          WHERE NONCONFORM.WORK_ORDER = G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER\n");
@@ -751,12 +793,12 @@ public class WorkOrderDAO extends BaseDAO {
         sb.append("          AND NONCONFORM.STEP_ORDER_SUB = G_WORK_ORDER_OPERATION_STEPS.STEP_ORDER_SUB\n");
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'CLS')\n");
         sb.append("          AND (NONCONFORM.NC_STATUS <> 'VD')\n");
-        sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT, \n");
+        sb.append("          AND (NONCONFORM.MOD_LINK_FROM = 'NC')) AS OPEN_FAILCHAIN_NC_COUNT, \n");  // 49
         sb.append("          G_OPERATION_EXT.REQ_SFE_WITNESS, \n" );
-        sb.append("          G_OPERATION_HIST.G_OPERATION_PK, \n" );
+        sb.append("          G_OPERATION_HIST.G_OPERATION_PK, \n" );            // 51
         sb.append("          G_OPERATION_HIST.PREVENT_IF_PRIOR_INCOMPLETE, \n" );
         sb.append("          G_OPERATION_HIST.REQ_TOOL_USAGE, \n" );
-        sb.append("          G_OPERATION_HIST.MIN_TOOLS_REQUIRED \n" );
+        sb.append("          G_OPERATION_HIST.MIN_TOOLS_REQUIRED \n" );         // 54
         sb.append("FROM G_WORK_ORDER_OPERATION_STEPS G_WORK_ORDER_OPERATION_STEPS \n");
         sb.append(" LEFT JOIN G_WORK_ORDERS WO ON G_WORK_ORDER_OPERATION_STEPS.WORK_ORDER = WO.WORK_ORDER AND G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = WO.BUSINESS_UNIT ");
         sb.append("LEFT JOIN G_OPERATION_HIST G_OPERATION_HIST ON (G_WORK_ORDER_OPERATION_STEPS.OPERATION_CODE = G_OPERATION_HIST.OPERATION_CODE \n");
@@ -2397,5 +2439,37 @@ public class WorkOrderDAO extends BaseDAO {
             modifiedOpInfoList.add(modifiedOpInfo);
         }
         return modifiedOpInfoList;
+    }
+    
+    public List<GWorkOrderOperationSteps> getWorkOrderOpStepList(String workOrder, List<String> businessUnitList, Long routeRev) {
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.* \n");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
+        sb.append(" (  SELECT MAX (STEP_SN) \n ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE     WORK_ORDER = :workOrder \n ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
+        sb.append(" AND ROUTE_REV <= :routeRev \n ");
+        sb.append(" AND R_STATUS = 'A' \n ");
+        sb.append(" GROUP BY GROUP_ID) \n ");
+
+        String sql = sb.toString();
+        logger.debug(sql);
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
+        List<Object[]> queryResult = query.list();
+
+        List<GWorkOrderOperationSteps> resultList = new ArrayList<>();
+        for (Object[] element : queryResult) {
+            GWorkOrderOperationSteps record = new GWorkOrderOperationSteps(element);
+            resultList.add(record);
+        }
+        return resultList;
     }
 }
