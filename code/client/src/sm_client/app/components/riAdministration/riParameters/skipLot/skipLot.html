@@ -64,7 +64,7 @@
                     <div class="col-md-12">
                         <label>{{vm.vari[0].LOGIN_ID_FOR_EMAIL_PROCESSING}}</label>
                         <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-readonly="vm.isFieldReadOnly()" class="form-control"
-                            ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()"  name="none" autocomplete="off"/><span ng-hide="vm.isFieldDisabled()" ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                            ng-model="vm.domain.currentSelectedRevision.skipLotEmailTo" ng-change="vm.valueChanged()"  name="none" autocomplete="off"/><span ng-hide="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.skipactive == 'F'" ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
