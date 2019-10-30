@@ -1,4 +1,4 @@
-// LINT_TAG 4FA13A5BBDF91F161DAD8E4E5E81C19D1A7E858D334A38EBA7EE1057B83CC788
+// LINT_TAG 4D724D39CB0FCD9EED64799E49596B252A395C139979386613757E566FC03999
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -684,8 +684,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "id":                      "ncInvestigation",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "INVESTIGATION",
-                "isVisible":               true,
-                "isReadOnly":              false,
+                "isVisible":               false,
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "dataSourceName":          "ncLineItem",
                 "bindValue":               "ncInvestigation",
