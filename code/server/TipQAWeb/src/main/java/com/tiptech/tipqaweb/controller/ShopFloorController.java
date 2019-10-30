@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -450,6 +451,20 @@ public class ShopFloorController {
             logger.error(e.getMessage(), e);
             response = new MinStepSnResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/getWorkOrderOperationStep", method = RequestMethod.PUT)
+    public GWorkOrderOperationSteps getWorkOrderOperationStep(@RequestBody MinStepSnRequestDTO req) {
+        GWorkOrderOperationSteps response = new GWorkOrderOperationSteps();
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getWorkOrderOperationStep(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GWorkOrderOperationSteps();
         }
         return response;
     }

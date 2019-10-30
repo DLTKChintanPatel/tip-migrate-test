@@ -81,15 +81,18 @@ public class TraceElementQueryResponseObj extends SnTransCurr{
         this.opControlOsp = (String) element[46];
         this.snTransCurrPk = element[47] != null ? ((Number)element[47]).longValue() : 0;
         this.opcodeRevision = element[48] != null ? ((Number)element[48]).longValue() : 0;
-        this.itemType = (String) element[49];
-        this.woProject = (String) element[50];
-        this.woRoutingTempUsed = (String) element[51];
-        this.woRoutingTempRev = element[52] != null ? ((Number)element[52]).longValue() : null;;
-        this.woPlanner = (String) element[53];
-        this.woDateReleased = (Date) element[54];
-        this.woDateCompSched = (Date) element[55];
-        this.woStatus = (String) element[56];
-        this.woPriority = (String) element[57];
+        String supervisor = (String) element[49];
+        long commentsMtsn = element[50] != null ? ((Number)element[50]).longValue() : 0;
+        long attachmentGrp = element[51] != null ? ((Number)element[51]).longValue() : 0;
+        this.itemType = (String) element[52];
+        this.woProject = (String) element[53];
+        this.woRoutingTempUsed = (String) element[54];
+        this.woRoutingTempRev = (element[55] != null ? ((Number)element[55]).longValue() : null);
+        this.woPlanner = (String) element[56];
+        this.woDateReleased = (Date) element[57];
+        this.woDateCompSched = (Date) element[58];
+        this.woStatus = (String) element[59];
+        this.woPriority = (String) element[60];
     }
     
     

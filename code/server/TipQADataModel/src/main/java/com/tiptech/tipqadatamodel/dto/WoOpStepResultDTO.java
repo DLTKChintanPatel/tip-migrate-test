@@ -1,4 +1,4 @@
-// LINT_TAG 122EECDAF117052F37A6219271D9FB4A9DEB80651F107F529EB226BC559A6D62
+// LINT_TAG ED220649F569766969A73A5B6E114140C1EAB713B18365D747EEF51B72307F59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,6 +71,7 @@ public class WoOpStepResultDTO {
     private String operationDesc;
     private long planNumber;
     private long planRevision;
+    
     private String planApprovalStatus;
     
     public WoOpStepResultDTO () {
@@ -124,14 +125,6 @@ public class WoOpStepResultDTO {
         this.planApprovalStatus = (String) element[42];
         this.operationDesc = (String) element[43];
         this.preventIfPriorIncomplete = ((element[44] != null) ? ((String)element[44]) : "F");
-    }
-
-    public String getPlanApprovalStatus() {
-        return planApprovalStatus;
-    }
-
-    public void setPlanApprovalStatus(String planApprovalStatus) {
-        this.planApprovalStatus = planApprovalStatus;
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -484,5 +477,13 @@ public class WoOpStepResultDTO {
 
     public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
+    }
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
     }
 }
