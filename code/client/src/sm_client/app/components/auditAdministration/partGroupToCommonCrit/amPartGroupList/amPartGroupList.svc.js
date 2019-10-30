@@ -14,7 +14,6 @@ class AmPartGroupListService
                 alignment: 'center',
                 dataField: 'partGroup',
                 caption: lang.PART_GROUP,
-                sortOrder: 'asc'
             }, 
             {
                 alignment: 'center',

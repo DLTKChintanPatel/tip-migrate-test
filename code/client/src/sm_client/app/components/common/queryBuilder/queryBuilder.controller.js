@@ -1,4 +1,4 @@
-// LINT_TAG 37A61BA1F309516F862B86A2ED9A171290B8912484A79D46AFB69658B6A05F0D
+// LINT_TAG DF50BD1AE95831E0F07A385DF6505C608DB8B901082F29431736D2ED1328CB01
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -158,13 +158,7 @@ class QueryBuilderController extends ComponentController {
     removeQuery(query) {
         $log.info("removeQuery: ", query);
         this.newQuery = angular.copy(query);
-        if (query.isDefault == 'T' && this.savedQueries.length > 1) {
-            this.warningMessage = this.vari[0].DELETE_DEFAULT_NOT;
-            angular.element('#warningMess').modal('show');
-            // cannot delete default unless it's only query
-        } else {
-            angular.element('#DeleteQueryModal').modal('show');
-        }
+        angular.element('#DeleteQueryModal').modal('show');
     }
 
     cancelQuery() {
@@ -264,10 +258,15 @@ class QueryBuilderController extends ComponentController {
     }
 
     setDefaultQuery(query) {
-        $log.info("setDefaultQuery ", query, this.newDefQueryId);
-        if ( query.isDefault == 'F') {
-            query.isDefault = 'T';
-            this.saveQueryData(query);
+        $log.info("setDefaultQuery ", query);
+        this.saveQueryData(query);
+        // clear other checks
+        if (query.isDefault == 'T') {
+            for (let item in this.savedQueries) {
+                if (item.id != query.id && item.isDefault == 'T') {
+                    item.isDefault = 'F';
+                }
+            }
         }
     }
 
@@ -511,16 +510,21 @@ class QueryBuilderController extends ComponentController {
                 let tempQueries = data.data.queries;
 
                 this.savedQueries = [];
-
+                this.queryDdList = [];
+                let newq = { "id": 0, "name": " " };
+                this.queryDdList.push(newq);
+                this.selectQueryId = 0;
+                
                 if ( tempQueries && tempQueries.length > 0 ) {
-                    for ( var item of tempQueries ) {
+                    for ( let item of tempQueries ) {
                         let queryDetails = JSON.parse(item.conditions);
-                        var newq = { "id":        item.id,
+                        let newq = { "id":        item.id,
                             "name":      item.name,
                             "isDefault": item.qDefault,
                             "details":   queryDetails
                         };
                         this.savedQueries.push(newq);
+                        this.queryDdList.push(newq);
                         if ( newq.isDefault == 'T' ) {
                             this.defaultQuery = newq;
                             this.defaultQueryId = newq.id;
@@ -530,7 +534,7 @@ class QueryBuilderController extends ComponentController {
                             this.isDefault = 'T';
                             this.selectQueryId = newq.id;
                         }
-                    }
+                    } 
                 }
                 if ( eid ) {
                     this.selectQueryId = eid;
@@ -557,6 +561,7 @@ class QueryBuilderController extends ComponentController {
             }
             params.conditions = JSON.stringify(crit);
             this.loadData(params);
+            this.selectQueryId = 0;
         }
     }
 
@@ -877,8 +882,10 @@ class QueryBuilderController extends ComponentController {
 
     onChangeOfSavedQueryDropdown() {
         $log.info("onChangeOfSavedQueryDropdown", this.selectQueryId);
-        let query = this.getSavedQueryById(this.selectQueryId);
-        this.runQuery(query);
+        if (this.selectQueryId != 0) {
+            let query = this.getSavedQueryById(this.selectQueryId);
+            this.runQuery(query);
+        }
     }
 
     onColumnChange(bindValue, id) {
@@ -1199,20 +1206,16 @@ class QueryBuilderController extends ComponentController {
         let qdef = this.newQuery.isDefault;
 
         if ( this.qbContext.useDefault ) {
-            if ( !this.savedQueries || this.savedQueries.length == 0 ) {
-                qdef = "T";
-            }
-            if ( this.savedQueries.length == 1 && equery ) {
-                qdef = "T";
-            }
             if ( this.newQuery.isDefault == 'T') {
                 qdef = 'T';
+            } else {
+                qdef = 'F';
             }
         } else {
             qdef = "F";
         }
 
-        this.newQuery.isDefault = qdef;
+        this.newQuery.qDefault = qdef;
         this.newQuery.details = crit;
 
         this.saveQueryData(this.newQuery);
@@ -1253,10 +1256,15 @@ class QueryBuilderController extends ComponentController {
             "id":        this.newQuery.id,
             "queryType": this.qbContext.queryType
         };
-        this.dataService.deleteUserQuery(params).then(data => {
-            console.log('query deleted successfully');
-            self.getUserSavedQueries();
-            self.waitForDefaultQuery(this.$timeout, 1);
+        this.dataService.deleteUserQuery(params).then( data => {
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                $log.info('query deleted successfully');
+                self.getUserSavedQueries();
+                self.waitForDefaultQuery(this.$timeout, 1);
+            }
         });
     }
 

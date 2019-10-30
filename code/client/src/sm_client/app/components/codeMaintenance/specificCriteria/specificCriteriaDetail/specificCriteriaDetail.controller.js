@@ -1,4 +1,4 @@
-// LINT_TAG 4D967B1A95A93413B4C28E235D54E07F2588C02E532F2DC304463C0209AC8C14
+// LINT_TAG 7E8EFF33CB01253E8C70D25D7A00015165A11E347D2D0587FC84003499989711
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -442,7 +442,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.methodList = [];
         this.methodElementArrayList = [];
         this.levelList = [];
-        this.inspectionLevelList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.specificCriteriaDetailService.getDescriptionListsData().then( data =>{
@@ -460,7 +459,10 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", false );
-                this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
+                // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
+                if (this.critRecord && this.critRecord.planCode) {
+                    this.dependentListPopulateDefault();
+                }
                 deferred.resolve();
             }
         } );
@@ -530,6 +532,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
 
+                if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
                 switch ( level ) {
                     case 'Minor':
                         this.critRecord.inspectionLevel = this.specificcriteriadomain.ipSetup.initMinorSampLvl1916;
@@ -545,12 +548,17 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                     default:
                         break;
                 }
+                } else if (level == 'Critical') {
+                    tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel");
+                    this.critRecord.inspectionLevel = "1916-VII";
+                }
                 break;
             }
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == pcode );
+                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
                 break;
         }
@@ -991,6 +999,23 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         return fieldValue;
     }
 
+    isPlanCodeSpecial () {
+        switch (this.critRecord.planCode) {
+            case "F":
+                return true;
+            case "%":
+                return true;
+            case "AUTO":
+                return true;
+            case "Z14":
+                return true;
+            case "1916":
+                return true;
+            default:
+                return false;
+        }
+    }
+
     openIpCriteriaHistory() {
         if (this.critRecord && this.critRecord.critSn > 0) {
             let params = {
@@ -1004,7 +1029,7 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 } else {
                     angular.element("#criteriaAuditTrailModal").modal("show");
                     this.specificCriteriaHistoryListGridConfig = this.listGetGridConfig(this);
-                    this.specificCriteriaHistoryList = [];
+                    this.specificCriteriaHistorccyList = [];
                     if (data.ipCriteriaHistList) {
                         this.specificCriteriaHistoryList = data.ipCriteriaHistList;
                     }

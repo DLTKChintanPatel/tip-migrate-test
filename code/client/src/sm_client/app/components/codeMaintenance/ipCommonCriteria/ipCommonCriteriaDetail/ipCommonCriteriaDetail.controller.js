@@ -1,4 +1,4 @@
-// LINT_TAG A50311EC8379C748B6E2E5F54B61889B484FF13F93FC2E7D1D60569A071825EF
+// LINT_TAG 5A27182C583D8CCF651ECA3C15830CC24D313F613624AF895B828B48D79FFB4C
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -543,7 +543,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.methodList = [];
         this.methodElementArrayList = [];
         this.levelList = [];
-        this.inspectionLevelList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.ipCommonCriteriaDetailService.getDescriptionListsData().then( data =>{
@@ -561,7 +560,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", false );
-                this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
+                // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
+                if (this.critRecord && this.critRecord.planCode) {
+                    this.dependentListPopulateDefault();
+                }
                 deferred.resolve();
             }
         } );
@@ -632,6 +634,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
 
+                if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
                 switch ( level ) {
                     case 'Minor':
                         this.critRecord.inspectionLevel = this.ipcommoncriteriadomain.ipSetup.initMinorSampLvl1916;
@@ -647,12 +650,18 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     default:
                         break;
                 }
+                } else if (level == 'Critical') {
+                    tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel");
+                    this.critRecord.inspectionLevel = "1916-VII";
+                }
+
                 this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == pcode );
+                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
                 break;
         }
@@ -1066,6 +1075,23 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;
+    }
+
+    isPlanCodeSpecial () {
+        switch (this.critRecord.planCode) {
+            case "F":
+                return true;
+            case "%":
+                return true;
+            case "AUTO":
+                return true;
+            case "Z14":
+                return true;
+            case "1916":
+                return true;
+            default:
+                return false;
+        }
     }
 
     openIpCommonCriteriaHistory () {
