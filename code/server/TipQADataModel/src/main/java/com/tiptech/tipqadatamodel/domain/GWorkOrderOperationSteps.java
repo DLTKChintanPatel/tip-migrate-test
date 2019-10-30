@@ -1,4 +1,4 @@
-// LINT_TAG 6CEBD7E4EE581CC6A5292654DBAE2D4B44DCE130E585F35DD861704BEE7C41A5
+// LINT_TAG FBFC15731349FF0A210E4BB1C4CD0C78B705E7E14938A515624B66C288BA7449
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -54,6 +54,7 @@ public class GWorkOrderOperationSteps  extends DomainBase {
      private long opcodeRevision;
      private long planNumber;
      private long planRevision;
+     private String planApprovalStatus;
 
     public GWorkOrderOperationSteps() {
     }
@@ -130,6 +131,9 @@ public class GWorkOrderOperationSteps  extends DomainBase {
         if (queryResponse[39] != null) {
             this.opcodeRevision = ((BigDecimal)queryResponse[39]).longValueExact();
         }
+        this.planNumber = queryResponse[40] == null ? 0L : ((BigDecimal) queryResponse[40]).longValue();
+        this.planRevision = queryResponse[41] == null ? 0L : ((BigDecimal) queryResponse[41]).longValue();
+        this.planApprovalStatus = (String) queryResponse[42];
     }
     
     public GWorkOrderOperationSteps(long GWorkOrderOperStepsPk, String workOrder, long stepSn, long groupId, long routeRev, String operationCode, long stepOrder, String altOperation, String businessUnit, String operationStatus, String launchExternalType, String RStatus, long hostItemid, long stepOrderSub, String fromHost, String reworkStep, long stepOrderMtsn, long stepOrderAttachmentGrp, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
@@ -495,6 +499,13 @@ public class GWorkOrderOperationSteps  extends DomainBase {
     public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
     }
-}
 
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
+}
 

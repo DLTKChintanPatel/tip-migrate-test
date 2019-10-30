@@ -1,4 +1,4 @@
-// LINT_TAG 6D4748B69B81A24ED316F215A3DB956B1A8F1A0683CF3743AA442F9E471A9D3C
+// LINT_TAG 667256F4E28A47D79E9A758F2F2533BCA6C539C2A0013ACAC56D99C2E3058CB7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -2439,5 +2439,37 @@ public class WorkOrderDAO extends BaseDAO {
             modifiedOpInfoList.add(modifiedOpInfo);
         }
         return modifiedOpInfoList;
+    }
+    
+    public List<GWorkOrderOperationSteps> getWorkOrderOpStepList(String workOrder, List<String> businessUnitList, Long routeRev) {
+        StringBuilder sb = new StringBuilder(2048);
+
+        sb.append(" SELECT DISTINCT G_WORK_ORDER_OPERATION_STEPS.* \n");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE G_WORK_ORDER_OPERATION_STEPS.STEP_SN IN \n ");
+        sb.append(" (  SELECT MAX (STEP_SN) \n ");
+        sb.append(" FROM G_WORK_ORDER_OPERATION_STEPS \n ");
+        sb.append(" WHERE     WORK_ORDER = :workOrder \n ");
+        sb.append(" AND BUSINESS_UNIT IN (:businessUnitList) \n ");
+        sb.append(" AND ROUTE_REV <= :routeRev \n ");
+        sb.append(" AND R_STATUS = 'A' \n ");
+        sb.append(" GROUP BY GROUP_ID) \n ");
+
+        String sql = sb.toString();
+        logger.debug(sql);
+
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql);
+        query.setParameterList("businessUnitList", businessUnitList);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("routeRev", routeRev);
+        List<Object[]> queryResult = query.list();
+
+        List<GWorkOrderOperationSteps> resultList = new ArrayList<>();
+        for (Object[] element : queryResult) {
+            GWorkOrderOperationSteps record = new GWorkOrderOperationSteps(element);
+            resultList.add(record);
+        }
+        return resultList;
     }
 }
