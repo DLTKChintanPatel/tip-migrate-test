@@ -17,6 +17,15 @@ public class CustomElementGetSaveDataRequestDTO {
     private long moduleSn;
     private long snTransHistSn;
     private String businessUnit;
+    private String screenName;
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
 
     public List<Long> getElementId() {
         return elementId;

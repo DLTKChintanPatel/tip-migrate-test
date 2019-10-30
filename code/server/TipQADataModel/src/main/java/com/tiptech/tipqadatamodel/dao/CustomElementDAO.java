@@ -280,7 +280,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-     public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit) {
+     public List<SnCustomData> getSnCustomElementsData(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName) {
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT A.*\n" +
                         "FROM SN_CUSTOM_DATA A\n" +
@@ -300,6 +300,8 @@ public class CustomElementDAO extends BaseDAO {
         } else {
             sql.append("AND A.SNSN = :snsn \n");
         }
+        sql.append("AND A.SCREEN_NAME = :screenName \n");
+        
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(SnCustomData.class);
@@ -309,7 +311,11 @@ public class CustomElementDAO extends BaseDAO {
             query.setParameter("snTransHistSnsn", snTransHistSn);
         }
         query.setParameter("snsn", snsn);
-
+        if(!StringHelper.isNullorEmpty(screenName)){
+            query.setParameter("screenName", screenName);
+        } else {
+           query.setParameter("screenName", "shopData"); 
+        }
         List<SnCustomData> result = query.list();
         return result;
     }

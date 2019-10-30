@@ -27,6 +27,7 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private String businessUnit;
     private long moduleFk;
     private long moduleRev;
+    private String screenName;
 
     public List<SnCustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
@@ -130,6 +131,14 @@ public class CustomElementSaveRequestDto extends BaseDTO {
 
     public void setModuleRev(long moduleRev) {
         this.moduleRev = moduleRev;
+    }
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
     }
     
     public boolean validate() throws Exception {

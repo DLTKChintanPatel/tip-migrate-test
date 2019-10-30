@@ -603,13 +603,16 @@ public class CustomDataCaptureService {
                     OperationCodeQueryRequestDTO operationCodeRequest = new OperationCodeQueryRequestDTO();
                     operationCodeRequest.setGOperationPk(customRecordToSave.getModuleFk());
                     List<String> businessUnits = businessUnitService.getBusinessUnitList(session, request.getBusinessUnit());
-                    GOperation operation = operationDAO.getOperationCodeQueryResult(session, operationCodeRequest, businessUnits).getOperationCodeList().get(0);
-                    operation.setRevision(operation.getRevision() + 1);
-                    operation.setDateModified(currentDate);
-                    operation.setWhoModified(request.getLoginId());
-                    operationDAO.saveOrUpdateOperationCode(session, operation, false);
-                    response.setOperationRecord(operation);
-                    response.setOperationUpdated(Boolean.TRUE);
+                    List<GOperation> oplist = operationDAO.getOperationCodeQueryResult(session, operationCodeRequest, businessUnits).getOperationCodeList();
+                    if(oplist.size() > 0){
+                        GOperation operation = oplist.get(0);
+                        operation.setRevision(operation.getRevision() + 1);
+                        operation.setDateModified(currentDate);
+                        operation.setWhoModified(request.getLoginId());
+                        operationDAO.saveOrUpdateOperationCode(session, operation, false);
+                        response.setOperationRecord(operation);
+                        response.setOperationUpdated(Boolean.TRUE);
+                    }
                 }
             }
             //Need to insert new relation records for every G_UI_COSTOM_RECORDS insertion, else associated elements to current operation will be lost
@@ -854,7 +857,7 @@ public class CustomDataCaptureService {
         CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
         if(request.getElementId()!= null && !request.getElementId().isEmpty()) {
             List<Long> elementIdList = request.getElementId();
-            List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit());
+            List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), request.getScreenName());
             response.setCustomElementsData(savedData);
         }
         return response;
@@ -936,7 +939,7 @@ public class CustomDataCaptureService {
         boolean success = true;
         if(req.getCustomElementsData() != null && !req.getCustomElementsData().isEmpty()) {
             List<SnCustomElementDataDTO> customElementData = req.getCustomElementsData();
-            success = this.saveCustomElementData(customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(), req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev());
+            success = this.saveCustomElementData(customElementData, req.getLoginId(), req.getModuleSn(), req.getWorkOrder(), req.getWorkCenter(), req.getOperationCode(), req.getStepOrder(), req.getOperationStatus(), req.getPartNumber(), req.getModuleType(), req.getBusinessUnit(), req.getModuleFk(), req.getModuleRev(), req.getScreenName());
         }
         response.setSuccess(success);
         return response;
@@ -1269,7 +1272,7 @@ public class CustomDataCaptureService {
         
     }
     
-    public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev) throws Exception {
+    public boolean saveCustomElementData(List<SnCustomElementDataDTO> elementDataList, String whoModified, long moduleSn, String workOrder, String workCenter, String operationCode, long stepOrder, String operationStatus, String partNumber, String moduleType, String businessUnit, long operationPk, long operationRev, String screenName) throws Exception {
         boolean success = true;
         
         //Check for locked revisions of element
@@ -1338,6 +1341,11 @@ public class CustomDataCaptureService {
             snCustomData.setElapsedTime(elementData.getElapsedTime());
             snCustomData.setWhoModified(whoModified);
             snCustomData.setDateModified(dateUtils.getCurrentDBDate()); 
+            if(StringHelper.isNullorEmpty(screenName)){
+                snCustomData.setScreenName("shopData");
+            } else {
+                snCustomData.setScreenName(screenName);
+            }
             success = customElementDao.saveOrUpdateCustomData(snCustomData);
             
             GUiElements gUiElement = customElementDao.getUiElementByElementId(elementData.getElementId());
