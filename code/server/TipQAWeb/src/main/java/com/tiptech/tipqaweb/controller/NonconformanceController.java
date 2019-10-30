@@ -1,4 +1,4 @@
-// LINT_TAG 5DFEE034BE5474A0D2471535111447D02AA18425E62E38A17A3521BA7F117BBA
+// LINT_TAG 5A45794DBDD789417323ACDF8D3751ED0A59C11FB36A4DDA1B54B922F06CB4F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1486,7 +1486,7 @@ public class NonconformanceController {
     }
     
     @RequestMapping(value = "/nc/ncToChRelation", method = RequestMethod.PUT)
-    public ResponseEntity<byte[]> downloadNcToChRelationReport(@ModelAttribute NCToCHRelationRequestDTO req) {
+    public ResponseEntity<byte[]> downloadNcToChRelationReport(@RequestBody NCToCHRelationRequestDTO req) {
         ResponseEntity<byte[]> response = null;
         try {
                 ReportResponseDTO attachment = nonconformanceReportService.generateNcToChRelationReport(req);

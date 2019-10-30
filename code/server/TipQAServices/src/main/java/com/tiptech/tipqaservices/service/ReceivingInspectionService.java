@@ -1,4 +1,4 @@
-// LINT_TAG 34AC5CEB20ACB32ACC526563020AF8809A7C1208CB3186CEB21F258E144A9B4
+// LINT_TAG 4FA2091A50E1FF6E571C2822DA3772F355F206F90E56AC7503ADC1283149335E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5213,7 +5213,12 @@ public class ReceivingInspectionService {
             businessUnits.remove(req.getRiSkipLotTmplRecord().getBusinessUnit());
             RiSkipLotTmplListRequestDTO listReq = new RiSkipLotTmplListRequestDTO();
             listReq.setPartGroup(req.getRiSkipLotTmplRecord().getPartGroup());
-            List<RiSkipLotTmpl> otherRecords = riSkipLotTmplDAO.getRiSkipLotTmplList(sessionFactory.getCurrentSession(), listReq, businessUnits);
+            List<RiSkipLotTmpl> otherRecords;
+            if(businessUnits.size() > 0) {
+                otherRecords = riSkipLotTmplDAO.getRiSkipLotTmplList(sessionFactory.getCurrentSession(), listReq, businessUnits);
+            } else {
+                otherRecords = new ArrayList<>();
+            }
             for(RiSkipLotTmpl otherRecord : otherRecords) {
                 if("A".equals(otherRecord.getRStatus())) {
                     response.setMessage("DUPLICATE_RI_SKIP_LOT_TEMPLATE");
