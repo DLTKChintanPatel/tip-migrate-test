@@ -1800,7 +1800,9 @@ public class AuditService {
             }
             updatedListOfCommodityToCommonCrit.add(amCommToCritUpdate);
         }
-        response.setAuditCommodityCodeToCommonCritList(updatedListOfCommodityToCommonCrit);
+        
+        List<AmCommToCrit> resp = criteriaDAO.getAmCommToCritList(request.getCommRefNum(), businessUnitList);
+        response.setAuditCommodityCodeToCommonCritList(resp);
         return response;
     }
     
