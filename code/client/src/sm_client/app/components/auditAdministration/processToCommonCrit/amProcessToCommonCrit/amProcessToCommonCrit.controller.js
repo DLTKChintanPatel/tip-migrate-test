@@ -202,6 +202,13 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                     }
                 };
             }
+            if (e.dataField == 'critCodeOrder') {
+                e.editorOptions.maxLength = 10;
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.critCodeOrder = args.value;
+                    self.relationDataEdited = true;
+                };
+            }
         };
 
         return gridConfig;   

@@ -25,7 +25,7 @@ class AmPartGroupToCommonCritService
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption: lang.DISPLAY_ORDER,
-                sortOrder: 'asc',
+                // sortOrder: 'asc',
                 // visible: false,
                 // allowEditing: false
             }, 
