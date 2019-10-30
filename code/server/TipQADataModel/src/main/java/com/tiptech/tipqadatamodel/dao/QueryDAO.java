@@ -1,4 +1,4 @@
-// LINT_TAG 6DF55458D84285891CC87ACAFEE1DDF026F37A27A68252D77368100B85C07419
+// LINT_TAG 395A8BFCDC5737DAA64D086F5DCC6C7D1C59FC5CBFE27136DA607D4819B1DA48
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -503,7 +503,7 @@ public class QueryDAO {
                 myq.setConditions(conditions);
                 myq.setName(name);
                 myq.setqDefault(qDefault);
-                session.save(myq);
+                //session.save(myq);
             } catch (NoResultException e) {
                 return null;
             } catch (Exception ex) {

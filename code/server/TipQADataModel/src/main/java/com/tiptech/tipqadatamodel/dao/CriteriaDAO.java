@@ -57,6 +57,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -823,6 +824,8 @@ public class CriteriaDAO extends BaseDAO{
        Criteria cr = session.createCriteria(AmPgrpToCrit.class);
        cr.add(Restrictions.in("businessUnit", businessUnits));
        cr.add(Restrictions.eq("partGroup", partGroup));
+       cr.addOrder(Order.asc("critCodeOrder"));
+       cr.addOrder(Order.asc("critCode"));
        List<AmPgrpToCrit> response = cr.list();
        return response;
     }
@@ -837,7 +840,9 @@ public class CriteriaDAO extends BaseDAO{
                         " AND AM_PGRP_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
                         " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
                         " AND AM_PGRP_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
-                        " AND AM_PGRP_TO_CRIT.PART_GROUP = :partGroup");
+                        " AND AM_PGRP_TO_CRIT.PART_GROUP = :partGroup"  +
+                        " ORDER BY CRIT_CODE_ORDER,CRIT_CODE "
+                        );
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();

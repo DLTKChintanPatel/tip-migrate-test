@@ -1,4 +1,4 @@
-// LINT_TAG B64A909065A1A8D057F7C551E2F1C2CD0F528DBB58495484704F1725E29E2C3C
+// LINT_TAG 5E33B535628FA6E93AF3547BC0F742F8024FB5E99CA44341BBAFDA265C71036A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,10 +92,7 @@ import org.hibernate.query.NativeQuery;
 public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
     final static Logger logger = LogManager.getLogger(InterfaceOracleToTipQaDAO.class);
-    
-    @Autowired
-    private WorkOrderDAO workOrderDAO;
-    
+
     @Autowired
     private DateUtils dateUtils;
 
@@ -1140,10 +1137,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     for (Object[] queryResult: hostWoBomList) {
                         String workOrder = (String) queryResult[5];
                         String businessUnit = agentInfo.getBusinessUnit();
-                        
-                        if (workOrderDAO.getGWorkOrder(workOrder, businessUnit) != null) {
+                        //check if exist in STG  WO table, if yes do the rest, if not call processWorkOrder with the work order number
+                        if (stgWorkOrderDAO.getStgWorkOrder(businessUnit, workOrder) == null) {
                             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Work Order BOM record coming to the interface before Work Order", logs);
-                            continue;
+                            processAgentWorkOrder(agentInfo, logId, workOrder);
                         }
                         
                         hostRecordDate = (Date) queryResult[0];
@@ -1168,7 +1165,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         StgBomLower stgBomLower = stgBomDAO.getStgWoBomLower(queryResult, agentInfo);
                         
-                        if(stgBomLower.getStepOrder() == 1){
+                        if(stgBomLower.getStepOrder() == null || stgBomLower.getStepOrder() == 1){
                             stgBomLower.setStepOrder(10L);
                         }
                         
