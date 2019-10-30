@@ -9363,6 +9363,8 @@ PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING = Pleas
 INCLUDE_LINE_ITEM_DETAIL_AND_NC_DESCRIPTION = Include Line Item Detail and NC Description
 PLEASE_SELECT_ATLEAST_ONE_CA_STATUS = Please select at least one CA Status
 PLEASE_ENTER_A_RECORD_STATUS_OR_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING = Please Enter a record status or Nonconformance number before continuing
+GTCALRESULTHIST = Gt Calibration Criteria Result History
+PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Order Number
 PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Order NumberADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION = You are about to add a Routing and Associated Instruction from a different Part Number and/or Part Revision %1%. The Specific Instructions will be cloned and updated to the current Plan Part Number and Part Revision. Do you wish to continue?PRIOR_PLAN_ON_HOLD = Prior Plan on Hold
 DUPLICATE_CUSTOM_ELEMENT_ADDED = Duplicate Custom Element Exists
 ADD_SEGMENT = Add Segment 

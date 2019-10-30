@@ -1,4 +1,4 @@
-// LINT_TAG 7B3AA0EFF39CFFAF8EE3FC81ED0BF60551ACCAD46638EA8F58A98571EA1C0799
+// LINT_TAG 2A36BA7CC5F61ED59EA808373477F23E12943F49E4755A8B374F25A1CD0DFC3A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -57,6 +57,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -823,6 +824,8 @@ public class CriteriaDAO extends BaseDAO{
        Criteria cr = session.createCriteria(AmPgrpToCrit.class);
        cr.add(Restrictions.in("businessUnit", businessUnits));
        cr.add(Restrictions.eq("partGroup", partGroup));
+       cr.addOrder(Order.asc("critCodeOrder"));
+       cr.addOrder(Order.asc("critCode"));
        List<AmPgrpToCrit> response = cr.list();
        return response;
     }
@@ -837,7 +840,9 @@ public class CriteriaDAO extends BaseDAO{
                         " AND AM_PGRP_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
                         " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
                         " AND AM_PGRP_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
-                        " AND AM_PGRP_TO_CRIT.PART_GROUP = :partGroup");
+                        " AND AM_PGRP_TO_CRIT.PART_GROUP = :partGroup"  +
+                        " ORDER BY CRIT_CODE_ORDER,CRIT_CODE "
+                        );
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -882,7 +887,7 @@ public class CriteriaDAO extends BaseDAO{
             if (isNewRecord) {
                 session.save(amPartGroupToCrit);
             } else {
-                if(amPartGroupToCrit.getrStatus().equals("I")){
+                if(("I").equals(amPartGroupToCrit.getrStatus())){
                     session.delete(amPartGroupToCrit);
                 } else {
                     session.update(amPartGroupToCrit);

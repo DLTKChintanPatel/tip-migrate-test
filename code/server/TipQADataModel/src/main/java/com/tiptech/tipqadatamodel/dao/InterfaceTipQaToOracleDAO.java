@@ -1,4 +1,4 @@
-// LINT_TAG A1632481527EE3B4FFC8DE50DF1B21D4D8E5F6B07676F7A7A89974C9B95D4CB5
+// LINT_TAG 170BCFF5A3555B7BDD188C7CB9DF0F6356F23B3C5C501EDA5B10A84ACE372D2B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2468,6 +2468,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Error in ReceiverOut: " + e.getMessage(), logs);
         } finally {
+            agentLog.pushAgentLog(logs, true);
             if (session != null) {
                 session.close();
             }

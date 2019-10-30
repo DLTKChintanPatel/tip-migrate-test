@@ -1,4 +1,4 @@
-// LINT_TAG 7D3E3D0E49C100D53718FFF19B4DB91CC2D96E71A24F8391F8F429D0D01EC78E
+// LINT_TAG BBFA6EBEE4C8149D16587EADD06859D71BA144A702DC2D7A3C7058ECE407BD97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -155,8 +155,8 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         sql.append(" VS.STATUS_DESC ");
         sql.append(" FROM SR_STAT_CHANGE SC ");
         sql.append(" LEFT JOIN SR_VALID_STATUS VS ON ");
-        sql.append(" VS.SUPPLIER_STATUS = SC.SUPPLIER_STATUS AND ");
-        sql.append(" VS.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) WHERE ");
+        sql.append("   VS.SUPPLIER_STATUS = SC.SUPPLIER_STATUS AND ");
+        sql.append("   VS.BUSINESS_UNIT = :BUSINESS_UNIT WHERE ");
         sql.append(" SC.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) AND ");
         sql.append(" SC.V_NUMBER = :SUPPLIER ");
         if ( !StringUtils.isEmpty(siteCode) ) {
