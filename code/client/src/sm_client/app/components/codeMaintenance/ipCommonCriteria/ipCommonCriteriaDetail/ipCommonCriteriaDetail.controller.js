@@ -583,7 +583,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
     methodChanged () {
         if ( this.critRecord.planCode == "1916" ) {
-            if ( !this.critRecord.classification || !this.getFieldValue( "classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList ) ) {
+            if ( !this.critRecord.classification || !this.getFieldValue( "classification", this.critRecord.classification, "classification", this.classCodeList ) ) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
@@ -622,15 +622,15 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     dependentListPopulateDefault () {
         // dependent on planCode and classification
         let cls = this.critRecord.classification;
-        let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
+        let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
         let pcode = this.critRecord.planCode;
         let tarr;
         switch ( pcode ) {
             case "1916":
-                let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
+                let tempArray = this.classCodeList.filter( item => item.classification );
                 this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
 
                 switch ( level ) {
                     case 'Minor':
@@ -641,7 +641,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                        this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
                         this.critRecord.inspectionLevel = "1916-VII";
                         break;
                     default:
@@ -653,7 +653,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
                 tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
                 break;
         }
     }
@@ -682,7 +682,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
-            let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
+            let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
             switch ( level ) {
                 case 'Minor':
                 case 'Major':
