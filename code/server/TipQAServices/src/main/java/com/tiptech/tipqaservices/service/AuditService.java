@@ -2062,7 +2062,8 @@ public class AuditService {
             }
             updatedListOfPartGroupToCommonCrit.add(amPartGroupToCritUpdate);
         }
-        response.setAuditPgrpToCommonCritList(updatedListOfPartGroupToCommonCrit);
+        List<AmPgrpToCrit> resp = criteriaDAO.getAmPartGroupToCritList(request.getPartGroup(), businessUnitList);
+        response.setAuditPgrpToCommonCritList(resp);
         return response;
     }
     
