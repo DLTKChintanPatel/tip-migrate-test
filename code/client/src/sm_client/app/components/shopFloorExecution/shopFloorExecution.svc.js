@@ -1,4 +1,4 @@
-// LINT_TAG B11336DCCF72809DD9F1E13A953CD0EC694E3855147369120468E342AC18230
+// LINT_TAG 208979C4AAEA5FF8FCD40DA11809AFDAB05B9473E41C69F1AAE6612E7D14B53B
 'use strict';
 import $log from 'hlog';
 
@@ -69,6 +69,10 @@ class ShopFloorExecutionService {
 
     getMinStepSn(request) {
         return this.dataService.getMinStepSn(request).then(result => result.data);
+    }
+
+    getWorkOrderOperationStep(request) {
+        return this.dataService.getWorkOrderOperationStep(request).then(result => result.data);
     }
 
     startWorkOrderOperation(request) {

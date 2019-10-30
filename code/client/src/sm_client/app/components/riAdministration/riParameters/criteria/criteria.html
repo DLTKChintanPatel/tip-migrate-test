@@ -161,7 +161,7 @@
                             <div class="input-group add-on">
                                 <input type="text" ng-disabled="vm.isFieldDisabled() || vm.domain.currentSelectedRevision.reqCritApproval == 'F'" ng-readonly="vm.isFieldReadOnly()"
                                     class="form-control" max-length="8" ng-model="vm.domain.currentSelectedRevision.approvalGroup"
-                                    ng-change="vm.valueChanged()" name="none" autocomplete="off"/>
+                                    ng-change="vm.valueChanged()" sname="none" autocomplete="off"/>
                                 <span ng-hide="vm.isFieldDisabled()" ng-click="vm.openPersonApprovalGroupModal()" style="pointer-events: auto;cursor:pointer;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>

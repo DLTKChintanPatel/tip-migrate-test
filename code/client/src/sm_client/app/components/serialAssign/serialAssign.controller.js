@@ -1902,9 +1902,13 @@ class SerialAssignController extends ComponentController {
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
-                    angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                     if (this.snBOMUpperList.length > 0) {
-                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                        if (this.hasOnlyOneExactMatchingBom()) {
+                            this.createConfig(true);
+                        } else {
+                            angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                            getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                        }
                     }
                 } else {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -1914,6 +1918,13 @@ class SerialAssignController extends ComponentController {
                 this.createTCConfig();
             }
         } );
+    }
+
+    hasOnlyOneExactMatchingBom() {
+        return this.snBOMUpperList.length == 1
+                && this.snBOMUpperList[0].ulPartNumber == this.workOrderData.partNumber
+                && this.snBOMUpperList[0].ulPartRev == this.workOrderData.partRevision
+                && this.snBOMUpperList[0].workOrder == this.workOrderData.workOrder ;
     }
 
     noTcBomModalResponseYes () {
