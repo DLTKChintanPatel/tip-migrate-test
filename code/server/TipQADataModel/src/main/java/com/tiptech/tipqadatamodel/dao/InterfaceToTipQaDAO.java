@@ -1,4 +1,4 @@
-// LINT_TAG 63A04984619F319B5CD232A93ED46BBEE23149713D01653D2D918170D059DCF0
+// LINT_TAG 8179E3B0E7FF1991730C08654F1DF632A59D84A3FA7D8EC165F1867084DAB425
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3627,12 +3627,18 @@ public class InterfaceToTipQaDAO {
                                 op.setOperationCode(stgRouting.getOperationCode());
                                 op.setRouteRev(1);
                                 op.setAltOperation(stgRouting.getAltOperation());
-                                op.setFromHost("F");
+                                op.setFromHost("T");
+                                
                             } else {
                                 op.setRouteRev(op.getRouteRev() + 1);
                             }
                             op.setDeptCode(stgRouting.getDeptCode());
                             op.setStepOrderDesc(stgRouting.getStepOrderDesc());
+                            
+                            op.setHostMrpType(stgRouting.getHostMrpType());
+                            op.setHostLastImportDate(stgRouting.getHostLastImportDate());
+                            op.setHostOrganization(stgRouting.getHostOrganization());
+                            
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
                             } catch (Exception ex) {
