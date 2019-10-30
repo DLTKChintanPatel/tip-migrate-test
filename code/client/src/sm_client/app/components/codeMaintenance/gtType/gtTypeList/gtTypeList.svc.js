@@ -139,16 +139,16 @@ class gtTypeListService {
                 "dataField": 'defaultStockRoom',
                 "caption":   lang.DEFAULT_STOCK_ROOM
             },
-            {
-                "alignment": 'center',
-                "dataField": 'allowModDtTaken',
-                "caption":   lang.DATE_REVISED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'allowModDtTaken',
-                "caption":   lang.REVISED_BY
-            },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'allowModDtTaken',
+            //     "caption":   lang.DATE_REVISED
+            // },
+            // {
+            //     "alignment": 'center',
+            //     "dataField": 'allowModDtTaken',
+            //     "caption":   lang.REVISED_BY
+            // },
             {
                 "alignment": 'center',
                 "dataField": 'revDate',
