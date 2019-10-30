@@ -25,9 +25,9 @@ class AmAuditTypeToCommonCritService
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption: lang.DISPLAY_ORDER,
-                allowEditing: false,
-                sortOrder: 'asc',
-                visible: false
+                // allowEditing: false,
+                // sortOrder: 'asc',
+                // visible: false
             }, 
             {
                 alignment: 'center',
