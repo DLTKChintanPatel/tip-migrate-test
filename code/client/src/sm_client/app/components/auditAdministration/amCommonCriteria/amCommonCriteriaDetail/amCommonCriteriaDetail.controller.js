@@ -1,4 +1,4 @@
-// LINT_TAG 2EEFCA93C3D400CE945F809C4BD9ABF4D0719A414055871134AC9EB2FCAFEC07
+// LINT_TAG 48547F684069201B8E9A3D847EF6D206F4057D14BEED23BDC1AC65913CAB64C2
 'use strict';
 import $log from 'hlog';
 import AmCommonCriteriaController from '../amCommonCriteria.controller';
@@ -51,7 +51,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
             self.clearRecordChanged();
             self.isDataModified = false;
             self.emptyDescriptionFields();
-            self.$state.go('app.amcommoncriteria.amcommoncriteriadetail',{},{"reload":'app.amcommoncriteria.amcommoncriteriadetail'});
+            self.$state.go('app.amcommoncriteria.amcommoncriteriadetail', {}, { "reload": 'app.amcommoncriteria.amcommoncriteriadetail' });
             // self.loadDataOnScreen();
         } );
 
@@ -59,12 +59,12 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.qtyTypeList = [ "", "P", "L" ];
         this.initAttachmentBars();
         this.loadDescriptionListsData().then( ()=>{
-            if(this.domain.doCreateNew) {
+            if (this.domain.doCreateNew) {
                 this.createNewCrit();
             } else {
-                this.loadDataOnScreen();    
+                this.loadDataOnScreen();
             }
-        })
+        });
         this.domain.createNewDisable = false;
         this.domain.deleteDisable = false;
         //this.updateButtons();
@@ -130,7 +130,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         this.domain.saveDataDisable = this.domain.modifiedCritRecord || this.isDataModified ? false : true;
         if ( this.domain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.domain.isScreenReadOnly = true;
-            if(this.edInstance) {
+            if (this.edInstance) {
                 this.edInstance.option("readOnly", this.domain.isScreenReadOnly);
             }
             this.dmTemplateAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly;
@@ -170,7 +170,6 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         } );
         return deferred.promise;
     }
-    
 
     loadInstructionMemoText () {
         var deferred = this.$q.defer();
@@ -318,7 +317,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
     openAmCommonCriteriaHistory () {
         if ( this.critRecord && this.critRecord.critCode ) {
             let params = {
-                "critSn":     this.critRecord.critSn,
+                "critSn":       this.critRecord.critSn,
                 "businessUnit": this.critRecord.businessUnit
             };
             this.amCommonCriteriaDetailService.getAmCommonCriteriaHistory( params ).then( data =>{
@@ -380,11 +379,11 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         return gridConfig;
     }
 
-    emptyDescriptionFields(){
+    emptyDescriptionFields() {
         this.methodDesc = "";
         this.classificationCodeDesc = "";
         this.skillLevelDesc = "";
-        this.inspectionLevelDesc ="";
+        this.inspectionLevelDesc = "";
     }
 
     cleanup ( eventType, event ) {
@@ -427,6 +426,7 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 150;
+        editorConfig.width = '100%';
         editorConfig.readOnly = this.domain.isScreenReadOnly;
         // editorConfig.readOnly = 'vm.screenIsViewOnly';
         editorConfig.onContentReady = (e) => {
@@ -438,11 +438,20 @@ class AmCommonCriteriaListController extends AmCommonCriteriaController {
                     self.updateTextFlags();
                 }
             });
-        }
+        };
         editorConfig.bindingOptions = {
-            value: 'vm.domain.memoText'
-        }
+            "value": 'vm.domain.memoText'
+        };
         return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.edInstance.option('height', '1000px');
+        } else {
+            this.edInstance.option('height', '150px');
+        }
     }
 }
 

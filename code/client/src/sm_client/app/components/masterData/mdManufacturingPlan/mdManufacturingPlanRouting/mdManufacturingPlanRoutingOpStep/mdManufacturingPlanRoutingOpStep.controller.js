@@ -1,4 +1,4 @@
-// LINT_TAG EE5DBAB9E8A3E6DF4CDC7CDB8668D0DAF76AC88BB073183AA2AC2D4755644B29
+// LINT_TAG 1D67BD5EE8B52989EB7445B5BF8ED0E72FEF151C04E381D51A8A738540E1BC97
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -144,9 +144,12 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             "reworkStep":             'F'
 
         };
-        this.opStepListGridData.push(params);
-        this.selectedStepIndex = this.opStepListGridData.length - 1;
-        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
+        if (this.selectedStepIndex > this.opStepListGridData.length) {
+            this.selectedStepIndex = this.opStepListGridData.length;
+        }
+        this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
+        this.selectedStep = params;
         this.newRec = this.selectedStepIndex;
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRowsByIndexes( this.selectedStepIndex );

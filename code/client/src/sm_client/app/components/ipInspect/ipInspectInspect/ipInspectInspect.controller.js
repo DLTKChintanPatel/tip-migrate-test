@@ -1,4 +1,4 @@
-// LINT_TAG 2708A6FEB24DEC088AC23D25DD81E74EC60850C0852C916FD335ED3FDE6FDE84
+// LINT_TAG 6906AC49092F720FBE3D064C4861D7AD7A3A96A4AE34769D4678896865670BB4
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -471,9 +471,6 @@ class IpInspectInspectController extends IpInspectController {
                             }
                         }
                     }
-                    //had issues with focus after grid was updating
-                    // e.component.selectRowsByIndexes( self.selectedRowIndex );
-                    self.criteriaStatusUpdate( e );
                 } else {
                     if (!self.hasTriedValidation(e.row.data.critCode, e.row.data.pk) && (self.domain.inspectDetails.ipRec.inspStatus != 'C' || self.domain.inspectDetails.ipPwadmin.editClosedInsp != 'F')) {
                         let params = {
@@ -742,15 +739,21 @@ class IpInspectInspectController extends IpInspectController {
         }
     }
 
-    criteriaStatusUpdate ( rowData ) {
-        // if ( rowData.row.data.failQty > 0 ) {
-        //     rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
-        // } else if ( rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0 ) {
-        //     rowData.row.data.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
-        // } else if ( rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0 ) {
-        //     //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
-        //     rowData.row.data.operationStatus = "";
-        // }
+    criteriaStatusUpdate ( row ) {
+        if (!row.operationStatus) {
+            if (row.failQty > 0) {
+                row.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
+            } else if (row.failQty < 1 && row.passQty > 0) {
+                row.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
+            }
+        } else if (row.operationStatus == this.ipType.dfltCritStatusOnFail && row.failQty < 1 && row.passQty > 0) {
+            row.operationStatus = this.ipType.dfltCritStatusOnPass ? this.ipType.dfltCritStatusOnPass : this.ipType.dfltCritStatus;
+        } else if ((row.operationStatus == this.ipType.dfltCritStatusOnPass || row.operationStatus == this.ipType.dfltCritStatus) && row.failQty > 0) {
+            row.operationStatus = this.ipType.dfltCritStatusOnFail ? this.ipType.dfltCritStatusOnFail : this.ipType.dfltCritStatus;
+        } else if ((row.operationStatus == this.ipType.dfltCritStatusOnFail || row.operationStatus == this.ipType.dfltCritStatusOnPass || row.operationStatus == this.ipType.dfltCritStatus) && row.failQty == 0 && row.passQty == 0) {
+            //The Application shall remove the "Default Criteria Status for Pass Quantity" Criteria Status from the criteria rows  if the Pass qty is edited and the after value = '0'
+            row.operationStatus = "";
+        }
     }
 
     criteriaStatusUpdateForCustomData ( rowData ) {
@@ -2098,6 +2101,11 @@ class IpInspectInspectController extends IpInspectController {
                     differ = true;
                 }
                 this.ipInspectInspectionGridData[c].failQty = data.failQty;
+            }
+        }
+        for (let c = 0; c < this.ipInspectInspectionGridData.length; c++) {
+            if (this.ipInspectInspectionGridData[c].pk == data.pk) {
+                this.criteriaStatusUpdate(this.ipInspectInspectionGridData[c]);
             }
         }
         if (differ) {

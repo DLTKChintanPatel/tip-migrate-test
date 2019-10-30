@@ -19,7 +19,7 @@ class SmListController extends SupplierMasterController {
         this.messageDialogBoxService = messageDialogBoxService;
 
         let self = this;
-        this.suppliermasterSelectedRow = this.domain.getSmRecord();
+        this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         if (!this.domain.accessMap.tsPnCertifications7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
