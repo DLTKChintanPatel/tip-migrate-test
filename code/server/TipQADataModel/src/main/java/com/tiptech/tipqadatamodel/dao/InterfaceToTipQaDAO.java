@@ -1,4 +1,4 @@
-// LINT_TAG 8179E3B0E7FF1991730C08654F1DF632A59D84A3FA7D8EC165F1867084DAB425
+// LINT_TAG DDC01D7DE32E195F926B6BC206D2E4F018DC347C8B2234B51CEF72E02F14D509
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2708,6 +2708,7 @@ public class InterfaceToTipQaDAO {
         snReqDto.setReworkStep("F");
         snReqDto.setOperationCode(intSn.getOperation());
         snReqDto.setWhoModified("system");
+        snReqDto.getSerialnum().add(intSn.getSerialnum());
         return snReqDto;
     }
 
