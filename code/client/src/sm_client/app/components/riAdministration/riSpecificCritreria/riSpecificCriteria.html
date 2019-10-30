@@ -95,7 +95,7 @@
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="vm.userData.restrictCustomer || !vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-disabled="true" name="none" autocomplete="off"><span ng-click="(!vm.userData.restrictCustomer && vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="vm.userData.restrictCustomer || !vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off"><span ng-click="(!vm.userData.restrictCustomer && vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
 </div>
