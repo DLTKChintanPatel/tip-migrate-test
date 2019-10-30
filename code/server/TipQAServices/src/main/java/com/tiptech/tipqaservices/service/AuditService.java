@@ -813,10 +813,13 @@ public class AuditService {
             List<AmType> auditTypes = new ArrayList<>();
             //List<String> buList = businessUnitService.getAmListOfCBUAndMBU();
             List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
+            List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+            List<String> amTypesToView = securityDAO.getUserAMTypesView(userInfo.getBusinessUnit(), businessUnitList, userInfo.getSecurityGroups());
+            //Update the allow deny map in userInfo
             Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
-            List<String> auditTypesToView = allowDenyMap.get("AMTypesView");
-            if (auditTypesToView != null && !auditTypesToView.isEmpty()) {
-                auditTypes = auditDAO.getAmTypeForViewing(buList, auditTypesToView, req.getAuditTypeCode(), req.getTypeDesc());
+            allowDenyMap.put("AMTypesView", amTypesToView);  
+            if (amTypesToView != null && !amTypesToView.isEmpty()) {
+                auditTypes = auditDAO.getAmTypeForViewing(buList, amTypesToView, req.getAuditTypeCode(), req.getTypeDesc());
             }
             for (AmType amType : auditTypes) {
                 AmType amTypeDto = new AmType();

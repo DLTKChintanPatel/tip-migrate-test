@@ -754,7 +754,8 @@ public class CriteriaDAO extends BaseDAO{
                     " AND AM_AUDIT_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
                     " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
                     " AND AM_AUDIT_TO_CRIT.BUSINESS_UNIT IN (:businessUnits) \n" +
-                    " AND AM_AUDIT_TO_CRIT.AUDIT_TYPE_CODE = :auditTypeCode");
+                    " AND AM_AUDIT_TO_CRIT.AUDIT_TYPE_CODE = :auditTypeCode" +
+                    " ORDER BY CRIT_CODE_ORDER,CRIT_CODE ");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -793,6 +794,8 @@ public class CriteriaDAO extends BaseDAO{
        Criteria cr = session.createCriteria(AmAuditToCrit.class);
        cr.add(Restrictions.in("businessUnit", businessUnits));
        cr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
+       cr.addOrder(Order.asc("critCodeOrder"));
+       cr.addOrder(Order.asc("critCode"));
        List<AmAuditToCrit> response = cr.list();
        return response;
     }
