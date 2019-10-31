@@ -1,4 +1,4 @@
-// LINT_TAG D8263659FA4937A4B9BF3BC651876859529385E9DABECC28A4360DC00B5E4791
+// LINT_TAG AA2DB72F952F0CB3C66E5A804C891C65792E05AE3DEB4729E2243279496C262
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -202,7 +202,7 @@ class ncReportsParetoController extends ncReportsController {
         this.record.showBlank = true;
         this.record.ncStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
-            { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+            { "value": 'SPR', "text": '{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
             { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
             { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },

@@ -1,4 +1,4 @@
-// LINT_TAG 97FB690DE7E39571D14CF6D09339C8FC6252621DBC3EB0E0EB88BFC3CA529747
+// LINT_TAG BD559344E6F55CCD98E2AFC7A3E0A240388F6CF35CD50C6DD2FE5C82B751AB14
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -33,6 +33,7 @@ class ncReportsListingController extends ncReportsController {
 
     activate() {
         this.ncTypes = [];
+        this.setNcStatus();
         this.getNcTypes().done(() => {
             this.ncTypes = this.domain.activeNcTypes;
             this.record.ncType = angular.copy(this.ncTypes);
@@ -177,6 +178,7 @@ class ncReportsListingController extends ncReportsController {
         this.record.showSqlQuery = false;
         this.record.includeLineNumber = false;
         this.setupReport();
+        this.setNcStatus();
     }
 
     setupReport(flag) {
@@ -190,7 +192,7 @@ class ncReportsListingController extends ncReportsController {
         this.record.showBlank = true;
         // this.record.ncStatus = [
         //     { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
-        //     { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+        //     { "value": 'SPR', "text": '{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}' },
         //     { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
         //     { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
         //     { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },
@@ -378,7 +380,7 @@ class ncReportsListingController extends ncReportsController {
         this.hasSetNcStatus = true;
         this.record.ncStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
-            { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+            { "value": 'SPR', "text": '{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
             { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
             { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },

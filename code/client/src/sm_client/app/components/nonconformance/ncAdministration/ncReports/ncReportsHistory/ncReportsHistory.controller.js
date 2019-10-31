@@ -1,4 +1,4 @@
-// LINT_TAG B1260EE2747FFA20CDD754DF30BDD584A27BE3A00CDD567D92632BB60CE7773
+// LINT_TAG 94F56FBFE463AEC9C2EA7EBBBE614881E61B6C27EE8DD6A3979F4F9F40B89846
 
 'use strict';
 import $log from 'hlog';
@@ -208,7 +208,7 @@ class ncReportsHistoryController extends ncReportsController {
         this.hasSetNcStatus = true;
         this.record.ncStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
-            { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+            { "value": 'SPR', "text": '{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
             { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
             { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },
