@@ -57,7 +57,7 @@ public class AgentLog {
         
         List<AgentLogDTO> agentLogs = agentLogDAO.getAgentLog(businessUnit, serviceType, processType, agentType, skipRows, takeRows);
         response.setAgentLogList(agentLogs);
-        if(requireTotalCount) {
+        if(requireTotalCount != null && requireTotalCount) {
             response.setTotalCount(agentLogDAO.getAgentLogCount(businessUnit, serviceType, processType, agentType));
         }
         return response;
