@@ -1,4 +1,4 @@
-// LINT_TAG 6BED4B56C8173AFBFAF45144B47C60BD69A0DF9F293C34D1178C2D5023904580
+// LINT_TAG 94F56FBFE463AEC9C2EA7EBBBE614881E61B6C27EE8DD6A3979F4F9F40B89846
 
 'use strict';
 import $log from 'hlog';
@@ -122,7 +122,7 @@ class ncReportsHistoryController extends ncReportsController {
         }
 
         if (!this.record.ncType || this.record.ncType.length == 0 || status.length == 0) {
-            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING;
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING;
             angular.element("#warningMessNcHistory").modal("show");
             return;
         }
@@ -208,7 +208,7 @@ class ncReportsHistoryController extends ncReportsController {
         this.hasSetNcStatus = true;
         this.record.ncStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
-            { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+            { "value": 'SPR', "text": '{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
             { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
             { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },

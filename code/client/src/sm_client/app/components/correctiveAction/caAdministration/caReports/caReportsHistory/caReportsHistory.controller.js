@@ -1,4 +1,4 @@
-// LINT_TAG E0CDE4B4E1B95B7420097A77EA4A68B9CA8CE78394ADBF800F8F2E145524962F
+// LINT_TAG 6DA8ACACC18488577495DB1805B24E90495F93182D5CD978BD637B523AB94EA2
 'use strict';
 import $log from 'hlog';
 import caReportsController from '../caReports.controller';
@@ -45,14 +45,17 @@ class caReportsHistoryController extends caReportsController {
         this.caTypes = [];
         this.getCaTypes().done(() => {
             this.caTypes = this.domain.activeCaTypes;
+            this.record.caType = this.domain.activeCaTypes;
         });
     }
 
     includeInactiveChanged() {
         if (this.record.includeInactive) {
             this.caTypes = this.domain.allCaTypes;
+            this.record.caType = this.domain.allCaTypes;
         } else {
             this.caTypes = this.domain.activeCaTypes;
+            this.record.caType = this.domain.activeCaTypes;
         }
     }
 
