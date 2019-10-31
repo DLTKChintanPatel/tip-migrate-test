@@ -1,4 +1,4 @@
-// LINT_TAG C07A7B1DD1E4061CF969508902BC5F45C12B74BD4FCED5943261BE30298AFFAC
+// LINT_TAG CF6DD75A34CBE3C344225035DE038F30DEC7F6B5534C7E9EE38FC7C8A3643B91
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -12,6 +12,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -100,16 +101,20 @@ public class StgLocationCodesDAO {
     StgLocationCodes getLocationById(long locationId) throws Exception {
         Transaction tx = null;
         Session session = null;
-        StgLocationCodes stgLocationCode;
+        StgLocationCodes stgLocationCode = null;
         try{
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             Criteria cr = session.createCriteria(StgLocationCodes.class);
             cr.add(Restrictions.eq("locationId",locationId));
-            cr.add(Restrictions.eq("rStatus","A"));
-            stgLocationCode =  (StgLocationCodes) cr.uniqueResult();
-            tx.commit(); 
+            //cr.add(Restrictions.eq("rStatus","A"));
+            cr.addOrder(Order.desc("hostLastImportDate"));
+            List<StgLocationCodes> locationCodes = cr.list();
+            if(!locationCodes.isEmpty()) {
+                stgLocationCode = locationCodes.get(0);
+            }
+            tx.commit();
         }catch(Exception e){
             if (tx != null) {
                 tx.rollback();
@@ -117,7 +122,7 @@ public class StgLocationCodesDAO {
             throw e;
         }finally{
             if(session!=null){
-               session.close(); 
+               session.close();
             }
         }
         return stgLocationCode;

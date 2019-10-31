@@ -1,4 +1,4 @@
-// LINT_TAG 5E33B535628FA6E93AF3547BC0F742F8024FB5E99CA44341BBAFDA265C71036A
+// LINT_TAG 4F7AA8492398C880322CD4685BC998231464FE6AC670C619257AEC1A7E782AE2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2991,23 +2991,30 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             sql.append("and upper(ATTACHMENT_CATEGORY) in ( :attachmentCategory ) ");
         }
         if (!agentOptions.attachmentTitleFilter.isEmpty()) {
-            sql.append("and upper(ATTACHMENT_TITLE) like  :attachmentTitle ");
+            sql.append("and upper(ATTACHMENT_TITLE) like  upper(:attachmentTitle) ");
         }
 
 
         return  sql.toString();
 
     }
-
+    List<String> getAttachmentCategory(String[] attachmentCategory){
+        List<String> attachmentCategoryCapitalized = new ArrayList();
+        for(String temp : attachmentCategory){
+            attachmentCategoryCapitalized.add(temp.toUpperCase());
+        }
+        return attachmentCategoryCapitalized;
+    }
     public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
             throws Exception {
 
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
+            
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Po Line Clause Code");
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-
+            List<String> attachmentCategory = getAttachmentCategory(agentOptions.attachmentCategories.split(";"));
             if (agentOptions.organizationID.isEmpty()) {
                 agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Po Line filter 'organizationID' is empty");
                 return false;
@@ -3028,7 +3035,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 sql.append("and upper(ATTACHMENT_CATEGORY) in ( :attachmentCategory ) ");
             }
             if (!agentOptions.attachmentTitleFilter.isEmpty()) {
-                sql.append("and upper(ATTACHMENT_TITLE) like  :attachmentTitle");
+                sql.append("and upper(ATTACHMENT_TITLE) like  upper(:attachmentTitle)");
             }
 
 
@@ -3078,7 +3085,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     if (!agentOptions.attachmentCategories.isEmpty()) {
-                        query.setParameter("attachmentCategory", agentOptions.attachmentCategories);
+                        query.setParameter("attachmentCategory", attachmentCategory);
                     }
                     if(!agentOptions.attachmentTitleFilter.isEmpty() ) {
                             query.setParameter("attachmentTitle", "%"+agentOptions.attachmentTitleFilter+"%" );
@@ -3192,10 +3199,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             sqlQuery.append("and ((PO_LEVEL in ('PO_HEADERS','PO_HEAD') and PO_NUMBER = :PO_NUMBER) ");
                             sqlQuery.append("or (PO_LEVEL in ('PO_LINES', 'MTL_SYSTEM_ITEMS') and PO_NUMBER = :PO_NUMBER and PO_LINE = :PO_LINE)) ");
                             if (!agentOptions.attachmentCategories.isEmpty()) {
-                                sqlQuery.append("and (ATTACHMENT_CATEGORY in ( :agentCategories) ) ");
+                                sqlQuery.append("and (UPPER(ATTACHMENT_CATEGORY) in ( :agentCategories) ) ");
                             }
                             if (!isNull(agentOptions.attachmentTitleFilter) && !agentOptions.attachmentTitleFilter.isEmpty()) {
-                                sqlQuery.append("and (ATTACHMENT_TITLE like :agentFilter) ");
+                                sqlQuery.append("and (UPPER(ATTACHMENT_TITLE) like UPPER(:agentFilter)) ");
                             }
 
                             if (!isNull(agentOptions.attachmentUsageType) && !agentOptions.attachmentUsageType.isEmpty()) {
@@ -3207,7 +3214,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             subQuery.setParameter("PO_NUMBER", poNumber);
                             subQuery.setParameter("PO_LINE", poLine);
                             if (!isNull(agentOptions.attachmentCategories) && !agentOptions.attachmentCategories.isEmpty()) {
-                                subQuery.setParameter("agentCategories", agentOptions.attachmentCategories);
+                                subQuery.setParameter("agentCategories", attachmentCategory);
                             }
                             if (!isNull(agentOptions.attachmentTitleFilter) && !agentOptions.attachmentTitleFilter.isEmpty()) {
                                 subQuery.setParameter("agentFilter", "%"+agentOptions.attachmentTitleFilter+"%");
@@ -3364,7 +3371,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
 
                     if (!agentOptions.attachmentCategories.isEmpty()) {
-                        query.setParameter("attachmentCategory", agentOptions.attachmentCategories);
+                        query.setParameter("attachmentCategory", attachmentCategory);
                     }
                     if(!agentOptions.attachmentTitleFilter.isEmpty() ) {
                         query.setParameter("attachmentTitle", "%"+agentOptions.attachmentTitleFilter+"%");
@@ -3518,12 +3525,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         hostRecordDate = (Date) queryResult[0];
                         
                         StgRouting stgRouting = new StgRouting();
-                        stgRouting.setTransType("A");
-                        if ("I".equals(queryResult[1].toString())) {
-                            stgRouting.setrStatus("I");
-                        } else {
-                            stgRouting.setrStatus("A");
-                        }
+                        stgRouting.setTransType(queryResult[1].toString());
+                        stgRouting.setrStatus("A");
+
                         stgRouting.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgRouting.setHostLastModifiedDate(hostRecordDate);
                         Date currentDateTime = dateUtils.getDateTime();

@@ -1,4 +1,4 @@
-// LINT_TAG 2C5B26589D19910945DF40F21FA71D0F09F68410090823625AFB9EF7A3A631E7
+// LINT_TAG DD5BA1B6B6F48FC580F4432384085B60C19FE72B81179AB6573D889DF8CA65F0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -35,7 +35,9 @@ public class AgentsInfoRequestDTO extends BaseDTO {
     private String errorLoggingName;
     private Integer noOfDaysToPurgeStaging;
     private Integer noOfDaysToPurgeLog;
-    
+    private Long skipRows;
+    private Long takeRows;
+    private Boolean requireTotalCount;
             
     public String getAgentServer() {
         return agentServer;
@@ -155,6 +157,30 @@ public class AgentsInfoRequestDTO extends BaseDTO {
 
     public void setNoOfDaysToPurgeLog(Integer noOfDaysToPurgeLog) {
         this.noOfDaysToPurgeLog = noOfDaysToPurgeLog;
+    }
+
+    public Long getSkipRows() {
+        return skipRows;
+    }
+
+    public void setSkipRows(Long skipRows) {
+        this.skipRows = skipRows;
+    }
+
+    public Long getTakeRows() {
+        return takeRows;
+    }
+
+    public void setTakeRows(Long takeRows) {
+        this.takeRows = takeRows;
+    }
+
+    public Boolean getRequireTotalCount() {
+        return requireTotalCount;
+    }
+
+    public void setRequireTotalCount(Boolean requireTotalCount) {
+        this.requireTotalCount = requireTotalCount;
     }
     
 }

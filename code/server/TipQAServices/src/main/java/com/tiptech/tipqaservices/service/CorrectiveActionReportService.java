@@ -1,4 +1,4 @@
-// LINT_TAG FC17AD6217C8074EB0EFB73C4D5F272EDC6E42A438976BBB901CF5926E3765F1
+// LINT_TAG D497CD7CEC2E0BB1291A720BC2226DA07A55715195207909C031B03DF3865EBC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1460,8 +1460,8 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(caHistoryList);
         String sqlString = correctiveActionDAO.getCaHistoryReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");
-        String dateTo = df.format(request.getDateCreatedFrom());
-        String dateFrom = df.format(request.getDateCreatedTo());
+        String dateTo = df.format(request.getDateCreatedTo());
+        String dateFrom = df.format(request.getDateCreatedFrom());
         String dateRange = dateFrom + " TO " + dateTo;
         Map parameters = new HashMap();
         parameters.put("reportHeader", "CA History");
