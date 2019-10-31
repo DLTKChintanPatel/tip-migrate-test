@@ -93,7 +93,7 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     manageScreenAccess() {
         this.isScreenReadOnly = false;
-        this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
+        // this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
         if (this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.itemmasterdomain.deleteDisable = true;

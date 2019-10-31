@@ -1,4 +1,4 @@
-// LINT_TAG 61F647878B565A4D0DF64EBEBCC3ECD094941A5FD9D6B733C89D913D05C25988
+// LINT_TAG 68737CB3383AD77B273CF26944E5DAAA10EE0809D5D13EF19862778AB639478E
 
 'use strict';
 import $log from 'hlog';
@@ -48,16 +48,20 @@ class ncReportsAgingController extends ncReportsController {
 
     activate() {
         this.ncTypes = [];
+        this.setNcStatus();
         this.getNcTypes().done(() => {
             this.ncTypes = this.domain.activeNcTypes;
+            this.record.ncType = this.domain.activeNcTypes;
         });
     }
 
     includeInactiveChanged() {
         if (this.record.includeInactive) {
             this.ncTypes = this.domain.allNcTypes;
+            this.record.ncType = this.domain.allNcTypes;
         } else {
             this.ncTypes = this.domain.activeNcTypes;
+            this.record.ncType = this.domain.activeNcTypes;
         }
     }
 
@@ -85,7 +89,7 @@ class ncReportsAgingController extends ncReportsController {
             this.domain.downloadReportScope = this;
             angular.element('#downloadCommentsModel').modal('show');
         } else {
-            this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_NONCONFORMANCE_NUMBER_BEFORE_CONTINUING);
+            this.scope.$emit("SET_WARNING_MESS", this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_AND_NC_STATUS_BEFORE_CONTINUING);
             angular.element('#warningMess').modal('show');
             return;
         }
@@ -206,6 +210,7 @@ class ncReportsAgingController extends ncReportsController {
         this.record.includeInactive = null;
         this.record.showSqlQuery = null;
         this.setupReport();
+        this.setNcStatus();
     }
 
     setupReport() {
@@ -227,7 +232,7 @@ class ncReportsAgingController extends ncReportsController {
         this.hasSetNcStatus = true;
         this.record.ncStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
-            { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+            { "value": 'SPR', "text": '{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
             { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
             { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },

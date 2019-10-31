@@ -216,7 +216,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'critDesc',
+                "dataField": 'critCodeOrder',
                 "caption":   lang.DISPLAY_ORDER
             },
             {
