@@ -1,4 +1,4 @@
-// LINT_TAG 6A40E3B957811008BFD7350582E6496E56800B93E0AA65AA49A7F5206BB5702A
+// LINT_TAG 872F79C704A67AD6988EED168A22E68110914DAF987C50F43AFA97F87C49DB98
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -97,6 +97,22 @@ class SpecificInstructionController extends ComponentController {
     }
 
     // Navigation
+    prevEnabled() {
+        let result = false;
+        if ( this.domain.currentSpecificInstructionGridResults && this.domain.currentRecordIndex > 0 && !this.domain.isDataModified) {
+            result = true;
+        }
+        return result;
+    }
+
+    nextEnabled() {
+        let result = false;
+        if ( this.domain.currentSpecificInstructionGridResults && this.domain.currentRecordIndex < this.domain.currentSpecificInstructionGridResults.length - 1 && this.domain.currentRecordIndex >= 0 && !this.domain.isDataModified) {
+            result = true;
+        }
+        return result;
+    }
+
     prevRecord() {
         if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
