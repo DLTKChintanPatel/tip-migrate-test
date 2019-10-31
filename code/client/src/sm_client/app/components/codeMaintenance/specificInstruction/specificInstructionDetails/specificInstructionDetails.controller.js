@@ -1,4 +1,4 @@
-// LINT_TAG 1A43EF4AC6F3ADD7899892743F0B0293D913F2002D6E902D5D5AAACB1AF5A9D6
+// LINT_TAG 6A3A0BC114651CD90FA2E5B17A442D59E19ECD0B1D01D7B370E8441966E9B445
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -135,6 +135,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (this.isFromMfgPlan
             && !this.isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+                this.domain.currentSelectedSpecificInstructionRecord = angular.copy(this.originalSpecificInstruction);
+                this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
+                this.loadSpecificInstrucion();
+                this.specificInstructionRecord.planApprovalStatus = "NEW";
+                this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
+                this.specificInstructionRecord.workOrder = 'N/A';
+                this.specificInstructionRecord.snSpecInstructionsPk = 0;
+                this.specificInstructionRecord.specInstRev = 1;
+            }
             this.specificInstructionRecord.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
             this.specificInstructionRecord.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
             this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
@@ -160,12 +170,11 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrder = this.domain.operationStepFromRouting.stepOrder;
             this.specificInstructionRecord.stepOrderSub = this.domain.operationStepFromRouting.stepOrderSub;
             this.domain.operationStepFromRouting = null;
-        } else {
+        } else if (this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) || this.domain.isSpecficInstructionAddToPlan == false) {
             this.specificInstructionRecord.stepOrder = null;
             this.specificInstructionRecord.stepOrderSub = null;
         }
         this.initAttachmentBars();
-        this.specificInstructionRecord.specificInstruction = '';
         this.domain.isDataModified = false;
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
@@ -174,6 +183,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.isCreatingNewSpecificInstruction = true;
         this.screenIsViewOnly = false;
         this.domain.isCopyHeaderDisable = true;
+
+        if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+            this.domain.isDataModified = true;
+            this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
+        } else {
+            this.specificInstructionRecord.specificInstruction = '';
+        }
     }
 
     cancelChanges () {
@@ -181,6 +197,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.initializeVariables();
         this.domain.isDataModified = false;
         this.domain.isCreatingNewSpecificInstruction = false;
+        this.domain.isSpecficInstructionAddToPlan = false;
     }
 
     deleteSpecificInstruction () {
@@ -478,12 +495,22 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     saveData () {
         if ( this.specificInstructionRecord && this.specificInstructionRecord.operationCode ) {
             if ( this.domain.isDataModified ) {
-                let params = {
-                    "isSpecificInstructionDetailUpdated":  true,
-                    "isSpecificInstructionCommentUpdated": this.isSpecificInstructionCommentUpdated,
-                    "specificInstructionCommentText":      this.specificInstructionRecord.specificInstruction,
-                    "snSpecificInstruction":               this.specificInstructionRecord
-                };
+                let params = {};
+                if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+                    params =  {
+                        "snSpecificInstruction":              this.domain.currentSelectedSpecificInstructionRecord,
+                        "isSpecificInstructionDetailUpdated": true,
+                        "businessUnit":                       this.userData.businessUnit,
+                        "isFromManufacturingPlan":            true
+                    };
+                } else {
+                    params = {
+                        "isSpecificInstructionDetailUpdated":  true,
+                        "isSpecificInstructionCommentUpdated": this.isSpecificInstructionCommentUpdated,
+                        "specificInstructionCommentText":      this.specificInstructionRecord.specificInstruction,
+                        "snSpecificInstruction":               this.specificInstructionRecord
+                    };
+                }
                 this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
                     if ( data.message == "DUPLICATE_SPECIFIC_INSTRUCTION" ) {
                         this.warningMessage = this.vari[0][data.message];
@@ -507,6 +534,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         this.originalSpecificInstruction = angular.copy( this.specificInstructionRecord );
                         this.loadSpecificInstrucion();
                         this.checkForEditable();
+                        this.domain.isSpecficInstructionAddToPlan = false;
                     }
                 } );
             }
@@ -562,6 +590,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
         } else {
             if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
+                this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
+                this.domain.currentSpecificInstructionGridResults.push(this.specificInstructionRecord);
+            } else if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                 this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
                 this.domain.currentSpecificInstructionGridResults.push(this.specificInstructionRecord);
             }
