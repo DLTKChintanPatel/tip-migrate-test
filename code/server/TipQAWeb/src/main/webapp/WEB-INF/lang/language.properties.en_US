@@ -9362,6 +9362,7 @@ ACCESS_NOT_PERMITTED_WITH_CUSTOMER_RESTRICTED_ACCESS = Access not permitted with
 PLEASE_ENTER_A_RECORD_STATUS_AND_NC_STATUS_BEFORE_CONTINUING = Please Enter a record status and NC Type before continuing
 INCLUDE_LINE_ITEM_DETAIL_AND_NC_DESCRIPTION = Include Line Item Detail and NC Description
 PLEASE_SELECT_ATLEAST_ONE_CA_STATUS = Please select at least one CA Status
+SPR_STATUS_MULTI_SELECT = SPR | Supervisor Review
 PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING = Please Enter a record status or NC Type before continuing
 GTCALRESULTHIST = Gt Calibration Criteria Result History
 PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Order Number
