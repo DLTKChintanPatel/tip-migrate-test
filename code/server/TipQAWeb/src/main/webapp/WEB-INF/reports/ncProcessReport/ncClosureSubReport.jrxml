@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
 <jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="575" leftMargin="0" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
 	<property name="ireport.zoom" value="2.000000000000002"/>
@@ -118,6 +119,7 @@
 				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="2" y="18" width="554" height="46" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
 					<printWhenExpression><![CDATA[new Boolean($F{closCom}!= null)]]></printWhenExpression>
 				</reportElement>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$F{closCom}]]></textFieldExpression>
 			</textField>
 		</band>

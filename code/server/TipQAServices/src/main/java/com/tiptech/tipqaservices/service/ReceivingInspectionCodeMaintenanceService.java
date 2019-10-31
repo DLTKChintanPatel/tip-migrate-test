@@ -1,4 +1,4 @@
-// LINT_TAG 10AE33252DCE04AF8B0BF44256AEE94DA158E17D607CE22400AF258F6243D33B
+// LINT_TAG D83A268EC5CE54CCF8B007D49DAD36AE01D8D0830B49876197CE6352EB208C0C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.RiMasterDAO;
 import com.tiptech.tipqadatamodel.dao.RiRecordDAO;
 import com.tiptech.tipqadatamodel.dao.RiSetupDAO;
+import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.SrReceiverDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
@@ -244,6 +245,9 @@ public class ReceivingInspectionCodeMaintenanceService {
     @Autowired
     private CustomDataCaptureService customDataCaptureService;
     
+    @Autowired
+    private SpcDAO spcDAO;
+    
     public RiCommonCritListResponseDTO getRiCommonCriteriaQueryResult(RiCommonCritQueryRequestDTO request) {
         RiCommonCritListResponseDTO response = new RiCommonCritListResponseDTO();
         List<String> businessUnitList;
@@ -334,8 +338,18 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
             
             //spc criteria creation 
-            if(riCriteria.getSpcCritSn() != null && riCriteria.getSpcCritSn() == -1) {
+            if(!isNull(riCriteria.getSpcCritSn()) && "V".equals(riCriteria.getMeasurementType()) && "T".equals(riCriteria.getMeasurementReq())) {
                 SpcCommCrit spcCriteria = new SpcCommCrit();
+                boolean isNew = riCriteria.getSpcCritSn() == -1;
+                if(isNew) {
+                    spcCriteria = new SpcCommCrit();
+                } else {
+                    spcCriteria = spcDAO.getComCriteria(requestData.getBusinessUnit(), riCriteria.getSpcCritSn());
+                    if(isNull(spcCriteria)) {
+                        spcCriteria = new SpcCommCrit();
+                        isNew = true;
+                    }
+                }
                 String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(riCriteria, spcCriteria, excluded);
                 if(riCriteria.getCritRev() != null){
@@ -343,8 +357,11 @@ public class ReceivingInspectionCodeMaintenanceService {
                 } else {
                     spcCriteria.setCritRev(1); 
                 }
-                riCriteria.setSpcCritSn(spcService.createRiSpcComCriteria(spcCriteria));
+                riCriteria.setSpcCritSn(spcService.createRiSpcComCriteria(spcCriteria, isNew));
+            } else if(!isNull(riCriteria.getSpcCritSn()) && riCriteria.getSpcCritSn() == -1){
+                riCriteria.setSpcCritSn(null);
             }
+            
             RiSetup riSetup = riSetupDao.getSiConfig(requestData.getBusinessUnit());
             riCriteria.setCritDate(now);
             riCriteria.setWhoModified(userInfo.getLoginId());
@@ -554,8 +571,18 @@ public class ReceivingInspectionCodeMaintenanceService {
             }
            
             //add spc critieria 
-            if(riCriteria.getSpcCritSn() != null && riCriteria.getSpcCritSn() == -1) {
-                SpcCriteria spcCriteria = new SpcCriteria();
+            if(!isNull(riCriteria.getSpcCritSn()) && "V".equals(riCriteria.getMeasurementType()) && "T".equals(riCriteria.getMeasurementReq())) {
+                SpcCriteria spcCriteria;
+                boolean isNew = riCriteria.getSpcCritSn() == -1;
+                if(isNew) {
+                    spcCriteria = new SpcCriteria();
+                } else {
+                    spcCriteria = spcDAO.getCriteria(requestData.getBusinessUnit(), riCriteria.getSpcCritSn());
+                    if(isNull(spcCriteria)) {
+                        spcCriteria = new SpcCriteria();
+                        isNew = true;
+                    }
+                }
                 String[] excluded = {"spcCriteriaPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(riCriteria, spcCriteria, excluded);
                 if(riCriteria.getCritRev() != null){
@@ -563,7 +590,9 @@ public class ReceivingInspectionCodeMaintenanceService {
                 } else {
                     spcCriteria.setCritRev(1); 
                 }
-                riCriteria.setSpcCritSn(spcService.createRiSpcCriteria(spcCriteria));
+                riCriteria.setSpcCritSn(spcService.createRiSpcCriteria(spcCriteria, isNew));
+            } else if(!isNull(riCriteria.getSpcCritSn()) && riCriteria.getSpcCritSn() == -1){
+                riCriteria.setSpcCritSn(null);
             }
             
             riCriteria.setCritDate(dateUtils.getCurrentDBDate());

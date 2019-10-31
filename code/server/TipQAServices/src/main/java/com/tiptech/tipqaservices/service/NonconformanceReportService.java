@@ -1403,8 +1403,8 @@ public class NonconformanceReportService {
 
         //Get Date Range Array
         List<Date> dateRange = new ArrayList<>();
-        Date toDatePlusOne = dateUtils.addDay(request.getDateTo(), 1);
-        dateRange = getDaysBetweenDates(request.getDateFrom(), toDatePlusOne);
+        Date fromDateMinusOne = dateUtils.addDay(request.getDateFrom(), -1);
+        dateRange = getDaysBetweenDates(fromDateMinusOne, request.getDateTo());
 
         // Remove Time from toDate
         Date date = removeTimeFromDate(request.getDateTo());
@@ -1416,9 +1416,8 @@ public class NonconformanceReportService {
         List<Nonconform> NcListOverToDate = nonconformanceDAO.getOpenNcOverToDate(request, oneDayplus);
 
         for (Date selctedDate : dateRange) {
-
             Date onlyDate = removeTimeFromDate(selctedDate);
-            
+
             //Add one day to get data till 11:59pm.
             Date baseDate = dateUtils.addDay(onlyDate, 1);
             NcActivityLog ncActivityLogObj = new NcActivityLog();
@@ -1432,13 +1431,12 @@ public class NonconformanceReportService {
             int over365DaysOpen = 0;
 
             for (Nonconform nonconform : NcListOverToDate) {
-
                 //check Created Qty
                 Date ncDateCreat = removeTimeFromDate(nonconform.getNcDateCreat());
                 if (ncDateCreat.compareTo(baseDate) == 0) {
                     qtyCreated++;
-    }
-    
+                }
+
                 //check Closed Qty
                 if (!isNull(nonconform.getNcDateCls())) {
                     Date ncDateCls = removeTimeFromDate(nonconform.getNcDateCls());
@@ -1446,7 +1444,7 @@ public class NonconformanceReportService {
                         qtyClosed++;
                     }
                 }
-    
+
                 //boolean for open till BaseDate Nc
                 boolean hasOpenQty = (nonconform.getNcDateCls() == null || (!isNull(nonconform.getNcDateCls()) && removeTimeFromDate(nonconform.getNcDateCls()).compareTo(baseDate) > 0)) && (removeTimeFromDate(nonconform.getNcDateCreat()).compareTo(baseDate) < 0);
 
@@ -1497,9 +1495,7 @@ public class NonconformanceReportService {
             ncActivityLogObj.setQtyNcOpen365(Long.valueOf(over365DaysOpen));
             ncActivityLogObj.setActivityDate(baseDate);
             ncActivityLogData.add(ncActivityLogObj);
-
         }
-
     }
 
     public static List<Date> getDaysBetweenDates(Date startdate, Date enddate) {

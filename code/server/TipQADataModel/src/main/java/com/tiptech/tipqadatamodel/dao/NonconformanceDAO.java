@@ -1,4 +1,4 @@
-// LINT_TAG BB07F6DF31EC819428F398F242A1F575DF10BBC220800D44BD60EC5BDFC0ADB0
+// LINT_TAG 5C1293F189DA33C5BB7C44C4FAA2595A43BC1EC6F5A59E97A14041745904FA3C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4873,7 +4873,7 @@ public class NonconformanceDAO extends BaseDAO {
     public void fillNcToCaRelationDataSource(List<NcToCaRelDataSourceDTO> dataSource, NcToCaReportRequestDTO request){
         StringBuilder sb = new StringBuilder(1024);
         
-        sb.append("Select ncn.NCSN, ncn.NCNUMBER, ncn.NC_TYPE, cor.CANUMBER, cor.CA_STATUS,");
+        sb.append("Select DISTINCT ncn.NCSN, ncn.NCNUMBER, ncn.NC_TYPE, cor.CANUMBER, cor.CA_STATUS,");
         sb.append("ncn.BUSINESS_UNIT, cor.CA_WHO_RESP, cor.CA_SUMMARY, cor.CA_QTY_NC, ");
         sb.append("cor.CA_DATE_CREAT, ncn.NC_PN,ncn.PROCESS_CODE \n");
         sb.append("FROM NONCONFORM ncn LEFT JOIN NCLINE ncl ON (ncn.NCSN=ncl.NCSN) AND ");
