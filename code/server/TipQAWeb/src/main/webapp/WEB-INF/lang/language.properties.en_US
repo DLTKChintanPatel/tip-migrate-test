@@ -8561,7 +8561,6 @@ THE_SELECTED_ASSET_FAMILY_ALREADY_EXISTS = The Selected Asset Family already exi
 DESCRIPTION = Description
 TRAVELER_REPORT = Traveler Report
 PRINT = Print
-SERIAL_NUMBER = Serial number
 SELECT_STEPS_TO_INCLUDE_IN_TRAVELER_REPORT = Select Steps to include in Traveler Report
 PLEASE_SELECT_AT_LEAST_ONE_OPERATION_STEP = Please select at least one Operation Step record to print
 REQUIRED_TOOLS_LISTING = Required Tools Listing
