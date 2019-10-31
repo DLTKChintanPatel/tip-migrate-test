@@ -25,10 +25,10 @@
         </div>
         <div class="col-md-5 col-sm-5">
             <button class="btn" title="Refresh" ng-click="vm.refreshSpecificInstructionsList()" ng-disabled="vm.domain.isDataModified" ng-hide="{{vm.hideRefreshBtn}}"><i class="glyphicon glyphicon-refresh noMargin"></i></button>
-            <button class="btn" title="Beginning" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn" title="Back" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-            <button class="btn" title="Forward" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-            <button class="btn" title="End"  ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+            <button class="btn" title="Beginning" ng-click="vm.firstRecord()" ng-disabled="!vm.prevEnabled()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+            <button class="btn" title="Back" ng-click="vm.prevRecord()" ng-disabled="!vm.prevEnabled()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+            <button class="btn" title="Forward" ng-click="vm.nextRecord()"  ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+            <button class="btn" title="End"  ng-click="vm.lastRecord()" ng-disabled="!vm.nextEnabled()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || (vm.isFromMfgPlan && vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW')" ng-click="vm.createNewSpecificInstruction()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
             <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || (vm.isFromMfgPlan && vm.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != 'NEW')" ng-click="vm.deleteSpecificInstruction()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
