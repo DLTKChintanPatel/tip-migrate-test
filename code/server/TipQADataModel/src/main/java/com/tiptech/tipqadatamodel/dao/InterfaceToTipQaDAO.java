@@ -1,4 +1,4 @@
-// LINT_TAG C72ABDFF6811BA769F502B095866E3E20A2C2F1E0ABD4E5C6C07F90E39FAAD47
+// LINT_TAG 1796D684527B1D52BFF2B2C3B6C583140624A83ABEDFC765158DCA173A84FFC2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -718,13 +718,13 @@ public class InterfaceToTipQaDAO {
                         snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
                         snBomUpper.setUlRev(previousUlRev);
                         snBomUpper.setAttachmentGrp(0);
-                        snBomUpper.setBomRevision(0L);
+                        snBomUpper.setBomRevision(1L);
 
                     } else {
                         previousUlRev = snBomUpper.getUlRev();
                         snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
                         Long rev = snBomUpper.getBomRevision() != null ? snBomUpper.getBomRevision() : 0L;
-                        snBomUpper.setBomRevision(rev);
+                        snBomUpper.setBomRevision(rev + 1);
                     }
 
                     snBomUpper.setDateModified(stgBomUpper.getHostLastModifiedDate());
