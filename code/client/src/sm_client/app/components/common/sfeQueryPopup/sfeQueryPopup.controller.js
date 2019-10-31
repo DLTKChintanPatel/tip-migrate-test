@@ -1,4 +1,4 @@
-// LINT_TAG 9ADFC4A93D72B5D93B45BBBB747D9A8A39E12A7CB3A02852F744F7646F977036
+// LINT_TAG 38D2EF0002E45CE16E56CA37FE979834C6D695CA0C54DAA7D7D97CE46AE4D64B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -13,7 +13,7 @@ class SFEQueryPopupController extends ComponentController {
     constructor($stateParams, $state, $q, $scope, dataService) {
         super('SFEQueryPopupController', dataService, $state, $q, $scope);
         this.name = 'sfeQueryPopup';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.myScope = $scope;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -61,7 +61,7 @@ class SFEQueryPopupController extends ComponentController {
         }
     }
 
-     setLocalType(qType) {
+    setLocalType(qType) {
         if ( qType && this.queryType !== qType ) {
             this.queryType = qType;
             this.currentQuery = null;
@@ -76,7 +76,7 @@ class SFEQueryPopupController extends ComponentController {
                     this.currentQueryId = this.machineQueryId;
                 } else {
                     this.currentQuery = this.defaultQueryTI;
-                    this.currentQueryId = this.defaultQueryTIId
+                    this.currentQueryId = this.defaultQueryTIId;
                 }
             }
             if (this.queryType == "SFE_WO") {
@@ -125,7 +125,7 @@ class SFEQueryPopupController extends ComponentController {
         self.dataService.getSFQuerySetup().then(data => {
             $log.info('querySetup Received: ', data);
             if (data.data.message) {
-                self.$state.go('error', { data: data.data.message });
+                self.$state.go('error', { "data": data.data.message });
             } else {
                 self.setupWO = data.data.woSetup;
                 self.setupTI = data.data.tiSetup;
@@ -133,9 +133,9 @@ class SFEQueryPopupController extends ComponentController {
                 // WO
                 for (let item of self.setupWO.fields) {
                     let newc = {
-                        "id": item.id,
-                        "name": self.getVariMessage(item.displayKey),
-                        "group": self.lang[item.groupingKey],
+                        "id":      item.id,
+                        "name":    self.getVariMessage(item.displayKey),
+                        "group":   self.lang[item.groupingKey],
                         "opGroup": item.qOpGroupName
                     };
                     self.colsrcWO.columns.push(newc);
@@ -143,16 +143,16 @@ class SFEQueryPopupController extends ComponentController {
 
                 for (let item2 of self.setupWO.operations) {
                     let newo = {
-                        "id": item2.id,
-                        "name": self.lang[item2.displayKey],
-                        "opGroup": item2.qOpGroupName,
+                        "id":         item2.id,
+                        "name":       self.lang[item2.displayKey],
+                        "opGroup":    item2.qOpGroupName,
                         "valAllowed": item2.valueAllowed,
-                        "valType": item2.valueType
+                        "valType":    item2.valueType
                     };
                     if (self.opsWO.get(item2.qOpGroupName)) {
                         self.opsWO.get(item2.qOpGroupName).push(newo);
                     } else {
-                        self.opsWO.set(item2.qOpGroupName, [newo]);
+                        self.opsWO.set(item2.qOpGroupName, [ newo ]);
                     }
                     // push selection choices into valsrc
                     if (item2.choices) {
@@ -161,7 +161,7 @@ class SFEQueryPopupController extends ComponentController {
                         for (let choice of item2.choices) {
                             let newSelect = {
                                 "id": choice.id
-                            }
+                            };
                             if (choice.name && choice.name.length > 0) {
                                 newSelect.name = self.getVariMessage(choice.name);
                             } else {
@@ -181,9 +181,9 @@ class SFEQueryPopupController extends ComponentController {
                 // TI
                 for (let item of self.setupTI.fields) {
                     let newc = {
-                        "id": item.id,
-                        "name": self.getVariMessage(item.displayKey),
-                        "group": self.lang[item.groupingKey],
+                        "id":      item.id,
+                        "name":    self.getVariMessage(item.displayKey),
+                        "group":   self.lang[item.groupingKey],
                         "opGroup": item.qOpGroupName
                     };
                     self.colsrcTI.columns.push(newc);
@@ -191,16 +191,16 @@ class SFEQueryPopupController extends ComponentController {
 
                 for (let item2 of self.setupTI.operations) {
                     let newo = {
-                        "id": item2.id,
-                        "name": item2.displayKey,
-                        "opGroup": item2.qOpGroupName,
+                        "id":         item2.id,
+                        "name":       item2.displayKey,
+                        "opGroup":    item2.qOpGroupName,
                         "valAllowed": item2.valueAllowed,
-                        "valType": item2.valueType
+                        "valType":    item2.valueType
                     };
                     if (self.opsTI.get(item2.qOpGroupName)) {
                         self.opsTI.get(item2.qOpGroupName).push(newo);
                     } else {
-                        self.opsTI.set(item2.qOpGroupName, [newo]);
+                        self.opsTI.set(item2.qOpGroupName, [ newo ]);
                     }
                     // push selection choices into valsrc
                     if (item2.choices) {
@@ -209,7 +209,7 @@ class SFEQueryPopupController extends ComponentController {
                         for (let choice of item2.choices) {
                             let newSelect = {
                                 "id": choice.id
-                            }
+                            };
                             if (choice.name && choice.name.length > 0) {
                                 newSelect.name = self.getVariMessage(choice.name);
                             } else {
@@ -234,7 +234,7 @@ class SFEQueryPopupController extends ComponentController {
         self.dataService.getSFSavedQueries().then(data => {
             $log.info('getUserSavedQueries Received: ', data);
             if (data.message) {
-                self.$state.go('error', { data: data.message });
+                self.$state.go('error', { "data": data.message });
             } else {
                 let haveDefaultWO = false;
                 let haveDefaultTI = false;
@@ -256,11 +256,11 @@ class SFEQueryPopupController extends ComponentController {
                     for (let item of tempQueries) {
                         let queryDetails = JSON.parse(item.conditions);
                         let newq = {
-                            "id": item.id,
-                            "name": item.name,
-                            "isDefault": (item.qDefault === 'T'),
+                            "id":         item.id,
+                            "name":       item.name,
+                            "isDefault":  (item.qDefault === 'T'),
                             "conditions": queryDetails.conditions,
-                            "queryType": "SFE_WO"
+                            "queryType":  "SFE_WO"
                         };
                         self.savedQueriesWO.push(newq);
 
@@ -282,12 +282,12 @@ class SFEQueryPopupController extends ComponentController {
                     for (var item of tempQueries) {
                         let queryDetails = JSON.parse(item.conditions);
                         var newq = {
-                            "id": item.id,
-                            "name": item.name,
-                            "isDefault": (item.qDefault === 'T'),
+                            "id":         item.id,
+                            "name":       item.name,
+                            "isDefault":  (item.qDefault === 'T'),
                             "conditions": queryDetails.conditions,
-                            "queryType": "SFE_TI",
-                            "isMachine": (item.qMachine === 'T')
+                            "queryType":  "SFE_TI",
+                            "isMachine":  (item.qMachine === 'T')
                         };
                         self.savedQueriesTI.push(newq);
 
@@ -327,12 +327,11 @@ class SFEQueryPopupController extends ComponentController {
 
                 if (self.initialSetup) {
                     self.initialSetup = false;
-                    let status = [(haveDefaultWO ? 'T' : 'F'), (haveDefaultTI ? 'T' : 'F'), (haveMachine ? 'T' : 'F')]
+                    let status = [ (haveDefaultWO ? 'T' : 'F'), (haveDefaultTI ? 'T' : 'F'), (haveMachine ? 'T' : 'F') ];
                     self.myScope.$emit("QUERYPOP_READY", status);
                 }
             }
         });
-
     }
 
     onChangeOfSavedQueryDropdown() {
@@ -358,7 +357,7 @@ class SFEQueryPopupController extends ComponentController {
             console.log('some error while validating query builder');
         }
         if (!isValid) {
-            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS
+            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
             angular.element('#qpWarningMess').modal('show');
             return;
         }
@@ -367,7 +366,7 @@ class SFEQueryPopupController extends ComponentController {
             this.markDefault = this.currentQuery.isDefault;
             this.markMachine = this.currentQuery.isMachine;
         }
-         angular.element('#SaveQueryModal').modal('show');
+        angular.element('#SaveQueryModal').modal('show');
     }
 
     openDeleteQueryModal() {
@@ -389,7 +388,7 @@ class SFEQueryPopupController extends ComponentController {
 
         let q = {
             "conditions": crit
-        }
+        };
 
         let qId = 0;
         if (equery) {
@@ -397,18 +396,18 @@ class SFEQueryPopupController extends ComponentController {
         }
 
         var params = {
-            "id": qId,
-            "name": this.newQueryName,
-            "queryType": this.queryType,
-            "qDefault": qdef,
+            "id":         qId,
+            "name":       this.newQueryName,
+            "queryType":  this.queryType,
+            "qDefault":   qdef,
             "conditions": JSON.stringify(q)
-        }
+        };
 
         var self = this;
 
         if (mdef === 'T') {
             params = {
-                "name": this.newQueryName,
+                "name":       this.newQueryName,
                 "conditions": JSON.stringify(q)
             };
             this.dataService.saveSFMachineQuery(params).then(data => {
@@ -421,7 +420,7 @@ class SFEQueryPopupController extends ComponentController {
                 $log.info('Received: ', data);
                 self.querySaveComplete = true;
                 var savedId = data.data.id;
-                $log.info("savedId: " + savedId)
+                $log.info("savedId: " + savedId);
                 self.getUserSavedQueries(this, savedId);
             });
         }
@@ -440,9 +439,9 @@ class SFEQueryPopupController extends ComponentController {
             });
         } else {
             let params = {
-                id: this.currentQuery.id,
-                queryType: this.queryType
-            }
+                "id":        this.currentQuery.id,
+                "queryType": this.queryType
+            };
             this.dataService.deleteUserQuery(params).then(data => {
                 console.log('query deleted successfully');
                 self.newQueryName = "";
@@ -475,8 +474,8 @@ class SFEQueryPopupController extends ComponentController {
 
     getBlankQuery() {
         let query = {
-            "id": -1,
-            "name": "blank",
+            "id":        -1,
+            "name":      "blank",
             "isDefault": false
         };
         query.conditions = [];
@@ -496,7 +495,9 @@ class SFEQueryPopupController extends ComponentController {
     }
 
     getColumnById(cid) {
-        return this.columns.find(function (o) { return o.id == cid });
+        return this.columns.find(function (o) {
+            return o.id == cid;
+        });
     }
 
     onColumnChange(bindValue, id) {
@@ -516,8 +517,10 @@ class SFEQueryPopupController extends ComponentController {
     getOpById(oid) {
         var iter = this.ops.values();
         var arr;
-        while (arr = iter.next().value) {
-            var op = arr.find(function (o) { return o.id === oid; });
+        while ( (arr = iter.next().value) ) {
+            var op = arr.find(function (o) {
+                return o.id === oid;
+            });
             if (op) {
                 return op;
             }
@@ -563,7 +566,6 @@ class SFEQueryPopupController extends ComponentController {
                         break;
                 }
             }
-
         }
     }
 
@@ -572,61 +574,67 @@ class SFEQueryPopupController extends ComponentController {
         $log.info('addCondition:counter: ', this.counter);
         this.bindCounter++;
         let columnField = {
-            id: this.counter++,
-            elementType: "dropdownOper",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "colsrc",
-            dataSource: this.colsrc,
-            dropdownselection: "columns",
-            bindValue: "column" + this.bindCounter,
-            displayLabelID: "COLUMN_ELEMENT",
-            width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
-            ngChangeEventName: "onColumnChange"
+            "id":                this.counter++,
+            "elementType":       "dropdownOper",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "colsrc",
+            "dataSource":        this.colsrc,
+            "dropdownselection": "columns",
+            "bindValue":         "column" + this.bindCounter,
+            "displayLabelID":    "COLUMN_ELEMENT",
+            "width":             'col-xs-12 col-sm-6 col-md-3 col-sm-2',
+            "ngChangeEventName": "onColumnChange"
         };
-        columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+        columnField.ngChangeEvent = (bindValue, id) => {
+            self.onColumnChange(bindValue, id);
+        };
         this.queryView.push(columnField);
 
         let operationField = {
-            id: this.counter++,
-            elementType: "dropdownOper",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            dataSourceName: "opsrc",
-            dataSource: this.opsrc,
-            dropdownselection: "",
-            bindValue: "operation" + this.bindCounter,
-            displayLabelID: "OP_ELEMENT",
-            width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
-            ngChangeEventName: "onOperationChange"
+            "id":                this.counter++,
+            "elementType":       "dropdownOper",
+            "isRequired":        false,
+            "isVisible":         true,
+            "isReadOnly":        false,
+            "dataSourceName":    "opsrc",
+            "dataSource":        this.opsrc,
+            "dropdownselection": "",
+            "bindValue":         "operation" + this.bindCounter,
+            "displayLabelID":    "OP_ELEMENT",
+            "width":             'col-xs-12 col-sm-6 col-md-4 col-sm-2',
+            "ngChangeEventName": "onOperationChange"
         };
-        operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+        operationField.ngChangeEvent = (bindValue, id) => {
+            self.onOperationChange(bindValue, id);
+        };
         this.queryView.push(operationField);
 
         let criteriaField = {
-            id: this.counter++,
-            elementType: "QBinput",
-            isVisible: true,
-            isReadOnly: false,
-            isRequired: false,
-            showLabel: true,
-            drawRedBorder: false,
-            dataSourceName: "valsrc",
-            dataSource: this.valsrc,
-            bindValue: "criteria" + this.bindCounter,
-            displayLabelID: "CRITERIA",
-            width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
-            ngClickEventName: "deleteCondition"
+            "id":               this.counter++,
+            "elementType":      "QBinput",
+            "isVisible":        true,
+            "isReadOnly":       false,
+            "isRequired":       false,
+            "showLabel":        true,
+            "drawRedBorder":    false,
+            "dataSourceName":   "valsrc",
+            "dataSource":       this.valsrc,
+            "bindValue":        "criteria" + this.bindCounter,
+            "displayLabelID":   "CRITERIA",
+            "width":            'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+            "ngClickEventName": "deleteCondition"
         };
-        criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
+        criteriaField.ngClickEvent = (id) => {
+            self.deleteCondition(id);
+        };
         this.queryView.push(criteriaField);
 
         //    this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
         //let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
         //this.assignUILayoutDataSources(this.queryView);
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
         $log.info('addCondition:counter: ', this.counter);
     }
 
@@ -654,42 +662,42 @@ class SFEQueryPopupController extends ComponentController {
 
         let column = {
             // id: this.counter++,
-            elementType: "dropdownOper",
-            displayLabelID: "BLANK",
-            isRequired: false,
-            isVisible: true,
-            isReadOnly: false,
-            datasourceName: "colsrc",
-            dropdownselection: "columns",
-            width: 'col-xs-12 col-sm-6 col-md-3 col-sm-2',
-            // bindValue: "column" + this.bindCounter,
-            ngChangeEventName: "onColumnChange"
-        },
+                "elementType":       "dropdownOper",
+                "displayLabelID":    "BLANK",
+                "isRequired":        false,
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "datasourceName":    "colsrc",
+                "dropdownselection": "columns",
+                "width":             'col-xs-12 col-sm-6 col-md-3 col-sm-2',
+                // bindValue: "column" + this.bindCounter,
+                "ngChangeEventName": "onColumnChange"
+            },
             operation = {
                 // id: this.counter++,
-                elementType: "dropdownOper",
-                displayLabelID: "BLANK",
-                isRequired: false,
-                isVisible: true,
-                isReadOnly: false,
-                dataSourceName: "opsrc",
-                width: 'col-xs-12 col-sm-6 col-md-4 col-sm-2',
+                "elementType":       "dropdownOper",
+                "displayLabelID":    "BLANK",
+                "isRequired":        false,
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "dataSourceName":    "opsrc",
+                "width":             'col-xs-12 col-sm-6 col-md-4 col-sm-2',
                 //dropdownselection: "ops",
                 // bindValue: "operation" + this.bindCounter,
-                ngChangeEventName: "onOperationChange",
+                "ngChangeEventName": "onOperationChange",
             },
             criteria = {
                 // id: this.counter++,
                 //elementType: "QBinput",
-                displayLabelID: "CRITERIA",
-                isVisible: true,
-                isReadOnly: false,
-                showLabel: true,
-                isRequired: false,
-                drawRedBorder: false,
-                width: 'col-xs-12 col-sm-6 col-md-5 col-sm-2',
+                "displayLabelID":   "CRITERIA",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "showLabel":        true,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "width":            'col-xs-12 col-sm-6 col-md-5 col-sm-2',
                 // bindValue: "criteria" + this.bindCounter,
-                ngClickEventName: "deleteCondition"
+                "ngClickEventName": "deleteCondition"
             };
 
         this.queryView = [];
@@ -709,7 +717,9 @@ class SFEQueryPopupController extends ComponentController {
                 columnField.defaultValue = item.columnValue;
                 columnField.dataSource = self.colsrc;
                 columnField.dataSource[columnField.bindValue] = columnField.defaultValue;
-                columnField.ngChangeEvent = (bindValue, id) => { self.onColumnChange(bindValue, id) };
+                columnField.ngChangeEvent = (bindValue, id) => {
+                    self.onColumnChange(bindValue, id);
+                };
 
                 let field = self.getColumnById(item.columnValue);
                 let opGroup = "op" + field.opGroup;
@@ -722,11 +732,12 @@ class SFEQueryPopupController extends ComponentController {
                 operationField.defaultValue = String(item.operationValue);
                 operationField.dataSource = self.opsrc;
                 operationField.dataSource[operationField.bindValue] = operationField.defaultValue;
-                operationField.ngChangeEvent = (bindValue, id) => { self.onOperationChange(bindValue, id) };
+                operationField.ngChangeEvent = (bindValue, id) => {
+                    self.onOperationChange(bindValue, id);
+                };
 
                 let op = self.getOpById(item.operationValue);
                 $log.info("prepareUIFields op: " + op);
-
 
                 let criteriaField = angular.copy(criteria);
                 criteriaField.id = self.counter++;
@@ -778,7 +789,7 @@ class SFEQueryPopupController extends ComponentController {
                         break;
                     case "choicemulti":
                         criteriaField.defaultValue = item.criteriaValue;
-                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue
+                        criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                     default:
                         if (op.valAllowed == "T") {
@@ -789,20 +800,20 @@ class SFEQueryPopupController extends ComponentController {
                         criteriaField.dataSource[criteriaField.bindValue] = criteriaField.defaultValue;
                         break;
                 }
-                criteriaField.ngClickEvent = (id) => { self.deleteCondition(id) };
+                criteriaField.ngClickEvent = (id) => {
+                    self.deleteCondition(id);
+                };
                 if (item.criteriaValue) {
                     $log.info("criteriaField.length: " + item.criteriaValue.length);
                 }
                 self.queryView.push(columnField);
                 self.queryView.push(operationField);
                 self.queryView.push(criteriaField);
-
             });
         }
         //this.assignUILayoutDataSources(this.queryView);
-        this.lookUpUIElementById = super.createAndLoadLookUpMap([this.queryView]);
+        this.lookUpUIElementById = super.createAndLoadLookUpMap([ this.queryView ]);
     }
-
 
     cancelQuery() {
         angular.element("#queryPopupModal").modal("hide");
@@ -831,8 +842,9 @@ class SFEQueryPopupController extends ComponentController {
     clearFilters() {
         $log.info("clear");
         try {
-            while (this.queryView.length)
-                {this.deleteCondition(this.queryView[2].id);}
+            while (this.queryView.length) {
+                this.deleteCondition(this.queryView[2].id);
+            }
         } catch (e) {
             // do nothing. this catch block is added so that the app doesnt break.
         }
@@ -848,7 +860,7 @@ class SFEQueryPopupController extends ComponentController {
             var crit = this.captureConditions();
             let q = {
                 "conditions": crit
-            }
+            };
             //Add other modules with Active status here &&
             params.rStatus = this.isStatusActive;
             params.conditions = JSON.stringify(q);
@@ -861,7 +873,7 @@ class SFEQueryPopupController extends ComponentController {
         var params = { "queryType": this.queryType };
         let q = {
             "conditions": query.conditions
-        }
+        };
         params.conditions = JSON.stringify(q);
         this.loadData(params);
     }
@@ -876,7 +888,7 @@ class SFEQueryPopupController extends ComponentController {
         let conditions = [];
         let delim = "[" + this.dataService.getListDelimiters() + "]";
         $log.info("delim: " + delim);
-        let sreg = new RegExp(delim)
+        let sreg = new RegExp(delim);
         $log.info("sreg: " + sreg);
 
         let self = this;
@@ -898,47 +910,53 @@ class SFEQueryPopupController extends ComponentController {
                     }
                     break;
                 case 2:
-                    key = "criteriaValue";
-                    let op = self.getOpById(tempCondition.operationValue);
-                    if (op.valAllowed == "T") {
-                        switch (op.valType) {
-                            case "listtext":
-                                var result = [];
-                                let str = element.dataSource[element.bindValue];
-                                $log.info("str: " + str);
-                                let temp = str.split(sreg);
-                                temp.forEach(function (s) {
-                                    $log.info("s: " + s);
-                                    if (s.trim()) {
-                                        result.push(s.trim());
+                    {
+                        key = "criteriaValue";
+                        let op = self.getOpById(tempCondition.operationValue);
+                        if (op.valAllowed == "T") {
+                            switch (op.valType) {
+                                case "listtext":
+                                    {
+                                        let result = [];
+                                        let str = element.dataSource[element.bindValue];
+                                        $log.info("str: " + str);
+                                        let temp = str.split(sreg);
+                                        temp.forEach(function (s) {
+                                            $log.info("s: " + s);
+                                            if (s.trim()) {
+                                                result.push(s.trim());
+                                            }
+                                        });
+                                        tempCondition[key] = result;
                                     }
-                                });
-                                tempCondition[key] = result;
-                                break;
-                            case "doubledate":
-                                tempCondition[key] = [self.dateToFrmtDate(element.dataSource[element.bindValue])];
-                                tempCondition[key].push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
-                                break;
-                            case "doublenumber":
-                                tempCondition[key] = [(element.dataSource[element.bindValue])];
-                                tempCondition[key].push(element.dataSource[element.bindValue2]);
-                                break;
-                            case "date":
-                                let tdate = element.dataSource[element.bindValue];
-                                let tstr = self.dateToFrmtDate(tdate);
-                                tempCondition[key] = [tstr];
-                                break;
-                            case "choicemulti":
-                                tempCondition[key] = element.dataSource[element.bindValue];
-                                break;
-                            default:
-                                tempCondition[key] = [(element.dataSource[element.bindValue])];
-                                break;
+                                    break;
+                                case "doubledate":
+                                    tempCondition[key] = [ self.dateToFrmtDate(element.dataSource[element.bindValue]) ];
+                                    tempCondition[key].push(self.dateToFrmtDate(element.dataSource[element.bindValue2]));
+                                    break;
+                                case "doublenumber":
+                                    tempCondition[key] = [ (element.dataSource[element.bindValue]) ];
+                                    tempCondition[key].push(element.dataSource[element.bindValue2]);
+                                    break;
+                                case "date":
+                                    {
+                                        let tdate = element.dataSource[element.bindValue];
+                                        let tstr = self.dateToFrmtDate(tdate);
+                                        tempCondition[key] = [ tstr ];
+                                    }
+                                    break;
+                                case "choicemulti":
+                                    tempCondition[key] = element.dataSource[element.bindValue];
+                                    break;
+                                default:
+                                    tempCondition[key] = [ (element.dataSource[element.bindValue]) ];
+                                    break;
+                            }
                         }
-                    }
 
-                    conditions.push(tempCondition);
-                    tempCondition = {};
+                        conditions.push(tempCondition);
+                        tempCondition = {};
+                    }
                     break;
                 default:
                     break;
@@ -955,7 +973,6 @@ class SFEQueryPopupController extends ComponentController {
         let dateRegExp = new RegExp('^[01]\\d/[0123]\\d/\\d\\d\\d\\d$');
         $log.info("validate dateRegExp: " + dateRegExp);
         try {
-
             let queryConditions = this.captureConditions();
             let columnValue;
             let operationValue;
@@ -963,7 +980,6 @@ class SFEQueryPopupController extends ComponentController {
             $log.info("queryConditions.length: " + queryConditions.length);
             validate:
             for (let i = 0; i < queryConditions.length; i++) {
-
                 columnValue = queryConditions[i].columnValue;
                 $log.info("columnValue: " + columnValue);
                 operationValue = queryConditions[i].operationValue;
@@ -1061,7 +1077,6 @@ class SFEQueryPopupController extends ComponentController {
                     }
                 }
             } //for each condition
-
         } catch (e) {
             $log.info("catch block");
             isValid = false;
@@ -1076,7 +1091,7 @@ class SFEQueryPopupController extends ComponentController {
             // this.assingViewDataSources(this.criticalView, this.quantityView, this.standardView, this.adminDrawerView);
             // let combinedArrayOfAllSection = [this.criticalView, this.quantityView, this.standardView, this.adminDrawerView];
             // this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
-            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS
+            this.warningMessage = this.vari[0].ENTER_REQUIRED_FIELDS;
             angular.element('#qpWarningMess').modal('show');
         }
         return isValid;
@@ -1101,7 +1116,7 @@ class SFEQueryPopupController extends ComponentController {
                     this.currentQuery = this.machineQuery;
                 } else if (this.defaultQueryTI) {
                     this.currentQuery = this.defaultQueryTI;
-                } 
+                }
                 this.currentQueryId = this.currentQuery.id;
                 this.selectQueryId = this.currentQuery.id;
                 this.runQuery(this.currentQuery);
@@ -1109,7 +1124,6 @@ class SFEQueryPopupController extends ComponentController {
             }
         }
     }
-
 }
 
 export function defaultSFEQueryPopup(pageScope, doRun) {

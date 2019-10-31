@@ -1,4 +1,4 @@
-// LINT_TAG F30E90E7BD9ED1CAB0B02C4E46B5774E672C3DA7EFAA06D9B468890D856F08D0
+// LINT_TAG 43B59DD6B8B0838E1B5A4653FCD7CE74D2B98747F103F5C4CF7075419B938A27
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -61,7 +61,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
 
     handleQuery (params) {
         if (!params) {
-            params = {};
+            return;
         }
         // 868 is the inspection status, 862 is inspection origin, the checkboxes cover both
         if (params.conditions && (params.conditions.includes(':868,') || params.conditions.includes(':862,'))) {
