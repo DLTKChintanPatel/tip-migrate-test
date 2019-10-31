@@ -1,4 +1,4 @@
-// LINT_TAG F8240038D88FEA17EF4EAB6F3970321A8AD948A1B86F41855AE53999014FF421
+// LINT_TAG 28A76BC4E42876FB082717F6F5440FCED1F8E214DC3129773A8F0526E9EEA7B3
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -17,7 +17,6 @@ class agentLogController extends configurationInterface {
         this.userData = this.dataService.getUser().getUserData();
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
-        this.gridAgentLogConfig = this.getGridConfigs(this);
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.unsupportedAgents = [ "NC", "SpecificCriteria", "SNConfig", "ReceiverStock", "GtCalibration", "Gage" ];
@@ -26,41 +25,74 @@ class agentLogController extends configurationInterface {
             // this.domain.originalGridDataFromInterface = $stateParams.listData;
             //console.log(JSON.stringify(this.stateList));
         }
-        this.getAgentLog();
+        this.customStore = new DevExpress.data.CustomStore({
+            "key":  "agentLogDetailId",
+            "load": (loadOptions) => {
+                let params = {};
+                if (loadOptions.skip) {
+                    params.skipRows = loadOptions.skip;
+                }
+                if (loadOptions.take) {
+                    params.takeRows = loadOptions.take;
+                }
+                if (this.objectIsEmpty(this.queryData)) {
+                    return Promise.resolve({
+                        "data":       [],
+                        "totalCount": 0
+                    });
+                }
+                if (loadOptions.requireTotalCount) { // force load
+                    params.requireTotalCount = true;
+                    params = {
+                        ...params,
+                        "businessUnit": this.userData.businessUnit,
+                        "serviceType":  this.queryData.mrpType,
+                        "processType":  this.queryData.interfaceType,
+                        "agentType":    this.queryData.agentType
+                    };
+                    return this.agentLogService.getAgentLog(params)
+                        .then( (data) => {
+                            if (data.message) {
+                                this.showWarningMessage(data.message);
+                                return Promise.resolve({
+                                    "data":       [],
+                                    "totalCount": 0
+                                });
+                            }
+                            return {
+                                "data":       data.agentLogList,
+                                "totalCount": data.totalCount
+                            };
+                        })
+                        .catch(err => {
+                            console.log(err);
+                            return Promise.resolve({
+                                "data":       [],
+                                "totalCount": 0
+                            });
+                        });
+                } else {
+                    $(this.gridAgentLogContainer).dxDataGrid('instance').refresh();
+                }
+            }
+        });
+        this.gridAgentLogConfig = this.getGridConfigs(this);
         $scope.$on('RUN_ONCE_CONFIGURATION_INTERFACE', () => {
             this.triggerRunOnce();
         });
     }
     refreshLogs() {
-        var lastLogId = lodash.max(this.agentLogList.map(function(o) {
-            return o.agentLogDetailId;
-        }));
-
-        let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "serviceType":   this.queryData.mrpType,
-            "processType":   this.queryData.interfaceType,
-            "agentType":     this.queryData.agentType,
-            "agentStatusPk": this.queryData.agentStatusPk,
-            "lastLogId":     lastLogId
-        };
-
-        this.dataService.getAgentLogUpdates(params)
-            .then(result => result.data)
-            .then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else {
-                    this.agentLogList = data.agentLogList.concat(this.agentLogList);
-                    lodash.merge(this.queryData, data.agentInfoList[0]);
-                    this.domain.currentSelectedAgent.agentStatus = this.queryData.agentStatus;
-                }
-            });
+        $("#" + this.gridAgentLogContainer).dxDataGrid('instance').refresh();
     }
 
     getGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.bindingOptions = {};
         gridConfig.columns = self.agentLogService.getAgentLogGridColumns(this.vari[0]);
+        gridConfig.dataSource = this.customStore;
+        gridConfig.remoteOperations = {
+            "paging": true
+        };
         gridConfig.scrolling = {
             "mode": 'none'
         };
@@ -79,45 +111,12 @@ class agentLogController extends configurationInterface {
             $log.info('onContentReady');
             superOnContentReady(e);
         };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            //probably show the log in a memo!
-        };
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridAgentLogContainer, self.gridAgentLogGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridAgentLogContainer, self.gridAgentLogGenericName, self.gridConfigList, self.vari[0]);
-        };
         return gridConfig;
     }
 
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.gridAgentLogContainer);
         dataGrid.selectRows(this.domain.currentSelectedRecord, false);
-    }
-
-    getAgentLog() {
-        if (this.objectIsEmpty(this.queryData)) {
-            return;
-        }
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "serviceType":  this.queryData.mrpType,
-            "processType":  this.queryData.interfaceType,
-            "agentType":    this.queryData.agentType
-        };
-        this.agentLogService.getAgentLog(params).then(data => {
-            if (data.agentLogList) {
-                this.agentLogList = data.agentLogList;
-            } else {
-                this.agentLogList = [];
-            }
-            this.mapSource = new DevExpress.data.DataSource({
-                "store":    this.agentLogList,
-                "paginate": false
-            });
-            this.domain.currentRecordIndex = null;
-            this.domain.currentSelectedRecord = null;
-        });
     }
 
     dateTimeConvertion(dateObj) {
