@@ -1,4 +1,4 @@
-// LINT_TAG 7FF6C4E87E26C0D75751BD208A4386BC7551222D5178CD9CF32CFA5426159E1D
+// LINT_TAG 833A3F1B6786423BC705FDEDA24C56ACED9B4916537A2B81111644747F9B6668
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -293,8 +293,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.levelList = data.inspectionLevelList;
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
-                this.generateElementAr;
-                rayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
+                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
                 // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 if (this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
