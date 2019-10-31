@@ -1,4 +1,4 @@
-// LINT_TAG F9C6D911EDDCF6D9D4184D817BEA38F370DEC40F1E4AE1C78C323EBB19F5DC26
+// LINT_TAG 872F79C704A67AD6988EED168A22E68110914DAF987C50F43AFA97F87C49DB98
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -97,6 +97,22 @@ class SpecificInstructionController extends ComponentController {
     }
 
     // Navigation
+    prevEnabled() {
+        let result = false;
+        if ( this.domain.currentSpecificInstructionGridResults && this.domain.currentRecordIndex > 0 && !this.domain.isDataModified) {
+            result = true;
+        }
+        return result;
+    }
+
+    nextEnabled() {
+        let result = false;
+        if ( this.domain.currentSpecificInstructionGridResults && this.domain.currentRecordIndex < this.domain.currentSpecificInstructionGridResults.length - 1 && this.domain.currentRecordIndex >= 0 && !this.domain.isDataModified) {
+            result = true;
+        }
+        return result;
+    }
+
     prevRecord() {
         if (this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 1 && this.domain.currentRecordIndex > 0) {
             this.domain.currentRecordIndex--;
@@ -230,35 +246,8 @@ class SpecificInstructionController extends ComponentController {
     addSpecificInstructionToPlan() {
         this.showWarningMessage("ADD_SPECIFIC_INSTRUCTION_TO_PLAN_WARNING", this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                let params =  {
-                    "snSpecificInstruction": {
-                        ...this.domain.currentSelectedSpecificInstructionRecord,
-                        "planNumber":         this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
-                        "planRevision":       this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
-                        "planApprovalStatus": this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus
-                    },
-                    "isSpecificInstructionDetailUpdated": true,
-                    "businessUnit":                       this.userData.businessUnit,
-                    "isFromManufacturingPlan":            true
-                };
-
-                this.specificInstructionService.saveOrUpdateSpecificInstructionData(params).then(data => {
-                    if (data.message ) {
-                        let warningMessage = data.message;
-                        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
-                            .then(response => {
-                                //@TODO Set Focus on code
-                            });
-                    } else {
-                        let currentSpecificInstruction = this.domain.currentSelectedSpecificInstructionRecord;
-                        let index = this.domain.specificInstructionGridData.indexOf(currentSpecificInstruction);
-                        if (index != -1) {
-                            this.domain.specificInstructionGridData[index] = data.snSpecificInstruction;
-                            this.domain.currentSelectedSpecificInstructionRecord = this.domain.specificInstructionGridData[index];
-                            this.specificInstructionScope.$broadcast('SPECIFIC_INSTRUCTION_RECORD_UPDATED');
-                        }
-                    }
-                });
+                this.domain.isSpecficInstructionAddToPlan = true;
+                this.specificInstructionScope.$broadcast('CREATE_SPECIFIC_INSTRUCTION');
             }
         });
     }
@@ -269,6 +258,12 @@ class SpecificInstructionController extends ComponentController {
         || (this.objectIsEmpty(this.mdManufacturingPlanDomain))
         || (this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord))
         || (this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"));
+
+        if (!this.objectIsEmpty(this.domain.currentSelectedSpecificInstructionRecord)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber == this.domain.currentSelectedSpecificInstructionRecord.planNumber) {
+            isDisable = true;
+        }
 
         return isDisable;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 3F39B4C8EFB1B3BB861A3504CF4CA92B6A1AB402F65251BFF767C2E60612B0C
+// LINT_TAG 7FF6C4E87E26C0D75751BD208A4386BC7551222D5178CD9CF32CFA5426159E1D
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -293,7 +293,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.levelList = data.inspectionLevelList;
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel", "skillDesc" );
-                this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
+                this.generateElementAr;
+                rayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation", "defectLocDesc" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
                 // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 if (this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
@@ -431,7 +432,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
-                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial(code) && !item.planCode) );
+                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                 break;
         }
