@@ -1,4 +1,4 @@
-// LINT_TAG DDC01D7DE32E195F926B6BC206D2E4F018DC347C8B2234B51CEF72E02F14D509
+// LINT_TAG C72ABDFF6811BA769F502B095866E3E20A2C2F1E0ABD4E5C6C07F90E39FAAD47
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4119,7 +4119,7 @@ public class InterfaceToTipQaDAO {
             businessUnits.add(businessUnit);
             businessUnits.add(gBusinessUnit.getParentBu());
 
-            Boolean isCombined = !"I".equals(stgReceiver.getInspOrigin()) && !Objects.isNull(riRecord) &&
+            Boolean isCombined = !"I".equals(stgReceiver.getInspOrigin()) && !newRecord &&
                     "T".equals(stgReceiver.getInspRequired()) && canReceiverCombine(stgReceiver, riRecord);
 
             if ("ORACLE".equals(agentInfo.getMrpType())) {
@@ -4191,26 +4191,26 @@ public class InterfaceToTipQaDAO {
                 riRecord.setPartNumber(stgReceiver.getPartNumber());
             }
             if (Objects.isNull(stgReceiver.getFactoryCode()) && itemMasterListSize > 0) {
-                riRecord.setPartNumber(itemMasterList.get(0).getFactoryCode());
+                riRecord.setFactoryCode(itemMasterList.get(0).getFactoryCode());
             } else {
-                riRecord.setPartNumber(stgReceiver.getFactoryCode());
+                riRecord.setFactoryCode(stgReceiver.getFactoryCode());
             }
             if (Objects.isNull(stgReceiver.getCommRefNum()) && itemMasterListSize > 0  ) {
-                riRecord.setPartNumber(itemMasterList.get(0).getCommRefNum());
+                riRecord.setCommRefNum(itemMasterList.get(0).getCommRefNum());
             } else {
-                riRecord.setPartNumber(stgReceiver.getCommRefNum());
+                riRecord.setCommRefNum(stgReceiver.getCommRefNum());
             }
 
             if (Objects.isNull(stgReceiver.getPartBuyer()) && itemMasterListSize > 0) {
-                riRecord.setPartNumber(itemMasterList.get(0).getPartBuyer());
+                riRecord.setPartBuyer(itemMasterList.get(0).getPartBuyer());
             } else {
-                riRecord.setPartNumber(stgReceiver.getPartBuyer());
+                riRecord.setPartBuyer(stgReceiver.getPartBuyer());
             }
 
             if (Objects.isNull(stgReceiver.getUnitOfMeasure()) && itemMasterListSize > 0) {
-                riRecord.setPartNumber(itemMasterList.get(0).getUnitOfMeasure());
+                riRecord.setUnitOfMeasure(itemMasterList.get(0).getUnitOfMeasure());
             } else {
-                riRecord.setPartNumber(stgReceiver.getUnitOfMeasure());
+                riRecord.setUnitOfMeasure(stgReceiver.getUnitOfMeasure());
             }
             if(itemMasterListSize > 0) {
                 riRecord.setDrawingNumber(itemMasterList.get(0).getDrawingNumber());
@@ -4319,6 +4319,10 @@ public class InterfaceToTipQaDAO {
     }
 
     private Boolean canReceiverCombine(StgReceiver stgReceiver, RiRecord riRecord) {
+        if(riRecord.getReceiverNum() == null ||  !riRecord.getReceiverNum().contains(stgReceiver.getReceiptNum())) {
+            return  false;
+        }
+
         if(!Objects.equals(stgReceiver.getPoNumber(), riRecord.getPoNumber())) {
             return  false;
         }
