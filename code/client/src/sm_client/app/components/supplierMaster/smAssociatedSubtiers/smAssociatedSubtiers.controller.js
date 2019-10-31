@@ -10,6 +10,7 @@ import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFind
 class SmAssociatedSubtiersController extends SupplierMasterController {
     constructor(smAssociatedSubtiersService, dataService, $state, suppliermasterdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('smAssociatedSubtiers', dataService, suppliermasterdomain, $state, $stateParams, $q, $scope, $location, $timeout);
+        this.name = "smAssociatedSubtiers";
         this.state = $state;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
