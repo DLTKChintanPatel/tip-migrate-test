@@ -1,4 +1,4 @@
-// LINT_TAG 6A3A0BC114651CD90FA2E5B17A442D59E19ECD0B1D01D7B370E8441966E9B445
+// LINT_TAG 11351026FB37C2C984318BEB26659C9DB3B548ABF93E879333F3615CDC0D00F8
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -81,12 +81,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.width = '100%';
         // editorConfig.readOnly = 'vm.screenIsViewOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.updateSpecificInstructionText();
                 }
@@ -99,6 +101,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '350px');
+        }
     }
 
     reactivateSpecificInstruction () {
