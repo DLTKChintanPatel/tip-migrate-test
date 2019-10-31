@@ -1,4 +1,4 @@
-// LINT_TAG DDC01D7DE32E195F926B6BC206D2E4F018DC347C8B2234B51CEF72E02F14D509
+// LINT_TAG 551A160113FFFE9B5B9D41199E3969C6D25A8762AC75D8296F8070FC67F99D7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -405,6 +405,9 @@ public class InterfaceToTipQaDAO {
 
     @Autowired
     private GLotTransactionsDAO gLotTransactionsDAO;
+    
+    @Autowired
+    private GRouteCodeDAO routeCodeDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -718,13 +721,13 @@ public class InterfaceToTipQaDAO {
                         snBomUpper.setUlsn(zNextIdSnUpperLevel.getNextId());
                         snBomUpper.setUlRev(previousUlRev);
                         snBomUpper.setAttachmentGrp(0);
-                        snBomUpper.setBomRevision(0L);
+                        snBomUpper.setBomRevision(1L);
 
                     } else {
                         previousUlRev = snBomUpper.getUlRev();
                         snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
                         Long rev = snBomUpper.getBomRevision() != null ? snBomUpper.getBomRevision() : 0L;
-                        snBomUpper.setBomRevision(rev);
+                        snBomUpper.setBomRevision(rev + 1);
                     }
 
                     snBomUpper.setDateModified(stgBomUpper.getHostLastModifiedDate());
@@ -3513,6 +3516,8 @@ public class InterfaceToTipQaDAO {
         Boolean processRC = true;
         Boolean processRO = true;
         Boolean deleteRO = false;
+        Boolean isRouteRevisionChanged = false;
+         
         String[] propertiesToSkip;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
@@ -3523,7 +3528,10 @@ public class InterfaceToTipQaDAO {
                 processRC = true;
                 processRO = true;
                 deleteRO = false;
-
+                isRouteRevisionChanged = false;
+                long newRouteRevision = 0;
+                long prevRouteRevision = 0;
+                
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getRouteCodeId(), logs);
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit );
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit);
@@ -3567,8 +3575,12 @@ public class InterfaceToTipQaDAO {
                                 gRouting.setRouteNumber(1L);
                             }
                             else{
-
+                                
+                                prevRouteRevision =  gRouting.getRouteRev();                               
                                 gRouting.setRouteRev(gRouting.getRouteRev() + 1L);
+                                newRouteRevision = gRouting.getRouteRev();
+                                isRouteRevisionChanged = true;
+                               
                             }
                             String[] defaultProperties = {"routeRev", "workOrder", "routeNumber"};
                             propertiesToSkip = Stream.concat(Arrays.stream(propertiesToSkip), Arrays.stream(defaultProperties))
@@ -3631,7 +3643,7 @@ public class InterfaceToTipQaDAO {
                                 op.setFromHost("T");
                                 
                             } else {
-                                op.setRouteRev(op.getRouteRev() + 1);
+                                op.setRouteRev(gRouting.getRouteRev());
                             }
                             op.setDeptCode(stgRouting.getDeptCode());
                             op.setStepOrderDesc(stgRouting.getStepOrderDesc());
@@ -3653,8 +3665,12 @@ public class InterfaceToTipQaDAO {
                         gRouting.setRStatus("I");
                         gRouteCodeDAO.saveOrUpdateRouteCode(gRouting, false);
 
+                        prevRouteRevision =  gRouting.getRouteRev();
+                                                              
                         // insert new RC record with max rev + 1
                         gRouting.setRouteRev(gRouting.getRouteRev()+ 1);
+                        newRouteRevision = gRouting.getRouteRev();
+                        isRouteRevisionChanged = true;
                         gRouting.setRStatus("A");
                         Boolean saveResult = true;
                         try {
@@ -3669,6 +3685,30 @@ public class InterfaceToTipQaDAO {
                         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgRouting);
                         stgRoutingDAO.saveRouting(stgRouting, false, logId, agentInfo, logs);
 
+                    }
+                    
+                    if(isRouteRevisionChanged && deleteRO){
+                        
+                        List<String> businessUnitList = new ArrayList<>();
+                        businessUnitList.add(gRouting.getBusinessUnit());
+
+                        
+                         for (GRouteOperationSteps op: gRouteOperationStepsList) {
+                            op.setOperationCode("  ");
+                            stgRoutingDAO.saveOrUpdateObject(op);
+                         }
+                         
+                        List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(gRouting.getRouteCode(), prevRouteRevision, gRouting.getRoutingSequenceId(), businessUnitList, 
+                            gRouting.getRouteNumber(), gRouting.getPlanNumber(), gRouting.getPlanRevision());
+                         
+                         for(GRouteOperationSteps opstep : operationSteps){
+                            if(opstep.getOperationCode() != null && !opstep.getOperationCode().trim().isEmpty()){
+                                
+                               opstep.setRouteRev(newRouteRevision);
+                               stgRoutingDAO.saveOrUpdateObject(opstep);
+                            
+                            }                            
+                         }
                     }
                 }
             }
@@ -4119,7 +4159,7 @@ public class InterfaceToTipQaDAO {
             businessUnits.add(businessUnit);
             businessUnits.add(gBusinessUnit.getParentBu());
 
-            Boolean isCombined = !"I".equals(stgReceiver.getInspOrigin()) && !Objects.isNull(riRecord) &&
+            Boolean isCombined = !"I".equals(stgReceiver.getInspOrigin()) && !newRecord &&
                     "T".equals(stgReceiver.getInspRequired()) && canReceiverCombine(stgReceiver, riRecord);
 
             if ("ORACLE".equals(agentInfo.getMrpType())) {
@@ -4191,26 +4231,26 @@ public class InterfaceToTipQaDAO {
                 riRecord.setPartNumber(stgReceiver.getPartNumber());
             }
             if (Objects.isNull(stgReceiver.getFactoryCode()) && itemMasterListSize > 0) {
-                riRecord.setPartNumber(itemMasterList.get(0).getFactoryCode());
+                riRecord.setFactoryCode(itemMasterList.get(0).getFactoryCode());
             } else {
-                riRecord.setPartNumber(stgReceiver.getFactoryCode());
+                riRecord.setFactoryCode(stgReceiver.getFactoryCode());
             }
             if (Objects.isNull(stgReceiver.getCommRefNum()) && itemMasterListSize > 0  ) {
-                riRecord.setPartNumber(itemMasterList.get(0).getCommRefNum());
+                riRecord.setCommRefNum(itemMasterList.get(0).getCommRefNum());
             } else {
-                riRecord.setPartNumber(stgReceiver.getCommRefNum());
+                riRecord.setCommRefNum(stgReceiver.getCommRefNum());
             }
 
             if (Objects.isNull(stgReceiver.getPartBuyer()) && itemMasterListSize > 0) {
-                riRecord.setPartNumber(itemMasterList.get(0).getPartBuyer());
+                riRecord.setPartBuyer(itemMasterList.get(0).getPartBuyer());
             } else {
-                riRecord.setPartNumber(stgReceiver.getPartBuyer());
+                riRecord.setPartBuyer(stgReceiver.getPartBuyer());
             }
 
             if (Objects.isNull(stgReceiver.getUnitOfMeasure()) && itemMasterListSize > 0) {
-                riRecord.setPartNumber(itemMasterList.get(0).getUnitOfMeasure());
+                riRecord.setUnitOfMeasure(itemMasterList.get(0).getUnitOfMeasure());
             } else {
-                riRecord.setPartNumber(stgReceiver.getUnitOfMeasure());
+                riRecord.setUnitOfMeasure(stgReceiver.getUnitOfMeasure());
             }
             if(itemMasterListSize > 0) {
                 riRecord.setDrawingNumber(itemMasterList.get(0).getDrawingNumber());
@@ -4319,6 +4359,10 @@ public class InterfaceToTipQaDAO {
     }
 
     private Boolean canReceiverCombine(StgReceiver stgReceiver, RiRecord riRecord) {
+        if(riRecord.getReceiverNum() == null ||  !riRecord.getReceiverNum().contains(stgReceiver.getReceiptNum())) {
+            return  false;
+        }
+
         if(!Objects.equals(stgReceiver.getPoNumber(), riRecord.getPoNumber())) {
             return  false;
         }

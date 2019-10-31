@@ -1,4 +1,4 @@
-// LINT_TAG 226A2A2D0AC6F9A4B11F0F2B1C59366BB1784B0D95D40CD39391ED36AD0ACDB9
+// LINT_TAG AA7C09487C4DB48FD899E14409384E243D6C3D9576710374BA629F231421612B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,11 @@ public class AgentLogDAO {
     private DateUtils dateUtils;
     
     public List<AgentLogDTO> getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
+        return getAgentLog(businessUnit, serviceType, processType, agentType, null, null);
+    }
+    
+    public List<AgentLogDTO> getAgentLog(String businessUnit, String serviceType, String processType, String agentType,
+            Long skipRows, Long takeRows) throws SQLException, IOException {
         List<AgentLogDTO> response = new ArrayList();
         
         StringBuilder sql = new StringBuilder(1024);
@@ -57,14 +62,25 @@ public class AgentLogDAO {
 		sql.append("  and PROCESS_TYPE = :processType ");
 		sql.append("  and AGENT_TYPE = :agentType ");
 		sql.append(" order by D.AGENT_LOG_DETAIL_ID DESC, H.LOG_ID DESC, D.LOG_DATE DESC ");
-		
+        if(skipRows == null) {
+            skipRows = 0L;
+        }
+        sql.append(" OFFSET :skipRows ROWS ");
+	if(takeRows != null) {
+            sql.append(" FETCH NEXT :takeRows ROWS ONLY ");
+        } else {
+            sql.append(" FETCH NEXT 100000 ROWS ONLY ");
+        }
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
         query.setParameter("processType", processType);
         query.setParameter("agentType", agentType);
-        query.setMaxResults(100000);
+        query.setParameter("skipRows", skipRows);
+        if(takeRows != null) {
+            query.setParameter("takeRows", takeRows);
+        }
 
         List<Object[]> agentLogs = query.list();
         for (Object[] queryResult : agentLogs) {
@@ -72,6 +88,30 @@ public class AgentLogDAO {
             response.add(dto);
         }    
 
+        return response;
+    }
+    
+    public Long getAgentLogCount(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
+        Long response;
+        
+        StringBuilder sql = new StringBuilder(1024);
+		sql.append("select COUNT(1) ");
+		sql.append("from G_AGENT_LOG_HEADER H, G_AGENT_LOG_DETAIL D ");
+		sql.append("where H.LOG_ID = D.LOG_ID");
+		sql.append("  and BUSINESS_UNIT = :businessUnit ");
+		sql.append("  and SERVICE_TYPE = :serviceType ");
+		sql.append("  and PROCESS_TYPE = :processType ");
+		sql.append("  and AGENT_TYPE = :agentType ");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("businessUnit", businessUnit);
+        query.setParameter("serviceType", serviceType);
+        query.setParameter("processType", processType);
+        query.setParameter("agentType", agentType);
+        response = Long.valueOf(String.valueOf(query.uniqueResult()));
+        if(response == null) {
+            response = 0L;
+        }
         return response;
     }
     

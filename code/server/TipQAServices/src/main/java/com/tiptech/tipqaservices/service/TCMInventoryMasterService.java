@@ -1,4 +1,4 @@
-// LINT_TAG C5568468D47F3EE1F7D608D0FCBD735BD8826CA54E5021CD0557BC235F1B3DB
+// LINT_TAG 5BA46122BF389AAFC54ABA4B7954F7F23D13D278BE42816E66183AB03766AEDC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -580,8 +580,8 @@ public class TCMInventoryMasterService {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         for(ImMaterialAllocation materialAllocation : materialAllocations) {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
-            GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(materialAllocation.getWorkOrder(), businessUnitList);
-            SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(materialAllocation.getWorkOrder(), workOrder.getPartNumber(), businessUnitList);
+            TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
+            SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
             if(allocationStatus.getTransactionType().equals("N") && transactionQuantity > snLowerLevel.getIssuedQuantity()) {
                 throw new Exception("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
             }
