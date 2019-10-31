@@ -1,4 +1,4 @@
-// LINT_TAG 9B5CB739052EE813A222732D0C0B59CAE6338106D803D3EE4BF16B0E6AA838FB
+// LINT_TAG 4871C1BBA3F9784ADD794EB27B7A20376C7C2B3E18575894F10BCF3D62F4CC7D
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -337,6 +338,9 @@ public class InspectionService {
     
     @Autowired
     private SpcService spcService;
+    
+    @Autowired
+    private SpcDAO spcDAO;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -4107,8 +4111,18 @@ public class InspectionService {
             }
            
             //add SPC criteria 
-            if(!isNull(ipCriteria.getSpcCritSn()) && ipCriteria.getSpcCritSn() == -1){
-                SpcCriteria spcCriteria = new SpcCriteria();
+            if(!isNull(ipCriteria.getSpcCritSn()) && "V".equals(ipCriteria.getMeasurementType()) && "T".equals(ipCriteria.getMeasurementReq())){
+                SpcCriteria spcCriteria;
+                boolean isNew = ipCriteria.getSpcCritSn() == -1;
+                if(isNew) {
+                    spcCriteria = new SpcCriteria();
+                } else {
+                    spcCriteria = spcDAO.getCriteria(requestData.getBusinessUnit(), ipCriteria.getSpcCritSn());
+                    if(isNull(spcCriteria)) {
+                        spcCriteria = new SpcCriteria();
+                        isNew = true;
+                    }
+                }
                 String[] excluded = {"spcCriteriaPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(ipCriteria, spcCriteria, excluded);
                 if(ipCriteria.getCritRev() != null){
@@ -4116,7 +4130,9 @@ public class InspectionService {
                 } else {
                     spcCriteria.setCritRev(1); 
                 }
-                ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria));
+                ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria, isNew));
+            } else if(!isNull(ipCriteria.getSpcCritSn()) && ipCriteria.getSpcCritSn() == -1){
+                ipCriteria.setSpcCritSn(null);
             }
 
             if("F".equals(ipSetup.getReqCritApproval())){
@@ -4407,8 +4423,18 @@ public class InspectionService {
             }
                         
             //create spc Criteria
-            if (ipCommonCriteria.getSpcCritSn() != null && ipCommonCriteria.getSpcCritSn() == -1) {
+            if (!isNull(ipCommonCriteria.getSpcCritSn()) && "V".equals(ipCommonCriteria.getMeasurementType()) && "T".equals(ipCommonCriteria.getMeasurementReq())) {
                 SpcCommCrit spcCriteria = new SpcCommCrit();
+                boolean isNew = ipCommonCriteria.getSpcCritSn() == -1;
+                if(isNew) {
+                    spcCriteria = new SpcCommCrit();
+                } else {
+                    spcCriteria = spcDAO.getComCriteria(requestData.getBusinessUnit(), ipCommonCriteria.getSpcCritSn());
+                    if(isNull(spcCriteria)) {
+                        spcCriteria = new SpcCommCrit();
+                        isNew = true;
+                    }
+                }
                 String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
                 copyProperties(ipCommonCriteria, spcCriteria, excluded);
                 if(ipCommonCriteria.getCritRev() != null){
@@ -4416,7 +4442,9 @@ public class InspectionService {
                 } else {
                     spcCriteria.setCritRev(1); 
                 }
-                ipCommonCriteria.setSpcCritSn(spcService.createIpSpcComCriteria(spcCriteria));
+                ipCommonCriteria.setSpcCritSn(spcService.createIpSpcComCriteria(spcCriteria, isNew));
+            } else if(!isNull(ipCommonCriteria.getSpcCritSn()) && ipCommonCriteria.getSpcCritSn() == -1){
+                ipCommonCriteria.setSpcCritSn(null);
             }
             
             ipCommonCriteria.setCritDate(now);

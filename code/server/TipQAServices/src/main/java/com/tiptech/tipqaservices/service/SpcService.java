@@ -1,4 +1,4 @@
-// LINT_TAG D604440DDF4EAB3BC9E940273421EAFACAB82CC36800283AA34A76D24ED9BFBB
+// LINT_TAG 604ADA8113219CCB91C1FD7C0F25ADA90D2B1276894F8D1B9D970D5743CD8D06
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -965,7 +965,7 @@ public class SpcService {
         return sqrtNewtonRaphson(c, BigDecimal.ONE, BigDecimal.ONE.divide(SQRT_PRE, mathContext));
     }
 
-    public Long createIpSpcCriteria(SpcCriteria criterion) {
+    public Long createIpSpcCriteria(SpcCriteria criterion, boolean isNew) {
         criterion.setModLinkFrom("IP");
         criterion.setWhoModified(userInfo.getLoginId());
         if (isNullorEmpty(criterion.getPartNumber())) {
@@ -1002,11 +1002,11 @@ public class SpcService {
             criterion.setChartLimitStyle("N");
         }
         criterion.setCritDate(utilDAO.getDBCurrentDate());
-        long response = spcDAO.updateSaveCriteria(criterion, true);
+        long response = spcDAO.updateSaveCriteria(criterion, isNew);
         return response;
     }
 
-    public Long createIpSpcComCriteria(SpcCommCrit criterion) {
+    public Long createIpSpcComCriteria(SpcCommCrit criterion, boolean isNew) {
         criterion.setModLinkFrom("IP");
         criterion.setWhoModified(userInfo.getLoginId());
         if (isNullorEmpty(criterion.getMeasurementReq())) {
@@ -1037,7 +1037,7 @@ public class SpcService {
             criterion.setChartLimitStyle("N");
         }
         criterion.setCritDate(utilDAO.getDBCurrentDate());
-        long response = spcDAO.updateSaveComCriteria(criterion, true);
+        long response = spcDAO.updateSaveComCriteria(criterion, isNew);
         return response;
     }
     
@@ -1117,7 +1117,7 @@ public class SpcService {
         return response;
     }
 
-    public Long createRiSpcCriteria(SpcCriteria criterion) {
+    public Long createRiSpcCriteria(SpcCriteria criterion, boolean isNew) {
         criterion.setModLinkFrom("RI");
         criterion.setWhoModified(userInfo.getLoginId());
         if (isNullorEmpty(criterion.getPartNumber())) {
@@ -1154,11 +1154,11 @@ public class SpcService {
             criterion.setChartLimitStyle("N");
         }
         criterion.setCritDate(utilDAO.getDBCurrentDate());
-        long response = spcDAO.updateSaveCriteria(criterion, true);
+        long response = spcDAO.updateSaveCriteria(criterion, isNew);
         return response;
     }
 
-    public Long createRiSpcComCriteria(SpcCommCrit criterion) {
+    public Long createRiSpcComCriteria(SpcCommCrit criterion, boolean isNew) {
         criterion.setModLinkFrom("RI");
         criterion.setWhoModified(userInfo.getLoginId());
         if (isNullorEmpty(criterion.getMeasurementReq())) {
@@ -1189,7 +1189,7 @@ public class SpcService {
             criterion.setChartLimitStyle("N");
         }
         criterion.setCritDate(utilDAO.getDBCurrentDate());
-        long response = spcDAO.updateSaveComCriteria(criterion, true);
+        long response = spcDAO.updateSaveComCriteria(criterion, isNew);
         return response;
     }
 
