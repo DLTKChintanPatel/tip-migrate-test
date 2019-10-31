@@ -43,6 +43,15 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
             self.loadCommonCritList();
          });
 
+         $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self.relationDataEdited ) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
+        } );
     }
 
     refreshMapSource() {
@@ -200,6 +209,13 @@ class AmProcessToCommonCritController extends ProcessToCommonRelation {
                         e.row.data.critCode = args.value;
                         self.relationDataEdited = true;
                     }
+                };
+            }
+            if (e.dataField == 'critCodeOrder') {
+                e.editorOptions.maxLength = 10;
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.critCodeOrder = args.value;
+                    self.relationDataEdited = true;
                 };
             }
         };

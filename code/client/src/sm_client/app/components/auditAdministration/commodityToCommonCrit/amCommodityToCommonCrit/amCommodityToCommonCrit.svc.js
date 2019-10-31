@@ -25,9 +25,9 @@ class AmCommodityToCommonCritService
                 alignment: 'center',
                 dataField: 'critCodeOrder',
                 caption: lang.DISPLAY_ORDER,
-                sortOrder: 'asc',
-                visible: false,
-                allowEditing: true
+                // sortOrder: 'asc',
+                // visible: false,
+                // allowEditing: true
             }, 
             {
                 alignment: 'center',
