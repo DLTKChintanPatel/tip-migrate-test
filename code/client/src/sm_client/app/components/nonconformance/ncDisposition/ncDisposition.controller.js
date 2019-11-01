@@ -1904,10 +1904,10 @@ class ncDispositionController extends NonconformanceController {
             "ncType":                     this.ncType.typeCode,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
             "locateCode":                 this.ncRecord.ncLocation,
-            "isCreateApprovalGroup":      false,
+            // "isCreateApprovalGroup":      false,
             "isInternalUser":             this.internalUser,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
-            "apprGroup":                  this.nextStatusAssignee ? this.nextStatusAssignee : null
+            // "apprGroup":                  this.nextStatusAssignee ? this.nextStatusAssignee : null
         };
         this.ncDispositionService.processToNextNcStatus( params )
             .then( data => {
