@@ -1,4 +1,4 @@
-// LINT_TAG E541F9AA8D944A78BDEAE503159FC6DB83DEF4C2CA9EB35227B1CEB6A66FFB59
+// LINT_TAG FBC854DC4EC66F7ECF08D5DD4303F57670378D516DE2AED98CEEDCD58F15CD7
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -152,8 +152,28 @@ class dmTypeApprovalGroupController extends dmTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.domain.dmType.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.approvalGroup,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridPersonApprovalGroupModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -219,7 +239,6 @@ class dmTypeApprovalGroupController extends dmTypeController {
                 e.cancel = true;
             }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );

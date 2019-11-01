@@ -1,4 +1,4 @@
-// LINT_TAG F9E3A30E25AAECB56E045E253BB9084C70C3A30B4B5EEBD5E4BEEE9293DE99F4
+// LINT_TAG D4D21054B367488AC6598DC45182D23F0AB2F226977AF24FF25C6C3A24F9E1DC
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -357,6 +357,26 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.taskCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
                 if (col.dataField === 'assignTo') {
                     col.cellTemplate = (container, options) => {
@@ -367,6 +387,26 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.assignTo,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }

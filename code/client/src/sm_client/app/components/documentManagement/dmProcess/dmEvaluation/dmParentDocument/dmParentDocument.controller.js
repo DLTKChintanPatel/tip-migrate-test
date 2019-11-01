@@ -1,4 +1,4 @@
-// LINT_TAG 64EED6ACC6C7891446F615451E0AAC221D29BF952512F283E51A84F17D5D3DBC
+// LINT_TAG EB94D4948B9520CF8B2D09D07C227A0DD8DE745AACA01AE2A689B93B71F6B1D7
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -589,8 +589,28 @@ class DmParentDocumentController extends dmEvaluationController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (this.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openKeyword(${options.rowIndex})"></i>`)(self.Scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.keyword,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openKeyword(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }

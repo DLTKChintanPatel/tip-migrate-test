@@ -1,4 +1,4 @@
-// LINT_TAG 9FE16AAC0E0EC3E5AD1C94295036C35FE16E2D51EE049F48E0D0B2664BB1F47A
+// LINT_TAG A42B19653F499BDACFC42F04D520D162682AD2CDBBF74015240D5224C326A9DC
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -170,8 +170,28 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" style="pointer-events: auto;cursor:pointer" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" style="pointer-events: auto;cursor:pointer" ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.llPartNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }

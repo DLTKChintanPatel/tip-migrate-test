@@ -1,4 +1,4 @@
-// LINT_TAG A8D5DCE9BFCC1B2E8FC721A1DE95884F90FAFB0E0CAEDED3C9C7462CCF29839A
+// LINT_TAG EB9F593603AC780B8C3AA99E3290775E31944E672FFB6A98FF781D21FDCE3080
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -9,9 +9,9 @@ import {
     initGridStateStoring
 } from '../../../../../components/grid/grid.controller';
 
-import {openWorkOrderOperationStepsFindForm} from '../../../../common/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.controller';
-import {openWorkOrderFindForm} from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
-import {openAssetNumberFindForm} from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
+import { openWorkOrderOperationStepsFindForm } from '../../../../common/workOrderOperationStepsFindForm/workOrderOperationStepsFindForm.controller';
+import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openAssetNumberFindForm } from '../../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 
 class RecordToolUsageController extends ComponentController {
     constructor(recordToolUsageService, dataService, $state, recordToolUsageDomain, $stateParams, $q, $scope, $location, $timeout, $compile, messageDialogBoxService) {
@@ -80,12 +80,12 @@ class RecordToolUsageController extends ComponentController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            'mode': 'cell',
+            'mode':          'cell',
             'allowUpdating': true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
@@ -96,7 +96,7 @@ class RecordToolUsageController extends ComponentController {
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     $log.info('Selecting First Row');
                     e.component.selectRowsByIndexes(0);
-                    self.selectedRecordTool = e.component.getSelectedRowsData()[0]
+                    self.selectedRecordTool = e.component.getSelectedRowsData()[0];
                 } else {
                     e.component.selectRows(self.selectedRecordTool, false);
                 }
@@ -150,6 +150,26 @@ class RecordToolUsageController extends ComponentController {
                         }
                         if (!self.recordToolIsScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.toolNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (!self.recordToolIsScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -222,8 +242,8 @@ class RecordToolUsageController extends ComponentController {
         this.domain.recordToolEdited = true;
         let self = this;
         let newRecordTool = {
-            toolNumber: null,
-            description: null
+            "toolNumber":  null,
+            "description": null
         };
         this.gridData.push(newRecordTool);
         this.selectedRecordTool = newRecordTool;
@@ -252,12 +272,12 @@ class RecordToolUsageController extends ComponentController {
     saveRecordToolChanges() {
         if (this.selectedRecordTool.toolNumber) {
             let params = {
-                workOrder: this.domain.workOrder,
-                operationCode: this.domain.operationCode,
-                stepOrder : this.domain.stepOrder,
-                stepOrderSub: this.domain.subStepOrder,
-                toolNum: this.selectedRecordTool.toolNumber,
-                businessUnit: this.userData.businessUnit
+                "workOrder":     this.domain.workOrder,
+                "operationCode": this.domain.operationCode,
+                "stepOrder":     this.domain.stepOrder,
+                "stepOrderSub":  this.domain.subStepOrder,
+                "toolNum":       this.selectedRecordTool.toolNumber,
+                "businessUnit":  this.userData.businessUnit
             };
             this.saveRecordTool(params);
         } else {
@@ -278,7 +298,7 @@ class RecordToolUsageController extends ComponentController {
                 this.domain.recordToolEdited = false;
                 this.selectMultipleRecordTool = false;
             }
-        })
+        });
     }
 
     openDeleteRecordToolConfirmation() {

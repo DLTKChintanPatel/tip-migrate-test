@@ -1,4 +1,4 @@
-// LINT_TAG 2917B36FB86F77E771110A65584FE660AF55E4030D0E7B83FF9BC5A9884C24DA
+// LINT_TAG 940734C620FCBC1D9023EE7F6D1495D8EC9F8153F4F42069C56687E4F96E4FCA
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -340,6 +340,26 @@ class GtProcessPmResultsController extends GtResultController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.toolNum,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                     // col.validationRules = [

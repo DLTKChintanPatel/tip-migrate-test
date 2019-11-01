@@ -1,4 +1,4 @@
-// LINT_TAG B46BCBDCEE425797C8B9C7181177F82876E79BD78AFB3970BD0653092FE7029E
+// LINT_TAG E5F2D7744FA6D4901F3FAD20916DB6507E8ABF4F3210956F31FBF09D21A17AD9
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -100,7 +100,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         let isAttachmentViewOnly = this.domain.screenIsViewOnly || this.disabledLowerDataField;
         this.taskCodeAttachSettings = {
             "isViewOnly":          isAttachmentViewOnly,
-            "moduleType":          "G",
+            "moduleType":          "NC",
             "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -602,6 +602,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             this.LocationGridkey.taskPlanType = data[0].taskPlanType;
             this.LocationGridkey.whoModified = data[0].whoModified;
             this.LocationGridkey.dateModified = this.getCurrentDate();
+            this.LocationGridkey.memoText = data[0].memoText;
+            this.taskCodeNotes = data[0].memoText;
+            this.taskCodeAttachSettings.attachmentGrp = data[0].attachGrpTaskPlan,
+            this.LocationGridkey.attachGrpTaskPlan = data[0].attachGrpTaskPlan,
             this.LocationGridkey.businessUnit = data[0].businessUnit;
             this.taskCodeDataEdited = true;
             this.templateNameNewRecord = true;

@@ -188,6 +188,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
                         this.domain.memoText = '';
                     }
                     this.dataLoading = false;
+                    this.domain.memoTextEdited = false;
                     deferred.resolve();
                 } );
         } else {
@@ -400,6 +401,11 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         return doLogout;
     }
 
+    updateTextFlags() {
+        this.domain.memoTextEdited = true;
+        this.isDataModified = true;
+    }
+
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
@@ -413,6 +419,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.dataChanged();
+                    self.updateTextFlags();
                 }
             });
         };

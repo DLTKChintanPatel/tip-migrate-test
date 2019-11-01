@@ -1,4 +1,4 @@
-// LINT_TAG 9A863522CA721FFD235B3AC68FAC0B2EE2340BF547DA6AB1D5C59B5898EC5EB2
+// LINT_TAG 5C67F0026F0CB9AE787B02B01E994D89A3B4965026E1D5F7D618C90B2B6D0BB2
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -266,6 +266,26 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.approvalGroup,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }

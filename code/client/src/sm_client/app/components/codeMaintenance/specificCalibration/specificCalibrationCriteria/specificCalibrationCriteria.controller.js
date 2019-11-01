@@ -1,4 +1,4 @@
-// LINT_TAG 7FB0CC288EBF9EFD00C181BFD1601001DC642378FBAE71455A1F8F772C2E3BF7
+// LINT_TAG A987C0C911BACF56F2A2B55DCD066BF05F411EC79FB5C8763727F54DEA94F252
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -7,8 +7,8 @@ import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getQueryConfi
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class SpecificCalibrationCriteriaController extends SpecificCalibrationController {
-    constructor ( specificCalibrationCriteriaService, dataService, $state, specificcalibrationdomain, $stateParams, $q, $scope, $location, $timeout, $compile ) {
-        super( 'specificCalibrationCriteria', dataService, specificcalibrationdomain, specificCalibrationCriteriaService, $state, $stateParams, $q, $scope, $timeout, $location );
+    constructor(specificCalibrationCriteriaService, dataService, $state, specificcalibrationdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
+        super('specificCalibrationCriteria', dataService, specificcalibrationdomain, specificCalibrationCriteriaService, $state, $stateParams, $q, $scope, $timeout, $location);
         super.activate();
         this.$scope = $scope;
         this.$compile = $compile;
@@ -35,58 +35,58 @@ class SpecificCalibrationCriteriaController extends SpecificCalibrationControlle
         this.gridClean = true;
         let self1 = this;
 
-        $scope.$on( 'tip:logout', () => {
-            $log.info( "specificCalibrationCriteria tip:logout" );
-            self1.removeOrAddListeners( false );
-            var doLogout = self1.cleanup( "tip:logout" );
-            if ( angular.isUndefined( doLogout ) ) {
+        $scope.$on('tip:logout', () => {
+            $log.info("specificCalibrationCriteria tip:logout");
+            self1.removeOrAddListeners(false);
+            var doLogout = self1.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
                 doLogout = true;
             }
-            if ( doLogout ) {
-                self1.logout( true );
+            if (doLogout) {
+                self1.logout(true);
             } else {
                 self1.springlogout();
             }
-        } );
+        });
 
-        $scope.$on( 'LANGUAGE_READY', function ( event, arg ) {
+        $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self1.dataService.returnLanguage();
-        } );
-        $scope.$on( 'COMMODITY_RECORD_CHANGED', function ( event, arg ) {
+        });
+        $scope.$on('COMMODITY_RECORD_CHANGED', function (event, arg) {
             self1.loadIpCommodityCommonCriteriaList();
-        } );
+        });
     }
 
-    loadData () {
+    loadData() {
         this.loadIpCommodityCommonCriteriaList();
-        this.ipSpecificCalibrationCriteriaGridConfig = this.specificCalibrationCriteriaSetGridConfig( this );
+        this.ipSpecificCalibrationCriteriaGridConfig = this.specificCalibrationCriteriaSetGridConfig(this);
     }
 
-    loadIpCommodityCommonCriteriaList () {
-        if ( this.domain.currentSelectedCommodityRecord ) {
+    loadIpCommodityCommonCriteriaList() {
+        if (this.domain.currentSelectedCommodityRecord) {
             let params = {
                 "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
                 "businessUnit": this.domain.currentSelectedCommodityRecord.businessUnit,
             };
-            this.specificCalibrationCriteriaService.getIpSpecificCalibrationCriteriaList( params ).then( data =>{
-                if ( data.message ) {
+            this.specificCalibrationCriteriaService.getIpSpecificCalibrationCriteriaList(params).then(data => {
+                if (data.message) {
                     this.warningMessage = data.message;
-                    angular.element( "specificCalibrationRelWarningModal" ).modal( "show" );
+                    angular.element("specificCalibrationRelWarningModal").modal("show");
                 } else {
-                    if ( data.ipSpecificCalibrationCriteriaList ) {
+                    if (data.ipSpecificCalibrationCriteriaList) {
                         this.ipSpecificCalibrationCriteriaGridData = data.ipSpecificCalibrationCriteriaList;
                     } else {
                         this.ipSpecificCalibrationCriteriaGridData = [];
                     }
-                    this.originalIpSpecificCalibrationCriteriaGridData = angular.copy( this.ipSpecificCalibrationCriteriaGridData );
+                    this.originalIpSpecificCalibrationCriteriaGridData = angular.copy(this.ipSpecificCalibrationCriteriaGridData);
                 }
-            } );
+            });
         }
     }
 
-    specificCalibrationCriteriaSetGridConfig ( self ) {
+    specificCalibrationCriteriaSetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig();
-        gridConfig.columns = this.specificCalibrationCriteriaService.getCriteriaGridColumns( this.vari[0], this.$scope, this.$compile );
+        gridConfig.columns = this.specificCalibrationCriteriaService.getCriteriaGridColumns(this.vari[0], this.$scope, this.$compile);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editable = false;
@@ -108,101 +108,101 @@ class SpecificCalibrationCriteriaController extends SpecificCalibrationControlle
             "dataSource": 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady' );
-            superOnContentReady( e );
-            e.component.selectRowsByIndexes( 0 );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            superOnContentReady(e);
+            e.component.selectRowsByIndexes(0);
         };
-        gridConfig.onEditorPreparing = ( e ) => {
-            $log.info( 'onEditorPreparing', e );
-            if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'critCode' ) {
-                    e.editorElement.addClass( "uppercase" );
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+            if (e.parentType == 'dataRow') {
+                if (e.dataField == 'critCode') {
+                    e.editorElement.addClass("uppercase");
                     e.editorOptions.maxLength = 20;
                 }
-                if ( e.dataField == 'critCodeOrder' ) {
+                if (e.dataField == 'critCodeOrder') {
                     e.editorOptions.maxLength = 10;
                 }
-                if ( e.dataField == 'operationCode' ) {
-                    e.editorElement.addClass( "uppercase" );
+                if (e.dataField == 'operationCode') {
+                    e.editorElement.addClass("uppercase");
                     e.editorElement.maxLength = 15;
                 }
             }
         };
-        gridConfig.onEditingStart = ( e ) => {
-            $log.info( 'onEditingStart', e );
-            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
+        gridConfig.onEditingStart = (e) => {
+            $log.info('onEditingStart', e);
+            if (e.data.originatingBusinessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             }
             // } else {
             //     e.component.columnOption( "statusCode", "allowEditing", false );
             // }
         };
-        gridConfig.onRowInserted = ( e ) => {
+        gridConfig.onRowInserted = (e) => {
             this.gridClean = false;
         };
-        gridConfig.onRowDeleted = ( e ) => {
+        gridConfig.onRowDeleted = (e) => {
             this.gridClean = false;
         };
-        gridConfig.onRowUpdating = ( e ) => {
+        gridConfig.onRowUpdating = (e) => {
             e.newData.critCode = e.newData.critCode ? e.newData.critCode.toUpperCase() : null;
-            if ( e.newData.operationCode ) {
+            if (e.newData.operationCode) {
                 e.newData.operationCode = e.newData.operationCode ? e.newData.operationCode.toUpperCase() : null;
             }
         };
-        gridConfig.onRowUpdated = ( e ) =>{
+        gridConfig.onRowUpdated = (e) => {
             let defer = $.Deferred();
-            this.saveRow( e.key, defer, e );
+            this.saveRow(e.key, defer, e);
             e.cancel = defer.promise();
             this.gridClean = false;
         };
-        gridConfig.onInitNewRow = ( e ) =>{
-            $log.info( 'onInitNewRow', e );
-            e.component.columnOption( "critCode", "allowEditing", true );
-            e.component.columnOption( "operationCode", "allowEditing", true );
-            e.component.columnOption( "displayOrder", "allowEditing", true );
+        gridConfig.onInitNewRow = (e) => {
+            $log.info('onInitNewRow', e);
+            e.component.columnOption("critCode", "allowEditing", true);
+            e.component.columnOption("operationCode", "allowEditing", true);
+            e.component.columnOption("displayOrder", "allowEditing", true);
         };
-        gridConfig.onCellPrepared = ( e ) =>{
-            if ( e.rowType == "data" && e.column.command == "edit" ) {
-                var $links = e.cellElement.find( ".dx-link" );
-                if ( e.row.data.originatingBusinessUnit != this.userData.businessUnit ) {
-                    $links.filter( ".dx-link-edit" ).remove();
-                    $links.filter( ".dx-link-delete" ).remove();
+        gridConfig.onCellPrepared = (e) => {
+            if (e.rowType == "data" && e.column.command == "edit") {
+                var $links = e.cellElement.find(".dx-link");
+                if (e.row.data.originatingBusinessUnit != this.userData.businessUnit) {
+                    $links.filter(".dx-link-edit").remove();
+                    $links.filter(".dx-link-delete").remove();
                 }
             }
 
-            if ( e.rowType != "data" || !e.row.isEditing ) {
+            if (e.rowType != "data" || !e.row.isEditing) {
                 return;
             }
-            if ( e.column.dataField === 'critCode' && !e.row.inserted ) {
+            if (e.column.dataField === 'critCode' && !e.row.inserted) {
                 // e.component.columnOption( "StatusCode", "cssClass", 'readonly' );
                 // e.component.columnOption("criteriaCode", "allowEditing", false);
             }
 
             // }
         };
-        gridConfig.onRowInserting = ( e ) => {
-            $log.info( 'onRowInserting', e );
-            if ( e.data.critCode ) {
+        gridConfig.onRowInserting = (e) => {
+            $log.info('onRowInserting', e);
+            if (e.data.critCode) {
                 e.data.critCode = e.data.critCode ? e.data.critCode.toUpperCase() : null;
             }
-            if ( e.data.operationCode ) {
+            if (e.data.operationCode) {
                 e.data.operationCode = e.data.operationCode ? e.data.operationCode.toUpperCase() : null;
             }
             let defer = $.Deferred();
-            this.insertRow( e.data, defer, e );
+            this.insertRow(e.data, defer, e);
             e.cancel = defer.promise();
         };
-        gridConfig.onRowInserted = ( e ) => {
-            e.component.columnOption( "critCode", "allowEditing", false );
+        gridConfig.onRowInserted = (e) => {
+            e.component.columnOption("critCode", "allowEditing", false);
         };
-        gridConfig.onRowRemoving = ( e ) => {
-            $log.info( 'onRowRemoving', e );
-            if ( e.data.originatingBusinessUnit != this.userData.businessUnit ) {
+        gridConfig.onRowRemoving = (e) => {
+            $log.info('onRowRemoving', e);
+            if (e.data.originatingBusinessUnit != this.userData.businessUnit) {
                 e.cancel = true;
             } else {
                 let defer = $.Deferred();
-                this.deleteRow( e.data, defer, e);
+                this.deleteRow(e.data, defer, e);
                 e.cancel = defer.promise();
             }
         };
@@ -218,6 +218,24 @@ class SpecificCalibrationCriteriaController extends SpecificCalibrationControlle
                         }
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.critCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCriteriaForm(true)">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -230,7 +248,7 @@ class SpecificCalibrationCriteriaController extends SpecificCalibrationControlle
         return gridConfig;
     }
 
-    saveRow ( row, defer, e ) {
+    saveRow(row, defer, e) {
         let params = {
             "ipCommToCritPk": row.ipCommToCritPk ? row.ipCommToCritPk : 0,
             "commRefNum":     this.domain.currentSelectedCommodityRecord.commRefNum,
@@ -240,33 +258,33 @@ class SpecificCalibrationCriteriaController extends SpecificCalibrationControlle
             "businessUnit":   row.businessUnit,
             "loginId":        this.userData.loginId
         };
-        this.specificCalibrationCriteriaService.saveOrUpdateIpCommToCommonCriteria( params ).then( data =>{
-            $log.info( 'Received: ', data );
-            if ( data.message ) {
-                if ( data.message == "RELATION_EXIST" ) {
+        this.specificCalibrationCriteriaService.saveOrUpdateIpCommToCommonCriteria(params).then(data => {
+            $log.info('Received: ', data);
+            if (data.message) {
+                if (data.message == "RELATION_EXIST") {
                     this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                     row.critCode = "";
-                } else if ( data.message == "INVALID_CRITERIA" ) {
+                } else if (data.message == "INVALID_CRITERIA") {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
                     row.critCode = "";
-                } else if ( data.message == "INVALID_OPERATION" ) {
+                } else if (data.message == "INVALID_OPERATION") {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                     row.operationCode = "";
                 } else {
                     this.warningMessage = data.message;
                 }
-                defer.reject( true );
-                angular.element( "#specificCalibrationRelWarningModal" ).modal( "show" );
+                defer.reject(true);
+                angular.element("#specificCalibrationRelWarningModal").modal("show");
             } else {
                 defer.resolve(false);
                 this.loadIpCommodityCommonCriteriaList();
-                getGridInstance( this.ipSpecificCalibrationCriteriaGridContainer ).refresh();
+                getGridInstance(this.ipSpecificCalibrationCriteriaGridContainer).refresh();
             }
-        } );
+        });
     }
 
-    insertRow ( row, defer, e ) {
-        if ( row && row.critCode ) {
+    insertRow(row, defer, e) {
+        if (row && row.critCode) {
             let params = {
                 "commRefNum":    this.domain.currentSelectedCommodityRecord.commRefNum,
                 "operationCode": row.operationCode ? row.operationCode.toUpperCase() : "",
@@ -277,27 +295,27 @@ class SpecificCalibrationCriteriaController extends SpecificCalibrationControlle
                 "isNew":         true
             };
 
-            this.specificCalibrationCriteriaService.saveOrUpdateIpCommToCommonCriteria( params ).then( data =>{
-                $log.info( 'inserting row: ', data );
-                if ( data.message ) {
-                    if ( data.message == "RELATION_EXIST" ) {
+            this.specificCalibrationCriteriaService.saveOrUpdateIpCommToCommonCriteria(params).then(data => {
+                $log.info('inserting row: ', data);
+                if (data.message) {
+                    if (data.message == "RELATION_EXIST") {
                         this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                         row.critCode = "";
-                    } else if ( data.message == "INVALID_CRITERIA" ) {
+                    } else if (data.message == "INVALID_CRITERIA") {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
                         row.critCode = "";
-                    } else if ( data.message == "INVALID_OPERATION" ) {
+                    } else if (data.message == "INVALID_OPERATION") {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                         row.operationCode = "";
                     } else {
                         this.warningMessage = data.message;
                     }
-                    defer.reject( this.warningMessage );
-                    angular.element( "#specificCalibrationRelWarningModal" ).modal( "show" );
+                    defer.reject(this.warningMessage);
+                    angular.element("#specificCalibrationRelWarningModal").modal("show");
                 } else {
                     defer.resolve();
                     this.loadIpCommodityCommonCriteriaList();
-                    getGridInstance( this.ipSpecificCalibrationCriteriaGridContainer ).refresh();
+                    getGridInstance(this.ipSpecificCalibrationCriteriaGridContainer).refresh();
                     //         this.specificCalibrationCriteriaService.getIpCommToCommonCriteria( params2 ).then( data2 =>{
                     //             $log.info( 'getting full row data' );
                     //             let element = this.specificCalibrationCriteriaGridData.find( function ( item ) {
@@ -315,118 +333,118 @@ class SpecificCalibrationCriteriaController extends SpecificCalibrationControlle
                     //             getGridInstance( this.ipSpecificCalibrationCriteriaGridContainer ).refresh();
                     //         } );
                 }
-            } );
+            });
         } else {
             this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-            angular.element( "#specificCalibrationRelWarningModal" ).modal( "show" );
-            defer.reject( this.warningMessage );
+            angular.element("#specificCalibrationRelWarningModal").modal("show");
+            defer.reject(this.warningMessage);
         }
     }
 
-    deleteRow ( row, defer, e) {
-        if ( row ) {
+    deleteRow(row, defer, e) {
+        if (row) {
             let params = {
                 "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
                 "critCode":     row.critCode,
                 "businessUnit": row.businessUnit,
                 "loginId":      this.userData.loginId
             };
-            this.specificCalibrationCriteriaService.deleteIpCommToCommonCriteria( params ).then( data =>{
-                if ( data.message ) {
+            this.specificCalibrationCriteriaService.deleteIpCommToCommonCriteria(params).then(data => {
+                if (data.message) {
                     this.warningMessage = data.message;
-                    angular.element( "#specificCalibrationRelWarningModal" ).modal( "show" );
-                    defer.reject( this.warningMessage );
+                    angular.element("#specificCalibrationRelWarningModal").modal("show");
+                    defer.reject(this.warningMessage);
 
                     e.cancel();
                 } else {
                     defer.resolve();
                 }
-            } );
+            });
         } else {
             defer.reject();
             e.cancel();
         }
     }
 
-    saveCriteria () {
+    saveCriteria() {
         this.loadIpCommodityCommonCriteriaList();
         this.gridClean = true;
     }
 
-    cancelCriteria () {
-        this.ipSpecificCalibrationCriteriaGridData = angular.copy( this.originalIpSpecificCalibrationCriteriaGridData );
+    cancelCriteria() {
+        this.ipSpecificCalibrationCriteriaGridData = angular.copy(this.originalIpSpecificCalibrationCriteriaGridData);
         this.gridClean = true;
     }
 
-    openCommonCriteriaForm ( isSingleSelection ) {
-        angular.element( '#commonCriteriaQuery' ).modal( 'show' );
-        if ( isSingleSelection ) {
+    openCommonCriteriaForm(isSingleSelection) {
+        angular.element('#commonCriteriaQuery').modal('show');
+        if (isSingleSelection) {
             this.fromGrid = true;
-            openCommonCriteriaFindForm( this, "IP", false );
+            openCommonCriteriaFindForm(this, "IP", false);
         } else {
-            openCommonCriteriaFindForm( this, "IP", true );
+            openCommonCriteriaFindForm(this, "IP", true);
         }
     }
 
-    commonCriteriaFindFormGridClickOK ( data ) {
-        angular.element( '#commonCriteriaQuery' ).modal( 'hide' );
-        if ( data ) {
-            if ( this.fromGrid ) {
+    commonCriteriaFindFormGridClickOK(data) {
+        angular.element('#commonCriteriaQuery').modal('hide');
+        if (data) {
+            if (this.fromGrid) {
                 this.fromGrid = false;
                 let defer = $.Deferred();
                 let row = {};
                 row.critCode = data[0].critCode;
                 this.insertRow(row, defer, null);
             } else {
-                this.insertMutipleRecords( data );
+                this.insertMutipleRecords(data);
             }
         }
     }
 
-    insertMutipleRecords ( data ) {
+    insertMutipleRecords(data) {
         let params = {
             "ipCommToCritList": []
         };
-        for ( var i = 0; i < data.length; i++ ) {
+        for (var i = 0; i < data.length; i++) {
             let exists = false;
-            for ( var j = 0; j < this.ipSpecificCalibrationCriteriaGridData.length; j++ ) {
+            for (var j = 0; j < this.ipSpecificCalibrationCriteriaGridData.length; j++) {
                 exists = false;
-                if ( this.ipSpecificCalibrationCriteriaGridData[j].critCode == data[i].critCode ) {
+                if (this.ipSpecificCalibrationCriteriaGridData[j].critCode == data[i].critCode) {
                     exists = true;
                     break;
                 }
             }
-            if ( !exists ) {
+            if (!exists) {
                 var opToCrit = {
                     "commRefNum":   this.domain.currentSelectedCommodityRecord.commRefNum,
                     "critCode":     data[i].critCode,
                     "businessUnit": this.userData.businessUnit,
                     "loginId":      this.userData.loginId
                 };
-                params.ipCommToCritList.push( opToCrit );
+                params.ipCommToCritList.push(opToCrit);
             } else {
                 this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                angular.element( "#specificCalibrationRelWarningModal" ).modal( "show" );
+                angular.element("#specificCalibrationRelWarningModal").modal("show");
                 return;
             }
         }
-        this.specificCalibrationCriteriaService.saveMultipleIpCommToCommonCriteria( params ).then( data2 =>{
-            if ( data2.message ) {
-                if ( data2.message == "RELATION_EXIST" ) {
+        this.specificCalibrationCriteriaService.saveMultipleIpCommToCommonCriteria(params).then(data2 => {
+            if (data2.message) {
+                if (data2.message == "RELATION_EXIST") {
                     this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                } else if ( data2.message == "INVALID_CRITERIA" ) {
+                } else if (data2.message == "INVALID_CRITERIA") {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_CRITERIA;
-                } else if ( data2.message == "INVALID_OPERATION" ) {
+                } else if (data2.message == "INVALID_OPERATION") {
                     this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_OPERATION;
                 } else {
                     this.warningMessage = data2.message;
                 }
-                angular.element( "#specificCalibrationRelWarningModal" ).modal( "show" );
+                angular.element("#specificCalibrationRelWarningModal").modal("show");
             } else {
                 this.loadIpCommodityCommonCriteriaList();
-                getGridInstance( this.ipSpecificCalibrationCriteriaGridContainer ).refresh();
+                getGridInstance(this.ipSpecificCalibrationCriteriaGridContainer).refresh();
             }
-        } );
+        });
     }
 }
 

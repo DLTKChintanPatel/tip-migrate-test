@@ -1,4 +1,4 @@
-// LINT_TAG 4D724D39CB0FCD9EED64799E49596B252A395C139979386613757E566FC03999
+// LINT_TAG 28ADD5753F417336112FAD09C55421B1D5AE957FA5C34E5A69E333F5978200DC
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3383,8 +3383,28 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="!vm.isPopup75ModalReadOnly && vm.openPnFindFormForPopup75(${options.rowIndex})"></i>`)(self.ncScope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isPopup75ModalReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPnFindFormForPopup75(${options.rowIndex})"></i>`)(self.ncScope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.partNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.sPopup75ModalReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPnFindFormForPopup75(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.ncScope));
                         }
                     };
                     col.validationRules = [

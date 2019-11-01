@@ -1,4 +1,4 @@
-// LINT_TAG 5E089323AF104861ABF377907B40FD7DE6AD9B07ECEAF5B5CAA9CC4004ED1002
+// LINT_TAG C7451DA78DF2F111AD147DAE233BDA201779162546DE62BE5693D36AAEA5B8AA
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -186,17 +186,35 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'llPartNumber' || col.dataField === 'phantomNextAssembly') {
+                    const lookupMethodMap = {
+                        "llPartNumber":        'lookupPartNumber',
+                        "phantomNextAssembly": 'lookupPhantomNextAssembly'
+                    };
                     col.cellTemplate = (container, options) => {
                         if (options.data[col.dataField]) {
                             container.append(`${options.data[col.dataField]} `);
                         } else {
                             container.append(`${""} `);
                         }
-                        const lookupMethodMap = {
-                            "llPartNumber":        'lookupPartNumber',
-                            "phantomNextAssembly": 'lookupPhantomNextAssembly'
-                        };
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data[col.dataField],
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
                     };
                 }
             });

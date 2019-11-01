@@ -1,4 +1,4 @@
-// LINT_TAG 48423DC1A6B262B5E69F00C3C606CE91027A8D0893E80F2E5930B10CC60E6D19
+// LINT_TAG CAF589AB85295D53657A105221DF076AD7E6CAA74BA12002BE0A683A38DC3D43
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1667,6 +1667,10 @@ class CaIdentificationController extends CorrectiveActionController {
                                             }
                                         }
                                     }
+
+                                    // if (this.caRecord && this.caRecord.casn) {
+                                    //     this.unlockCa(this.caRecord.casn);
+                                    // }
                                     // this.drawRedBorders();
                                 }
                             }

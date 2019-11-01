@@ -1,4 +1,4 @@
-// LINT_TAG 8AA65184C06452B5C408A8586452BE8169D545023BCAB76783CB048A8B6628E3
+// LINT_TAG 3C919B5A21B1D43C4B876B55D12C537C784FDC7C24B2F0AF4C57191D100DAA80
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -110,7 +110,30 @@ class LocationCodeBinLocationController extends LocationCodeController {
                             container.append(` `);
                         }
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openBinLocationFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                        if (!(self.domain.viewOnly || self.domain.currentSelectedRecord.RStatus == 'I' || self.currentSelectedRecord.businessUnit !== self.userData.businessUnit || (self.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openBinLocationFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.binLocationCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
+                        if (!(self.domain.viewOnly || self.domain.currentSelectedRecord.RStatus == 'I' || self.currentSelectedRecord.businessUnit !== self.userData.businessUnit || (self.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openBinLocationFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
                     };
                 }
             } );
