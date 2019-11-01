@@ -688,7 +688,9 @@ public class GSerialAssignDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("loginId", loginId);
+        if("T".equals(checkProjectAccess)){
+            query.setParameter("loginId", loginId);
+        }
         query.setParameterList("buList", buList);
         if(!isNullorEmpty(internalSerialNumber)){
             query.setParameter("internalSerialNumber", internalSerialNumber);
