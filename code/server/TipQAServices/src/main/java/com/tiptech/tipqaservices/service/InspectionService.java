@@ -1,4 +1,4 @@
-// LINT_TAG 9B5CB739052EE813A222732D0C0B59CAE6338106D803D3EE4BF16B0E6AA838FB
+// LINT_TAG 4938660C1297DC7B75BEEE832176B61EAD28C8A279603D44D99DBE786766C0F7
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.MemosDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
+import com.tiptech.tipqadatamodel.dao.SpcDAO;
 import com.tiptech.tipqadatamodel.dao.TransactionDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
@@ -337,6 +338,9 @@ public class InspectionService {
     
     @Autowired
     private SpcService spcService;
+    
+    @Autowired
+    private SpcDAO spcDAO;
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -4106,19 +4110,6 @@ public class InspectionService {
                 ipCriteria.setReviewCommentsMtsn(reviewMtsn);
             }
            
-            //add SPC criteria 
-            if(!isNull(ipCriteria.getSpcCritSn()) && ipCriteria.getSpcCritSn() == -1){
-                SpcCriteria spcCriteria = new SpcCriteria();
-                String[] excluded = {"spcCriteriaPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
-                copyProperties(ipCriteria, spcCriteria, excluded);
-                if(ipCriteria.getCritRev() != null){
-                    spcCriteria.setCritRev(ipCriteria.getCritRev()); 
-                } else {
-                    spcCriteria.setCritRev(1); 
-                }
-                ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria));
-            }
-
             if("F".equals(ipSetup.getReqCritApproval())){
                 ipCriteria.setDateApproved(now);
                 ipCriteria.setCritStatus("A");
@@ -4156,10 +4147,40 @@ public class InspectionService {
                 }
             }
             
+            if(request.isIsCreating()){
+                ipCriteria.setCritRev(1L);
+            }
+            
+            //add SPC criteria 
+            if ("A".equals(ipCriteria.getCritStatus())) {
+                if (!isNull(ipCriteria.getSpcCritSn()) && "V".equals(ipCriteria.getMeasurementType()) && "T".equals(ipCriteria.getMeasurementReq())) {
+                    SpcCriteria spcCriteria;
+                    boolean isNew = ipCriteria.getSpcCritSn() == -1;
+                    if (isNew) {
+                        spcCriteria = new SpcCriteria();
+                    } else {
+                        spcCriteria = spcDAO.getCriteria(requestData.getBusinessUnit(), ipCriteria.getSpcCritSn());
+                        if (isNull(spcCriteria)) {
+                            spcCriteria = new SpcCriteria();
+                            isNew = true;
+                        }
+                    }
+                    String[] excluded = {"spcCriteriaPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
+                    copyProperties(ipCriteria, spcCriteria, excluded);
+                    if (ipCriteria.getCritRev() != null) {
+                        spcCriteria.setCritRev(ipCriteria.getCritRev());
+                    } else {
+                        spcCriteria.setCritRev(1);
+                    }
+                    ipCriteria.setSpcCritSn(spcService.createIpSpcCriteria(spcCriteria, isNew));
+                } else if (!isNull(ipCriteria.getSpcCritSn()) && ipCriteria.getSpcCritSn() == -1) {
+                    ipCriteria.setSpcCritSn(null);
+                }
+            }
+
             ipCriteria.setCritDate(now);
             ipCriteria.setWhoModified(userInfo.getLoginId());
             if(request.isIsCreating()){
-                ipCriteria.setCritRev(1L);
                 inspectionDAO.saveIpCriteriaAndHist(ipCriteria, true);
             }
             else if(request.isIsUpdating()){
@@ -4405,29 +4426,46 @@ public class InspectionService {
                     ipCommonCriteria.setDateCompleted(now);
                 }
             }
+            
+            if (request.isIsCreating()) {
+                ipCommonCriteria.setCritRev(1L);
+            }
                         
-            //create spc Criteria
-            if (ipCommonCriteria.getSpcCritSn() != null && ipCommonCriteria.getSpcCritSn() == -1) {
-                SpcCommCrit spcCriteria = new SpcCommCrit();
-                String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
-                copyProperties(ipCommonCriteria, spcCriteria, excluded);
-                if(ipCommonCriteria.getCritRev() != null){
-                    spcCriteria.setCritRev(ipCommonCriteria.getCritRev()); 
-                } else {
-                    spcCriteria.setCritRev(1); 
+            if("A".equals(ipCommonCriteria.getCritStatus())) {
+                //create spc Criteria
+                if (!isNull(ipCommonCriteria.getSpcCritSn()) && "V".equals(ipCommonCriteria.getMeasurementType()) && "T".equals(ipCommonCriteria.getMeasurementReq())) {
+                    SpcCommCrit spcCriteria = new SpcCommCrit();
+                    boolean isNew = ipCommonCriteria.getSpcCritSn() == -1;
+                    if (isNew) {
+                        spcCriteria = new SpcCommCrit();
+                    } else {
+                        spcCriteria = spcDAO.getComCriteria(requestData.getBusinessUnit(), ipCommonCriteria.getSpcCritSn());
+                        if (isNull(spcCriteria)) {
+                            spcCriteria = new SpcCommCrit();
+                            isNew = true;
+                        }
+                    }
+                    String[] excluded = {"spcCommCritPk", "critSn", "instMtsn", "attachmentGrp", "critRev"};
+                    copyProperties(ipCommonCriteria, spcCriteria, excluded);
+                    if (ipCommonCriteria.getCritRev() != null) {
+                        spcCriteria.setCritRev(ipCommonCriteria.getCritRev());
+                    } else {
+                        spcCriteria.setCritRev(1);
+                    }
+                    ipCommonCriteria.setSpcCritSn(spcService.createIpSpcComCriteria(spcCriteria, isNew));
+                } else if (!isNull(ipCommonCriteria.getSpcCritSn()) && ipCommonCriteria.getSpcCritSn() == -1) {
+                    ipCommonCriteria.setSpcCritSn(null);
                 }
-                ipCommonCriteria.setSpcCritSn(spcService.createIpSpcComCriteria(spcCriteria));
             }
             
             ipCommonCriteria.setCritDate(now);
             ipCommonCriteria.setWhoModified(userInfo.getLoginId());
             
-            if (request.isIsCreating()) {
-                ipCommonCriteria.setCritRev(1L);
+//            if (request.isIsCreating()) {
+//                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
+//            } else if(request.isIsUpdating()){
                 inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
-            } else if(request.isIsUpdating()){
-                inspectionDAO.saveIpCommonCriteriaAndHist(ipCommonCriteria, request.getRequiredToolsList());
-            }
+//            }
 
             org.springframework.beans.BeanUtils.copyProperties(ipCommonCriteria, requestData);
             
