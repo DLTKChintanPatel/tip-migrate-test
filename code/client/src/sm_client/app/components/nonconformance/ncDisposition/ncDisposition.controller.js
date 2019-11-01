@@ -2062,7 +2062,7 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
         }
-        if ( causeCode == null || causeCode == "" ) {
+        if ( !causeCode ) {
             for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
                 if ( this.ncData.nclines[i].ncLetter == letter ) {
                     causeCode = this.ncData.nclines[i].causeCode;
