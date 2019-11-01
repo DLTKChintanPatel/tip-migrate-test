@@ -88,7 +88,7 @@
                             <label for="nonconformance">{{vm.vari[0].FACTORY_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.factoryCode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.factoryCode"  name="none" autocomplete="off"/> <span ng-click="vm.queryFactoryCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div> 
                     <div class="row">
@@ -96,7 +96,7 @@
                             <label for="nonconformance">{{vm.vari[0].LOCATION_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.locationCode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.locationCode"  name="none" autocomplete="off"/> <span ng-click="vm.queryLocationCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div> 
                     <div class="row">
@@ -104,7 +104,7 @@
                             <label for="nonconformance">{{vm.vari[0].CUSTOMER}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.customer"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.customer"  name="none" autocomplete="off"/> <span ng-click="vm.queryCustomer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>  
                     <div class="row">
@@ -186,7 +186,7 @@
                             <label for="nonconformance">{{vm.vari[0].PROGRAM_CODE}}</label>
                         </div>
                         <div class="col-sm-9">
-                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode"  name="none" autocomplete="off"/>
+                            <input type="text" class="form-control input-sm " ng-model="vm.findForm.programCode"  name="none" autocomplete="off"/> <span ng-click="vm.queryProgramCode()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                         </div>
                     </div>
                     <div class="row">
@@ -228,3 +228,7 @@
 <tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ></tipworkorderfindform>
 <tipsupplierfindform lang='vm.vari[0]' pagescope='vm' ></tipsupplierfindform>
 <tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ></tipreceiverfindform>
+<tipfactoryfindform lang='vm.vari[0]' pagescope='vm'></tipfactoryfindform>
+<tiplocationfindform lang='vm.vari[0]' pagescope='vm'></tiplocationfindform>
+<tipcustomerfindform lang='vm.vari[0]' pagescope='vm'></tipcustomerfindform>
+<tipprogramfindform lang='vm.vari[0]' pagescope='vm' ></tipprogramfindform>
