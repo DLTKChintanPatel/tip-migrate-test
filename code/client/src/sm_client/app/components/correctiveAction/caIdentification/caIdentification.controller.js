@@ -1668,9 +1668,9 @@ class CaIdentificationController extends CorrectiveActionController {
                                         }
                                     }
 
-                                    if (this.caRecord && this.caRecord.casn) {
-                                        this.unlockCa(this.caRecord.casn);
-                                    }
+                                    // if (this.caRecord && this.caRecord.casn) {
+                                    //     this.unlockCa(this.caRecord.casn);
+                                    // }
                                     // this.drawRedBorders();
                                 }
                             }
