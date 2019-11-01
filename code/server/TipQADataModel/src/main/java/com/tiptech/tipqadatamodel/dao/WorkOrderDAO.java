@@ -1,4 +1,4 @@
-// LINT_TAG 667256F4E28A47D79E9A758F2F2533BCA6C539C2A0013ACAC56D99C2E3058CB7
+// LINT_TAG 38B2CE7D28289406DCE056ACAD0FB9CE49D3B736C16D34E4A9D48B17CADCC1A2
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -829,7 +829,7 @@ public class WorkOrderDAO extends BaseDAO {
         } else {
             sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.BUSINESS_UNIT = :businessUnit) \n");
         }
-        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A')");
+        sb.append("AND (G_WORK_ORDER_OPERATION_STEPS.R_STATUS = 'A') \n");
         sb.append("ORDER BY STEP_ORDER, STEP_ORDER_SUB");
         String sql = sb.toString();
 

@@ -1,4 +1,4 @@
-// LINT_TAG 6BB8FD1CAEE2672CCF05C61392A974F94E0542B9B0BD575E7B18EFAC1BAD05A6
+// LINT_TAG A944A58F39122FEE4092890F84FE22D3378ACA79AE27A2E0FBB8F98BF3B7B2F8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -235,9 +235,9 @@ public class WorkOrderService {
         GWorkOrders gWorkOrder = workOrderDAO.getGWorkOrder(request.getWorkOrder(), request.getBusinessUnit());
         request.setRouteRev(gWorkOrder.getRouteRev().longValue());
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList);
-        if(resultList != null && resultList.size() > 0){
+        if(resultList != null && resultList.size() > 0 && gWorkOrder.getPlanNumber() > 0){
             resultList = resultList.stream()
-                    .filter(item -> !StringHelper.isNullorEmpty(item.getPlanApprovalStatus()) && item.getPlanApprovalStatus().equals("APPROVED"))
+                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
                     .collect(Collectors.toList());            
         }
         // for each response
