@@ -71,8 +71,7 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                            <textarea ng-change="vm.updateText()" ng-disabled="vm.domain.screenIsViewOnly == true" id="instructionsMemo" class="form-control textarea-smaller"
-                                rows="7" ng-model="vm.ncTaskCodeNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                            <div id="instructionsMemo" class="form-control textarea-smaller" style="overflow:auto; height: 83px;" rows="7" ng-model="vm.ncTaskCodeNotes" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" contenteditable="false"></div>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">

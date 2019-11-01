@@ -1,4 +1,4 @@
-// LINT_TAG D230D4F17DA188C6AAFA4D1084490B29B82B571FE14660EF87EEB1B1B3D0D797
+// LINT_TAG B3C17F6ADE529D0AC46C8AD126A286D703293CC16A11DF41097DF6C13EA19D78
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1605,6 +1605,24 @@ class NonconformanceController extends ComponentController {
                                 container.append(`${""} `);
                             }
                             container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.ncscope));
+                        };
+                        col.editCellTemplate = (cellElement, options) => {
+                            $('<div>')
+                                .appendTo(cellElement)
+                                .dxTextBox({
+                                    "value":     options.data.loginId,
+                                    "inputAttr": {
+                                        'style': "text-transform: uppercase"
+                                    },
+                                    "onValueChanged": (e) => {
+                                        options.setValue(e.value);
+                                    }
+                                });
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.ncscope));
                         };
                     }
                 } else if (col.dataField === 'subscriptionIdent') {

@@ -1,4 +1,4 @@
-// LINT_TAG E2FAA652E21F4A0F7A30B58882750C38139236C52E8C1D44349A8F638DCB134F
+// LINT_TAG 22EBA64F6604C8A1172569069680077258635F26F445E5E9F2E208FAD3DB089E
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -884,7 +884,7 @@ class TcDetailController extends TraceableConfigurationController {
                         if (self.gridCanEdit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPartNumberFindFormModalForGrid()">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPartNumberFindFormModalForGrid()">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
