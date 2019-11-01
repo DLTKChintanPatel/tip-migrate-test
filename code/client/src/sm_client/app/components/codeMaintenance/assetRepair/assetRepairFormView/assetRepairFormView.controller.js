@@ -50,7 +50,7 @@ class assetRepairFormViewController extends AssetRepairController {
             "viewingDoc":          false
         };
         this.setupAttachBars( this.commentAttachmentSetting );
-        this.commentAttachmentSetting.attachmentGrp = this.record.attachmentGrp;
+        this.commentAttachmentSetting.attachmentGrp = this.record.attachmentGrp || 0;
 
         let self = this;
 
