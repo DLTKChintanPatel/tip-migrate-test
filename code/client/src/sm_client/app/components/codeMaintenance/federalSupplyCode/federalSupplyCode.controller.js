@@ -64,16 +64,15 @@ class FederalSupplyCodeController extends CodeMaintenanceController {
                     angular.element('#warningMessFederalSupplyCodeFormView').modal('show');
                 } else {
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push( data.fedSupplyCode );
-                        this.domain.originalGridData.push( data.fedSupplyCodeDesc );
+                        this.domain.originalGridData.push( data );
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
+                        this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyCode = data.fedSupplyCode;
                         this.domain.originalGridData[this.domain.currentRecordIndex].fedSupplyCodeDesc = data.fedSupplyCodeDesc;
                         this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy = data.revisedBy;
                         this.domain.originalGridData[this.domain.currentRecordIndex].dateRevised = data.dateRevised;
                     }
-                    this.domain.currentSelectedRecord.fedSupplyCode = data.fedSupplyCode;
                     this.domain.currentSelectedRecord.fedSupplyCodeDesc = data.fedSupplyCodeDesc;
                     this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
                     this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
