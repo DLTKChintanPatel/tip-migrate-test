@@ -1904,10 +1904,10 @@ class ncDispositionController extends NonconformanceController {
             "ncType":                     this.ncType.typeCode,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
             "locateCode":                 this.ncRecord.ncLocation,
-            "isCreateApprovalGroup":      false,
+            // "isCreateApprovalGroup":      false,
             "isInternalUser":             this.internalUser,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
-            "apprGroup":                  this.nextStatusAssignee ? this.nextStatusAssignee : null
+            // "apprGroup":                  this.nextStatusAssignee ? this.nextStatusAssignee : null
         };
         this.ncDispositionService.processToNextNcStatus( params )
             .then( data => {
@@ -2062,7 +2062,7 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
         }
-        if ( causeCode == null && causeCode == "" ) {
+        if ( !causeCode ) {
             for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
                 if ( this.ncData.nclines[i].ncLetter == letter ) {
                     causeCode = this.ncData.nclines[i].causeCode;
