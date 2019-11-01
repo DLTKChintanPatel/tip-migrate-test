@@ -211,6 +211,9 @@ class ProcessCodeFindFormController {
 
     processCodeGridClickCancel() {
         this.clearFields();
+        if (parentScope.processCodeFindFormClickCancel) {
+            parentScope.processCodeFindFormClickCancel();
+        }
     }
 
     clearFields() {
