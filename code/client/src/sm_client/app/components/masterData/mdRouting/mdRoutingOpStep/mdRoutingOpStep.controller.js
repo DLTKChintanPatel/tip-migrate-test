@@ -1,4 +1,4 @@
-// LINT_TAG F639DBD66903AEF2202D14D0F57D3B27840B704EE1C08166D6034581B1C68EA3
+// LINT_TAG A70A4D22698730F1441115A7D765D66A6DAE9318E89990E0279A9499760627FC
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -418,6 +418,24 @@ class mdRoutingOpStepController extends mdRoutingController {
                     col.cellTemplate = (container, options) => {
                         container.append(`${options.data.operationCode}`);
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.operationCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
                     };
                 }
             });

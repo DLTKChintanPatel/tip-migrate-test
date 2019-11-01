@@ -1,4 +1,4 @@
-// LINT_TAG D2C6CAE5F743151FFEEA5607D5DE749EC045D83EB95169A38FECD6FA0E6E6967
+// LINT_TAG 5A6FE298FCF68B1AEBF43F5D40C323A0ABAFD0E7C2BA5B171173CABF02EDA6E0
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -217,6 +217,21 @@ class DmTaskPlanController extends dmProcessController {
                             container.append(`${""} `);
                         }
                         container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.dmscope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.assignTo,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
                     };
                 }
             });

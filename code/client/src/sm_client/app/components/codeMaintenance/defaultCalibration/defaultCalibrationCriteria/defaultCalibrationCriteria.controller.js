@@ -1,4 +1,4 @@
-// LINT_TAG CB64B544B6481A6FE1D2BFBF9B654F6BE40C671AF22F380340FA1741E2816082
+// LINT_TAG F41A7DC904632FD2E70A866A14D301AA15A598911760FC442CFA0B07331D2475
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -217,6 +217,26 @@ class DefaultCalibrationCriteriaController extends DefaultCalibrationController 
                             container.append(`${""} `);
                         }
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCommonCriteriaForm(true)"></i>`)(self.$scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.critCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (self.gridCanEdit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openCommonCriteriaForm(true)">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
                     };
                     col.validationRules = [
                         {

@@ -1,4 +1,4 @@
-// LINT_TAG 763C700DCEA1EE8BCFB9D546782769EE4DE429A6591F22ADB87125D34C3B3E7B
+// LINT_TAG 6F54F1739ABA9F6E7C2815F81D8E25EF0B7210A1FBD3DFDEB16E59E286D9FEBE
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -165,6 +165,26 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.groupId,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridApprovalGroupFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -180,6 +200,26 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.locateCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLocationCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                     col.validationRules = [
@@ -262,7 +302,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                             let params = {
                                 "caTypeApprGroupRelRecord": {
                                     "caType":           self.domain.currentSelectedRecord.type,
-                                    "groupId":          element.apprGrp, 
+                                    "groupId":          element.apprGrp,
                                     "asmntOrder":       null,
                                     "groupDesc":        null,
                                     "locateCode":       null,
@@ -273,7 +313,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                                 },
                                 "isNew": true
                             };
-                            
+
                             self.caTypeRelApprovalGroupService.updateSaveCaApprGroupRelRecord(params).then(data => {
                                 if (data.message) {
                                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;
@@ -301,7 +341,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         this.domain.relationDataEdited = true;
         let newRelation = {
             "caType":           this.domain.currentSelectedRecord.type,
-            "groupId":          null, 
+            "groupId":          null,
             "asmntOrder":       null,
             "groupDesc":        null,
             "locateCode":       null,

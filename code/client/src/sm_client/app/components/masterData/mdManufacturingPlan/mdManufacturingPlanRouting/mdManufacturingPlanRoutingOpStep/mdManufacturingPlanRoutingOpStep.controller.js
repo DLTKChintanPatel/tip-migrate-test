@@ -1,4 +1,4 @@
-// LINT_TAG 1D67BD5EE8B52989EB7445B5BF8ED0E72FEF151C04E381D51A8A738540E1BC97
+// LINT_TAG F24ACB00A1DD11AFA80C2EB489D9A9812B7554DAE8AE005003F27B4F596D4D5D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -507,6 +507,24 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                     col.cellTemplate = (container, options) => {
                         container.append(`${options.data.operationCode ? options.data.operationCode : ""}`);
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.Scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.operationCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
                     };
                 }
             });
