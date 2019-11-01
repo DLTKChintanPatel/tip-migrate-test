@@ -1,4 +1,4 @@
-// LINT_TAG FE73DEA9253A577FF3ABD7F3D1F77B27F3DC00FAD802F61BE501D35DF6B07ECC
+// LINT_TAG 219ABC41FB72F34AB1FFA2DF0EF0C00A5570F5A4FFE95BD3AC300F358AD4CB9F
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -319,8 +319,8 @@ class AuditListController extends AuditProcessController {
         this.domain.currentAuditRecordIndex = 0;
         this.domain.lastQuery = params;
         var self = this;
-        this.dataService.queryAuditList(params)
-            .then(data => {
+        if (params) {
+            this.dataService.queryAuditList(params).then(data => {
                 $log.info('loadAuditList Received: ', data);
                 if (data.data.message) {
                     self.$state.go('error', { "data": data.data.message });
@@ -351,6 +351,7 @@ class AuditListController extends AuditProcessController {
                 }
                 $log.info('RESULTS: ', self.auditListGridData);
             });
+        }
     }
 
     buildAdditionalGridColumns(self) {

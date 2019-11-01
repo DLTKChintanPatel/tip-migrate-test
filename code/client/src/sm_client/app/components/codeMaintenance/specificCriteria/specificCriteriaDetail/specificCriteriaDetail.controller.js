@@ -1,4 +1,4 @@
-// LINT_TAG 7E8EFF33CB01253E8C70D25D7A00015165A11E347D2D0587FC84003499989711
+// LINT_TAG 2FB1E760A2C5918E903ECB78AE004384A73F6546015599FF490C5EFFEB98629
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../specificCriteria.controller';
@@ -533,21 +533,21 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
 
                 if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
-                switch ( level ) {
-                    case 'Minor':
-                        this.critRecord.inspectionLevel = this.specificcriteriadomain.ipSetup.initMinorSampLvl1916;
-                        break;
-                    case 'Major':
-                        this.critRecord.inspectionLevel = this.specificcriteriadomain.ipSetup.initMajorSampLvl1916;
-                        break;
-                    case 'Critical':
-                        tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
-                        this.critRecord.inspectionLevel = "1916-VII";
-                        break;
-                    default:
-                        break;
-                }
+                    switch ( level ) {
+                        case 'Minor':
+                            this.critRecord.inspectionLevel = this.specificcriteriadomain.ipSetup.initMinorSampLvl1916;
+                            break;
+                        case 'Major':
+                            this.critRecord.inspectionLevel = this.specificcriteriadomain.ipSetup.initMajorSampLvl1916;
+                            break;
+                        case 'Critical':
+                            tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
+                            this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
+                            this.critRecord.inspectionLevel = "1916-VII";
+                            break;
+                        default:
+                            break;
+                    }
                 } else if (level == 'Critical') {
                     tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
                     this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel");

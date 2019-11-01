@@ -3,7 +3,7 @@
             <div class="pull-right" style="width: 45%">
                 <div style="display:inline-block">{{vm.lang.SAVED_QUERIES}}&nbsp;</div>
                 <div style="display:inline-block;width: 75%" >
-                    <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.savedQueries"></select>
+                    <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.queryDdList"></select>
                 </div>
             </div>
             

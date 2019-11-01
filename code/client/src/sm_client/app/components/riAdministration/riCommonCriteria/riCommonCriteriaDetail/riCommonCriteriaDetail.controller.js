@@ -1,4 +1,4 @@
-// LINT_TAG 3F39B4C8EFB1B3BB861A3504CF4CA92B6A1AB402F65251BFF767C2E60612B0C
+// LINT_TAG 833A3F1B6786423BC705FDEDA24C56ACED9B4916537A2B81111644747F9B6668
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -431,7 +431,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
-                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial(code) && !item.planCode) );
+                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
                 this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                 break;
         }

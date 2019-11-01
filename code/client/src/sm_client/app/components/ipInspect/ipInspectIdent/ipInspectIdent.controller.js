@@ -1486,8 +1486,8 @@ class IpInspectIdentController extends IpInspectController {
 
     workCenterFindFormGridClickOK ( rowData ) {
         angular.element( '#workCenterQuery' ).modal( 'hide' );
-        if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
+        if (rowData) {
+            this.domain.inspectDetails.ipRec.workCenter = rowData.workCenter;
             this.valChanged();
         }
     }
@@ -1498,7 +1498,7 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     customerFindFormGridClickOK ( rowData ) {
-        angular.element( '#customerQuery' ).modal( 'show' );
+        angular.element( '#customerQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.customerNumber = rowData[0].customer;
             this.valChanged();
