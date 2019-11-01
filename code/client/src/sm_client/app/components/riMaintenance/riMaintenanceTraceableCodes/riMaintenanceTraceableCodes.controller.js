@@ -1,4 +1,4 @@
-// LINT_TAG 29AD9876BD667E9CB1ECBF931A4E940976B86F2DD507ADA7E84C4FA4183D90D2
+// LINT_TAG 74B64A9863B5DDC6CB3BCCC0399BFDB225B9BE99EA8D99A4554231F377A02A67
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -186,6 +186,26 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                         }
                         if ((!this.editedTraceableCode || options.data == this.editedTraceableCode) && !this.domain.isScreenReadOnly && options.data.businessUnit == this.userData.businessUnit) {
                             container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openManufacturerFindForm(${options.rowIndex})"></i>`)(this.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.manufacturer,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if ((!this.editedTraceableCode || options.data == this.editedTraceableCode) && !this.domain.isScreenReadOnly && options.data.businessUnit == this.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openManufacturerFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }

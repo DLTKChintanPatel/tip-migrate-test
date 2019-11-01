@@ -1,4 +1,4 @@
-// LINT_TAG 188FF35347DCD68D21BFEC1572BD8AFFC69F22C0436780E4AB1695A9DFD4DC92
+// LINT_TAG 4048FFD37920085BDFDEE38C549010C0D9C9D43263DA0734A57544291794CCA9
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -154,6 +154,26 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridFactoryCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.factoryCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridFactoryCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -214,7 +234,7 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
                                 },
                                 "isNew": true
                             };
-                            
+
                             self.caTypeRelFactoryCodeService.updateSaveCaTypeFactoryCdRelRecord(params).then(data => {
                                 if (data.message) {
                                     let warningMessage = self.vari[0][data.message] ? self.vari[0][data.message] : data.message;

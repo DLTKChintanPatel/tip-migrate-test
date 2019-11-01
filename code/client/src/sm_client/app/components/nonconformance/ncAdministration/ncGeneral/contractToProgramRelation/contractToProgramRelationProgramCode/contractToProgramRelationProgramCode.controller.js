@@ -1,4 +1,4 @@
-// LINT_TAG 18BA4CAB36F47C83AF9E3ED2353168A99BBD315C4F964FE048ED272655F45863
+// LINT_TAG 89B9364AEDE22BCA281FC329C6466EBFB369ACE65BAD4BCCAA42CEF8F029F1F9
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -39,7 +39,6 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             this.initLanguage($timeout);
         }
 
-
         var self = this;
         $scope.$on('CONTRACT_CHANGED', function (event, arg) {
             self.contractToProgramRelationGridData = self.domain.contractProgramData;
@@ -57,7 +56,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#contractToProgramRelWarningModal').modal('show');
             }
-        })
+        });
 
         $scope.$on('tip:logout', () => {
             $log.info("contractToProgramRelationProgramCode tip:logout");
@@ -76,17 +75,16 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
 
     loadContractToProgramData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            contract: this.domain.selectedContract.contract,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "contract":     this.domain.selectedContract.contract,
+        };
         this.dataService.getContractProgramData(params)
             .then(data => {
                 $log.info('contractProgramData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#contractToProgramRelWarningModal').modal('show');
-                }
-                else {
+                } else {
                     if (data.data.contractProgramData) {
                         this.domain.contractProgramData = data.data.contractProgramData;
                     } else {
@@ -100,14 +98,13 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
     }
 
     addProgramCodeRelation() {
-        
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
-            gcontractProgramRelPk: 0
-        }
+            "origBusinessUnit":      this.userData.businessUnit,
+            "businessUnit":          this.userData.businessUnit,
+            "gcontractProgramRelPk": 0
+        };
         this.contractToProgramRelationGridData.push(params);
         this.selectedRelation = params;
         let dataGrid = getGridInstance(this.gridListContainer);
@@ -126,7 +123,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
     deleteRelation() {
         let params = {
             "gcontractProgramRelPk": this.selectedRelation.gcontractProgramRelPk,
-            "contract": this.domain.selectedContract.contract
+            "contract":              this.domain.selectedContract.contract
         };
         this.dataService.deleteContractToProgramCode(params).then(data => {
             if (data.data.message) {
@@ -144,8 +141,8 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         let data = [];
         let param = {
             "gcontractProgramRelPk": 0,
-            "programCode": this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
-            "businessUnit": this.selectedRelation.businessUnit
+            "programCode":           this.selectedRelation.programCode ? this.selectedRelation.programCode.toUpperCase() : null,
+            "businessUnit":          this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectProgramFindForm) {
@@ -183,7 +180,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -198,7 +195,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                 dataGrid.selectRows(self.selectedRelation, false);
             }
         };
-        
+
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
         };
@@ -230,8 +227,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             } else {
                 e.cancel = true;
             }
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -265,10 +261,30 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProgramFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.programCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridProgramFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_PROGRAM_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_PROGRAM_CODE
                         },
                     ];
                 }
@@ -287,13 +303,11 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             }
         };
 
-
         return gridConfig;
     }
 
     //Find Form Start
     openGridProgramFindForm(index) {
-
         let datagrid = getGridInstance(this.gridListContainer);
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
         if (this.relationDataEdited && this.LocationGridkey != this.selectedRelation) {
@@ -331,7 +345,6 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
             this.LocationGridkey.origBusinessUnit = data[0].businessUnit;
             this.relationDataEdited = true;
         }
-
     }
     //Find Form End
 
@@ -341,14 +354,17 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
 
         let params = {
             "gContractProgramRel": [],
-            "contract": null
+            "contract":            null
         };
+
+        let exists = false;
+
         for (var i = 0; i < data.length; i++) {
-            if(data[i].programCode){
-                var exists = false;
+            if (data[i].programCode) {
+                exists = false;
                 for (var j = 0; j < this.contractToProgramRelationGridData.length; j++) {
                     exists = false;
-    
+
                     if (!this.multiSelectProgramFindForm && this.gridDataCopyBeforeInserting[j].programCode && (this.gridDataCopyBeforeInserting[j].programCode == data[i].programCode)) {
                         exists = true;
                         break;
@@ -356,34 +372,31 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     var ContractProgramRel = {
                         "gcontractProgramRelPk": 0,
-                        "contract": this.domain.selectedContract.contract,
-                        "programCode": data[i].programCode,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate(),
-                        "businessUnit": data[i].businessUnit,
-                        "origBusinessUnit": data[i].businessUnit,
+                        "contract":              this.domain.selectedContract.contract,
+                        "programCode":           data[i].programCode,
+                        "whoModified":           this.userData.loginId,
+                        "dateModified":          this.getCurrentDate(),
+                        "businessUnit":          data[i].businessUnit,
+                        "origBusinessUnit":      data[i].businessUnit,
                     };
                     params.gContractProgramRel.push(ContractProgramRel);
                     params.oldRecordKey = this.oldRecord.gcontractProgramRelPk ? this.oldRecord.gcontractProgramRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_CONTRACT_TO_PROGRAM_REL_EXIST;
                     angular.element('#contractToProgramRelWarningModal').modal('show');
                     if (data[i].gcontractProgramRelPk == 0) {
                         this.setParamOnError();
-    
                     } else {
                         this.multiSelectProgramFindForm = false;
                     }
-    
                 }
                 params.contract = this.domain.selectedContract.contract;
-            }else{
-                var exists = true;
+            } else {
+                exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_PROGRAM_CODE;
                 angular.element('#contractToProgramRelWarningModal').modal('show');
                 this.setParamOnError();
@@ -402,7 +415,6 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                         this.warningMessage = result.data.message;
                         angular.element('#contractToProgramRelWarningModal').modal('show');
                     }
-
                 } else {
                     if (this.multiSelectProgramFindForm) {
                         this.relationDataEdited = false;
@@ -417,7 +429,7 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         }
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
@@ -426,7 +438,6 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
     }
-
 }
 
 export default contractToProgramRelationProgramCodeController;

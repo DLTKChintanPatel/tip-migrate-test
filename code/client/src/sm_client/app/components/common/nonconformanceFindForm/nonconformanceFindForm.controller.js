@@ -7,6 +7,10 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+import { openFactoryFindForm } from '../factoryFindForm/factoryFindForm.controller';
+import { openCustomerFindForm } from '../customerFindForm/customerFindForm.controller';
+import { openLocationFindForm } from '../locationFindForm/locationFindForm.controller';
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 var parentScope = {};
 
 class NonconformanceFindFormController {
@@ -282,6 +286,26 @@ class NonconformanceFindFormController {
         }, 0);
     }
 
+    queryFactoryCode() {
+        this.handleQuery('factoryQuery');
+        openFactoryFindForm(this);
+    }
+
+    queryLocationCode() {
+        this.handleQuery('locationQuery');
+        openLocationFindForm(this);
+    }
+
+    queryCustomer() {
+        this.handleQuery('customerQuery');
+        openCustomerFindForm(this);
+    }
+
+    queryProgramCode() {
+        this.handleQuery('programQuery');
+        openProgramFindForm(this, null);
+    }
+
     partNumberFindFormGridClickOK (rowsData) {
         angular.element('#partNumberQuery').modal('hide');
         this.findForm.partNumber = rowsData[0].partNumber;
@@ -306,6 +330,31 @@ class NonconformanceFindFormController {
         this.handleOK('receiverQuery');
     }
 
+    factoryFindFormGridClickOK(rowData) {
+        this.findForm.factoryCode = rowData[0].factoryCode;
+        angular.element('#factoryQuery').modal('hide');
+        this.handleOK('factoryQuery');
+    }
+
+    locationFindFormGridClickOK(rowData) {
+        this.findForm.locationCode = rowData[0].locateCode;
+        angular.element('#locationQuery').modal('hide');
+        this.handleOK('locationQuery');
+    }
+
+    customerFindFormGridClickOK(rowData) {
+        this.findForm.customer = rowData[0].customer;
+        angular.element('#customerQuery').modal('hide');
+        this.handleOK('customerQuery');
+    }
+
+    programFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#programQuery').modal( 'hide' );
+        this.findForm.programCode = selectedRow[0].programCode;
+        // angular.element('#nonconformanceQueryTab').modal('show');
+        this.handleOK('programQuery');
+    }
+
     partNumberFindFormClickCancel() {
         angular.element('#partNumberQuery').modal('hide');
         this.handleCancel('partNumberQuery');
@@ -324,6 +373,26 @@ class NonconformanceFindFormController {
     receiverFindFormClickCancel() {
         angular.element('#receiverQuery').modal('hide');
         this.handleCancel('receiverQuery');
+    }
+
+    factoryFindFormClickCancel() {
+        angular.element('#factoryQuery').modal('hide');
+        this.handleCancel('factoryQuery');
+    }
+
+    locationFindFormClickCancel() {
+        angular.element('#locationQuery').modal('hide');
+        this.handleCancel('locationQuery');
+    }
+
+    customerFindFormClickCancel() {
+        angular.element('#customerQuery').modal('hide');
+        this.handleCancel('customerQuery');
+    }
+
+    programFindFormClickCancel () {
+        angular.element('#programQuery').modal( 'hide' );
+        this.handleCancel('programQuery');
     }
 
     handleQuery(id) {

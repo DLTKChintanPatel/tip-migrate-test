@@ -1,4 +1,4 @@
-// LINT_TAG 3595E4188753B2118E1052CF261D5F1744A71260D5CB7DF37D1DF7330928A14
+// LINT_TAG 815E5C274BBF24FD14226989B3AE6FCAA052236B9472A673E87CFCD491E1B0FF
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
@@ -170,6 +170,26 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.critCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -438,8 +458,6 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                     this.loadCommonCritList();
                 }
             });
-        } else {
-
         }
     }
 

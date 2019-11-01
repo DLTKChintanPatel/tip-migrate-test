@@ -1,4 +1,4 @@
-// LINT_TAG 35E7E92F406CA3D6B667A2A27CFD3D8AF8C038D90DF35BC20B5EFDFDEC21FC4B
+// LINT_TAG EB55488A79F6526C2C545657B34890F5C886F58D3182C015DE91271BB4E8F53D
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1214,7 +1214,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.processCodeListGenericName = this.enums.AUDIT_PROCESS_CODE_GRID_GENERIC_NAME;
         this.gridConfigForProcessCodeList = new GridController().getGridDefaultConfig();
         this.gridConfigForProcessCodeList.selection = { "mode": "multiple" };
-        this.gridConfigForProcessCodeList.columns = this.auditIdentificationService.getProcessCodeListGridColumns(vari[0], this.$scope, this.$compile);
+        this.gridConfigForProcessCodeList.columns = this.auditIdentificationService.getProcessCdodeListGridColumns(vari[0], this.$scope, this.$compile);
         this.gridConfigForProcessCodeList.stateStoring = initGridStateStoring(this, this.gridContainerForProcessCodeList, this.processCodeListGenericName);
         this.gridConfigForProcessCodeList.onToolbarPreparing = (e) => getToolBarConfig(e, this, this.gridContainerForProcessCodeList, this.processCodeListGenericName, this.gridConfigList, this.vari[0]);
     }

@@ -1,4 +1,4 @@
-// LINT_TAG 63F3FE76BC775F19AAFFAB0D607D4931D8EE7723ACB614ACFFFDAD87A7AC7431
+// LINT_TAG 50578A14E47C565A89AA5589ABB3ABF05EC61EE2914CA96FFC972CF4A8506245
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -263,6 +263,26 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDisCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.disCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDisCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -329,6 +349,8 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         this.relationNewRecord = false;
         this.newRec = this.selectedRelationIndex;
 
+        let exists = false;
+
         let params = {
             "secGrpToDispCdRelList": [],
             "securityGroup":         null,
@@ -336,7 +358,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         };
         for (var i = 0; i < data.length; i++) {
             if (data[i].disCode) {
-                var exists = false;
+                exists = false;
                 for (var j = 0; j < this.secGrpToDispCdRelationGridData.length; j++) {
                     exists = false;
 
@@ -370,10 +392,10 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                     }
                 }
                 params.securityGroup = this.domain.currentSelectedRecord.securityGroup;
-            } else{
+            } else {
                 let warningMessage = this.vari[0].ENTER_VALID_DISP_CD;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                var exists = true;
+                exists = true;
                 this.setParamOnError();
             }
         }
