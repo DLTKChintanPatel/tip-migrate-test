@@ -55,7 +55,7 @@
                 <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
             </datalist> -->
 
-            <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.primaryGtLocationContact"
+            <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.primaryGtLocationContact"
                 ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
@@ -66,7 +66,7 @@
     <div class="row">
         <div class="col-md-6 col-md-12">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SECONDARY_CONTACT}}">{{vm.vari[0].SECONDARY_CONTACT}}</label>
-            <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.secondaryGtLocationContact"
+            <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.secondaryGtLocationContact"
                 ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm1()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
@@ -77,7 +77,7 @@
     <div class="row">
         <div class="col-md-6 col-md-12">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].ALTERNATE_CONTACT}}">{{vm.vari[0].ALTERNATE_CONTACT}}</label>
-            <input type="text" class="form-control  has-feedback" ng-model="vm.queryData.alternateGtLocationContact"
+            <input type="text" class="form-control  has-feedback" ng-model="vm.domain.queryData.alternateGtLocationContact"
                 ng-disabled="vm.domain.screenIsViewOnly" name="none" autocomplete="off"><span ng-click="vm.openLoginIdFindForm2()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); margin-top: 20px"
                 class="form-control-feedback">
                 <i class="fa fa-ellipsis-v"></i>
