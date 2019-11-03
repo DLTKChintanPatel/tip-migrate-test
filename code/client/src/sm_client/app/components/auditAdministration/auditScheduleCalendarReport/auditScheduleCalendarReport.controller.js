@@ -1,4 +1,4 @@
-// LINT_TAG 5A350476BDB2338A5608A0D5945F79CE6A0958C2869548C2CA011C54F25B31B6
+// LINT_TAG 85B2246905A595D1555DD7A2E5EA90736B1CD82CADA4D0AE02D332898F803B3F
 'use strict';
 import $log from 'hlog';
 import auditAdministrationController from '../auditAdministration.controller';
@@ -28,7 +28,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 365);
         this.record.dateCreatedFrom = fromDate;
-        this.siteCodeMRUList = this.dataService.getMRUList('siteCodeMRU');
+        this.siteCodeList = [];
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.activate();
@@ -67,6 +67,7 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
 
     clearFields() {
         this.record = {};
+        this.siteCodeList = [];
         this.record.waitingAudit = true;
         this.record.startedAudit = false;
         this.record.completedAudit = false;
@@ -176,6 +177,11 @@ class auditScheduleCalendarReportController extends auditAdministrationControlle
     supplierFindFormGridClickOK ( selectedRow ) {
         angular.element( '#supplierQuery' ).modal( 'hide' );
         this.record.supplier = selectedRow.supplierNumber;
+        this.siteCodeList = [];
+        this.siteCodeList.push(selectedRow.siteCode);
+        if (this.siteCodeList.length > 0) {
+            this.record.siteCode = this.siteCodeList[0];
+        }
     }
 
     openLocationCodeFindForm() {
