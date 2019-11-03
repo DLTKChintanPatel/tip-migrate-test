@@ -9368,3 +9368,4 @@ PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Or
 RIFIRSTARTICLEAUDIT = RI First Article Audit
 TASK_PLAN_TEMPLATE = Task Plan Template
 SKIP_PARAMETERS = Skip Parameters
+LOW_LEVEL_PART_NUM_DOES_NOT_EXIST=No Lower Level Component Part Number exists on the Traceable Configuration for this Inventory Item Number's Part Number. Unable to Continue
