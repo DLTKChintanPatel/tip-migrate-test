@@ -1,4 +1,4 @@
-// LINT_TAG 28ADD5753F417336112FAD09C55421B1D5AE957FA5C34E5A69E333F5978200DC
+// LINT_TAG C901951183C966A671B8144ED51B7BB51D8BC94604CF65CAF770453C91DA3754
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1518,7 +1518,10 @@ class ncDiscrepancyController extends NonconformanceController {
             this.ncDiscrepancyService.validateSerialAllotment( params )
                 .then( data =>{
                     if ( data.message ) {
-                        this.warningMessage = data.avaliableSerialNums + " " + this.vari[0].UNASSIGNED_SERIAL_NUMS + " " + data.unassignedSerialNums + " " + this.vari[0].NOT_ALLOCATED;
+                        let message = this.vari[0].SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED;
+                        message = message.replace("%1%", data.avaliableSerialNums);
+                        message = message.replace("%2%", data.unassignedSerialNums);
+                        this.warningMessage = message;
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                         deferred.reject( "serial allotment not valid" );
                     } else {
