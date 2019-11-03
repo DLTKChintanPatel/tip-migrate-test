@@ -1,4 +1,4 @@
-// LINT_TAG 4F7AA8492398C880322CD4685BC998231464FE6AC670C619257AEC1A7E782AE2
+// LINT_TAG 325DDA4B62D5571B398CDE1EB1FFB9155EEAF0A9CE50ABDA063723357FEA64CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2326,6 +2326,23 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return sql.toString();
     }
+    
+    private boolean setVendorContact(StgVendorSites vendorSites, String contactName, String contactPhone, String contactEmail) {
+        if (!isNull(vendorSites.getContact1())) {
+            if (!isNull(vendorSites.getContact2())) {
+                return false;
+            }
+            vendorSites.setContact2(contactName);
+            vendorSites.setContact2Phone(contactPhone);
+            vendorSites.setContact2Email(contactEmail);
+
+        } else {
+            vendorSites.setContact1(contactName);
+            vendorSites.setContact1Phone(contactPhone);
+            vendorSites.setContact1Email(contactEmail);
+        }
+        return true;
+    }
 
     public Boolean processAgentVendor(AgentInfoDTO agentInfo, long logId)
             throws Exception {
@@ -2514,7 +2531,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             currentDate = null;
             logs = new ArrayList<>();
 
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Site Contracts");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Vendor Site Contacts");
 
             if(!isNull(sessionFactoryORA)) {
                 Session session = sessionFactoryORA.openSession();
@@ -2555,16 +2572,17 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String contactName = isNull(queryResult[4]) ? null : queryResult[4].toString();
                         String contactPhone = isNull(queryResult[5]) ? null : queryResult[5].toString();
                         String contactEmail = isNull(queryResult[6]) ? null : queryResult[6].toString();
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
-                                "Vendor Site Contract Record: " + vendorSites.getVendorSitesId() + " Name: " + contactName, logs);
+                        
+                        boolean vendorContactUpdated = setVendorContact(vendorSites, contactName, contactPhone, contactEmail);
 
-                        vendorSites.setContact1(contactName);
-                        vendorSites.setContact2(contactName);
-                        vendorSites.setContact1Phone(contactPhone);
-                        vendorSites.setContact2Phone(contactPhone);
-                        vendorSites.setContact1Email(contactEmail);
-                        vendorSites.setContact2Email(contactEmail);
-
+                        if (vendorContactUpdated) {
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "Vendor Site Contact Record: " + vendorSites.getVendorSitesId() + " Name: " + contactName, logs);
+                        } else {
+                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                                    "Skipping Vendor Site Contact Record: " + vendorSites.getVendorSitesId() + " Name: " + contactName, logs);
+                        }
+                        
                         response = stgVendorDAO.saveVendorSites(vendorSites, false,logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
@@ -2577,7 +2595,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 }
             }
             logs.clear();
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Site Contract");
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Vendor Site Contacts");
 
         } catch (Exception e) {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
