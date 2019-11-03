@@ -1,4 +1,4 @@
-// LINT_TAG 872F79C704A67AD6988EED168A22E68110914DAF987C50F43AFA97F87C49DB98
+// LINT_TAG 18751D8AF757870A8362008797B2487BF4F1A2D5EA3E7FCC1DCA11A982FBD854
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -6,6 +6,8 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openRouteCodeFindForm } from '../../common/routeCodeFindForm/routeCodeFindForm.controller';
+import { hideFirstPane, showFirstPane } from '../../splitter/splitter';
+import GridController, { getGridInstance } from '../../grid/grid.controller';
 
 class SpecificInstructionController extends ComponentController {
     constructor(name, dataService, specificInstructionDomain, specificInstructionService, $state, $stateParams, $q, $scope, mdManufacturingPlanDomain, messageDialogBoxService) {
@@ -26,6 +28,10 @@ class SpecificInstructionController extends ComponentController {
 
         this.domain.accessType = this.userData.menuAccessMap.SFEfrmSnSpecInstruct828.accessType == 'E' ? false : true;
 
+        this.operationStepsGridContainer = "specInstSplitScreenOpStepGridContainer";
+        this.operationStepsGridGenericName = "specInstSplitScreenOpStepGridGenericName";
+        this.operationStepsGridConfig = this.getOperationStepsGridConfig();
+
         this.isFromMfgPlan = this.$state.current.name
             .includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions');
 
@@ -39,6 +45,10 @@ class SpecificInstructionController extends ComponentController {
             this.hideRefreshBtn = true;
             this.hideAddToPlan = true;
             this.mdManufacturingPlanDomain = {};
+            this.hideCurrentOpFilter = true;
+            hideFirstPane('specificInstructionSplitter');
+        } else {
+            this.getOperationStepsOfRoutingUnderMFGPlan();
         }
 
         this.initStateForManufacturingPlan();
@@ -271,6 +281,120 @@ class SpecificInstructionController extends ComponentController {
     goToRoutingOperationSteps() {
         this.mdManufacturingPlanDomain.currentSelectedSpecificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
         this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingopstep');
+    }
+
+    getOperationStepsOfRoutingUnderMFGPlan() {
+        if (this.isInMfgPlanSpecificInstruction() && this.mdManufacturingPlanDomain
+        && !this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions") && this.domain.reloadOpSteps) {
+            this.domain.reloadOpSteps = false;
+            if (this.mdManufacturingPlanDomain.routingData && this.mdManufacturingPlanDomain.routingData.operationSteps) {
+                this.domain.operationStepsGridData = this.mdManufacturingPlanDomain.routingData.operationSteps;
+            } else {
+                let params = {
+                    "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+                    "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+                    "businessUnit": this.userData.businessUnit
+                };
+                if (params.planNumber && params.planRevision && params.businessUnit) {
+                    this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
+                        console.log(data);
+                        if (data.data.message) {
+                            this.warningMessage = data.data.message;
+                            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (!data.data) {
+                                data.data = {};
+                            }
+                            this.domain.operationStepsGridData = data.data.operationSteps ? data.data.operationSteps : [];
+                            if (this.domain.operationStepsGridData.length > 0) {
+                                this.domain.selectedStep = this.domain.operationStepsGridData[0];
+                            }
+                        }
+                    });
+                }
+            }
+        }
+    }
+
+    getSplitScreenOpStepsGridColums(lang) {
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'stepOrder',
+            "caption":   lang.STEP_ORDER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'stepOrderDesc',
+            "caption":   lang.STEP_ORDER_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'stepOrderSub',
+            "caption":   lang.SUB_STEP_ORDER
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationCode',
+            "caption":   lang.OPERATION_CODE
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'operationDesc',
+            "caption":   lang.OPERATION_CODE_DESCRIPTION
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'launchExternalType',
+            "caption":   lang.OPERATION_METHOD
+        }
+        ];
+        return columns;
+    }
+
+    getOperationStepsGridConfig() {
+        var self = this;
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        //When user reload the page then vari is null that's why we are passing empty object to prevent exception
+        gridConfig.columns = this.getSplitScreenOpStepsGridColums(this.vari ? this.vari[0] : {});
+        gridConfig.columnAutoWidth = true;
+        gridConfig.wordWrapEnabled = true;
+        gridConfig['selection'] = { "mode": 'single' };
+        gridConfig.bindingOptions = {
+            "dataSource": "vm.results"
+        };
+        let superOnContentReady = gridConfig.onContentReady;
+        gridConfig.onContentReady = ( e ) => {
+            $log.info( 'onContentReady', e );
+            superOnContentReady(e);
+            if ((!e.selectedRowsData || (e.selectedRowsData && e.selectedRowsData.length < 1)) && !self.objectIsEmpty(self.domain.selectedStep)) {
+                let selectedIndex = self.domain.operationStepsGridData.indexOf(self.domain.selectedStep);
+                e.component.selectRowsByIndexes([ selectedIndex ]);
+            }
+        };
+        gridConfig.onSelectionChanged = ( e ) => {
+            $log.info( 'onSelectionChanged', e );
+            let selectedIndex = self.domain.operationStepsGridData.indexOf(e.selectedRowsData[0]);
+            self.domain.selectedStep = self.domain.operationStepsGridData[selectedIndex];
+            // e.component.selectRowsByIndexes([selectedIndex]);
+            self.specificInstructionScope.$broadcast('OPERATION_STEP_SELECTION_CHANGED');
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+        };
+        return gridConfig;
+    }
+
+    toggleShowCurrentOperation() {
+        this.domain.showCurrentOperationSelected = !this.domain.showCurrentOperationSelected;
+        this.specificInstructionScope.$broadcast('CURRENT_OPERATION_SWITCH_TOGGLED');
+    }
+
+    broadCastToRefreshSpecList() {
+        this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+    }
+
+    setCurrentOpFilter(flag) {
+        this.domain.showCurrentOperationSelected  = flag;
     }
 }
 
