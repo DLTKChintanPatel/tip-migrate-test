@@ -2045,10 +2045,10 @@ public class CommonCodeMaintService {
                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
-            //response.setToolLimitationCode(gtToolLimitations.getRStatus());
+            response.setStatus(gtToolLimitations.getRStatus());
+            response.setBusinessUnit(gtToolLimitations.getBusinessUnit());
             response.setToolLimitationDesc(gtToolLimitations.getToolLimitationDesc());
             response.setToolLimitationCode(gtToolLimitations.getToolLimitationCode());
-            response.setToolLimitationCode(gtToolLimitations.getRStatus());
             response.setDateRevised(gtToolLimitations.getDateRevised());
             response.setRevisedBy(gtToolLimitations.getRevisedBy());
             //response.setToolLimitationDesc(getToolLimitationDesc.getToolLimitationDesc());
@@ -2200,6 +2200,8 @@ public class CommonCodeMaintService {
                 gtCategory.setRevisedBy(userInfo.getLoginId());
                 gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
             }
+            response.setBusinessUnit(gtCategory.getBusinessUnit());
+            response.setStatus(gtCategory.getRStatus());
             response.setCategory(gtCategory.getCategory());
             response.setCategoryDesc(gtCategory.getCategoryDesc());
             response.setRevisedBy(gtCategory.getRevisedBy());
@@ -2404,6 +2406,8 @@ public class CommonCodeMaintService {
                 gtToolClass.setToolClassDesc(req.getToolClassDesc());
                 gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
             }
+            response.setStatus(gtToolClass.getRStatus());
+            response.setBusinessUnit(gtToolClass.getBusinessUnit());
             response.setToolClass(gtToolClass.getToolClass());
             response.setToolClassDesc(gtToolClass.getToolClassDesc());
             response.setRevisedBy(gtToolClass.getRevisedBy());
