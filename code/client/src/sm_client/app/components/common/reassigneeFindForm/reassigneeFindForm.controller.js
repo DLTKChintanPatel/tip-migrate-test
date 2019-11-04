@@ -112,7 +112,7 @@ class ReassigneeFindFormController {
                 this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.assigneeListGridData = data.data.assigneeRecordList;
-                if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'loginId' ) {
+                if (fromModuleScreen == "LOGIN_ID" || this.searchBy === 'person' ) {
                     this.assigneeListGridData = this.assigneeListGridData.filter(function (row) {
                         return row.loginId ? true : false;
                     });
