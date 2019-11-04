@@ -11,6 +11,7 @@ import { openLocationFindForm } from '../../../common/locationFindForm/locationF
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class GTMasterIdentificationController extends GTMasterController {
     constructor(gtMasterIdentificationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
@@ -1198,7 +1199,7 @@ class GTMasterIdentificationController extends GTMasterController {
                 "dataSourceName":          "domain.gtMaster",
                 "bindValue":               "technician",
                 "ngChangeEventName":       "dataModified",
-                "ngClickEventName":        "openPartNumberFindForm",
+                "ngClickEventName":        "openLoginIdFindForm",
                 "isDrilldown":             true,
                 "drilldownClickEventName": "drilldownTechnician",
                 "isLockIconVisible":       false,
@@ -2144,6 +2145,16 @@ class GTMasterIdentificationController extends GTMasterController {
         angular.element('#partNumberQuery').modal('hide');
         angular.element( '#productTabId' ).trigger( 'click' );
         this.domain.gtMaster.partNumber = selectedRow[0].partNumber;
+        this.dataModified();
+    }
+    openLoginIdFindForm() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        this.domain.gtMaster.technician = rows[0].loginId;
         this.dataModified();
     }
 
