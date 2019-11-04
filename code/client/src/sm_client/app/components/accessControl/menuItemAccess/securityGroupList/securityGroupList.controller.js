@@ -1,4 +1,4 @@
-// LINT_TAG 692EB3F82ED3B5EF3122BC9690B427F49875B07A394401462A2849B5730B762B
+// LINT_TAG C30E653C995DCBB2AA50B16DE4247B0DBE4B3099CEE51B142E6F37E7CE269B53
 'use strict';
 import $log from 'hlog';
 import MenuItemAccessController from '../menuItemAccess.controller';
@@ -117,25 +117,26 @@ class SecurityGroupListController extends MenuItemAccessController {
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
                 }
+                if (self.mapSource) {
+                    self.mapSource.filter(filter ? filter : null);
+                    self.mapSource.sort(sortOptions ? sortOptions : null);
 
-                self.mapSource.filter(filter ? filter : null);
-                self.mapSource.sort(sortOptions ? sortOptions : null);
+                    self.domain.currentSecurityGroupGridResults = self.mapSource.store()._array;
 
-                self.domain.currentSecurityGroupGridResults = self.mapSource.store()._array;
-
-                if (filter || sortOptions) {
-                    self.mapSource.load()
-                        .done(function (items) {
-                            $log.info('My filtered datasource', items);
-                            self.domain.currentSecurityGroupGridResults = items;
-                            if (!self.domain.firstLoad) {
-                                self.domain.currentRecordIndex = 0;
-                                self.setRecord((self.domain.currentSecurityGroupGridResults[self.domain.currentRecordIndex]));
-                                self.changeSelectedRow();
-                            } else {
-                                self.domain.firstLoad = false;
-                            }
-                        });
+                    if (filter || sortOptions) {
+                        self.mapSource.load()
+                            .done(function (items) {
+                                $log.info('My filtered datasource', items);
+                                self.domain.currentSecurityGroupGridResults = items;
+                                if (!self.domain.firstLoad) {
+                                    self.domain.currentRecordIndex = 0;
+                                    self.setRecord((self.domain.currentSecurityGroupGridResults[self.domain.currentRecordIndex]));
+                                    self.changeSelectedRow();
+                                } else {
+                                    self.domain.firstLoad = false;
+                                }
+                            });
+                    }
                 }
             }
         };
