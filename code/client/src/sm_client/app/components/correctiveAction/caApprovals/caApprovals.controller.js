@@ -1,4 +1,4 @@
-// LINT_TAG 5E1EE640778F553EDCE6C5EFCBEEE6388CA7D9E7654082F28FCA087126896DE1
+// LINT_TAG BFE58F27A24EB2C0211136790438ACC256CE86A824DA1691B4659AA31438365A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -8,8 +8,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
 
 class CaApprovalsController extends CorrectiveActionController {
-    constructor ( caApprovalsService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
-        super( 'caApprovals', dataService, correctiveactiondomain, caApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
+    constructor ( caApprovalsService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
+        super( 'caApprovals', dataService, correctiveactiondomain, caApprovalsService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService );
         this.scope = $scope;
         this.stateName = $state.current.name;
         this.location = $location;
@@ -838,6 +838,7 @@ class CaApprovalsController extends CorrectiveActionController {
                 if ( ( !super.getGoingToState().includes( "app.correctiveaction" ) || super.getGoingToState().includes( "app.correctiveaction.calist" ) ) && this.caRecord && this.caRecord.casn > 0 ) {
                     super.unlockCa( this.caRecord.casn );
                     this.domain.setCaReturnState(null);
+                    this.domain.lockedByOther = false;
                 }
                 doLogout = false;
                 break;

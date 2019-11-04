@@ -1,4 +1,4 @@
-// LINT_TAG 9C82F1A5DA8AC9DD7073353CB84E975E5FE409C5F35B67768CE8D9B60553CC68
+// LINT_TAG 834D100B6061B15F60454F23A2A7597F1C9671AAD4141F0B8649A67389EFD47
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -2367,10 +2367,10 @@ class IpInspectResultController extends IpInspectController {
                 nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
             } else { //For lot qty > 1, if any failed criteria has failed the entire lot, then the NC's qty NC will be the lot qty.
                 let failedFullQty = nonconformanceListDto.defects.some( defect =>{
-                    return defect.failQty == this.ipRecordData.lotQty;
+                    return defect.failQty == this.inspectionData.ipRec.lotQty;
                 } );
                 if ( failedFullQty ) {
-                    nonconformanceListDto.ncQty = this.ipRecordData.lotQty;
+                    nonconformanceListDto.ncQty = this.inspectionData.ipRec.lotQty;
                 }
             }
 

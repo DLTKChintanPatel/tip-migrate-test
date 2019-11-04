@@ -1,4 +1,4 @@
-// LINT_TAG A5B3D86C51A37A7DCECE97B8A9334A4C6326C52A723F7AB9288057FF73FB6700
+// LINT_TAG 2A34CF6C721ED3605B8501C20F5B18983B367C78273FE73D3938C4F504A9868E
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -27,8 +27,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class CaIdentificationController extends CorrectiveActionController {
-    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, nonconformancedomain, complainthandlingdomain ) {
-        super('caIdentification', dataService, correctiveactiondomain, caIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
+    constructor(caIdentificationService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, nonconformancedomain, complainthandlingdomain, notificationService ) {
+        super('caIdentification', dataService, correctiveactiondomain, caIdentificationService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService );
         this.stateName = $state.current.name;
         this.state = $state;
         this.stateParams = $stateParams;
@@ -310,6 +310,10 @@ class CaIdentificationController extends CorrectiveActionController {
         this.userAcceptedAllWarnings = false;
         this.userAcceptedClientWarnings = false;
         this.domain.setIsCaUpdating(true);
+        //Lock the record
+        if (this.domain.lockedSn != this.caRecord.casn) {
+            super.lockCa(this.caRecord.casn);
+        }
     }
 
     defaultUiFields() {
@@ -1288,9 +1292,9 @@ class CaIdentificationController extends CorrectiveActionController {
 
     loadCAIdentificationData() {
         this.bindDataToScreen();
-        if (this.caRecord && this.caRecord.casn > 0) {
-            super.lockCa(this.caRecord.casn);
-        }
+        // if (this.caRecord && this.caRecord.casn > 0) {
+        //     super.lockCa(this.caRecord.casn);
+        // }
     }
 
     processIdentification(path) {
@@ -1611,7 +1615,6 @@ class CaIdentificationController extends CorrectiveActionController {
                                 } else {
                                     this.domain.setIsCaCreating(false);
                                     this.domain.setIsCaUpdating(false);
-
                                     if (this.caRecord.casn) {
                                         this.caRecord = this.caData.caResults = angular.copy(data.caRecord);
                                         super.setHeaderInfo(this.caRecord, this.parentScope);
@@ -1655,7 +1658,9 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.domain.setSelectedListRow(this.caRecord);
                                         // this.caLinkedDocumentGridData = data.caLinkedDocuments;
                                     }
-
+                                    if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                                        this.unlockCa(this.domain.getCaRecord().casn);
+                                    }
                                     if (coRecordParams.isCaCreating) {
                                         if (this.stateParams.isCreateFromOtherMod) {
                                             this.handleCreatedCaRecordFromNC(this.caRecord);
@@ -1988,6 +1993,25 @@ class CaIdentificationController extends CorrectiveActionController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.caRecord && this.caRecord.casn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.caRecord.casn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessCaIdent').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessCaIdent').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
+                    }
+                }
                 // this.drawAsterisks();
                 this.updateViews();
                 if (!this.caRecord) {
@@ -2312,6 +2336,8 @@ class CaIdentificationController extends CorrectiveActionController {
                     super.unlockCa(this.caRecord.casn);
                     this.domain.setCaReturnState(null);
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -2323,6 +2349,7 @@ class CaIdentificationController extends CorrectiveActionController {
                 if (this.caRecord && this.caRecord.casn > 0) {
                     this.saveData(true);
                     super.unlockCa(this.caRecord.casn);
+                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;

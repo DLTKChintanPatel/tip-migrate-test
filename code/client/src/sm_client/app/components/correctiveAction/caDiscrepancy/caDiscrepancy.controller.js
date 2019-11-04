@@ -1,4 +1,4 @@
-// LINT_TAG 121FEF5CF18602B03E0951A9944C96BA52190C1D7A4990853F38731EB9DE832D
+// LINT_TAG 397E3E7EAD05E2D40BC24E2C9267C2CBF57FE78FCDC732DB3A38B5C3A6A3B420
 
 'use strict';
 import $log from 'hlog';
@@ -10,8 +10,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 
 class caDiscrepancyController extends CorrectiveActionController {
-    constructor ( caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
-        super( 'caDiscrepancy', dataService, correctiveactiondomain, caDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
+    constructor ( caDiscrepancyService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
+        super( 'caDiscrepancy', dataService, correctiveactiondomain, caDiscrepancyService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService );
         this.stateName = $state.current.name;
         this.caDiscrepancyService = caDiscrepancyService;
         this.lookUp = {};
@@ -277,6 +277,10 @@ class caDiscrepancyController extends CorrectiveActionController {
 
     dataModified () {
         this.domain.setIsCaUpdating( true );
+        //Lock the record
+        if (this.domain.lockedSn != this.caRecord.casn) {
+            super.lockCa(this.caRecord.casn);
+        }
     }
 
     defaultUiFields () {
@@ -697,7 +701,7 @@ class caDiscrepancyController extends CorrectiveActionController {
     loadCADiscrepancyData () {
         this.bindDataToScreen();
         if ( this.caRecord && this.caRecord.casn > 0 ) {
-            super.lockCa( this.caRecord.casn );
+            // super.lockCa( this.caRecord.casn );
             super.setHeaderInfo(this.caRecord, this.parentScope);
         }
     }
@@ -1157,6 +1161,9 @@ class caDiscrepancyController extends CorrectiveActionController {
         $log.info( 'updateViews' );
         this.domain.setIsCaCreating( false );
         this.domain.setIsCaUpdating( false );
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+            this.unlockCa(this.domain.getCaRecord().casn);
+        }
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );
         this.forcedProcessCode();
         this.formatDate();
@@ -1712,6 +1719,25 @@ class caDiscrepancyController extends CorrectiveActionController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.caRecord && this.caRecord.casn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.caRecord.casn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessCaDis').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessCaDis').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
+                    }
+                }
                 this.updateViews();
             });
         });
@@ -1987,6 +2013,8 @@ class caDiscrepancyController extends CorrectiveActionController {
                 } else {
                     this.updateMemosTextForLetter();
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -2003,9 +2031,9 @@ class caDiscrepancyController extends CorrectiveActionController {
             case "tip:logout":
                 super.cleanup();
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
-                    this.saveData( true ).then(() => {
-                        super.unlockCa( this.caRecord.casn );
-                    });
+                    this.saveData( true );
+                    super.unlockCa( this.caRecord.casn );
+                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;

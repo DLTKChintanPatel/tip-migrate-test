@@ -1,4 +1,4 @@
-// LINT_TAG 54C31653E33AF21D4D2F469FC3CA105B8CE317B6287E42813C6410DCE22EFA8D
+// LINT_TAG 9126D69F00166C8A9BF6970910E4EAF66364048BDFDC6C525236BDF9BB94FF66
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -8,8 +8,8 @@ import GridController from '../../grid/grid.controller';
 import CorrectiveActionController from '../correctiveAction.controller';
 
 class caCauseCorrectiveActionController extends CorrectiveActionController {
-    constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
-        super( 'caCauseCorrectiveAction', dataService, correctiveactiondomain, caCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
+    constructor ( caCauseCorrectiveActionService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
+        super( 'caCauseCorrectiveAction', dataService, correctiveactiondomain, caCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService );
         this.stateName = $state.current.name;
         this.caCauseCorrectiveActionService = caCauseCorrectiveActionService;
         this.lookUp = {};
@@ -349,6 +349,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     dataModified () {
         this.userAcceptedAllWarnings = false;
         this.domain.setIsCaUpdating( true );
+        //Lock the record
+        if (this.domain.lockedSn != this.caRecord.casn) {
+            super.lockCa(this.caRecord.casn);
+        }
     }
 
     causeCodeModified() {
@@ -859,7 +863,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
     loadCaData () {
         this.bindDataToScreen();
         if ( this.caRecord && this.caRecord.casn > 0 ) {
-            super.lockCa( this.caRecord.casn );
+            // super.lockCa( this.caRecord.casn );
             super.setHeaderInfo(this.caRecord, this.parentScope);
         }
     }
@@ -1038,6 +1042,9 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                             this.caLineItem = this.getCALine(this.caData.calineCaCo, this.getLetterFromNumber(this.scope.currentNumber));
                             if (!stopViewUpdate) {
                                 this.updateViews();
+                            }
+                            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                                this.unlockCa(this.domain.getCaRecord().casn);
                             }
                             // this.formatDate();
                             // this.domain.setCAList(this.caListGridData);
@@ -1677,6 +1684,25 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                     }
                 }
                 this.enableDisableFields();
+                if (this.caRecord && this.caRecord.casn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.caRecord.casn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessCaCause').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessCaCause').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
+                    }
+                }
                 this.updateViews();
             });
         });
@@ -1949,6 +1975,8 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 } else {
                     this.updateMemosTextForLetter();
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -1965,6 +1993,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
                     this.saveData( true );
                     super.unlockCa( this.caRecord.casn );
+                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
