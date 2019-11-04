@@ -1054,6 +1054,7 @@ class IpInspectController extends ComponentController {
                             }
                             self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
                             self.domain.currentIpGridResults[self.domain.currentIpRecordIndex] = data.ipRec;
+                            self.domain.ipSelectRow =  self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
                             self.scope.$broadcast( 'IP_RECORD_CHANGED' );
                         } else if ( data.ipRec ) {
                             self.domain.ipInspectListGridData.push( data.ipRec );
@@ -1749,6 +1750,7 @@ class IpInspectController extends ComponentController {
         this.newRec.enumTypes = this.enums.iptype;
         if (isInitiating) {
             this.newRec = this.domain.ipSelectRow;
+            this.newRec.enumTypes = this.enums.iptype;
             if (this.domain.ipDtoOrig) {
                 this.domain.ipDto = angular.copy(this.domain.ipDtoOrig);
             }
@@ -2947,6 +2949,7 @@ class IpInspectController extends ComponentController {
                     if (this.$state.current.name.includes("shopfloorexecution.sfeipinspect")) {
                         this.$state.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
                     } else if (this.$state.current.name.includes("app.ipinspect")) {
+                        this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.$state.go( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
                     }
                 }
