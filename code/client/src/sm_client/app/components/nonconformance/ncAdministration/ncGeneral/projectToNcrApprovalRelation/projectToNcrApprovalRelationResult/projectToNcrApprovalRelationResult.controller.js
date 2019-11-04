@@ -1,4 +1,4 @@
-// LINT_TAG 2C187692A776AE9063C59526A6B812F45FCDD57FC097FD85CDC073FBEB1B1C5
+// LINT_TAG D381331F45CC37B6D258636D6458929871367CC90C3FA62FB652997C51C235AF
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -40,7 +40,6 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
             this.initLanguage($timeout);
         }
 
-
         var self = this;
         $scope.$on('PROJECT_CHANGED', function (event, arg) {
             self.projectToNcrApprovalRelationGridData = self.domain.projectNcrApprovalData;
@@ -78,22 +77,21 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
 
     loadProjectToNcrApprovalData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            project: this.domain.selectedProject.project,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "project":      this.domain.selectedProject.project,
+        };
         this.dataService.getProjectNcrApprovalData(params)
             .then(data => {
                 $log.info('projectNcrApprovalData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.projectNcrApprovalData){
+                } else {
+                    if (data.data.projectNcrApprovalData) {
                         this.domain.projectNcrApprovalData = data.data.projectNcrApprovalData;
-                    }else{
+                    } else {
                         this.domain.projectNcrApprovalData = [];
-                    }  
+                    }
                     this.projectToNcrApprovalRelationGridData = this.domain.projectNcrApprovalData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
@@ -105,10 +103,10 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
-            ncProLogPk: 0
-        }
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit,
+            "ncProLogPk":       0
+        };
         this.projectToNcrApprovalRelationGridData.push(params);
         this.selectedRelationIndex = this.projectToNcrApprovalRelationGridData.length - 1;
         this.selectedRelation = this.projectToNcrApprovalRelationGridData[this.selectedRelationIndex];
@@ -129,7 +127,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
     deleteRelation() {
         let params = {
             "ncProLogPk": this.selectedRelation.ncProLogPk,
-            "ncProject": this.domain.selectedProject.project
+            "ncProject":  this.domain.selectedProject.project
         };
         this.dataService.deleteProjectToNcrApprovalCode(params).then(data => {
             if (data.data.message) {
@@ -157,8 +155,8 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
     saveLoginIdRelation() {
         let data = [];
         let param = {
-            "ncProLogPk": 0,
-            "loginid": this.selectedRelation.loginid ? this.selectedRelation.loginid: null,
+            "ncProLogPk":   0,
+            "loginid":      this.selectedRelation.loginid ? this.selectedRelation.loginid : null,
             "businessUnit": this.selectedRelation.businessUnit
         };
         data.push(param);
@@ -197,7 +195,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -224,7 +222,6 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -245,8 +242,7 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -261,9 +257,9 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'loginid') {
                     col.cellTemplate = (container, options) => {
@@ -276,10 +272,27 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.loginid,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_LOGIN_ID
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
                         },
                     ];
                 }
@@ -298,18 +311,15 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
             }
         };
 
-
         return gridConfig;
     }
 
     //Find Form Start
     openGridloginIdFindForm(index) {
-
         let datagrid = getGridInstance(this.gridListContainer);
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = angular.copy(this.projectToNcrApprovalRelationGridData);
         this.oldRecord = this.LocationGridkey;
-
 
         this.multiSelectLoginIdFindForm = false;
         angular.element('#loginIdQuery').modal('show');
@@ -338,7 +348,6 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }
-
     }
     //Find Form End
 
@@ -349,15 +358,18 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
 
         let params = {
             "ncProjectToLoginRel": [],
-            "ncProject": null
+            "ncProject":           null
         };
+
+        let exists = false;
+
         for (var i = 0; i < data.length; i++) {
-            if(data[i].loginId ? data[i].loginId : data[i].loginid){
-                var exists = false;
-                let loginId = data[i].loginId ? data[i].loginId : data[i].loginid
+            if (data[i].loginId ? data[i].loginId : data[i].loginid) {
+                exists = false;
+                let loginId = data[i].loginId ? data[i].loginId : data[i].loginid;
                 for (var j = 0; j < this.projectToNcrApprovalRelationGridData.length; j++) {
                     exists = false;
-    
+
                     if (!this.multiSelectLoginIdFindForm && this.gridDataCopyBeforeInserting[j].loginid && (this.gridDataCopyBeforeInserting[j].loginid == loginId)) {
                         exists = true;
                         break;
@@ -365,38 +377,35 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     var ProjectNcrApprovalRel = {
-                        "ncProLogPk": 0,
-                        "ncProject": this.domain.selectedProject.project,
-                        "loginid": loginId,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate(),
-                        "businessUnit": this.userData.businessUnit,
+                        "ncProLogPk":       0,
+                        "ncProject":        this.domain.selectedProject.project,
+                        "loginid":          loginId,
+                        "whoModified":      this.userData.loginId,
+                        "dateModified":     this.getCurrentDate(),
+                        "businessUnit":     this.userData.businessUnit,
                         "origBusinessUnit": this.userData.businessUnit,
                     };
                     params.ncProjectToLoginRel.push(ProjectNcrApprovalRel);
                     params.oldRecordKey = this.oldRecord.ncProLogPk ? this.oldRecord.ncProLogPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_LOGIN_ID_REL_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_PROJECT_TO_LOGIN_ID_REL_EXIST;
                     angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
                     if (data[i].ncProLogPk == 0) {
                         this.setParamOnError();
                     } else {
                         this.multiSelectLoginIdFindForm = false;
                     }
-    
                 }
                 params.ncProject = this.domain.selectedProject.project;
-            }else{
-                var exists = true;
+            } else {
+                exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
                 angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
                 this.setParamOnError();
             }
-
         }
         if (!exists) {
             this.dataService.saveProjectToNcrApprovalCode(params).then(result => {
@@ -404,14 +413,13 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                     if (result.data.message == "ENTER_VALID_LOGIN_ID") {
                         this.warningMessage = this.vari[0].ENTER_VALID_LOGIN_ID;
                         angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
-                        if(this.oldRecord.ncProLogPk != 0){
+                        if (this.oldRecord.ncProLogPk != 0) {
                             this.loadProjectToNcrApprovalData();
-                        }    
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#projectToNcrApprovalRelWarningModal').modal('show');
                     }
-
                 } else {
                     if (this.multiSelectLoginIdFindForm) {
                         this.relationDataEdited = false;
@@ -425,18 +433,16 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
         }
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
-
     }
-    
+
     getCurrentDate() {
         let currentDate = new Date();
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
     }
-
 }
 
 export default projectToNcrApprovalRelationResultController;

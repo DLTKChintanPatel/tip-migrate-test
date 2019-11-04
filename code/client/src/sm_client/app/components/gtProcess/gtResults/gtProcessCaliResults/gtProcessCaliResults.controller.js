@@ -1,4 +1,4 @@
-// LINT_TAG BF021CED4AE601A3BD9C170A7AC2CAC174D7C197F6972CD82F66D4657496D05E
+// LINT_TAG 9D5DD08E804BBD1643C60A06D14D33C0E9CD82AC8D768EE9941AE251AF3BDFB1
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -17,6 +17,7 @@ import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierF
 import { openStandardTextFindForm } from '../../../common/standardTextFindForm/standardTextFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class GtProcessCaliResultsController extends GtResultController {
     constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService) {
@@ -222,13 +223,11 @@ class GtProcessCaliResultsController extends GtResultController {
 
     loadResultRemarks() {
         let self = this;
-        $("#inspRemarks").attr('contenteditable', !this.screenIsReadOnly());
         this.currentCalibRec.isRemarkRevised = 'F';
         this.getMemoText(this.currentCalibRec.calRecMtsn).then(data => {
             self.timeout(function() {
                 self.currentCalibRec.remarkText = data;
                 self.orignalCalibRec.remarkText = data;
-                $("#inspRemarks").html(data);
             });
         }).catch(err => {
             // self.showWarningMessages(err);
@@ -324,6 +323,26 @@ class GtProcessCaliResultsController extends GtResultController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.toolNum,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     // col.validationRules = [
                     //     {
                     //         type: "required",
@@ -379,17 +398,19 @@ class GtProcessCaliResultsController extends GtResultController {
             "ngChangeEventName": "screenDataModified",
         },
         {
-            "id":                    "supplier",
-            "elementType":           "searchableinput",
-            "displayLabelID":        "SUPPLIER",
-            "isVisible":             true,
-            "isReadOnly":            true,
-            "dataSourceName":        "currentCalibRec",
-            "bindValue":             "supplier",
-            "ngClickEventName":      "handleSupplierFindForm",
-            "isRequiredIconVisible": false,
-            "ngChangeEventName":     "screenDataModified",
-            "ngBlurEventName":       "checkSupplier"
+            "id":                      "supplier",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "SUPPLIER",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "dataSourceName":          "currentCalibRec",
+            "bindValue":               "supplier",
+            "ngClickEventName":        "handleSupplierFindForm",
+            "isRequiredIconVisible":   false,
+            "ngChangeEventName":       "screenDataModified",
+            "ngBlurEventName":         "checkSupplier",
+            "isDrilldown":             true,
+            "drilldownClickEventName": "supplierDrillDownOpen"
 
         },
         {
@@ -827,7 +848,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "isUpdating":               !isComplete,
             "gtCalRecordDTO":           currentCalibRec,
             "userAcceptedAllWarnings":  this.userAcceptedAllWarnings,
-            "gtType":                   this.domain.gtType,
+            "gtType":                   this.domain.gtType.gtype,
             "businessUnit":             this.domain.gtSelectRow.businessUnit,
             "gtsn":                     this.domain.gtSelectRow.gtsn,
             "toolValidWarningAccepted": this.toolValidWarningAccepted ? true : false,
@@ -1290,8 +1311,6 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     remarkChanged() {
-        //this.currentCalibRec.remarkText = $("inspRemarks").html();
-        this.currentCalibRec.remarkText = this.remarkText;
         this.currentCalibRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
@@ -1443,6 +1462,49 @@ class GtProcessCaliResultsController extends GtResultController {
         params.gtsn = this.domain.gtSelectRow.gtsn;
         params.businessUnit = this.userData.businessUnit;
         return params;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.remarkChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.screenIsReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentCalibRec.remarkText',
+            "readOnly": 'vm.screenIsReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.currentCalibRec.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.currentCalibRec.siteCode);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            //this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

@@ -1,8 +1,8 @@
 <div role="tabpanel" class="tab-pane active white-bk" id="repor">
     <div class="row ">
         <div class="col-md-8">
-            <label>{{vm.vari[0].PARENT_DOCUMENT_BOX_NEEDS_TO_BE_CHECKED_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS}}</label>
-                <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('DM', vm.domain.dmData.dmRecord.dmsn, vm.domain.dmData.dmRecord.businessUnit)" style="margin-top:25px">{{vm.vari[0].AUDIT_TRAIL}}</button>
+            <label>{{vm.vari[0].THIS_DOCUMENT_MUST_BE_FLAGGED_AS_A_PARENT_DOCUMENT_TO_ADD_ASSOCIATED_CHILD_DOCUMENTS}}</label>
+            <button class="btn btn-md btn-primary" ng-disabled="vm.isFromIpUiConfig" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-click="vm.showAuditTrail('DM', vm.domain.dmData.dmRecord.dmsn, vm.domain.dmData.dmRecord.businessUnit)" style="margin-top:25px">{{vm.vari[0].AUDIT_TRAIL}}</button>
         </div>
         <div class="col-md-4">
             <div class="pull-right">
@@ -25,6 +25,12 @@
         </div>
     </div>
     <div class="row">
+        <div class="col-md-12">
+            <label>{{vm.vari[0].PARENT_DOCUMENT}}</label>
+            <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.relationIsScreenReadOnly" ng-change="vm.dataUpdated()" ng-model="vm.domain.dmData.dmRecord.parentDocument"/>
+        </div>
+    </div>
+    <div class="row">
         <div class="col-xs-12">
             <tipgrid
                 gridcontainer="vm.gridContainer"
@@ -44,6 +50,6 @@
 <!-- audit trail -->
 <div ng-include="'./app/common/html/global/auditTrail.html'"></div>
 
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
-<tipdmnumberfindform lang="vm.vari[0]" pagescope="vm"></tipdmnumberfindform>
+<!-- <tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tiplocationfindform"></tiplocationfindform> -->
+<!-- <tipreassigneefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipreassigneefindform"></tipreassigneefindform> -->
+<tipdmnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipdmnumberfindform"></tipdmnumberfindform>

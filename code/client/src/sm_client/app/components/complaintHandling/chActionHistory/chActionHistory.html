@@ -27,14 +27,14 @@
         </div>
         <div class="row">
             <div class="col-sm-12" style="padding-bottom: 25px">
-                <textarea class="form-control" rows="6" ng-model="vm.currentActionHistoryComments" readonly></textarea><!--ng-model=""-->
+                <div id="instructionsMemo" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
     </div>
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessChAction" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessChAction" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -47,4 +47,4 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<!-- <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->

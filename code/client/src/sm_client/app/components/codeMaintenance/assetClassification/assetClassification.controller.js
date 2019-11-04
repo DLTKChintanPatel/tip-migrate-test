@@ -64,8 +64,9 @@ class AssetClassificationController extends CodeMaintenanceController {
                     angular.element('#warningMessassetClassificationFormView').modal('show');
                 } else {
                     if (this.domain.newRecord == true) {
-                        this.domain.originalGridData.push(data.classificationRecord);
+                        this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                        this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolClass   = data.toolClass;
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolClassDesc   = data.toolClassDesc;

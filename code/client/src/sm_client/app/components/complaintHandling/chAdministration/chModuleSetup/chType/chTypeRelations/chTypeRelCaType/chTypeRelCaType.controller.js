@@ -1,4 +1,4 @@
-// LINT_TAG B8F6297F2ADF623F7FEA1B511F74459AA8F69EEADECDEBA5A7503E29A49676BE
+// LINT_TAG FFD66AC413C37E51286D13A08416BF739045314499B029D8C80D893EEC42C277
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -151,6 +151,7 @@ class ChTypeRelCaTypeController extends ChTypeController {
             e.editorOptions.onValueChanged = function (args) {
                 if ( e.dataField == "caType" ) {
                     e.row.data.caType = args.value;
+                    self.populateCaTypeDesc(args.value, e);
                 }
             };
         };
@@ -219,7 +220,7 @@ class ChTypeRelCaTypeController extends ChTypeController {
                     } else {
                         let index = this.gridData.indexOf(this.selectedRelation);
                         if (index != -1) {
-                            this.selectedRelation = data.chTypeCaTypeRel;
+                            this.selectedRelation = data.chTypeCaTypeRelWithDesc;
                             this.gridData[index] = this.selectedRelation;
                         }
                         this.isCreatingNewRelation = false;
@@ -273,6 +274,13 @@ class ChTypeRelCaTypeController extends ChTypeController {
                 }
             }
         }
+    }
+
+    populateCaTypeDesc(caType, e) {
+        if (caType)
+            e.row.data.description = this.caTypeDataMap[caType].typeDesc;
+        else
+            e.row.data.description = "";
     }
 }
 

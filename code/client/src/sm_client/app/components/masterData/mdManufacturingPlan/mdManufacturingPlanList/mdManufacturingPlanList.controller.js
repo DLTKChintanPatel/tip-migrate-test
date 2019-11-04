@@ -1,5 +1,5 @@
 'use strict';
-// LINT_TAG A72F22054D7BD4B0A081673597CAD19E726AC04730B952803126F7C2EF8FD83C
+// LINT_TAG 694C95278C3022EFA746CC6743EF0B53391C6617AA1F056402537DA1E3A23A31
 'use strict';
 import $log from 'hlog';
 import GridController from './../../../grid/grid.controller';
@@ -97,12 +97,19 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                 this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let tempData = data.manufacturingPlanList.map(item => {
-                    item.priorPlanOnHoldValue = item.priorPlanOnHold == 'T' ? true : false;
+                    item.priorPlanOnHoldValue = item.priorPlanOnHold === 'T' ? true : false;
                     return item;
                 });
                 this.domain.manufacturingPlanListGridData = tempData;
                 this.domain.currentRecordIndex = 0;
-                this.domain.currentSelectedRecord = {};
+                if (tempData.length > 0) {
+                    this.domain.currentSelectedRecord = angular.copy(tempData[0]);
+                    this.updateGridRow();
+                    this.domain.hideReactiveBtn = tempData[0].rStatus && tempData[0].rStatus == 'A';
+                } else {
+                    this.domain.hideReactiveBtn = true;
+                    this.domain.currentSelectedRecord = {};
+                }
             }
         });
     }
@@ -133,6 +140,7 @@ class MdManufacturingPlanListController extends MdManufacturingPlanController {
                     self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
                 } else {
                     self.domain.currentSelectedRecord = angular.copy(self.domain.currentSelectedRecordOriginalData);
+                    self.setRecord();
                     self.updateGridRow();
                 }
             }

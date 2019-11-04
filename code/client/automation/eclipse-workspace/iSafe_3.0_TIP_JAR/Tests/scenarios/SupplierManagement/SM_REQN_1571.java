@@ -7,6 +7,7 @@ import pages.Setup;
 import pages.Login_Logout;
 import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.PartStatus;
+import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQN_1571 extends ApplicationKeywords{
 	
@@ -36,65 +37,26 @@ public class SM_REQN_1571 extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String suppilerName = retrieve("SuppilerName");
 		String loginId = retrieve("LoginId");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(10);
 		clickOnButton("Find");
-		waitTime(10);
-		supplierManagement.selectSupplierCategory("SR Category");		
-		supplierManagement.selectSupplierCategorySearchOptions("Contained in List");
-		supplierManagement.selectSupplierCategorynotEmpty("DEFAULT");
 		clickOnButton("Find");
+		filterGridColumn("Supplier", SupplierMaster.supplier);
+		clickOnGridRow("smListGridContainer", "1");
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
-		partstatus.manipulation();
-		supplierManagement.selectpartPopUpValue("Query");
-		supplierManagement.multiselectPartyStatus(1);
-		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
-		supplierManagement.datasizeVerification("dx-datagrid-rowsview",2);
+		/* Following two steps will fail because application is not allowing to set PART Status Effective From and PART Status Effective To in the grid */
 		supplierManagement.verifyPartStatusEffectiveToFromEditable("SMPartStatusParentId",retrieve("fromDate"),"PART Status Effective From");
 		supplierManagement.verifyPartStatusEffectiveToFromEditable("SMPartStatusParentId",retrieve("toDate"),"PART Status Effective To");
 		
 		
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure || login_logout.testFailure ||partstatus.testFailure) {
+		if (supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-
-
 }

@@ -34,7 +34,8 @@ public class SM_REQN_1589 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
+		filterGridColumn("Security Group", "SUPERUSER");
+        accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		accessControl.selectDropdownMenuItemAccessValue("SR");
 		clickOnTab("Menu Item Access");
 		nonconformance.clickonAccessDropdownOption("E");

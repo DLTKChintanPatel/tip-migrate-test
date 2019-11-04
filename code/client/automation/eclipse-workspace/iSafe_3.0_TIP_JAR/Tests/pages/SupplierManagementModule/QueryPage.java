@@ -219,6 +219,7 @@ public class QueryPage extends ApplicationKeywords {
 	public void clickFirstDataInGridTable()
 	{
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			if(isElementPresent(clickFirstRowInGridSupplierMaster)) {
 				clickOn(clickFirstRowInGridSupplierMaster);
 			}
@@ -230,6 +231,8 @@ public class QueryPage extends ApplicationKeywords {
 			// TODO: handle exception
 			testStepFailed("Data in grid Supplier Master is fail to display");
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
@@ -495,6 +498,7 @@ public class QueryPage extends ApplicationKeywords {
 	public void clickExportButton()
 	{
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			if(isElementPresent(btn_Export)) {
 				clickOn(btn_Export);
 			}
@@ -503,14 +507,17 @@ public class QueryPage extends ApplicationKeywords {
 			}
 		}
 		catch (Exception e) {
-			// TODO: handle exception
 			e.printStackTrace();
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
 	public void clickExportAllDataButton()
 	{
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			if(isElementPresent(btn_ExportAllData)) {
 				clickOn(btn_ExportAllData);
 			}
@@ -522,6 +529,10 @@ public class QueryPage extends ApplicationKeywords {
 			// TODO: handle exception
 			e.printStackTrace();
 		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
+		
 	}
 	
 	public void clickExportSelectedDataButton()

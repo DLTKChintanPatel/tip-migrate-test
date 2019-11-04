@@ -1,4 +1,4 @@
-// LINT_TAG D9A81CADBBE1E77A6E0FF11A963CC6B1A4C1DEA149A2B2DE824EF36D799A5454
+// LINT_TAG F949A1F0569C594D30643836A1CFCE664E30C205A364BBE63513AD3A252C8B8C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -265,6 +265,14 @@ class SupplierCategoryController extends ComponentController {
             "D06": this.vari[0].DELIVERY_6_MONTH,
             "D12": this.vari[0].DELIVERY_12_MONTH
         };
+
+        this.caStatusRates = {
+            "WCA": this.vari[0].WCA,
+            "WA":  this.vari[0].WA,
+            "WFL": this.vari[0].WFL,
+            "WCL": this.vari[0].WCL,
+            "CLS": this.vari[0].CLS
+        };
     }
 
     setAttachmentBars() {
@@ -518,8 +526,8 @@ class SupplierCategoryController extends ComponentController {
         this.poDeliveryScaleData = this.srCategorySpecificData.srPoScale;
         this.poRateMethod = this.srCategorySpecificData.supplierCategory.poRateMethod;
         this.poPurchaseTypes = this.srCategorySpecificData.supplierCategory.poPurchaseTypes;
-        this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
-        this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
+        //this.poDelivPieces = this.srCategorySpecificData.supplierCategory.poDelivPieces;
+        //this.poDelivLots = this.srCategorySpecificData.supplierCategory.poDelivLots;
         this.poEarlyShipDays = this.srCategorySpecificData.supplierCategory.poEarlyShipDays;
         this.poLateShipDays = this.srCategorySpecificData.supplierCategory.poLateShipDays;
         this.usePoDateScheduled = this.srCategorySpecificData.supplierCategory.usePoDateScheduled;
@@ -636,8 +644,8 @@ class SupplierCategoryController extends ComponentController {
         //PO
         this.poRateMethod = "";
         this.poPurchaseTypes = "";
-        this.poDelivPieces = "";
-        this.poDelivLots = "";
+        //this.poDelivPieces = "";
+        //this.poDelivLots = "";
         this.poEarlyShipDays = "";
         this.poLateShipDays = "";
         this.usePoDateScheduled = "F";
@@ -824,10 +832,10 @@ class SupplierCategoryController extends ComponentController {
         qualitativeGridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             self.qualitativeTotal(self.qicWeightsData);
-            if ( self.qiTotal != 100 ) {
-                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-                angular.element('#warningMess').modal('show');
-            }
+            // if ( self.qiTotal != 100 ) {
+            //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+            //     angular.element('#warningMess').modal('show');
+            // }
             this.isQicWeightsUpdating = true;
         };
         qualitativeGridConfig['onRowRemoving'] = (e) => {
@@ -836,10 +844,10 @@ class SupplierCategoryController extends ComponentController {
             $log.info('onRowRemoving', e);
             this.qiTotal = parseInt(this.qiTotal) - parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
-            if ( self.qiTotal != 100 ) {
-                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-                angular.element('#warningMess').modal('show');
-            }
+            // if ( self.qiTotal != 100 ) {
+            //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+            //     angular.element('#warningMess').modal('show');
+            // }
         };
         qualitativeGridConfig['onRowRemoved'] = (e) => {
             $log.info('onRowRemoved', e);
@@ -863,10 +871,10 @@ class SupplierCategoryController extends ComponentController {
             }
             this.qiTotal = parseInt(this.qiTotal) + parseInt(e.data.qicWeight);
             this.isQicWeightsUpdating = true;
-            if ( self.qiTotal != 100 ) {
-                this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
-                angular.element('#warningMess').modal('show');
-            }
+            // if ( self.qiTotal != 100 ) {
+            //     this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
+            //     angular.element('#warningMess').modal('show');
+            // }
         };
         qualitativeGridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -1020,8 +1028,8 @@ class SupplierCategoryController extends ComponentController {
             "usePoDatePromised":                this.usePoDatePromised,
             "usePoDateMRP":                     this.usePoDateMRP,
             "poNullDateOntime":                 this.poNullDateOntime,
-            "poDelivPieces":                    this.poDelivPieces,
-            "poDelivLots":                      this.poDelivLots,
+            //"poDelivPieces":                    this.poDelivPieces,
+            //"poDelivLots":                      this.poDelivLots,
             "commentsMtsn":                     this.commentsMtsn,
             "commentsText":                     this.comment,
             "attachmentGrp":                    this.commentAttachSettings.attachmentGrp,
@@ -1074,7 +1082,7 @@ class SupplierCategoryController extends ComponentController {
         let riTotal = parseInt(this.piecesLotsTotal(this.riDelivPieces, this.riDelivLots));
         let riQualityTotal = parseInt(this.piecesLotsTotal(this.riWeightPieces, this.riWeightLots));
         let ncTotal = parseInt(this.piecesLotsTotal(this.ncWeightPieces, this.ncWeightLots));
-        let poTotal = parseInt(this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots));
+        //let poTotal = parseInt(this.piecesLotsTotal(this.poDelivPieces, this.poDelivLots));
         /*
         if (this.setResetCategoryForSkipLot == 'true') {
             if (this.setOrResetFlag !== "set") {
@@ -1105,8 +1113,6 @@ class SupplierCategoryController extends ComponentController {
             this.warningMessage = this.vari[0].BLENDING_RATING_QUALITY_WARNING_MESSAGE;
         } else if (this.overallTotal !== 100) {
             this.warningMessage = this.vari[0].BLENDING_RATING_OVERALL_WARNING_MESSAGE;
-        } else if (poTotal !== 100) {
-            this.warningMessage = this.vari[0].PO_DELIVERY_WEIGHTS_WARNING_MESSAGE;
         } else if ((this.qicWeightsData != null && this.qicWeightsData.length > 0) && (this.qiTotal !== 100)) {
             this.warningMessage = this.vari[0].QUALITATIVE_WEIGHTS_WARNING_MESSAGE;
         }
@@ -1177,7 +1183,7 @@ class SupplierCategoryController extends ComponentController {
         $('#generalSrCategory').on('keydown', (e) => {
             var keyCode = e.keyCode || e.which;
             if (keyCode == 9 || keyCode == 13) {
-                e.preventDefault();
+                //e.preventDefault();
                 let params = {
                     "loginId":          this.userData.loginId,
                     "businessUnit":     this.userData.businessUnit,
@@ -1189,9 +1195,11 @@ class SupplierCategoryController extends ComponentController {
                     this.dupplicateCategoryResponse = data;
                     if (this.dupplicateCategoryResponse.isActiveCategoryExist) {
                         this.warningMessage = this.vari[0][data.message];
+                        e.preventDefault();
                         angular.element('#warningMess').modal('show');
                     } else if (this.dupplicateCategoryResponse.isInActiveCategoryExist) {
                         this.dupplicateCategotWarningMessage = this.vari[0][data.message];
+                        e.preventDefault();
                         angular.element('#dupplicateCategotyModal').modal('show');
                     }
                     // else{
@@ -1252,7 +1260,8 @@ class SupplierCategoryController extends ComponentController {
         this.poLateShipDays = 3;
         this.usePoDatePromised = "T";
         this.poNullDateOntime = "T";
-        this.poDelivPieces = 100;
+        this.caStatusRate = "CLS";
+        //this.poDelivPieces = 100;
         this.qualitativeTotal(this.qicWeightsData);
     }
 
@@ -1272,6 +1281,20 @@ class SupplierCategoryController extends ComponentController {
 
     onDefaultContact2Blur() {
         this.validateInternalContact("defaultInternalContact2");
+    }
+
+    onCarryOverPrevMonthNoActivity() {
+        if ((this.carryoverForNoActiv == "T") && (this.valueForNoActiv != "") && (this.valueForNoActiv != 0)) {
+            this.valueForNoActiv = "";
+            this.isSrCategroyUpdated = true;
+        }
+    }
+
+    onCarryOverPrevMonthNoReceipt() {
+        if ((this.carryoverForNoRecpt == "T") && (this.valueForNoRecpt != "") && (this.valueForNoActiv != 0)) {
+            this.valueForNoRecpt = "";
+            this.isSrCategroyUpdated = true;
+        }
     }
 
     isSingleCase(value) {

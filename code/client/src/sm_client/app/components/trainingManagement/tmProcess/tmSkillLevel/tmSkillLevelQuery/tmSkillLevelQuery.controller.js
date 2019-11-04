@@ -1,4 +1,4 @@
-// LINT_TAG C3939F0B9206D9CE75C84DA85014EEDE2FF26B10CB53303089844234C5700B1B
+// LINT_TAG FFA12BB4D41088470BC28C04740DC25EE37A552A9AB5D3256860D03003D18531
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -12,8 +12,8 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
         this.domain = tmskillleveldomain;
         this.tmSkillLevelQueryService = tmSkillLevelQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
-        if($stateParams && $stateParams.accessType){
-            this.domain.accessType = $stateParams.accessType
+        if ($stateParams && $stateParams.accessType) {
+            this.domain.accessType = $stateParams.accessType;
         }
         this.userData = this.dataService.getUser().getUserData();
         var self = this;
@@ -35,21 +35,18 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             this.vari = this.dataService.returnLanguage();
         }, this);
-        
+
         if (!this.$state.previousState.name.includes('tmskilllevel')) {
             this.initializeVariables();
         }
 
         this.domain.setCurrentGridResults(this.domain.tmSkillLevelGridData);
-
     }
 
-    initializeVariables(){
-
-
+    initializeVariables() {
         this.domain.queryObject.rstatus = "T";
         this.domain.queryObject.skillLevel = "";
-        this.domain.queryObject.preSkillLevel ="";
+        this.domain.queryObject.preSkillLevel = "";
         this.domain.queryObject.skillDesc = "";
         this.domain.queryObject.appliesToAm = undefined;
         this.domain.queryObject.appliesToNc = undefined;
@@ -65,28 +62,29 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
         // this.domain.saveDataDisable = true;
     }
 
-    performQuery(){
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            rStatus : this.domain.queryObject.rstatus == "T"? "A": "I",
-            skillLevel: this.domain.queryObject.skillLevel,
-            preSkillLevel: this.domain.queryObject.preSkillLevel,
-            skillDesc: this.domain.queryObject.skillDesc,
-            appliesToAm: this.domain.queryObject.appliesToAm ? (this.domain.queryObject.appliesToAm == true ? "T" : "F") :  this.domain.queryObject.appliesToAm == false? 'F': this.domain.queryObject.appliesToAm,
-            appliesToNc: this.domain.queryObject.appliesToNc ? (this.domain.queryObject.appliesToNc == true ? "T" : "F") :  this.domain.queryObject.appliesToNc == false? 'F': this.domain.queryObject.appliesToNc,
-            appliesToCa: this.domain.queryObject.appliesToCa ? (this.domain.queryObject.appliesToCa == true ? "T" : "F") :  this.domain.queryObject.appliesToCa == false? 'F': this.domain.queryObject.appliesToCa,
-            appliesToRi: this.domain.queryObject.appliesToRi ? (this.domain.queryObject.appliesToRi == true ? "T" : "F") :  this.domain.queryObject.appliesToRi == false? 'F': this.domain.queryObject.appliesToRi,
-            appliesToGt: this.domain.queryObject.appliesToGt ? (this.domain.queryObject.appliesToGt == true ? "T" : "F") :  this.domain.queryObject.appliesToGt == false? 'F': this.domain.queryObject.appliesToGt,
-            appliesToSn: this.domain.queryObject.appliesToSn ? (this.domain.queryObject.appliesToSn == true ? "T" : "F") :  this.domain.queryObject.appliesToSn == false? 'F': this.domain.queryObject.appliesToSn,
-            appliesToIp: this.domain.queryObject.appliesToIp ? (this.domain.queryObject.appliesToIp == true ? "T" : "F") :  this.domain.queryObject.appliesToIp == false? 'F': this.domain.queryObject.appliesToIp,
-            appliesToTm: this.domain.queryObject.appliesToTm ? (this.domain.queryObject.appliesToTm == true ? "T" : "F") :  this.domain.queryObject.appliesToTm == false? 'F': this.domain.queryObject.appliesToTm,
-        }
+    performQuery() {
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "rStatus":       this.domain.queryObject.rstatus == "T" ? "A" : "I",
+            "skillLevel":    this.domain.queryObject.skillLevel,
+            "preSkillLevel": this.domain.queryObject.preSkillLevel,
+            "skillDesc":     this.domain.queryObject.skillDesc,
+            "appliesToAm":   this.domain.queryObject.appliesToAm ? (this.domain.queryObject.appliesToAm == true ? "T" : "F") :  this.domain.queryObject.appliesToAm == false ? 'F' : this.domain.queryObject.appliesToAm,
+            "appliesToNc":   this.domain.queryObject.appliesToNc ? (this.domain.queryObject.appliesToNc == true ? "T" : "F") :  this.domain.queryObject.appliesToNc == false ? 'F' : this.domain.queryObject.appliesToNc,
+            "appliesToCa":   this.domain.queryObject.appliesToCa ? (this.domain.queryObject.appliesToCa == true ? "T" : "F") :  this.domain.queryObject.appliesToCa == false ? 'F' : this.domain.queryObject.appliesToCa,
+            "appliesToRi":   this.domain.queryObject.appliesToRi ? (this.domain.queryObject.appliesToRi == true ? "T" : "F") :  this.domain.queryObject.appliesToRi == false ? 'F' : this.domain.queryObject.appliesToRi,
+            "appliesToGt":   this.domain.queryObject.appliesToGt ? (this.domain.queryObject.appliesToGt == true ? "T" : "F") :  this.domain.queryObject.appliesToGt == false ? 'F' : this.domain.queryObject.appliesToGt,
+            "appliesToSn":   this.domain.queryObject.appliesToSn ? (this.domain.queryObject.appliesToSn == true ? "T" : "F") :  this.domain.queryObject.appliesToSn == false ? 'F' : this.domain.queryObject.appliesToSn,
+            "appliesToIp":   this.domain.queryObject.appliesToIp ? (this.domain.queryObject.appliesToIp == true ? "T" : "F") :  this.domain.queryObject.appliesToIp == false ? 'F' : this.domain.queryObject.appliesToIp,
+            "appliesToTm":   this.domain.queryObject.appliesToTm ? (this.domain.queryObject.appliesToTm == true ? "T" : "F") :  this.domain.queryObject.appliesToTm == false ? 'F' : this.domain.queryObject.appliesToTm,
+        };
+        $log.info(`getTmSkillLevelQueryResult start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmSkillLevelQueryService.getTmSkillLevelQueryResult(params).then(data =>{
-            if(data.message){
+            $log.info(`getTmSkillLevelQueryResult received: ${new Date().getTime() - this.domain.startMs}`);
+            if (data.message) {
                 this.warningMessage = data.message;
-                angular.element("#tmSkillLevelQueryWarningModal").modal("show")
-            }
-            else{
+                angular.element("#tmSkillLevelQueryWarningModal").modal("show");
+            } else {
                 this.domain.clear();
                 // this.domain.headerFlagsReset();
                 this.domain.tmSkillLevelGridData = data.gInspSkillLevel;
@@ -94,13 +92,12 @@ class TmSkillLevelQueryController extends TmSkillLevelController {
                 this.domain.modifiedCritRecord = null;
                 this.$state.go( 'app.trainingmanagement.tmskilllevel.tmskilllevellist' );
             }
-        })
+        });
     }
 
-    clearScreen(){
+    clearScreen() {
         this.initializeVariables();
     }
-  
 }
 
 export default TmSkillLevelQueryController;

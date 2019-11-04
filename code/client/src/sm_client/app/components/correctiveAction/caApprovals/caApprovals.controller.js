@@ -119,6 +119,7 @@ class CaApprovalsController extends CorrectiveActionController {
             this.applyMenuItemAccess();
             this.loadCommentMemoText();
             super.lockCa( this.caRecord.casn );
+            super.setHeaderInfo(this.caRecord, this.parentScope);
         }
 
         if (this.caRecord && this.caRecord.caStatus != "WA") {
@@ -152,6 +153,9 @@ class CaApprovalsController extends CorrectiveActionController {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.caApprovalsService.getApprovalsGridColumns( vari[0], this.$scope, this.$compile );
         gridConfig.columnAutoWidth = true;
+        gridConfig.sorting = {
+            "mode": 'multiple'
+        };
         gridConfig.editing = {
             "mode": 'row'
         };
@@ -873,6 +877,50 @@ class CaApprovalsController extends CorrectiveActionController {
     displayErrorMessage ( message ) {
         this.warningMessage = message;
         angular.element( '#warningMessCaAppr' ).modal( 'show' );
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'true';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+
+            });
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.caData.descriptionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfig2() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'true';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+
+            });
+        };
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.caData.descriptionText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

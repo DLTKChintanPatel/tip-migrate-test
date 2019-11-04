@@ -1,4 +1,4 @@
-// LINT_TAG 8F272FC03A0209D27FD9A2D4803EF8A3F879BF70F80A3A799262E99330523E97
+// LINT_TAG 22CCA4C0B7483B0696BAE1F33E244CAB286AE53CA57915984D3913047E5E5F4A
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -28,7 +28,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         if (this.domain.programCodeNcrApprovalData && this.domain.programCodeNcrApprovalData.length > 0) {
             this.procedureToCommonRelationGridData = this.domain.programCodeNcrApprovalData;
         } else if (this.domain.selectedProgram) {
-            this.loadProgramToNcrApprovalData();
+            this.getCommonRelationList();
         }
 
         this.relationDataEdited = false;
@@ -45,13 +45,14 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
 
         var self = this;
         $scope.$on('PROGRAM_CODE_CHANGED', function (event, arg) {
-            self.procedureToCommonRelationGridData = self.domain.programCodeNcrApprovalData;
-            if (self.procedureToCommonRelationGridData && self.procedureToCommonRelationGridData.length > 0) {
-                self.selectedRelationIndex = 0;
-                self.selectedRelation = self.procedureToCommonRelationGridData[self.selectedRelationIndex];
-                let dataGrid = getGridInstance(self.gridListContainer);
-                dataGrid.selectRows(self.selectedRelation, false);
-            }
+            // self.procedureToCommonRelationGridData = self.domain.programCodeNcrApprovalData;
+            // if (self.procedureToCommonRelationGridData && self.procedureToCommonRelationGridData.length > 0) {
+            //     self.selectedRelationIndex = 0;
+            //     self.selectedRelation = self.procedureToCommonRelationGridData[self.selectedRelationIndex];
+            //     let dataGrid = getGridInstance(self.gridListContainer);
+            //     dataGrid.selectRows(self.selectedRelation, false);
+            // }
+            self.getCommonRelationList();
             self.relationDataEdited = false;
         });
 
@@ -78,7 +79,7 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         });
     }
 
-    loadProgramToNcrApprovalData() {
+    getCommonRelationList() {
         let param = {
             "commRefNum":   this.domain.selectedProgram.commRefNum,
             "businessUnit": this.domain.selectedProgram.businessUnit
@@ -112,8 +113,8 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
             "businessUnit":  this.userData.businessUnit,
             "critCode":      "",
             "critCodeOrder": 0,
-            "isNew":         true
-
+            "isNew":         true,
+            "commRefNum":    this.domain.selectedProgram.commRefNum
         };
         this.procedureToCommonRelationGridData.push(params);
         this.selectedRelationIndex = this.procedureToCommonRelationGridData.length - 1;
@@ -324,6 +325,26 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.approvalGroup,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click= "vm.openGridloginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                     col.validationRules = [

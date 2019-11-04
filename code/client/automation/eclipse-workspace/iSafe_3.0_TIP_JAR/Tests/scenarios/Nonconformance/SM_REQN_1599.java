@@ -1,15 +1,12 @@
 
 package scenarios.Nonconformance;
 
-
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
-
 
 public class SM_REQN_1599 extends ApplicationKeywords {
 	BaseClass obj;
@@ -22,7 +19,6 @@ public class SM_REQN_1599 extends ApplicationKeywords {
 	public SM_REQN_1599(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
-
 	}
 
 	public void sM_REQN_1599() {
@@ -39,15 +35,13 @@ public class SM_REQN_1599 extends ApplicationKeywords {
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
-		waitTime(3);
 		clickOnAccessControlTab(" NC Type Setup ");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
-		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "lock");
-		ncSetup.SelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");
+		ncSetup.deSelectLabelUIConfigurationMIcons( "PO Number", "lock");
+		ncSetup.SelectLabelUIConfigurationMIcons("PO Number", "shield");
 		nonConformance.clickOnButton("Save Configuration");
 		clickOnSideTab("Nonconformance");
-		waitTime(3);
 		clickOnAccessControlTab(" Nonconformance ");
 		clickOnTab("Identification");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -59,48 +53,15 @@ public class SM_REQN_1599 extends ApplicationKeywords {
 		ncSetup.warningkOk();
 		//Reset the Configuration
 		clickOnSideTab("Nonconformance");	
-		waitTime(3);
 		clickOnAccessControlTab(" NC Type Setup ");
 		ncSetup.ClickYesorNo("Yes");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type", "VR", "ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
-		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");
+		ncSetup.deSelectLabelUIConfigurationMIcons( "PO Number", "shield");
 		nonConformance.clickOnButton("Save Configuration");
-
-		
 
 		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure || obj.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

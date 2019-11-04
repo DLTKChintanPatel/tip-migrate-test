@@ -357,8 +357,13 @@
                 <div class="col-sm-12">
                     <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span ng-show="vm.element.isRequired" class="required">*</span>
-                    <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                    <div id="instructionsMemo" ng-model="vm.critRecord.instText" ng-change="vm.instTextEdited()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:150px"></div>
+                    <span class="pull-right">
+                        <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
+                            <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
+                            <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
+                        </button>
+                    </span>
+                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 </div>
             </div>
             <div class="row">
@@ -389,7 +394,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="criteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="criteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -431,7 +436,7 @@
 
 
 <!-- Warning Modal -->
-<!-- <div class="modal2 fade" id="riSpecCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal2" id="riSpecCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -445,7 +450,7 @@
 </div> -->
 
 <!-- Yes/No Modal -->
-<!-- <div class="modal2 fade" id="riSpecCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<!-- <div class="modal2" id="riSpecCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -460,7 +465,7 @@
 </div> -->
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="riCommonCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="riCommonCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

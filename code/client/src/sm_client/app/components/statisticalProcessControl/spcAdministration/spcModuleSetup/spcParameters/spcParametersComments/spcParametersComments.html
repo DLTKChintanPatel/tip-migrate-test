@@ -1,7 +1,7 @@
 <div id="reporting" class="white-bk" style="padding:20px">
     <div class="row">
         <div class="col-sm-12">
-            <div id="commentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:150px" ng-model="vm.unusedModel"></div>
+            <div id="commentsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
             <attachmentbar class="dropup" settings="vm.spcParametersAttachmentSettings" save-parent="vm.saveSpcParametersAttachment(attachmentGrp)"></attachmentbar>
         </div>
     </div>

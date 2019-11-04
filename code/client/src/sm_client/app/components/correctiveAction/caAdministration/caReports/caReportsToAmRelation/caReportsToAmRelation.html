@@ -1,0 +1,92 @@
+<div class="white-bk">
+    <div class="row">
+        <div class="col-md-8 col-sm-6">
+            <h4>{{ vm.vari[0].CA_TO_AM_RELATION}}</h4>
+        </div>
+        <div class="col-md-4">
+            <div class="pull-right">
+                <button class="btn" title="{{ vm.vari[0].CLEAR }}"
+                    ng-click="vm.resetFields()">{{vm.vari[0].CLEAR}}</button>
+                <button class="btn" title="Download" ng-click="vm.chooseDownloadReportType()"><i
+                        class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <fieldset class="scheduler-border">
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].CA_NUMBER}}">{{vm.vari[0].CA_NUMBER}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.caNumber" capitalize="true"
+                            name="none" autocomplete="off">
+                    </div>
+                    <div class="col-md-6" style="padding-top: 10px;">
+                        <br>
+                        <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
+                        <input type="checkbox" ng-model="vm.record.showSqlQuery" />
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].LOCATION_CODE}}">{{vm.vari[0].LOCATION_CODE}}</label>
+                        <input type="text" class="form-control" ng-model="vm.record.caLocation" capitalize="true"
+                            name="none" autocomplete="off"><span ng-click="vm.openLocationFindForm()"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row">
+                    <div class="col-md-6">
+                        <label class="wrap-lablel"
+                            ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                        <input type="text" class="form-control" list="partNumberMRUList"
+                            ng-model="vm.record.caPartNumber" capitalize="true" name="none" autocomplete="off"><span
+                            ng-click="vm.openPartNumberFindForm()"
+                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px"
+                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <datalist id="partNumberMRUList">
+                            <option ng-repeat="mruData in vm.partNumberMRUValues" value="{{mruData}}"></option>
+                        </datalist>
+                    </div>
+                </div>
+            </fieldset>
+        </div>
+    </div>
+</div>
+<!-- Download model -->
+<div class="modal" id="downloadCommentsModel" tabindex="-1" role="dialog" data-backdrop="static"
+    aria-labelledby="myModalLabel">
+    <div class="container" role="document" style="margin-top: 160px;">
+        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
+            <div class="panel panel-info">
+                <div class="modal-header">
+                    <div class="modal-title text-center">Export Report</div>
+                </div>
+                <div style="padding-top:30px" class="panel-body">
+                    <div class="row" style="margin-left: 10px;">
+                        <div class="col-sm-6">
+                            <select ng-model="vm.reportType" style="height:inherit" style="height:200px"
+                                class="form-control"
+                                ng-options="obj.text for obj in [{'value': 'PDF', 'text':'{{vm.vari[0].PDF_FILE}}'},{'value': 'EXCEL', 'text':'{{vm.vari[0].EXCEL_FILE}}'}] track by obj.value"></select>
+                        </div>
+                    </div>
+                    <div style="margin-top:10px; float:right" class="form-group">
+                        <!-- Button -->
+                        <div class="col-sm-12 controls">
+                            <a href="#" class="btn btn-default" data-dismiss="modal"
+                                ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
+                            <a href="#" class="btn btn-primary" ng-click="vm.triggerReport()"
+                                ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Find Form -->
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>

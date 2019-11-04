@@ -1,4 +1,4 @@
-// LINT_TAG 682AA6D2A95ED1997253950C880CE6CB4989CAC82EA6B335F351698D83E218A9
+// LINT_TAG D8428DB4DD5E3F2EC00CE9F07FA1C9796207FA909BCB5EC99819266E9992C1FE
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -63,7 +63,7 @@ class OperationCodeQueryController extends OperationCodeController {
         this.segmentType = "";
         this.segmentName = "";
         this.domain.deleteDisable = true;
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
     }
 
     performQuery() {
@@ -104,6 +104,7 @@ class OperationCodeQueryController extends OperationCodeController {
                 }
                 this.domain.firstLoad = true;
                 this.domain.currentSelectedOperationRecord = {};
+                this.domain.showCurrentOperationSelected = false;
                 if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
                     this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist");
                 } else if (this.$stateParams.operationCode && this.domain.operationCodeGridData.length > 0) {

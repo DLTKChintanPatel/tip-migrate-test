@@ -65,7 +65,6 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
         if (this.domain.currentSelectedRecord) {
             this.coursePurposeAttachmentSettings.attachmentGrp = this.domain.currentSelectedRecord ? this.domain.currentSelectedRecord.attachmentGrp : 0;
             this.coursePurposeAttachmentSettings.isViewOnly = this.domain.isScreenReadOnly  || this.domain.currentSelectedRecord.rstatus == 'I';
-            $('#coursePurposeMemo').attr('contenteditable', !this.domain.isScreenReadOnly  && this.domain.currentSelectedRecord.rstatus != 'I' );
             // crit instruction
             let memoTextReqDto = {
                 "moduleType":   "TM",
@@ -84,12 +83,12 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
                         } else {
                             this.memoText = '';
                         }
-                        $("#coursePurposeMemo").html(this.memoText);
+                        this.domain.memoText = this.memoText;
                     } );
             } else {
                 this.memoText = '';
+                this.domain.memoText = "";
                 this.memoTextEdited = false;
-                $("#coursePurposeMemo").html('');
             }
         }
     }
@@ -161,6 +160,33 @@ class TmCourseTemplateCourseController extends TmCourseTemplateController {
 
     coursePurposeAttachmentSaveEvent(attachmentGrp) {
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.memoTextUpdated();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isMemoReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.memoText',
+            "readOnly": 'vm.isMemoReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isMemoReadOnly() {
+        return this.domain.isScreenReadOnly  || !this.domain.currentSelectedRecord || this.domain.currentSelectedRecord.rstatus == 'I';
     }
 }
 

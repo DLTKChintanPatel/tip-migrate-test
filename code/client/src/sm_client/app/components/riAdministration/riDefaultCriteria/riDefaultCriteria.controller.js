@@ -1,4 +1,4 @@
-// LINT_TAG 7AFBCD9203E733FEFB92D29F84198F54367AE71CF1F809D427D0DAD8B8F31171
+// LINT_TAG 9E4775A8DA74864DFD3A4207C381D3CD7112302E992A38E8D03FFFB6D69421FF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -104,7 +104,6 @@ class RiDefaultCriteriaController extends ComponentController {
     }
 
     menuAccess() {
-        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
@@ -242,17 +241,14 @@ class RiDefaultCriteriaController extends ComponentController {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        //$("#instructionsMemo").html(this.instructionMemoText);
                         this.critRecord.instText = this.instructionMemoText;
                     } else {
-                        //$("#instructionsMemo").html("");
                         this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 });
         } else {
-            //$("#instructionsMemo").html("");
             this.critRecord.instText = "";
             deferred.resolve();
         }
@@ -781,6 +777,40 @@ class RiDefaultCriteriaController extends ComponentController {
         }
         this.dependentListPopulateDefault();
         // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.width = '100%';
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instTextEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.instText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 

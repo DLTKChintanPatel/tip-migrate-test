@@ -1,4 +1,4 @@
-// LINT_TAG C5C2ED4DAE9B9B0B92FC3BAB98E44039E93ABD87A20995A50182A39072939031
+// LINT_TAG 7420AF25A7ED53995C57097E96F77747A3284EFF15480FF99F6CCA9A2D672163
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -21,7 +21,7 @@ class OperationCodeListController extends OperationCodeController {
         this.operationCodeListGridCanEdit = false;
         this.operationCodeListGridData = [];
         this.warningMessage = "";
-        this.domain.createNewDisable = true;
+        this.domain.createNewDisable = false;
         let self1 = this;
         $scope.$on('LANGUAGE_READY', function (event, arg) {
             self1.vari = self.dataService.returnLanguage();
@@ -39,6 +39,9 @@ class OperationCodeListController extends OperationCodeController {
         $scope.$on('REFRESH_OPERATION_CODE_LIST', function(event, arg) {
             self1.domain.clearDomain();
             self1.getOperationCodeForPlan();
+        });
+        $scope.$on('CHANGE_CURRENT_PLAN', function(event, arg) {
+            self1.filterChange(self1);
         });
 
         if (!this.$state.current.name.includes("app.operationcode")) {
@@ -162,11 +165,11 @@ class OperationCodeListController extends OperationCodeController {
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.commonOperationCheckbox = this.domain.currentSelectedOperationRecord.commonOperation == 'T' ? true : false;
-            if (this.domain.currentSelectedOperationRecord.planNumber != null) {
-                this.domain.deleteDisable = true;
-            } else {
-                this.domain.deleteDisable = false;
-            }
+            // if (this.domain.currentSelectedOperationRecord.planNumber != null) {
+            this.domain.deleteDisable = true;
+            // } else {
+            //     this.domain.deleteDisable = false;
+            // }
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
@@ -192,6 +195,33 @@ class OperationCodeListController extends OperationCodeController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.operationCodeListGridContainer);
         dataGrid.selectRows(this.domain.currentSelectedOperationRecord, false);
+    }
+
+    filterChange(self) {
+        if (!self) {
+            self = this;
+        }
+
+        let opFilter = null;
+        let comboFilter = [];
+
+        if (self.domain.showCurrentOperationSelected) {
+            if (self.mdManufacturingPlanDomain.currentSelectedRecord) {
+                let currentOp = self.mdManufacturingPlanDomain.currentSelectedRecord;
+                opFilter = [
+                    [ "planNumber", "=", currentOp.planNumber ],
+                    [ "planRevision", "=", currentOp.planRevision ]
+                ];
+                comboFilter.push(opFilter);
+            }
+        }
+
+        let dataGrid = getGridInstance(this.operationCodeListGridContainer);
+        if (dataGrid && comboFilter.length > 0) {
+            dataGrid.filter(comboFilter);
+        } else if (dataGrid && comboFilter.length == 0) {
+            dataGrid.clearFilter();
+        }
     }
 }
 

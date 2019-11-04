@@ -109,7 +109,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CUSTOMER}}">{{vm.vari[0].CUSTOMER}}</label>
-                                <input type="text" class="form-control" ng-model="vm.record.customerNumber" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                <input type="text" class="form-control" ng-model="vm.record.customerNumber" ng-disabled="vm.userData.restrictCustomer" name="none" autocomplete="off"><span ng-click="vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); line-height: 71px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                         <div class="row">
@@ -132,7 +132,7 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-md-12">
-                                <select ng-model="vm.record.ncStatus" style="height:200px" multiple class="form-control" ng-options="obj.text for obj in [{'value': 'NEW', 'text':'{{vm.vari[0].NEW_MULTI_SELECT}}'},{'value': 'SPR', 'text':'{{vm.vari[0].SPR_MULTI_SELECT}}'},{'value': 'WCA', 'text':'{{vm.vari[0].WCA_MULTI_SELECT}}'},{'value': 'WPD', 'text':'{{vm.vari[0].WPD_MULTI_SELECT}}'},{'value': 'WD', 'text':'{{vm.vari[0].WD_MULTI_SELECT}}'},{'value': 'WA', 'text':'{{vm.vari[0].WA_MULTI_SELECT}}'},{'value': 'WCL', 'text':'{{vm.vari[0].WCL_MULTI_SELECT}}'},{'value': 'CLS', 'text':'{{vm.vari[0].CLS_MULTI_SELECT}}'},{'value': 'VD', 'text':'{{vm.vari[0].VD_MULTI_SELECT}}'}] track by obj.value"></select>
+                                <select ng-model="vm.record.ncStatus" style="height:200px" multiple class="form-control" ng-options="obj.text for obj in [{'value': 'NEW', 'text':'{{vm.vari[0].NEW_MULTI_SELECT}}'},{'value': 'SPR', 'text':'{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}'},{'value': 'WCA', 'text':'{{vm.vari[0].WCA_MULTI_SELECT}}'},{'value': 'WPD', 'text':'{{vm.vari[0].WPD_MULTI_SELECT}}'},{'value': 'WD', 'text':'{{vm.vari[0].WD_MULTI_SELECT}}'},{'value': 'WA', 'text':'{{vm.vari[0].WA_MULTI_SELECT}}'},{'value': 'WCL', 'text':'{{vm.vari[0].WCL_MULTI_SELECT}}'},{'value': 'CLS', 'text':'{{vm.vari[0].CLS_MULTI_SELECT}}'},{'value': 'VD', 'text':'{{vm.vari[0].VD_MULTI_SELECT}}'}] track by obj.value"></select>
                             </div>
                         </div>
                         <div class="row">

@@ -19,8 +19,8 @@
     </div>
     <div class="row">
         <div class="col-md-12">
-            <div dx-check-box="{value: false, bindingOptions: {disabled: 'vm.record.businessUnit != vm.userData.businessUnit || vm.readOnly'}, text: vm.vari[0].TIP_DEFAULT}" ng-change="vm.valueChanged()"
-                ng-model="vm.record.tipDefault" class="dx-check-box-font-fix" ></div>
+            <div dx-check-box="{value: false, bindingOptions: {disabled: 'true'}, text: vm.vari[0].TIP_DEFAULT}" ng-change="vm.valueChanged()"
+                ng-model="vm.record.tipDefault_" class="dx-check-box-font-fix" ng-disabled="true"></div>
         </div>
     </div>
     <div class="row">

@@ -1,4 +1,4 @@
-// LINT_TAG 8C56E611C28A59BB89D67218887AFDEB48827520DD957C2ACAC08717304C7888
+// LINT_TAG 52FBEF065085249EDA6A4A8C781451A69D42C45CB428C0CEAD2BE650974479C7
 'use strict';
 import $log from 'hlog';
 import TaskCodeController from '../taskCode.controller';
@@ -32,7 +32,6 @@ class TaskCodeFormViewController extends TaskCodeController {
 
         this.setupAttachBars(this.taskCodeAttachSettings);
 
-        $( "#taskCodeMemo" ).prop('contenteditable', false );
         if ($stateParams.createData) {
             this.domain.createRecord();
             this.createRecord();
@@ -52,7 +51,6 @@ class TaskCodeFormViewController extends TaskCodeController {
             };
             this.memoTextEdited = false;
             this.memoText = "";
-            $( "#taskCodeMemo" ).prop('contenteditable', true );
         }
 
         let self = this;
@@ -96,7 +94,6 @@ class TaskCodeFormViewController extends TaskCodeController {
             "taskPlanType":            "B",
             "preventPriorTaskEditSeq": "N",
         };
-        $("#taskCodeMemo").prop('contenteditable', true);
         this.memoTextEdited = false;
         this.memoText = "";
         this.taskCodeAttachSettings.attachmentGrp = 0;
@@ -106,11 +103,6 @@ class TaskCodeFormViewController extends TaskCodeController {
     recordChange() {
         this.record = angular.copy(this.domain.currentSelectedRecord);
         this.taskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
-        if (this.domain.viewOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit) {
-            $( "#taskCodeMemo" ).prop('contenteditable', false );
-        } else {
-            $( "#taskCodeMemo" ).prop('contenteditable', true );
-        }
         this.memoTextEdited = false;
         if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
             let params = {
@@ -156,6 +148,33 @@ class TaskCodeFormViewController extends TaskCodeController {
     skillLevelFindFormGridClickOK(result) {
         this.record.skillLevel = result.skillLevel;
         angular.element("#skillLevelQuery").modal("hide");
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.memoEdit();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isMemoViewOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoText',
+            "readOnly": 'vm.isMemoViewOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isMemoViewOnly() {
+        return this.domain.viewOnly || !this.record || this.record.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
     }
 }
 

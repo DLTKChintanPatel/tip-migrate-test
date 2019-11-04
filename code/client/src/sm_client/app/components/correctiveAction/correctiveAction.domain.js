@@ -1,4 +1,4 @@
-// LINT_TAG F5CAAC2DDDBEFE5E0374692873E86BBAFFBA1722C0F106A332388CF210D440DF
+// LINT_TAG 2A600781D8A25D79FAD25A5184E2033863629B94FDC88EB630574FFE77BB56BB
 'use strict';
 import $log from 'hlog';
 
@@ -24,6 +24,8 @@ class CorrectiveActionDomain {
         this.showDetailed = false;
         this.amIdentificationParams = {};
         this.allowPreviousModule = false;
+        this.queryArg = {};
+        this.allSelectedListRows = [];
     }
 
     clear () {

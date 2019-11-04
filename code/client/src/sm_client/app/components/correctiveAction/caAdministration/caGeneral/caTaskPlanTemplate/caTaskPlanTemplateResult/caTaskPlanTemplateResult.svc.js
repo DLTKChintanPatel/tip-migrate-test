@@ -1,4 +1,4 @@
-// LINT_TAG 56BD08304FF8EB964A8F1F0372557BE4916749A2661DC8F026D95FDC46F5D1A0
+// LINT_TAG 33E894008654ED2B4401C731913A03FF90B219B927AFDB5E5431C47478FE9ED2
 'use strict';
 import $log from 'hlog';
 
@@ -10,14 +10,14 @@ class caTaskPlanTemplateResultService {
     getListGridColumns ( lang, taskPlanTypeList) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'correctCode',
-                "caption":      lang.CORRECTIVE_ACTION_CODE,
+                "alignment":     'center',
+                "dataField":     'correctCode',
+                "caption":       lang.CORRECTIVE_ACTION_CODE,
                 "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment":    'center',
-                "dataField":    'correctDesc',
+                "dataField":    'correctLongDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -25,9 +25,9 @@ class caTaskPlanTemplateResultService {
             {
                 "alignment":    'center',
                 "dataField":    'taskSequence',
+                "dataType":     'number',
                 "caption":      lang.TASK_SEQUENCE,
-                "allowEditing": false,
-                "cssClass":     'readonly'
+                "allowEditing": true
             },
             // {
             //     "alignment":    'center',
@@ -98,7 +98,7 @@ class caTaskPlanTemplateResultService {
             { "id": 'W', "name": lang.WAITING_CLOSURE },
             { "id": 'I', "name": lang.INSPECTION_ONLY },
             { "id": 'T', "name": lang.TASK_ONLY },
-        ]
+        ];
         return elementTypes;
     }
 
@@ -107,6 +107,5 @@ class caTaskPlanTemplateResultService {
     }
 }
 
-
-caTaskPlanTemplateResultService.factory.$inject = ['dataService'];
+caTaskPlanTemplateResultService.factory.$inject = [ 'dataService' ];
 export default caTaskPlanTemplateResultService;

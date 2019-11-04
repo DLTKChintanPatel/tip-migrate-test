@@ -130,7 +130,7 @@
                 <div class="col-sm-5">
                     <input type="text" class="form-control" 
                         ng-model="vm.domain.currentSelectedRecord.workOrder"
-                        ng-disabled="!vm.domain.newRecord"
+                        ng-disabled="!vm.domain.newRecord || !vm.domain.currentSelectedRecord.ulPartNumber"
                      name="none" autocomplete="off">
                     <span ng-click="vm.domain.newRecord && vm.openWorkOrderFind()" list="workOrderMRUList" style="pointer-events: auto;cursor:pointer; left: calc(100% - 66px)" class="form-control-feedback"
                         ng-disabled="!vm.domain.newRecord"
@@ -180,9 +180,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label>{{ vm.vari[0].COMMENTS }}</label>
-                    <div id="ulCommentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:70px" 
-                        ng-model="vm.domain.memoText" ng-change="vm.updateMemoText()">
-                    </div>
+                    <div id="ulCommentsMemoContainer" dx-html-editor="vm.getEditorConfigUlCommentsMemo()"></div>
                 </div>
             </div>
             <div class="row">
@@ -225,7 +223,7 @@
 </div>
 
 <!-- Copy BOM Modal -->
-<div class="modal fade" id="copyBOMModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="copyBOMModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">
@@ -267,9 +265,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].COMMENTS }}</label>
-                                <div id="copyBomCommentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:70px" 
-                                    ng-model="vm.domain.memoText">
-                                </div>
+                                <div id="copyBomCommentsMemoContainer" dx-html-editor="vm.getEditorConfiCopyBomCommentsMemo()"></div>
                             </div>
                         </div>
                     </div>
@@ -284,7 +280,7 @@
 </div>
 
 <!-- Modify Key Data Modal -->
-<div class="modal fade" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="modifyKeyDataModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">
@@ -323,9 +319,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].OPTIONAL_COMMENTS_REASONS_FOR_CHANGE }}</label>
-                                <div id="modifyKeyCommentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:170px" 
-                                    ng-model="vm.domain.modKeyMemo">
-                                </div>
+                                <div id="modifyKeyCommentsMemoMemoContainer" dx-html-editor="vm.getEditorConfiModifyKeyCommentsMemo()"></div>
                             </div>
                         </div>
                     </div>
@@ -365,9 +359,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].COMMENTS }}</label>
-                                <div id="ulHistoryCommentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:70px" 
-                                    ng-model="vm.ulHistoryMemoText">
-                                </div>
+                                <div id="ulHistoryCommentsMemoContainer" dx-html-editor="vm.getEditorConfigUlHistoryCommentsMemo()"></div>
                             </div>
                         </div>
                         <div class="row">
@@ -400,9 +392,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].COMMENTS }}</label>
-                                <div id="llHistoryCommentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:70px" 
-                                    ng-model="vm.llHistoryMemoText">
-                                </div>
+                                <div id="llHistoryCommentsMemoContainer" dx-html-editor="vm.getEditorConfigLlHistoryCommentsMemo()"></div>
                             </div>
                         </div>
                         <div class="row">

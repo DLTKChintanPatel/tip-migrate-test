@@ -1,11 +1,11 @@
-// LINT_TAG 21135702D92B7A898BBBAA5620A0E049C630532488E3A534089306DC35ACE0F7
+// LINT_TAG 70EEFCCD8F57C9D89B1896B6205148F0032BEDABEB4652AB00860EC979E1810A
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance } from './../../../../grid/grid.controller';
-import { openCaCategoryFindForm } from '../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
+// import { openCaCategoryFindForm } from '../../../../common/caCategoryFindForm/caCategoryFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 
 class DmAssociatedSuppliersController extends dmEvaluationController {
@@ -159,6 +159,26 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openSupplierFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.supplier,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSupplierFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             });
         };
@@ -179,12 +199,15 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
     }
 
     openSupplierFindForm(index) {
-        //this.selectMultipleRelation=false;
-        this.userData.restrictSupplier = false;
-        // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-        angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this);
-        //}
+        this.domain.findFormLoaded.tipsupplierfindform = true;
+        this.timeout(() => {
+            //this.selectMultipleRelation=false;
+            this.userData.restrictSupplier = false;
+            // if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+            // }
+        }, 0);
     }
 
     validateSupplierAndGetSiteCodes() {
@@ -350,11 +373,13 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
+                "dataType":  'string',
                 "caption":   lang.SUPPLIER
             },
             {
                 "alignment":    'center',
                 "dataField":    'supplierName',
+                "dataType":     'string',
                 "caption":      lang.SUPPLIER_NAME,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -362,6 +387,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'siteCode',
+                "dataType":     'string',
                 "caption":      lang.SITE_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -369,6 +395,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'srCategory',
+                "dataType":     'string',
                 "caption":      lang.SR_CATEGORY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -376,6 +403,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'supplierType',
+                "dataType":     'string',
                 "caption":      lang.SUPPLIER_TYPE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -394,6 +422,7 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'

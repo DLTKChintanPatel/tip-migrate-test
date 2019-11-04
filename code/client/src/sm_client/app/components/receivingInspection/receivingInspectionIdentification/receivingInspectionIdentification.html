@@ -50,16 +50,11 @@
             </div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromRiUIConfig && vm.userData.isWebAdmin"></div>
-        <!-- <div class="fixed-footer-button" ng-show="vm.isFromRiUIConfig && vm.userData.isWebAdmin">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div> -->
     </div>
 </div>
 
 <!-- Modal dialogs-->
-<div class="modal2 fade" id="warningMessRiIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal2" id="warningMessRiIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -77,18 +72,18 @@
 </div>
 
 <!-- Modal dialogs-->
-<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm"></tippartcriticalityfindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
-<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipinfodrilldownform>
+<tippartcriticalityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippartcriticalityfindform"></tippartcriticalityfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tiplocationfindform"></tiplocationfindform>
+<tipwarehousefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipwarehousefindform"></tipwarehousefindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipprogramfindform"></tipprogramfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipfactoryfindform"></tipfactoryfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipcontractfindform"></tipcontractfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipprojectfindform"></tipprojectfindform>
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;" ng-if="vm.findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
 <riserialnumbermodal parentscope="vm" saveevent="updateSerialList" confirmModalYesEvent="reinspectRecord"
-    confirmModalNoEvent="" warningModalOkEvent="reinspectRecord"></riserialnumbermodal>
-<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ></ritraceabilitymodal>
-<riaudittrailmodal lang="vm.vari[0]" parentscope="vm"></riaudittrailmodal>
+    confirmModalNoEvent="" warningModalOkEvent="reinspectRecord" ng-if="vm.findFormLoaded.riserialnumbermodal"></riserialnumbermodal>
+<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ng-if="vm.findFormLoaded.ritraceabilitymodal"></ritraceabilitymodal>
+<riaudittrailmodal lang="vm.vari[0]" parentscope="vm" ng-if="vm.findFormLoaded.riaudittrailmodal"></riaudittrailmodal>
 
 <!-- Data segment find form -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

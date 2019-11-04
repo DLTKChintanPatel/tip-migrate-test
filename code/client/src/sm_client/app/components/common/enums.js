@@ -1,4 +1,4 @@
-// LINT_TAG 1462F0B29BFE6C33ED3087ED41DA771B89B7E8FAC366AE624CF759F32DF496CE
+// LINT_TAG 14D600C9BA39976B08716B889C2732958375F98CC14DC2364277D4355B632A62
 'use strict';
 
 class Enums {
@@ -586,6 +586,8 @@ class Enums {
         this.WORK_SHIFT_LIST_GENERIC_NAME = "CodeMaintenanceWorkShift";
         this.COUNTRY_CODE_GRID_CONTAINER = "countryCodeGridContainer";
         this.COUNTRY_CODE_GRID_GENERIC_NAME = "countryCodeGridGenericName";
+        this.ASSET_FAMILY_GRID_CONTAINER = "assetFamilyGridContainer";
+        this.ASSET_FAMILY_GRID_GENERIC_NAME = "assetFamilyGridGenericName";
         this.RECORD_LOCK_LIST_GRID_CONTAINER = "recordLockListGridData";
         this.RECORD_LOCK_LIST_GRID_GENERIC_NAME = "recordLockListGridGenericName";
         this.WAREHOUSE_LIST_GRID_CONTAINER = "masterDataWarehouseListGridData";
@@ -610,6 +612,10 @@ class Enums {
         this.EXPORT_CLASSIFICATION_LIST_GENERIC_NAME = "CodeMaintenanceExportClassification";
         this.MOTD_LIST_GRID_CONTAINER = "motdListGridContainer";
         this.MOTD_LIST_GRID_GENERIC_NAME = "motdListGridGenericName";
+        this.TM_SCHEDULING_LIST_GENERIC_NAME = "tmSchedulingListGenericName";
+
+        this.SFE_WORK_ORDER_PRIORITY_GRID_CONTAINER = "sfeWorkOrderPriorityGridContainer";
+        this.SFE_WORK_ORDER_PRIORITY_GRID_GENERIC_NAME = "sfeWorkOrderPriorityGridGenericName";
 
         //Approval Group Maintenance
         this.APPROVAL_GROUP_LIST_GRID_CONTAINER = "approvalGroupListGridContainer";
@@ -984,6 +990,8 @@ class Enums {
         this.CH_TYPE_REL_PRODUCT_SUB_GROUP_GRID_GENERIC_NAME = 'chTypeRelProductSubGroupGridGenericName';
         this.CH_TYPE_REL_PROGRAM_CODE_GRID_CONTAINER = 'chTypeRelProgramCodeGridContainer';
         this.CH_TYPE_REL_PROGRAM_CODE_GRID_GENERIC_NAME = 'chTypeRelProgramCodeGridGenericName';
+        this.CH_TYPE_REL_COMPLAINT_CODE_GRID_CONTAINER = 'chTypeComplaintCodeGridContainer';
+        this.CH_TYPE_REL_COMPLAINT_CODE_GRID_GENERIC_NAME = 'chTyperelComplaintCodeGridGenericName';
 
         this.DM_ESCALATION_LIST_GRID_CONTAINER = "dmEscalationListGridContainer";
         this.DM_ESCALATION_LIST_GENERIC_NAME = "dmEscalationListGenericName";
@@ -1155,6 +1163,8 @@ class Enums {
         //MD MANUFACTURING PLAN LIST
         this.MD_MANUFACTURING_PLAN_GRID_LIST_CONTAINER = "mdManufacturingPlanGridListContainer";
         this.MD_MANUFACTURING_PLAN_GRID_LIST_GENERIC_NAME = "mdManufacturingPlanGridListGenericName";
+        this.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_CONTAINER = "mdManufacturingPlanAuditTrailContainer";
+        this.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_GENERIC_NAME = "mdManufacturingPlanFormView";
 
         //Associated Sub-Tier Suppliers
         this.ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_CONTAINER = 'associatedSubTierSuppliersGridContainer';

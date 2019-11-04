@@ -29,9 +29,8 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginListResultsGridId = "accessControlLoginIdListGridContainer";
-		String loginId = retrieve("LoginId");
+		String loginId = getConfigProperty("UserName");
 		String password1 = retrieve("Password1");
 		String password2 = retrieve("Password2");
 		String password3 = retrieve("Password3");
@@ -41,7 +40,7 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 		int minimumPasswordLengthMaxValue = Integer.parseInt(retrieve("MinimumPasswordLengthDropdownMaximumValue"));*/
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("Login ID", loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Global Product Parameters");
@@ -81,20 +80,18 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0540.14");
 		setup.validateInputFieldMayDisplayed("Password Requirements", "Minimum Password Length (3 - 24)");
 		setup.verifyInputFieldEnabledI2("Minimum Password Length (3 - 24)");
-		setup.verifyInputFieldTypeI1("Minimum Password Length (3 - 24)","number:3");
-		
 		
 		//WR-V-35484-0540.15
 		testStepInfo("WR-V-35484-0540.15");
 		setup.passwordRequirement();
-		
+
 		//WR-V-35484-0540.17
 		testStepInfo("WR-V-35484-0540.17");
 		setup.validateInputFieldMayDisplayed("Password Requirements", "Enforce Password History, Number of Password to Remember");
 		setup.verifyInputFieldEnabledI1("Enforce Password History, Number of Password to Remember");
 		setup.verifyInputFieldType("Enforce Password History, Number of Password to Remember","number");
 		//TODO: Unsure how to check default value without creating entirely new testing environment every time.
-		
+
 		//WR-V-35484-0540.18
 		testStepInfo("WR-V-35484-0540.18");
 		setup.enterTextInGlobalProductParametersFieldI1("Enforce Password History, Number of Password to Remember", "0");
@@ -107,16 +104,16 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 		setup.enterTextInGlobalProductParametersFieldI1("Enforce Password History, Number of Password to Remember", "111");
 		clickOnConfigurationButton("Save", "pageContent");
 		setup.validateInputFieldContains("Password Requirements","Enforce Password History, Number of Password to Remember","");
-	
+
 		// the 22 and 23 test cases there is no proper UI for this hence the step would get fail.
-		
+
 		//WR-V-35484-0540.22 - As of 11/29/18 this test is failed manually, but the requirement is still valid
 		testStepInfo("WR-V-35484-0540.22");
 		setup.validateInputFieldMayDisplayed("Password Requirements", "Max Number of Computers per Login");
 		setup.verifyInputFieldEnabledI1("Max Number of Computers per Login");
 		setup.verifyInputFieldType("Max Number of Computers per Login","number");
 		//TODO: Unsure how to check default value without creating entirely new testing environment every time.
-		
+
 		//WR-V-35484-0540.23
 		testStepInfo("WR-V-35484-0540.23");
 		setup.enterTextInGlobalProductParametersFieldI1("Max Number of Computers per Login", "0");
@@ -127,36 +124,36 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 		setup.validateInputFieldContains("Password Requirements","Max Number of Computers per Login","1");
 		setup.enterTextInGlobalProductParametersFieldI1("Max Number of Computers per Login", "1000");
 		setup.validateInputFieldContains("Password Requirements","Max Number of Computers per Login","1000");
-		
+
 		//WR-V-35484-0540.25
 		testStepInfo("WR-V-35484-0540.25");
 		administration.verifyCheckboxHeaderLabel("Password Complexity");
-		
+
 		//WR-V-35484-0540.26
 		testStepInfo("WR-V-35484-0540.26");
 		setup.validateInputFieldMayDisplayed("Password Complexity", "Force Password Complexity");
 		setup.verifyInputFieldEnabledI1("Force Password Complexity");
 		setup.verifyInputFieldType("Force Password Complexity","checkbox");
 		setup.checkBoxFalse("Force Password Complexity");
-		
 
-		
+
+
 		 //WR-V-35484-0540.29
 		testStepInfo("WR-V-35484-0540.29");
 		setup.validateInputFieldMayDisplayed("Password Complexity", "Password Must be Different Than the Login ID or Alias");
 		setup.verifyInputFieldEnabledI1("Password Must be Different Than the Login ID or Alias");
 		setup.verifyInputFieldType("Password Must be Different Than the Login ID or Alias","checkbox");
 		setup.checkBoxFalse("Password Must be Different Than the Login ID or Alias");
-		
-		
+
+
 		//WR-V-35484-0540.31
 		testStepInfo("WR-V-35484-0540.31");
 		setup.validateInputFieldMayDisplayed("Password Complexity", "Number of Days of Inactivity Before Setting a Login ID to Inactive");
 		setup.verifyInputFieldEnabledI1("Number of Days of Inactivity Before Setting a Login ID to Inactive");
 		setup.verifyInputFieldType("Number of Days of Inactivity Before Setting a Login ID to Inactive","number");
 		//TODO: Unsure how to check default value without creating entirely new testing environment every time.
-				
-		
+
+
 		//WR-V-35484-0540.36
 		testStepInfo("WR-V-35484-0540.36");
 		setup.verifyLabelExists("Note: Any changes to a Parameter marked with an asterisk(*) will force all users to change their password at next login");
@@ -169,8 +166,8 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 				setup.checkBoxSelection("Force Password Complexity");
 				setup.saveButton("Save");
 				clickOnSideTab("Access Control");
-				clickOnAccessControlTab("Login ID");	
-				accessControl.enterQueryDetails(loginIdFieldName, "indium");
+				clickOnAccessControlTab("Login ID");
+				accessControl.enterQueryDetails("Login ID", "indium");
 				clickOnButton("Ok");
 				clickOnTab("Logins");
 				setup.actions("Modify Password");
@@ -188,70 +185,65 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 				clickOnTab("Password Requirements");
 				setup.unCheckBoxSelection("Force Password Complexity");
 				setup.saveButton("Save");
-				
+
 				//WR-V-35484-0540.19
 				testStepInfo("WR-V-35484-0540.19");
 				setup.enterTextInGlobalProductParametersFieldI1("Enforce Password History, Number of Password to Remember", "2");
 				setup.saveButton("Save");
 				clickOnSideTab("Access Control");
-				clickOnAccessControlTab("Login ID");	
-				accessControl.enterQueryDetails(loginIdFieldName, "indium2");
+				clickOnAccessControlTab("Login ID");
+				accessControl.enterQueryDetails("Login ID", "indium2");
 				clickOnButton("Ok");
 				administration.clickOnExistingRow("Login ID", "indium2", loginListResultsGridId);
-				administration.clickOnTabs("Logins");		
+				administration.clickOnTabs("Logins");
 				clickOnButton("Modify Password");
-				waitTime(2);
 				administration.enterDatainLoginsInputBox("Enter Your Password", password1);
 				administration.enterDatainLoginsInputBox("New Password", password2);
 				administration.enterDatainLoginsInputBox("Re-enter Password", password2);
 				administration.clickOnSetPasswordOkButton();
 				administration.clickOnconformationButton("Password has been successfully changed.","Ok");
 				clickOnConfigurationButton("Save", "pageContent");
-				
+
 				clickOnButton("Modify Password");
-				waitTime(2);
 				administration.enterDatainLoginsInputBox("Enter Your Password", password1);
 				administration.enterDatainLoginsInputBox("New Password", password3);
 				administration.enterDatainLoginsInputBox("Re-enter Password", password3);
 				administration.clickOnSetPasswordOkButton();
 				administration.clickOnFailedLoginOkButton("Failed to change Password. Password cannot be one of the old passwords");
-				
+
 				clickOnButton("Modify Password");
-				waitTime(2);
 				administration.enterDatainLoginsInputBox("Enter Your Password", password1);
 				administration.enterDatainLoginsInputBox("New Password", password1);
 				administration.enterDatainLoginsInputBox("Re-enter Password", password1);
 				administration.clickOnSetPasswordOkButton();
 				administration.clickOnconformationButton("Password has been successfully changed.","Ok");
 				clickOnConfigurationButton("Save", "pageContent");
-				
+
 				clickOnButton("Modify Password");
-				waitTime(2);
 				administration.enterDatainLoginsInputBox("Enter Your Password", password1);
 				administration.enterDatainLoginsInputBox("New Password", password3);
 				administration.enterDatainLoginsInputBox("Re-enter Password", password3);
 				administration.clickOnSetPasswordOkButton();
 				administration.clickOnconformationButton("Password has been successfully changed.","Ok");
 				clickOnConfigurationButton("Save", "pageContent");
-				
+
 				clickOnSideTab("Access Control");
 				clickOnAccessControlTab("Global Product Parameters");
 				clickOnTab("Password Requirements");
 				setup.enterTextInGlobalProductParametersFieldI1("Enforce Password History, Number of Password to Remember", " ");
-				setup.saveButton("Save"); 
-				
+				setup.saveButton("Save");
+
 				//WR-V-35484-0540.27
 				testStepInfo("WR-V-35484-0540.27");
 				setup.clickOnCheckbox("Force Password Complexity");
 				setup.saveButton("Save");
 				clickOnSideTab("Access Control");
-				clickOnAccessControlTab("Login ID");	
-				accessControl.enterQueryDetails(loginIdFieldName, "indium2");
+				clickOnAccessControlTab("Login ID");
+				accessControl.enterQueryDetails("Login ID", "indium2");
 				clickOnButton("Ok");
 				administration.clickOnExistingRow("Login ID", "indium2", loginListResultsGridId);
-				administration.clickOnTabs("Logins");		
+				administration.clickOnTabs("Logins");
 				clickOnButton("Modify Password");
-				waitTime(2);
 				administration.enterDatainLoginsInputBox("Enter Your Password", password1);
 				administration.enterDatainLoginsInputBox("New Password", passwordConstraint);
 				administration.enterDatainLoginsInputBox("Re-enter Password", passwordConstraint);
@@ -265,26 +257,25 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 				clickOnTab("Password Requirements");
 				setup.deselectCheckbox("Force Password Complexity");
 				clickOnConfigurationButton("Save", "pageContent");
-			
+
 				//WR-V-35484-0540.16
 				testStepInfo("WR-V-35484-0540.16");
 				accessControl.selectFromPasswordRequirementDropDown("Minimum Password Length (3 - 24)","4");
 				setup.saveButton("Save");
 				clickOnSideTab("Access Control");
-				clickOnAccessControlTab("Login ID");	
-				accessControl.enterQueryDetails(loginIdFieldName, "indium2");
+				clickOnAccessControlTab("Login ID");
+				accessControl.enterQueryDetails("Login ID", "indium2");
 				clickOnButton("Ok");
 				administration.clickOnExistingRow("Login ID", "indium2", loginListResultsGridId);
-				administration.clickOnTabs("Logins");		
+				administration.clickOnTabs("Logins");
 				clickOnButton("Modify Password");
-				waitTime(2);
 				administration.enterDatainLoginsInputBox("Enter Your Password", password1);
 				administration.enterDatainLoginsInputBox("New Password", shortPassword);
 				administration.enterDatainLoginsInputBox("Re-enter Password", shortPassword);
 				administration.clickOnSetPasswordOkButton();
 				administration.verifyPopupMessage( "Failed to change Password. Password is shorter than required length");
 				administration.clickOnconformationButton("Failed to change Password. Password is shorter than required length","Ok");
-				clickOnConfigurationButton("Save", "pageContent"); 	
+				clickOnConfigurationButton("Save", "pageContent");
 				
 				//Following requirements are complex and a lot of them require page objects for changing the user password and a known history of the users passwords to automate:
 				//TODO: WR-V-35484-0540.20
@@ -308,37 +299,5 @@ public class TC013_03_PasswordRequirementsTab extends ApplicationKeywords{
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

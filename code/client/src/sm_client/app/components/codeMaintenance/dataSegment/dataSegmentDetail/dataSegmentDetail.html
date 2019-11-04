@@ -8,7 +8,7 @@
             <div>
                 <div class="equal-margin">
                     <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEGMENT_NAME}}">{{vm.vari[0].SEGMENT_NAME}}</label>
-                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="40" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-readonly="vm.screenIsViewOnly || !vm.newRecord"  name="label" autocomplete="off"/>
+                    <input type="text" id="label" class="form-control" ng-model="vm.segmentRecord.label" maxlength="160" ng-change="vm.dataModified(); vm.updatePreviewElement();" ng-blur="vm.segmentNameLostFocus()" ng-readonly="vm.screenIsViewOnly || !vm.newRecord"  name="label" autocomplete="off"/>
                 </div>
                 <div class="equal-margin">
                     <label>{{vm.vari[0].SEGMENT_TYPE }}</label>
@@ -72,31 +72,31 @@
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].APPLIES_TO}}">{{vm.vari[0].APPLIES_TO}}</legend>
                     <div class="row">
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || !vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToAM"></div>
+                            <div id="appliesToAM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToAM"></div>
                             <label>AM</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToCA" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || !vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToCA"></div>
+                            <div id="appliesToCA" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToCA"></div>
                             <label>CA</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToCH" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || !vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToCH"></div>
+                            <div id="appliesToCH" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToCH"></div>
                             <label>CH</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToDM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || !vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToDM"></div>
+                            <div id="appliesToDM" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToDM"></div>
                             <label>DM</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToGT" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || !vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToGT"></div>
+                            <div id="appliesToGT" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToGT"></div>
                             <label>GT</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToIP" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || !vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToIP"></div>
+                            <div id="appliesToIP" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToIP"></div>
                             <label>IP</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToNC" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || !vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToNC"></div>
+                            <div id="appliesToNC" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToNC"></div>
                             <label>NC</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
@@ -104,7 +104,7 @@
                             <label>Operation</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
-                            <div id="appliesToRI" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || !vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToRI"></div>
+                            <div id="appliesToRI" dx-check-box="{bindingOptions: {disabled: 'vm.isScreenReadOnly || vm.isCustomDataCalculation'}}" ng-change="vm.dataModified()" ng-model="vm.segmentRecord.appliesToRI"></div>
                             <label>RI</label>
                         </div>
                         <div class="col-sm-4 col-md-4">
@@ -188,14 +188,14 @@
                         <div class="row margin-btn-rows" ng-show="vm.selectedElementType.id == 'timeLapseEvent'">
                             <div class='col-xs-12 text-right'>
                                 <button class="btn" title="New" ng-click="vm.addTimeLapseEvent()"
-                                    ng-disabled="vm.isTimeLapseRowUpdating">
+                                    ng-disabled="vm.disableAddTimeLapseRow()">
                                     <span class="glyphicon glyphicon-plus"></span>
                                 </button>
-                                <button class="btn" title="Delete"
+                                <!-- <button class="btn" title="Delete"  
                                     ng-click="vm.deleteTimeLapseEvent()"
                                     ng-disabled="!vm.canDeleteTimeLapseEvent()">
                                     <span class="glyphicon glyphicon-minus"></span>
-                                </button>
+                                </button> -->
                             </div>
                             <div class='col-xs-12 margin-btn-rows'>
                                 <tipgrid 
@@ -388,7 +388,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

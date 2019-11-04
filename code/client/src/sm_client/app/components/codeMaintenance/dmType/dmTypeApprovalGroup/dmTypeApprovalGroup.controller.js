@@ -1,4 +1,4 @@
-// LINT_TAG E541F9AA8D944A78BDEAE503159FC6DB83DEF4C2CA9EB35227B1CEB6A66FFB59
+// LINT_TAG FBC854DC4EC66F7ECF08D5DD4303F57670378D516DE2AED98CEEDCD58F15CD7
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -26,6 +26,7 @@ class dmTypeApprovalGroupController extends dmTypeController {
         this.selectedRelationIndex = 0;
         this.newRecIndex = 0;
         this.isGridDataModified = false;
+        this.messageDialogBoxService = messageDialogBoxService;
 
         let self = this;
 
@@ -151,8 +152,28 @@ class dmTypeApprovalGroupController extends dmTypeController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (self.domain.dmType.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.approvalGroup,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridPersonApprovalGroupModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -211,14 +232,13 @@ class dmTypeApprovalGroupController extends dmTypeController {
             //     e.component.columnOption("applyToPopup", "allowEditing", true);
             //     e.component.columnOption("locateCode", "allowEditing", this.domain.dmType.enableApprovalRelation == "T");
             // }
-            // if ( self.isGridDataModified == false) {
-            //     self.newRecIndex = self.approvalGroupDMTypeList.indexOf(e.data);
-            //     e.component.selectRowsByIndexes(self.newRecIndex);
-            // } else {
-            //     e.cancel = true;
-            // }
+            if ( self.isGridDataModified == false) {
+                self.newRecIndex = self.approvalGroupDMTypeList.indexOf(e.data);
+                e.component.selectRowsByIndexes(self.newRecIndex);
+            } else {
+                e.cancel = true;
+            }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -234,12 +254,12 @@ class dmTypeApprovalGroupController extends dmTypeController {
             }
         };
         gridConfig.onRowUpdating = ( e ) => {
-            if ( e.newData.disposition ) {
-                e.newData.disposition = e.newData.disposition ? e.newData.disposition.toUpperCase() : null;
-            }
-            if ( e.newData.approvalGroup ) {
-                e.newData.approvalGroup = e.newData.approvalGroup ? e.newData.approvalGroup.toUpperCase() : null;
-            }
+            // if ( e.newData.disposition ) {
+            //     e.newData.disposition = e.newData.disposition ? e.newData.disposition.toUpperCase() : null;
+            // }
+            // if ( e.newData.approvalGroup ) {
+            //     e.newData.approvalGroup = e.newData.approvalGroup ? e.newData.approvalGroup.toUpperCase() : null;
+            // }
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -374,8 +394,8 @@ class dmTypeApprovalGroupController extends dmTypeController {
                         this.warningMessage = this.vari[0].DUPLICATE_APPROVAL_RECORD_EXIST;
                     } else if ( data.message == "INVALID_DISPOSITION" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_DISPOSITION;
-                    } else if ( data.message == "INVALID_APPROVAL_GROUP" ) {
-                        this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_APPROVAL_GROUP;
+                    } else if ( data.message == "INVALID_LOGINID" || data.message == "INVALID_APPR_GROUP" || data.message == "INVALID_MIXED" ) {
+                        this.warningMessage = this.vari[0][data.message];
                     } else if ( data.message == "INVALID_LOCATION_CODE" ) {
                         this.warningMessage = this.vari[0].PLEASE_ENTER_VALID_LOCATION_CODE;
                     } else if ( data.message == "INVALID_WA" ) {

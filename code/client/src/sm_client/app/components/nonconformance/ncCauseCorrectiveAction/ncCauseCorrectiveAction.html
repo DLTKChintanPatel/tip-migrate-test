@@ -35,16 +35,11 @@
             <div style="clear: both;"></div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div>
     </div>
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNcCause" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessNcCause" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

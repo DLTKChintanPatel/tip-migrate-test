@@ -1,4 +1,4 @@
-// LINT_TAG B4DFB7BD9AA252318444A235853E34A56C95C3739007114E7BE02ED847A700A0
+// LINT_TAG E687796F04F63DACE669DFA408C0AD34506222B9406D087FDCFD1D58A9F14B46
 'use strict';
 import ReceivingInspectionController from '../../receivingInspection.controller';
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
@@ -29,7 +29,9 @@ class RIInventoryMasterController extends ReceivingInspectionController {
             "partNumber":   this.domain.currentSelectedRI.partNumber
         };
 
-        params.lotCodeList = self.domain.riIdentRec.transactList.map(transact => transact.lotCode);
+        let transactList = self.domain.riIdentRec.transactList ? self.domain.riIdentRec.transactList : [];
+
+        params.lotCodeList = transactList.map(transact => transact.lotCode);
         if (!params.lotCodeList) {
             self.parentscope.riInventoryMasterClickOk();
         }

@@ -1,4 +1,16 @@
 
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.specificcriteria.specificcriteriaquery">{{vm.vari[0].SPECIFIC_CRITERIA}}</a>
+        </li>
+    </ul>
+</div>
+
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
@@ -7,7 +19,7 @@
         <div class="col-md-4 col-sm-4">
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable || !vm.domain.selectedListRow || !(vm.domain.selectedListRow.critRev > 0) || vm.domain.headerDisable" ng-click="vm.copyHeader()">{{vm.vari[0].COPY_HEADER}}</button>
             <button class="btn btn-md btn-default" ng-disabled="vm.domain.createNewDisable" ng-click="vm.openCopyWizard()">{{vm.vari[0].COPY_WIZARD}}</button>
-            <button class="btn btn-md btn-default" ng-hide="!vm.domain.ipSetup.enableIpCriteriaImport == 'T' || !vm.domain.ipPwadmin.allowIpCriteriaImport == 'T'" ng-disabled="vm.domain.createNewDisable" ng-click="vm.importIpCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
+            <button class="btn btn-md btn-default" ng-hide="!vm.domain.ipSetup.enableIpCriteriaImport == 'T'" ng-disabled="vm.domain.createNewDisable || vm.domain.ipPwadmin.allowIpCriteriaImport == 'F'" ng-click="vm.importIpCriteria()">{{vm.vari[0].IMPORT_CRITERIA}}</button>
         </div>
         <div class="col-md-4 col-sm-4">
             <div id="navBar">
@@ -37,7 +49,7 @@
         </div>
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable || vm.userData.restrictCustomer" capitalize="true" name="none" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -106,7 +118,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="specCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="specCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -120,7 +132,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="specCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="specCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -135,7 +147,7 @@
 </div>
 
 <!-- Copy Wizard Modal -->
-<div class="modal fade" id="copyWizardModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="copyWizardModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

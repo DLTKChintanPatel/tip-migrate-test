@@ -396,7 +396,7 @@ class CheckInTransactionController extends ComponentController {
                             let warningMessage = this.getVariMessage(data.message);
                             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                         } else {
-                            $('#checkInTransactionMemo1').html(data.memoHtml);
+                            this.commentsOutMemoText = data.memoHtml;
                         }
                     });
                 }
@@ -673,7 +673,7 @@ class CheckInTransactionController extends ComponentController {
 
     checkInTransactionData(warningAccepted = []) {
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
-        let commentsText = $('#checkInTransactionMemo2').html();
+        let commentsText = this.commentsInMemoText;
         this.domain.selectedRows = this.domain.selectedRows.map(item => {
             item.commentInText = commentsText;
             item.inDate = this.transactionDate;
@@ -894,6 +894,32 @@ class CheckInTransactionController extends ComponentController {
         if (selectedRows && selectedRows[0]) {
             openMaintenanceDetails(this, selectedRows[0]);
         }
+    }
+
+    getEditorConfigCheckOut() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsOutMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigCheckIn() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsInMemoText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

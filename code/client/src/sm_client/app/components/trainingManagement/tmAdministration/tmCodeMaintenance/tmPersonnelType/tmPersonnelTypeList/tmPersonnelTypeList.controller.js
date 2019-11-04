@@ -1,16 +1,17 @@
-// LINT_TAG D0410367F4052FF0E5A88D52E061CE248E9EA553BFEA1E43E78BCEAB484B47C4
+// LINT_TAG 3DFA2FC3DA97C044F759E59F5B0A9D0256E12918D65454CC26350011EB1851C3
 'use strict';
 import $log from 'hlog';
-import TmPersonnelTypeController from '../tmPersonnelType.controller'
+import TmPersonnelTypeController from '../tmPersonnelType.controller';
 import GridController from './../../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
 
 class TmPersonnelTypeListController extends TmPersonnelTypeController {
     constructor(tmPersonnelTypeListService, dataService, $state, tmpersonneltypedomain, $stateParams, $q, $scope, $location, $timeout, tmpersonneltypeservice) {
-        super(tmPersonnelTypeListService, dataService, $state, tmpersonneltypedomain, $stateParams, $q, $scope)
+        super(tmPersonnelTypeListService, dataService, $state, tmpersonneltypedomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.tmPersonnelTypeListService = tmPersonnelTypeListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -22,8 +23,8 @@ class TmPersonnelTypeListController extends TmPersonnelTypeController {
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +34,9 @@ class TmPersonnelTypeListController extends TmPersonnelTypeController {
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +50,14 @@ class TmPersonnelTypeListController extends TmPersonnelTypeController {
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +65,14 @@ class TmPersonnelTypeListController extends TmPersonnelTypeController {
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,27 +81,26 @@ class TmPersonnelTypeListController extends TmPersonnelTypeController {
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'personnelType',
-               caption: lang.PERSONNEL_TYPE
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'personnelTypeDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'personnelType',
+                "caption":   lang.PERSONNEL_TYPE
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'personnelTypeDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default TmPersonnelTypeListController;

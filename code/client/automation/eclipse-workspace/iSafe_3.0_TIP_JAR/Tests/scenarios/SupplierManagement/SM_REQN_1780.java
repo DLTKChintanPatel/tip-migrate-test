@@ -26,47 +26,35 @@ public class SM_REQN_1780 extends ApplicationKeywords {
 		String loginId = retrieve("LoginId");
 		String dropdown1WireFrame  = retrieve("Dropdown1WireFrame");
 		String dropdown2WireFrame  = retrieve("Dropdown2WireFrame");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+		String previousRankValue;
+
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");	
-		supplierMaster.clickOnDropdownBox("-3");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
-		supplierMaster.clickOnDropdownBox("-2");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
-		clickOn("#xpath=//option[@label='MACHINE SHOPS']");
+//		supplierMaster.clickOnDropdownBox("-3");
+//		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
+//		supplierMaster.clickOnDropdownBox("-2");
+//		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
 		clickOnButton("Find");
-		supplierMaster.clickOnSuppilerMasterExistingRow("Supplier", "1111", "smListGridContainer");
+		clickOnButton("Find");
+		filterGridColumn("Supplier", "DEMO-SUPPLIER-1");
+		clickOnGridRow("smListGridContainer", "1");
 		clickOnTab("Qualitative Analysis");
-		supplierMaster.getGridcontainingRecords("Qualitative Indicator Record weights ","3");
+//		supplierMaster.chgQualitativeRank(rankValue,"Rank",id);
+		previousRankValue = getGridColumnValue("smQAContainer","Rank");
+		setValueIntoGridColumnFirstRow("smQAContainer","Rank","50");
+		clickOnTab("Qualitative Analysis");
+		clickOnConfigurationButton("Save","pageContent");
+		assertEquals(getGridColumnValue("smQAContainer","Rank"),"50","Rank grid column value should be 50");
+		setValueIntoGridColumnFirstRow("smQAContainer","Rank",previousRankValue);
+		clickOnTab("Qualitative Analysis");
+		clickOnConfigurationButton("Save","pageContent");
 		
-		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+		if (obj.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
 		}
-
-	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

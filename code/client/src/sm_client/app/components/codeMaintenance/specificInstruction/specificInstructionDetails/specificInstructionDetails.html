@@ -37,18 +37,25 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                <!--<textarea id="" class="form-control" rows="15" ng-model="vm.specificInstructionRecord.specificInstruction" ng-change="vm.updateSpecificInstructionText()" ng-readonly="vm.screenIsViewOnly"></textarea>-->
-                <!-- <div id="specificInstructionsText" dx-html-editor="vm.getEditorConfig()" contenteditable="true" class="form-control input-md" ng-change="vm.updateSpecificInstructionText()" ng-model="vm.specificInstructionRecord.specificInstruction" style="overflow:auto;height:350px"></div> -->
+                <span class="pull-right">
+                    <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
+                        <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
+                        <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
+                    </button>
+                </span>
                 <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                
-                <attachmentbar class="dropup" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)"></attachmentbar>
             </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-sm-12" style="height:24px;">
+            <attachmentbar class="dropdown" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)" ></attachmentbar>
         </div>
     </div>
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="specificInstructionDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="specificInstructionDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
@@ -62,7 +69,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="specificInstructionAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="specificInstructionAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

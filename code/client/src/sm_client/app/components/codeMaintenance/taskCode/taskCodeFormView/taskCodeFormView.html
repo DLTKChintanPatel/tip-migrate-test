@@ -39,13 +39,13 @@
                     <p>{{vm.vari[0].PREVENT_TASK_EDITING_IF_PRIOR_TASKS_ARE_INCOMPLETE}}</p>
                     <div class="row">
                         <div class="col-md-6">
-                            <div style="text-align:center">
+                            <div style="margin-left:120px">
                                 <input type="radio" value="N" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.preventPriorTaskEditSeq"/>
                                 <label>{{vm.vari[0].NO_RESTRICTION}}</label>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div style="text-align:center">
+                            <div style="margin-left:50px">
                                 <input type="radio" value="W" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.preventPriorTaskEditSeq"/>
                                 <label>{{vm.vari[0].WAITING_CLOSURE_WCL}}</label>
                             </div>
@@ -53,13 +53,13 @@
                     </div> 
                     <div class="row">
                         <div class="col-md-6">
-                            <div style="text-align:center">
+                            <div style="margin-left:120px">
                                 <input type="radio" value="D" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.preventPriorTaskEditSeq"/>
                                 <label>{{vm.vari[0].WAITING_DISPOSITION_WD}}</label>
                             </div>
                         </div>
                         <div class="col-md-6">
-                            <div style="text-align:center">
+                            <div style="margin-left:50px">
                                 <input type="radio" value="B" ng-change="vm.domain.recordIsEdited()" ng-model="vm.record.preventPriorTaskEditSeq"/>
                                 <label>{{vm.vari[0].BOTH}}</label>
                             </div>
@@ -94,7 +94,7 @@
         <div class="row">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS}}">{{vm.vari[0].DISPOSITION_TASK_INSTRUCTIONS}}</label>
-                <div id="taskCodeMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:300px"></div>
+                <div id="taskCodeMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.taskCodeAttachSettings" save-parent="vm.saveTaskCodeAttachments(attachmentGrp)"></attachmentbar>
             </div>
         </div>

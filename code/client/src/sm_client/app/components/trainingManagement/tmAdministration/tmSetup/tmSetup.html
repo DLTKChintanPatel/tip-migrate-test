@@ -1,8 +1,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4 col-sm-4">
-            <h4 ng-if="vm.domain.module == 'AC'">{{ vm.vari[0].AC_PARAMETERS}} </h4>
-            <h4 ng-if="vm.domain.module != 'AC'">{{ vm.vari[0].TM_PARAMETERS}} </h4>
+            <h4>{{ vm.vari[0].TM_PARAMETERS}} </h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -82,7 +81,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="tmParamsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="tmParamsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -96,7 +95,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="tmParamsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="tmParamsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

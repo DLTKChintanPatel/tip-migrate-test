@@ -1,3 +1,15 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.ipcommoncriteria.ipcommoncriteriaquery">{{vm.vari[0].COMMON_CRITERIA}}</a>
+        </li>
+    </ul>
+</div>
+
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div class="white-bk">
         <div class="row margin-btn-rows">
@@ -86,7 +98,7 @@
 <ui-view></ui-view>
 </div>
 
-<div class="modal fade" id="ipCommonCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipCommonCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -100,7 +112,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="ipCommonCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipCommonCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

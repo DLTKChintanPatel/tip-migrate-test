@@ -1,4 +1,4 @@
-// LINT_TAG 4CD5574E379D0A112EB4FF7C4D57E80CF3AA7A51ED8FC3241806892C09A712EE
+// LINT_TAG AB37DF2DD0175FD57217CA7CE2FEC62E7501BE2BB8F4ACE3922D34225D2C2A5A
 'use strict';
 import CheckOutTransactionController from '../checkOutTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
@@ -189,7 +189,11 @@ class OutByEmployeeController extends CheckOutTransactionController {
     // }
 
     togglePrintOutLabels() {
-        this.domain.employeeCheckedOutTempList = this.domain.originalTreeListData.concat(this.domain.employeeCheckedOutList);
+        let currentRows = angular.copy(this.domain.originalTreeListData);
+        for (var a = 0; a < currentRows.length; a++) {
+            currentRows[a].locationCode = this.domain.outByEmployeeInfo.locationCode;
+        }
+        this.domain.employeeCheckedOutTempList = this.domain.employeeCheckedOutList.concat(currentRows);
         this.printSelection = "A";
         this.employeeCheckedOutGridContainer = 'employeeCheckedOutGridContainer';
         this.employeeCheckedOutGridConfig = this.employeeCheckedOutGridConfig1(this);
@@ -307,8 +311,9 @@ class OutByEmployeeController extends CheckOutTransactionController {
             "toolNum": rows[0].toolNum,
             "cvsList": rows.map( entry => {
                 return {
-                    "toolNum":    entry.toolNum,
-                    "calDueDate": entry.calDueDate,
+                    "toolNum":      entry.toolNum,
+                    "calDueDate":   entry.calDueDate,
+                    "locationCode": entry.locationCode
                 };
             } )
         };
@@ -415,6 +420,19 @@ class OutByEmployeeController extends CheckOutTransactionController {
     //         return false;
     //     });
     // }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = '!vm.domain.byEmpCommentEditable';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.outByEmployeeInfo.commentsText',
+            "readOnly": '!vm.domain.byEmpCommentEditable',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default OutByEmployeeController;

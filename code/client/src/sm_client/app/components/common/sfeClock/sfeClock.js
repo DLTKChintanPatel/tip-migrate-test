@@ -1,19 +1,21 @@
-// LINT_TAG E0E0CECDA82F80B12F08D0F0CE184A476CFFE9D0221AE4AF8137E480192B8F08
+// LINT_TAG F31F53A0467CC1052B29483E77D529FD164B1CFBE80926512B4932B151C9772D
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
 import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
+import * as dx from 'DevExpress';
+import Grid from '../../grid/grid';
 import sfeClockComponent from './sfeClock.component';
 import NonconformanceFindForm from '../nonconformanceFindForm/nonconformanceFindForm';
 import TwoPaneForm from '../twoPaneForm/twoPaneForm';
- 
+import messageDialogBox from '../../messageDialogBox/messageDialogBox';
 
 let sfeClockModule = angular.module('sfeclock', [
-    'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'nonconformancefindform',
-    'twopaneform'
+    'ui.router', 'dx', 'ui.bootstrap', 'app.common', 'ui.sortable', 'grid', 'nonconformancefindform',
+    'twopaneform', messageDialogBox.name
 ])
-.directive('tipsfeclock', sfeClockComponent);
+    .directive('tipsfeclock', sfeClockComponent);
 
 export default sfeClockModule;

@@ -1,10 +1,8 @@
-// LINT_TAG B22BE22E753E1022C1AC3D40B97C2EAB995D750AF6D60EA8EAE5F03AE16E852B
+// LINT_TAG C2F22C8883DE21ADAD925F6A0FEC3A204216A4B973ECC4A667713C804A52AA72
 
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
-import GridController from '../../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../grid/grid.controller';
 
 // import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 // import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
@@ -66,12 +64,12 @@ class ItemMasterController extends ComponentController {
         this.domain.headerData.partNumber = data ? data.partNumber : "";
         this.domain.headerData.partDesc = data ? data.partDesc : "";
 
-        if (data.manufacturingPlanRequired) {
+        if (data && data.manufacturingPlanRequired) {
             this.domain.headerData.manufacturingPlanRequired = data.manufacturingPlanRequired === 'T' ? 'yes' : 'no';
             this.domain.headerData.planningApprovalType = data.planningApprovalType;
         } else {
             this.domain.headerData.manufacturingPlanRequired = 'no';
-            this.domain.headerData.planningApprovalType = data.planningApprovalType;
+            this.domain.headerData.planningApprovalType = data ? data.planningApprovalType : null;
         }
     }
 
@@ -213,29 +211,15 @@ class ItemMasterController extends ComponentController {
     saveDataToDb () {
         $log.info( "saveDataToDb" );
         if (!this.validatePnScreenFields(this.domain.modifiedItemMasterRecord)) {
+            this.domain.modifiedItemMasterRecord.manufacturingPlanRequired = this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F';
+            this.domain.modifiedItemMasterRecord.planningApprovalType = this.domain.headerData.planningApprovalType;
+            this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber = this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F';
+
             let params = {
-                "gItemMaster":    this.domain.modifiedItemMasterRecord,
-                "isCreating":     ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
-                "isUpdating":     this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
-                "isActivate":     false,
-                "gItemMasterExt": {
-                    "shelfLifeWarningDays":       this.domain.modifiedItemMasterRecord.shelfLifeWarningDays,
-                    "shelfLifeDaysWip":           this.domain.modifiedItemMasterRecord.shelfLifeDaysWip,
-                    "temperatureControlledItem":  this.domain.modifiedItemMasterRecord.temperatureControlledItem,
-                    "roomLifeMinutes":            this.domain.modifiedItemMasterRecord.roomLifeMinutes,
-                    "roomLifeWarningMinutes":     this.domain.modifiedItemMasterRecord.roomLifeWarningMinutes,
-                    "minimumWarmupMinutes":       this.domain.modifiedItemMasterRecord.minimumWarmupMinutes,
-                    "requalificationLimit":       this.domain.modifiedItemMasterRecord.requalificationLimit,
-                    "cureType":                   this.domain.modifiedItemMasterRecord.cureType,
-                    "manufacturingPlanRequired":  this.domain.headerData.manufacturingPlanRequired === 'yes' ? 'T' : 'F',
-                    "planningApprovalType":       this.domain.headerData.planningApprovalType,
-                    "traceByInventoryItemNumber": this.domain.modifiedItemMasterRecord.traceByInventoryItemNumber == 'T' ? 'T' : 'F',
-                    "coolerLifeMinutes":          this.domain.modifiedItemMasterRecord.coolerLifeMinutes,
-                    "coolerLifeWarningMinutes":   this.domain.modifiedItemMasterRecord.coolerLifeWarningMinutes,
-                    "tcmOverConsumptionVld":      this.domain.modifiedItemMasterRecord.tcmOverConsumptionVld,
-                    "sendBuyerMatOverConsNotif":  this.domain.modifiedItemMasterRecord.sendBuyerMatOverConsNotif
-                }
-                // "userAcceptedWarnings": this.domain.userAcceptedWarnings
+                "gItemMaster": this.domain.modifiedItemMasterRecord,
+                "isCreating":  ( this.domain.modifiedItemMasterRecord.gitemMasterPk != 0 && this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ) ? false : true,
+                "isUpdating":  this.domain.modifiedItemMasterRecord.gitemMasterPk > 0 ? true : false,
+                "isActivate":  false,
             };
             this.dataService.createOrUpdateItemMaster( params ).then( data =>{
                 $log.info( "createOrUpdateItemMaster result: ", data );
@@ -316,7 +300,7 @@ class ItemMasterController extends ComponentController {
                     });
                 }
             }
-        } else if (record.autoGenSerialNumber != "O" && !record.startingSerialNumber) {
+        } else if (record.autoGenSerialNumber && record.autoGenSerialNumber != "O" && !record.startingSerialNumber) {
             error = true;
             this.messageDialogBoxService.show("ENTER_VALID_SERIAL_NUMBER", this.enums.MESSAGE_DIALOG_BOX.OK).then( () => {
                 this.itemMasterScope.$broadcast( 'ERROR_ON_SAVE', "ENTER_VALID_SERIAL_NUMBER" );
@@ -357,7 +341,6 @@ class ItemMasterController extends ComponentController {
 
     memoTextChanged() {
         this.currentHoldRecord.isTextRevised = "T";
-        this.currentHoldRecord.memoText =  $('#reasonForHoldCurrentRecord').html();
         this.dataChanged();
     }
 
@@ -376,7 +359,7 @@ class ItemMasterController extends ComponentController {
                 this.scope.$parent.$parent.vm.disableItemControlFields = false;
                 this.scope.$parent.$parent.vm.itemHoldControlAttachSettings.isViewOnly = false;
             }
-            $('#reasonForHoldCurrentRecord').attr('contenteditable', !this.scope.$parent.$parent.vm.disableItemControlFields);
+            this.itemmasterdomain.disableItemControlFields = this.scope.$parent.$parent.vm.disableItemControlFields;
             this.scope.$parent.$parent.vm.isDataModified = false;
 
             this.scope.$parent.$parent.vm.loadMemoText(this.scope.$parent.$parent.vm.currentHoldRecord);
@@ -419,7 +402,7 @@ class ItemMasterController extends ComponentController {
             if (this.userData.consolidatedSecurityGroup.allowPartHoldRelease == "F") {
                 this.disableItemControlFields = true;
             }
-            $('#reasonForHoldCurrentRecord').attr('contenteditable', !this.disableItemControlFields);
+            this.domain.disableItemControlFields = this.disableItemControlFields;
             this.isDataModified = true;
             angular.element("#itemMasterControlHoldModal").modal("show");
             this.loadMemoText(this.currentHoldRecord);
@@ -479,13 +462,13 @@ class ItemMasterController extends ComponentController {
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.dataService.getMemo( memoRequestDto )
                     .then( data => {
-                        $("#reasonForHoldCurrentRecord").html(data.data.memoHtml);
+                        this.reasonForHoldCurrentRecord = data.data.memoHtml;
                     } );
             } else {
-                $("#reasonForHoldCurrentRecord").html("");
+                this.reasonForHoldCurrentRecord = "";
             }
         } else {
-            $("#reasonForHoldCurrentRecord").html("");
+            this.reasonForHoldCurrentRecord = "";
         }
     }
 
@@ -1090,6 +1073,28 @@ class ItemMasterController extends ComponentController {
 
         ];
         return columns;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.memoTextChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.disableItemControlFields';
+        editorConfig.bindingOptions = {
+            "value":    'vm.reasonForHoldCurrentRecord',
+            "readOnly": 'vm.domain.disableItemControlFields',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 2BA813C807E9AB4A19EE9E5B516F7A04F164F05ABEB9AB8D8759C3D2DA08F2
+// LINT_TAG E87DB6A662229763E4CDB348ED061501E79846C4DF2B800759FF54F2D5609B93
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -55,12 +55,12 @@ class ReassigneeFindFormController {
         return true;
     }
 
-    clearAllAssigneeInfo() {
+    clearAllAssigneeInfo(isFromCC) {
         this.assigneeFindForm = {};
         this.assigneeRowData = {};
         this.assigneeListGridData = {};
         this.appGroup = null;
-        this.newWhoResp = null;
+        this.newWhoResp = isFromCC ? this.newWhoResp : null;
     }
 
     clearFieldsForAssigneeFindForm() {
@@ -75,11 +75,12 @@ class ReassigneeFindFormController {
             (fromModuleScreen == "CA_APPROVALS") || (fromModuleScreen == "NC_TYPE_APPR") || (fromModuleScreen == "APPROVAL_FIND_FORM") ||
             (fromModuleScreen == "DM_VOID_DOCUMENT") || (fromModuleScreen == "CH_APPROVALS") || (fromModuleScreen == "MASS_DOC_REASSIGNMENT") ||
             (fromModuleScreen == "PLANNING_APPROVAL_TYPE") ||
-            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "NC_TYPE_FIELD")) {
+            (fromModuleScreen == "LOGIN_ID") || (fromModuleScreen == "DM_TYPE_APPR") || (fromModuleScreen == "NC_TYPE_FIELD") || (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION")) {
             angular.element('#reassignModel').modal('hide');
         } else {
             angular.element('#reassignModel').modal('show');
         }
+        this.isFromCC = false;
     }
 
     queryToFindAssignee() {
@@ -513,6 +514,8 @@ class ReassigneeFindFormController {
         this.newWhoResp = "";
         this.isNewAssigneeValid = false;
         this.errorShow = false;
+        this.ccLoginId = "";
+        this.isFromCC = false;
         $("#newAssigneeId").css("border-color", "");
         angular.element('#reassignModel').modal('hide');
         if (this.fromModuleScreen == "MASS_CA_NC_COMM") {
@@ -520,11 +523,18 @@ class ReassigneeFindFormController {
         }
     }
 
-    findAssignee() {
-        this.clearAllAssigneeInfo();
+    findAssignee(isFromCC) {
+        this.clearAllAssigneeInfo(isFromCC);
         angular.element('#reassignModel').modal('hide');
         angular.element('#findAssigneeModel').modal('show');
         angular.element('#approvalGroupQueryTab').trigger('click');
+        this.isFromCC = false;
+        this.hideSearchOn = false;
+        if (isFromCC) {
+            this.searchBy = "person";
+            this.hideSearchOn = true;
+            this.isFromCC = true;
+        }
     }
 
     assigneeGridClickOK() {
@@ -544,7 +554,14 @@ class ReassigneeFindFormController {
                     let row = rows[i];
                     multiResults.push({ "approver": row.loginId, "businessUnit": row.businessUnit });
                 }
-                this.newWhoResp = assigneeRowData.loginId;
+                if (this.isFromCC) {
+                    this.ccLoginId = assigneeRowData.loginId;
+                    $("#ccLoginId").css("border-color", "");
+                    this.isNewAssigneeValid = this.newWhoResp ? true : false;
+                    this.errorShow2 = false;
+                } else {
+                    this.newWhoResp = assigneeRowData.loginId;
+                }
             }
             this.validateAssignee().then( () => {
                 $("#newAssigneeId").css("border-color", "");
@@ -586,7 +603,7 @@ class ReassigneeFindFormController {
                     } else if (fromModuleScreen == "DM_APPROVALS") {
                         parentScope.approvalGroupClickOk(this.newWhoResp);
                     }
-                } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR" || fromModuleScreen == "PLANNING_APPROVAL_TYPE") {
+                } else if (fromModuleScreen == "NC_TYPE_APPR" || fromModuleScreen == "LOGIN_ID" || fromModuleScreen == "DM_TYPE_APPR" || fromModuleScreen == "PLANNING_APPROVAL_TYPE" || fromModuleScreen == "DM_RELEASE") {
                     angular.element('#findAssigneeModel').modal('hide');
                     parentScope.approvalGroupClickOk(this.newWhoResp);
                 } else if (fromModuleScreen == "APPROVAL_FIND_FORM") {
@@ -615,12 +632,15 @@ class ReassigneeFindFormController {
                     angular.element('#findAssigneeModel').modal('hide');
                 } else if (fromModuleScreen == "NC_TYPE_FIELD") {
                     parentScope.approvalGroupFindFormGridClickOK(this.newWhoResp);
+                } else if (fromModuleScreen == "DM_CATEGORY_APPROVALS_NOTIFICATION") {
+                    parentScope.reassignPersonGroup(this.newWhoResp);
                 } else {
                     if (this.newWhoResp) {
                         this.isNewAssigneeValid = true;
                     }
                     angular.element('#findAssigneeModel').modal('hide');
                     angular.element('#reassignModel').modal('show');
+                    this.isFromCC = false;
                 }
                 this.clearFieldsForAssigneeFindForm();
             } );
@@ -631,14 +651,14 @@ class ReassigneeFindFormController {
         switch (fromModuleScreen) {
             case "NC":
             case "NC_APPROVALS":
-                parentScope.reassignNc(this.newWhoResp, this.reassignComntText);
+                parentScope.reassignNc(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
             case "CH":
             case "CH_APPROVALS":
                 parentScope.reassignCh(this.newWhoResp, this.reassignComntText);
                 break;
             case "CA":
-                parentScope.reassignCa(this.newWhoResp, this.reassignComntText);
+                parentScope.reassignCa(this.newWhoResp, this.reassignComntText, this.ccLoginId);
                 break;
             case "AM":
                 parentScope.reassignAm(this.newWhoResp, this.reassignComntText);
@@ -669,30 +689,66 @@ class ReassigneeFindFormController {
     }
 
     validateAssignee() {
+        if (!this.isFromCC) {
+            let params = {
+                "loginId": this.newWhoResp,
+            };
+            //check for mixed case, which is instant fail without the need for a server call.
+            let msg = this.isSingleCase(this.newWhoResp);
+            if (msg) {
+                parentScope.warningMessage = msg;
+                $("#newAssigneeId").css("border-color", "red");
+                this.isNewAssigneeValid = false;
+                this.errorShow = true;
+                this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                return this.dataService.validateAssignToData(params, true).then(data => {
+                    if (data.data.message) {
+                        parentScope.warningMessage = data.data.message;
+                        $("#newAssigneeId").css("border-color", "red");
+                        this.isNewAssigneeValid = false;
+                        this.errorShow = true;
+                        // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    } else {
+                        $("#newAssigneeId").css("border-color", "");
+                        this.appGroup = data.data.appGroup;
+                        this.isNewAssigneeValid = true;
+                        this.errorShow = false;
+                    }
+                });
+            }
+        } else {
+            return new Promise((resolve, reject) => {
+                resolve([]);
+            });
+        }
+    }
+
+    validateCC() {
         let params = {
-            "loginId": this.newWhoResp,
+            "loginId": this.ccLoginId,
         };
         //check for mixed case, which is instant fail without the need for a server call.
-        let msg = this.isSingleCase(this.newWhoResp);
+        let msg = this.isSingleCase(this.ccLoginId);
         if (msg) {
             parentScope.warningMessage = msg;
-            $("#newAssigneeId").css("border-color", "red");
+            $("#ccLoginId").css("border-color", "red");
             this.isNewAssigneeValid = false;
-            this.errorShow = true;
+            this.errorShow2 = true;
             this.messageDialogBoxService.show(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             return this.dataService.validateAssignToData(params, true).then(data => {
                 if (data.data.message) {
                     parentScope.warningMessage = data.data.message;
-                    $("#newAssigneeId").css("border-color", "red");
+                    $("#ccLoginId").css("border-color", "red");
                     this.isNewAssigneeValid = false;
-                    this.errorShow = true;
+                    this.errorShow2 = true;
                     // this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    $("#newAssigneeId").css("border-color", "");
-                    this.appGroup = data.data.appGroup;
-                    this.isNewAssigneeValid = true;
-                    this.errorShow = false;
+                    $("#ccLoginId").css("border-color", "");
+                    // this.appGroup = data.data.appGroup;
+                    this.isNewAssigneeValid = this.newWhoResp ? true : false;
+                    this.errorShow2 = false;
                 }
             });
         }
@@ -749,7 +805,7 @@ class ReassigneeFindFormController {
     }
 }
 
-export function openReassignModal(parentType, pageScope, fromModule) {
+export function openReassignModal(parentType, pageScope, fromModule, showCCLoginFld) {
     parentScope = pageScope;
     fromModuleScreen = fromModule;
     isApproval = false;
@@ -757,6 +813,10 @@ export function openReassignModal(parentType, pageScope, fromModule) {
     if (pageScope.userData.restrictSupplier) {
         defaultContacts = pageScope.defaultContacts;
         selectContact = defaultContacts[0].id;
+    }
+    thisScope.showCCLoginFld = false;
+    if (fromModuleScreen == "NC" || fromModuleScreen == "CA") {
+        thisScope.showCCLoginFld = showCCLoginFld ? true : false;
     }
     angular.element('#approvalGroupQueryTab').trigger('click');
     switch (fromModuleScreen) {

@@ -1,7 +1,7 @@
 <div class="white-bk">
     <div class="row margin-btn-rows">
         <div class="col-md-4">
-            {{vm.vari[0].TRAINING_MANAGEMENT}}
+            <h4>{{ vm.vari[0].CLASS_SCHEDULING }}</h4>
         </div>
         <div class="col-md-8 col-sm-8">
             <div class="pull-right">
@@ -24,7 +24,7 @@
                 <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingClassSn" readonly name="none" autocomplete="off">
             </div>
             <div class="col-md-6 col-sm-12">
-                <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingClassDesc" readonly name="none" autocomplete="off">
+                <input type="text" maxlength="60" style="margin-top: 19px;" class="form-control" ng-model="vm.domain.currentSelectedRecord.trainingClassDesc" ng-readonly="vm.domain.currentSelectedRecord.tmTrainingClassPk ? true : false" name="none" autocomplete="off">
             </div>
             <div class="col-md-3 col-sm-12">
                 <label class="wrap-lablel">{{vm.vari[0].BUSINESS_UNIT}}</label>
@@ -49,15 +49,15 @@
                 </a>
             </li>
             <li role="presentation" ui-sref-active="active">
-                <a id="tab_2" ng-attr-title="{{vm.vari[0].CLASS_SCHEDULING}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmclassscheduling.tmscheduling" aria-controls="tab_disposition"
-                    role="tab">
-                    {{vm.vari[0].CLASS_SCHEDULING}}
-                </a>
-            </li>
-            <li role="presentation" ui-sref-active="active">
                 <a id="tab_3" ng-attr-title="{{vm.vari[0].CLASS}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmclassscheduling.tmclass" aria-controls="tab_disposition"
                     role="tab">
                     {{vm.vari[0].CLASS}}
+                </a>
+            </li>
+            <li role="presentation" ui-sref-active="active">
+                <a id="tab_2" ng-attr-title="{{vm.vari[0].CLASS_SCHEDULING}}" class="inner_tab wrap-lablel" ui-sref="app.trainingmanagement.tmclassscheduling.tmscheduling" aria-controls="tab_disposition"
+                    role="tab">
+                    {{vm.vari[0].CLASS_SCHEDULING}}
                 </a>
             </li>
         </ul>

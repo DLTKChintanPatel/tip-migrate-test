@@ -39,8 +39,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label>{{ vm.vari[0].INSTRUCTIONS }}</label>
-                    <div id="instructions" contenteditable="true" class="form-control input-md" ng-model="vm.domain.currentSelectedRICriteria.instructionsText" 
-                        style="overflow:auto;height:83px" ng-change="vm.changedInstructionsMemotext()"></div>
+                    <div id="instructionsContainer" dx-html-editor="vm.getEditorConfigForIns()"></div>
                 </div>
             </div>
             <div class="row">
@@ -53,8 +52,7 @@
             <div class="row">
                 <div class="col-sm-12">
                     <label>{{ vm.vari[0].RESULT }}</label>
-                    <div id="resultRemarks" contenteditable="true" class="form-control input-md" ng-change="vm.changedMemotext()"
-                        ng-model="vm.domain.currentSelectedRICriteria.resultText" style="overflow:auto;height:83px"></div>
+                    <div id="resultRemarksContainer" dx-html-editor="vm.getEditorConfigForResult()"></div>
                 </div>
             </div>
             <div class="row">
@@ -304,7 +302,7 @@
 </div>
 
 <!-- Record Tools Modal -->
-<div class="modal fade" id="riRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="riRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" style="width: 860px;">
             <div class="modal-header">
@@ -432,14 +430,14 @@
 </div>
 
 <!-- Common Criteria Find Form -->
-<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>
-<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<tipskillvalidation lang='vm.vari[0]' pagescope='vm'></tipskillvalidation>
-<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipcommoncriteriafindform"></tipcommoncriteriafindform>
+<tipmemotextfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipmemotextfindform"></tipmemotextfindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
+<tipskillvalidation lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipskillvalidation"></tipskillvalidation>
+<tipassetnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipassetnumberfindform"></tipassetnumberfindform>
 
 <!-- Custom Modal -->
-<div class="modal fade" id="riCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="riCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" style="width: 1000px;">
             <div class="modal-header">
@@ -492,7 +490,7 @@
 </div>
 
 <!-- Machine Data Modal -->
-<div class="modal fade" id="riMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+<div class="modal" id="riMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" >
             <div class="modal-header">

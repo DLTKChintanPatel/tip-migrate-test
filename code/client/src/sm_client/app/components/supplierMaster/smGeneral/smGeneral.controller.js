@@ -1,4 +1,4 @@
-// LINT_TAG D6146B6C7AA2D1B203746B699409C5DE382B12484A8AFE65C8E6C4695AAF4255
+// LINT_TAG F48F8AB84942944328A31E379B3145ED4EA7B9A19283C535B0E252C2ABB1577
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -557,6 +557,8 @@ class SmGeneralController extends SupplierMasterController {
                             this.setHeaderInfo(this.smRecord);
                             this.domain.dataEdited = false;
                             this.domain.isCreating = false;
+                            this.domain.setSupplierSelected(true);
+                            this.domain.setSupplierReadOnly(false);
                         }
                     });
             } else {
@@ -718,6 +720,7 @@ class SmGeneralController extends SupplierMasterController {
             if ( this.isSmGeneralViewOnly ) {
                 this.setScreenViewOnly();
             }
+            $('#comments').attr('contenteditable', !this.lookUpUIElementById["comments"].isReadOnly);
         });
         this.updateViews();
     }
@@ -1116,6 +1119,7 @@ class SmGeneralController extends SupplierMasterController {
         this.smRecord.isSmUpdating = "F";
         this.smRecord.isSmCreating = "T";
         $log.info('clickAdd: ', this.commentsAttachSettings);
+        $('#comments').attr('contenteditable', true);
     }
 
     emptySiteInfo() {

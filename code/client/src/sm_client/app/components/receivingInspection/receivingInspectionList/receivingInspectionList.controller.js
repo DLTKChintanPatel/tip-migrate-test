@@ -1,4 +1,4 @@
-// LINT_TAG 193C7B1582C3035E0CD9898010D9E526A66A009DF7C4585C7945BA792BCDE3AA
+// LINT_TAG 43B59DD6B8B0838E1B5A4653FCD7CE74D2B98747F103F5C4CF7075419B938A27
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -25,6 +25,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.receivingInspectionGridContainer = this.enums.RECEIVING_INSPECTION_LIST_GRID_CONTAINER;
         this.receivingInspectionGenericName = this.enums.RECEIVING_INSPECTION_LIST_GENERIC_NAME;
+        this.savedQuery = null;
 
         let self = this;
 
@@ -41,7 +42,7 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
             "queryType":    'RI',
             "accessName":   '',
             "useDefault":   true,
-            "loadFunction": this.loadRIListGrid,
+            "loadFunction": this.handleQuery,
             "autoLoad":     true,
             "ctx":          this
         };
@@ -52,9 +53,15 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         });
     }
 
-    loadRIListGrid(params) {
+    refreshList() {
+        if (this.savedQuery) {
+            this.loadRIListGrid(this.savedQuery);
+        }
+    }
+
+    handleQuery (params) {
         if (!params) {
-            params = {};
+            return;
         }
         // 868 is the inspection status, 862 is inspection origin, the checkboxes cover both
         if (params.conditions && (params.conditions.includes(':868,') || params.conditions.includes(':862,'))) {
@@ -77,8 +84,15 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         } else if ( this.domain.queryCheckBoxData.skippable === false) {
             params.skippable = "F";
         }
+        this.savedQuery = angular.copy(params);
+        this.loadRIListGrid(params);
+    }
+
+    loadRIListGrid(params) {
         let self = this;
+        $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.receivingInspectionListService.queryRIList(params).then( data => {
+            $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
             if ( data.message ) {
                 let warningMessage = self.getVariMessage(data.message);
@@ -126,7 +140,9 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info('onContentReady');
+            e.component.beginUpdate();
             superOnContentReady(e, true);
             let dataGrid = getGridInstance(self.receivingInspectionGridContainer);
 
@@ -168,10 +184,25 @@ class ReceivingInspectionListController extends ReceivingInspectionController {
                         });
                 }
             }
+            e.component.endUpdate();
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.receivingInspectionGridContainer, self.receivingInspectionGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.receivingInspectionGridContainer, self.receivingInspectionGenericName, self.gridConfigList, self.vari[0]);
+            let mr = {
+                "location": "before",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": function () {
+                        self.refreshList();
+                    },
+                },
+                "style": "padding-bottom: 6px"
+            };
+            e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {

@@ -1,15 +1,17 @@
+// LINT_TAG 4E479903E50E8FCA74CD4F932D04773C758237E813AA880F75A55F8FF838AAD9
 'use strict';
 import $log from 'hlog';
-import TmSetupController from '../tmSetup.controller'
+import TmSetupController from '../tmSetup.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../grid/grid.controller';
 
 class TmSetupCommentsController extends TmSetupController {
     constructor(tmSetupCommentsService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmsetupservice) {
-        super(tmSetupCommentsService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope)
+        super(tmSetupCommentsService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.tmSetupCommentsService = tmSetupCommentsService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -32,25 +34,22 @@ class TmSetupCommentsController extends TmSetupController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadTmSetupCommentsData();
-         });
+        });
 
-        $scope.$on('RECORD_EDITABLE', function(event,arg){
+        $scope.$on('RECORD_EDITABLE', function(event, arg) {
             $('#setupMemo').attr('contenteditable', true);
             self.setupAttachSettings.isViewOnly = !self.domain.setScreenAccess();
         });
-        
+
         this.initAttachmentBars();
         this.loadTmSetupCommentsData();
-
-
-    }   
+    }
 
     initAttachmentBars () {
         this.setupAttachSettings = {
@@ -68,16 +67,15 @@ class TmSetupCommentsController extends TmSetupController {
         this.setupAttachBars( this.setupAttachSettings );
     }
 
-    loadTmSetupCommentsData(){
+    loadTmSetupCommentsData() {
         this.setupAttachSettings.attachmentGrp = 0;
-        if(this.domain.currentSelectedRecord){
-            $('#setupMemo').attr('contenteditable',this.domain.setScreenAccess());
+        if (this.domain.currentSelectedRecord) {
             this.setupAttachSettings.attachmentGrp = this.domain.currentSelectedRecord.attachmentGrp;
             this.setupAttachSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto = {
-                "moduleType": "TM",
-                "rStatus": "A",
-                "mtsn": this.domain.currentSelectedRecord.commentsMtsn,
+                "moduleType":   "TM",
+                "rStatus":      "A",
+                "mtsn":         this.domain.currentSelectedRecord.commentsMtsn,
                 "businessUnit": this.domain.currentSelectedRecord.businessUnit
             };
 
@@ -86,33 +84,28 @@ class TmSetupCommentsController extends TmSetupController {
                     .then(data => {
                         if (data.data && data.data.memoHtml !== null && data.data.memoHtml !== "") {
                             this.tmComments = data.data.memoHtml;
-                            $("#setupMemo").html(this.tmComments);
-                            this.domain.currentSelectedRecord.commentsText = this.tmComments
-                        }
-                        else{
-                            $("#setupMemo").html("");
+                            this.domain.currentSelectedRecord.commentsText = this.tmComments;
+                        } else {
+                            this.tmComments = "";
                         }
                     });
+            } else {
+                this.tmComments = "";
             }
-            else{
-                $("#setupMemo").html("");
-            }
-        }
-        else{
-            $("#setupMemo").html("");
-            $('#setupMemo').attr('contenteditable',false);
+        } else {
+            this.tmComments = "";
         }
     }
 
-    saveSetupAttachments(attachmentGrp){
+    saveSetupAttachments(attachmentGrp) {
         this.domain.currentSelectedRecord.attachmentGrp = attachmentGrp;
-        this.dataChanged()
+        this.dataChanged();
     }
 
-    commentChanged(){
-        this.domain.currentSelectedRecord.commentsText = $("#setupMemo").html();
+    commentChanged() {
+        this.domain.currentSelectedRecord.commentsText = this.tmComments;
         this.domain.currentSelectedRecord.isCommentRevised = "T";
-        this.dataChanged()
+        this.dataChanged();
     }
 
     cleanup ( eventType, event ) {
@@ -122,7 +115,7 @@ class TmSetupCommentsController extends TmSetupController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.currentSelectedRecord){
+                if (this.domain.currentSelectedRecord) {
                     if (this.domain.dataChanged ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -142,7 +135,30 @@ class TmSetupCommentsController extends TmSetupController {
                 break;
         }
         return doLogout;
-     }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.tmComments',
+            "readOnly": 'vm.domain.setScreenAccess()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default TmSetupCommentsController;

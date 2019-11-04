@@ -57,17 +57,17 @@
             <!-- BEGIN LOGO -->
             <div class="page-logo">
                 <a href="#" class="sidebar-toggler">
-                    <span class="glyphicon glyphicon-menu-hamburger" />
+                    <span class="glyphicon glyphicon-menu-hamburger" title="{{vm.vari[0].MAIN_MENU}}" />
                 </a>
 
                 <a ui-sref="app.documentviewer.documentviewerquery">
-                    <span class="glyphicon glyphicon glyphicon-open-file" />
+                    <span class="glyphicon glyphicon glyphicon-open-file" title="{{vm.vari[0].DOCUMENT_VIEWER}}" />
                 </a>
                 <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
-                    <span class="glyphicon glyphicon-info-sign" style="color: white;" />
+                    <span class="glyphicon glyphicon-info-sign" title="{{vm.vari[0].BUSINESS_UNIT_INFO}}" style="color: white;" />
                 </a>
                 <a ui-sref="app.dashboard" ng-if="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' || vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
-                    <span class="glyphicon glyphicon-dashboard" />
+                    <span class="glyphicon glyphicon-dashboard" title="{{vm.vari[0].DASHBOARD}}" />
                 </a>
             </div>
             <!-- END LOGO -->
@@ -226,7 +226,7 @@
                             </h4>
                           </div>
                           <div id="collapseTwo" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingTwo">
-                            <div class="panel-body">
+                            <div>
                               
                                     
                    
@@ -406,7 +406,7 @@
                                         </li>
                                 </div>
                           <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
-                            <div class="panel-body">
+                            <div>
                                 <li ng-repeat="openItem in vm.openItemsArray" class="side_Menu">
                                     <a ng-click="vm.navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
                                         <span class="left-menu-icon">
@@ -576,7 +576,7 @@
 <!--Modals-->
 <!-- Business Unit Info Modal-->
 <!-- Zoom Memo modal : from tipqaUI.html -->
-<div class="modal fade" id="businessUnitInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
+<div class="modal" id="businessUnitInfo" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body">
@@ -586,7 +586,7 @@
                             <label class="wrap-lablel" style="width:80px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT_INFO}}">{{vm.vari[0].BUSINESS_UNIT_INFO}}</label>
                         </span>
                         <img ng-hide="vm.userData.businessUnitObj.reportHeaderImage == null || vm.domain.currentBuRecord.businessUnitObj == '' " class="img-responsive center-block" ng-src="data:image/*;base64,{{vm.userData.businessUnitObj.reportHeaderImage}}" id="bu-header-image" style="max-height:100px;"/>
-                        <textarea class="form-control form-control-static" rows="8" ng-model="vm.buHomeScreenComment" ng-disabled="true"></textarea>
+                        <div id="buInfoContainer" dx-html-editor="vm.getEditorConfigBuConfig()"></div>
                         <attachmentbar class="dropdown" settings="vm.buHomeScreenAttachSettings" save-parent=""></attachmentbar>
                     </div>
                 </div>

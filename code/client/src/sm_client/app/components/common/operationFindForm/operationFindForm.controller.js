@@ -1,4 +1,4 @@
-// LINT_TAG 5B16B5FDFCF00B13F1288FB8F59ADCB6F6485A83F4F63FD506920913FB78E66B
+// LINT_TAG E89318E43389573B8293DF6E7FBC64A63F5AE6D9FB86895BE757FF33341D1DD5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -53,9 +53,37 @@ class OperationFindFormController extends ComponentController {
                 "name": this.vari[0].NORMAL_MANUFACTURING
             };
             this.methodTypes.push( item );
-
+            item = {
+                "id":   null,
+                "name": ""
+            };
             this.setupDone = true;
         }
+
+        this.findForm.operationCode = null;
+        this.findForm.operationDesc = null;
+        this.findForm.planNumber = lookupParams.planNumber;
+        this.findForm.launchExternalType = null;
+
+        if (lookupParams.appliesTo && lookupParams.appliesTo.length > 0) {
+            this.fixedAppliesTo = true;
+            this.findForm.appliesToIp = lookupParams.appliesTo.indexOf("APPLIES_TO_IP") != -1;
+            this.findForm.appliesToRouting = lookupParams.appliesTo.indexOf("APPLIES_TO_ROUTING") != -1;
+            this.findForm.appliesToNc = lookupParams.appliesTo.indexOf("APPLIES_TO_NC") != -1;
+            this.findForm.appliesToSpc = lookupParams.appliesTo.indexOf("APPLIES_TO_SPC") != -1;
+        } else {
+            this.fixedAppliesTo = undefined;
+            this.findForm.appliesToIp = undefined;
+            this.findForm.appliesToRouting = undefined;
+            this.findForm.appliesToNc = undefined;
+            this.findForm.appliesToSpc = undefined;
+        }
+
+        this.findForm.reworkStep = undefined;
+        this.findForm.opControlInspection = undefined;
+        this.findForm.opControlManufacturing = undefined;
+        this.findForm.opControlOsp = undefined;
+        this.fixedPlanNumber = lookupParams.fixedPlanNumber;
     }
 
     findOperation () {
@@ -68,21 +96,31 @@ class OperationFindFormController extends ComponentController {
             if (this.findForm.operationCode) {
                 this.dataService.addMRUEntry("operationMRU", this.findForm.operationCode);
             }
+
             let params = {
                 "businessUnit":           this.dataService.getUser().getUserData().businessUnit,
                 "operationCode":          this.findForm.operationCode,
                 "operationDesc":          this.findForm.operationDesc,
+                "planNumber":             this.findForm.planNumber,
+                "commonOperation":        this.findForm.commonOperation == true ? 'T' : (this.findForm.commonOperation == false ? 'F' : this.findForm.commonOperation),
                 "launchExternalType":     this.findForm.launchExternalType,
                 "reworkStep":             this.findForm.reworkStep == true ? 'T' : (this.findForm.reworkStep == false ? 'F' : this.findForm.reworkStep),
                 "opControlInspection":    this.findForm.opControlInspection == true ? 'T' : (this.findForm.opControlInspection == false ? 'F' : this.findForm.opControlInspection),
                 "opControlManufacturing": this.findForm.opControlManufacturing == true ? 'T' : (this.findForm.opControlManufacturing == false ? 'F' : this.findForm.opControlManufacturing),
                 "opControlOsp":           this.findForm.opControlOsp == true ? 'T' : (this.findForm.opControlOsp == false ? 'F' : this.findForm.opControlOsp),
-                "appliesTo":              lookupParams.appliesTo,
+                "appliesToIp":            this.findForm.appliesToIp == true ? 'T' : (this.findForm.appliesToIp == false ? 'F' : this.findForm.appliesToIp),
+                "appliesToRouting":       this.findForm.appliesToRouting == true ? 'T' : (this.findForm.appliesToRouting == false ? 'F' : this.findForm.appliesToRouting),
+                "appliesToNc":            this.findForm.appliesToNc == true ? 'T' : (this.findForm.appliesToNc == false ? 'F' : this.findForm.appliesToNc),
+                "appliesToSpc":           this.findForm.appliesToSpc == true ? 'T' : (this.findForm.appliesToSpc == false ? 'F' : this.findForm.appliesToSpc),
+                // "appliesTo":              lookupParams.appliesTo,
                 "useFactoryToOperation":  (lookupParams.useFactoryToOperation && lookupParams.useFactoryToOperation == "T") ? "T" : "F",
                 "factory":                (lookupParams.factory) ? lookupParams.factory : "",
                 "filterOpcodeFindForm":   (lookupParams.filterOpcodeFindForm && lookupParams.filterOpcodeFindForm == "T") ? "T" : "F",
                 "workOrder":              (lookupParams.workOrder) ? lookupParams.workOrder : "",
-                "onlyLBURecord":          lookupParams.onlyLBURecord
+                "onlyLBURecord":          lookupParams.onlyLBURecord,
+                "nonUniqueOpcode":        lookupParams.nonUniqueOpcode,
+                // "nullPlanNumber":         lookupParams.nullPlanNumber
+                // "rStatus":                "A"
             };
 
             this.dataService.findOperationList(params).then(data => {
@@ -139,62 +177,138 @@ class OperationFindFormController extends ComponentController {
             {
                 "alignment": 'center',
                 "dataField": 'operationCode',
+                "dataType":  'string',
                 "caption":   lang.OPERATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'operationDesc',
+                "dataType":  'string',
                 "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
+                "dataField": 'planNumber',
+                "dataType":  'number',
+                "caption":   lang.PLAN_NUMBER
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'planRevision',
+                "dataType":  'number',
+                "caption":   lang.PLAN_REVISION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'altOperation',
+                "dataType":  'string',
+                "caption":   lang.ALTERNATE
+            },
+            {
+                "alignment": 'center',
                 "dataField": 'launchExternalType',
+                "dataType":  'string',
                 "caption":   lang.OPERATION_METHOD
             },
             {
-                "alignment": 'center',
-                "dataField": 'reworkStep',
-                "caption":   lang.REWORK_STEP
+                "alignment":          'center',
+                "dataField":          'commonOperation',
+                "caption":            lang.COMMON_OPERATION,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.commonOperation == 'T' || data.commonOperation == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlInspection',
-                "caption":   lang.INSPECTION
+                "alignment":          'center',
+                "dataField":          'reworkStep',
+                "caption":            lang.REWORK_STEP,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.reworkStep == 'T' || data.reworkStep == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlManufacturing',
-                "caption":   lang.MANUFACTURING
+                "alignment":          'center',
+                "dataField":          'opControlInspection',
+                "caption":            lang.INSPECTION,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlInspection == 'T' || data.opControlInspection == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'opControlOsp',
-                "caption":   lang.OSP
+                "alignment":          'center',
+                "dataField":          'opControlManufacturing',
+                "caption":            lang.MANUFACTURING,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlManufacturing == 'T' || data.opControlManufacturing == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'appliesToIp',
-                "caption":   lang.APPLIES_TO_IP
+                "alignment":          'center',
+                "dataField":          'opControlOsp',
+                "caption":            lang.OSP,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.opControlOsp == 'T' || data.opControlOsp == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'appliesToRouting',
-                "caption":   lang.APPLIES_TO_SN
+                "alignment":          'center',
+                "dataField":          'appliesToIp',
+                "caption":            lang.APPLIES_TO_IP,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToIp == 'T' || data.appliesToIp == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'appliesToSpc',
-                "caption":   lang.APPLIES_TO_SPC
+                "alignment":          'center',
+                "dataField":          'appliesToRouting',
+                "caption":            lang.APPLIES_TO_SN,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToRouting == 'T' || data.appliesToRouting == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'appliesToNc',
-                "caption":   lang.APPLIES_TO_NC
+                "alignment":          'center',
+                "dataField":          'appliesToSpc',
+                "caption":            lang.APPLIES_TO_SPC,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToSpc == 'T' || data.appliesToSpc == true) ? true : false;
+                    return cellvalue;
+                },
             },
             {
-                "alignment": 'center',
-                "dataField": 'useAsDevhistRec',
-                "caption":   lang.USE_AS_HIST_FOR_IPSN
+                "alignment":          'center',
+                "dataField":          'appliesToNc',
+                "caption":            lang.APPLIES_TO_NC,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToNc == 'T' || data.appliesToNc == true) ? true : false;
+                    return cellvalue;
+                },
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'useAsDevhistRec',
+                "caption":            lang.USE_AS_HIST_FOR_IPSN,
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.useAsDevhistRec == 'T' || data.useAsDevhistRec == true) ? true : false;
+                    return cellvalue;
+                },
             }
         ];
         return columns;

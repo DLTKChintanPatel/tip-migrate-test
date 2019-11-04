@@ -180,9 +180,7 @@
             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
             <div class="row">
                 <div class="col-md-12 col-sm-11">
-                    <div id="commentsText" contenteditable="true" class="form-control input-md" style="overflow:auto;height:200px;"
-                        ng-model="vm.record.commentsText" ng-change="vm.domain.recordIsEdited()">
-                    </div>
+                    <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 </div>
             </div>
         </fieldset>
@@ -203,8 +201,8 @@
 </div>
 
 
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-<tipworkcenterfind lang="vm.vari[0]" pagescope="vm"></tipworkcenterfind>
-<tippersonneltypefindform lang="vm.vari[0]" pagescope="vm"></tippersonneltypefindform>
-<tippersonnelclassfindform lang="vm.vari[0]" pagescope="vm"></tippersonnelclassfindform>
+<tiploginidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tiploginidfindform"></tiploginidfindform>
+<tipworkcenterfind lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipworkcenterfind"></tipworkcenterfind>
+<tippersonneltypefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonneltypefindform"></tippersonneltypefindform>
+<tippersonnelclassfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonnelclassfindform"></tippersonnelclassfindform>
 

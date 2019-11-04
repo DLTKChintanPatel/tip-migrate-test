@@ -1,8 +1,10 @@
-// LINT_TAG 34CA9542F371FD8F18C33B274B0BBF9C936C88F8BD130C427ADC0F6A248A1E94
+// LINT_TAG 31AF0E2083BA1B91761246A2588A072470752B1703E8EB91B915E950E8F5649C
 'use strict';
 import $log from 'hlog';
 import ViewMonthlyResultsController from '../viewMonthlyResults.controller';
 import GridController from '../../../grid/grid.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
+import { openSurveyApprovalFindForm } from '../../../common/surveyApprovalFindForm/surveyApprovalFindForm.controller';
 
 class VmrQueryBuildController extends ViewMonthlyResultsController {
     constructor(vmrQueryBuildService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
@@ -12,7 +14,12 @@ class VmrQueryBuildController extends ViewMonthlyResultsController {
         this.vmrQueryBuildService = vmrQueryBuildService;
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
+        this.isParentSupplier = false;
         let self = this;
+
+        this.supplierCategoryList = [];
+        this.supplierTypeList = [];
+
         $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
@@ -20,15 +27,50 @@ class VmrQueryBuildController extends ViewMonthlyResultsController {
         if ( !this.userCanEdit ) {
             this.vmrQueryBuildService.getDefaultResultsData(this.dataService.getUser().getUserData().suppliers);
         }
+
+        this.getSetupData();
+    }
+
+    getSetupData() {
+        let params = this.getParamBase();
+
+        this.supplierCategoryList = this.getSupplierCategoryList(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                this.supplierCategoryList = data.srCategoryList;
+                $log.info('RESULTS: ', this.supplierCategoryList);
+            });
+
+        this.supplierTypeList = this.getSupplierTypeList(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                this.supplierTypeList = data.srVendorTypeList;
+                $log.info('RESULTS: ', this.supplierTypeList);
+            });
+    }
+
+    getSupplierCategoryList(params) {
+        return this.dataService.getSupplierList(params).then(result => result.data);
+    }
+  
+    getSupplierTypeList(params) {
+        return this.dataService.getSupplierType(params).then(result => result.data);
     }
 
     getQueryData() {
-        if (this.vmrQueryBuildService.supplier == null || this.vmrQueryBuildService.supplier == null || this.vmrQueryBuildService.supplier == "" ) {
-            this.warningMessage = this.vari[0].ENTER_SUPPLIER;
-            angular.element('#vmrWarningMess').modal('show');
-        } else {
-            this.vmrQueryBuildService.getMonthlyResultsData();
-        }
+        this.vmrQueryBuildService.getMonthlyResultsData();
+        //if (this.vmrQueryBuildService.supplier == null || this.vmrQueryBuildService.supplier == null || this.vmrQueryBuildService.supplier == "" ) {
+        //    this.warningMessage = this.vari[0].ENTER_SUPPLIER;
+        //    angular.element('#vmrWarningMess').modal('show');
+        //} else {
+        //    this.vmrQueryBuildService.getMonthlyResultsData();
+        //}
         // angular.element('#tabSupplierGridView').trigger('click');
     }
 
@@ -43,6 +85,35 @@ class VmrQueryBuildController extends ViewMonthlyResultsController {
             "businessUnit": userData.businessUnit,
             "partNumber":   this.partNumber
         };
+    }
+
+    openVMRSupplierFindForm(isParentSupplier) {
+        angular.element('#supplierQuery').modal('show');
+        openSupplierFindForm(this);
+        this.isParentSupplier = isParentSupplier;
+    }
+
+    supplierFindFormGridClickOK(selectedRow) {
+        if (selectedRow != null) {
+            if (!this.isParentSupplier) {
+                this.vmrQueryBuildService.supplier = selectedRow.supplierNumber;
+            } else {
+                this.vmrQueryBuildService.parentSupplierId = selectedRow.supplierNumber;
+            }
+        }
+        angular.element('#supplierQuery').modal('hide');
+    }
+
+    openSurveyApprovalFind() {
+        angular.element("#surveyApprovalQuery").modal("show");
+        openSurveyApprovalFindForm(this);
+    }
+
+    surveyApprovalFindFormGridClickOK(selectedRow) {
+        if (selectedRow != null) {
+            this.vmrQueryBuildService.surveyApprovalClass = selectedRow.appClass;
+        }
+        angular.element('#surveyApprovalQuery').modal('hide');
     }
 }
 

@@ -1,8 +1,9 @@
-// LINT_TAG 7486F4A53F15119E831EA5FA41EE64B9F3255CB4BD11CEA5B48174018CF27FF2
+// LINT_TAG 87CF9ECD9C5D8C458D76BF3D7B97131BC4DD885988FCCFD6BDC3A83E52121177
 
 'use strict';
 import ChPersonOrApprovalGroupController from '../chPersonOrApprovalGroup.controller';
 import GridController from '../../../grid/grid.controller';
+import $log from 'hlog';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 
 class ChPersonOrApprovalGroupListController extends ChPersonOrApprovalGroupController {
@@ -16,6 +17,8 @@ class ChPersonOrApprovalGroupListController extends ChPersonOrApprovalGroupContr
         this.userData = this.dataService.getUser().getUserData();
         this.chPersonOrApprovalGroupListService = chPersonOrApprovalGroupListService;
         this.vari = this.dataService.returnLanguage();
+        this.chPersonOrApprovalGroupGridContainer = "chPersonOrApprovalGroupGridContainer";
+        this.chPersonOrApprovalGroupListGenericName = "chPersonOrApprovalGroupListGenericName";
         this.loadData();
 
         this.domain.isScreenReadOnly = $stateParams && $stateParams.accessType && $stateParams.accessType == "E";
@@ -37,55 +40,57 @@ class ChPersonOrApprovalGroupListController extends ChPersonOrApprovalGroupContr
         let self = this;
     }
 
-    loadData(){
-        if(this.domain.chPersonOrApprovalGroupGridData){
-            this.chPersonOrApprovalGroupGridData = this.domain.chPersonOrApprovalGroupGridData
+    loadData() {
+        if (this.domain.chPersonOrApprovalGroupGridData) {
+            this.chPersonOrApprovalGroupGridData = this.domain.chPersonOrApprovalGroupGridData;
+        } else {
+            this.chPersonOrApprovalGroupGridData = [];
         }
-        else{
-            this.chPersonOrApprovalGroupGridData = []
-        }
-        this.chPersonOrApprovalGroupListGridConfig = this.listGetGridConfig(this)
-        
+        this.mapSource = new DevExpress.data.DataSource({
+            "store":    this.chPersonOrApprovalGroupGridData.slice(),
+            "paginate": false
+        });
+        this.chPersonOrApprovalGroupListGridConfig = this.listGetGridConfig(this);
     }
 
     listGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.domain.queryScreen === 'P' 
+        gridConfig.columns = this.domain.queryScreen === 'P'
             ? this.chPersonOrApprovalGroupListService.getPersonListGridColumns(this.vari[0])
             : this.chPersonOrApprovalGroupListService.getApprovalGroupListGridColumns(this.vari[0]);
 
         gridConfig.scrolling = {
-            mode: 'virtual'
-        }
+            "mode": 'virtual'
+        };
         gridConfig.height = 500;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             let dataGrid = getGridInstance(self.chPersonOrApprovalGroupGridContainer);
 
-            if(this.domain.chPersonOrApprovalGroupGridData.length > 0) {
+            if (this.domain.chPersonOrApprovalGroupGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
 
-                self.mapSource.filter(filter ? filter: null);
-                self.mapSource.sort(sortOptions ? sortOptions:null);
+                self.mapSource.filter(filter ? filter : null);
+                self.mapSource.sort(sortOptions ? sortOptions : null);
 
                 let self_ = this;
-                if (filter || sortOptions){
+                if (filter || sortOptions) {
                     self_.mapSource.load()
-                    .done(function (items) {
-                        $log.info('My filtered datasource', items);
-                        self_.domain.originalGridData = items;
-                    });
+                        .done(function (items) {
+                            $log.info('My filtered datasource', items);
+                            self_.domain.originalGridData = items;
+                        });
                 }
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring(self, self.chPersonOrApprovalGroupGridContainer, self.chPersonOrApprovalGroupListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.chPersonOrApprovalGroupGridContainer, self.chPersonOrApprovalGroupListGenericName, self.gridConfigList, self.vari[0]);
-        }
+        };
         return gridConfig;
     }
 }

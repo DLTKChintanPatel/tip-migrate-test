@@ -3,15 +3,16 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
-import pages.SupplierManagementModule.*;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQN_1788 extends ApplicationKeywords {
 
 	BaseClass obj;
-	Login_Logout login_logout;
 	AccessControl accessControl;
+	Nonconformance nonconformance;
 	SupplierMaster supplierMaster;
+
 	public SM_REQN_1788(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
@@ -20,54 +21,35 @@ public class SM_REQN_1788 extends ApplicationKeywords {
 	public void sM_REQN_1788() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-	
+		nonconformance = new Nonconformance(obj);
 		supplierMaster = new SupplierMaster(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
+
 		String loginId = retrieve("LoginId");
-		String dropdown1WireFrame  = retrieve("Dropdown1WireFrame");
-		String dropdown2WireFrame  = retrieve("Dropdown2WireFrame");
+		String[] gridValues;
+		String totalWeight;
+		int totalGridWeight = 0;
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("LogIn Id", loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");	
-		supplierMaster.clickOnDropdownBox("-3");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
-		supplierMaster.clickOnDropdownBox("-2");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
-		clickOn("#xpath=//option[@label='MACHINE SHOPS']");
+		clickOnAccessControlTab("Supplier Master");
+		nonconformance.selectQueryOption("Supplier Number");
+		nonconformance.selectQueryConditionOption("Equals");
+		nonconformance.insertDataInSearchField(supplierMaster.supplier.toUpperCase());
 		clickOnButton("Find");
-		supplierMaster.clickOnSuppilerMasterExistingRow("Supplier", "1111", "smListGridContainer");
+		clickOnGridRow("smListGridContainer", "", true);
 		clickOnTab("Qualitative Analysis");
-		supplierMaster.calSumQicWeights("1111", "form-control ng-pristine ng-untouched ng-valid ng-not-empty");
-		
-		
-		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+		gridValues = getAllGridColumnValue("smQAContainer", "QIC Weight");
+		for(String gridValue : gridValues){
+			totalGridWeight = totalGridWeight + Integer.parseInt(gridValue);
+		}
+		totalWeight = nonconformance.getTextFromInputField("Total Weight");
+		assertEquals(totalWeight, String.valueOf(totalGridWeight), "Sum of Qualitative Analysis grid QIC Weight column values and Total Weight field value should be equal");
+
+		if (accessControl.testFailure || nonconformance.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
 		}
-
-	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

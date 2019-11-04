@@ -11,7 +11,7 @@
                         </div>
                         <div class="col-md-10">
                             <!-- pageHeaderMtsn -->
-                            <div id="reportHeaderMemo" contenteditable="true" ng-model="vm.reportMemoText" ng-change="vm.reportMemoEdit()" class="form-control input-md" style="overflow:auto;height:100px"></div>   
+                            <div id="reportHeaderMemoContainer" dx-html-editor="vm.getEditorConfigMemo()"></div>
                         </div>
                     </div>
                 </div>
@@ -62,7 +62,7 @@
                         </div>
                         <div class="col-md-10">
                                 <!-- introMtsn -->
-                            <div id="introductionMemo" contenteditable="true" ng-model="vm.introductionMemoText" ng-change="vm.introductionMemoEdit()" class="form-control input-md" style="overflow:auto;height:200px"></div>   
+                            <div id="introductionMemoContainer" dx-html-editor="vm.getEditorConfigIntro()"></div>
                         </div>
                     </div>
                 </div>

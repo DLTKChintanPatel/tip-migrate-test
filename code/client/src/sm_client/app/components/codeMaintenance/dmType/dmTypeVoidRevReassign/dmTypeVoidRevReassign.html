@@ -161,7 +161,7 @@
                 <fieldset class="scheduler-border">
                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].EVALUATION_TAB}}">{{vm.vari[0].EVALUATION_TAB}}</legend>
                     <div class="row">
-                        <label>{{vm.vari[0].THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY}}</label>
+                        <label class="col-md-12 col-sm-12 col-xs-12">{{vm.vari[0].THIS_PARAMETER_APPLIES_TO_DM_STATUS_WA_WR_REL_ONLY}}</label>
                         <div class="col-xs-12 col-sm-6 col-md-6">
                             <div>
                                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-true-value="'T'"
@@ -216,7 +216,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="voidWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="voidWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body">

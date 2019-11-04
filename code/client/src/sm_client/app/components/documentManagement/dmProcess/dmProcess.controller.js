@@ -1,4 +1,4 @@
-// LINT_TAG 8E11C02F00E8969F05F3042998649967F403915E173F27ADC8A4FE939946F049
+// LINT_TAG CF9BDC04F48437479AD1096363E4CC285C8BE87B7598083980660526521BB028
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -16,6 +16,12 @@ class dmProcessController extends ComponentController {
         super( name, dataService, $state, $q, $scope, dmprocessdomain );
         this.dmProcessService = dmProcessService;
         this.domain = dmprocessdomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = dataService.getStartMs();
+        }
+        if (!this.domain.findFormLoaded) {
+            this.domain.findFormLoaded = {};
+        }
         this.dataService = dataService;
         this.$compile = $compile;
         this.$state = $state;
@@ -53,9 +59,10 @@ class dmProcessController extends ComponentController {
 
         let self = this;
         //sets warning message
-        $scope.$on('PROCESS_DM', function (event, data) {
-            self.processDm();
-        });
+
+        // $scope.$on('PROCESS_DM', function (event, data) {
+        //     self.processDm();
+        // });
 
         $scope.$on('DM_Record_Selected', function (event, data, nav) {
             self.listGridSelect(data, nav);
@@ -184,11 +191,11 @@ class dmProcessController extends ComponentController {
     }
 
     documentObsoletedClickRestore () {
-        $('#documentObsoletedComments').html('');
+        this.documentObsoleteCommentModel = "";
     }
 
     documentObsoletedClickOk () {
-        let comments = $('#documentObsoletedComments').html();
+        let comments = this.documentObsoleteCommentModel;
         angular.element('#obsoleteCommentsModal').modal('hide');
         this.setDmObosolete(comments);
     }
@@ -235,8 +242,11 @@ class dmProcessController extends ComponentController {
     }
 
     openAuditFindForm() {
-        angular.element('#auditQuery').modal('show');
-        openAuditFindForm(this, false);
+        this.domain.findFormLoaded.tipauditfindform = true;
+        this.timeout(() => {
+            angular.element('#auditQuery').modal('show');
+            openAuditFindForm(this, false);
+        }, 0);
     }
 
     auditFindFormGridClickOK(rows) {
@@ -249,8 +259,11 @@ class dmProcessController extends ComponentController {
     }
 
     openReceiverFindForm() {
-        angular.element('#receiverQuery').modal('show');
-        openReceiverFindForm(this);
+        this.domain.findFormLoaded.tipreceiverfindform = true;
+        this.timeout(() => {
+            angular.element('#receiverQuery').modal('show');
+            openReceiverFindForm(this);
+        }, 0);
     }
 
     receiverFindFormGridClickOK(row) {
@@ -263,8 +276,11 @@ class dmProcessController extends ComponentController {
     }
 
     openPoNumberFindForm() {
-        angular.element('#poNumberQuery').modal('show');
-        openPoNumberFindForm(this);
+        this.domain.findFormLoaded.tipponumberfindform = true;
+        this.timeout(() => {
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this);
+        }, 0);
     }
 
     poNumberFindFormGridClickOK(rows) {
@@ -657,9 +673,12 @@ class dmProcessController extends ComponentController {
 
     openAuthorFindForm() {
         if (this.createDm.type.autoAssignDocAuthor != "T") {
-            openLoginIdFindForm(this, false);
-            angular.element( '#loginIdQuery' ).modal( 'show' );
-            this.loginIdFindForm = "author";
+            this.domain.findFormLoaded.tiploginidfindform = true;
+            this.timeout(() => {
+                openLoginIdFindForm(this, false);
+                angular.element( '#loginIdQuery' ).modal( 'show' );
+                this.loginIdFindForm = "author";
+            }, 0);
         }
     }
 
@@ -688,9 +707,12 @@ class dmProcessController extends ComponentController {
 
     openAutoFillOwnerFindForm() {
         if (this.createDm.type.autoAssignDocOwner == null) {
-            openLoginIdFindForm(this, false);
-            angular.element( '#loginIdQuery' ).modal( 'show' );
-            this.loginIdFindForm = "owner";
+            this.domain.findFormLoaded.tiploginidfindform = true;
+            this.timeout(() => {
+                openLoginIdFindForm(this, false);
+                angular.element( '#loginIdQuery' ).modal( 'show' );
+                this.loginIdFindForm = "owner";
+            }, 0);
         }
     }
 
@@ -773,6 +795,9 @@ class dmProcessController extends ComponentController {
                 if (data.data.dmApprGroup && data.data.dmApprGroup.length > 0) {
                     this.domain.dmData.approvals = data.data.dmApprGroup;
                 }
+                if (data.data.dmNotifications && data.data.dmNotifications.length > 0) {
+                    this.domain.dmData.dmNotoficationsList = data.data.dmNotifications;
+                }
                 //set new dmRecord
                 this.domain.dmData.dmRecord = angular.copy(data.data.dmDocument);
                 if (this.domain.dmData.dmRecord) {
@@ -784,7 +809,7 @@ class dmProcessController extends ComponentController {
                         let childDocsFailureList = [];
                         // eslint-disable-next-line no-redeclare
                         for (var i = 0;i < data.data.childDocsFailures.length; i++) {
-                            childDocsFailureList.push(data.data.childDocsFailures[i].dmsn);
+                            childDocsFailureList.push(data.data.childDocsFailures[i].childDmsn);
                         }
                         this.warningMessage = this.vari[0].FAILED_TO_PROCESS_CHILD_DOCS;
                         this.warningMessage = this.warningMessage.replace("%1%", childDocsFailureList.toString());
@@ -820,7 +845,7 @@ class dmProcessController extends ComponentController {
                     disable = true;
                 }
                 for (var i = 0;i < this.domain.dmData.approvals.length;i++) {
-                    if (this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") {
+                    if ((this.domain.dmData.approvals[i].approvalStatus == null || this.domain.dmData.approvals[i].approvalStatus == "") && this.domain.dmData.approvals[i].docRev == this.domain.dmData.dmRecord.docRev) {
                         disable = true;
                     }
                 }
@@ -1059,7 +1084,7 @@ class dmProcessController extends ComponentController {
     }
 
     reverseDm(dependancyVal, updateChildren) {
-        let reverseComments = $('#documentReverseComments').html();
+        let reverseComments = this.documentReverseCommentModel;
 
         let params = {
             "businessUnit":   this.userData.businessUnit,
@@ -1168,8 +1193,11 @@ class dmProcessController extends ComponentController {
     }
 
     assigneeLoginIdFindForm() {
-        angular.element("#findAssigneeModel").modal("show");
-        openReassignModal("DM", this, "DM");
+        this.domain.findFormLoaded.tipreassigneefindform = true;
+        this.timeout(() => {
+            angular.element("#findAssigneeModel").modal("show");
+            openReassignModal("DM", this, "DM");
+        }, 0);
     }
 
     approvalGroupFindFormGridClickOK(resp) {
@@ -1178,9 +1206,12 @@ class dmProcessController extends ComponentController {
     }
 
     emailIdFindForm() {
-        angular.element("#loginIdQuery").modal("show");
-        this.loginIdFindForm = "email";
-        openLoginIdFindForm(this, false);
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            angular.element("#loginIdQuery").modal("show");
+            this.loginIdFindForm = "email";
+            openLoginIdFindForm(this, false);
+        }, 0);
     }
 
     reassignCommentsClick() {
@@ -1199,7 +1230,7 @@ class dmProcessController extends ComponentController {
     }
 
     reassignDm() {
-        let reverseComments = $('#documentReassignComments').html();
+        let reverseComments = this.documentReassignCommentModel;
 
         let params = {
             "businessUnit": this.userData.businessUnit,
@@ -1328,6 +1359,23 @@ class dmProcessController extends ComponentController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.loginId,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
                 if (col.dataField === 'subscriptionIdent') {
                     col.lookup = {
@@ -1446,9 +1494,12 @@ class dmProcessController extends ComponentController {
     }
 
     openLoginIdFindForm(index) {
-        this.loginIdFindForm = "sub";
-        openLoginIdFindForm(this, false);
-        angular.element( '#loginIdQuery' ).modal( 'show' );
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            this.loginIdFindForm = "sub";
+            openLoginIdFindForm(this, false);
+            angular.element( '#loginIdQuery' ).modal( 'show' );
+        }, 0);
     }
 
     addSubRelation() {
@@ -1525,8 +1576,63 @@ class dmProcessController extends ComponentController {
 
     drilldownAssignedTo() {
         if (this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.whoResp) {
-            this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            this.domain.findFormLoaded.tipinfodrilldownform = true;
+            this.timeout(() => {
+                this.viewInfoDrilldown(this.domain.dmData.dmRecord.whoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            }, 0);
         }
+    }
+
+    getEditorConfigDocReversalComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReversalCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigDocRevComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReverseCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigDocReassignComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentReassignCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigObsComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 450;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.documentObsoleteCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

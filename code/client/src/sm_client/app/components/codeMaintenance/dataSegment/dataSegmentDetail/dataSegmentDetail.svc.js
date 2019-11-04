@@ -1,4 +1,4 @@
-// LINT_TAG CD160FDB0892ADD56C2895B5E1356382FC3C55EA854180B0BCF9FBC5A44FDE2B
+// LINT_TAG 43050546A596FDD54F5F9A646A671A24D5718CC6E579A6C768448C3EB70AB9A8
 'use strict';
 
 class dataSegmentDetailService {
@@ -152,7 +152,7 @@ class dataSegmentDetailService {
                     "dataSource": function(options) {
                         return {
                             "store":  timeLapseRowLookUp,
-                            "filter": options.data ? [ "elementType", "=", options.data.isFirstRow ? "datetime" : "timeControlled" ] : null
+                            "filter": options.data ? [ "elementType", "=", options.data.isFirstRow ? "datetime" : "timeLapseEvent" ] : null
                         };
                     },
                     "valueExpr":   "guiElementsPk",
@@ -160,15 +160,9 @@ class dataSegmentDetailService {
                 },
                 "setCellValue": function(rowData, value) {
                     if (value) {
-                        let event = timeLapseRowLookUp.find(o => o.guiElementsPk === value);
+                        let event = timeLapseRowLookUp.find(o => o.guiElementsPk == value);
                         rowData.elementsPk = value;
                         rowData.elementId = event.elementId;
-                        rowData.warnPriorToFailure = false;
-                        let eventAttributes = JSON.parse(event.attributes);
-                        if (eventAttributes) {
-                            rowData.maxDuration = eventAttributes.maxDuration ? eventAttributes.maxDuration : null;
-                            rowData.minDuration = eventAttributes.minDuration ? eventAttributes.minDuration : null;
-                        }
                     }
                     this.defaultSetCellValue(rowData, value);
                 }
@@ -176,10 +170,11 @@ class dataSegmentDetailService {
             {
                 "alignment":          'center',
                 "dataField":          'elementType',
+                "cssClass":           'readonly',
                 "allowEditing":       false,
                 "caption":            lang.SEGMENT_TYPE,
                 "calculateCellValue": function (data) {
-                    let cellvalue = data.isFirstRow ? lang.DATE_AND_TIME : lang.TIME_CONTROLLED; //"Date & Time" : "Time Duration";
+                    let cellvalue = data.isFirstRow ? lang.DATE_AND_TIME : lang.TIME_LAPSE_EVENT; //"Date & Time" : "Time Lapse Event";
                     return cellvalue;
                 }
             },
@@ -200,18 +195,19 @@ class dataSegmentDetailService {
                 "caption":   lang.WARN_MINUTES
             },
             {
-                "alignment":    'center',
-                "dataField":    'minDuration',
-                "dataType":     'number',
-                "caption":      lang.MINIMUM_DURATION,
-                "allowEditing": false
+                "alignment": 'center',
+                "dataField": 'minDuration',
+                "dataType":  'number',
+                "caption":   lang.MINIMUM_DURATION,
             },
             {
                 "alignment":    'center',
                 "dataField":    'maxDuration',
                 "dataType":     'number',
                 "caption":      lang.MAXIMUM_DURATION,
-                "allowEditing": false
+                "setCellValue": function(rowData, value) {
+                    this.defaultSetCellValue(rowData, value);
+                }
             },
             {
                 "alignment": 'center',

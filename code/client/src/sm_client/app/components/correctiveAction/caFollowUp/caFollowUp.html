@@ -48,11 +48,11 @@
             <div style="clear: both;"></div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromCaUIConfig"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin && vm.caTypeDomain && !vm.caTypeDomain.isScreenReadOnly">
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin && vm.caTypeDomain && !vm.caTypeDomain.isScreenReadOnly">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
-        </div>
+        </div> -->
     </div>
 </div>
 
@@ -86,7 +86,7 @@
 </div>
 
 <!-- Standard Text Modal -->
-<div class="modal fade" id="standardTextSelect" tabindex="-1" role="dialog" data-backdrop="static" >
+<div class="modal" id="standardTextSelect" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -127,11 +127,11 @@
             </div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin">
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
-        </div>
+        </div> -->
     </div>
 </div>
 

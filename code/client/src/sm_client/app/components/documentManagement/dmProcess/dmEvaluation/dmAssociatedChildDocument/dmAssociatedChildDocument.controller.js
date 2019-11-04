@@ -1,4 +1,4 @@
-// LINT_TAG FC34657D9E86FD76AF9BF6092A3C57E0ACB37E6FF4BD79C6F208F46E541DC454
+// LINT_TAG 671D2F11C282FBAE8995E4422B2869C95E479BBC8F7EE2A4756C1F78F41D7F98
 'use strict';
 
 import $log from 'hlog';
@@ -13,7 +13,7 @@ import {
 } from '../../../../grid/grid.controller';
 
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
-import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
+// import { openPersonApprovalGroupModal } from '../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openDmNumberFindForm } from '../../../../common/dmNumberFindForm/dmNumberFindForm.controller.js';
 class DmAssociatedChildDocumentController extends dmEvaluationController {
     constructor ( dmAssociatedChildDocumentService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
@@ -47,6 +47,12 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
         });
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });
+        $scope.$on('DM_CANCEL_CHANGES', () => {
+            self.cancelChanges();
+        });
+        $scope.$on('DM_SAVE_CHANGES', () => {
+            self.saveData();
         });
         this.loadGridData();
 
@@ -208,8 +214,21 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                             container.append(`${""} `);
                         }
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
+                    };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        $("<div class='cell-findform-editbox'>")
+                            .dxNumberBox({
+                                "value":          cellInfo.data.childDmsn,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value);
+                                    self.domain.relationDataEdited = true;
+                                },
+                            })
+                            .appendTo(cellElement);
+
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openDepartmentFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
                     };
                 }
             });
@@ -223,10 +242,13 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     openLocationCodeFindForm(index) {
-        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            angular.element('#locationQuery').modal('show');
-            openLocationFindForm(this);
-        }
+        this.domain.findFormLoaded.tiplocationfindform = true;
+        this.timeout(() => {
+            if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+                angular.element('#locationQuery').modal('show');
+                openLocationFindForm(this);
+            }
+        }, 0);
     }
 
     locationFindFormGridClickOK (selectedRows) {
@@ -238,10 +260,13 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
     }
 
     openDepartmentFindForm(index) {
-        this.selectMultipleRelation = false;
-        this.isAddingApprovalGroupRelation = true;
-        angular.element( '#dmNumberQuery' ).modal( 'show' );
-        openDmNumberFindForm( this );
+        this.domain.findFormLoaded.tipdmnumberfindform = true;
+        this.timeout(() => {
+            this.selectMultipleRelation = false;
+            this.isAddingApprovalGroupRelation = true;
+            angular.element('#dmNumberQuery').modal('show');
+            openDmNumberFindForm( this );
+        }, 0);
     }
 
     dmNumberFindFormGridClickOK(data) {
@@ -430,11 +455,13 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment": 'center',
                 "dataField": 'childDmsn',
+                "dataType":  'number',
                 "caption":   lang.CHILD_DM_NUMBER
             },
             {
                 "alignment":    'center',
                 "dataField":    'childDocRev',
+                "dataType":     'string',
                 "caption":      lang.CHILD_DM_REVISION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -442,6 +469,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'childTitile',
+                "dataType":     'string',
                 "caption":      lang.CHILD_DM_TITLE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -449,6 +477,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'childDmStaus',
+                "dataType":     'string',
                 "caption":      lang.CHILD_DM_STATUS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -456,6 +485,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'dmsn',
+                "dataType":     'number',
                 "caption":      lang.PARENT_DM_NUMBER,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -463,6 +493,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'docRev',
+                "dataType":     'string',
                 "caption":      lang.PARENT_DM_REVISION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -470,6 +501,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'dmStaus',
+                "dataType":     'string',
                 "caption":      lang.PARENT_DM_STATUS,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -487,6 +519,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -494,6 +527,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'fileName',
+                "dataType":     'string',
                 "caption":      lang.DOCUMENT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -501,6 +535,7 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.OWNED_BY_PARENT,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -553,6 +588,57 @@ class DmAssociatedChildDocumentController extends dmEvaluationController {
                 break;
         }
         return doLogout;
+    }
+
+    dataUpdated() {
+        this.domain.saveDataDisable = false;
+    }
+
+    cancelChanges() {
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.dmData.dmRecord.dmsn == this.domain.copyDmData.dmRecord.dmsn) {
+            this.domain.saveDataDisable = true;
+            this.domain.resetDmData();
+        } else {
+            this.domain.saveDataDisable = true;
+        }
+        this.cancelRelationChanges();
+    }
+
+    saveData() {
+        if (this.domain.copyDmData && this.domain.copyDmData.dmRecord && this.domain.copyDmData.dmRecord.dmsn) {
+            this.unlockDocument();
+        }
+        let params = angular.copy(this.domain.dmData.dmRecord);
+        params.keywordsUpdated = false;
+        if (this.domain.dmData && this.domain.dmData.attachedDocuments && this.domain.dmData.attachedDocuments.length > 0) {
+            params.createAttach = this.domain.dmData.attachedDocuments[0];
+            params.filename = this.domain.dmData.attachedDocuments[0].filename;
+        }
+
+        this.dataService.saveOrUpdateDmDocument(params).then(data => {
+            if (data.data.message && data.data.message != "AUTO_PROCESS") {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element("#warningMess").modal("show");
+            } else if (data.data.dmDocument) {
+                if (!this.domain.dmData.dmRecord.dmsn) {
+                    this.domain.dmResults.push(data.data.dmDocument);
+                    this.domain.currentDmRecordIndex = this.domain.dmResults.length - 1;
+                    this.domain.selectedListRow = data.data.dmDocument;
+                }
+                this.domain.dmData.dmRecord = data.data.dmDocument;
+                //Original copy for use
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
+                this.domain.saveDataDisable = true;
+                this.domain.makeDmCopy();
+                // if (data.data.message && data.data.message === "AUTO_PROCESS") {
+                //     this.scope.$emit("PROCESS_DM", "PROCESS_DM");
+                // }
+                if (this.relationDataEdited) {
+                    this.saveRelationChanges();
+                }
+            }
+        });
     }
 
     unlockDocument(cleanup) {

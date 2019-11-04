@@ -377,8 +377,7 @@ class ItemMasterQueryController extends ItemMasterController {
     commodityFindFormGridClickOK(selectedRow) {
         angular.element( '#commodityQuery' ).modal( 'hide' );
         if (selectedRow && selectedRow[0].commRefNum) {
-            this.itemMasterRecord.commRefNum = selectedRow[0].commRefNum;
-            this.dataChanged();
+            this.itemmasterdomain.queryObj.commRefNum = selectedRow[0].commRefNum;
         }
     }
 }

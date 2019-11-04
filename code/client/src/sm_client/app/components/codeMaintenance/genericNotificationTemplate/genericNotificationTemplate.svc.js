@@ -1,4 +1,4 @@
-// LINT_TAG 84955A39F17C7D140C3C8D8FF59EDA03BC3F7F7C5460593AD37623DF8EBE7C5C
+// LINT_TAG 5B25C31086F71EC84649C2A76D43342328938DC0AFBEAD2A71A1BE8374C5FE08
 'use strict';
 
 class genericNotificationTemplateService {
@@ -71,7 +71,8 @@ class genericNotificationTemplateService {
                 'Subinventory',
                 'Lot Code',
                 'Total Required Quantity',
-                'Issued Quantity'
+                'Issued Quantity',
+                'Component'
             ];
         }
         if (moduleType == 'AM') {

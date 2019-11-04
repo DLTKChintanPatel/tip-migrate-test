@@ -36,69 +36,40 @@ public class SM_REQN_1570 extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(10);
+
 		clickOnButton("Find");
-		waitTime(10);
+		clickOnButton("Find");
+//		filterGridColumn("Supplier", SupplierMaster.supplier);
+		filterGridColumn("Supplier", SupplierMaster.supplier);
+		clickOnGridRow("smListGridContainer", "1");
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
-		partstatus.manipulation();
+		supplierManagement.insertOrDeleteButton("plus", "SMPartStatusParentId");
 		clickOnButton("Query");
-		supplierManagement.multiselectPartyStatus(2);
-		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
-		supplierManagement.datasizeVerification("dx-datagrid-rowsview",3);
+		clickOnGridRow("partNumberListGridContainer","2");
+		accessControl.clickOnOkButtonForFindProject("findPartNumberQueryResult", "Ok");
 		supplierManagement.multiselectPartyStatus();
 		supplierManagement.selectbytext("Mass Update");
 		supplierManagement.massupdateDropDown();
 		supplierManagement.statusconfirmation("Ok");
+//		supplierManagement.headerValueChecksPartStatusSection("Supplier Status","APPROVED");
+//		supplierManagement.addDropdownandsupplierstatus("APPROVED", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
+//		supplierManagement.headerValueChecksdrpValueChanged("Supplier Status", "MBUTESTPART", "APPROVED");
+//		selectDropdownValueIntoGridColumnFirstRow("smPartStatusGridContainer","Supplier Status","APPROVED");
+		assertEquals(getGridColumnValue("smPartStatusGridContainer","Supplier Status"),"UNAPPROVED","Column value should be APPROVED");
+		clickOnTab("Part Status");
+		clickOnConfigurationButton("Save", "pageContent");
 
-		supplierManagement.addDropdownandsupplierstatus("APPROVED", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
-		supplierManagement.buttonSave();
-		clickOnButton("Ok");
-
-
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure || login_logout.testFailure ||partstatus.testFailure) {
+		if (accessControl.testFailure|| supplierManagement.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }
 
 

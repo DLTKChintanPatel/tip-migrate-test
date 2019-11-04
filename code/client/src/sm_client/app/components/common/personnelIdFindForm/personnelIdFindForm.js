@@ -1,3 +1,4 @@
+// LINT_TAG 7D15A0F52E0EFB8E11EDC0C9FA7361B5496A681AB7F221529C26BF40400E3D7F
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -13,6 +14,6 @@ import TipqaUi from '../../common/tipqaUi/tipqaUi';
 let personnelIdFindFormModule = angular.module('personnelidfindform', [
     'ui.router', 'ui.bootstrap', 'app.common', 'ui.sortable', 'attachmentBar', 'documentBar'
 ])
-.directive('tippersonnelidfindform', personnelIdFindFormComponent);
+    .directive('tippersonnelidfindform', personnelIdFindFormComponent);
 
 export default personnelIdFindFormModule;

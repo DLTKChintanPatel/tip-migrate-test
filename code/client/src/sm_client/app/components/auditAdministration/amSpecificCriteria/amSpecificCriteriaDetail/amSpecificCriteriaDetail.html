@@ -25,7 +25,7 @@
     <div class="row margin-btn-rows">   
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DISPLAY_ORDER}}">{{vm.vari[0].DISPLAY_ORDER }}</label>
-            <input type="number" ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}"/>
+            <input type="number" ng-model="vm.critRecord.critCodeOrder" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" onKeyPress="if(this.value.length==10) return false;" ng-class="{'required-field': vm.drawRedBorder}"/>
         </div>
     </div>
     <div class="row margin-btn-rows">
@@ -100,12 +100,13 @@
             <div class="col-sm-12">
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="vm.element.isRequired" class="required">*</span>
-                <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                <div id="instructionsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:150px" 
-                    ng-model="vm.domain.memoText"
-                    ng-disabled="vm.isScreenReadOnly"
-                >
-                </div>
+                <span class="pull-right">
+                    <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
+                        <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
+                        <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
+                    </button>
+                </span>
+                <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
         <div class="row">
@@ -117,7 +118,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="amSpecificCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="amSpecificCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -131,7 +132,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="amSpecificCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="amSpecificCriteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

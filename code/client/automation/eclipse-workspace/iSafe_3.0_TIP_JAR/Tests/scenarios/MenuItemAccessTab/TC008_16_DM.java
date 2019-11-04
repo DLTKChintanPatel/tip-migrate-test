@@ -113,7 +113,7 @@ public class TC008_16_DM extends ApplicationKeywords {
 		// WR-V-35484-0015.18
 		testStepInfo("WR-V-35484-0015.18");
 		accessControl.verifyCheckboxDefaultValueisFalse("Document Management Setup",
-				"Allow Selection of Cc... Email Login ID When Reassigning a Document");
+				"Allow Selection of CC... Email Login ID When Reassigning a Document");
 
 		// WR-V-35484-0015.19
 		testStepInfo("WR-V-35484-0015.19");

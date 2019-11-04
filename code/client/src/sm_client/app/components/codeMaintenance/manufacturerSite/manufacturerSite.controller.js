@@ -1,4 +1,4 @@
-// LINT_TAG DB6F944ABEF2D1794C316C1463789A9AA584BF95CCE69117611C075D63D6A3ED
+// LINT_TAG 101EB5A3468D29932DDBB3853A3F714721F2E4D2C7C9AC72ADBF526CA95E6D87
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -39,7 +39,6 @@ class ManufacturerSiteController extends ComponentController {
         if (this.userData.menuAccessMap["CHfrmChManufacturerSite509"].accessType == 'E') {
             this.domain.screenReadOnly = false;
         }
-
     }
 
     prevRecord() {
@@ -107,7 +106,6 @@ class ManufacturerSiteController extends ComponentController {
         return this.domain.saveDataDisable && this.domain.currentManufacturerSiteGridResults.length && this.domain.currentRecordIndex;
     }
 
-
     openDeleteConfirmModal() {
         this.warningMessage = this.vari[0].DELETE_REC_YES_NO;
         angular.element("#cmWarningDelete").modal('show');
@@ -119,12 +117,12 @@ class ManufacturerSiteController extends ComponentController {
 
     deleteSelectedRecord(reactivate) {
         let params = {
-            manufacturerSite: {
+            "manufacturerSite": {
                 ...this.domain.currentSelectedRecord,
-                rstatus: reactivate ? 'A' : 'I',
+                "rstatus": reactivate ? 'A' : 'I',
             },
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
         };
 
         this.manufacturerSiteService.saveOrUpdateRecord(params).then(data => {
@@ -217,7 +215,6 @@ class ManufacturerSiteController extends ComponentController {
         }
         return doLogout;
     }
-
 }
 
 export default ManufacturerSiteController;

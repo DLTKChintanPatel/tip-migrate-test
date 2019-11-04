@@ -216,7 +216,11 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                 } else if (y > centerMax) {
                     this.histogramBins[centerBinCount + 1].y++;
                 } else {
-                    this.histogramBins[1 + Math.floor(((y - centerMin) / (centerMax - centerMin)) * centerBinCount)].y++;
+                    let histogramBinsValue = this.histogramBins[1 + Math.floor(((y - centerMin) / (centerMax - centerMin)) * centerBinCount)];
+                    if (histogramBinsValue != undefined) {
+                        histogramBinsValue.y++;
+                    }
+                    // this.histogramBins[1 + Math.floor(((y - centerMin) / (centerMax - centerMin)) * centerBinCount)].y++;
                 }
             }
             this.histogramYMax = 0;

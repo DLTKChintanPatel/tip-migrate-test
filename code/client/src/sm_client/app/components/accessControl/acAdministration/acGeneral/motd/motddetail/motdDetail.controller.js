@@ -1,4 +1,4 @@
-// LINT_TAG 26C8AB84409AA0099497E715DAAB31242C49967913015173DD8D47E04EF040C6
+// LINT_TAG A27A13E6817494DF56B6585F0FB717BF7CF8ADD6E6BC012BA7DD2CDB29DF2CD3
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
@@ -76,7 +76,7 @@ class MotdDetailController extends MotdController {
             "motd": {
                 ...this.record,
                 "readEveryLogin":  this.record.readEveryLogin == true ? 'T' : 'F',
-                "expireDate":      this.record.expireDateValue,
+                "expireDate":      this.record.expireDate,
                 "appliesToAc":     this.record.appliesToAc == true ? 'T' : 'F',
                 "appliesToCa":     this.record.appliesToCa == true ? 'T' : 'F',
                 "appliesToGt":     this.record.appliesToGt == true ? 'T' : 'F',
@@ -201,6 +201,29 @@ class MotdDetailController extends MotdController {
                     this.record.motdCommentText = data.data.text;
                 } );
         }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 500;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.motdTextUpdated();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.record.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.record.motdCommentText',
+            "readOnly": 'vm.record.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

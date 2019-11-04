@@ -13,13 +13,8 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
         this.parentScope = $scope.$parent.$parent;
         let self = this;
         this.headerLoading = false;
-        let headerEditable = document.getElementById('headerMemo');
-        headerEditable.addEventListener('input', () => { this.updateCaProcessReportTypeHeaderText(); });
         this.loadCaProcessReportTypeHeader();
-        
         this.introLoading = false;
-        let introEditable = document.getElementById('introMemo');
-        introEditable.addEventListener('input', () => { this.updateCaProcessReportTypeIntroText(); });
         this.loadCaProcessReportTypeIntro();
         this.scope.$on('CA_PROCESS_REPORT_TYPE_RECORD_CHANGED', (event, arg) => {
             this.loadCaProcessReportTypeHeader();
@@ -27,16 +22,7 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
         });
     }
 
-    updateCaProcessReportTypeIntroText() {
-        if(!this.introLoading && $('#introMemo').html() != this.domain.currentSelectedRecord.introText) {
-            this.domain.currentSelectedRecord.introTextUpdated = true;
-            this.domain.currentSelectedRecord.introText = $('#introMemo').html();
-            setTimeout(() => { this.dataModified(); }, 0);
-        }
-    }
-
     loadCaProcessReportTypeIntro() {
-        $('#introMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.introTextUpdated) {
             let caProcessReportTypeIntroRequestDto = {
                 "moduleType":   "CA",
@@ -53,28 +39,17 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
                         this.introLoading = true;
                         this.domain.currentSelectedRecord.introTextUpdated = false;
                         this.domain.currentSelectedRecord.introText = data.memoHtml;
-                        $('#introMemo').html(data.memoHtml);
                         setTimeout(() => { this.introLoading = false; }, 300);
                     }
                 });
             } else {
                 this.domain.currentSelectedRecord.pageHeaderTextUpdated = false;
                 this.domain.currentSelectedRecord.introText = '';
-                $('#introMemo').html('');
             }
         }
     }
 
-    updateCaProcessReportTypeHeaderText() {
-        if(!this.headerLoading && $('#headerMemo').html() != this.domain.currentSelectedRecord.pageHeaderText) {
-            this.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
-            this.domain.currentSelectedRecord.pageHeaderText = $('#headerMemo').html();
-            setTimeout(() => { this.dataModified(); }, 0);
-        }
-    }
-
     loadCaProcessReportTypeHeader() {
-        $('#headerMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
         if (this.domain.currentSelectedRecord && !this.domain.currentSelectedRecord.pageHeaderTextUpdated) {
             let caProcessReportTypeHeaderRequestDto = {
                 "moduleType":   "CA",
@@ -91,14 +66,12 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
                         this.headerLoading = true;
                         this.domain.currentSelectedRecord.pageHeaderTextUpdated = false;
                         this.domain.currentSelectedRecord.pageHeaderText = data.memoHtml;
-                        $('#headerMemo').html(data.memoHtml);
                         setTimeout(() => { this.headerLoading = false; }, 300);
                     }
                 });
             } else {
                 this.domain.currentSelectedRecord.pageHeaderTextUpdated = false;
                 this.domain.currentSelectedRecord.pageHeaderText = '';
-                $('#headerMemo').html('');
             }
         }
     }
@@ -120,6 +93,54 @@ class CaProcessReportTypeIntroductionController extends CaProcessReportTypeContr
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfigForIntro() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.currentSelectedRecord.introTextUpdated = true;
+                    self.dataModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRecord.introText ',
+            "readOnly": 'vm.domain.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForHeader() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.currentSelectedRecord.pageHeaderTextUpdated = true;
+                    self.dataModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRecord.pageHeaderText ',
+            "readOnly": 'vm.domain.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

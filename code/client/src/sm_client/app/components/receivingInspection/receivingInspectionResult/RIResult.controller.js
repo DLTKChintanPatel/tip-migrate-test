@@ -1,4 +1,4 @@
-// LINT_TAG FCCA4FC2DD6227A355F2846873C307D386A18F94A53AD3ED34B9049322CF6573
+// LINT_TAG C43A0B407E04A9848C4554BEFE5BF0CB9A1D6A9240C553E949185DCFF7F7BDA3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -29,6 +29,7 @@ class RIResultController extends ReceivingInspectionController {
         this.receivingInspectionService = receivingInspectionService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.isInspectionComplete = true;
+        this.findFormLoaded = {};
         this.resultAcceptedWarnings = [];
         this.failedCriteriaListGridContainer = this.enums.FAILED_CRITERIA_LIST_GRID_CONTAINER;
         this.failedCriteriaGenericName = this.enums.FAILED_CRITERIA_GENERIC_NAME;
@@ -88,7 +89,7 @@ class RIResultController extends ReceivingInspectionController {
         this.loadUILayout();
 
         if (!this.objectIsEmpty(this.domain.currentSelectedRI) && (this.objectIsEmpty(this.domain.modifiedRiIdentRec) || this.domain.modifiedRiIdentRec.riRecord.risn != this.domain.currentSelectedRI.risn)) {
-            if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
+            if (this.objectIsEmpty(this.domain.riPwAdmin)) {
                 this.getPwAdmin().then(()=> {
                     this.loadData();
                 });
@@ -235,7 +236,10 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     drilldownInspectedBy() {
-        this.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.findFormLoaded.tipmemotextfindform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.domain.modifiedRiIdentRec.riRecord.inspBy, this.vari[0].INSPECTED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     // Fai Completion
@@ -312,18 +316,18 @@ class RIResultController extends ReceivingInspectionController {
                         // TODO:
                         this.openFaiCompletion();
                     } else {
-            if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
-                        this.submitSpcData().then(() => {
-                            this.isInspectionComplete = true;
-                            this.saveRiResult();
-                        }).catch((err) => {
-                            let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
-                            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                        });
+                        if (ignoreRequiredToolValidation || this.validateRequiredTools()) {
+                            this.submitSpcData().then(() => {
+                                this.isInspectionComplete = true;
+                                this.saveRiResult();
+                            }).catch((err) => {
+                                let warningMessage = this.vari[0][err] ? this.vari[0][err] : err;
+                                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            });
+                        }
                     }
                 }
             }
-        }
         });
     }
 
@@ -468,12 +472,12 @@ class RIResultController extends ReceivingInspectionController {
                 "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
             };
             this.receivingInspectionService.listSpcCriteria(spcCriteriaParams).then(spcCriteriaData => {
-                let operationCode = spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null;
-                operationCode = operationCode ? operationCode : 'N/A';
+                // let operationCode = spcCriteriaData.spcCriteriaList.length > 0 ? spcCriteriaData.spcCriteriaList[0].operationCode : null;
+                // operationCode = operationCode ? operationCode : 'N/A';
                 let params = {
                     "spcSession": {
                         //workOrder: this.domain.selectedWorkOrderData.workOrder,
-                        "operationCode": operationCode,
+                        "operationCode": "FROM RI",
                         "partNumber":    this.domain.riIdentRec.riRecord.partNumber,
                         "partRevision":  this.domain.riIdentRec.riRecord.partRevision,
                         "machine":       'FROMRI',
@@ -792,7 +796,10 @@ class RIResultController extends ReceivingInspectionController {
     }
 
     openRiNcHistoryModal() {
-        openRiNcHistoryModal();
+        this.findFormLoaded.rinchistorymodal = true;
+        this.timeout(() => {
+            openRiNcHistoryModal();
+        }, 0);
     }
 
     showWarningMessages(message) {
@@ -921,7 +928,10 @@ class RIResultController extends ReceivingInspectionController {
             "machine":      'FROMRI',
             "businessUnit": this.domain.riIdentRec.riRecord.businessUnit
         };
-        openStandaloneSpcPastResultsDetails(params);
+        this.findFormLoaded.tipspcpastresultsdetails = true;
+        this.timeout(() => {
+            openStandaloneSpcPastResultsDetails(params);
+        }, 0);
     }
 
     allowGenerateNc() {
@@ -1050,7 +1060,7 @@ class RIResultController extends ReceivingInspectionController {
             for (let criterion of this.failedCriteriaListGridData) {
                 promiseList.push(new Promise((resolve, reject) => {
                     this.getMemoText(criterion.instMtsn).then(data => {
-                        criterion.instructionsMemoText = data;
+                        criterion.instructionText = data;
                         resolve([]);
                     }).catch(err => {
                         this.showWarningMessages(err);
@@ -1059,7 +1069,7 @@ class RIResultController extends ReceivingInspectionController {
                 }));
                 promiseList.push(new Promise((resolve, reject) => {
                     this.getMemoText(criterion.resultMtsn).then(data => {
-                        criterion.resultsMemoText = data;
+                        criterion.resultText = data;
                         resolve([]);
                     }).catch(err => {
                         this.showWarningMessages(err);
@@ -1201,9 +1211,9 @@ class RIResultController extends ReceivingInspectionController {
     getInstructionsText(criterion) {
         if (this.domain.riSetup.critInstToNc == 'T') {
             if (this.domain.riSetup.critInstHeaderToNc == 'T') {
-                return "==== " + this.vari[0].CRIT_INST_HEADER_TO_NC + " ====\n" + criterion.instructionsMemoText;
+                return "==== " + this.vari[0].CRIT_INST_HEADER_TO_NC + " ====\n" + criterion.instructionText;
             } else {
-                return criterion.instructionsMemoText;
+                return criterion.instructionText;
             }
         } else {
             return '';
@@ -1219,7 +1229,7 @@ class RIResultController extends ReceivingInspectionController {
             if (this.domain.riSetup.critRmrkHeaderToNc == 'T') {
                 header = header + "==== " + this.vari[0].CRIT_RMRK_HEADER_TO_NC + " ====\n";
             }
-            return header + criterion.resultsMemoText;
+            return header + criterion.resultText;
         } else {
             return '';
         }
@@ -1289,7 +1299,10 @@ class RIResultController extends ReceivingInspectionController {
             "selectedFailedCriteria":      this.selectedFailedCriteria,
             "transactionList":             this.domain.modifiedRiIdentRec.transactList
         };
-        openLinkedNcCreationPrompt(this, params);
+        this.findFormLoaded.tiplinkednccreationprompt = true;
+        this.timeout(() => {
+            openLinkedNcCreationPrompt(this, params);
+        }, 0);
     }
 
     isSerialControlled(mrbSerials) {
@@ -1326,8 +1339,8 @@ class RIResultController extends ReceivingInspectionController {
         }
         for (let criterion of this.selectedFailedCriteria) {
             criterion.childNcsn = ncRecord.ncsn;
+            this.saveMultiRow([ criterion ]);
         }
-        this.saveMultiRow(this.selectedFailedCriteria);
         this.isInspectionComplete = false;
         this.saveRiResult();
         this.loadData();
@@ -1338,8 +1351,11 @@ class RIResultController extends ReceivingInspectionController {
 
     // Standard Remarks
     openStandardRemarks() {
-        angular.element('#memoTextQuery').modal('show');
-        openMemoTextFindForm(this, "appliesToRiResult");
+        this.findFormLoaded.tipmemotextfindform = true;
+        this.timeout(() => {
+            angular.element('#memoTextQuery').modal('show');
+            openMemoTextFindForm(this, "appliesToRiResult");
+        }, 0);
     }
 
     memoTextFindFormGridClickOK(data, attachmentGrp) {

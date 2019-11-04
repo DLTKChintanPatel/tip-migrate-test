@@ -1,4 +1,4 @@
-// LINT_TAG 2108092CB5EDA99DCD648DDC4C87589A3E8D687C88E2DAB4C5A7EC8EC15B10B
+// LINT_TAG C7451DA78DF2F111AD147DAE233BDA201779162546DE62BE5693D36AAEA5B8AA
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -58,7 +58,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
 
     loadMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.domain.traceableBOMLowerRelGridData.slice(),
+            "store":    this.domain.traceableBOMLowerRelGridData ? this.domain.traceableBOMLowerRelGridData.slice() : [],
             "paginate": false
         });
     }
@@ -121,7 +121,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(self.traceableBOMLowerRelGridContainer);
 
-            if (this.domain.traceableBOMLowerRelGridData.length > 0) {
+            if (this.domain.traceableBOMLowerRelGridData && this.domain.traceableBOMLowerRelGridData.length > 0) {
                 let filter = dataGrid.getCombinedFilter();
                 $log.info('filter', filter);
                 let sortOptions = dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
@@ -186,17 +186,35 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
             }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'llPartNumber' || col.dataField === 'phantomNextAssembly') {
+                    const lookupMethodMap = {
+                        "llPartNumber":        'lookupPartNumber',
+                        "phantomNextAssembly": 'lookupPhantomNextAssembly'
+                    };
                     col.cellTemplate = (container, options) => {
                         if (options.data[col.dataField]) {
                             container.append(`${options.data[col.dataField]} `);
                         } else {
                             container.append(`${""} `);
                         }
-                        const lookupMethodMap = {
-                            "llPartNumber":        'lookupPartNumber',
-                            "phantomNextAssembly": 'lookupPhantomNextAssembly'
-                        };
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data[col.dataField],
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.${lookupMethodMap[col.dataField]}(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
                     };
                 }
             });
@@ -320,25 +338,27 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     newRecord() {
-        const newRecord = {
-            "snBomLowerPk":               0,
-            "llUlsn":                     this.domain.currentSelectedRecord.ulsn,
-            "llPartNumber":               '',
-            "llOrder":                    1,
-            "llQuantity":                 1,
-            "llComponentReleaseDate":     null,
-            "llComponentRelease":         'T',
-            "llComponentLnNumber":        0,
-            "businessUnit":               this.userData.businessUnit,
-            "traceByInventoryItemNumber": 'F'
-        };
-        this.domain.traceableBOMLowerRelGridData.push(newRecord);
-        this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerRelGridData.length - 1;
-        this.domain.currentSelectedLowerRecord = newRecord;
-        this.domain.lowerRelDataEdited = true;
-        this.saveDeleteEnabled = false;
-        this.loadMapSource();
-        this.changeSelectedRow();
+        if (this.domain && this.domain.traceableBOMLowerRelGridData) {
+            const newRecord = {
+                "snBomLowerPk":               0,
+                "llUlsn":                     this.domain.currentSelectedRecord.ulsn,
+                "llPartNumber":               '',
+                "llOrder":                    1,
+                "llQuantity":                 1,
+                "llComponentReleaseDate":     null,
+                "llComponentRelease":         'T',
+                "llComponentLnNumber":        0,
+                "businessUnit":               this.userData.businessUnit,
+                "traceByInventoryItemNumber": 'F'
+            };
+            this.domain.traceableBOMLowerRelGridData.push(newRecord);
+            this.domain.currentRecordLowerIndex = this.domain.traceableBOMLowerRelGridData.length - 1;
+            this.domain.currentSelectedLowerRecord = newRecord;
+            this.domain.lowerRelDataEdited = true;
+            this.saveDeleteEnabled = false;
+            this.loadMapSource();
+            this.changeSelectedRow();
+        }
     }
 
     deleteRecord() {
@@ -455,7 +475,6 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     loadUlMemoText() {
-        $('#llCommentsMemo').attr('contenteditable', !this.isScreenReadOnly && this.domain.newRecord);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -470,8 +489,10 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                 .then(data => {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.domain.memoText = data.memoHtml;
+                        this.domain.currentSelectedLowerRecord.memoText = data.memoHtml;
                     } else {
                         this.domain.memoText = '';
+                        this.domain.currentSelectedLowerRecord.memoText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
@@ -483,6 +504,29 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
         }
 
         return deferred.promise;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateMemoText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedLowerRecord.memoText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

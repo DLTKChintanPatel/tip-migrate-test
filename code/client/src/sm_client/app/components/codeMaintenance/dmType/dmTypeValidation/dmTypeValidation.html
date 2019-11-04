@@ -7,13 +7,22 @@
                 
                 <div class="row equal-margin">
                     <div class="col-xs-9">
-                        <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
-                        <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
-                        <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
-                        <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
-                        <label ng-attr-title="{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}">{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
+                        <div>
+                            <label ng-attr-title="{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}">{{vm.vari[0].O_TO_TURN_VALIDATIONS_OFF}}</label>
+                        </div>
+                        <div>
+                            <label ng-attr-title="{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}">{{vm.vari[0].L_TO_TURN_LOOKUPS_ON}}</label>
+                        </div>
+                        <div>
+                            <label ng-attr-title="{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}">{{vm.vari[0].V_TO_TURN_VALIDATIONS_ON}}</label>
+                        </div>
+                        <div>
+                            <label ng-attr-title="{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}">{{vm.vari[0].N_TO_TURN_VALIDATIONS_ON_THAT_ALLOW_NULL_VALUES}}</label>
+                        </div>
+                        <div>
+                            <label ng-attr-title="{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}">{{vm.vari[0].D_TO_DISABLE_USE_OF_THE_FIELD}}</label>
+                        </div>
                     </div>
-                   
                 </div>
             </fieldset>
         </div>
@@ -88,7 +97,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="validationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="validationWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >

@@ -1,4 +1,4 @@
-// LINT_TAG C0DE17510D98F8D9B9D4EC3B0A7CB763BF47E084D66CEA3CB1DC4A5E7F32DCB1
+// LINT_TAG 2D8111C2C12E313CB77EBEAA65044C0EB969CE101303CB88D568CA27A8860E5D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -21,6 +21,8 @@ import { openManufacturerFindForm } from '../manufacturerFindForm/manufacturerFi
 import { openSupplierFindForm } from '../supplierFindForm/supplierFindForm.controller';
 import { openProgramFindForm } from '../programFindForm/programFindForm.controller';
 import { openProcessCodeFindForm } from '../processCodeFindForm/processCodeFindForm.controller';
+import { getDefaultHtmlEditorConfig } from '../../components.controller';
+
 import Enums from '../enums';
 
 var parentScope = {};
@@ -584,6 +586,7 @@ class CopyMultiNcFormController {
                 this.handleValidationErrors(data.data.message);
             } else {
                 this.saveToList();
+                this.refreshCmnfGrid();    
             }
         });
     }
@@ -886,14 +889,16 @@ class CopyMultiNcFormController {
         if (index > -1) {
             this.cmnfListIdx = index;
             this.cmnfSelectedRow = this.newNcList[this.cmnfListIdx];
-            let dataGrid = getGridInstance(this.copyMultiNcListGridContainer);
-            dataGrid.selectRowsByIndexes(this.cmnfListIdx);
-            this.cmnfCurrentLines = this.newNcListLines.get(this.cmnfSelectedRow.ncsn);
-            this.newNc = angular.copy(this.cmnfSelectedRow);
-            this.newNcLines = [];
-            this.newLinesFromOld(this.newNc.ncsn);
-            this.redBorder = {};
-            this.changed = false;
+            if (this.cmnfSelectedRow) {
+                let dataGrid = getGridInstance(this.copyMultiNcListGridContainer);
+                dataGrid.selectRowsByIndexes(this.cmnfListIdx);
+                this.cmnfCurrentLines = this.newNcListLines.get(this.cmnfSelectedRow.ncsn);
+                this.newNc = angular.copy(this.cmnfSelectedRow);
+                this.newNcLines = [];
+                this.newLinesFromOld(this.newNc.ncsn);
+                this.redBorder = {};
+                this.changed = false;
+            }
         }
     }
 
@@ -1734,6 +1739,29 @@ class CopyMultiNcFormController {
             }
         ];
         return columns;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.setChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.newNcLines[0].description',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

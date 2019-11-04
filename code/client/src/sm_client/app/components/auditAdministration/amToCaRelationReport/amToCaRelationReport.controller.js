@@ -231,6 +231,13 @@ class amToCaRelationReportController extends auditAdministrationController {
 
     clearFields() {
         this.record = {};
+        this.record.statusSelection = "A";
+        this.record.showInactive = false;
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180);
+        this.record.dateCreatedFrom = fromDate;
+        this.activate();
     }
 }
 

@@ -7,9 +7,10 @@ import gtMasterIdentificationComponent from './gtMasterIdentification.component'
 import gtMasterIdentificationService from './gtMasterIdentification.svc';
 import locationCodeFindForm from '../../../common/locationFindForm/locationFindForm';
 import skillLevelFindForm from '../../../common/skillLevelFindForm/skillLevelFindForm';
+import zoomMemoForm from '../../../common/zoomMemoForm/zoomMemoForm';
 
 let gtMasterIdentification = angular.module('gtMasterIdentification', [
-    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'manufacturerfindform', 'partnumberfindform', locationCodeFindForm.name, skillLevelFindForm.name
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'manufacturerfindform', 'partnumberfindform', locationCodeFindForm.name, skillLevelFindForm.name, zoomMemoForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

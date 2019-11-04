@@ -117,6 +117,7 @@ class CARiskAssessmentLevelFormViewController extends CARiskAssessmentLevelContr
                 let updatedRecord = angular.copy(data.data);
                 delete updatedRecord.message;
                 delete updatedRecord.messageType;
+                this.isNew = false;
                 if (idx < 0) {
                     this.domain.caRiskAssessmentLevelGridData.push(updatedRecord);
                     this.domain.currentSelectedRecord = updatedRecord;

@@ -1,4 +1,4 @@
-// LINT_TAG 5F1B7684A1E2AA4814BE1ABF786C4C88288889709628C95530C13123DC43F131
+// LINT_TAG 4E74320B3934BF133C42B6939415DE071D401CFEF82CB55D7D5A6FF09307FB70
 'use strinct';
 import $log from 'hlog';
 
@@ -15,33 +15,38 @@ class dmActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'beforeStat',
+                "dataType":  'string',
                 "caption":   lang.STATUS_BEFORE
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterStat',
+                "dataType":  'string',
                 "caption":   lang.STATUS_AFTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterResp',
+                "dataType":  'string',
                 "caption":   lang.AFTER_RESP
             },
             {
                 "alignment": 'center',
                 "dataField": 'afterDept',
+                "dataType":  'string',
                 "caption":   lang.AFTER_DEPT
             },
             {
                 "alignment": 'center',
                 "dataField": 'actionDate',
-                "dataType":  'datetime',
+                // "dataType":  'datetime',
                 "caption":   lang.DATE_OF_ACTION
             },
             {
                 "alignment":          'center',
                 "dataField":          'delayMin',
                 "caption":            lang.ACTION_DELAY_TIME,
+                "dataType":           'string',
                 "calculateCellValue": function (data) {
                     let days =  Math.trunc(((data.delayMin) ? (data.delayMin / 24 / 60) : 0));
                     let hrs =  Math.trunc(((data.delayMin) ? (data.delayMin / 60 % 24) : 0));
@@ -55,16 +60,19 @@ class dmActionHistoryService {
             {
                 "alignment": 'center',
                 "dataField": 'actionBy',
+                "dataType":  'string',
                 "caption":   lang.ACTION_BY
             },
             {
                 "alignment": 'center',
-                "dataField": 'revision',
+                "dataField": 'docRev',
+                "dataType":  'string',
                 "caption":   lang.DM_REVISION
             },
             {
                 "alignment":          'center',
                 "dataField":          'agingMtsn',
+                "dataType":           'string',
                 "caption":            lang.HAS_COMMENTS,
                 "calculateCellValue": function (data) {
                     let cellvalue = data.agingMtsn ? 'X' : '';

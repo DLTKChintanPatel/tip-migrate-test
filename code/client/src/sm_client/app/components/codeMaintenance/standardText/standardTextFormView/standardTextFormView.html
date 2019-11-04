@@ -2,7 +2,7 @@
     <div class="row equal-margin">
         <div class="col-md-6 col-sm-12">
             <label>{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control" ng-disabled='vm.domain.isScreenReadOnly' ng-model="vm.record.shortDesc" ng-change="vm.dataModified()" name="none" autocomplete="off"/>
+            <input type="text" maxlength="40" class="form-control" ng-disabled='vm.domain.isScreenReadOnly' ng-model="vm.record.shortDesc" ng-change="vm.dataModified()" name="none" autocomplete="off"/>
         </div>
     </div>
     <div class="row equal-margin">
@@ -142,7 +142,7 @@
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12">
-            <div id="commentsMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:250px" ng-model="vm.unusedModel"></div>
+            <div id="commentsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
             <attachmentbar class="dropup" settings="vm.standardTextAttachmentSettings" save-parent="vm.saveStandardTextAttachment(attachmentGrp)"></attachmentbar>
         </div>
     </div>

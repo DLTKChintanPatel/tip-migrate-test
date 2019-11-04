@@ -1,4 +1,4 @@
-<div class="modal fade" id="massUpdateRouteCodeWorkInstruction" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false"  aria-labelledby="myModalLabel">
+<div class="modal" id="massUpdateRouteCodeWorkInstruction" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false"  aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px !important;">
         <div class="modal-content">
             <div class="modal-header">
@@ -35,8 +35,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                        <div id="specificInstructionMassUpdateRouteCode" contenteditable="false" class="form-control input-md" 
-                            style="overflow:auto;height:100px" ng-model="vm.specificInstructionText" ng-disabled="true"></div>
+                        <div id="specificInstructionMassUpdateRouteCodeContainer" dx-html-editor="vm.getEditorConfig()"></div>
                         <attachmentbar class="dropdown" settings="vm.attachmentSettings"></attachmentbar>
                     </div>
                 </div>

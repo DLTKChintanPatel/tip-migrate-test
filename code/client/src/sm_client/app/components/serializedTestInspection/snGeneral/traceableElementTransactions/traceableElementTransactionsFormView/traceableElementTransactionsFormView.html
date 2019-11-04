@@ -321,10 +321,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
                             <div class="row">
                                 <div class="col-sm-12 col-md-12 col-lg-12" id="commentsContainer">
-                                    <!-- <textarea ng-change="vm.updateText()" ng-disabled="vm.isSfeReadOnly"
-                                        id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.caCodeNotes"
-                                        ></textarea> -->
-                                    <div id="snComments" contenteditable="true" ng-model="vm.snComments" ng-change="vm.commentChanged()"   class="form-control input-md" style="overflow:auto;height:200px"></div>
+                                    <div id="snCommentsContainer" dx-html-editor="vm.getEditorConfigSnComm()"></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -339,10 +336,7 @@
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</legend>
                             <div class="row">
                                 <div class="col-sm-12 col-md-12 col-lg-12" id="approvalsContainer">
-                                    <!-- <textarea ng-change="vm.updateText()" ng-disabled ="vm.isSfeReadOnly || vm.isTraceElemTransactionsViewOnly()"
-                                        id="instructionsMemo" class="form-control textarea-smaller" rows="7" ng-model="vm.caCodeNotes"
-                                        ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea> -->
-                                        <div id="snSpecInst" contenteditable="false" ng-model="vm.snSpecInstText" class="form-control input-md" style="overflow:auto;height:200px"></div>
+                                    <div id="snSpecInstContainer" dx-html-editor="vm.getEditorConfigSpecIns()"></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -423,7 +417,7 @@
 </div>
 
 <!-- Audit Modal -->
-<div class="modal fade" id="traceElementTransAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="traceElementTransAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -451,7 +445,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                            <div id="snCommentsHist" contenteditable="false" ng-model="vm.snCommentsHist" class="form-control input-md" style="overflow:auto;height:200px"></div>
+                            <div id="snCommentsHistContainer" dx-html-editor="vm.getEditorConfigCommHist()"></div>
                             <attachmentbar settings="vm.commentsHistAttachSettings"></attachmentbar>
                         </fieldset>
                     </div>

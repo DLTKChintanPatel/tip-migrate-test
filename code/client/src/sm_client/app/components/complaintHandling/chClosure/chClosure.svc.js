@@ -1,4 +1,4 @@
-// LINT_TAG A80FB8812B1A3E2D4DD5EF029F611343039C7283CC98FA9F852F8D29DB5B9128
+// LINT_TAG 1076F9D6C82FE9F9446BB557F303A52989265004B6CF974F648F909DF1C6217
 'use strict';
 import $log from 'hlog';
 
@@ -11,7 +11,7 @@ class chClosureService {
         return this.dataService.getMemo(request).then(result => result.data);
     }
 
-    saveChClosure(request){
+    saveChClosure(request) {
         return this.dataService.saveChClosure(request).then(result => result.data);
     }
 
@@ -19,19 +19,19 @@ class chClosureService {
     //     return this.dataService.getChSerialMaster(request).then(result => result.data);
     // }
 
-    reassignCh(request){
+    reassignCh(request) {
         return this.dataService.reassignCh(request).then(result => result.data);
     }
 
-    getAllocatedBasedOnLetterForCls(request){
+    getAllocatedBasedOnLetterForCls(request) {
         return this.dataService.getAllocatedBasedOnLetterForCls(request).then(result => result.data);
     }
 
-    saveChSerialClsPerLetterPerTracebility(request){
+    saveChSerialClsPerLetterPerTracebility(request) {
         return this.dataService.saveChSerialClsPerLetterPerTracebility(request).then(result => result.data);
     }
 
-    deleteChSerialCls(request){
+    deleteChSerialCls(request) {
         return this.dataService.deleteChSerialCls(request).then(result => result.data);
     }
 
@@ -43,7 +43,7 @@ class chClosureService {
     //     return this.dataService.validateSerialAllotment(request).then(result => result.data);
     // }
 
-    processToNextChStatus(request){
+    processToNextChStatus(request) {
         return this.dataService.processToNextChStatus(request).then(result => result.data);
     }
 
@@ -51,146 +51,103 @@ class chClosureService {
         return this.dataService.getChRecord(request).then(result => result.data);
     }
 
-    getApprovalData(request){
+    getApprovalData(request) {
         return this.dataService.getApprovalData(request).then(result => result.data);
     }
 
-    getSerialAssignGridColumns(lang){
+    getSerialAssignGridColumns(lang) {
         let columns = [
-          {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY
+            {
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "dataType":  'number',
+                "caption":   lang.QUANTITY
             },
             {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "dataType":  'string',
+                "caption":   lang.SERIAL_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "dataType":  'string',
+                "caption":   lang.LOT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "dataType":  'string',
+                "caption":   lang.HEAT_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "dataType":  'string',
+                "caption":   lang.DATE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'chTransactSn',
-                caption: '',
-                visible: false
+                "alignment": 'center',
+                "dataField": 'chTransactSn',
+                "dataType":  'number',
+                "caption":   '',
+                "visible":   false
             },
-             {
-                alignment: 'center',
-                dataField: 'chsn',
-                caption: '',
-                visible: false
+            {
+                "alignment": 'center',
+                "dataField": 'chsn',
+                "dataType":  'number',
+                "caption":   '',
+                "visible":   false
             },
-             {
-                alignment: 'center',
-                dataField: 'chLetter',
-                caption: '',
-                visible: false
+            {
+                "alignment": 'center',
+                "dataField": 'chLetter',
+                "dataType":  'string',
+                "caption":   '',
+                "visible":   false
             }
         ];
         return columns;
     }
 
-    getTraceGridColumns(lang){
+    getTraceGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "dataType":  'number',
+                "caption":   lang.QUANTITY,
+                "width":     80
             },
             {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "dataType":  'string',
+                "caption":   lang.SERIAL_NUMBER,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "dataType":  'string',
+                "caption":   lang.LOT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "dataType":  'string',
+                "caption":   lang.HEAT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                width: 110
-            }
-            // ,
-            // {
-            //     alignment: 'center',
-            //     dataField: 'chTransactSn',
-            //     caption: '',
-            //     visible: false
-            // },
-            //  {
-            //     alignment: 'center',
-            //     dataField: 'chsn',
-            //     caption: '',
-            //     visible: false
-            // },
-            //  {
-            //     alignment: 'center',
-            //     dataField: 'chLetter',
-            //     caption: '',
-            //     visible: false
-            // }
-
-        ];
-        return columns;
-    }
-
-    getAssignGridColumns(lang){
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
-                width: 80
-            },
-            {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBER,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'lotCode',
-                caption: lang.LOT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'heatCode',
-                caption: lang.HEAT_CODE,
-                width: 110
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateCode',
-                caption: lang.DATE_CODE,
-                width: 110
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "dataType":  'string',
+                "caption":   lang.DATE_CODE,
+                "width":     110
             }
             // ,
             // {
@@ -211,60 +168,128 @@ class chClosureService {
             //     caption: '',
             //     visible: false
             // }
-        ];
-        return columns;
-    }
-
-     getStandardClosureGridColumns(lang) {
-        let columns = [
-            {
-                alignment: 'center',
-                dataField: 'shortDesc',
-                caption: lang.SHORT_DESC
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
-            },
 
         ];
         return columns;
     }
 
-    getLoginIdGridColumns(lang){
+    getAssignGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'approvalGroup',
-                caption: lang.APPROVAL_GROUP
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "dataType":  'number',
+                "caption":   lang.QUANTITY,
+                "width":     80
             },
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.LOGIN_ID
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "dataType":  'string',
+                "caption":   lang.SERIAL_NUMBER,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'lotCode',
+                "dataType":  'string',
+                "caption":   lang.LOT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'heatCode',
+                "dataType":  'string',
+                "caption":   lang.HEAT_CODE,
+                "width":     110
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.WHO_MODIFIED
+                "alignment": 'center',
+                "dataField": 'dateCode',
+                "dataType":  'string',
+                "caption":   lang.DATE_CODE,
+                "width":     110
+            }
+            // ,
+            // {
+            //     alignment: 'center',
+            //     dataField: 'chTransactSn',
+            //     caption: '',
+            //     visible: false
+            // },
+            //  {
+            //     alignment: 'center',
+            //     dataField: 'chsn',
+            //     caption: '',
+            //     visible: false
+            // },
+            //  {
+            //     alignment: 'center',
+            //     dataField: 'chLetter',
+            //     caption: '',
+            //     visible: false
+            // }
+        ];
+        return columns;
+    }
+
+    getStandardClosureGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "dataType":  'string',
+                "caption":   lang.SHORT_DESC
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "dataType":  'string',
+                "caption":   lang.BUSINESS_UNIT
+            },
+
+        ];
+        return columns;
+    }
+
+    getLoginIdGridColumns(lang) {
+        let columns = [
+            {
+                "alignment": 'center',
+                "dataField": 'approvalGroup',
+                "dataType":  'string',
+                "caption":   lang.APPROVAL_GROUP
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "dataType":  'string',
+                "caption":   lang.LOGIN_ID
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "dataType":  'string',
+                "caption":   lang.BUSINESS_UNIT
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'string',
+                "caption":   lang.DATE_MODIFIED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "dataType":  'string',
+                "caption":   lang.WHO_MODIFIED
             }
 
         ];
         return columns;
     }
 
-    getStandardClosureData(request){
+    getStandardClosureData(request) {
         return this.dataService.getStandardClosureData(request).then(result => result.data);
     }
 
@@ -272,27 +297,31 @@ class chClosureService {
         return this.dataService.getChLetterList(request).then(result => result.data);
     }
 
-    getLetterListGridColumns(lang){
+    getLetterListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'chLetter',
-                caption: lang.LETTER,
+                "alignment": 'center',
+                "dataField": 'chLetter',
+                "dataType":  'string',
+                "caption":   lang.LETTER,
             },
             {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "dataType":  'number',
+                "caption":   lang.QUANTITY,
             },
             {
-                alignment: 'center',
-                dataField: 'complaintCode',
-                caption: lang.COMPLAINT_CODE,
+                "alignment": 'center',
+                "dataField": 'complaintCode',
+                "dataType":  'string',
+                "caption":   lang.COMPLAINT_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'complaintCodeDescription',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'complaintCodeDescription',
+                "dataType":  'string',
+                "caption":   lang.DESCRIPTION
             }
         ];
         return columns;
@@ -335,5 +364,5 @@ class chClosureService {
     }
 }
 
-chClosureService.factory.$inject = ['dataService'];
+chClosureService.factory.$inject = [ 'dataService' ];
 export default chClosureService;

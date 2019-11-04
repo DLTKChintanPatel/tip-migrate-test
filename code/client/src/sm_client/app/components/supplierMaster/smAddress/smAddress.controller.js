@@ -1,9 +1,7 @@
-// LINT_TAG 2B5BE212642B23B557092453F5A8D7DB6C0301BCB0F3874772D14AF16B804039
+// LINT_TAG CC3B8E850FEFF9E19D632C401292BCF34EF91D0B1B8058B7D3898C9013A0A306
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
-import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance } from '../../grid/grid.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 
 class SmAddressController extends SupplierMasterController {
@@ -26,7 +24,7 @@ class SmAddressController extends SupplierMasterController {
         } else {
             this.userCanEdit = false;
         }
-        this.isSmAddressViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
+        this.isSmAddressViewOnly = (!this.userCanEdit);  //(this.domain.getSupplierReadOnly() || !this.userCanEdit)
         this.loadUILayout();
         this.activate();
         this.addressList = [];
@@ -38,6 +36,7 @@ class SmAddressController extends SupplierMasterController {
             } else {
                 this.getSiteDetailsList();
             }
+            //this.getSiteDetailsList();
         });
 
         this.updateReports = false;
@@ -50,6 +49,8 @@ class SmAddressController extends SupplierMasterController {
             } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 self.getSiteDetailsList();
             }
+            //self.getSiteDetailsList();
+
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -72,6 +73,8 @@ class SmAddressController extends SupplierMasterController {
             } else if (self.userData.businessUnitObj.activateSupplierBySiteCode != 'T') {
                 self.getSiteDetailsList();
             }
+            //self.getSiteDetailsList();
+
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
@@ -152,7 +155,7 @@ class SmAddressController extends SupplierMasterController {
                 "elementType":       "input",
                 "displayLabelID":    "SITE_CODE",
                 "isVisible":         true,
-                "isReadOnly":        (this.activateBySiteCode ? true : false),
+                "isReadOnly":        true,
                 "isRequired":        true,
                 "drawRedBorder":     false,
                 "dataSourceName":    "smRecord",
@@ -546,7 +549,7 @@ class SmAddressController extends SupplierMasterController {
 
     /** bindDataToScreen binds the SM information to the UI: Fields, grids and the SM Objective attachment bar. */
     bindDataToScreen() {
-        //this.smRecord = this.smAddressData.smResults? this.smAddressData.smResults : this.smRecord;
+        this.smRecord = this.smAddressData.smResults ? this.smAddressData.smResults : this.smRecord;
         this.formatDate();
         this.loadUILayout();
     }
@@ -606,7 +609,7 @@ class SmAddressController extends SupplierMasterController {
             this.smRecord.businessUnit = this.smRecord.businessUnit ? this.smRecord.businessUnit : this.userData.businessUnit;
             let smRecordParams = angular.copy(this.smRecord);
             smRecordParams.srCategory = this.domain.currentSupplier.srCategory;
-            if (this.smRecord.useForReports != this.addressList[this.addressIdx].useForReports) {
+            if (this.addressList.length && (this.addressIdx > -1) && this.smRecord.useForReports != this.addressList[this.addressIdx].useForReports) {
                 smRecordParams.isReportsUpdating = "T";
             } else {
                 smRecordParams.isReportsUpdating = "F";
@@ -949,9 +952,10 @@ class SmAddressController extends SupplierMasterController {
                 if (self.addressList && self.addressList.length) {
                     self.addressIdx = 0;
                     self.gotoAddress();
-                } else {
-                    self.createAddress();
                 }
+                //else {
+                //    self.createAddress();
+                //}
             }
         });
     }

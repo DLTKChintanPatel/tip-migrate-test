@@ -102,16 +102,16 @@
         </div>
 
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin && vm.chTypeDomain && !vm.chTypeDomain.showHistory && vm.userData.menuAccessMap.CHfrmChType506.accessType == 'E'">
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin && vm.chTypeDomain && !vm.chTypeDomain.showHistory && vm.userData.menuAccessMap.CHfrmChType506.accessType == 'E'">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
-        </div>
+        </div> -->
     </div>
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessChDiscrep" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessChDiscrep" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -140,7 +140,7 @@
 </div>
 
 <!-- Yes/No Warning Model Validation-->
-<div class="modal2 fade" id="warningMessYesNoValidation" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal2" id="warningMessYesNoValidation" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -200,7 +200,7 @@
 </div>
 
 <!-- Standard Dispo Modal -->
- <div class="modal fade" id="standardDispoSelect" tabindex="-1" role="dialog" data-backdrop="static" >
+ <div class="modal" id="standardDispoSelect" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -223,7 +223,8 @@
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CONTENT}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.chStdDisElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardDispoModalValue"></textarea>
+                            <div id="standardDispContainer" dx-html-editor="vm.getEditorConfigForStandardDisp()"></div> 
+                            <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardDispoModalValue"></textarea> -->
                         </div>
                     </div>
                 </div>
@@ -313,21 +314,25 @@
     </div>
 </div>
 
-<tipcorrectiveactionfindform lang='vm.vari[0]' pagescope='vm'></tipcorrectiveactionfindform>
+<tipcorrectiveactionfindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipcorrectiveactionfindform'></tipcorrectiveactionfindform>
 
 <!-- Part Number Find Form -->
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ></tippartnumberfindform>
+<tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tippartnumberfindform'></tippartnumberfindform>
 
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<!-- <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform> -->
+<!-- <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->
 
 <!-- Data segment find form -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
 
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
-<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
-<tipstandardtextfindform lang="vm.vari[0]" pagescope="vm"></tipstandardtextfindform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
-
+<tipworkorderfindform lang="vm.var[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipworkorderfindform'></tipworkorderfindform>
+<tiplocationfindform lang="vm.var[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tiplocationfindform'></tiplocationfindform>
+<tipprojectfindform lang="vm.var[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipprojectfindform'></tipprojectfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipcontractfindform'></tipcontractfindform>
+<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipalternatepartfindform'></tipalternatepartfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipprogramfindform'></tipprogramfindform>
+<!-- <tipstandardtextfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipstandardtextfindform'></tipstandardtextfindform> -->
+<!-- <tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tiploginidfindform'></tiploginidfindform> -->
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipmanufacturesitefindform'></tipmanufacturerfindform>></tipmanufacturerfindform>

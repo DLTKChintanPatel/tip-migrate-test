@@ -56,8 +56,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultInstructionsContainer">
-                         <!-- <textarea id="instructionsMemo" ng-readonly='true' ng-model="vm.selectedCriteria.instructions" class="form-control textarea-smaller" rows="5"></textarea> -->
-                         <div id="instructionsMemo" contenteditable="false" ng-model="vm.selectedCriteria.instructions" class="form-control input-md" style="overflow:auto;height:200px"></div>
+                         <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigForIns()"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -73,8 +72,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="resultRemarksContainer">
-                        <!--<textarea id="resultRemarks" ng-disabled="vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" class="form-control textarea-smaller" rows="5"></textarea>-->
-                        <div id="resultRemarks" contenteditable="true" class="form-control input-md" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.result" style="overflow:auto;height:200px"></div>
+                        <div id="resultRemarksContainer" dx-html-editor="vm.getEditorConfigForResult()"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -201,7 +199,7 @@
 </div>
 
 <!-- Record Tools Modal -->
-<div class="modal fade" id="ipRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" style="width: 860px;">
             <div class="modal-header">
@@ -298,7 +296,7 @@
 
 
 <!-- Custom Modal -->
-<div class="modal fade" id="ipCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipCustomModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" style="width: 1000px;">
             <div class="modal-header">
@@ -353,7 +351,7 @@
 </div>
 
 <!-- Machine Data Modal -->
-<div class="modal fade" id="ipMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
+<div class="modal" id="ipMachineModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" width="20%">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content" >
             <div class="modal-header">

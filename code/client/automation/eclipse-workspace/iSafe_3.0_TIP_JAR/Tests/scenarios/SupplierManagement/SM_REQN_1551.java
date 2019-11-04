@@ -4,74 +4,70 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
+import pages.MasterData;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQN_1551 extends ApplicationKeywords {
 
 	BaseClass obj;
-	Login_Logout login_logout;
 	AccessControl accessControl;
 	SupplierMaster supplierMaster;
+	SupplierManagement supplierManagement;
+	Nonconformance nonconformance;
+	MasterData masterData;
+
 	public SM_REQN_1551(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
 	}
 
 	public void sM_REQN_1551() {
+
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		//String suppilerQuery  = retrieve("SuppilerQuery");
-		String dropdown1WireFrame  = retrieve("Dropdown1WireFrame");
-		String dropdown2WireFrame  = retrieve("Dropdown2WireFrame");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+		nonconformance = new Nonconformance(obj);
+		supplierManagement = new SupplierManagement(obj);
+		masterData = new MasterData(obj);
+
+		clickOnSideTab("Master Data");
+		clickOnAccessControlTab("Commodity Code");
+		clickOnTab("Query");
+		clickOnConfigurationButton("Ok", "print-view-container");
+		clickOnTab("List");
+		String comCode = getGridColumnValue(masterData.divIDcommodityCodeListGridContainer, "Commodity Code");
+		String comCodeDescription = getGridColumnValue(masterData.divIDcommodityCodeListGridContainer, "Description");
+
 		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");	
-		supplierMaster.clickOnDropdownBox("-3");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
-		supplierMaster.clickOnDropdownBox("-2");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
-		clickOnButton("Find");
+		clickOnAccessControlTab("Supplier Master");
+		clickOnConfigurationButton("Create", "pageContent");
+		String supplierNameValue = getConfigProperty("TestDataPrefix")+getRandomString(4).toUpperCase();
+		nonconformance.setValueInSpecificField("Supplier", supplierNameValue);
+		selectDropDownValue("SR Category", "", true, false);
+		clickOnConfigurationButton("Save", "pageContent");
+		clickOnTab("Query", false);
+		supplierManagement.selectSupplierFindType("Supplier Number", false);
+		supplierManagement.selectSupplierFilterType("Equals", false);
+		supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", supplierNameValue);
+		clickOnButton("Find", false);
+		clickOnGridRow(supplierMaster.divIDsmListGridContainer, supplierNameValue, false);
+		clickOnTab("Address", false);
+		clickOnButton("New", false);
+		nonconformance.setValueInSpecificField("Site Code", "100");
+		clickOnConfigurationButton("Save", "pageContent");
+
 		clickOnTab("Commodity Status");
-		supplierMaster.verifyDataIsAlreadyExist("Description", "Purchasing Category Set", "SMListParentId", "minus", "Are you sure you want to delete this record?", "Yes");
-		supplierMaster.insertOrDeleteButton("plus");
+		supplierManagement.insertOrDeleteButton("plus", "SMListParentId");
 		supplierMaster.clickOnCommodityDropdownBoxIcon("dx-dropdowneditor-icon");
-	    supplierMaster.clickOnCommodityDropdownBox("9");
-	    supplierMaster.clickOnCommodityTab("3");
-	    String code= supplierMaster.getCommodityCode("2","2");
-	    supplierMaster.getAutoCommodityDescription(code,"3","2");
+	    supplierMaster.selectItemFromCommodityDropdownBox("", comCode);
+		supplierManagement.insertOrDeleteButton("plus", "SMListParentId");
+		String description = getGridColumnValue("smCommodityGridContainer", "Description");
+		assertEquals(description.toLowerCase(), comCodeDescription.toLowerCase(), "Both com code is not same");
 		
 		
-		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+		if (accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure || nonconformance.testFailure || masterData.testFailure) {
 			this.testFailure = true;
 		}
-
-	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

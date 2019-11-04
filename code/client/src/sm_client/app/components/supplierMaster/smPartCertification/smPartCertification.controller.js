@@ -17,14 +17,14 @@ class SmListController extends SupplierMasterController {
         this.smPartCertificationGridContainer = 'smPartCertificationGridContainer';
         this.smPartCertificationGenericName = this.enums.SUPPLIER_MASTER_PART_CERT_GENERIC_NAME;
         this.messageDialogBoxService = messageDialogBoxService;
-        
+
         let self = this;
-        this.suppliermasterSelectedRow = this.domain.getSmRecord(); 
+        this.suppliermasterSelectedRow = this.domain.getCurrentSupplier();
         if (!this.domain.accessMap.tsPnCertifications7) {
             // should never get here as this tab should have been hidden
             this.userCanEdit = false;
             this.warningMessage = this.vari[0].NOT_AUTHORIZED;
-            this.$state.go('error', { data: this.warningMessage });  
+            this.$state.go('error', { "data": this.warningMessage });
         } else if (this.domain.accessMap.tsPnCertifications7 == "E") {
             this.userCanEdit = true;
         } else {
@@ -33,8 +33,8 @@ class SmListController extends SupplierMasterController {
         this.isSmPartCertiViewOnly = (this.domain.getSupplierReadOnly() || !this.userCanEdit);
         this.gridCanEdit = !this.isSmPartCertiViewOnly;
         this.isSkipLotEnabled = false;
-        this.pnCertParams= {};
-        this.smPartCertificationGridData = [];  
+        this.pnCertParams = {};
+        this.smPartCertificationGridData = [];
         this.getPnCertParams(this.suppliermasterSelectedRow);
         if (this.vari) {
             this.smPartCertificationGridConfig = this.getPartCertGridConfig(this.vari);
@@ -44,18 +44,18 @@ class SmListController extends SupplierMasterController {
                 self.smPartCertificationGridConfig = self.getPartCertGridConfig(self.vari);
             });
         }
-        
+
         this.initAttachmentBars();
         this.loadHostOrganizationList();
         this.loadSupplierCertification();
-        
-        $scope.$on('SITE_CODE_CHANGED',function(event,arg){
+
+        $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
                 if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             } else {
                 self.domain.setSupplierReadOnly(false);
@@ -66,16 +66,16 @@ class SmListController extends SupplierMasterController {
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
-            
-            if(self.suppliermasterSelectedRow){
+
+            if (self.suppliermasterSelectedRow) {
                 self.loadSupplierCertification();
             }
         });
 
-        $scope.$on('SUPPLIER_CHANGED',function(event,arg){
+        $scope.$on('SUPPLIER_CHANGED', function(event, arg) {
             self.commentAttachSettings.attachmentGrp =   0;
             self.commentText = '';
             //self variable is a workaround to access scope variable in events
@@ -83,7 +83,7 @@ class SmListController extends SupplierMasterController {
                 self.domain.setSupplierReadOnly(true);
                 self.setScreenViewOnly();
                 if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             } else {
                 self.domain.setSupplierReadOnly(false);
@@ -94,11 +94,11 @@ class SmListController extends SupplierMasterController {
                     self.gridCanEdit = true;
                 }
                 if ( self.domain.rwChange ) {
-                    self.$state.go(self.stateName, {}, {reload: self.stateName});
+                    self.$state.go(self.stateName, {}, { "reload": self.stateName });
                 }
             }
-            
-            if(self.suppliermasterSelectedRow){
+
+            if (self.suppliermasterSelectedRow) {
                 self.loadSupplierCertification();
             }
         });
@@ -109,23 +109,22 @@ class SmListController extends SupplierMasterController {
 
         $scope.$on('SR_RECORD_CANCEL', function () {
             //self.activate();
-        }); 
+        });
 
         this.applyMenuItemAccess();
-
     }
 
     initAttachmentBars() {
         this.commentAttachSettings = {
-            isViewOnly: false,
-            moduleType: "G",
-            canInsertAttachment: true,
-            maxAttachmentSize: 0,
-            allowProprietary: false,
-            canShowProprietary: false,
-            businessUnit: "",
-            attachmentGrp: 0,
-            viewingDoc: false
+            "isViewOnly":          false,
+            "moduleType":          "G",
+            "canInsertAttachment": true,
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         super.setupAttachBars(this.commentAttachSettings);
     }
@@ -135,23 +134,23 @@ class SmListController extends SupplierMasterController {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smPartCertificationService.getListGridColumns(this.vari[0]);
         gridConfig['editing'] = {
-            mode: 'cell'
-        }
+            "mode": 'cell'
+        };
 
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': 'vm.gridcanedit',
             'editing.allowDeleting': false
-        }
+        };
 
         let superCustomizeColumns = gridConfig['customizeColumns'];
-        gridConfig['customizeColumns'] = ( columns , refreshColumnOnly) => {
+        gridConfig['customizeColumns'] = ( columns, refreshColumnOnly) => {
             superCustomizeColumns( columns );
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
             }
             $.each(columns, function (index, col) {
-				if (col.dataField === 'partNumber') {
+                if (col.dataField === 'partNumber') {
                     // col.lookup = {
                     //     dataSource: [],
                     //     valueExpr: 'partNumber',
@@ -161,65 +160,65 @@ class SmListController extends SupplierMasterController {
                         col.editCellTemplate = function(container, options) {
                             $('<div />').dxButton(
                                     { icon: 'find',
-                                    text: '', 
-                                    type: 'default', 
+                                    text: '',
+                                    type: 'default',
                                     class: 'pull-right',
                                     onClick: function(args) {
                                                 self.setPartNumber(args, options);
-                                            } 
+                                            }
                                     }
-                                ).appendTo(container[0]);  
+                                ).appendTo(container[0]);
                         }
                     */
                 }
-                
+
                 if (col.dataField === 'hostOrganization') {
                     col.lookup = {
-                        dataSource: function (options) {
+                        "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.hostOrganizationList
+                                "store": self.hostOrganizationList
                             };
                             return dataSourceConfiguration;
                         },
-                        valueExpr: 'name',
-                        displayExpr: 'name'
-                    }
+                        "valueExpr":   'name',
+                        "displayExpr": 'name'
+                    };
                 }
             });
-        }
-        
-        gridConfig['onContentReady'] = (e) => {    
+        };
+
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady', e);
             this.gridInstance = getGridInstance(this.smPartCertificationGridContainer);
             e.component.columnOption("skipLotApproved", "visible", this.isSkipLotEnabled);
-            if(!this.isSkipLotEnabled){
+            if (!this.isSkipLotEnabled) {
                 e.component.columnOption("skipLotApproved", "showInColumnChooser", !this.isSkipLotEnabled);
             }
             var keys = this.gridInstance.getSelectedRowKeys();
-            if(keys.length == 0){
+            if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                this.updateViews();       
+                this.updateViews();
                 this.selectedRowIndex = 0;
             }
-        }
+        };
 
         gridConfig['onEditorPreparing'] = (e) => {
-            $log.info('onEditorPreparing', e);            
-            if(e.parentType == "dataRow"){
-                if (e.dataField == "partNumber" || e.dataField == "hostOrganization"){
+            $log.info('onEditorPreparing', e);
+            if (e.parentType == "dataRow") {
+                if (e.dataField == "partNumber" || e.dataField == "hostOrganization") {
                     e.editorOptions.disabled = !e.row.inserted;
                 }
-                if (e.dataField == "pnCertRevCode"){
+                if (e.dataField == "pnCertRevCode") {
                     e.editorOptions.maxLength = 10;
-                    e.editorElement.addClass("uppercase"); 
+                    e.editorElement.addClass("uppercase");
                 }
-                if (e.dataField == "partNumber" || e.dataField == "mfgPartNumber"){
+                if (e.dataField == "partNumber" || e.dataField == "mfgPartNumber") {
                     e.editorOptions.maxLength = 50;
-                    e.editorElement.addClass("uppercase"); 
+                    e.editorElement.addClass("uppercase");
                 }
             }
-			// if (e.parentType == 'dataRow' && e.dataField == 'partNumber') {
-            //     $log.info('editorPrepared partNumber'); 
+            // if (e.parentType == 'dataRow' && e.dataField == 'partNumber') {
+            //     $log.info('editorPrepared partNumber');
             //     e.editorName = "dxLookup" ;
             //     let eObj = e;
             //     e.editorOptions.onOpened = function(e){
@@ -231,7 +230,7 @@ class SmListController extends SupplierMasterController {
             //             }
             //             self.smPartCertificationService.getPartNumberList(params).then(data =>{
             //                 if(data.message){
-            //                     $log.info('error retriving partnumberList', e); 
+            //                     $log.info('error retriving partnumberList', e);
             //                 }
             //                 else{
             //                     eObj.editorOptions.dataSource.store._array = []
@@ -251,34 +250,34 @@ class SmListController extends SupplierMasterController {
             //         // self.onStatusCodeChange(args.value);
             //     }
             // }
-        }
+        };
 
         gridConfig['onEditingStart'] = (e) => {
-            $log.info('onEditingStart', e);  
-            if(this.gridInstance){
-                let currentRow = gridGetRowIndexByKey(this.smPartCertificationGridContainer, e.key);                
+            $log.info('onEditingStart', e);
+            if (this.gridInstance) {
+                let currentRow = gridGetRowIndexByKey(this.smPartCertificationGridContainer, e.key);
                 // let currentRow = this.gridInstance.getRowIndexByKey(e.key);
-                if(this.selectedRowIndex !== currentRow){
+                if (this.selectedRowIndex !== currentRow) {
                     // gridSelectRows(this.smPartCertificationGridContainer, e.key, false);
                 }
             }
-        }
+        };
 
         gridConfig['onCellClick'] = (e) =>{
             $log.info('onCellClick ', e);
             let selectionMode = getGridInstance(this.smPartCertificationGridContainer).option('selection.mode');
-            if(selectionMode != 'multiple'){
-                e.component.selectRows(e.key, false);    
+            if (selectionMode != 'multiple') {
+                e.component.selectRows(e.key, false);
             }
-        }
+        };
 
-        gridConfig['onSelectionChanged'] = (e) => {    
+        gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             // let rows = gridGetSelectedRowsDataAll(this.smPartCertificationGridContainer);
-            // this.selectedRowIndex = gridGetRowIndexByKey(this.smPartCertificationGridContainer, rows[0]);     
-            if(e.selectedRowsData.length > 0){
+            // this.selectedRowIndex = gridGetRowIndexByKey(this.smPartCertificationGridContainer, rows[0]);
+            if (e.selectedRowsData.length > 0) {
                 let currentRow = gridGetRowIndexByKey(this.smPartCertificationGridContainer, e.selectedRowsData[0]);
-                if((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)){
+                if ((typeof this.selectedRowIndex != 'undefined') && (this.selectedRowIndex !== currentRow) && (currentRow != -1)) {
                     let dataGrid = getGridInstance(this.smPartCertificationGridContainer);
                     let hasEditData = dataGrid.hasEditData();
                     console.log('hasEditData', dataGrid.hasEditData());
@@ -286,33 +285,33 @@ class SmListController extends SupplierMasterController {
                     // self.selectedRowIndex = currentRow;
                     deferred.done(function (result) {
                         self.savePartCertification(true);
-                        self.selectedRowIndex = currentRow; 
-                    });  
+                        self.selectedRowIndex = currentRow;
+                    });
                 }
             }
-            if(e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0){
+            if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
                 e.component.selectRowsByIndexes(this.selectedRowIndex);
             }
             this.updateViews();
-        }
+        };
 
         gridConfig['onInitNewRow'] = (e) => {
             $log.info('onInitNewRow', e);
             e.data.businessUnit = this.userData.businessUnit;
             e.data.loginId = this.userData.loginId;
             e.data.supplierNumber = this.suppliermasterSelectedRow.supplier;
-            e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
+            e.data.siteCode = this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode;
             e.data.skipLotApproved = 'F';
             e.data.changeDate = this.dateToFrmtDate(new Date());
             e.data.certificationFlag = 'F';
             if (this.hostOrganizationList.length == 1) {
                 e.data.hostOrganization = this.hostOrganizationList[0].name;
             }
-        }
-        
+        };
+
         gridConfig['onRowInserting'] = (e) => {
             $log.info('onRowInserting', e);
-             /** Uncomment this code to display find button on cell
+            /** Uncomment this code to display find button on cell
                 if(!this.allowInsert){
                     //Triggered when part number is selected on find form. N
                     e.cancel = true;
@@ -320,22 +319,22 @@ class SmListController extends SupplierMasterController {
                         this.allowInsert = true;
                     }
                     return;
-                }    
+                }
              */
-            let defer = $.Deferred();                
+            let defer = $.Deferred();
             this.validateNewRow(e, defer);
             e.cancel = defer.promise();
-        }
+        };
 
         gridConfig['onRowUpdating'] = (e) =>{
             $log.info('onRowUpdating', e);
             e.cancel = true;
-            if((e.oldData.mfgPartNumber != e.newData.mfgPartNumber)){
+            if ((e.oldData.mfgPartNumber != e.newData.mfgPartNumber)) {
                 let params = {
-                    partNumber: e.oldData.partNumber,
-                    mfgPartNumber: e.newData.mfgPartNumber,
-                    businessUnit: this.userData.businessUnit
-                }
+                    "partNumber":    e.oldData.partNumber,
+                    "mfgPartNumber": e.newData.mfgPartNumber,
+                    "businessUnit":  this.userData.businessUnit
+                };
                 this.smPartCertificationService.validatePartNumber(params, true).then(data =>{
                     let message = data.message;
                     if (message) {
@@ -346,41 +345,40 @@ class SmListController extends SupplierMasterController {
                         }
                         angular.element('#warningMess').modal('show');
                         e.component.cancelEditData();
-                    }else{
+                    } else {
                         e.cancel = false;
                     }
-                })
-            }
-            else{
+                });
+            } else {
                 e.cancel = false;
             }
-        }
+        };
 
         gridConfig['onRowUpdated'] = (e) => {
             $log.info('onRowUpdated', e);
             // this.savePartCertification(true);
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
+        };
         gridConfig['onRowRemoved'] = (e) => {
-            $log.info('onRowRemoved', e);    
+            $log.info('onRowRemoved', e);
             /** Uncomment this code to display find button on cell
                 this.allowInsert = true;
                 this.isPartFindForm = false;
             */
-            this.savePartCertification(true);        
-        }
-        gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName);                                                    
+            this.savePartCertification(true);
+        };
+        gridConfig['stateStoring'] = initGridStateStoring(this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName);
         gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.smPartCertificationGridContainer, this.smPartCertificationGenericName, this.gridConfigList, this.vari[0]);
 
         return gridConfig;
     }
 
-    insertRow(){
-        if(this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T'){
-            this.findPartNumberForm()            
-        }else{
+    insertRow() {
+        if (this.userData.consolidatedSecurityGroup.itarAllowFindPartForm == 'T') {
+            this.findPartNumberForm();
+        } else {
             gridAddRow(this.smPartCertificationGridContainer);
         }
     }
@@ -392,55 +390,57 @@ class SmListController extends SupplierMasterController {
         this.isPartFindForm = true;
         this.gridSelectionMode = 'single';
         if(getGridInstance(this.partListGridContainer)){
-            getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);                 
+            getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);
         }
         this.allowInsert = false;
         angular.element('#partNumberFindForm').modal('show');
     }
     */
     loadSupplierCertification() {
-        if(!this.suppliermasterSelectedRow){
-            return;
-        }
+        // if (!this.suppliermasterSelectedRow) {
+        //     return;
+        // }
         let params = {
-            loginId : this.userData.loginId,
-            supplierNumber : this.domain.currentSupplierNumber,
-            siteCode : this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            businessUnit : this.domain.supplierBusinessUnit,
-            masterBusinessUnit : this.userData.masterBusinessUnit,
-            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
-            defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
-        }
+            "loginId":                     this.userData.loginId,
+            "supplierNumber":              this.domain.currentSupplierNumber,
+            "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "businessUnit":                this.domain.supplierBusinessUnit,
+            "masterBusinessUnit":          this.userData.masterBusinessUnit,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
+        };
         // TODO manageSupplierBySiteCode should be from supplier BU, not user BU
         let self = this;
         this.smPartCertificationService.getSMPartCertificationData(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: self.vari[0][data.message] });
-                }else{
+                    //this.$state.go('error', { "data": self.vari[0][data.message] });
+                    this.warningMessage = self.vari[0][data.message];
+                    angular.element('#warningMess').modal('show');
+                } else {
                     this.smPartCertificationGridData = data.pnCertifications;
                     // this.assingViewDataSources(this.criticalView, this.ratingSummary, this.adminDrawerView);
                 }
             });
     }
 
-    savePartCertification(hideLoadPanel){
+    savePartCertification(hideLoadPanel) {
         $log.info('savePartCertification');
         let request = {
-            loginId : this.userData.loginId,
-            businessUnit: this.userData.businessUnit,
-            supplierNumber: this.suppliermasterSelectedRow.supplier, 
-            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
-            defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode,
-            partCertifications: this.smPartCertificationGridData,
-            useInSkipLot : this.pnCertParams.useInSkipLot,
-            skipLotUseSupplier: this.pnCertParams.skipLotUseSupplier,
-            skipFrequency: this.pnCertParams.skipFrequency,
-            qualLotsReq: this.pnCertParams.qualLotsReq,
-            overrideDays: this.pnCertParams.overrideDays
-        }
+            "loginId":                     this.userData.loginId,
+            "businessUnit":                this.userData.businessUnit,
+            "supplierNumber":              this.suppliermasterSelectedRow.supplier,
+            "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode,
+            "partCertifications":          this.smPartCertificationGridData,
+            "useInSkipLot":                this.pnCertParams.useInSkipLot,
+            "skipLotUseSupplier":          this.pnCertParams.skipLotUseSupplier,
+            "skipFrequency":               this.pnCertParams.skipFrequency,
+            "qualLotsReq":                 this.pnCertParams.qualLotsReq,
+            "overrideDays":                this.pnCertParams.overrideDays
+        };
         return this.smPartCertificationService.savePartCertification(request, hideLoadPanel)
             .then(data => {
                 $log.info('Received: ', data);
@@ -452,33 +452,33 @@ class SmListController extends SupplierMasterController {
                         this.warningMessage = this.vari[0][message];
                     }
                     angular.element('#warningMess').modal('show');
-                    if (data.messageType == 'INFO' && data.refreshGrid){
+                    if (data.messageType == 'INFO' && data.refreshGrid) {
                         this.smPartCertificationGridData = data.pnCertifications;
                     }
-                }else{
-                    if(data.refreshGrid){
+                } else {
+                    if (data.refreshGrid) {
                         this.smPartCertificationGridData = data.pnCertifications;
                         this.domain.dataEdited = false;
                     }
                 }
-        });
+            });
     }
 
     updateViews() {
         let row = this.getSelectedRow();
-        if(row){
+        if (row) {
             this.updateMemoText(row);
             this.commentAttachSettings.attachmentGrp =   row.pnCertAttachmentGrp;
-            // this.selectedRowIndex = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, row); 
+            // this.selectedRowIndex = gridGetRowIndexByKey(this.smProcessCapabilityGridContainer, row);
         }
     }
-    
+
     updateMemoText(rowData) {
         let commentTextReqDto = {
-            moduleType: "G",
-            rStatus: "A",
-            mtsn: rowData.pnCertMtsn,
-            businessUnit: this.userData.businessUnit
+            "moduleType":   "G",
+            "rStatus":      "A",
+            "mtsn":         rowData.pnCertMtsn,
+            "businessUnit": this.userData.businessUnit
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.smPartCertificationService.getMemoText(commentTextReqDto)
@@ -488,13 +488,13 @@ class SmListController extends SupplierMasterController {
         } else {
             this.commentText = '';
         }
-        this.commentAttachSettings.isViewOnly = this.isSmPartCertiViewOnly; 
+        this.commentAttachSettings.isViewOnly = this.isSmPartCertiViewOnly;
     }
 
     applyMenuItemAccess() {
         /*Based on menu item access set following flag
           For accessType == "E" default permissions will apply*/
-        if(this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V"){
+        if (this.userData.restrictSupplier && this.userData.menuAccessMap.SRfrmSupplier3.accessType == "V") {
             this.setScreenViewOnly();
         }
     }
@@ -505,7 +505,6 @@ class SmListController extends SupplierMasterController {
         this.gridCanEdit = false;
     }
 
-
     getSelectedRow() {
         let rows = gridGetSelectedRowsDataAll(this.smPartCertificationGridContainer);
         return rows[0];
@@ -513,42 +512,42 @@ class SmListController extends SupplierMasterController {
 
     updateCommentsText() {
         let row = this.getSelectedRow();
-        if(row != null){
+        if (row != null) {
             row.commentTextChanged = true;
             row.commentText = this.commentText;
         }
     }
 
-    saveCommentAttachments(attachmentGrp){
+    saveCommentAttachments(attachmentGrp) {
         let row = this.getSelectedRow();
-        if(row != null){ 
+        if (row != null) {
             row.pnCertAttachmentGrp = attachmentGrp;
         }
     }
 
-    getPnCertParams(suppliermasterSelectedRow){
-        if(!suppliermasterSelectedRow){
+    getPnCertParams(suppliermasterSelectedRow) {
+        if (!suppliermasterSelectedRow) {
             return;
         }
         let request = {
-            loginId: this.userData.loginId,
-            supplierCategory: suppliermasterSelectedRow.srCategory,
-            supplierNumber : suppliermasterSelectedRow.supplier,
-            siteCode : this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            businessUnit : this.userData.businessUnit,
-            masterBusinessUnit : this.userData.masterBusinessUnit,
-            manageSupplierBySiteCode : this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true: false,
-            defaultBusinessUnitSiteCode : this.userData.businessUnitObj.defaultSiteCode
-        }
+            "loginId":                     this.userData.loginId,
+            "supplierCategory":            suppliermasterSelectedRow.srCategory,
+            "supplierNumber":              suppliermasterSelectedRow.supplier,
+            "siteCode":                    this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "businessUnit":                this.userData.businessUnit,
+            "masterBusinessUnit":          this.userData.masterBusinessUnit,
+            "manageSupplierBySiteCode":    this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
+            "defaultBusinessUnitSiteCode": this.userData.businessUnitObj.defaultSiteCode
+        };
         let self = this;
         this.smPartCertificationService.getPnCertParams(request)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: self.vari[0][data.message] });
+                    this.$state.go('error', { "data": self.vari[0][data.message] });
                 } else {
                     this.pnCertParams = data;
-                    this.isSkipLotEnabled = (this.pnCertParams.useInSkipLot == 'T' && this.pnCertParams.skipLotUseSupplier == 'T')? true : false;
+                    this.isSkipLotEnabled = (this.pnCertParams.useInSkipLot == 'T' && this.pnCertParams.skipLotUseSupplier == 'T') ? true : false;
                 }
             });
     }
@@ -556,18 +555,18 @@ class SmListController extends SupplierMasterController {
     loadHostOrganizationList() {
         this.hostOrganizationList = [];
         let codeRequestDTO = {
-            loginId: this.userData.loginId,
-            businessUnit: this.userData.businessUnit
-        }
+            "loginId":      this.userData.loginId,
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getHostOrganizationList(codeRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: self.vari[0][data.message] });
+                    this.$state.go('error', { "data": self.vari[0][data.message] });
                 } else {
                     this.buRecord = data.data.buRecord;
                     if (this.buRecord.hostOrganizationAslDefault) {
-                        this.hostOrganizationList.push({ name: this.buRecord.hostOrganizationAslDefault })
+                        this.hostOrganizationList.push({ "name": this.buRecord.hostOrganizationAslDefault });
                     }
                     if (this.buRecord.hostOrganizationAslEnabled == 'T' && this.buRecord.hostOrganizationAslList) {
                         let secondary = this.buRecord.hostOrganizationAslList.split(";");
@@ -582,23 +581,22 @@ class SmListController extends SupplierMasterController {
                         this.hostOrganizationList = temp;
                         //hostOrganizationList.push({value: this.buRecord.hostOrganizationAslDefault })
                     }
-
                 }
             });
     }
 
-    validateNewRow(e, defer){
+    validateNewRow(e, defer) {
         let rowData = e.data;
         this.warningMessage = '';
-        if(!rowData.partNumber){
+        if (!rowData.partNumber) {
             this.warningMessage = this.vari[0].PART_CERTIFICATION_BLANK_WARN;
-            defer.reject(this.warningMessage); 
-        }else{
+            defer.reject(this.warningMessage);
+        } else {
             let params = {
-                partNumber: rowData.partNumber,
-                mfgPartNumber: rowData.mfgPartNumber,
-                businessUnit: this.userData.businessUnit
-            }
+                "partNumber":    rowData.partNumber,
+                "mfgPartNumber": rowData.mfgPartNumber,
+                "businessUnit":  this.userData.businessUnit
+            };
             this.smPartCertificationService.validatePartNumber(params, true).then(data =>{
                 let message = data.message;
                 if (message) {
@@ -608,12 +606,12 @@ class SmListController extends SupplierMasterController {
                         this.warningMessage = this.vari[0][message];
                     }
                     defer.reject(this.warningMessage);
-                }else{
+                } else {
                     e.cancel = false;
                     defer.resolve();
                     this.savePartCertification(true);
                 }
-            })
+            });
         }
         // if(!rowData.hostOrganization){
         //     this.warningMessage = this.vari[0].HOST_ORGANIZATION_BLANK_WARN;
@@ -621,22 +619,22 @@ class SmListController extends SupplierMasterController {
     }
 
     massUpdatePopup(isMassInsert) {
-        if(this.isPartFindForm){
+        if (this.isPartFindForm) {
             var dataGrid = getGridInstance(this.partListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length > 0){
-                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
+            if (keys.length > 0) {
+                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++) {
                     this.selectedPart.partNumber = keys[dataIndex].partNumber;
                 }
             }
             this.isPartFindForm = false;
-            return;            
+            return;
         }
-        this.isMassInsert = isMassInsert? isMassInsert: false; //False = Mass update, True = Mass Insert
+        this.isMassInsert = isMassInsert ? isMassInsert : false; //False = Mass update, True = Mass Insert
         this.certificationFlagOptions = [
-            {key: 'T', value: 'T'},
-            {key: 'F', value: 'F'}
-        ]
+            { "key": 'T', "value": 'T' },
+            { "key": 'F', "value": 'F' }
+        ];
         this.selectedCertFlag = '';
         this.clearExistingCertRev = false;
         this.certRevCode = null;
@@ -645,7 +643,7 @@ class SmListController extends SupplierMasterController {
     }
 
     massUpdate() {
-        if(this.isMassInsert){
+        if (this.isMassInsert) {
             this.massInsert();
             return;
         }
@@ -653,33 +651,32 @@ class SmListController extends SupplierMasterController {
         if (this.selectedCertFlag || this.certRevCode || this.clearExistingCertRev) {
             var dataGrid = getGridInstance(this.smPartCertificationGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if (keys.length > 0){
-                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
-                    keys[dataIndex].certificationFlag = this.selectedCertFlag.value? this.selectedCertFlag.value : keys[dataIndex].certificationFlag;
-                    keys[dataIndex].pnCertRevCode = this.clearExistingCertRev? "" : (this.certRevCode ? this.certRevCode : keys[dataIndex].pnCertRevCode);
+            if (keys.length > 0) {
+                for (var dataIndex = 0; dataIndex < keys.length; dataIndex++) {
+                    keys[dataIndex].certificationFlag = this.selectedCertFlag.value ? this.selectedCertFlag.value : keys[dataIndex].certificationFlag;
+                    keys[dataIndex].pnCertRevCode = this.clearExistingCertRev ? "" : (this.certRevCode ? this.certRevCode : keys[dataIndex].pnCertRevCode);
                 }
             }
             this.savePartCertification(true);
         }
-        // angular.element('#massUpdate').modal('hide');        
+        // angular.element('#massUpdate').modal('hide');
     }
-    
-    toggleSelection(){
-        if (this.multipleSelection){
-            getGridInstance(this.smPartCertificationGridContainer).option('selection.mode', 'multiple');            
-        }
-        else{
-            getGridInstance(this.smPartCertificationGridContainer).option('selection.mode', 'single');            
+
+    toggleSelection() {
+        if (this.multipleSelection) {
+            getGridInstance(this.smPartCertificationGridContainer).option('selection.mode', 'multiple');
+        } else {
+            getGridInstance(this.smPartCertificationGridContainer).option('selection.mode', 'single');
         }
     }
 
     findPartNumberForm() {
-        this.gridSelectionMode = 'multiple'
+        this.gridSelectionMode = 'multiple';
         angular.element('#partNumberFindForm').modal('show');
         angular.element('#fprtQuery').trigger('click');
     }
 
-    getPartListGridConfig(){
+    getPartListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.smPartCertificationService.getPartListGridColumns(this.vari[0]);
         gridConfig['height'] = 300;
@@ -687,88 +684,87 @@ class SmListController extends SupplierMasterController {
         //     pageSize: 5
         // }
         gridConfig['scrolling'] = {
-            mode: 'infinite'
+            "mode": 'infinite'
         },
         gridConfig['onRowClick'] = (e) => {
             // if ( gridDoubleClick(e) ) {
-                // this.caTypeSelectOKClick();
+            // this.caTypeSelectOKClick();
             // }
-        }
-        gridConfig['selection'] = { 
-            mode: 'single'
-        }
+        };
+        gridConfig['selection'] = {
+            "mode": 'single'
+        };
 
         return gridConfig;
     }
 
-    findPartNumber(){
+    findPartNumber() {
         angular.element('#fprtResult').trigger('click');
         let request = {
-            partNumber: this.partNumberToFind? angular.uppercase(this.partNumberToFind) : null,
-            partGroup: this.partGroupToFind ? angular.uppercase(this.partGroupToFind) : null,
-            commodityCode: this.commodityCodeToFind ? angular.uppercase(this.commodityCodeToFind) : null,
-            routeCode: this.routeCodeToFind ? angular.uppercase(this.routeCodeToFind) : null,
-            altMfgPart: this.altMfgPartToFind ? angular.uppercase(this.altMfgPartToFind) : null,
-            businessUnit: this.userData.businessUnit
-        }
+            "partNumber":    this.partNumberToFind ? angular.uppercase(this.partNumberToFind) : null,
+            "partGroup":     this.partGroupToFind ? angular.uppercase(this.partGroupToFind) : null,
+            "commodityCode": this.commodityCodeToFind ? angular.uppercase(this.commodityCodeToFind) : null,
+            "routeCode":     this.routeCodeToFind ? angular.uppercase(this.routeCodeToFind) : null,
+            "altMfgPart":    this.altMfgPartToFind ? angular.uppercase(this.altMfgPartToFind) : null,
+            "businessUnit":  this.userData.businessUnit
+        };
         this.partListGridContainer = 'partListGridContainer';
         this.partListGridConfig = this.getPartListGridConfig();
         this.partListGridData = [];
-        if(getGridInstance(this.partListGridContainer)){
-            getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);                 
+        if (getGridInstance(this.partListGridContainer)) {
+            getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);
         }
         this.smPartCertificationService.getPartNumberList(request).then(data =>{
-            if(data.message){
-                $log.info('error retriving partnumberList', e); 
-            }
-            else{
+            if (data.message) {
+                $log.info('error retriving partnumberList', e);
+            } else {
                 this.partListGridData = data.gItemMasterList;
-                getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);                 
+                getGridInstance(this.partListGridContainer).option('selection.mode', this.gridSelectionMode);
             }
-        })
+        });
     }
 
     massInsert() {
         var dataGrid = getGridInstance(this.partListGridContainer);
         var keys = dataGrid.getSelectedRowKeys();
-        if (keys.length > 0){
-            for (var dataIndex = 0; dataIndex < keys.length; dataIndex++){
-                this.initNewRow(keys[dataIndex]);  
+        if (keys.length > 0) {
+            for (var dataIndex = 0; dataIndex < keys.length; dataIndex++) {
+                this.initNewRow(keys[dataIndex]);
             }
-            this.savePartCertification(true);            
+            this.savePartCertification(true);
         }
     }
 
     initNewRow(rowData) {
         let newRow = {
-            partNumber: rowData.partNumber,
-            partDescription: rowData.partDesc,
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId,
-            supplierNumber: this.suppliermasterSelectedRow.supplier,
-            siteCode: this.userData.businessUnitObj.activateSupplierBySiteCode == 'T'? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            skipLotApproved: 'F',
-            changeDate: this.dateToFrmtDate(new Date()),
-            certificationFlag: this.selectedCertFlag.value? this.selectedCertFlag.value : 'F',
-            pnCertRevCode: this.clearExistingCertRev? null : (this.certRevCode ? this.certRevCode : null),
-            hostOrganization: this.hostOrganizationList.length == 1? this.hostOrganizationList[0].name : (this.selectedHostOrganization? this.selectedHostOrganization.name : "")
-        }
+            "partNumber":        rowData.partNumber,
+            "partDescription":   rowData.partDesc,
+            "businessUnit":      this.userData.businessUnit,
+            "loginId":           this.userData.loginId,
+            "supplierNumber":    this.suppliermasterSelectedRow.supplier,
+            "siteCode":          this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "skipLotApproved":   'F',
+            "changeDate":        this.dateToFrmtDate(new Date()),
+            "certificationFlag": this.selectedCertFlag.value ? this.selectedCertFlag.value : 'F',
+            "pnCertRevCode":     this.clearExistingCertRev ? null : (this.certRevCode ? this.certRevCode : null),
+            "hostOrganization":  this.hostOrganizationList.length == 1 ? this.hostOrganizationList[0].name : (this.selectedHostOrganization ? this.selectedHostOrganization.name : "")
+        };
         let isAlreadyExist = false;
         //check for duplicate partNumber/MfgPartNumber/BU/Host organization combination
-        for(var i = 0; i < this.smPartCertificationGridData.length; i++){
+        for (var i = 0; i < this.smPartCertificationGridData.length; i++) {
             let existingRow = this.smPartCertificationGridData[i];
-            if(newRow.partNumber == existingRow.partNumber && newRow.mfgPartNumber == existingRow.mfgPartNumber && newRow.businessUnit == existingRow.businessUnit && newRow.hostOrganization == existingRow.hostOrganization){
+            if (newRow.partNumber == existingRow.partNumber && newRow.mfgPartNumber == existingRow.mfgPartNumber && newRow.businessUnit == existingRow.businessUnit && newRow.hostOrganization == existingRow.hostOrganization) {
                 this.warningMessage = this.vari[0].DUPLICATE_PART_CERTIFICATION;
-                isAlreadyExist = true;                
+                isAlreadyExist = true;
                 angular.element('#warningMess').modal('show');
             }
         }
-        if(!isAlreadyExist){
-            this.smPartCertificationGridData.push(newRow);            
+        if (!isAlreadyExist) {
+            this.smPartCertificationGridData.push(newRow);
         }
     }
 
-    clickDelete(){
+    clickDelete() {
         $log.info('clickDelete getSelectedRowKeys', this.gridInstance.getSelectedRowKeys());
         // let rowKeys = this.gridInstance.getSelectedRowKeys();
 
@@ -780,26 +776,48 @@ class SmListController extends SupplierMasterController {
         // });
         let rowKeys = this.gridInstance.getSelectedRowKeys();
         let self = this;
-        if(rowKeys.length > 0){
+        if (rowKeys.length > 0) {
             let warningMessage = this.vari[0].DELETE_REC_YES_NO;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                 .then(response => {
-                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {                
+                    if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                         angular.forEach(rowKeys, (row, key) => {
-                            $log.info('clickDelete row', row); 
+                            $log.info('clickDelete row', row);
                             let index = self.smPartCertificationGridData.indexOf(row);
-                            self.smPartCertificationGridData.splice(index, 1);     
-                        });  
+                            self.smPartCertificationGridData.splice(index, 1);
+                        });
                     }
                     this.savePartCertification(true);
                 });
         }
-
-        
     }
 
-    clickCancel(){
-        this.$state.go(this.stateName, {}, {reload: this.stateName});
+    clickCancel() {
+        this.$state.go(this.stateName, {}, { "reload": this.stateName });
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateCommentsText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isSmPartCertiViewOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentText',
+            "readOnly": 'vm.isSmPartCertiViewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

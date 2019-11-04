@@ -1,13 +1,14 @@
-// LINT_TAG EB1017598AD186E6BEB30DB7474895173D861A2B2F02440BC3524A703908BFF2
+// LINT_TAG 838B4532C96A5EB5262E92C6FFC6573C4A8CDADED147287CCBDA9B338A4BAF13
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 
 class WorkOrderApprovalController extends WorkInstructionController {
-    constructor(dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout) {
-        super(dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout);
+    constructor(dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile) {
+        super(dataService, workinstructiondomain, workInstructionStepRelationservice, $state, $stateParams, $q, $scope, $timeout, $compile);
         const self = this;
         this.domain = workinstructiondomain;
         this.Scope = $scope.vm;
+        this.$scope = $scope;
 
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -36,8 +37,9 @@ class WorkOrderApprovalController extends WorkInstructionController {
 
     refreshWorkOrder(updatedWorkOrder) {
         if (updatedWorkOrder) {
-            this.domain.workInstructions.selectedWo = updatedWorkOrder;
-            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = updatedWorkOrder;
+            Object.assign( this.domain.workInstructions.selectedWo, updatedWorkOrder );
+            this.domain.workInstructions.selectedWo.woplanningApprovalType = updatedWorkOrder.planningApprovalType;
+            this.domain.workInstructions.workOrderList[this.domain.workInstructions.selectedWoIndex] = this.domain.workInstructions.selectedWo;
             this.setHeader();
             this.$scope.$broadcast("APPROVAL_PARENT_RECORD_CHANGED");
         } else {

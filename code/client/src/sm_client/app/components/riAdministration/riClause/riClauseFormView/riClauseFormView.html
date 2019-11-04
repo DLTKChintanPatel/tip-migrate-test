@@ -19,7 +19,7 @@
     </div>
     <div class="row equal-margin">
         <div class="col-sm-12">
-            <div id="clauseMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:200px" ng-model="vm.unusedModel"></div>
+            <div id="clauseMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
             <attachmentbar class="dropup" settings="vm.clauseAttachmentSettings" save-parent="vm.saveClauseAttachment(attachmentGrp)"></attachmentbar>
         </div>
     </div>

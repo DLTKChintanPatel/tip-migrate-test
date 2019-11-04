@@ -1,4 +1,4 @@
-// LINT_TAG 31902AD56EA904C45CACEB362555C8E1D159F1CFA2EC94E166F0DE4FE6D0B82F
+// LINT_TAG 28F5034B095C76545777EE4EF512F8CAD1B377E9898F3213862E44D5B747D0C2
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -98,7 +98,7 @@ class programToNotificationRelationListController extends programToNotificationR
             {
                 "alignment": 'center',
                 "dataField": 'programCode',
-                "caption":   lang.PROGRAMME_CODE
+                "caption":   lang.PROGRAM_CODE
             },
             {
                 "alignment": 'center',

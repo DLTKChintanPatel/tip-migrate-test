@@ -1,4 +1,4 @@
-// LINT_TAG 4149D675F2AA23C922485E04CDBE1965524050189B330FA8259CC932FC3B54CD
+// LINT_TAG D2DBB7592FA85E4F953A867CD91D19F8AA463B32EB6AB292A6383F7F451C52C8
 /**
  * Base controller class
  */
@@ -60,6 +60,8 @@ class ComponentController {
             self.leavingState = fromState.name;
             self.goingToState = toState.name;
             self.buChanged = true;
+            var api = fromState.name !== "" ? "" : "login";
+            this.dataService.updateLoggedInUsers(api);
             this.removeOrAddListeners(false);
             this.cleanup("stateChange", event);
         });
@@ -402,6 +404,7 @@ class ComponentController {
         $log.info("Component Logout");
         let user = this.getUser();
         if (dologout) {
+            this.dataService.deleteLoggedInUsers(user.getLoginId(), user.getBusinessUnit());
             this.dataService.logout(user.getLoginId(), user.getBusinessUnit(), user.getLoginSessionID(), true);
         }
         this.springlogout();
@@ -541,25 +544,25 @@ class ComponentController {
         //Linter may say dataSource & attachmentSettings & the rest are unused variables.  That is ok here as we are deleting the keys in a way.
         //rjw 5/25/2018 : need to disable lint, it gives error  Parsing error: Unexpected token on "...elementWithoutDataSources but this is necessary
         /* eslint-disable */
-        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
+        const { dataSource, attachmentSettings, attachmentSaveEvent, ngChangeEvent, ngBlurEvent, ngClickEvent, startStampClickEvent, stopStampClickEvent, startStampClickEventName, stopStampClickEventName, zoomMemoEvent, drilldownClickEvent, searchClickEvent, startSessionEvent, submitDataEvent, ngEnterEvent, currentSessionSn, measure, elementType, displayLabelID, isVisible, isImportant, isReadOnly, isRequired, drawRedBorder, width, maxlength, dataSourceName, bindValue, ngBlurEventName, ngChangeEventName, ngDownloadEventName, externalLinkEventName, zoomMemoEventName, ngClickEventName, dropdownselection, attachmentSettingsName, attachmentSaveEventName, displayButtonID, guiCustomRecordsFk, guiElementsPk, elementId, deleteClickEvent, mruCapable, moduleName, moduleFk, moduleRev, loginId, label, canDelete, numMaxValue, numMinValue, defaultSelectedOption, radioGroupOptions, attributes, groupName, message, messageType, revision, whoModified, dateModified, businessUnit, $$hashKey, duration, isLockIconVisible, isRequiredIconVisible, isLookupIconVisible, isNullIconVisible, isSummaryElement, isValidationIconVisible, validationType, isLocked, forceRequired, typeCodeSetup, isDrilldown, drilldownClickEventName, inputBindValue, ngClickEvent2Name, isAddButtonEnable, cssClass, minimum, ngEnterEventName, showSearch, ...elementWithoutDataSources } = element;
         /* eslint-enable */
         return elementWithoutDataSources;
     }
 
-    loadUILayout(params) {
-        let key = JSON.stringify(params);
-        if (this.dataService.uiLayoutCache[key]) {
-            return new Promise((resolve, reject) => {
-                resolve(angular.copy(this.dataService.uiLayoutCache[key]));
-            });
-        } else {
-            return this.dataService.loadUILayout(params).then(result => {
-                if (!result.data.message) {
-                    this.dataService.uiLayoutCache[key] = angular.copy(result.data);
-                }
-                return result.data;
-            });
-        }
+    loadUILayout(params, disableCache) {
+        // let key = JSON.stringify(params);
+        // if (this.dataService.uiLayoutCache[key] && !disableCache) {
+        //     return new Promise((resolve, reject) => {
+        //         resolve(angular.copy(this.dataService.uiLayoutCache[key]));
+        //     });
+        // } else {
+        return this.dataService.loadUILayout(params).then(result => {
+            // if (!result.data.message) {
+            //     this.dataService.uiLayoutCache[key] = angular.copy(result.data);
+            // }
+            return result.data;
+        });
+        // }
     }
 
     saveUILayout(params) {
@@ -990,6 +993,28 @@ class ComponentController {
         }
     }
 
+    //Convert date object into yyyy-mm-dd
+    dateToFrmtDateYyyyMmDd(dateObj) {
+        if (dateObj) {
+            let date = new Date(dateObj);
+            let str = "" + (date.getMonth() + 1);
+            let pad = "00";
+            let month = pad.substring(0, pad.length - str.length) + str;
+            str = "" + date.getDate();
+            let day = "" + date.getDate();
+            if (day.length < 2) {
+                day = '0' + day;
+            }
+            pad = "0000";
+            str = "" + date.getFullYear();
+            let year = pad.substring(0, pad.length - str.length) + str;
+            let frmtDate = (year + '-' + month + '-' + day);
+            return frmtDate;
+        } else {
+            return null;
+        }
+    }
+
     //Convert date object into detailed date string (mm/dd/yyy hh:mm:ss)
     dateToFrmtDateDetailed(dateObj) {
         if (dateObj) {
@@ -1118,7 +1143,7 @@ class ComponentController {
 
         this.allAuditTrails = [];
         this.getAllAuditTrails(moduleName, moduleParam, businessUnit).then(data => {
-            this.auditTrailModule = moduleName;
+            this.auditTrailModule = (moduleName == "GT_CAL_RESULT") ? "GT" : moduleName;
             this.initAuditTrailGridHeader();
             this.initAuditTrailGridContainers();
             this.initAuditTrailGridConfigs();
@@ -1347,8 +1372,8 @@ class ComponentController {
                     "separator",
                     "bold",
                     "italic",
-                    // "strike",
-                    // "underline",
+                    "strike",
+                    "underline",
                     "separator",
                     "alignLeft",
                     "alignCenter",
@@ -1360,18 +1385,18 @@ class ComponentController {
                         "formatValues": [ 1, 2, 3, 4, 5, false ]
                     },
                     "separator",
-                    // "orderedList",
-                    // "bulletList",
+                    "orderedList",
+                    "bulletList",
                     "separator",
                     "color",
-                    // "background",
+                    "background",
                     "separator",
-                    // "link",
-                    // "image",
+                    "link",
+                    "image",
                     "separator",
                     "clear",
-                    // "codeBlock",
-                    // "blockquote"
+                    "codeBlock",
+                    "blockquote"
                 ]
             }
         };
@@ -1489,6 +1514,15 @@ class ComponentController {
         return firstLetter + secondLetter;
     }
 
+    generateRecordLockInfoMessage(recordLockInfoObj) {
+        let message = this.vari[0].RECORD_LOCK_INFO_MESSAGE;
+        message = message.replace('%1%', recordLockInfoObj.lockedBy);
+        message = message.replace('%2%', recordLockInfoObj.lockedByName);
+        message = message.replace('%3%', recordLockInfoObj.dateLocked);
+
+        return message;
+    }
+
     checkStockRoom(userData) {
         if (!userData) {
             userData = this.dataService.getUser().getUserData();
@@ -1512,5 +1546,56 @@ class ComponentController {
         return keyValuePair;
     }
 }
+
+export function getDefaultHtmlEditorConfig() {
+    let editorConfig = {
+        "height":    500,
+        "valueType": 'html',
+        "toolbar":   {
+            "items": [
+                "undo",
+                "redo",
+                "separator",
+                {
+                    "formatName":   "size",
+                    "formatValues": [ "8pt", "10pt", "12pt", "14pt", "18pt", "24pt", "36pt" ] },
+                {
+                    "formatName":   "font",
+                    "formatValues": [ "Arial", "Courier New", "Georgia", "Impact", "Lucida Console", "Tahoma", "Times New Roman", "Verdana" ]
+                },
+                "separator",
+                "bold",
+                "italic",
+                "strike",
+                "underline",
+                "separator",
+                "alignLeft",
+                "alignCenter",
+                "alignRight",
+                "alignJustify",
+                "separator",
+                {
+                    "formatName":   "header",
+                    "formatValues": [ 1, 2, 3, 4, 5, false ]
+                },
+                "separator",
+                "orderedList",
+                "bulletList",
+                "separator",
+                "color",
+                "background",
+                "separator",
+                "link",
+                "image",
+                "separator",
+                "clear",
+                "codeBlock",
+                "blockquote"
+            ]
+        }
+    };
+    return editorConfig;
+}
+
 //ComponentController.controller.$inject = [$timeout];
 export default ComponentController;

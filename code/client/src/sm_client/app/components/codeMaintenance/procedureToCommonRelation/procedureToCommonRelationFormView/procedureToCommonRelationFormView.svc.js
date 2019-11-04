@@ -17,7 +17,7 @@ class procedureToCommonRelationFormViewService {
             },
             {
                 "alignment":    'center',
-                "dataField":    'critCode',
+                "dataField":    'critCodeDesc',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'

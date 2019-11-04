@@ -1,4 +1,4 @@
-// LINT_TAG D2B88034F8CF778CCB0FA7C9C10CB0630CD0384BE78F051F657C24A46432B2DC
+// LINT_TAG 7D210661083B1FFC7192B2990D291E937ADC4B7DF2B531EDA87DFEF23F0FC7E9
 'use strict';
 import $log from 'hlog';
 import InventoryMasterController from './../inventoryMaster.controller';
@@ -155,14 +155,12 @@ class inventoryController extends InventoryMasterController {
                     } else {
                         this.timeout(()=>{
                             this.memoText = data.data.memoHtml;
-                            $("#inventoryTabMemo").html(data.data.memoHtml);
                         });
                         this.prevMemoText = data.data.memoHtml;
                     }
                 });
         } else {
             this.memoText = '';
-            $("#inventoryTabMemo").html('');
         }
     }
 
@@ -201,7 +199,7 @@ class inventoryController extends InventoryMasterController {
                 self.record.requireManufactureDate = data.data.requireManufactureDate;
                 self.record.shelfLifeDaysWip = data.data.shelfLifeDaysWip;
                 if (self.record.shelfLifeWarningDays) {
-                    self.record.shelfLifeWarningHours = self.record.shelfLifeWarningDays * 24;
+                    self.record.shelfLifeWarningHours = this.calculateShelfLifeWarningHours();
                 }
                 if (self.record.shelfLife) {
                     self.record.shelfLifeExpirationDate = new Date();
@@ -253,7 +251,6 @@ class inventoryController extends InventoryMasterController {
         };
         this.inventoryMasterAttachSettings.attachmentGrp = this.record.attachmentGrp;
         this.setupAttachBars(this.inventoryMasterAttachSettings);
-        $('#inventoryTabMemo').attr('contenteditable', !this.domain.isScreenReadOnly);
     }
 
     disableEditRecord() {
@@ -374,13 +371,23 @@ class inventoryController extends InventoryMasterController {
 
     showShelfWarningMessage() {
         const self = this;
-        return moment(self.record.shelfLifeExpirationDate).isBefore(moment().add(self.record.shelfLifeWarningDays, 'd')) && self.record.shelfLifeWarningDays;
+        let expirationDate = moment(new Date(this.record.shelfLifeExpirationDate)).add(1, 'day');
+        let recordDate = moment().startOf('hours');
+        return  self.record.shelfLifeWarningDays && (expirationDate.diff(recordDate, 'days') <= self.record.shelfLifeWarningDays && expirationDate.diff(recordDate, 'hours') >= 0 );
+    }
+
+    calculateShelfLifeWarningHours() {
+        let expirationDate = moment(new Date(this.record.shelfLifeExpirationDate)).add(1, 'day');
+        let recordDate = moment().startOf('hours');
+
+        let diff = expirationDate.diff(recordDate, 'hours');
+        return diff;
     }
 
     formatForUi(record) {
         const self = this;
         if (record.shelfLifeWarningDays) {
-            record.shelfLifeWarningHours = record.shelfLifeWarningDays * 24;
+            record.shelfLifeWarningHours = this.calculateShelfLifeWarningHours();
         }
 
         if (typeof record.dateOfInventory === 'string') {
@@ -879,7 +886,7 @@ class inventoryController extends InventoryMasterController {
         }, 300);
     }
 
-/*    workOrderModified() {
+    /*    workOrderModified() {
         if (this.record.workOrder) {
             let params = {
                 "workOrder":    this.record.workOrder,
@@ -937,6 +944,29 @@ class inventoryController extends InventoryMasterController {
         this.record.coolerLifeMinutes = recExt ? recExt.coolerLifeMinutes : null;
         this.record.coolerLifeWarningMinutes = recExt ? recExt.coolerLifeWarningMinutes : null;
     } */
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.memoEdit();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.disableEditRecord()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoText',
+            "readOnly": 'vm.disableEditRecord()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default inventoryController;

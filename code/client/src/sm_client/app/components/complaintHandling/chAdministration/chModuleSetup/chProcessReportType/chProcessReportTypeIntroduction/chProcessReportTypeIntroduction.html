@@ -9,7 +9,7 @@
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.addPageHeaderValue"></div>
                     </div>
                     <div class="col-sm-9">
-                        <div id="headerMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:100px" ng-model="vm.unusedHeaderModel"></div>
+                        <div id="headerMemoContainer" dx-html-editor="vm.getEditorConfigForHeader()"></div>
                     </div>
                 </div>
             </fieldset>
@@ -71,7 +71,7 @@
                         <div dx-check-box="{bindingOptions: {disabled: 'vm.domain.isScreenReadOnly'}}" ng-change="vm.dataModified()" ng-model="vm.domain.currentSelectedRecord.showIntroductionValue"></div>
                     </div>
                     <div class="col-sm-9">
-                        <div id="introductionMemo" contenteditable="true" class="form-control input-md" style="overflow:auto;height:200px" ng-model="vm.unusedIntroductionModel"></div>
+                        <div id="introductionMemoContainer" dx-html-editor="vm.getEditorConfigForIntro()"></div>
                     </div>
                 </div>
             </fieldset>

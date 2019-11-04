@@ -103,6 +103,19 @@ class OutToCustomerController extends CheckOutTransactionController {
         this.domain.outToCustomerInfo.programCode = selectedRow[0].programCode;
         // this.recordIsEdited();
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = '!vm.domain.byCustCommentEditable';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.outToCustomerInfo.commentsText',
+            "readOnly": '!vm.domain.byCustCommentEditable',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default OutToCustomerController;

@@ -26,16 +26,18 @@
                 <button class="btn btn-default btn-xs" title="Last Site Code" ng-click="vm.moveToLastSiteCode()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             </span> -->
         </div>
-        <span style="white-space:nowrap; display:inline-block" class="pull-right">
-            <button class="btn btn-default" ng-title="First Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasPrevSup()" ng-click="vm.moveToFirstSupplier()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-            <button class="btn btn-default" title="Previous Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasPrevSup()" ng-click="vm.moveToPrevSupplier()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
-            <button class="btn btn-default" title="Next Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
-            <button class="btn btn-default" title="Last Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button class="btn btn-primary" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateSupplier()">{{vm.vari[0].REACTIVATE}}</button>
-            <button class="btn btn-default" title="Create" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || vm.domain.dataEdited" ng-click="vm.createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
-            <button class="btn btn-default" title="Save" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-            <button class="btn btn-default" title="Cancel" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-        </span>
+        <div style="padding-bottom: 10px">
+            <span style="white-space:nowrap; display:inline-block" class="pull-right" style="padding-bottom: 10px">
+                <button class="btn btn-default" ng-title="First Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasPrevSup()" ng-click="vm.moveToFirstSupplier()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                <button class="btn btn-default" title="Previous Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasPrevSup()" ng-click="vm.moveToPrevSupplier()"><i class="glyphicon glyphicon-chevron-left noMargin"></i></button>
+                <button class="btn btn-default" title="Next Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToNextSupplier()"><i class="glyphicon glyphicon-chevron-right noMargin"></i></button>
+                <button class="btn btn-default" title="Last Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                <button class="btn btn-primary" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateSupplier()">{{vm.vari[0].REACTIVATE}}</button>
+                <button class="btn btn-default" title="Create" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || vm.domain.dataEdited" ng-click="vm.createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" title="Save" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
+                <button class="btn btn-default" title="Cancel" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
+            </span>
+        </div>
     </div>
     </span>
     <div class="header-menu detail-wrapper collapse">
@@ -103,7 +105,7 @@
                     {{vm.vari[0].SM_QUALITATIVE_ANALYSIS}}
             </a>
         </li>
-        <li id="supplierRecovery" role="presentation" ui-sref-active="active" style="max-width:16em" ng-if="vm.domain.accessMap.tsSupplierRecovery7">
+        <!-- <li id="supplierRecovery" role="presentation" ui-sref-active="active" style="max-width:16em" ng-if="vm.domain.accessMap.tsSupplierRecovery7">
             <a id="tab_7" ng-attr-title="{{vm.vari[0].SM_SUPPLIER_RECOVERY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smsupplierrecovery"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_SUPPLIER_RECOVERY}}
@@ -112,7 +114,7 @@
                 ng-if="!vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">
                     {{vm.vari[0].SM_SUPPLIER_RECOVERY}}
             </a>
-        </li>
+        </li> -->
         <li id="supplierProcess" role="presentation" ui-sref-active="active" style="max-width:13em" ng-if="vm.domain.accessMap.tsProcessCapability7">
             <a id="tab_8" ng-attr-title="{{vm.vari[0].PROCESS_CAPABILITY}}" class="inner_tab wrap-lablel" ui-sref="app.suppliermaster.smprocesscapability"
                 ng-if="vm.domain.supplierSelected" aria-controls="tab_disposition" role="tab">

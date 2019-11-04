@@ -65,9 +65,7 @@ class CAHumanFactoryCategoryController extends ComponentController {
 
     updateRecord(record, newStatus) {
 
-        let idx = this.domain.caHumanFactoryCategoryGridData.findIndex( function(elem) {
-            return (elem.caHumanFactoryCategory == record.caHumanFactoryCategory && elem.businessUnit == record.businessUnit);
-        });
+        let idx = this.domain.caHumanFactoryCategoryGridData.indexOf(record);
 
         let done = false;
         let params = angular.copy(record);
@@ -93,6 +91,7 @@ class CAHumanFactoryCategoryController extends ComponentController {
                         this.domain.currentRecordIndex = -1;
                         this.domain.currentSelectedRecord = {};
                     }
+                    this.scope.$broadcast('DELETE_RECORD');
                 }
             }
         });
@@ -125,7 +124,6 @@ class CAHumanFactoryCategoryController extends ComponentController {
                     this.updateRecord(this.domain.currentSelectedRecord, "I");
                 }
             });
-        this.scope.$broadcast('DELETE_RECORD');
     }
 
     reactivate(){

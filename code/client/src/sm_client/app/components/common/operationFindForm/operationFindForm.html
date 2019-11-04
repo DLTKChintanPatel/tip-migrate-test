@@ -1,5 +1,5 @@
 <!-- Operation Find Form -->
-<div class="modal2 fade" id="OperationFind" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="OperationFind" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -31,44 +31,78 @@
                     </br>
                     <div class="row">
                         <div class="row">
-                            <div class="col-sm-3">
+                            <div class="col-sm-2">
                                 <label>{{vm.vari[0].OPERATION_CODE}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-3">
                                 <input type="text" class="form-control input-sm" ng-model="vm.findForm.operationCode" list="ocList" capitalize="true"  name="none" autocomplete="off"/>
                                 <datalist id="ocList">
                                     <option ng-repeat="ocData in vm.ocMRU" value="{{ocData}}">
                                 </datalist>
                             </div>
                         </div>
-                        <div class="row margin-btn-rows">
-                            <div class="col-sm-3">
+                        <div class="row">
+                            <div class="col-sm-2">
                                 <label>{{vm.vari[0].DESCRIPTION}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-3">
                                 <input type="text" class="form-control input-sm " ng-model="vm.findForm.operationDesc" autocomplete="off"  name="none"/>
                             </div>
                         </div>
                         <div class="row">
+                            <div class="col-sm-2">
+                                <label>{{vm.vari[0].PLAN_NUMBER}}</label>
+                            </div>
                             <div class="col-sm-3">
+                                <input type="number" class="form-control input-sm " ng-disabled="vm.fixedPlanNumber" ng-model="vm.findForm.planNumber" autocomplete="off" name="none" />
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <div id="commonOperation" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.commonOperation"></div>
+                                <label>{{vm.vari[0].COMMON_OPERATION}}</label>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12">
+                                <div class="col-sm-2">
+                                    <div id="appliesToIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToIp"></div>
+                                    <label>{{vm.vari[0].APPLIES_TO_IP}}</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div id="appliesToRouting" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToRouting"></div>
+                                    <label>{{vm.vari[0].APPLIES_TO_SN}}</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div id="appliesToNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToNc"></div>
+                                    <label>{{vm.vari[0].APPLIES_TO_NC}}</label>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div id="appliesToSpc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.appliesToSpc"></div>
+                                    <label>{{vm.vari[0].APPLIES_TO_SPC}}</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-2">
                                 <label>{{vm.vari[0].OPERATION_METHOD}}</label>
                             </div>
-                            <div class="col-sm-9">
+                            <div class="col-sm-3">
                                 <select ng-model="vm.findForm.launchExternalType" class="form-control" ng-options="temp.id as temp.name for temp in vm.methodTypes"></select>
                             </div>
                         </div>
-                        <div class="row margin-btn-rows">
+                        <div class="row">
                             <div class="col-sm-12">
-                                <div class="col-sm-3">
-                                    <div id="reworkStep" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.findForm.reworkStep"></div>
+                                <div class="col-sm-2">
+                                    <div id="reworkStep" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.reworkStep"></div>
                                     <label>{{vm.vari[0].REWORK_STEP}}</label>
                                 </div>
-                                <div class="col-sm-3">
-                                    <div id="opControlInspection" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.findForm.opControlInspection"></div>
+                                <div class="col-sm-2">
+                                    <div id="opControlInspection" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.opControlInspection"></div>
                                     <label>{{vm.vari[0].INSPECTION}}</label>
                                 </div>
-                                <div class="col-sm-4">
-                                    <div id="opControlManufacturing" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.findForm.opControlManufacturing"></div>
+                                <div class="col-sm-2">
+                                    <div id="opControlManufacturing" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.opControlManufacturing"></div>
                                     <label>{{vm.vari[0].MANUFACTURING}}</label>
                                 </div>
                                 <div class="col-sm-2">
@@ -76,7 +110,7 @@
                                     <label>{{vm.vari[0].OSP}}</label>
                                 </div>
                             </div>
-                        </div>
+                        </fieldset>
                     </div>
                 </div>
             </div>

@@ -77,6 +77,13 @@ class BusinessUnitModuleIntegrationController extends BusinessUnitSetupControlle
         }
     }
 
+    showSMWarningMessage() {
+        if (this.domain.currentBuRecord.activateSupplierBySiteCode == 'T') {
+            this.warningYesNoMessage = this.vari[0].ACTIVATE_SUPPLIER_MANAGEMENT_WARNING;
+            angular.element("#businessIntegrationSMWarningModal").modal("show");
+        }
+    }
+
     //Find Form Start
     openLoginIdFind() {
         if (!this.screenIsViewOnly) {

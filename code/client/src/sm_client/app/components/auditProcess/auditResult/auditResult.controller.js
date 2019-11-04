@@ -1,4 +1,4 @@
-// LINT_TAG 3D337F65E11064789C6D1FD998642B8390F2CFB30535EE84A1732D2CC73E45A6
+// LINT_TAG 7C9C82AF2ED592D1D2A7A8C20B944C6D9F73E51380588D8DE003C9FE93A1B797
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -44,6 +44,7 @@ class AuditResultController extends AuditProcessController {
         this.$compile = $compile;
         this.uiDataSource = {};
         this.isFromAmUIConfig = false;
+        this.isAuditApprReq = "F";
         if (this.$state.current.name.includes('amtypeuiconfig')) {
             //this.domain.clear();
             this.isFromAmUIConfig = true;
@@ -51,6 +52,7 @@ class AuditResultController extends AuditProcessController {
             this.amTypeDomain = amTypeDomain;
             this.domain.setAmType(this.amTypeDomain.currentSelectedRecord);
             this.uiDataSource = this.amTypeDomain.currentSelectedRecord;
+            this.isAuditApprReq = this.domain.getAmType().reqApprovalBeforeComplete;
             this.loadUILayout(this.domain.getAmType().auditTypeCode, this.domain.getAmType().typeRev);
         }
 
@@ -115,31 +117,37 @@ class AuditResultController extends AuditProcessController {
         this.sortableObptions = {
             "connectWith": '#parentId .tipitem',
             'ui-floating': true,
+            "helper":      'clone',
             "stop":        function (e, ui) {
                 var logEntry = self.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry);
+                self.updateAmType(self);
             }
         };
         this.sortableObptions2 = {
             "connectWith": '#parentId .tipitem',
             'ui-floating': true,
+            "helper":      'clone',
             "stop":        function (e, ui) {
                 var logEntry2 = self.criteriaSectionElements.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry2);
+                self.updateAmType(self);
             }
         };
         this.sortableObptions3 = {
             "connectWith": '#parentId .tipitem',
             'ui-floating': true,
+            "helper":      'clone',
             "stop":        function (e, ui) {
                 var logEntry3 = self.resultSectionElements.map(function (i) {
                     return i.id;
                 }).join(', ');
                 console.log('After: ' + logEntry3);
+                self.updateAmType(self);
             }
         };
 
@@ -208,6 +216,11 @@ class AuditResultController extends AuditProcessController {
 
         $scope.$on('AM_OFFLINE_AUDIT', () => {
             self.offlineAudit();
+        });
+
+        $scope.$on('SAVE_CONFIGURATION', () => {
+            self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
+            self.saveConfiguration();
         });
 
         $scope.$on('AM_TYPE_RECORD_CHANGED', () =>{
@@ -299,6 +312,26 @@ class AuditResultController extends AuditProcessController {
                         if (options.data.amResult.caNumber && options.data.amResult.caNumber != null && options.data.amResult.caNumber != undefined) {
                             container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="padding-right: 15px" ng-click="vm.goToCA(${options.rowIndex})"></i>`)(self1.$scope));
                             //container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridCategoryCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.llPartNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.amResult.caNumber && options.data.amResult.caNumber != null && options.data.amResult.caNumber != undefined) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.goToCA(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                     col.validationRules = [
@@ -792,6 +825,9 @@ class AuditResultController extends AuditProcessController {
                 this.assingViewDataSources(this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView);
                 let combinedArrayOfAllSection = [ this.criteriaSectionElements, this.resultSectionElements, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                $("#1").attr('contenteditable', false);
+                $("#2").attr('contenteditable', true);
+                $("#5").attr('contenteditable', true);
                 this.applyMenuItemAccess();
                 this.loadCustomElementsData();
                 if (this.isRecordViewOnly) {
@@ -936,14 +972,15 @@ class AuditResultController extends AuditProcessController {
     }
 
     saveConfiguration() {
-        this.updateSaveAmType().then(success =>{
-            if (success) {
-                let auditType = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.auditTypeCode : "";
-                let auditTypeRev = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.typeRev : 0;
-                this.updateRecordsToElementsRelation();
-                this.saveUILayout(auditType, auditTypeRev);
-            }
-        });
+        // this.updateSaveAmType().then(success =>{
+        // if (success) {
+        //     let auditType = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.auditTypeCode : "";
+        //     let auditTypeRev = this.amTypeDomain.currentSelectedRecord ? this.amTypeDomain.currentSelectedRecord.typeRev : 0;
+        this.updateRecordsToElementsRelation();
+        let auditType = this.domain.getAmType();
+        this.saveUILayout(auditType.auditTypeCode, auditType.typeRev);
+        //     }
+        // });
     }
 
     displayErrorMessage(message) {
@@ -968,6 +1005,8 @@ class AuditResultController extends AuditProcessController {
         this.gridCanEdit = false;
         this.domain.isAuditReadOnly = true;
         this.auditorsRemarksAttachSettings.isViewOnly = true;
+        $("#2").attr('contenteditable', false);
+        $("#5").attr('contenteditable', false);
         this.resultAttachSettings.isViewOnly = true;
         let combinedArrayOfAllSection = [];
         if ( this.criteriaSectionElements ) {
@@ -1031,6 +1070,7 @@ class AuditResultController extends AuditProcessController {
                         this.gridCanEdit = false;
                     }
                     this.auditCriteriaAndDetails = data;
+                    this.isAuditApprReq = this.auditCriteriaAndDetails.amType.reqApprovalBeforeComplete;
                     this.domain.auditCriteriaAndDetails = this.auditCriteriaAndDetails;
                     this.auditCriteriaGridData = this.auditCriteriaAndDetails.criteriaDetailsResponseListDTO;
                     this.loadUILayout(data.auditRecord.auditType, data.auditRecord.auditTypeRev);
@@ -1319,6 +1359,8 @@ class AuditResultController extends AuditProcessController {
         let totalWeighted = 0;
         let totalPassed = 0;
         let totalFailed = 0;
+        let statusNPfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element =>  element.pfCodeStaus == 'N' || element.pfCodeStaus == "P").map(row => row.pfCode);
+        let statusFailfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element =>  element.pfCodeStaus == 'F').map(row => row.pfCode);
         for (let row of this.auditCriteriaGridData) {
             let maxScore = row.maxScore || row.maxScore == 0 ? row.maxScore : 1;
             let minScore = row.minScore || row.minScore == 0 ? row.minScore : 0;
@@ -1328,17 +1370,23 @@ class AuditResultController extends AuditProcessController {
             totalScore += score;
             totalPosWeighted += maxScore * weight;
             totalWeighted += score * weight;
-            if (row.amResult.pfCode == 'PASS') {
+            // if (row.amResult.pfCode == 'PASS') {
+            //     totalPassed++;
+            // } else if (row.amResult.pfCode == 'FAIL') {
+            //     totalFailed++;
+            // } else {
+            //     if (row.amResult.pfCode) {
+
+            //         if (statusNPfCode.length > 0) {
+            //             totalPassed++;
+            //         }
+            //     }
+            // }
+
+            if (statusNPfCode.includes(row.amResult.pfCode)) {
                 totalPassed++;
-            } else if (row.amResult.pfCode == 'FAIL') {
+            } else if (statusFailfCode.includes(row.amResult.pfCode)) {
                 totalFailed++;
-            } else {
-                if (row.amResult.pfCode) {
-                    let statusNPfCode = this.auditCriteriaAndDetails.passFailCodesListDTO.filter(element => element.pfCode == row.amResult.pfCode && element.pfCodeStaus == 'N');
-                    if (statusNPfCode.length > 0) {
-                        totalPassed++;
-                    }
-                }
             }
         }
         if (this.auditCriteriaAndDetails.amType.showAuditScoring == 'O') {
@@ -2602,6 +2650,15 @@ class AuditResultController extends AuditProcessController {
     //     }
     //     this.recChanged();
     // }
+
+    /**When user click on validation icons for NcType setup, it doesn't update the actual value in NcType object. So we have to manualy update the NcType in domain object */
+    updateAmType(scope) {
+        let self = scope;
+
+        //set auditType record to edited
+        self.amTypeDomain.recordEdited = true;
+        self.amTypeDomain.saveDataDisable = false;
+    }
 }
 
 export default AuditResultController;

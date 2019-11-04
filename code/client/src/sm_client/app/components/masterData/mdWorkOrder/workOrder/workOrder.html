@@ -149,7 +149,7 @@
                 <label for="workSupervisor">{{vm.vari[0].WORK_SUPERVISOR}}</label>
                 <input class="form-control input-sm" maxlength="8" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.workSupervisor">
                 <span ng-click="vm.drilldownSupervisor()" ng-hide="vm.viewOnlyState" style="pointer-events: auto;cursor:pointer;left: calc(100% - 76px)" class="form-control-feedback glyphicon glyphicon-question-sign"></span>
-                <span ng-click="vm.openLoginFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                <span ng-click="!vm.viewOnlyState && vm.openLoginIdFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
                     <i class="fa fa-ellipsis-v"></i>
                 </span>
             </div>
@@ -202,6 +202,12 @@
             <div class="col-sm-12 col-md-4 col-lg-4">
                 <label for="projectDesc">{{vm.vari[0].PROJECT_DESC}}</label>
                 <input type="text" class="form-control input-sm" ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState" ng-model="vm.workOrderData.projectDesc">
+            </div>
+            <div class="col-sm-12 col-md-4 col-lg-4">
+                <label for="priority">{{vm.vari[0].PRIORITY}}</label>
+                <select ng-model="vm.workOrderData.priority" class="form-control input-sm"
+                    ng-change="vm.dataChanged()" ng-disabled="vm.viewOnlyState"
+                    ng-options="sfeWOPriority for sfeWOPriority in vm.domain.sfeWorkOrderPriorityList"></select>
             </div>
         </div>
 
@@ -362,7 +368,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal fade" id="warningMessWorkOrder" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal" id="warningMessWorkOrder" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -379,7 +385,7 @@
 </div>
 
 <!-- PartNUmber Yes No model -->
-<div class="modal fade" id="partNumYesNoModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal" id="partNumYesNoModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -395,7 +401,7 @@
 </div>
 
 <!-- Create Specific Routing Yes No model -->
-<div class="modal fade" id="createSpecificRoutingYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal" id="createSpecificRoutingYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -411,7 +417,7 @@
 </div>
 
 <!-- Routing Already Exists Yes No model -->
-<div class="modal fade" id="createRoutingYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal" id="createRoutingYesNo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">

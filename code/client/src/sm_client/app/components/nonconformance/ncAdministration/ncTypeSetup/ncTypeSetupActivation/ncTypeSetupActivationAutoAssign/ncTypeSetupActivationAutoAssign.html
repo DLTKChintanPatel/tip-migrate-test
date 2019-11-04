@@ -53,7 +53,7 @@
                             || vm.domain.ncType.autoAssignAuthorSpr == 'T'
                             || vm.domain.ncType.autoAssignBuyerSpr == 'T'
                             || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltSupvr', vm.domain.ncType.dfltSupvr);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltSupvr', vm.domain.ncType.dfltSupvr);"  ng-blur="vm.validateLoginId('dfltSupvr')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.openReassignFindForm('dfltSupvr')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
                             || vm.domain.ncType.autoAssignAuthorSpr == 'T'
@@ -67,7 +67,7 @@
                             || vm.domain.ncType.autoAssignAuthorSpr == 'T'
                             || vm.domain.ncType.autoAssignBuyerSpr == 'T'
                             || vm.domain.ncType.autoAssignPlannerSpr == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltSupvrCc', vm.domain.ncType.dfltSupvrCc);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltSupvrCc', vm.domain.ncType.dfltSupvrCc);" ng-blur="vm.validateLoginId('dfltSupvrCc')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltSupvrCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateSpr != 'T' 
                             || vm.domain.ncType.autoAssignAuthorSpr == 'T'
@@ -115,7 +115,7 @@
                             || vm.domain.ncType.autoAssignAuthorWca == 'T'
                             || vm.domain.ncType.autoAssignBuyerWca == 'T'
                             || vm.domain.ncType.autoAssignPlannerWca == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWca', vm.domain.ncType.dfltApprGrpWca);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWca', vm.domain.dfltApprGrpWca);" ng-blur="vm.validateLoginId('dfltApprGrpWca')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.openReassignFindForm('dfltApprGrpWca')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWca == 'T'
@@ -129,7 +129,7 @@
                             || vm.domain.ncType.autoAssignAuthorWca == 'T'
                             || vm.domain.ncType.autoAssignBuyerWca == 'T'
                             || vm.domain.ncType.autoAssignPlannerWca == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWcaCc', vm.domain.ncType.dfltApprGrpWcaCc);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWcaCc', vm.domain.ncType.dfltApprGrpWcaCc);" ng-blur="vm.validateLoginId('dfltApprGrpWcaCc')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWcaCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateNca != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWca == 'T'
@@ -177,7 +177,7 @@
                             || vm.domain.ncType.autoAssignAuthorWpd == 'T'
                             || vm.domain.ncType.autoAssignBuyerWpd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWpd', vm.domain.ncType.dfltApprGrpWpd);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWpd', vm.domain.ncType.dfltApprGrpWpd);" ng-blur="vm.validateLoginId('dfltApprGrpWpd')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.openReassignFindForm('dfltApprGrpWpd')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWpd == 'T'
@@ -191,7 +191,7 @@
                             || vm.domain.ncType.autoAssignAuthorWpd == 'T'
                             || vm.domain.ncType.autoAssignBuyerWpd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWpd == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWpdCc', vm.domain.ncType.dfltApprGrpWpdCc);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWpdCc', vm.domain.ncType.dfltApprGrpWpdCc);" ng-blur="vm.validateLoginId('dfltApprGrpWpdCc')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWpdCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activatePre != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWpd == 'T'
@@ -239,7 +239,7 @@
                             || vm.domain.ncType.autoAssignAuthorWd == 'T'
                             || vm.domain.ncType.autoAssignBuyerWd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWd == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWd', vm.domain.ncType.dfltApprGrpWd);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWd', vm.domain.ncType.dfltApprGrpWd);" ng-blur="vm.validateLoginId('dfltApprGrpWd')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.openReassignFindForm('dfltApprGrpWd')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWd == 'T'
@@ -253,7 +253,7 @@
                             || vm.domain.ncType.autoAssignAuthorWd == 'T'
                             || vm.domain.ncType.autoAssignBuyerWd == 'T'
                             || vm.domain.ncType.autoAssignPlannerWd == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWdCc', vm.domain.ncType.dfltApprGrpWdCc);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWdCc', vm.domain.ncType.dfltApprGrpWdCc);" ng-blur="vm.validateLoginId('dfltApprGrpWdCc')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWdCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateDis != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWd == 'T'
@@ -337,7 +337,7 @@
                             || vm.domain.ncType.autoAssignBuyerWcl == 'T'
                             || vm.domain.ncType.autoAssignPlannerWcl == 'T'
                             || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWcl', vm.domain.ncType.dfltApprGrpWcl);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWcl', vm.domain.ncType.dfltApprGrpWcl);" ng-blur="vm.validateLoginId('dfltApprGrpWcl')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.openReassignFindForm('dfltApprGrpWcl')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWcl == 'T'
@@ -353,7 +353,7 @@
                             || vm.domain.ncType.autoAssignBuyerWcl == 'T'
                             || vm.domain.ncType.autoAssignPlannerWcl == 'T'
                             || vm.domain.ncType.autoAssignTaskplanWcl == 'T'"
-                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWclCc', vm.domain.ncType.dfltApprGrpWclCc);" name="none" autocomplete="off"/>
+                            ng-change="vm.domain.setEditedNcType('dfltApprGrpWclCc', vm.domain.ncType.dfltApprGrpWclCc);" ng-blur="vm.validateLoginId('dfltApprGrpWclCc')" name="none" maxlength="8" autocomplete="off"/>
                         <span ng-click="vm.loginIdFindFormModalOpen('dfltApprGrpWclCc')" 
                             ng-hide="vm.screenIsViewOnly || vm.domain.ncType.activateCls != 'T' 
                             || vm.domain.ncType.autoAssignAuthorWcl == 'T'
@@ -412,7 +412,7 @@
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ></tipreassigneefindform>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="generalAutoAssignWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="generalAutoAssignWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
@@ -424,3 +424,17 @@
         </div>
     </div>
 </div>
+
+<!-- Invalid LoginId Warnign Modal -->
+<div class="modal" id="invalidLoginIdWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-body" >
+                    {{vm.warningMessage}}
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"  ng-click="vm.preventWarningMessageClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
+                </div>
+            </div>
+        </div>
+    </div>

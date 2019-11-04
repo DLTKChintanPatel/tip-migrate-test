@@ -31,7 +31,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <textarea class="form-control" rows="6" ng-change="vm.updateCommentsText()" ng-model="vm.commentsText" ng-disabled="vm.isSmProcessViewOnly"></textarea>
+                    <div id="commentContainer" dx-html-editor="vm.getEditorConfig()"></div>
                     <attachmentbar class="dropdown" settings="vm.commentAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)" ng-disabled="vm.isSmProcessViewOnly"></attachmentbar>                    
                 </div>
             </div>
@@ -116,3 +116,16 @@
         </div>
     </div>
 </div> 
+<!-- General warning model -->
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"><div class="fixed-length" style="width: 30px;">Ok</div></button>
+            </div>
+        </div>
+    </div>
+</div>

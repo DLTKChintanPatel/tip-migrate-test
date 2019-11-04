@@ -59,7 +59,7 @@
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}} </label><span> <input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.patternNumber" name="none" autocomplete="off"></span>
+                        <label>{{vm.vari[0].SN_PATTERN_FORMAT}} </label><span> <input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly"  ng-model="vm.itemMasterRecord.patternNumber" name="none" capitalize="true" autocomplete="off"></span>
                     </div>
                 </div>
             </div>
@@ -98,7 +98,7 @@
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tippartnumberfindform>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

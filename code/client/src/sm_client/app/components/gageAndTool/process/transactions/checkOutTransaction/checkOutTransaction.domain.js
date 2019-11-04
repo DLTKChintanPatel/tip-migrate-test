@@ -28,6 +28,10 @@ class CheckOutTransactionDomain {
         this.header = {};
         this.treeListContainer = '';
         this.employeeCheckedOutList = [];
+        this.byEmpCommentEditable = false;
+        this.bySuppCommentEditable = false;
+        this.byCustCommentEditable = false;
+        this.byTransCommentEditable = false;
     }
 
     clearTab() {

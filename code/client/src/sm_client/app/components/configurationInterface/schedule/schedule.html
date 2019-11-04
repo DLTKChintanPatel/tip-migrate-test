@@ -14,7 +14,7 @@
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer">
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.agentServer" ng-change="vm.valueChanged()">
                         <option ng-repeat="select in vm.interfaceServer" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -39,7 +39,7 @@
                 </div>
                 <div class="col-md-3">
                     <select class="form-control" ng-disabled="vm.screenIsViewOnly"
-                        ng-model="vm.interfaceAgentOptionsData.ScheduleType" ng-change="vm.valueChanged()">
+                        ng-model="vm.interfaceAgentOptionsData.ScheduleType" ng-change="vm.scheduleTypeChange()">
                         <option ng-repeat="select in vm.scheduledTypes" value="{{select}}">{{select}}</option>
                     </select>
                 </div>
@@ -141,10 +141,10 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-5" style="text-align:right; padding-top:8px">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].LAST_RECORD_DATE}}">{{vm.vari[0].LAST_RECORD_DATE}}</label>
+                    <label class="wrap-lablel" ng-hide="vm.hideLastRecordDate(vm.queryData.interfaceType)" ng-attr-title="{{vm.vari[0].LAST_RECORD_DATE}}">{{vm.vari[0].LAST_RECORD_DATE}}</label>
                 </div>
                 <div class="col-md-7">
-                    <input ng-disabled="true" class="form-control" ng-model="vm.queryData.lastImportDate">
+                    <input ng-disabled="true" ng-hide="vm.hideLastRecordDate(vm.queryData.interfaceType)"  class="form-control" ng-model="vm.queryData.lastImportDate">
                 </div>
             </div>
         </div>

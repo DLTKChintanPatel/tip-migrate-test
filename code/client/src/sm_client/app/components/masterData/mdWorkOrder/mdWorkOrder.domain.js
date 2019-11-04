@@ -1,4 +1,4 @@
-// LINT_TAG 57FC6E2314CCC85E86118AA512DFEF3C104F3B8D486DD1E4068525BF838613EA
+// LINT_TAG C77203965936BCD19A3F7DE3810E4800BED3CB80352893E01291A9EF0363E7
 'use strict';
 import $log from 'hlog';
 
@@ -63,6 +63,8 @@ class MdWorkOrderDomain {
         this.alreadyCreated = false;
         this.memoMap = new Map();
         this.mdSetup = {};
+        this.sfeWorkOrderPriorityList = [];
+        this.loadPriorityList = true;
     }
 
     dumpToLog () {

@@ -32,7 +32,7 @@
             </div>
             <div class="col-md-4">
                 <fieldset class="scheduler-border tipitem" ui-sortable="vm.sortableOptionDestinationView" ng-model="vm.destinationView">
-                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TARGET}}">{{vm.vari[0].DESTINATION}}</legend>
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].DESTINATION}}">{{vm.vari[0].DESTINATION}}</legend>
                     <div ng-class="{'form-group col-xs-12 col-sm-12 col-md-12': element.width == null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.destinationView">
                         <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
                     </div>

@@ -1,4 +1,4 @@
-// LINT_TAG B8B62E09D1DE7F850BAC9A4DDAA5C217378E05603095D4D7BDA285BECB7CBF05
+// LINT_TAG 5CA5A5E21EE231424DC4E4DB8E6E21484B6AD8982BE38ABA279DCEEBF73C0A8C
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -21,30 +21,34 @@ class ProgramToNotificationRelationController extends ComponentController {
     }
 
     getProgramData(programData, onClick) {
-        let params = {
-            "businessUnit": programData.businessUnit,
-            "programCode":  programData.programCode,
-        };
-        this.dataService.getProgramToLoginRelList(params)
-            .then(data => {
-                $log.info('programNcrApprovalData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalProgramNcrApprovalWarningModal').modal('show');
-                } else {
-                    if (data.data.gtProgramToLoginList) {
-                        this.domain.programCodeNcrApprovalData = data.data.gtProgramToLoginList;
+        if (programData &&
+            programData.programCode &&
+            programData.businessUnit) {
+            let params = {
+                "businessUnit": programData.businessUnit,
+                "programCode":  programData.programCode,
+            };
+            this.dataService.getProgramToLoginRelList(params)
+                .then(data => {
+                    $log.info('programNcrApprovalData: ', data);
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element('#generalProgramNcrApprovalWarningModal').modal('show');
                     } else {
-                        this.domain.programCodeNcrApprovalData = [];
-                    }
+                        if (data.data.gtProgramToLoginList) {
+                            this.domain.programCodeNcrApprovalData = data.data.gtProgramToLoginList;
+                        } else {
+                            this.domain.programCodeNcrApprovalData = [];
+                        }
 
-                    if (onClick) {
-                        this.navigateToResultRelTab();
-                    } else {
-                        this.Scope.$broadcast('PROGRAM_CODE_CHANGED');
+                        if (onClick) {
+                            this.navigateToResultRelTab();
+                        } else {
+                            this.Scope.$broadcast('PROGRAM_CODE_CHANGED');
+                        }
                     }
-                }
-            });
+                });
+        }
     }
 
     navigateToListTab() {

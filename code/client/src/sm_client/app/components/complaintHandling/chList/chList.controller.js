@@ -1,4 +1,4 @@
-// LINT_TAG F0BE4340BC99BA049533805EE14F135BEC23EFF5B5F19CA8CEEBFC7A8C097F7E
+// LINT_TAG 98CF97933C1F1C961F683B7BFAC7C31CB1AAD55C0AC804EA2BC31AA79A0E0070
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -168,7 +168,10 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.chWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.chWhoResp, this.vari[0].ASSIGNED_TO, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -178,7 +181,10 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.chInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.chInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -188,7 +194,10 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.checkedOutBy, this.vari[0].CHECKED_OUT_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -198,7 +207,10 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.checkedInBy, this.vari[0].CHECKED_IN_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -208,7 +220,10 @@ class ChListController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.releasedBy, this.vari[0].RELEASED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -302,7 +317,9 @@ class ChListController extends ComplaintHandlingController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info('onContentReady', e);
+            e.component.beginUpdate();
             superOnContentReady(e, true);
 
             if (this.domain.getChList().length > 0 && this.firstLoad) {
@@ -360,6 +377,8 @@ class ChListController extends ComplaintHandlingController {
                     dataGrid.repaint();
                 }
             }
+            e.component.endUpdate();
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -377,11 +396,11 @@ class ChListController extends ComplaintHandlingController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
-                self.listGridSelect(e.key, true);
+                self.listGridSelect(e.data, true);
             } else {
                 this.clickTimer = setTimeout(function () {
                     // console.log('single');
-                    self.listGridSelect(e.key, false);
+                    self.listGridSelect(e.data, false);
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
@@ -394,6 +413,8 @@ class ChListController extends ComplaintHandlingController {
         };
         gridConfig.stateStoring = self.ourInitGridStateStoring(self.chListGridContainer, self.chListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
+            $log.info(`onToolbarPreparing start: ${new Date().getTime() - this.domain.startMs}`);
+            e.component.beginUpdate();
             getToolBarConfig(e, self, self.chListGridContainer, self.chListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
             let mr = {
                 "location": "after",
@@ -409,6 +430,8 @@ class ChListController extends ComplaintHandlingController {
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
             activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.chListGridData);
+            e.component.endUpdate();
+            $log.info(`onToolbarPreparing end: ${new Date().getTime() - this.domain.startMs}`);
         };
         return gridConfig;
     }
@@ -441,9 +464,12 @@ class ChListController extends ComplaintHandlingController {
         var self = this;
         //params = {}; //TODO - Remove
         if (params) {
+            $log.info(`queryChList start: ${new Date().getTime() - this.domain.startMs}`);
             this.chListGridData = this.dataService.queryChList(params)
                 .then(data => {
+                    $log.info(`queryChList received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadChListGrid Received: ', data);
+                    getGridInstance(this.chListGridContainer).beginUpdate();
                     if (data.data.message) {
                         self.$state.go('error', { "data": data.data.message });
                     } else {
@@ -468,6 +494,7 @@ class ChListController extends ComplaintHandlingController {
                     self.domain.listGridLoadModule = self.getCurrentModule(self.$state.current.name);
                     // var dataGrid = getGridInstance(self.chListGridContainer);
                     // dataGrid.refresh();
+                    getGridInstance(this.chListGridContainer).endUpdate();
                     $log.info('RESULTS: ', data);
                 });
         }

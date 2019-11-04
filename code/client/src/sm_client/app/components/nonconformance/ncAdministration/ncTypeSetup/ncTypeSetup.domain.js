@@ -1,4 +1,4 @@
-// LINT_TAG 3E5C7F89E1B3745E4134ED94AC253B21327A98ACED80766C0CDA4FFC63DDFB40
+// LINT_TAG BD0D7734C04A506965E1C950333537101D0BC5CD9B67DCCA3B0AFF168501E546
 'use strict';
 import $log from 'hlog';
 import Enums from '../../../common/enums';
@@ -60,11 +60,26 @@ class ncTypeSetupDomain {
             "contractValidate":           "O",
             "projectValidate":            "O",
             "priorityValidate":           "O",
+            "commodityValidate":          "O",
+            "endusePartModelValidate":    "O",
+            "lockPartFam":                "F",
+            "poValidate":                 "O",
+            "gtCommRefValidate":          "O",
+            "lockProdGroup":              "F",
+            "lockProdSubgroup":           "F",
+            "lockNcReleaseNum":           "F",
+            "ncReleaseValidate":          "O",
+            "lockStepOrder":              "F",
+            "lockSubstepOrder":           "F",
+            "lockNcEndItemSn":            "F",
+            "forceDefectLoc":             "F",
             "snValidate":                 "O",
             "wcValidate":                 "O",
             "woValidate":                 "O",
             "lockProjectFld":             "F",
             "lockContractFld":            "F",
+            "lockCommodity":              "F",
+            "lockPnRevFldGen":            "T",
             "lockPriorityFld":            "F",
             "lockDateCreFld":             "F",
             "lockBuyerFld":               "F",

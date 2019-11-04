@@ -1,4 +1,4 @@
-// LINT_TAG 53405E9F042D4762A3645B78DCA13A665E56D9E2CF0FC1EE610540E85EB1DBDB
+// LINT_TAG 7A5E355B3C0C1CBBD96CE57867355ECBE08055F2DD3ADA440BE3DAE3CCA3645E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -234,8 +234,18 @@ class RouteCodeFindFormController {
                 "dataField": 'planRevision',
                 "caption":   lang.PLAN_REVISION,
             },
-           
-        ]
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION,
+            }
+
+        ];
 
         return this.columns;
     }
@@ -247,6 +257,8 @@ class RouteCodeFindFormController {
                 "routeRev":          this.routeCodeRowData.routeRev,
                 "routeNumber":       this.routeCodeRowData.routeNumber,
                 "routingSequenceId": this.routeCodeRowData.routingSequenceId,
+                "planNumber":        this.routeCodeRowData.planNumber,
+                "planRevision":      this.routeCodeRowData.planRevision,
                 "businessUnit":      this.userData.businessUnit
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
@@ -380,7 +392,8 @@ class RouteCodeFindFormController {
 
     isPlanNumberDisabled() {
         if (this.$state.current.name.includes('app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting')) {
-            return true;
+            // return true;
+            return false;
         } else {
             return false;
         }

@@ -29,7 +29,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.chData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                    <div id="instructionsMemo" dx-html-editor="vm.getEditorConfig()"></div>
                 </div>
             </div>
             <div class="row">
@@ -53,7 +53,7 @@
                 <form  class="form-horizontal" role="form">
                     <div class="row">
                         <div class="col-sm-12">
-                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.chData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
+                            <div id="instructionsMemo2" dx-html-editor="vm.getEditorConfig2()"></div>
                         </div>
                     </div>
                     <div class="row">
@@ -78,7 +78,7 @@
 <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessChAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessChAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -207,4 +207,5 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
+<!-- <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform> -->
+<!-- <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->

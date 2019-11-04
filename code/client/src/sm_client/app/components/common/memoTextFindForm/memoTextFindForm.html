@@ -48,7 +48,7 @@
                             <tipgrid gridcontainer="vm.memoTextListGridContainer" gridconfig="vm.memoTextListGridConfig" results="vm.memoTextListGridData"></tipgrid>
                         </div>
                         <div class="col-sm-12">
-                            <textarea rows="5" class="form-control" ng-model="vm.memoTextTextArea" style="width:100%" ></textarea>
+                            <div id="memoTextContainer1" dx-html-editor="vm.getEditorConfig()"></div>
                         </div>
                         <div class="col-sm-12">
                             <attachmentbar  settings="vm.memoFindFormAttachSettings"></attachmentbar>
@@ -60,7 +60,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="warningMessMemo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMessMemo" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

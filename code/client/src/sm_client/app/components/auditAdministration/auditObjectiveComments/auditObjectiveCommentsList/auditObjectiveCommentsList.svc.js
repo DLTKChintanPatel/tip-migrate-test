@@ -1,9 +1,8 @@
-// LINT_TAG 43BD9F43C3BF742B3653184C80480D9F00240C29470EC046B474E79783800CA
+// LINT_TAG 79491FA0BD0A6D35CCDFD92CF7962F5BD40EF651229A00D8B0ADCC4CFE81B1ED
 'use strict';
 import $log from 'hlog';
 
-class AuditObjectiveCommentsListService
-{
+class AuditObjectiveCommentsListService {
     constructor (dataService) {
         this.dataService = dataService;
     }
@@ -15,25 +14,25 @@ class AuditObjectiveCommentsListService
     getAOCListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'shortDesc',
-                caption: lang.DESCRIPTION
-            }, 
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "caption":   lang.DESCRIPTION
+            },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
-            }, 
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
+            },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'datetime',
-                caption: lang.DATE_REVISED
-            }, 
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'string',
+                "caption":   lang.DATE_REVISED
+            },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -44,6 +43,6 @@ class AuditObjectiveCommentsListService
     }
 }
 
-AuditObjectiveCommentsListService.factory.$inject = ['dataService'];
+AuditObjectiveCommentsListService.factory.$inject = [ 'dataService' ];
 
 export default AuditObjectiveCommentsListService;

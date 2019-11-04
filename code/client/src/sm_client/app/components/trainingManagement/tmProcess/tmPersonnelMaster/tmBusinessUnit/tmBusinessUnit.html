@@ -53,6 +53,8 @@
                     <div class="col-md-5 col-sm-10">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPERVISOR_PERSONNEL_ID }}">{{vm.vari[0].SUPERVISOR_PERSONNEL_ID}}</label>
                         <input type="text" maxlength="20" class="form-control" ng-model="vm.record.supervisor" ng-change="vm.domain.recordIsEdited()" ng-disabled="vm.isScreenReadOnly() || (vm.record.supervisor && !vm.domain.recordEdited)" capitalize="true" name="none" autocomplete="off">
+                        <span ng-hide="!vm.record.supervisor" ng-click="vm.showInfoDrilldownFrom(vm.record.supervisor, vm.vari[0].SUPERVISOR_INFORMATION, vm.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR)" style="pointer-events: auto; cursor:pointer; margin-top: 20px" ng-class="{'icon-position-1': vm.domain.accessType != 'E' || vm.isScreenReadOnly() || (vm.record.supervisor && !vm.domain.recordEdited), 'icon-position-2': (vm.domain.accessType == 'E' && vm.domain.recordEdited)  }" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+                        <span ng-hide="vm.domain.accessType != 'E' || vm.isScreenReadOnly() || (vm.record.supervisor && !vm.domain.recordEdited)" style="pointer-events: auto; cursor:pointer; margin-top: 20px" ng-click="!vm.isScreenReadOnly() && vm.personalMasterFindForm()" class="form-control-feedback icon-position-1"><i class="fa fa-ellipsis-v" /></span>
                     </div>
                 </div>
                 <div class="row">
@@ -147,7 +149,9 @@
     </div>
 </div>
 
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipjobcodefindform lang="vm.vari[0]" pagescope="vm"></tipjobcodefindform>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tiplocationfindform"></tiplocationfindform>
+<tipjobcodefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipjobcodefindform"></tipjobcodefindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipsupplierfindform"></tipsupplierfindform>
+<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonnelidfindform"></tippersonnelidfindform>
+<tipinfodrilldownform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
 

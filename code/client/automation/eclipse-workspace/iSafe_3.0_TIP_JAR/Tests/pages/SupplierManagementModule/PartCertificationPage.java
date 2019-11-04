@@ -12,7 +12,7 @@ import iSAFE.ApplicationKeywords;
 
 public class PartCertificationPage extends ApplicationKeywords{
 	
-	private static final String btn_AddButton="\"+\" icon #xpath=//button/span[@class='glyphicon glyphicon-plus']";
+	private static final String btn_AddButton="\"+\" icon #xpath=//div[@id='SMListParentId']//button/span[@class='glyphicon glyphicon-plus']";
 	private static final String btn_MinusButton="\"-\" icon #xpath=//button/span[@class='glyphicon glyphicon-minus']";
 	private static final String btn_RemoveButton="\"x\" icon #xpath=//button/span[@class='glyphicon glyphicon-remove']";
 	private static final String text_CertRevCode="Cert Rev Code #xpath=//label[text()='Cert Rev Code']/../following-sibling::div/input";
@@ -123,21 +123,25 @@ public class PartCertificationPage extends ApplicationKeywords{
 	}
 	
 	public void clickOnButton(String buttonName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='partNumberFindForm']//button[normalize-space()='" + buttonName + "']";
 //			clickOnSpecialElement(buttonXpath);
 			if (isElementDisplayed(buttonXpath)) {
-				clickOn(buttonXpath);
+				clickOnElement(buttonXpath, false, true);
 			} else {
 				testStepFailed("[" + buttonName + "] button is not available");
 			}
 		} catch (Exception e) {
 			testStepFailed("Click on button [" + buttonName + "]");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
 	
 	public void clickAdditionButtonAboveGrid() {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent(btn_AddButton)) {
 				clickOn(btn_AddButton);
@@ -149,6 +153,9 @@ public class PartCertificationPage extends ApplicationKeywords{
 		catch (Exception e) {
 			// TODO: handle exception
 			e.getStackTrace();
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	

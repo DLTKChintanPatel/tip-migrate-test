@@ -1,4 +1,4 @@
-// LINT_TAG 16C18AF6B0FA36905AE2AB4CE29DD649E34AC1F97914ED59E330563E1C728A1C
+// LINT_TAG 1AB99FE9B2B491F77C0F76A8049B9B3EA01198234091E6515B802AC16CC45A3C
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -53,7 +53,9 @@ class OperationCodeDefectController extends OperationCodeController {
     openDefectFindForm () {
         $log.info( 'OPEN_DEFECT_POPUP' );
         angular.element( '#defectCodeQuery' ).modal( 'show' );
-        openDefectCodeFindForm( this, 'SN' );
+        let findFormParams = {};
+        findFormParams.moduleType = "SN";
+        openDefectCodeFindForm( this, findFormParams );
     }
     clickDelete () {
         $log.info( "clickDelete" );
@@ -101,7 +103,9 @@ class OperationCodeDefectController extends OperationCodeController {
 
     loadDefectRelationList () {
         this.screenIsViewOnly = false;
-        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        if ( !this.domain.currentSelectedOperationRecord || this.domain.currentSelectedOperationRecord.rstatus == "I" || this.domain.currentSelectedOperationRecord.businessUnit != this.userData.businessUnit || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        || (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED")) {
             this.screenIsViewOnly = true;
             this.domain.deleteDisable = true;
             this.domain.saveDataDisable = true;

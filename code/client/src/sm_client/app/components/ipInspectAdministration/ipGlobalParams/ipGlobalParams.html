@@ -1,3 +1,14 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.ipglobalparams.ipglobalparamshistory">{{vm.vari[0].IP_GLOBAL_SETUP_PARAMS}}</a>
+        </li>
+    </ul>
+</div>
 
 <div class="white-bk">
         <div class="row margin-btn-rows">
@@ -90,7 +101,7 @@
     
     
     <!-- Warning Modal -->
-    <div class="modal2 fade" id="ipGlobalParamsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal2" id="ipGlobalParamsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">
@@ -104,7 +115,7 @@
     </div>
     
     <!-- Yes/No Modal -->
-    <div class="modal2 fade" id="ipGlobalParamsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal2" id="ipGlobalParamsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">

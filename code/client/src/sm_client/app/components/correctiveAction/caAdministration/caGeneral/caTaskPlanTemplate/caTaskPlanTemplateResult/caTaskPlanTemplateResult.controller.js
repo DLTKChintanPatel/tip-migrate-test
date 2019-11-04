@@ -1,4 +1,4 @@
-// LINT_TAG 42FB2A88D8E84EC5E701306D29358C15AC375D0F688D7F2C8CB79ED0F4070151
+// LINT_TAG DB4BFF125EC6167475503B3D8D0AFB229F5FDDC291F63B8E9CD4FF60023B5EA9
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -81,6 +81,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         $scope.$on('TEMPLATE_NAME_CHANGED', function (event, arg) {
             self.templateCaCodeGridData = self.domain.taskPlanTemplateNameData;
             self.curruntGridDataCopy = angular.copy(self.templateCaCodeGridData);
+            self.caCodeAttachSettings.attachmentGrp = 0;
+            self.caCodeNotes = "";
             if (self.templateCaCodeGridData && self.templateCaCodeGridData.length > 0) {
                 self.selectedCaCodeIndex = 0;
                 self.selectedCaCode = self.templateCaCodeGridData[self.selectedCaCodeIndex];
@@ -144,6 +146,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.templateCaCodeGridData = [];
         this.dataObject = {};
         this.caCodeNotes = "";
+        this.caCodeAttachSettings.attachmentGrp = 0;
         this.disabledLowerDataField = true;
         this.disabledUpperDataField = false;
         this.dataObject.whoModified = this.userData.loginId;
@@ -303,6 +306,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         this.newRec = this.selectedCaCodeIndex;
         let dataGrid = getGridInstance(this.caTaskPlanTemplateResultListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedCaCodeIndex);
+        this.caCodeNotes = "";
+        this.caCodeAttachSettings.attachmentGrp = 0;
     }
 
     deleteCaCodeData() {
@@ -395,7 +400,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             "dateModified":            this.getCurrentDate(),
             "attachGrpTaskPlan":       this.selectedCaCode.attachGrpTaskPlan ? this.selectedCaCode.attachGrpTaskPlan : 0,
             "memoText":                this.selectedCaCode.memoText ? this.selectedCaCode.memoText : null,
-            "textEdited":              this.selectedCaCode.textEdited ? true : false
+            "textEdited":              this.selectedCaCode.textEdited ? true : false,
+            "codeEdited":              this.selectedCaCode.codeEdited ? true : false,
         };
         data.push(param);
         if (!this.multiSelectCaCodeFindForm) {
@@ -513,8 +519,28 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click=" !vm.domain.screenIsViewOnly && vm.openGridCaCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenisViewOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridCaCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.correctCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenisViewOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridCaCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                     col.validationRules = [
@@ -528,8 +554,9 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         };
 
         gridConfig.onRowUpdating = (e) => {
-            if (e.oldData.correctCode !== e.newData.correctCode) {
+            if (e.newData.correctCode && e.oldData.correctCode !== e.newData.correctCode) {
                 e.newData.correctCode = e.newData.correctCode.toUpperCase();
+                e.newData.codeEdited = true;
             }
         };
 
@@ -541,6 +568,14 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.correctCode = args.value ? args.value.toUpperCase() : null;
+                    e.row.data.codeEdited = true;
+                    self.domain.caCodeDataEdited = true;
+                };
+            }
+
+            if (e.dataField == "taskSequence") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.taskSequence = args.value ? args.value : 0;
                     self.domain.caCodeDataEdited = true;
                 };
             }
@@ -583,7 +618,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         angular.element('#caCodeQuery').modal('hide');
         if (!this.multiSelectCaCodeFindForm) {
             this.LocationGridkey.correctCode = data.correctCode;
-            this.LocationGridkey.correctDesc = data.correctLongDesc;
+            this.LocationGridkey.correctLongDesc = data.correctLongDesc;
             this.LocationGridkey.taskSequence = 1;
             //            this.LocationGridkey.skillLevel = data.skillLevel;
             //            this.LocationGridkey.preventPriorTaskEditSeq = data.preventPriorTaskEditSeq;
@@ -591,6 +626,7 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
             this.LocationGridkey.whoModified = data.whoModified;
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.businessUnit = data.businessUnit;
+            this.LocationGridkey.codeEdited = true;
             this.selectedCaCode = this.LocationGridkey;
             this.domain.caCodeDataEdited = true;
             this.templateNameNewRecord = true;
@@ -600,13 +636,13 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
     caCodeFindFormGridMutipleClickOK(data) {
         angular.element('#caCodeQuery').modal('hide');
         if (this.multiSelectCaCodeFindForm) {
-            this.saveCaCodeTemplateData(data);
+            this.saveCaCodeTemplateData(data, true);
         }
     }
 
     //Find Form End
 
-    saveCaCodeTemplateData(data) {
+    saveCaCodeTemplateData(data, codeEdited) {
         this.newRec = this.selectedCaCodeIndex;
 
         let params = {
@@ -645,7 +681,8 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                 "assignTo":                data[i].assignTo,
                 "attachGrpTaskPlan":       data[i].attachGrpTaskPlan,
                 "memoText":                data[i].memoText,
-                "textEdited":              data[i].textEdited
+                "textEdited":              data[i].textEdited,
+                "codeEdited":              codeEdited ? codeEdited : data[i].codeEdited
             };
             params.taskPlanTemplateLowerData.push(taskPlanCaCodeTemplateLower);
             // if (this.oldRecord) {
@@ -721,6 +758,29 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         }
         this.selectedCaCode.attachGrpTaskPlan = grp;
         this.domain.caCodeDataEdited = true;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField || !vm.dataObject || vm.dataObject.businessUnit != vm.userData.businessUnit';
+        editorConfig.bindingOptions = {
+            "value":    'vm.caCodeNotes',
+            "readOnly": 'vm.domain.screenIsViewOnly == true || vm.disabledLowerDataField || !vm.dataObject || vm.dataObject.businessUnit != vm.userData.businessUnit',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

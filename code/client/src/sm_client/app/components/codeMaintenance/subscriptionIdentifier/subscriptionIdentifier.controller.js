@@ -103,7 +103,7 @@ class SubscriptionIdentifierController extends ComponentController {
         let params = {
             subscriptionIdentifierRecord: {
                 ...this.domain.currentSelectedRecord,
-                tipDefault: this.domain.currentSelectedRecord.tipDefault ? 'T' : 'F',
+                tipDefault: this.domain.currentSelectedRecord.tipDefault_ ? 'T' : 'F',
                 rstatus: 'A'
             },
             isNew: false
@@ -124,7 +124,7 @@ class SubscriptionIdentifierController extends ComponentController {
         let params = {
             subscriptionIdentifierRecord: {
                 ...this.domain.currentSelectedRecord,
-                tipDefault: this.domain.currentSelectedRecord.tipDefault ? 'T' : 'F',
+                tipDefault: this.domain.currentSelectedRecord.tipDefault_ ? 'T' : 'F',
                 rstatus: 'I'
             },
             isNew: false

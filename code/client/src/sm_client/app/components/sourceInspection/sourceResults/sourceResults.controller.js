@@ -1,4 +1,4 @@
-// LINT_TAG C192DA6AA7B12A3EFD8617CE2A115C1378C5550024978C225730C3301C83DD6
+// LINT_TAG 6DCAE122E3A595FC84A0A9EAE31F2D7AC0D990EF8960EE41B14863ADB068E995
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -715,7 +715,10 @@ class SourceResultsController extends SourceInspectionController {
             this.saveInspectionRowRequestDTO.qtyMrb = 0; //set SI qtys
             return this.saveInspection().then(result => {
                 this.saveInspectionRowRequestDTO.isCompleting = false;
+                this.domain.siInitData.riRecord = result.siRecord;
+                this.siInspection.addSiData(result.siRecord);
                 super.setHeaderInfo(result.siRecord, this.parentScope);
+                this.setScreenReadOnlyFlag();
                 this.NavBack();
             });
         }
@@ -1084,7 +1087,7 @@ class SourceResultsController extends SourceInspectionController {
         $log.info('this.saveInspectionRowRequestDTO', this.saveInspectionRowRequestDTO);
         //$log.info('this.rowDelta', this.rowDelta); //could be useful
 
-        this.changedRow = null;
+        // this.changedRow = null;
         this.isRowUpdated = false;
         this.setCanSave(false);
         this.setCanCancel(false);
@@ -1098,6 +1101,7 @@ class SourceResultsController extends SourceInspectionController {
                 angular.merge(rowData, saveChecks); //Reset criteria save state.
                 rowData.isSuppressedCriteriaClearing = false;
             }
+            this.calculateInspectionPassAndNcrQtysFromCriteria(); //recalculate pass/ncr on save. Serials are sometimes added after measurements.
 
             //Empty SI criteria array only if is saved successfully in database
             this.saveInspectionRowRequestDTO.riCrit = []; //DO we need the array?
@@ -1129,7 +1133,7 @@ class SourceResultsController extends SourceInspectionController {
     NavBack() {
         $log.info("NavBack. to:" + this.fromState);
 
-        this.siInspection.clearSIdata(); //Clear domain data when navigating back to caller.
+        //this.siInspection.clearSIdata(); //Clear domain data when navigating back to caller.
 
         // if (!this.fromState || this.fromState === 'app.ipinspection.ipinspectionlist') {
         //     this.$state.go('app.ipinspection.ipinspectionlist', { data: this.entryStateParameters });
@@ -1156,8 +1160,8 @@ class SourceResultsController extends SourceInspectionController {
     changeRow(rowData) {
         $log.info('changeRow');
         //$log.info(angular.toJson(rowData));
-        $('#instructionsMemo').scrollTop(0);
-        $('#resultsMemo').scrollTop(0);
+        // $('#instructionsMemo').scrollTop(0);
+        // $('#resultsMemo').scrollTop(0);
         // $("#gridContainer").dxDataGrid('instance').saveEditData();
         gridSaveEditData(this.sourceResultsGridContainer);
         this.currentRowIsReadOnly = false;
@@ -1261,7 +1265,7 @@ class SourceResultsController extends SourceInspectionController {
                                 htmlMemo = "";
                             }
 
-                            $("#instructionsMemo").html(htmlMemo);
+                            // $("#instructionsMemo").html(htmlMemo);
                         });
                 } else {
                     this.instructions = '';
@@ -1893,12 +1897,14 @@ class SourceResultsController extends SourceInspectionController {
             var selectedRowKeys = e.component.getSelectedRowKeys();
             if (selectedRowKeys == undefined || selectedRowKeys.length == 0) {
                 e.component.selectRowsByIndexes(0);
+                selectedRowKeys = gridGetSelectedRowKeys(this.sourceResultsGridContainer);
+                this.changeRow(selectedRowKeys[0]);
             }
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
-            if (e.currentDeselectedRowKeys.length > 0) {
-                this.changeRow(e.currentDeselectedRowKeys[0]);
+            if (e.currentSelectedRowKeys.length > 0) {
+                this.changeRow(e.currentSelectedRowKeys[0]);
             }
         };
         let superCustomizeColumns = gridConfig.customizeColumns;
@@ -2210,8 +2216,7 @@ class SourceResultsController extends SourceInspectionController {
         this.sourceinspectiondomain.addSiData(this.data);
         $log.info("Received SI Record data:", data);
         //               this.isSaveHide = (this.data.ipPwadmin.editClosedInsp.toUpperCase() == "F") ? true : false;
-        this.recordIsViewOnly = this.readOnly || this.recordIsLocked || (this.sourceinspectiondomain.isSiClosed() && (this.data.riPwadmin.editClosedInsp.toUpperCase() == "F"));
-
+        this.setScreenReadOnlyFlag();
         if (this.sourceinspectiondomain.isSiClosed() && (this.data.riPwadmin.editClosedInsp.toUpperCase() == "F")) {
             $log.info('You do not have the security authorization to edit closed inspections.');
             //                    this.warningMessage = 'You do not have the security authorization to edit closed inspections. Please contact your System Administrator.';
@@ -2326,6 +2331,10 @@ class SourceResultsController extends SourceInspectionController {
 
         this.setupRedborders(); //JPC 4/11/16 ID#31953 Setup red-border validations.
         // });
+    }
+
+    setScreenReadOnlyFlag() {
+        this.recordIsViewOnly = this.readOnly || this.recordIsLocked || (this.sourceinspectiondomain.isSiClosed() && (this.domain.riPwadmin.editClosedInsp.toUpperCase() == "F"));
     }
 
     //if there are existing open nonconformances associated to the inspection, prompt the user
@@ -2705,6 +2714,71 @@ class SourceResultsController extends SourceInspectionController {
         this.zoomElement = element;
         angular.element("#zoomMemo").modal("show");
         openZoomMemoForm(this);
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.instructions',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForResult() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.resultsRemarksChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.recordIsViewOnly || vm.currentRowIsReadOnly || vm.suppressCriteria';
+        editorConfig.bindingOptions = {
+            "value":    'vm.resultRemarks',
+            "readOnly": 'vm.recordIsViewOnly || vm.currentRowIsReadOnly || vm.suppressCriteria',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForInspRem() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.inspectorRemarksChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.recordIsViewOnly ';
+        editorConfig.bindingOptions = {
+            "value":    'vm.inspectorRemarks',
+            "readOnly": 'vm.recordIsViewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

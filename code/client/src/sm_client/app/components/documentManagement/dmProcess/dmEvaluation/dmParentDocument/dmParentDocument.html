@@ -22,6 +22,8 @@
                         ng-disabled="!vm.allowTaskPlanning()" ng-click="vm.showTaskPlanning()">{{vm.vari[0].TASK_PLANNING}}</button>
                     <button class="btn btn-sm btn-primary" type="button" name="button" ng-hide="!vm.isFromUIConfiguration || vm.userData.menuAccessMap.DMfrmDmType651.accessType != 'E'"
                     ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_DATA_SEGMENT}}</button>
+                    <button class="btn btn-sm btn-primary" type="button" name="button" 
+                        ng-disabled="!vm.allowPrintReportHeader()" ng-click="vm.clickDownload()">{{vm.vari[0].PRINT}}</button>
                 </div>
             </div>
         </div>
@@ -99,11 +101,11 @@
             </div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromUIConfiguration"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromUIConfiguration && vm.userData.isWebAdmin">
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromUIConfiguration && vm.userData.isWebAdmin">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
-        </div>
+        </div> -->
     </div>
 </div>
 
@@ -135,10 +137,9 @@
                 <div class="row" style="margin-left: 15px; margin-right: 15px;">
                     <div class="row">{{vm.vari[0].CHECK_IN_OUT_REASON}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <div id="agingComments" contenteditable="true" class="form-control input-md" style="overflow:auto;height:400px"
-                            ng-model="vm.agingCommentModel"></div>
+                        <div id="agingCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                    </div>
                 </div>
-            </div>
             </div>
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" ng-click="vm.agingCommentModel = ''">{{vm.vari[0].RESTORE}}</button>
@@ -173,81 +174,81 @@
 <!--Modal to View Document Family-->
 <div class="modal" id="dmViewDocumentFamily" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title">{{vm.vari[0].VIEW_DOC_FAMILY}}</h5>
             </div>
-        <div class="modal-content">
             <div class="modal-body" style="margin-left: 15px; margin-right: 15px;">
-            <div class="row">
-                <div class="{{vm.chartWidth}}">
-                    <div class="white-bk">
-                        <div class="row" style="margin-bottom: 5%">
-                                <div class="col-lg-4 col-md-4 col-sm-4">
-                                <label for="showTreeView">{{vm.vari[0].PARENT_DM_NUMBER}}</label>
-                                    <input type="input" id="parentDmNumber" ng-model="vm.parentDmNumber" style="width: 55px;"
-                                        readonly>
-                            </div>
-                                <div class="col-lg-4 col-md-4 col-sm-4">
-                                    <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView"
-                                        value="true" checked>
-                                <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
+                <div class="row">
+                    <div class="{{vm.chartWidth}}">
+                        <div class="white-bk">
+                            <div class="row" style="margin-bottom: 5%">
+                                    <div class="col-lg-4 col-md-4 col-sm-4">
+                                    <label for="showTreeView">{{vm.vari[0].PARENT_DM_NUMBER}}</label>
+                                        <input type="input" id="parentDmNumber" ng-model="vm.parentDmNumber" style="width: 55px;"
+                                            readonly>
                                 </div>
-                                <div class="col-lg-4 col-md-4 col-sm-4">
-                                    <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView"
-                                        value="false">
-                                <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
+                                    <div class="col-lg-4 col-md-4 col-sm-4">
+                                        <input type="radio" id="showTreeView" name="switchView" ng-model="vm.showChartView"
+                                            value="true" checked>
+                                    <label for="showTreeView">{{vm.vari[0].SHOW_TREE_VIEW}}</label>
+                                    </div>
+                                    <div class="col-lg-4 col-md-4 col-sm-4">
+                                        <input type="radio" id="showNodeView" name="switchView" ng-model="vm.showChartView"
+                                            value="false">
+                                    <label for="showNodeView">{{vm.vari[0].SHOW_NODE_VIEW}}</label>
+                                </div>
+                            </div>
+                            <hr/>
+                            <div id="showChart" ng-hide="vm.showChartView == 'false'">
+                                    <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions"
+                                        results="vm.dmTreeGridList"></tiptreelist>
+                            </div>
+                            <div id="showNode" ng-hide="vm.showChartView == 'true'">
+                                <div id="chart-container"></div>
                             </div>
                         </div>
-                        <hr/>
-                        <div id="showChart" ng-hide="vm.showChartView == 'false'">
-                                <tiptreelist treelistcontainer="vm.treeViewListGridContainer" treelistconfig="vm.treeListOptions"
-                                    results="vm.dmTreeGridList"></tiptreelist>
-                        </div>
-                        <div id="showNode" ng-hide="vm.showChartView == 'true'">
-                            <div id="chart-container"></div>
-                        </div>
-                    </div>
-                    <div class="modal-footer">
-                        <div class="row">
-                            <div class="pull-right">
-                                    <button type="button" class="btn btn-primary" style="margin-right: 15px;"
-                                        data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
-                                    <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
-                                </button>
+                        <div class="modal-footer">
+                            <div class="row">
+                                <div class="pull-right">
+                                        <button type="button" class="btn btn-primary" style="margin-right: 15px;"
+                                            data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}">
+                                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                                    </button>
+                                </div>
                             </div>
                         </div>
                     </div>
-                </div>
-                <div class="{{vm.pageWidth}}" ng-hide="vm.pageWidth == 'hide'">
-                    <ui-view></ui-view>
+                    <div class="{{vm.pageWidth}}" ng-hide="vm.pageWidth == 'hide'">
+                        <ui-view></ui-view>
+                    </div>
                 </div>
             </div>
         </div>
     </div>
 </div>
-</div>
-
-
 
 <!--Find Forms -->
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
-<tipdmcategoryfindform lang="vm.vari[0]" pagescope="vm"></tipdmcategoryfindform>
-<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipproductgroupfindform>
-<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipproductsubgroupfindform>
-<tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform>
-<tipkeywordfindform lang="vm.vari[0]" pagescope="vm"></tipkeywordfindform>
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-<tipauditfindform lang="vm.vari[0]" pagescope="vm"></tipauditfindform>
-<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
-<tipfracasidentifierfindform lang="vm.vari[0]" pagescope="vm"></tipfracasidentifierfindform>
-<tiplinkednccreationprompt lang="vm.vari[0]" pagescope="vm"></tiplinkednccreationprompt>
+<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
+<!-- <tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tippartnumberfindform"></tippartnumberfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipcustomerfindform"></tipcustomerfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipsupplierfindform"></tipsupplierfindform> -->
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipprojectfindform"></tipprojectfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipcontractfindform"></tipcontractfindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipprogramfindform"></tipprogramfindform>
+<!-- <tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tiplocationfindform"></tiplocationfindform> -->
+<tipdepartmentfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipdepartmentfindform"></tipdepartmentfindform>
+<tipdmcategoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipdmcategoryfindform"></tipdmcategoryfindform>
+<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;" ng-if="vm.domain.findFormLoaded.tipproductgroupfindform"></tipproductgroupfindform>
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;" ng-if="vm.domain.findFormLoaded.tipproductsubgroupfindform"></tipproductsubgroupfindform>
+<tipkeywordfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipkeywordfindform"></tipkeywordfindform>
+<tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipfactoryfindform"></tipfactoryfindform>
+<!-- <tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tiploginidfindform'></tiploginidfindform> -->
+<!-- <tipauditfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipauditfindform"></tipauditfindform> -->
+<!-- <tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipreceiverfindform"></tipreceiverfindform> -->
+<!-- <tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipponumberfindform"></tipponumberfindform> -->
+<tipfracasidentifierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tipfracasidentifierfindform"></tipfracasidentifierfindform>
+<tiplinkednccreationprompt lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tiplinkednccreationprompt"></tiplinkednccreationprompt>
 <!-- Data segment find form -->
+<!-- <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.domain.findFormLoaded.tipdatasegmentfindform"></tipdatasegmentfindform> -->
 <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

@@ -29,7 +29,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <textarea id="instructionsMemo" class="form-control textarea-smaller" rows="3" ng-model="vm.ncData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}" readonly></textarea>
+                    <div id="instructionsMemo" dx-html-editor="vm.getEditorConfig()"></div>
                 </div>
             </div>
             <div class="row">
@@ -42,41 +42,34 @@
 </div>
 <!-- ApprovalComments model -->
 <div class="modal" id="approvalCommentsModel" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
-    <div class="container" role="document" style="margin-top: 160px;">
-        <div style="margin-top:50px;" class="mainbox col-md-6 col-md-offset-3 col-sm-8 col-sm-offset-2">
-            <div class="panel panel-info" >
-                <div class="modal-header" style="background-color:#3f4f62;">
-                    <div class="modal-title text-center" style="color:white;">Approval Comments</div>
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+        <div class="modal-content" >
+            <div class="modal-header" style="background-color:#3f4f62;">
+                <div class="modal-title text-center" style="color:white;">Approval Comments</div>
+            </div>
+            <div class="modal-body" >
+                <div class="row">
+                    <div class="col-sm-12">
+                        <!-- <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.ncData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea> -->
+                        <div id="instructionsMemo2" dx-html-editor="vm.getEditorConfig2()"></div>
+                    </div>
                 </div>
-                <div style="padding-top:30px" class="panel-body" >
-                    <div style="display:none" class="alert alert-danger col-sm-12"></div>
-                <form  class="form-horizontal" role="form">
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <textarea class="form-control textarea-smaller" rows="3" ng-model="vm.ncData.descriptionText" ng-attr-title="{{vm.validations.resultRemarks.tooltip}}"></textarea>
-                        </div>
+                <div class="row">
+                    <div class="col-sm-12">
+                        <attachmentbar  settings="vm.updatecommentsAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
                     </div>
-                    <div class="row">
-                        <div class="col-sm-12">
-                            <attachmentbar  settings="vm.updatecommentsAttachSettings" save-parent="vm.saveCommentAttachments(attachmentGrp)"></attachmentbar>
-                        </div>
-                    </div>
-                    <div style="margin-top:10px" class="form-group">
-                        <!-- Button -->
-                        <div class="col-sm-12 controls">
-                            <a href="#" class="btn btn-primary" ng-click="vm.clearComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</a>
-                            <a href="#" class="btn btn-success" ng-click="vm.saveComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}">{{vm.vari[0].OK}}</a>
-                        </div>
-                    </div>
-                </form>
                 </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" ng-click="vm.clearComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL}}"><div class="fixed-length" style="width: 60px;">{{vm.vari[0].CANCEL}}</div></button>
+                <button type="button" class="btn btn-primary" ng-click="vm.saveComments()" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div></button>
             </div>
         </div>
     </div>
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNcAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessNcAppr" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

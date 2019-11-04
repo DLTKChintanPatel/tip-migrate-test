@@ -4,16 +4,15 @@ import $log from 'hlog';
 // import Enums from '../../../../common/enums';
 
 const AP = new WeakMap();
-class procedureToCommonRelationDomain{
-    constructor(){
+class procedureToCommonRelationDomain {
+    constructor() {
         AP.set( this, {} );
         this.programCodeList = {};
+        this.queryData = {};
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
-        
     }
 
     dumpToLog () {

@@ -1,0 +1,211 @@
+// LINT_TAG 1813CB7C794F3B38D8367FFFEB1962AF3C208CAB1281FA76EA5A401DC0939E76
+'use strict';
+
+import $log from 'hlog';
+import ComponentController from '../../components.controller';
+
+class AssetFamilyController extends ComponentController {
+    constructor(name, assetFamilyService, dataService, $state, assetFamilyDomain, $stateParams, $q, $scope, messageDialogBoxService) {
+        super(name, dataService, $state, $q, $scope);
+        this.domain = assetFamilyDomain;
+        this.Scope = $scope;
+        this.dataService = dataService;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.userData = this.dataService.getUser().getUserData();
+        this.assetFamilyService = assetFamilyService;
+        this.vari = this.dataService.returnLanguage();
+
+        console.log("AssetFamily:", this);
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
+        let self = this;
+        $scope.$on('UPDATE_LANG', function (event, arg) {
+            self.vari = self.dataService.returnLanguage();
+        });
+
+        $scope.$on('tip:logout', (event) => {
+            this.removeOrAddListeners(false);
+            var doLogout = this.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                this.logout(true);
+            } else {
+                this.springlogout();
+            }
+        });
+
+        if (!this.$state.previousState.name.includes("app.codemaintenance.assetfamily")) {
+            this.domain.clear();
+        }
+        this.readOnly = this.userData.menuAccessMap.GTfrmGtToolFamily475.accessType == 'E' ? false : true;
+    }
+
+    changeMovementFlags() {
+        if (this.domain.originalGridData.length <= 1) {
+            this.domain.canMoveFirst = true;
+            this.domain.canMoveLast = true;
+        } else if (this.domain.currentRecordIndex == 0) {
+            this.domain.canMoveFirst = true;
+            this.domain.canMoveLast = false;
+        } else if (this.domain.currentRecordIndex == this.domain.originalGridData.length - 1) {
+            this.domain.canMoveFirst = false;
+            this.domain.canMoveLast = true;
+        } else {
+            this.domain.canMoveFirst = false;
+            this.domain.canMoveLast = false;
+        }
+    }
+
+    prevRecord() {
+        if (this.checkNavigationValidity()) return;
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex > 0) {
+            this.domain.currentRecordIndex--;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+        this.changeMovementFlags();
+    }
+
+    nextRecord() {
+        if (this.checkNavigationValidity()) return;
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1 && this.domain.currentRecordIndex < this.domain.originalGridData.length - 1) {
+            this.domain.currentRecordIndex++;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+        console.log("MOVE FRONT!!!");
+        this.changeMovementFlags();
+    }
+
+    firstRecord() {
+        if (this.checkNavigationValidity()) return;
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = 0;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+        this.changeMovementFlags();
+    }
+
+    lastRecord() {
+        if (this.checkNavigationValidity()) return;
+        if (this.domain.originalGridData && this.domain.originalGridData.length > 1) {
+            this.domain.currentRecordIndex = this.domain.originalGridData.length - 1;
+            this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+        }
+        this.changeMovementFlags();
+    }
+
+    setRecord(record) {
+        this.domain.currentSelectedRecord = record;
+        if (record == null) {
+            this.domain.headerAssetFamily = null;
+            this.domain.headerAssetFamilyDesc = null;
+        } else {
+            this.domain.headerAssetFamily = record.toolFamily;
+            this.domain.headerAssetFamilyDesc = record.toolFamilyDesc;
+        }
+        this.Scope.$broadcast('ASSET_FAMILY_RECORD_CHANGED');
+    }
+
+    openDeleteConfirmModal() {
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteSelectedRecord();
+                }
+            });
+    }
+
+    reactivateSelectedRecord() {
+        let params = {
+            ...this.domain.currentSelectedRecord
+        };
+        this.assetFamilyService.deleteOrReactivateAssetFamilyRecord(params).then(data => {
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
+        });
+    }
+
+    deleteSelectedRecord() {
+        let params = {
+            ...this.domain.currentSelectedRecord
+        };
+        this.assetFamilyService.deleteOrReactivateAssetFamilyRecord(params).then(data => {
+            if (data.message) {
+                let warningMessage = data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.removeFromGrid();
+            }
+        });
+    }
+
+    removeFromGrid() {
+        this.domain.currentAssetFamilyGridResults.splice(this.domain.currentRecordIndex, 1);
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item, this.domain.currentSelectedRecord));
+        if (this.domain.originalGridData.length == 0) {
+            this.domain.currentRecordIndex = 0;
+            this.domain.currentSelectedRecord = null;
+        } else if (this.domain.currentRecordIndex == this.domain.originalGridData.length) {
+            this.domain.currentRecordIndex--;
+        }
+        this.changeMovementFlags();
+        this.setRecord(this.domain.originalGridData[this.domain.currentRecordIndex]);
+    }
+
+    createNewAssetFamily() {
+        this.domain.recordEdited = true;
+        this.domain.newRecord = true;
+        this.domain.saveDataDisable = false;
+        this.domain.headerAssetFamily = null;
+        this.domain.headerAssetFamilyDesc = null;
+        this.$state.go('app.codemaintenance.assetfamily.assetfamilyformview');
+        this.Scope.$broadcast('CREATE_ASSET_FAMILY_RECORD');
+    }
+
+    cancelChanges() {
+        this.clearDomainFlags();
+        if (this.domain.currentSelectedRecord) {
+            this.domain.headerAssetFamily = this.domain.currentSelectedRecord.toolFamily;
+            this.domain.headerAssetFamilyDesc = this.domain.currentSelectedRecord.toolFamilyDesc;
+        }
+        this.Scope.$broadcast('CANCEL_ASSET_FAMILY_CHANGES');
+    }
+
+    clearDomainFlags() {
+        this.domain.recordEdited = false;
+        this.domain.newRecord = false;
+        this.domain.saveDataDisable = true;
+    }
+
+    saveChanges() {
+        this.Scope.$broadcast('SAVE_ASSET_FAMILY_CHANGES');
+    }
+
+    recordIsEdited() {
+        this.domain.recordEdited = true;
+        this.domain.saveDataDisable = false;
+    }
+
+    checkNavigationValidity() {
+        if (this.domain.newRecord || this.domain.recordEdited) {
+            this.openSaveCancelWarningModal();
+            return true;
+        }
+        return false;
+    }
+
+    openSaveCancelWarningModal() {
+        let warningMessage = this.vari[0].SAVE_DATA_WARNING;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+    }
+}
+
+export default AssetFamilyController;

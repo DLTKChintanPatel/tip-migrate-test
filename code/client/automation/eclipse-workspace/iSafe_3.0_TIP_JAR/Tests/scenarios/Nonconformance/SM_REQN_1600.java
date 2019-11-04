@@ -1,5 +1,5 @@
 /***
- * The Application shall require a PO Number/Release Number/Line number be entered, if the fields are not locked
+ * [TQ-113][SM_REQN_1600] The Application shall require a PO Number/Release Number/Line number be entered, if the fields are not locked
  */
 package scenarios.Nonconformance;
 
@@ -36,25 +36,27 @@ public class SM_REQN_1600 extends ApplicationKeywords {
 		setup = new Setup(obj); 
 		ncSetup = new NC_Type_Setup(obj);
 		nonConformance =new Nonconformance(obj);
+		String ncType;
 		
-		// -----------Verify Required Field for PO Number ---------------
-		waitTime(20);						
+		// -----------Verify Required Field for PO Number ---------------						
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
-		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
+		clickOnAccessControlTab("NC Type Setup");
+		ncType = retrieve("NC_Type");
+		filterGridColumn("NC Type", ncType);
+		nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("UI Configuration");
-		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "lock");
-		ncSetup.SelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");
+		ncSetup.deSelectLabelUIConfigurationMIcons( "PO Number", "lock");
+		ncSetup.SelectLabelUIConfigurationMIcons("PO Number", "shield");
 		
 		nonConformance.clickOnSaveConfigButton("Save Configuration");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
-		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
+		clickOnAccessControlTab("Nonconformance");
+		nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
 		clickOnConfigurationButton("Save","ncPageContainer");
 		warningVerification("Please enter a valid PO Number before continuing");
 		ncSetup.warningkOk();
-		ncSetup.typeInputLabel("PO Number", "CriticalView", "ABC");
-		ncSetup.typeInputLabel("Lot","QuantityView", "1");
+		nonConformance.setValueInSpecificField("PO Number", "ABC");
+		nonConformance.setValueInSpecificField("Lot","1");
 		clickOnConfigurationButton("Save","ncPageContainer");
 		nonConformance.clickOnPopupSave();
 		
@@ -62,75 +64,43 @@ public class SM_REQN_1600 extends ApplicationKeywords {
 		ncSetup.warningkOk();
 		
 		//Reset the Configuration for PO number field
+		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
-		ncSetup.ClickYesorNo("Yes");
-		nonConformance.clickOnNonconformanceExistingRow("NC Type", "RI", "ncTypeListGridContainer");
+		clickOnAccessControlTab("NC Type Setup");
+		filterGridColumn("NC Type", ncType);
+		nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("UI Configuration");
-		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Number", "shield");
-		nonConformance.clickOnSaveConfigButton("Save Configuration");
-
+		ncSetup.deSelectLabelUIConfigurationMIcons("PO Number", "shield");
 		
 		// -----------Verify Required Field for PO Line Number ---------------
-		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Line Number", "lock");
-		ncSetup.SelectLabelUIConfigurationMIcons("CriticalView", "PO Line Number", "shield");
-		
+		ncSetup.deSelectLabelUIConfigurationMIcons("PO Line Number", "lock");
+		ncSetup.SelectLabelUIConfigurationMIcons("PO Line Number", "shield");
 		nonConformance.clickOnSaveConfigButton("Save Configuration");
+		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
-		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
+		clickOnAccessControlTab("Nonconformance");
+		nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
 		clickOnConfigurationButton("Save","ncPageContainer");
 		warningVerification("Please enter a PO Line Number quantity before continuing");
 		ncSetup.warningkOk();
-		ncSetup.typeInputLabel("PO Number", "CriticalView", "ABC");
-		ncSetup.typeInputLabel("Lot","QuantityView", "1");
+		nonConformance.setValueInSpecificField("Lot","1");
 		clickOnConfigurationButton("Save","ncPageContainer");
-		nonConformance.clickOnPopupSave();
 		
 		warningVerification("Please enter a PO Line Number quantity before continuing");
 		ncSetup.warningkOk();
 		
 		//Reset the Configuration for PO Line number field
+		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
-		ncSetup.ClickYesorNo("Yes");
-		nonConformance.clickOnNonconformanceExistingRow("NC Type", "RI", "ncTypeListGridContainer");
+		clickOnAccessControlTab("NC Type Setup");
+		filterGridColumn("NC Type", ncType);
+		nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("UI Configuration");
-		ncSetup.deSelectLabelUIConfigurationMIcons("CriticalView", "PO Line Number", "shield");
+		ncSetup.deSelectLabelUIConfigurationMIcons("PO Line Number", "shield");
 		nonConformance.clickOnSaveConfigButton("Save Configuration");
 
 		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure || obj.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

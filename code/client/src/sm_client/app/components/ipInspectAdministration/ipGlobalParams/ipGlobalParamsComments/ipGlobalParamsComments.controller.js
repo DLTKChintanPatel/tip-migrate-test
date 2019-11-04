@@ -84,12 +84,12 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
                             this.domain.selectedListRow.commentsText = this.ipSetupComments
                         }
                         else{
-                            $("#ipSetupComments").html("");
+                            this.ipSetupComments = "";
                         }
                     });
             }
             else{
-                $("#ipSetupComments").html("");
+                this.ipSetupComments = "";
             }
         }
         else{
@@ -103,7 +103,7 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
     }
 
     commentChanged(){
-        this.domain.selectedListRow.commentText = $("#ipSetupComments").html();
+        this.domain.selectedListRow.commentText = this.ipSetupComments;
         this.domain.selectedListRow.isCommentRevised = "T";
         this.dataChanged()
     }
@@ -111,6 +111,29 @@ class IpGlobalParamsCommentsController extends IpGlobalParamsController {
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
      }
+
+     getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.domain.setScreenAccess() ';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ipSetupComments',
+            "readOnly": '!vm.domain.setScreenAccess()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
   
 }
 

@@ -397,7 +397,8 @@
                     <div class="row">
                         <div class="col-md-12 col-sm-12" >
                             <label >{{vm.vari[0].NONCONFORMANCE_DESCRIPTION}}</label>
-                            <textarea id="description" class="form-control textarea" rows="3" ng-model="vm.newNcLines[0].description" ng-class="[{'required-field': vm.redBorder['description']}]" ng-change="vm.setChanged()"/>
+                            <div id="descriptionContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                            <!-- <textarea id="description" class="form-control textarea" rows="3" ng-model="vm.newNcLines[0].description" ng-class="[{'required-field': vm.redBorder['description']}]" ng-change="vm.setChanged()"/> -->
                         </div>
                     </div>
                 </div>
@@ -449,7 +450,7 @@
 </div>
 
 <!-- YesNo Warning Modal -->
-<div class="modal2 fade" id="copyMultiNcYesNoWarnMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="copyMultiNcYesNoWarnMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

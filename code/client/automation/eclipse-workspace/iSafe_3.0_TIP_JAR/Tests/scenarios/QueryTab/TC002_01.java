@@ -32,37 +32,13 @@ public class TC002_01 extends ApplicationKeywords {
 			clickOnButton("Ok");
 			accessControl.validateQueryDetails(fieldName, inputData);
 			clickOnTab("Query");
-			waitTime(4);
 			clickOnButton("Clear");
 		} catch (Exception e) {
 			testStepFailed("Enter and validate query details case failed. ERROR :" + e.getMessage());
 			e.printStackTrace();
 		}
-		if (login_logout.testFailure || accessControl.testFailure) {
+		if (accessControl.testFailure) {
 			this.testFailure = true;
 		}
-
-	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

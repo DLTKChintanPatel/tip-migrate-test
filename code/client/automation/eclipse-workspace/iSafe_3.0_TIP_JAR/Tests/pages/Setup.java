@@ -66,6 +66,7 @@ public class Setup extends ApplicationKeywords {
 	}
 
 	public void clickOnExistingColumn(String headerName, String fieldValues) {
+		testStepInfo("[Start]: "+getMethodName());
 		String actualResult = null;
 		try {
 			int coloumnheaderIndex = getTableColumnIndex(table, tableHeader, headerName);
@@ -94,7 +95,7 @@ public class Setup extends ApplicationKeywords {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
 		}
-
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyBussinessUnitGroupHeader(String inputModel, String headerName, String fieldValues) {
@@ -586,6 +587,7 @@ public class Setup extends ApplicationKeywords {
 	}
 
 	public void clickOnCheckbox(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/../..//input[@type='checkbox']";
 		try {
 			WebElement checkboxs = findWebElement(checkBox);
@@ -594,27 +596,28 @@ public class Setup extends ApplicationKeywords {
 			} else {
 				testStepPassed("Already Checkbox is selected");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(fieldName+" checkbox is not present"+e.getMessage());
 		}
-			}
-
-	public void deselectCheckbox(String fieldName) {
-		
-		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/../..//input[@type='checkbox']";
-		try {
-		WebElement checkboxs = findWebElement(checkBox);
-		if (checkboxs.isSelected()) {
-			clickOn(checkBox);
-		} else {
-			testStepPassed("Already Checkbox is not selected");
-		}
-		
-	} catch (Exception e) {
-		testStepFailed(fieldName+" checkbox is not present"+e.getMessage());
+		testStepInfo("[End]: "+getMethodName());
 	}
 
+	public void deselectCheckbox(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
+		String checkBox = "Checkbox#xpath=//label[contains(text(),'" + fieldName + "')]/../..//input[@type='checkbox']";
+		try {
+			WebElement checkboxs = findWebElement(checkBox);
+			if (checkboxs.isSelected()) {
+				clickOn(checkBox);
+			} else {
+				testStepPassed("Already Checkbox is not selected");
+			}
+
+		} catch (Exception e) {
+			testStepFailed(fieldName+" checkbox is not present"+e.getMessage());
+		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void verifyinputFieldMayDisplayed(String fieldName) {
@@ -862,12 +865,14 @@ public class Setup extends ApplicationKeywords {
 	}
 
 	public void verifyLabelExists(String label) {
+		testStepInfo("[Start]: "+getMethodName());
 		String fieldNames = "Field labels#xpath=//label[text()='" + label + "']";
 		if (isElementDisplayed(fieldNames)) {
 			testStepPassed(label + " Label is displayed");
 		} else {
 			testStepFailed(label + " Label is not displayed");
 		}
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void globalProductParametersButtonIsEnabled(String buttonName) {
@@ -2423,6 +2428,27 @@ public void validateInputFieldContainsNegativeValues(String type, String fieldNa
 		} catch (Exception e) {
 			testStepFailed("Validate header field functionality failed.ERROR :" + e.getClass());
 			e.printStackTrace();
+		}
+
+	}
+
+	public void clickOnBusinessUnitGridFirstRow() {
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			List<WebElement> tableRows = getTableRows(table, tableRow);
+			if (!tableRows.isEmpty()) {
+				String ColumnField = "Table Row#xpath=//div[@id='businessUnitSetupListGridContainer']//tr[contains(@class,'dx-data-row')][1]";
+				clickOn(ColumnField);
+				testStepPassed("Successfully clicked on business unit grid first row");
+			}else {
+				testStepFailed("No row is be present in grid containing table");
+			}
+		} catch (Exception e) {
+			testStepFailed("Unable to click on business unit grid first row");
+			e.printStackTrace();
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}

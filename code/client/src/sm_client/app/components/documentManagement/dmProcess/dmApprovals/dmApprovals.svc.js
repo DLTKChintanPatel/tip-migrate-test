@@ -1,4 +1,4 @@
-// LINT_TAG 2345ED8FD2D774DCF26F62BCA96EAABACCBF2A5C3CBD8B3A89C85377FE1E550E
+// LINT_TAG 914E853B607CA2786E7FF1D688067994826EB358D40283DE24B1309206AEA9F6
 'use strict';
 import $log from 'hlog';
 
@@ -7,7 +7,7 @@ class dmApprovalsService {
         this.dataService = dataService;
     }
 
-    validateApprovedGrp(param){
+    validateApprovedGrp(param) {
         return this.dataService.validateApprovedGrp(param).then(result => result.data);
     }
 
@@ -18,39 +18,44 @@ class dmApprovalsService {
     getApprovalsGridColumns(lang, $scope, $compile) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'docRev',
-                caption: lang.REVISION
+                "alignment": 'center',
+                "dataField": 'docRev',
+                "dataType":  'string',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'presp',
-                caption: lang.RESP_FOR_APPROVAL
+                "alignment": 'center',
+                "dataField": 'presp',
+                "dataType":  'string',
+                "caption":   lang.RESP_FOR_APPROVAL
             },
             {
-                alignment: 'center',
-                dataField: 'datetimeAppr',
-                caption: lang.TRANSACTION_COMPLETED
+                "alignment": 'center',
+                "dataField": 'datetimeAppr',
+                "dataType":  'datetime',
+                "caption":   lang.TRANSACTION_COMPLETED
             },
             {
-                alignment: 'center',
-                dataField: 'approvedBy',
-                caption: lang.TRANSACTED_BY,
+                "alignment": 'center',
+                "dataField": 'approvedBy',
+                "dataType":  'string',
+                "caption":   lang.TRANSACTED_BY,
             },
             {
-                alignment: 'center',
-                dataField: 'approvalStatus',
-                caption: lang.APPROVAL_STATUS,
+                "alignment": 'center',
+                "dataField": 'approvalStatus',
+                "dataType":  'string',
+                "caption":   lang.APPROVAL_STATUS,
             },
 
         ];
         return columns;
     }
 
-      static factory(dataService) {
+    static factory(dataService) {
         return new dmApprovalsService(dataService);
     }
 }
 
-dmApprovalsService.factory.$inject = ['dataService'];
+dmApprovalsService.factory.$inject = [ 'dataService' ];
 export default dmApprovalsService;

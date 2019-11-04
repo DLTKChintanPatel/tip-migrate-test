@@ -16,7 +16,7 @@
         <div class="col-md-10"></div>
         <div class="col-md-2">
             <div ng-if="vm.currentRecord.transactionType != 'WorkOrder'" class="col-md-1">
-                <button type="button" class="btn btn-primary" ng-click="vm.showLocateMaterialModal()">{{vm.vari[0].LOCATE_MATERIAL}}</button>
+                <button ng-disabled="!vm.currentRecord || !vm.currentRecord.workOrder || vm.currentRecord.workOrder == ''" type="button" class="btn btn-primary" ng-click="vm.showLocateMaterialModal()">{{vm.vari[0].LOCATE_MATERIAL}}</button>
             </div>
         </div>
     </div>
@@ -51,7 +51,7 @@
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                 <div class="input-group">
-                    <input type="text" id="tcm-itemnumber" ng-model="vm.currentRecord.inventoryItemNumber"
+                    <input ng-disabled="vm.currentRecord && vm.currentRecord.workOrder && vm.currentRecord.workOrder != ''" type="text" id="tcm-itemnumber" ng-model="vm.currentRecord.inventoryItemNumber"
                         class="form-control"
                         capitalize="true"
                         maxlength="160"
@@ -59,17 +59,17 @@
 						ng-blur="vm.loadPn()"
                         ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly" name="tcm-itemnumber" autocomplete="off">
                     <span class="input-group-btn">
-                        <button type="button" ng-click="vm.openInventoryItemNumberFindForm()"
+                        <button ng-disabled="vm.currentRecord && vm.currentRecord.workOrder && vm.currentRecord.workOrder != ''" type="button" ng-click="vm.openInventoryItemNumberFindForm()"
                             class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
-                        <button type="button" ng-click="vm.clearInventoryItemNumber()"
+                        <button ng-disabled="vm.currentRecord && vm.currentRecord.workOrder && vm.currentRecord.workOrder != ''" type="button" ng-click="vm.clearInventoryItemNumber()"
                             class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || vm.screenReadOnly">
                             <i class="fa fa-eraser">
                             </i>
                         </button>
-                        <button type="button" ng-click="vm.reloadForInventoryItemNumber()"
+                        <button ng-disabled="vm.currentRecord && vm.currentRecord.workOrder && vm.currentRecord.workOrder != ''" type="button" ng-click="vm.reloadForInventoryItemNumber()"
                             class="btn btn-default" style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'WorkOrder' || !vm.currentRecord.inventoryItemNumber">
                             <i class="fa fa-refresh">
                             </i>
@@ -109,28 +109,28 @@
                     ng-change="vm.valueChanged($event,'locationCode')"  name="none" autocomplete="off"/>
             </div>
         </div>
-        <div ng-if="vm.currentRecord.transactionType == 'WorkOrder'" class="col-md-4">
+        <div class="col-md-4">
             <div class="row no-gutters has-feedback">
                 <label class="ng-binding">{{vm.vari[0].WORK_ORDER}}</label>
                 <div class="input-group">
                     <input type="text" id="tcm-workorder" ng-model="vm.currentRecord.workOrder"
                         class="form-control"
                         capitalize="true"
-                        ng-keydown="vm.keydown($event, 'workOrder')"
-                        ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly" name="tcm-workorder" autocomplete="off">
+                        ng-keyup="vm.keydown($event, 'workOrder')"
+                        ng-disabled="vm.screenReadOnly" name="tcm-workorder" autocomplete="off">
                     <span class="input-group-btn">
                         <button type="button" ng-click="vm.openWorkOrderFindForm()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">
+                            style="line-height: inherit" ng-disabled="vm.screenReadOnly">
                             <i class="fa fa-ellipsis-v">
                             </i>
                         </button>
                         <button type="button" ng-click="vm.clearWorkOrder()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || vm.screenReadOnly">
+                            style="line-height: inherit" ng-disabled="vm.screenReadOnly">
                             <i class="fa fa-eraser">
                             </i>
                         </button>
-                        <button type="button" ng-click="vm.reloadForWorkOrder()" class="btn btn-default"
-                            style="line-height: inherit" ng-disabled="vm.currentRecord.transactionType == 'Inventory' || !vm.currentRecord.workOrder">
+                        <button ng-hide="vm.hideWorkOrderRefresh" type="button" ng-click="vm.reloadForWorkOrder()" class="btn btn-default"
+                            style="line-height: inherit" ng-disabled="!vm.currentRecord.workOrder">
                             <i class="fa fa-refresh">
                             </i>
                         </button>

@@ -14,7 +14,7 @@ class SnParamsCommentsController extends SnParamsController {
         this.snParamsCommentsService = snParamsCommentsService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         var self = this;
 
@@ -32,23 +32,20 @@ class SnParamsCommentsController extends SnParamsController {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadSnSetupCommentsData();
-         });
+        });
 
-        $scope.$on('RECORD_EDITABLE', function(event,arg){
-            $('#snComments').attr('contenteditable',self.domain.setScreenAccess());
+        $scope.$on('RECORD_EDITABLE', function(event, arg) {
             self.snParamsAttachmentSettings.isViewOnly = !self.domain.setScreenAccess();
         });
-        
+
         this.initAttachmentBars();
         this.loadSnSetupCommentsData();
-
     }
 
     initAttachmentBars () {
@@ -67,16 +64,15 @@ class SnParamsCommentsController extends SnParamsController {
         this.setupAttachBars( this.snParamsAttachmentSettings );
     }
 
-    loadSnSetupCommentsData(){
+    loadSnSetupCommentsData() {
         this.snParamsAttachmentSettings.attachmentGrp = 0;
-        if(this.domain.selectedListRow){
-            $('#snComments').attr('contenteditable',this.domain.setScreenAccess());
+        if (this.domain.selectedListRow) {
             this.snParamsAttachmentSettings.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             this.snParamsAttachmentSettings.isViewOnly = !this.domain.setScreenAccess();
             let memoTextReqDto = {
-                "moduleType": "SN",
-                "rStatus": "A",
-                "mtsn": this.domain.selectedListRow.commentsMtsn,
+                "moduleType":   "SN",
+                "rStatus":      "A",
+                "mtsn":         this.domain.selectedListRow.commentsMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -85,33 +81,28 @@ class SnParamsCommentsController extends SnParamsController {
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
-                            $("#snComments").html(this.snComments);
-                            this.domain.selectedListRow.commentsText = this.snComments
-                        }
-                        else{
-                            $("#snComments").html("");
+                            this.domain.selectedListRow.commentsText = this.snComments;
+                        } else {
+                            this.snComments = "";
                         }
                     });
+            } else {
+                this.snComments = "";
             }
-            else{
-                $("#snComments").html("");
-            }
-        }
-        else{
-            $("#snComments").html("");
-            $('#snComments').attr('contenteditable',false);
+        } else {
+            this.snComments = "";
         }
     }
 
-    snParamsAttachmentSaveEvent(attachmentGrp){
+    snParamsAttachmentSaveEvent(attachmentGrp) {
         this.domain.selectedListRow.attachmentGrp = attachmentGrp;
-        this.dataChanged()
+        this.dataChanged();
     }
 
-    commentChanged(){
-        this.domain.selectedListRow.commentsText = $("#snComments").html();
+    commentChanged() {
+        this.domain.selectedListRow.commentsText = this.snComments;
         this.domain.selectedListRow.isCommentRevised = "T";
-        this.dataChanged()
+        this.dataChanged();
     }
 
     cleanup ( eventType, event ) {
@@ -121,7 +112,7 @@ class SnParamsCommentsController extends SnParamsController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.selectedListRow){
+                if (this.domain.selectedListRow) {
                     if (this.domain.dataChanged ) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -141,8 +132,30 @@ class SnParamsCommentsController extends SnParamsController {
                 break;
         }
         return doLogout;
-     }
-  
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.setScreenAccess()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.snComments',
+            "readOnly": 'vm.domain.setScreenAccess()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default SnParamsCommentsController;

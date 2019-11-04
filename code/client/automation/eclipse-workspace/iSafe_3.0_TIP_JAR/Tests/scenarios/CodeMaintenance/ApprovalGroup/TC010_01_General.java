@@ -5,13 +5,14 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class TC010_01_General extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
+	Nonconformance nonConformance;
 
 	public TC010_01_General(BaseClass obj) 
 	{
@@ -24,52 +25,67 @@ public class TC010_01_General extends ApplicationKeywords{
 	public void approvalGroupGeneral()
 	{
 		obj.driver = driver;
-
+		nonConformance = new Nonconformance(obj);
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+		
+		String[] securityGroupList;
 		String approvalGroup = retrieve("ApprovalGroup");
 		String approvalGroupDescription = retrieve("Description");
 		String newApprovalGroup = retrieve("CreatingNewApprovalGroup");
 		String newApprovalGroupDescription = retrieve("CreatingNewApprovalGroupDescription");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
 		
-		
+		/* Start: Login Id Submenu*/
+        clickOnSideTab("Access Control");
+        clickOnAccessControlTab("Login Id");
+        nonConformance.setValueInSpecificField("Login Id", getConfigProperty("UserName"));
+        nonConformance.clickOnAccessControlButton("Ok","reporting");
+        isSpecificColumnPresent("accessControlLoginIdListGridContainer","Login Id");
+        clickOnTab("Security Group List");
+        isSpecificColumnPresent("loginIdSecurityGroupListGridContainer","Security Group");
+        securityGroupList = getAllGridColumnValue("loginIdSecurityGroupListGridContainer", "Security Group");
+        /* End: Login Id Submenu*/
+
 		//WR-V-35484-0300.01
 		testStepInfo("WR-V-35484-0300.01");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Approval Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+        clickOnSideTab("Access Control");
+        clickOnAccessControlTab("Menu Item Access");
+        selectDropDownValue("Module", "AC", false, true);
+        for (String securityGroup : securityGroupList) {
+			clickOnTab("Menu Item Access");
+			clickOnTab("Security Group List");
+            filterGridColumn("Security Group", securityGroup);
+            accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+            clickOnTab("Menu Item Access");
+            administration.clickonMenuItemAccessDropdownIcon("Access Type", "Approval Group", "tab_identification", "Form");
+            administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
+            clickOnTab("Menu Item Access", false);
+            clickOnAccessControlButton("Save", "tab_identification");
+            clickOnTab("Security Group List");
+        }
+        
+        reLogin();
 		clickOnSideTab("Access Control");
-		administration.verifyACTabMayNotPresent("Approval Group");
-		
+		administration.verifyACTabMayNotPresent("Approval Group");		
 		
 		//WR-V-35484-0300.02
 		testStepInfo("WR-V-35484-0300.02");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Approval Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+        selectDropDownValue("Module", "AC", false, true);
+        for (String securityGroup : securityGroupList) {
+			clickOnTab("Menu Item Access");
+			clickOnTab("Security Group List");
+            filterGridColumn("Security Group", securityGroup);
+            accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+            clickOnTab("Menu Item Access");
+    		administration.clickonMenuItemAccessDropdownIcon("Access Type","Approval Group","tab_identification","Form");
+    		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
+			clickOnTab("Menu Item Access", false);
+            clickOnAccessControlButton("Save","tab_identification");
+            clickOnTab("Security Group List");
+        }
+        
+		reLogin();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Approval Group");
 		clickOnAccessControlTab("Approval Group");
@@ -79,16 +95,21 @@ public class TC010_01_General extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0300.03");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-		accessControl.selectDropdownMenuItemAccessValue("AC");
-		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Approval Group","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		clickOnAccessControlButton("Save","tab_identification");
-		logout();
-		login();
+        selectDropDownValue("Module", "AC", false, true);
+        for (String securityGroup : securityGroupList) {
+			clickOnTab("Menu Item Access");
+			clickOnTab("Security Group List");
+            filterGridColumn("Security Group", securityGroup);
+            accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+            clickOnTab("Menu Item Access");
+            administration.clickonMenuItemAccessDropdownIcon("Access Type","Approval Group","tab_identification","Form");
+    		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+			clickOnTab("Menu Item Access", false);
+            clickOnAccessControlButton("Save","tab_identification");
+            clickOnTab("Security Group List");
+        }
+        
+		reLogin();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Approval Group");
 		clickOnAccessControlTab("Approval Group");
@@ -107,8 +128,8 @@ public class TC010_01_General extends ApplicationKeywords{
 		administration.verifyuserMayCreateRecord("tab_identification", newApprovalGroup, "Approval Group");
 		
 		//WR-V-35484-0300.15
-			testStepInfo("WR-V-35484-0300.15");
-			administration.verifyTabisDisplayed("tab_identification", "Approval Group");
+		testStepInfo("WR-V-35484-0300.15");
+		administration.verifyTabisDisplayed("tab_identification", "Approval Group");
 				
 		//WR-V-35484-0300.13
 		testStepInfo("WR-V-35484-0300.13");
@@ -174,10 +195,10 @@ public class TC010_01_General extends ApplicationKeywords{
 		//WR-V-35484-0300.11 MBU can be only checked. But no any LBU data may have 
 		testStepInfo("WR-V-35484-0300.11");
 		clickOnTab("Query");
-		administration.enterDatainInputBox("Approval Group","PRODUCT","reporting");
-		administration.enterDatainInputBox("Description","Production Department","reporting");
+		administration.enterDatainInputBox("Approval Group", newApprovalGroup,"reporting");
+		administration.enterDatainInputBox("Description", newApprovalGroupDescription,"reporting");
 		clickOnButton("Ok");
-		administration.verifyQueryDataisSameasinListTabinApproval("Business Unit", "MBU");
+		administration.verifyQueryDataisSameasinListTabinApproval("Business Unit", "PRD");
 
 
 		//WR-V-35484-0300.23
@@ -217,6 +238,12 @@ public class TC010_01_General extends ApplicationKeywords{
 
 		//WR-V-35484-0300.10
 		testStepInfo("WR-V-35484-0300.10");
+		clickOnTab("List");
+		clickOnConfigurationButton("New","pageContent");
+		administration.enterDatainInputBox("Approval Group", "TestForInActive","reporting");
+		administration.enterDatainInputBox("Description", "TestForInActiveDescription","reporting");
+		clickOnConfigurationButton("Save","pageContent");
+		clickOnConfigurationButton("Delete","pageContent");
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group","","reporting");
 		administration.enterDatainInputBox("Description","","reporting");
@@ -228,38 +255,5 @@ public class TC010_01_General extends ApplicationKeywords{
 			this.testFailure = true;
 		}
 
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

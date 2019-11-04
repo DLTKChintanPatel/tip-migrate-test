@@ -42,9 +42,9 @@ class LoginIdController extends ComponentController {
             }
         });
 
-        if (!this.$state.previousState.name.includes("app.accesscontrol.loginid")) {
-            this.domain.clear();
-        }
+        // if (!this.$state.previousState.name.includes("app.accesscontrol.loginid")) {
+        //     this.domain.clear();
+        // }
         if (this.userData.menuAccessMap.ACfrmLoginIdSetup318.accessType == "V" || this.domain.showingInactiveRecords) {
             this.domain.isScreenReadOnly = true;
         }

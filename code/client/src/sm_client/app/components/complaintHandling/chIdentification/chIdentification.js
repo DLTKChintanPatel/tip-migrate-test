@@ -1,4 +1,4 @@
-// LINT_TAG 9E0BEDB9D0BE7BF1DBB6CB5EBD9EF87EC19B5982EE85C66F73551123EE7EC941
+// LINT_TAG 811D023E4FB6D19DAA0BE9BF9202E5983CD10008C3F3B3255EA1A1545C176026
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -16,7 +16,7 @@ import AlternatePartFindForm from '../../common/alternatePartFindForm/alternateP
 import ContractFindForm from '../../common/contractFindForm/contractFindForm';
 import CustomerFindForm from '../../common/customerFindForm/customerFindForm';
 import FactoryFindForm from '../../common/factoryFindForm/factoryFindForm';
-import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+// import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import LocationFindForm from '../../common/locationFindForm/locationFindForm';
 import OperationFindForm from '../../common/operationFindForm/operationFindForm';
 import PartNumberFindForm from '../../common/partNumberFindForm/partNumberFindForm';
@@ -36,7 +36,8 @@ import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentF
 let chIdentification = angular.module('chIdentification', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'supplierfindform', 'partnumberfindform',
     'ponumberfindform', 'zoommemoform', 'customerfindform', 'receiverfindform', 'workorderfindform',
-    'infodrilldownform', 'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
+    // 'infodrilldownform',
+    'locationfindform', 'programfindform', 'operationfindform', 'alternatepartfindform',
     'factoryfindform', 'productgroupfindform', 'productsubgroupfindform', WorkCenterFindForm.name,
     'projectfindform', 'contractfindform', 'datasegmentfindform', 'twopaneform'
 ])

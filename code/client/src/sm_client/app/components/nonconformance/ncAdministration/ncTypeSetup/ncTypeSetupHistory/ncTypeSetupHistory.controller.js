@@ -128,7 +128,6 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
     }
 
     loadCommentData (ncTypeHist) {
-        $('#commentsText').attr('contenteditable',false);
         if(ncTypeHist && ncTypeHist.commentsMtsn > 0){
             let memoRequestDto = {
                 "moduleType":   "NC",
@@ -139,15 +138,28 @@ class ncTypeSetupHistoryController extends ncTypeSetupController {
             if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                 this.dataService.getMemo( memoRequestDto )
                     .then( data => {
-                        $("#commentsText").html(data.data.memoHtml);
+                        this.commentsForType = data.data.memoHtml;
                     } );
             } else {
-                $("#commentsText").html("");
+                this.commentsForType = "";
             }
         }
         else{
-            $("#commentsText").html("");
+            this.commentsForType = "";
         }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsForType',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 
 }

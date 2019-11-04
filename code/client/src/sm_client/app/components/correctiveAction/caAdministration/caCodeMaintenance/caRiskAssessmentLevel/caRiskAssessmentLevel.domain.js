@@ -14,8 +14,9 @@ class CARiskAssessmentLevelDomain {
         this.queryDataRow = {};
         this.saveCaCategoryDataGridData = [];
         this.activeQuery = true;
+        this.caRiskAssessmentLevelGridData = [];
     }
-    
+
 
     clearQueryData() {
         this.queryData = {};
@@ -27,7 +28,7 @@ class CARiskAssessmentLevelDomain {
 
     dumpToLog () {
         $log.info( 'riskAssessmentLevelDomain ', AP.get( this ) );
-    }   
+    }
 
     static factory () {
         return new CARiskAssessmentLevelDomain();

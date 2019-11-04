@@ -60,6 +60,7 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
         } );
         $scope.$on( 'DELETE_RECORD', function ( event, arg ) {
             // self.deleteCustomElement();
+            self.$state.go("app.cahumanfactorycategory.cahumanfactorycategorylist");
         } );
 
         if (this.redirectToState == 'new') {
@@ -108,8 +109,11 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
                     angular.element("#warningModal").modal("show");
                     reject([]);
                 } else {
+                    
                     done = data.data.success;
                     if (done) {
+                        let pkValue = data.data.pkValue;
+                        record.caHumanFactorCategoryPk = pkValue;
                         if (idx < 0) {
                             let newrec = angular.copy(record);
                             this.domain.caHumanFactoryCategoryGridData.push(newrec);
@@ -142,11 +146,12 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
 
     initNew () {
         $log.info("initNew");
+        this.isNew = true;
         this.segmentRecord = {};
+        this.setUserAccess();
         this.segmentRecord.businessUnit = this.userData.businessUnit;
         this.segmentRecord.rstatus = "A";
-        this.isNew = true;
-        this.setUserAccess();
+        this.dataModified();
     }
 
     saveFormData() {
@@ -154,6 +159,7 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
             this.saveRecord(this.segmentRecord).then( () => {
                 this.loadData();
                 this.setUserAccess();
+                this.isNew = false;
             }, () => {} );
         }
     }
@@ -161,6 +167,8 @@ class CAHumanFactoryCategoryFormViewController extends CAHumanFactoryCategoryCon
     dataModified() {
         this.dataChanged = true;
         this.domain.saveDataDisable = false;
+        this.domain.createNewDisable = true;
+        this.domain.deleteDisable = true;
     }
 
     cancelChanges () {

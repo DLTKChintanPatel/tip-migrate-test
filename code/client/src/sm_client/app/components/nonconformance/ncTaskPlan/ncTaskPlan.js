@@ -1,4 +1,4 @@
-// LINT_TAG 45E0F2CC1AC0292128496FF83A7926990A1D0B6D479B6996F61E465A2067F359
+// LINT_TAG D17254092B54CA38A5395694FA011B77EC2303F261A014E35CD9EEC70F3BD944
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -23,7 +23,8 @@ let ncTaskPlan = angular.module('ncTaskPlan', [
                     "currentLetter":    null,
                     "fromState":        null,
                     "lineNumber":       null,
-                    "recordIsViewOnly": null
+                    "recordIsViewOnly": null,
+                    "currentNumber":    null
                 },
                 "template": '<nctaskplan></nctaskplan>'
             });

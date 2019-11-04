@@ -9,7 +9,7 @@ import pages.SupplierManagementModule.SupplierManagement;
 import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQN_1774 extends ApplicationKeywords{
-	
+
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
@@ -18,12 +18,12 @@ public class SM_REQN_1774 extends ApplicationKeywords{
 	SupplierManagement supplierManagement;
 
 
-	public SM_REQN_1774(BaseClass obj) 
+	public SM_REQN_1774(BaseClass obj)
 	{
 		super(obj);
 		this.obj=obj;
 	}
-	
+
 	public void sm_REQN_1774()
 	{
 		obj.driver = driver;
@@ -34,58 +34,35 @@ public class SM_REQN_1774 extends ApplicationKeywords{
 		String loginId = retrieve("LoginId");
 		String rankValue = retrieve("rankValue");
 		String id="smQAContainer";
-		waitTime(10);
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+		String previousRankValue;
+
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
-		clickOnModalTab("Supplier Master");	
-		supplierManagement.clickOnDropdownBox("-3");
-		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		waitLoadingSpinExist();
-		supplierManagement.clickOnDropdownBox("-2");
-		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
+		clickOnModalTab("Supplier Master");
+//		supplierManagement.clickOnDropdownBox("-3");
+//		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
+//		waitLoadingSpinExist();
+//		supplierManagement.clickOnDropdownBox("-2");
+//		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
 		clickOnButton("Find");
+		clickOnButton("Find");
+		filterGridColumn("Supplier", "DEMO-SUPPLIER-1");
+		clickOnGridRow("smListGridContainer", "1");
 		clickOnTab("Qualitative Analysis");
-		supplierMaster.chgQualitativeRank(rankValue,"Rank",id);
-		supplierMaster.clickSaveButton();
-		
+//		supplierMaster.chgQualitativeRank(rankValue,"Rank",id);
+		previousRankValue = getGridColumnValue("smQAContainer","Rank");
+		setValueIntoGridColumnFirstRow("smQAContainer","Rank",rankValue);
+		clickOnTab("Qualitative Analysis");
+		clickOnConfigurationButton("Save","pageContent");
+		setValueIntoGridColumnFirstRow("smQAContainer","Rank",previousRankValue);
+		clickOnTab("Qualitative Analysis");
+		clickOnConfigurationButton("Save","pageContent");
 
-
-
-						if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
+		if(supplierMaster.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}
-	}
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

@@ -1,4 +1,4 @@
-// LINT_TAG D71062718C9C91F3E9984E7C6397D6929AF3899CBCBEED1E5D18F2F98C1625C9
+// LINT_TAG 91A5B68AAD7C9821C2B26F746E23DF850ABC9DF9A7DAB83B28CC617D5688A72F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -223,7 +223,7 @@ class SerialNumAssignmentsController extends ComponentController {
         this.domain.selectedListRow.contract = "";
         this.domain.selectedListRow.contractLine = null;
         this.domain.selectedListRow.assetId = "";
-        this.domain.selectedListRow.customerNumber = "";
+        this.domain.selectedListRow.customerNumber = this.userData.restrictCustomer ? this.userData.restrictCustomer : "";
         this.domain.selectedListRow.assetNumber = "";
         this.domain.selectedListRow.locateCode = "";
         this.domain.selectedListRow.custSnMtsn = 0;
@@ -304,8 +304,10 @@ class SerialNumAssignmentsController extends ComponentController {
             angular.element("#serialNumAssignmentsParentWarningModal").modal("show");
             return;
         }
+        let gSerialAssignRecCopy = angular.copy(this.domain.selectedListRow);
+        gSerialAssignRecCopy.opdatetime = this.domain.selectedListRow.opdatetime ? this.dateToFrmtDate(this.domain.selectedListRow.opdatetime) : null;
         let params = {
-            "gSerialAssignRec": this.domain.selectedListRow,
+            "gSerialAssignRec": gSerialAssignRecCopy,
             "newPn":            this.newPn,
             "newSn":            this.newSn,
             "newWo":            this.newWo,
@@ -330,6 +332,19 @@ class SerialNumAssignmentsController extends ComponentController {
                 this.setRecord( this.domain.selectedListRow);
             }
         });
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.modifyComment',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

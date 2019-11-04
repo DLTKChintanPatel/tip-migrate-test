@@ -42,20 +42,20 @@ class ChTypeDomain {
     updateChTypeGridData() {
         if (this.currentSelectedRecordOriginalData.typeRev > 1) {
             if (this.chTypeGridOriginalData && this.chTypeGridOriginalData.length > 0) {
-                let rowIndex = this.chTypeGridOriginalData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
+                let rowIndex = this.chTypeGridOriginalData.findIndex(item => item.chType == this.currentSelectedRecordOriginalData.chType);
                 if (rowIndex != -1) {
                     this.chTypeGridOriginalData[rowIndex] = this.currentSelectedRecordOriginalData;
                 }
             }
             if (this.chTypeGridData && this.chTypeGridData.length > 0) {
-                let rowIndex = this.chTypeGridData.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
+                let rowIndex = this.chTypeGridData.findIndex(item => item.chType == this.currentSelectedRecordOriginalData.chType);
                 if (rowIndex != -1) {
                     this.chTypeGridData[rowIndex] = this.currentSelectedRecordOriginalData;
                     this.createMapSource();
                 }
             }
             if (this.chTypeGridResults && this.chTypeGridResults.length > 0) {
-                let rowIndex = this.chTypeGridResults.findIndex(item => item.type == this.currentSelectedRecordOriginalData.type);
+                let rowIndex = this.chTypeGridResults.findIndex(item => item.chType == this.currentSelectedRecordOriginalData.chType);
                 if (rowIndex != -1) {
                     this.chTypeGridResults[rowIndex] = this.currentSelectedRecordOriginalData;
                 }

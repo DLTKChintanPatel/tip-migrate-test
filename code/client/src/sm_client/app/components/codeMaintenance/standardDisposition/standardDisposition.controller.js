@@ -1,4 +1,4 @@
-// LINT_TAG A8E189B99D5E028DAF1BCA1AA9EE974F265FDF27132F276A920415E9CEFEA192
+// LINT_TAG 842BF31A8E804D2097A8CCDFF628C4BB745A12F7EF5C0DA4E071EC92EDA49CC3
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -17,7 +17,7 @@ class StandardDispositionController extends CodeMaintenanceController {
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function ( ) {
             self.vari = self.dataService.returnLanguage();
@@ -35,32 +35,30 @@ class StandardDispositionController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
-    triggerSave(){
+    triggerSave() {
         this.segmentScope.$broadcast('SAVE_DATA');
     }
 
-    saveData(record, memoText, textUpdated){
-
+    saveData(record, memoText, textUpdated) {
         let params = {
-            isNew: this.domain.newRecord,
-            dispositionRecord: record,
-            memoText: this.removeHeadAndBodyTagsFromHTML(memoText),
-            textUpdated: textUpdated,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":             this.domain.newRecord,
+            "dispositionRecord": record,
+            "memoText":          this.removeHeadAndBodyTagsFromHTML(memoText),
+            "textUpdated":       textUpdated,
+            "businessUnit":      this.userData.businessUnit
+        };
 
         this.dataService.saveUpdateStandardDisposition( params )
             .then( data => {
                 $log.info( 'saveUpdateStandardDisposition: ', data );
                 if ( data.data.message ) {
                     if ( data.data.message == "DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION" ) {
-                        this.segmentScope.$emit("SET_WARNING_MESS",this.vari[0].DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION);
+                        this.segmentScope.$emit("SET_WARNING_MESS", this.vari[0].DUPLICATE_STANDARD_DISPOSITION_DESCRIPTION);
                         angular.element('#warningMess').modal('show');
-                    }else{
-                        this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    } else {
+                        this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     }
                 } else {
@@ -75,63 +73,60 @@ class StandardDispositionController extends CodeMaintenanceController {
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
             } );
-        
     }
 
-    cancelData(){
-        if(this.domain.newRecord){
-            if(this.domain.currentSelectedRecord){
+    cancelData() {
+        if (this.domain.newRecord) {
+            if (this.domain.currentSelectedRecord) {
                 this.domain.saveCancel();
                 this.segmentScope.$broadcast('CANCEL_DATA');
-            }else{
+            } else {
                 this.domain.saveCancel();
                 this.navToQueryTab();
             }
-        }else{
+        } else {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-        
     }
 
-    createNewSegment(){
+    createNewSegment() {
         this.domain.createRecord();
         this.navToFormViewTab();
         this.segmentScope.$broadcast('CREATE_DATA');
     }
 
-    triggerDelete(){
+    triggerDelete() {
         this.warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
         angular.element('#cmWarningDelete').modal('show');
     }
 
-    deleteSegment(){
-
+    deleteSegment() {
         let params = {
-            isNew: false,
-            dispositionRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":             false,
+            "dispositionRecord": this.domain.currentSelectedRecord,
+            "businessUnit":      this.userData.businessUnit
+        };
         params.dispositionRecord.RStatus = "I";
 
         this.dataService.saveUpdateStandardDisposition( params )
             .then( data => {
                 $log.info( 'saveUpdateStandardDisposition: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -140,33 +135,32 @@ class StandardDispositionController extends CodeMaintenanceController {
             } );
     }
 
-    reactivateSegment(){
-
+    reactivateSegment() {
         let params = {
-            isNew: false,
-            dispositionRecord: this.domain.currentSelectedRecord,
-            businessUnit: this.userData.businessUnit
-        }
+            "isNew":             false,
+            "dispositionRecord": this.domain.currentSelectedRecord,
+            "businessUnit":      this.userData.businessUnit
+        };
         params.dispositionRecord.RStatus = "A";
 
         this.dataService.saveUpdateStandardDisposition( params )
             .then( data => {
                 $log.info( 'saveUpdateStandardDisposition: ', data );
                 if ( data.data.message ) {
-                    this.segmentScope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.segmentScope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
-                    this.domain.originalGridData.splice(this.domain.currentRecordIndex,1);
-                    if(this.domain.originalGridData.length > 0){
-                        if(this.domain.currentRecordIndex == 0){
+                    this.domain.originalGridData.splice(this.domain.currentRecordIndex, 1);
+                    if (this.domain.originalGridData.length > 0) {
+                        if (this.domain.currentRecordIndex == 0) {
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
-                        }else{
+                        } else {
                             this.domain.currentRecordIndex--;
                             this.domain.currentSelectedRecord = this.domain.originalGridData[this.domain.currentRecordIndex];
                         }
                         this.domain.saveCancel();
                         this.segmentScope.$broadcast('DELETE_DATA');
-                    }else{
+                    } else {
                         this.domain.currentSelectedRecord = null;
                         this.domain.saveCancel();
                         this.navToQueryTab();
@@ -216,20 +210,20 @@ class StandardDispositionController extends CodeMaintenanceController {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
 
-    navToListTab(){
+    navToListTab() {
         this.$state.go('app.codemaintenance.standarddisposition.standarddispositionlist');
     }
 
-    navToQueryTab(){
+    navToQueryTab() {
         this.$state.go('app.codemaintenance.standarddisposition.standarddispositionquery');
     }
 
-    navToFormViewTab(){
+    navToFormViewTab() {
         this.$state.go('app.codemaintenance.standarddisposition.standarddispositionformview');
     }
 
     removeHeadAndBodyTagsFromHTML ( memoText ) {
-        if(memoText){
+        if (memoText) {
             let htmlText = memoText;
             $log.info( 'Original text :' + htmlText );
             let wrapped = $( "<div>" + htmlText + "</div>" );
@@ -238,13 +232,10 @@ class StandardDispositionController extends CodeMaintenanceController {
             memoText = wrapped.html();
             $log.info( 'Modified text with Head and Body removed :' + memoText );
             return memoText;
-        }
-        else{
+        } else {
             return memoText;
         }
     }
-
-
 }
 
 export default StandardDispositionController;

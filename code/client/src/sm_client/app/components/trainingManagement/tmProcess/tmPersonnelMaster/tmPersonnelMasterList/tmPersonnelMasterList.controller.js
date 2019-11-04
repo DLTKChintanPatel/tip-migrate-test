@@ -1,4 +1,4 @@
-// LINT_TAG 63D148EC74AB2C2949C31AC21180DB619DD0AD3B909B44BF3E9C8DA56F551016
+// LINT_TAG F2C468F9BDA8D46A5A156F248D2F170272BA634628F0D128AED80A94976F4A64
 'use strict';
 import $log from 'hlog';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
@@ -76,6 +76,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
         gridConfig.onContentReady = ( e ) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
             if (self.domain.originalGridData.length > 0) {
@@ -89,6 +90,7 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
                 }
             }
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
@@ -116,7 +118,11 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
         //let params = angular.copy(this.domain.queryData);
         params.rStatus =  this.domain.active == true ? "A" : "I";
         this.domain.lastQuery = params;
+        $log.info(`listPersonnelMaster start: ${new Date().getTime() - this.domain.startMs}`);
+        this.domain.lastQuery = params;
+        $log.info(`listPersonnelMaster start: ${new Date().getTime() - this.domain.startMs}`);
         this.tmPersonnelMasterListService.listPersonnelMaster( params ).then( data => {
+            $log.info(`listPersonnelMaster received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info( 'listPersonnelMaster: ', data );
             if ( data.message ) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
@@ -144,71 +150,85 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             {
                 "alignment": 'center',
                 "dataField": 'pisn',
+                "dataType":  'number',
                 "caption":   lang.PERSONNEL_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelId',
+                "dataType":  'string',
                 "caption":   lang.PERSONNEL_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
+                "dataType":  'string',
                 "caption":   lang.BUSINESS_UNIT
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstname',
+                "dataType":  'string',
                 "caption":   lang.FIRST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'firstInitial',
+                "dataType":  'string',
                 "caption":   lang.MIDDLE_INITIAL
             },
             {
                 "alignment": 'center',
                 "dataField": 'lastname',
+                "dataType":  'string',
                 "caption":   lang.LAST_NAME
             },
             {
                 "alignment": 'center',
                 "dataField": 'loginid',
+                "dataType":  'string',
                 "caption":   lang.LOGIN_ID
             },
             {
                 "alignment": 'center',
                 "dataField": 'phone',
+                "dataType":  'string',
                 "caption":   lang.PHONE_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'phoneExtension',
+                "dataType":  'string',
                 "caption":   lang.PHONE_EXTENSION
             },
             {
                 "alignment": 'center',
                 "dataField": 'email',
+                "dataType":  'string',
                 "caption":   lang.EMAIL
             },
             {
                 "alignment": 'center',
                 "dataField": 'deptNum',
+                "dataType":  'string',
                 "caption":   lang.DEPARTMENT_NUMBER
             },
             {
                 "alignment": 'center',
                 "dataField": 'inspStampId',
+                "dataType":  'string',
                 "caption":   lang.INSPECTION_STAMP
             },
             {
                 "alignment": 'center',
                 "dataField": 'supervisor',
+                "dataType":  'string',
                 "caption":   lang.SUPERVISOR
             },
             {
                 "alignment": 'center',
                 "dataField": 'supervisor',
+                "dataType":  'string',
                 "caption":   lang.SUPERVISOR_NAME
             },
             {
@@ -232,21 +252,25 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             {
                 "alignment": 'center',
                 "dataField": 'jobCode',
+                "dataType":  'string',
                 "caption":   lang.JOB_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'locationCode',
+                "dataType":  'string',
                 "caption":   lang.LOCATION_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelClass',
+                "dataType":  'string',
                 "caption":   lang.PERSONNEL_CLASS
             },
             {
                 "alignment": 'center',
                 "dataField": 'personnelType',
+                "dataType":  'string',
                 "caption":   lang.PERSONNEL_TYPE
             },
             {
@@ -272,11 +296,13 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             {
                 "alignment": 'center',
                 "dataField": 'workCenter',
+                "dataType":  'string',
                 "caption":   lang.WORK_CENTER
             },
             {
                 "alignment": 'center',
                 "dataField": 'workShift',
+                "dataType":  'string',
                 "caption":   lang.WORK_SHIFT
             },
             {
@@ -292,16 +318,182 @@ class TmPersonnelMasterListController extends TmPersonnelMasterController {
             {
                 "alignment": 'center',
                 "dataField": 'instructorType',
+                "dataType":  'string',
                 "caption":   lang.INSTRUCTOR_TYPE
             },
             {
                 "alignment": 'center',
                 "dataField": 'supplier',
+                "dataType":  'string',
                 "caption":   lang.Supplier
             },
         ];
         return columns;
     }
+
+    // getListGridColumns(lang) {
+    //     let columns = [
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'pisn',
+    //             "caption":   lang.PERSONNEL_NUMBER
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'personnelId',
+    //             "caption":   lang.PERSONNEL_ID
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'businessUnit',
+    //             "caption":   lang.BUSINESS_UNIT
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'firstname',
+    //             "caption":   lang.FIRST_NAME
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'firstInitial',
+    //             "caption":   lang.MIDDLE_INITIAL
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'lastname',
+    //             "caption":   lang.LAST_NAME
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'loginid',
+    //             "caption":   lang.LOGIN_ID
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'phone',
+    //             "caption":   lang.PHONE_NUMBER
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'phoneExtension',
+    //             "caption":   lang.PHONE_EXTENSION
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'email',
+    //             "caption":   lang.EMAIL
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'deptNum',
+    //             "caption":   lang.DEPARTMENT_NUMBER
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'inspStampId',
+    //             "caption":   lang.INSPECTION_STAMP
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'supervisor',
+    //             "caption":   lang.SUPERVISOR
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'supervisor',
+    //             "caption":   lang.SUPERVISOR_NAME
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'dateHired',
+    //             "dataType":  'date',
+    //             "caption":   lang.DATE_HIRED
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'dateAssigned',
+    //             "dataType":  'date',
+    //             "caption":   lang.DATE_ASSIGNED
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'nextAssessmentDate',
+    //             "dataType":  'date',
+    //             "caption":   lang.DATE_NEXT_ASSESSMENT
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'jobCode',
+    //             "caption":   lang.JOB_CODE
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'locationCode',
+    //             "caption":   lang.LOCATION_CODE
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'personnelClass',
+    //             "caption":   lang.PERSONNEL_CLASS
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'personnelType',
+    //             "caption":   lang.PERSONNEL_TYPE
+    //         },
+    //         {
+    //             "alignment":          'center',
+    //             "dataField":          'devPlanCreated',
+    //             "dataType":           'boolean',
+    //             "calculateCellValue": function (data) {
+    //                 let cellvalue = (data.devPlanCreated == 'T' || data.devPlanCreated == true) ? true : false;
+    //                 return cellvalue;
+    //             },
+    //             "caption": lang.DEVELOPMENT_PLAN_CREATED
+    //         },
+    //         {
+    //             "alignment":          'center',
+    //             "dataField":          'validDl',
+    //             "dataType":           'boolean',
+    //             "calculateCellValue": function (data) {
+    //                 let cellvalue = (data.validDl == 'T' || data.validDl == true) ? true : false;
+    //                 return cellvalue;
+    //             },
+    //             "caption": lang.VALID_DRIVER_LICENSE
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'workCenter',
+    //             "caption":   lang.WORK_CENTER
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'workShift',
+    //             "caption":   lang.WORK_SHIFT
+    //         },
+    //         {
+    //             "alignment":          'center',
+    //             "dataField":          'instructor',
+    //             "dataType":           'boolean',
+    //             "calculateCellValue": function (data) {
+    //                 let cellvalue = (data.instructor == 'T' || data.instructor == true) ? true : false;
+    //                 return cellvalue;
+    //             },
+    //             "caption": lang.INSTRUCTOR
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'instructorType',
+    //             "caption":   lang.INSTRUCTOR_TYPE
+    //         },
+    //         {
+    //             "alignment": 'center',
+    //             "dataField": 'supplier',
+    //             "caption":   lang.Supplier
+    //         },
+    //     ];
+    //     return columns;
+    // }
 }
 
 export default TmPersonnelMasterListController;

@@ -23,6 +23,30 @@ class ZoomMemoFormController extends ComponentController {
         this.header = header;
         $log.info( this.zoomElement.dataSource[this.zoomElement.bindValue] );
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 500;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.zoomElement.ngChangeEvent(self.zoomElement.dataSource);
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.zoomElement.dataSource[vm.zoomElement.bindValue]',
+            "readOnly": 'vm.zoomElement.isReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export function openZoomMemoForm ( pageScope, header ) {

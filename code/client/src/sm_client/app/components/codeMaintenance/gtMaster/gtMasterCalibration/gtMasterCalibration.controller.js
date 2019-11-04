@@ -1,10 +1,11 @@
-// LINT_TAG 4444A068285145CF796E6EB7E7B8AFDE361E3F6BF42EFB467BE47DA6E9326AA8
+// LINT_TAG 7FFB8AF2975E19148540C521872908F5F0F73F2F47CA43A61B1BF41B9F59F3C
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
 import { openProcedureCodeFindForm } from '../../../common/procedureCodeFindForm/procedureCodeFindForm.controller';
 import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 import { openSupplierFindForm } from './../../../common/supplierFindForm/supplierFindForm.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class GTMasterCalibrationController extends GTMasterController {
     constructor(gtMasterCalibrationService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile, gttypedomain) {
@@ -35,9 +36,18 @@ class GTMasterCalibrationController extends GTMasterController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.$state.go(self.stateName, {}, { "reload": self.stateName });
         } );
+        $scope.$on( 'CANCEL_DATA_CHILD', function ( ) {
+            self.$state.go(self.stateName, {}, { "reload": self.stateName });
+        } );
+
+        $scope.$on( 'SAVE_DATA_GT_TYPE', function ( ) {
+            self.saveConfiguration();
+        } );
+
         $scope.$on( 'SAVE_DATA', function ( ) {
             self.saveData(self.domain.gtMaster);
         } );
+
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
             self.updateViews();
@@ -96,13 +106,19 @@ class GTMasterCalibrationController extends GTMasterController {
         this.sortableOptionsGTDrawer = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.updateGtType(self);
+            },
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#GTMasterIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateGtType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -246,13 +262,13 @@ class GTMasterCalibrationController extends GTMasterController {
         // Promise.all([loadCustomElementPromise]).then(() => {
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   this.name,
+            "screenName":   "gtMasterCalibration",
             //"typeCode": this.gtType.gtType,
             "typeCode":     this.domain.gtMaster.gtype,
             "typeRev":      1,   //GT Master record is not tied to GT type hence use static value for saving UI layout
             "businessUnit": this.userData.businessUnit
         };
-        super.loadUILayout(params).then(result => {
+        super.loadUILayout(params, true).then(result => {
             if (result && angular.isString(result.layoutObject)) {
                 let uiLayoutObj = angular.fromJson(result.layoutObject);
                 if (uiLayoutObj) {
@@ -584,7 +600,9 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   true,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "isDrilldown":             true,
+                "drilldownClickEventName": "supplierDrillDownOpen"
             },
             {
                 "id":                      "siteCode",
@@ -723,7 +741,7 @@ class GTMasterCalibrationController extends GTMasterController {
         // this.saveGtType().then(success => {
         //     if (success) {
         //this.updateRecordsToElementsRelation();
-        let gtType = this.gtType.gtype;
+        let gtType = this.gttypedomain.gtType.gtype;
         let criticalView = this.getViewWithoutDataSources(this.criticalView);
         let GTDrawerView = this.getViewWithoutDataSources(this.GTDrawerView);
 
@@ -732,7 +750,7 @@ class GTMasterCalibrationController extends GTMasterController {
 
         let params = {
             "loginId":      this.userData.loginId,
-            "screenName":   this.name,
+            "screenName":   "gtMasterCalibration",
             "typeCode":     gtType,
             "typeRev":      1,
             "businessUnit": this.userData.businessUnit,
@@ -875,6 +893,24 @@ class GTMasterCalibrationController extends GTMasterController {
                 this.domain.gtMaster.siteCode = "";
             }
         });
+    }
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.domain.gtMaster.vnumber, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.gtMaster.siteCode);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            //this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

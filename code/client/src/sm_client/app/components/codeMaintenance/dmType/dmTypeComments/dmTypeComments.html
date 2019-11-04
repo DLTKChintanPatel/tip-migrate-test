@@ -3,7 +3,7 @@
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                    <div id="commentsText" contenteditable="false" ng-model="vm.commentsForType" ng-change="vm.commentChanged()" class="form-control input-md input-sm" style="overflow:auto;height:500px"></div>
+                    <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
                     <div class="row">
                         <div class="col-sm-12">
                             <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
@@ -15,7 +15,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="commentWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="commentWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >

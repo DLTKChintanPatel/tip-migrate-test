@@ -1,4 +1,4 @@
-// LINT_TAG D462598A43A773DB65182390DD819D0CEDE63BC1D9D3B2F8C4C4F956D95C4076
+// LINT_TAG 208979C4AAEA5FF8FCD40DA11809AFDAB05B9473E41C69F1AAE6612E7D14B53B
 'use strict';
 import $log from 'hlog';
 
@@ -69,6 +69,10 @@ class ShopFloorExecutionService {
 
     getMinStepSn(request) {
         return this.dataService.getMinStepSn(request).then(result => result.data);
+    }
+
+    getWorkOrderOperationStep(request) {
+        return this.dataService.getWorkOrderOperationStep(request).then(result => result.data);
     }
 
     startWorkOrderOperation(request) {
@@ -268,6 +272,15 @@ class ShopFloorExecutionService {
 
     getLowerLevelGridColumns(lang, userCanEdit, isSerialized) {
         $log.info("getLowerLevelGridColumns: ", userCanEdit);
+        let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
+        let serialNumberLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
+        let lotCodeLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
         let columns = [
             {
                 "alignment":    'center',
@@ -327,10 +340,7 @@ class ShopFloorExecutionService {
                 "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                },
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.llSerialNumber;
                     if (options.data.traceBySerialNumber === 'T') {
@@ -343,6 +353,7 @@ class ShopFloorExecutionService {
                 "dataField":    'lotCode',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOT_CODE,
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined,
                 "cellTemplate": function (container, options) {
                     container[0].innerText = options.data.lotCode;
                     if (options.data.traceByLotCode === 'T') {
@@ -847,19 +858,29 @@ class ShopFloorExecutionService {
             },
             {
                 "alignment": "center",
-                "dataField": 'workOrder',
+                "dataField": 'project',
                 "caption":   lang.PROJECT
             },
             {
                 "alignment": "center",
-                "dataField": 'workOrder',
+                "dataField": 'task',
                 "caption":   lang.TASK
+            },
+            {
+                "alignment": "center",
+                "dataField": 'lotNumber',
+                "caption":   lang.LOT_CODE
             },
             {
                 "alignment": "center",
                 "dataField": 'expirationDate',
                 "dataType":  'date',
                 "caption":   lang.EXPIRATION
+            },
+            {
+                "alignment": "center",
+                "dataField": 'serialnum',
+                "caption":   lang.SERIAL_NUMBER
             },
             {
                 "alignment": "center",

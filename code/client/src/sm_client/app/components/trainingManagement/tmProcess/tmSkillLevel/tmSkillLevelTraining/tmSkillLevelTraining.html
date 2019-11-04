@@ -320,7 +320,7 @@
         <div class="col-md-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                <div id="trainingText" contenteditable="false" ng-model="vm.trainingText" ng-change="vm.tariningChanged()" class="form-control input-md input-sm" style="overflow:auto;height:200px"></div>
+                <div id="trainingTextContainer" dx-html-editor="vm.getEditorConfigForTraining()"></div>
                 <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.trainingAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </fieldset>
         </div>
@@ -342,7 +342,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="tmSkillLevelTrainingYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="tmSkillLevelTrainingYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -359,7 +359,7 @@
 
 
 <!-- Skill Level Find Form -->
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
-<tipskillclassificationfindform lang="vm.vari[0]" pagescope="vm"></tipskillclassificationfindform>
-<tiptrainingtypefindform lang="vm.vari[0]" pagescope="vm"></tiptrainingtypefindform>
-<tipcoursetemplatefindform lang="vm.vari[0]" pagescope="vm"></tipcoursetemplatefindform>
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipskilllevelfindform"></tipskilllevelfindform>
+<tipskillclassificationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipskillclassificationfindform"></tipskillclassificationfindform>
+<tiptrainingtypefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tiptrainingtypefindform"></tiptrainingtypefindform>
+<tipcoursetemplatefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipcourestemplatefindform"></tipcourestemplatefindform>

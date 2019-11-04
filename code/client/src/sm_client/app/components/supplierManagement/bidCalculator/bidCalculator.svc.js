@@ -118,13 +118,6 @@ class BidCalculatorService {
                 "allowEditing": false,
                 "cssClass":     'readonly',
             },
-            {
-                "alignment":    'center',
-                "dataField":    'partNumber',
-                "caption":      lang.PART_NUMBER,
-                "allowEditing": false,
-                "cssClass":     'readonly',
-            }
         ];
         return columns;
     }

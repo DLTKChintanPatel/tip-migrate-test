@@ -1,4 +1,4 @@
-// LINT_TAG 7C2B29FFC0B4EDC4FBC317D1CC247FB763CCB5F78E287D2CD0E36E34D9CFE07E
+// LINT_TAG F19E9F688078DFE6D2F40D063214FC45E336E6DEF63229138328B3A41C675A28
 'use strict';
 import $log from 'hlog';
 import ShopFloorExecutionController from '../shopFloorExecution.controller';
@@ -274,6 +274,18 @@ class SfeListController extends ShopFloorExecutionController {
         gridConfig.filterPanel = {
             "visible": 'true'
         };
+        gridConfig.summary = {
+            "groupItems": [ {
+                "column":        "orderQty",
+                "summaryType":   "sum",
+                "displayFormat": "Number of Orders : {0}",
+            }, {
+                "column":            "orderQty",
+                "summaryType":       "sum",
+                "displayFormat":     "Total Order Quantity: {0}",
+                "showInGroupFooter": true
+            } ]
+        };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
@@ -371,7 +383,7 @@ class SfeListController extends ShopFloorExecutionController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 console.log('double');
-                if (e.key && e.rowType != 'group') {
+                if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
                     let rowData = e.key;
                     let promise1 = self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);
                     promise1.then(result => {
@@ -384,7 +396,7 @@ class SfeListController extends ShopFloorExecutionController {
             } else {
                 this.clickTimer = setTimeout(function () {
                     console.log('single');
-                    if (e.key && e.rowType != 'group') {
+                    if (e.key && e.rowType != 'group' && e.rowType != 'groupFooter') {
                         let rowData = e.key;
                         // self.scope.$emit( "SELECT_OPERATION_ROW", rowData );
                         self.setSelectedWorkOrderData(rowData, self.parentScope, true, e.dataIndex);

@@ -1,4 +1,4 @@
-// LINT_TAG 139A0B491597311E71164D7E2DD3C9C0DA122AD9423836394E4AE62BAE8F0461
+// LINT_TAG 74BF241E3E54AA773D795AC0F7D10379C5F8BE82E553CE58100F05634F0A9E4F
 export var protocol = 'ws';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
@@ -17,6 +17,9 @@ export class NotificationService {
             this.connect();
         };
         this.ws = Stomp.over(s);
+        // Add the following if you need automatic reconnect (delay is in milli seconds)
+        this.ws.reconnect_delay = 5000;
+
         this.connected = false;
         this.TopicSubscibers = [];
 

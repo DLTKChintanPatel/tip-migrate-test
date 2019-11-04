@@ -3,101 +3,49 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Administration;
-import pages.Login_Logout;
-import pages.SupplierManagementModule.*;;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import pages.SupplierManagementModule.*;
 
 public class SM_REQN_1562  extends ApplicationKeywords {
-	
-	
-	
+
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
-	Administration administration;
 	SupplierManagement	supplierManagement;
+	Nonconformance nonconformance;
+	SupplierMaster supplierMaster;
 
-	public SM_REQN_1562(BaseClass obj) 
+	public SM_REQN_1562(BaseClass obj)
 	{
 		super(obj);
 		this.obj=obj;
-
 	}
-	
 
 	public void sM_REQN_1562() {
-		try {
-			
+		obj.driver = driver;
+		accessControl = new AccessControl(obj);
+		supplierManagement = new SupplierManagement(obj);
+		nonconformance = new Nonconformance(obj);
+		supplierMaster = new SupplierMaster(obj);
 
-			obj.driver = driver;
+		String loginId = retrieve("LoginId");
+		String Value = retrieve("Organization Host");
+		String Comments = retrieve("Comments");
+		String Value2= retrieve("Rowdata");
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("LogIn Id");
+		accessControl.enterQueryDetails("LogIn Id", loginId);
+		clickOnButton("Ok");
+		clickOnSideTab("Supplier Management");
+		clickOnAccessControlTab("Supplier Master");
+		nonconformance.selectQueryConditionOption("Equals");
+		nonconformance.insertDataInSearchField(supplierMaster.supplier.toUpperCase());
+		clickOnButton("Find");
+		clickOnGridRow("smListGridContainer", "", true);
+		clickOnTab("Part Certification");
+		supplierManagement.addpart(Value, Value2, Comments);
 
-			accessControl = new AccessControl(obj);
-			supplierManagement = new SupplierManagement(obj);
-			String loginIdFieldName = retrieve("LoginIdFieldName");
-			String loginId = retrieve("LoginId");
-			String dropdown1WireFrame = retrieve("dropdown1WireFrame");
-			String dropdown2WireFrame = retrieve("dropdown2WireFrame");
-			String dropdown3= retrieve("dropdown3"); 
-			String Value = retrieve("Organization Host");
-			String Comments = retrieve("Comments");
-			String Value2= retrieve("Rowdata");
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("LogIn Id");	
-			accessControl.enterQueryDetails(loginIdFieldName, loginId);
-			clickOnButton("Ok");
-			clickOnSideTab("Supplier Management");
-			clickOnAccessControlTab("Supplier Master");
-			supplierManagement.clickOnDropdownBox("-3");
-			supplierManagement.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
-			supplierManagement.clickOnDropdownBox("-2");
-			supplierManagement.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
-			waitTime(3);
-			supplierManagement.thirddropdown(dropdown3);
-			clickOnButton("Find");
-			clickOnTab("Part Certification");
-			supplierManagement.addpart(Value, Value2, Comments);
-			
-
-	
-		}catch (Exception e) {
-			e.printStackTrace();
+		if ( accessControl.testFailure || supplierManagement.testFailure || nonconformance.testFailure || supplierMaster.testFailure || obj.testFailure) {
+			this.testFailure = true;
 		}
-
-
-	
-}
-
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	
-	
 }

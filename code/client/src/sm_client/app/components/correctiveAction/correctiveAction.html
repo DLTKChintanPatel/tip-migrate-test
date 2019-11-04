@@ -40,7 +40,8 @@
             <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}"  ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('CA', vm.casn)"><i class="fa fa-history"></i></button>
-            <button class="btn" title="Download" ng-click="vm.downloadReport()" ng-disabled="vm.domain.getCaPwadmin().alwProcessRptPrint != 'T'"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
+            <!-- <button class="btn" title="Download" ng-click="vm.downloadReport()" ng-disabled="vm.domain.getCaPwadmin().alwProcessRptPrint != 'T'"><i class="glyphicon glyphicon-download-alt noMargin"></i></button> -->
+            <button class="btn" title="Download" ng-click="vm.toggleReport()" ng-disabled="vm.domain.getCaPwadmin().alwProcessRptPrint != 'T' || vm.domain.allSelectedListRows.length < 1"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>
         </div>
     </h4>
     <div>
@@ -204,7 +205,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessCa" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessCa" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -229,7 +230,9 @@
                 <div class="row" ng-show="vm.documentReversalAskComments" style="margin-left: 15px; margin-right: 15px;">
                     <hr>
                     <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
-                    <div class="row"><div id="documentReversalComments" contenteditable="true" class="form-control input-md" style="overflow:auto;height:400px" ng-model="vm.documentReversalCommentModel"></div></div>
+                    <div class="row">
+                        <div id="documentReversalCommentsContainer" dx-html-editor="vm.getEditorConfigDocRev()"></div>
+                    </div>
                 </div>
             </div>
             <div class="modal-footer">
@@ -302,6 +305,98 @@
             <div class="modal-footer">
                 <button type="button" class="btn-sm" ng-click="vm.forceLoginIdModalClickCancel()">{{vm.vari[0].CANCEL}}</button>
                 <button type="button" class="btn btn-primary"  ng-attr-title="{{vm.vari[0].OK }}" ng-click="vm.forceLoginIdModalClickOk()"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK }}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- CA Process Print -->
+<div class="modal" id="processReport" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px; width: 900px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title text-center">{{vm.vari[0].CA_PROCESS}}</h5>
+            </div>
+            <div class="modal-body">
+                <div class="row">
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-change="vm.toggleReport()" ng-model="vm.processReport.reportOption" value="selectedCurCa"/>
+                                    <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-change="vm.toggleReport()" ng-model="vm.processReport.reportOption" value="listOfAllCa"/>
+                                    <label>{{vm.vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-change="vm.toggleReport()" ng-model="vm.processReport.reportOption" value="allCaInCq"/>
+                                    <label>{{vm.vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <input type="radio" ng-change="vm.toggleReport()" ng-model="vm.processReport.reportOption" value="selectedCa"/>
+                                    <label>{{vm.vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}</label>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                    <div class="col-sm-6">
+                        <fieldset class="scheduler-border">
+                            <div class="row">
+                                <div class="col-sm-5" style="text-align: right;margin-top: 9px;">
+                                    <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
+                                </div>
+                                <div class="col-sm-7">
+                                    <select ng-disabled="vm.processReport.reportOption  == 'listOfAllCa'" class="form-control" ng-model="vm.processReport.reportType" ng-options="x for x in vm.reportTypeList"></select>
+                                </div>
+                            </div>
+                            <!-- <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_POP_UP_INFORMATION}}</label>
+                                        <input ng-disabled="vm.includePopUpInfoDisable" type="checkbox" ng-model="vm.processReport.includePopUpInformation"/>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="row"> 
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
+                                        <input ng-disabled="vm.processReport.reportOption  == 'listOfAllCa'" type="checkbox" ng-model="vm.processReport.printRelatedAttachments"/>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
+                                        <input ng-disabled="vm.useSupEmailDisable" type="checkbox" ng-model="vm.processReport.useEmail"/>
+                                    </div>
+                                </div>
+                            </div> -->
+                            <div class="row">
+                                <div class="col-sm-12">
+                                    <div class="pull-right">
+                                        <label>{{vm.vari[0].INCLUDE_GRAPHIC_IMAGE_ON_HEADER}}</label>
+                                        <input type="checkbox" ng-model="vm.processReport.headerImage"/>
+                                    </div>
+                                </div>
+                            </div>
+                        </fieldset>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm" data-dismiss="modal">{{vm.vari[0].CANCEL}}</button>
+                <button type="button" class="btn-sm btn-primary" ng-click="vm.downloadProcessReport()" data-dismiss="modal">{{vm.vari[0].OK}}</button>
             </div>
         </div>
     </div>

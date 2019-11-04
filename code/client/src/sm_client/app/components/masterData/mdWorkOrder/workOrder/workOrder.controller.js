@@ -1,4 +1,4 @@
-// LINT_TAG 778AF7475BA470F5C885430C2069AAF40605B3437946D65B7E22A7ADFA7E788E
+// LINT_TAG FE5D7AD4BC70D98CE3488B8F793D555E2D99CF871B53D2664D22E06321CBF8A3
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -193,7 +193,8 @@ class WorkOrderController extends MasterDataController {
                 "specificRoutingInit":  this.specificRoutingInit,
                 "skipSpecificRouting":  this.skipSpecificRouting,
                 "workOrderRecord":      this.convertDatesForServer(this.workOrderData),
-                "woOperationStepsList": this.opStepListGridDataS
+                "woOperationStepsList": this.opStepListGridDataS,
+                "priority":             this.workOrderData.priority
             };
             var self = this;
             this.dataService.saveOrUpdateWorkOrderData(params).then(data => {
@@ -230,14 +231,26 @@ class WorkOrderController extends MasterDataController {
                             angular.element('#warningMessWorkOrder').modal('show');
                         } else {
                             this.isDataLoading = true;
+                            if (self.domain.selectedListRow == null) {
+                                self.domain.selectedListRow = {};
+                            }
+                            if (data1.workOrder == null) {
+                                data1.workOrder = {};
+                            }
                             if (self.domain.newRecord == true) {
                                 self.domain.currentGridResults.push(data1.workOrder);
                                 self.domain.currentWoRecordIndex = (self.domain.currentGridResults.length - 1);
-                                self.domain.selectedListRow = data1.workOrder;
+                                self.domain.selectedListRow = {
+                                    ...self.domain.selectedListRow,
+                                    ...data1.workOrder };
                             } else {
                                 self.domain.currentGridResults[self.domain.currentWoRecordIndex] = data1.workOrder;
-                                self.domain.selectedListRow = data1.workOrder;
+                                self.domain.selectedListRow = {
+                                    ...self.domain.selectedListRow,
+                                    ...data1.workOrder
+                                };
                             }
+                            self.domain.selectedListRow.priority = params.priority;
                             this.workOrderData = angular.copy(this.domain.selectedListRow);
                             this.convertDates(this.workOrderData);
                             this.opStepListGridData = data.data.woOperationStepsList;
@@ -610,6 +623,19 @@ class WorkOrderController extends MasterDataController {
                     }
                 }
             });
+    }
+
+    openLoginIdFindForm() {
+        angular.element('#loginIdQuery').modal('show');
+        openLoginIdFindForm(this);
+    }
+
+    loginIdFindFormGridClickOK(selectedRows) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
+            this.workOrderData.workSupervisor = selectedRows[0].loginId;
+            this.dataChanged();
+        }
     }
 }
 

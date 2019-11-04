@@ -52,6 +52,7 @@ public class NC_CommonFunctionality extends ApplicationKeywords {
 				if(!isCheckBoxSelected(btn_tabName)) {
 					
 				clickOn(btn_tabName);
+				waitForLoadingSpinner(60);
 				testStepInfo("checkbox is clicked");
 				}else {
 					

@@ -122,6 +122,7 @@ class NcTypeSetupController extends ComponentController {
                     this.domain.createNewDisable = false;
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
+                    this.ncscope.$broadcast('SAVE_CONFIGURATION');
                 }
             }
         });

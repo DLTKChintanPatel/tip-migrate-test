@@ -1,4 +1,4 @@
-// LINT_TAG EE35A767EA9807BAFE387F42E73F5BC729A255AD1E60246561C75AFB6F8C27C2
+// LINT_TAG D8579C164D213E35B427E9779F1D347C1A1558F856DD572CA36490F66D418E53
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -600,7 +600,7 @@ class SerialAssignController extends ComponentController {
                 "elementType":       "searchableinput",
                 "displayLabelID":    "CUSTOMER",
                 "isVisible":         true,
-                "isReadOnly":        false,
+                "isReadOnly":        this.userData.restrictCustomer,
                 "isRequired":        false,
                 "drawRedBorder":     false,
                 "dataSourceName":    "customerData",
@@ -1902,9 +1902,13 @@ class SerialAssignController extends ComponentController {
                 } else if ( data.message == "MULTIPLE_TC_BOM_FOUND" ) {
                     this.snBOMUpperList = data.snBOMUpperList;
                     this.multipleTCBom = true;
-                    angular.element( '#bomPartRevisionModal' ).modal( 'show' );
                     if (this.snBOMUpperList.length > 0) {
-                        getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                        if (this.hasOnlyOneExactMatchingBom()) {
+                            this.createConfig(true);
+                        } else {
+                            angular.element( '#bomPartRevisionModal' ).modal( 'show' );
+                            getGridInstance(this.selectBOMPartRevContainer).selectRows(this.snBOMUpperList[0], false);
+                        }
                     }
                 } else {
                     this.warningMessage = this.getVariMessage(data.message);
@@ -1914,6 +1918,13 @@ class SerialAssignController extends ComponentController {
                 this.createTCConfig();
             }
         } );
+    }
+
+    hasOnlyOneExactMatchingBom() {
+        return this.snBOMUpperList.length == 1
+                && this.snBOMUpperList[0].ulPartNumber == this.workOrderData.partNumber
+                && this.snBOMUpperList[0].ulPartRev == this.workOrderData.partRevision
+                && this.snBOMUpperList[0].workOrder == this.workOrderData.workOrder ;
     }
 
     noTcBomModalResponseYes () {

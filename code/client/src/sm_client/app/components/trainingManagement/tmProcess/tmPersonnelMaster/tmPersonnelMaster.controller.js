@@ -1,4 +1,4 @@
-// LINT_TAG 1DD41534D27E212F7AD90A7FA4694472A2BB687446299F8D29531EADE910C09B
+// LINT_TAG 263172ADD6F3F5FAA64BA135D9D9B8CE8C3960738FF82B2BF6D43EEE566F0835
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -11,7 +11,11 @@ class TmPersonnelMasterController extends ComponentController {
     constructor ( name, dataService, tmpersonnelmasterdomain, tmpersonnelmasterservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
         super( name, dataService, $state, $q, $scope, $compile );
         this.domain = tmpersonnelmasterdomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = dataService.getStartMs();
+        }
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
         this.segmentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -574,6 +578,19 @@ class TmPersonnelMasterController extends ComponentController {
                     }
                 } );
         }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9615100B3FF218880BB9578770E8118D733CA2DAA7C64D6AE25040968349BEE2
+// LINT_TAG 99E9A7637D7F6EDE65D80C805E5FA077AA46A42CE20376447636AF57D610EF0B
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -129,7 +129,10 @@ class ChActionHistoryController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.actionBy, this.vari[0].ACTION_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -157,6 +160,19 @@ class ChActionHistoryController extends ComplaintHandlingController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentActionHistoryComments',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

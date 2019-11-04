@@ -2,9 +2,12 @@ package iSAFE;
 
 import java.util.ArrayList;
 import java.util.List;
+
+import automationFramework.GenericKeywords;
 import org.testng.TestNG;
 import baseClass.BaseClass;
 import utilities.Common;
+import utilities.Mailing;
 
 public class TestDriver extends ApplicationKeywords {
 
@@ -26,6 +29,7 @@ public class TestDriver extends ApplicationKeywords {
 			writeToLogFile("error", e.toString());
 		} finally {
 			try {
+				if(GenericKeywords.getConfigProperty("SendMail(Yes/No)").equals("Yes")) { Mailing.sendMail(); }
 				cleanup();
 			} catch (Exception e) {
 				writeToLogFile("error", e.toString());

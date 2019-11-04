@@ -1,4 +1,4 @@
-// LINT_TAG A1286F2F9F721F03A329AA500C8CE49B707E1CC91E91754D3A018647B6C8696D
+// LINT_TAG 66F8DBBBF6FA68DD6666E9269989E49F5E100795D0B33F052F503ACC174AEA3E
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -37,6 +37,16 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
         $scope.$on('PART_GROUP_RECORD_CHANGED', function(event, arg) {
             self.loadCommonCritList();
         });
+
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self.relationDataEdited ) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
+        } );
     }
 
     refreshMapSource() {
@@ -160,6 +170,26 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.critCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             });
         };
@@ -188,6 +218,14 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                         e.row.data.critCode = args.value;
                         self.relationDataEdited = true;
                     }
+                };
+            }
+
+            if (e.dataField == 'critCodeOrder') {
+                e.editorOptions.maxLength = 10;
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.critCodeOrder = args.value;
+                    self.relationDataEdited = true;
                 };
             }
         };

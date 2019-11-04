@@ -1,4 +1,4 @@
-// LINT_TAG E05D7321CDDEF148CC9A7C5D5CF23A08F881D87E59DD61E3A75611103C9DBE97
+// LINT_TAG 660CDB91B0F67BD076CB58A4E9B1378169A6CADA2CBFB472DFE9D108310325CA
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -184,6 +184,8 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                 for (let i = 0; i < data.length; i++) {
                     let params = this.initDefaultRow();
                     params.loginid = data[i].loginId;
+                    params.firstName = data[i].firstName;
+                    params.lastName = data[i].lastName;
                     newRows.push(params);
                 }
                 this.relationNewRecord = true;
@@ -193,6 +195,8 @@ class TmLoginIdRelationController extends ApprovalGroupController {
             //For Single
             if ( data && data[0] ) {
                 this.gridKey.loginid = data[0].loginId;
+                this.gridKey.firstName = data[0].firstName;
+                this.gridKey.lastName = data[0].lastName;
                 this.gridKey.businessUnit = this.userData.businessUnit;
                 this.relationDataEdited = true;
                 this.relationNewRecord = true;
@@ -332,6 +336,23 @@ class TmLoginIdRelationController extends ApprovalGroupController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i><i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.loginid,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.drilldownLoginId(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }

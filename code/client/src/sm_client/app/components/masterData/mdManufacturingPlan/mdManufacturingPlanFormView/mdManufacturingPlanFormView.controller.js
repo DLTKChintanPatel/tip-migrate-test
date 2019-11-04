@@ -1,4 +1,4 @@
-// LINT_TAG 4E59C77A089FFB6DDF8A61C06F9F0CF322936026F615ECFCF401988A6F01483D
+// LINT_TAG C2AC747D0FDA4DEF74515A23DA1F4AD3E010DFC146877503A4A506C0D9158EFF
 'use strict';
 
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -24,7 +24,8 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         $scope.name = 'mdManufacturingPlanFromView';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
+        this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
+        this.$timeout = $timeout;
 
         let self = this;
 
@@ -32,40 +33,42 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.gridListContainer = 'gridListContainer';
         this.gridListConfig = this.getListGridConfigs(this);
 
+        this.mdManufacturingPlanAuditTrailListGridContainer = this.enums.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_CONTAINER;
+        this.mdManufacturingPlanAuditTrailListGenericName = this.enums.MD_MANUFACTURING_PLAN_AUDIT_TRAIL_GENERIC_NAME;
+        this.mdManufacturingPlanAuditTrailListGridData = [];
+        this.queryButton = false;
+
         if (!this.vari) {
             this.initLanguage($timeout);
         }
 
         this.loading = false;
-        let editableChangeComments = document.getElementById('changeComments');
-        editableChangeComments.addEventListener('input', () => {
-            this.updatememoText('#changeComments');
-        });
-
-        let editablePlanComments = document.getElementById('planComments');
-        editablePlanComments.addEventListener('input', () => {
-            this.updatememoText('#planComments');
-        });
 
         this.initCommentsAndAttachmentBar();
         this.loadSummeryChanges();
 
         this.scope.$on('SAVE_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
-            this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
+            this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
             this.saveData();
         });
 
         this.scope.$on('CANCEL_MANUFACTURING_PLAN_RECORD_CHANGES', (event, arg) => {
-            this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
+            this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
         });
 
         this.scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', (event, arg) => {
-            this.domain.currentSelectedRecord.dateModified = this.dateToFrmtDateDetailedWithoutAmPm(this.domain.currentSelectedRecord.dateModified);
+            this.domain.currentSelectedRecord.dateModified = this.frmtDateDetailedToDate(this.domain.currentSelectedRecord.dateModified, true);
             this.initCommentsAndAttachmentBar();
             this.loadSummeryChanges();
         });
+
+        this.scope.$on('GET_MANUFACTURING_PLAN_AUDITS', (event, arg) => {
+            self.openAuditTrailModal();
+        });
+
+        this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
     }
 
     loadSummeryChanges() {
@@ -79,9 +82,17 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 if (data.message) {
                     this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.summeryChanges = data.summeryChanges;
+                    if (data.summeryChanges) {
+                        let tempSummaryChanges = data.summeryChanges.map(item => {
+                            if (item.changed === 'F') {
+                                item.businessUnit = null;
+                            }
+                            return item;
+                        });
+                        this.domain.summeryChanges = tempSummaryChanges;
+                    }
                     if (data.dateModified) {
-                        this.domain.currentSelectedRecord.dateModified =  this.dateToFrmtDateDetailedWithoutAmPm(data.dateModified);
+                        this.domain.currentSelectedRecord.dateModified =  this.frmtDateDetailedToDate(data.dateModified, true);
                     }
                     this.domain.currentSelectedRecord.whoModified = data.revisedBy;
                     this.domain.currentSelectedRecord.auditRevision = data.auditRevision;
@@ -140,11 +151,11 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     updatememoText(commentsId) {
         if (commentsId == '#changeComments' && !this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.changeCommentsMemoText) {
             this.domain.changeCommentsTextEdited = true;
-            this.domain.currentSelectedRecord.changeCommentsMemoText = $(commentsId).html();
+            this.domain.currentSelectedRecord.changeCommentsMemoText = this.demoModel1;
             this.domain.recordEdited = true;
         } else if (commentsId == '#planComments' && !this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.planCommentsMemoText) {
             this.domain.planCommentsTextEdited = true;
-            this.domain.currentSelectedRecord.planCommentsMemoText = $(commentsId).html();
+            this.domain.currentSelectedRecord.planCommentsMemoText = this.demoModel2;
             this.domain.recordEdited = true;
         }
     }
@@ -287,7 +298,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     saveData(setManufacturingPlanRequired) {
-        this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue == true ? 'T' : 'F';
+        this.domain.currentSelectedRecord.priorPlanOnHold = this.domain.currentSelectedRecord.priorPlanOnHoldValue === true ? 'T' : 'F';
         let params = {
             "manufacturingPlan":            this.domain.currentSelectedRecord,
             "businessUnit":                 this.domain.currentSelectedRecord.businessUnit,
@@ -321,7 +332,7 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                     this.showWarningMessage(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
             } else if (data.manufacturingPlan) {
-                data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold == 'T' ? true : false;
+                data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
                 this.domain.currentSelectedRecord = data.manufacturingPlan;
                 let index = this.domain.manufacturingPlanListGridData.findIndex(item => item.gManufacturingPlanPk == this.domain.currentSelectedRecord.gManufacturingPlanPk);
                 if (index != -1) {
@@ -401,6 +412,90 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
         this.domain.currentSelectedRecord.commRefNum = rec.commRefNum;
         this.domain.currentSelectedRecord.msdsNumber = rec.msdsNumber;
         this.domain.currentSelectedRecord.planningApprovalType = rec.planningApprovalType;
+    }
+
+    getEditorConfigChangeComm() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updatememoText('#changeComments');
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"';
+        editorConfig.bindingOptions = {
+            "value":    'vm.demoModel1',
+            "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigPlanComment() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updatememoText('#planComments');
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"';
+        editorConfig.bindingOptions = {
+            "value":    'vm.demoModel2',
+            "readOnly": 'vm.domain.isScreenReadOnly || vm.domain.currentSelectedRecord.planApprovalStatus == "APPROVED"',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    openAuditTrailModal() {
+        let params = {
+            "planNumber":   this.domain.currentSelectedRecord.planNumber,
+            "planRevision": this.domain.currentSelectedRecord.planRevision,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
+        };
+        this.mdManufacturingPlanFormViewService.getManufacturingPlanAudits(params)
+            .then(response => {
+                if (response.data.message) {
+                    this.warningMessage = response.data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
+                        .then(response => {});
+                } else {
+                    this.mdManufacturingPlanAuditTrailListGridData = response.data.manufacturingPlanAudits ? response.data.manufacturingPlanAudits : [];
+                    let dataGrid = getGridInstance(this.mdManufacturingPlanAuditTrailListGridContainer);
+                    dataGrid.repaint();
+
+                    this.$timeout(() => {
+                        this.mdManufacturingPlanAuditTrailListGridConfig = this.listAuditTrailGetGridConfig(this);
+                        angular.element("#mdManufacturingPlanAuditTrailListModal").modal("show");
+                    }, 100);
+                }
+            });
+    }
+
+    listAuditTrailGetGridConfig(self) {
+        let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.columns = this.mdManufacturingPlanFormViewService.getAuditTrailListGridColumns(this.vari[0]);
+        gridConfig.bindingOptions = {
+            "dataSource": 'vm.results',
+        };
+        gridConfig.scrolling = {
+            "mode": 'virtual'
+        };
+        gridConfig.height = 500;
+        return gridConfig;
     }
 }
 

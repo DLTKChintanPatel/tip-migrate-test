@@ -16,7 +16,7 @@
 
                 <button class="btn" title="New" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"
                     ng-click="vm.createNewSubscriptionIdentifier()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I' "
+                <button class="btn" title="Delete" ng-disabled="!vm.domain.saveDataDisable || vm.domain.readOnly || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit || vm.domain.currentSelectedRecord.tipDefault == 'T'" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I' "
                     ng-click="vm.openDeleteConfirmModal()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
 
                 <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.readOnly" ng-hide="vm.domain.currentSelectedRecord.rstatus == 'I'"

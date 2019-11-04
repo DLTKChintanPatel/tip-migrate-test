@@ -83,9 +83,6 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
             this.dateCompleted = this.dateToFrmtDateDetailed(this.critRecord.dateCompleted);
             if (this.critRecord.isReviewTextRevised == 'F') {
                 this.loadReviewCommentMemoText();
-            } else {
-                let reviewApprComments = (this.critRecord.reviewText) ? this.critRecord.reviewText : "";
-                $( "#reviewApprovalComments" ).html( reviewApprComments );
             }
         }
         this.manageScreenAccess();
@@ -100,7 +97,6 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
         this.specificcriteriadomain.saveDataDisable = this.specificcriteriadomain.modifiedCritRecord ? false : true;
         if (this.specificcriteriadomain.accessType != "E" || this.specificcriteriadomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)) {
             this.isScreenReadOnly = true;
-            $('#reviewApprovalComments').attr('contenteditable', !this.isScreenReadOnly);
             this.specificcriteriadomain.deleteDisable = true;
             if (this.specificcriteriadomain.accessType != "E") {
                 this.specificcriteriadomain.createNewDisable = true;
@@ -135,16 +131,15 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.reviewComment = data.memoHtml;
                         this.dataLoading = true;
-                        $("#reviewApprovalComments").html(this.reviewComment);
                         this.critRecord.reviewText = this.reviewComment;
                     } else {
-                        $("#reviewApprovalComments").html("");
+                        this.critRecord.reviewText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 });
         } else {
-            $("#reviewApprovalComments").html("");
+            this.critRecord.reviewText = "";
             deferred.resolve();
         }
 
@@ -224,6 +219,29 @@ class SpecificCriteriaReviewController extends SpecificCriteriaController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.reviewTextUpdated();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.reviewText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -1,0 +1,395 @@
+// LINT_TAG 94F56FBFE463AEC9C2EA7EBBBE614881E61B6C27EE8DD6A3979F4F9F40B89846
+
+'use strict';
+import $log from 'hlog';
+import ncReportsController from '../ncReports.controller';
+import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
+import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openProgramFindForm } from '../../../../common/programFindForm/programFindForm.controller';
+import { openFactoryFindForm } from '../../../../common/factoryFindForm/factoryFindForm.controller';
+import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
+import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
+import { openCommodityFindForm } from '../../../../common/commodityFindForm/commodityFindForm.controller';
+import { openReceiverFindForm } from '../../../../common/receiverFindForm/receiverFindForm.controller';
+import { openDepartmentFindForm } from '../../../../common/departmentFindForm/departmentFindForm.controller';
+import { openPoNumberFindForm } from '../../../../common/poNumberFindForm/poNumberFindForm.controller';
+import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
+import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
+import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/workOrderFindForm.controller';
+import { openWorkCenterFindForm } from '../../../../common/workCenterFind/workCenterFind.controller';
+import { openDefectLocationFindForm } from '../../../../common/defectLocationFindForm/defectLocationFindForm.controller';
+import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
+
+class ncReportsHistoryController extends ncReportsController {
+    constructor(ncReportsHistoryService, dataService, $state, ncprocessreporttypedomain, $stateParams, $q, $scope, $timeout) {
+        super('ncReportsHistory', dataService, ncprocessreporttypedomain, ncReportsHistoryService, $state, $stateParams, $q, $scope, $timeout);
+        this.dataService = dataService;
+        this.scope = $scope;
+        this.domain = ncprocessreporttypedomain;
+        this.ncReportsHistoryService = ncReportsHistoryService;
+        this.record = {};
+        this.setupReport();
+        this.activate();
+
+        let self = this;
+        $scope.$on('tip:logout', () => {
+            self.removeOrAddListeners(false);
+            var doLogout = self.cleanup("tip:logout");
+            if (angular.isUndefined(doLogout)) {
+                doLogout = true;
+            }
+            if (doLogout) {
+                self.logout(true);
+            } else {
+                self.springlogout();
+            }
+        });
+    }
+
+    activate() {
+        this.ncTypes = [];
+        this.setNcStatus();
+        this.getNcTypes().done(() => {
+            this.ncTypes = this.domain.activeNcTypes;
+            this.record.ncType = angular.copy(this.ncTypes);
+        });
+    }
+
+    includeInactiveChanged() {
+        if (this.record.includeInactive) {
+            this.ncTypes = this.domain.allNcTypes;
+            this.record.ncType = angular.copy(this.ncTypes);
+        } else {
+            this.ncTypes = this.domain.activeNcTypes;
+            this.record.ncType = angular.copy(this.ncTypes);
+        }
+    }
+
+    validateDates(a, b) {
+        const _MS_PER_DAY = 1000 * 60 * 60 * 24;
+        const utc1 = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
+        const utc2 = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
+
+        return Math.floor((utc2 - utc1) / _MS_PER_DAY);
+    }
+
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    triggerReport() {
+        let dateDifference = this.validateDates(this.record.dateCreatedFrom, this.record.dateCreatedTo);
+        console.log(dateDifference);
+        if (dateDifference >= 0) {
+            this.chooseDownloadReportType();
+        } else {
+            this.scope.$emit("SET_WARNING_MESS", "Enter valid date range");
+            angular.element('#warningMess').modal('show');
+        }
+    }
+
+    chooseDownloadReportType() {
+        angular.element('#downloadCommentsModel').modal('show');
+    }
+
+    downloadReport() {
+        var params = this.prepParamsForReport();
+        if (params) {
+            this.dataService.printNcHistory(params).then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                angular.element('#downloadCommentsModel').modal('hide');
+            });
+        }
+    }
+
+    prepParamsForReport () {
+        let status = [];
+        let ncStatusLength = this.record.ncStatus != undefined ? this.record.ncStatus.length : 0;
+        for (let i = 0; i < ncStatusLength; i++) {
+            status.push(this.record.ncStatus[i].value);
+        }
+
+        if (!this.record.ncType || this.record.ncType.length == 0 || status.length == 0) {
+            this.warningMessage = this.vari[0].PLEASE_ENTER_A_RECORD_STATUS_OR_NC_TYPE_BEFORE_CONTINUING;
+            angular.element("#warningMessNcHistory").modal("show");
+            return;
+        }
+
+        let params = {
+            "ncTypes":              this.record.ncType,
+            "dateCreatedFrom":      this.record.dateCreatedFrom ? this.dateToFrmtDate(this.record.dateCreatedFrom) : null,
+            "dateCreatedTo":        this.record.dateCreatedTo ? this.dateToFrmtDate(this.record.dateCreatedTo) : null,
+            "ncNumber":             this.record.ncNumber != undefined ? this.record.ncNumber : "",
+            "ncPn":                 this.record.ncPn != undefined ? this.record.ncPn : "",
+            "ncCommodity":          this.record.ncCommodity != undefined ? this.record.ncCommodity : "",
+            "ncLocation":           this.record.ncLocation != undefined ? this.record.ncLocation : "",
+            "ncWhoResp":            this.record.whoModified != undefined ? this.record.whoModified : "",
+            "ncDeptResp":           this.record.ncDeptResp != undefined ? this.record.ncDeptResp : "",
+            "ncRecNum":             this.record.ncRecNum != undefined ? this.record.ncRecNum : "",
+            "ncPo":                 this.record.ncPo != undefined ? this.record.ncPo : "",
+            "ncLn":                 this.record.ncLn != undefined ? this.record.ncLn : "",
+            "ncSupplier":           this.record.ncSupplier != undefined ? this.record.ncSupplier : "",
+            "ncFactoryCode":        this.record.ncFactoryCode != undefined ? this.record.ncFactoryCode : "",
+            "customerNumber":       this.record.customerNumber != undefined ? this.record.customerNumber : "",
+            "ncContract":           this.record.ncContract != undefined ? this.record.ncContract : "",
+            "ncProject":            this.record.ncProject != undefined ? this.record.ncProject : "",
+            "ncPriority":           this.record.ncPriority != undefined ? this.record.ncPriority : "",
+            "ncProgramcode":        this.record.ncProgramcode != undefined ? this.record.ncProgramcode : "",
+            "workOrder":            this.record.workOrder != undefined ? this.record.workOrder : "",
+            "workCenter":           this.record.workCenter != undefined ? this.record.workCenter : "",
+            "ncStatus":             status,
+            "groupBy":              this.record.groupBy,
+            "includeInactiveTypes": this.record.includeInactive,
+            "isReportTypePDF":      this.record.reportType.value == "EXCEL" ? false : true,
+            "showSqlQuery":         this.record.showSqlQuery,
+            "businessUnit":         this.userData.businessUnit,
+        };
+
+        return params;
+    }
+
+    resetFields() {
+        this.record.ncNumber = null;
+        this.record.ncPn = null;
+        this.record.ncCommodity = null;
+        this.record.ncLocation = null;
+        this.record.whoModified = null;
+        this.record.ncDeptResp = null;
+        this.record.ncRecNum = null;
+        this.record.ncPo = null;
+        this.record.ncLn = null;
+        this.record.ncSupplier = null;
+        this.record.ncFactoryCode = null;
+        this.record.customerNumber = null;
+        this.record.ncContract = null;
+        this.record.ncProject = null;
+        this.record.ncPriority = null;
+        this.record.ncProgramcode = null;
+        this.record.workOrder = null;
+        this.record.workCenter = null;
+        this.record.ncStatus = null;
+        this.record.paretoOption = null;
+        this.record.groupBy = null;
+        this.hasSetNcStatus = false;
+        this.record.includeInactive = null;
+        this.record.showSqlQuery = null;
+        this.setupReport();
+        this.setNcStatus();
+    }
+
+    setupReport() {
+        this.record.dateCreatedTo = new Date();
+        let fromDate = new Date();
+        fromDate.setDate(fromDate.getDate() - 180);
+        this.record.dateCreatedFrom = fromDate;
+        this.record.groupBy = "partNumber";
+        this.record.includeInactive = false;
+        this.record.showSqlQuery = false;
+        this.record.reportType = { 'value': 'PDF', 'text': this.vari[0].PDF_FILE };
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
+        this.includeInactiveChanged();
+    }
+
+    setNcStatus() {
+        this.hasSetNcStatus = true;
+        this.record.ncStatus = [
+            { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
+            { "value": 'SPR', "text": '{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}' },
+            { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
+            { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
+            { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },
+            { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
+            { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
+        ];
+    }
+
+    clearNcStatus() {
+        this.hasSetNcStatus = false;
+        this.record.ncStatus = null;
+    }
+
+    openLocationFindForm() {
+        angular.element('#locationQuery').modal('show');
+        let findFormParams = {};
+        findFormParams.moduleType = "NC";
+        openLocationFindForm(this, findFormParams, false);
+    }
+
+    locationFindFormGridClickOK(data) {
+        angular.element('#locationQuery').modal('hide');
+        this.record.ncLocation = data[0].locateCode;
+    }
+
+    openPartFind () {
+        openPartNumberFindForm( this, true );
+    }
+
+    partNumberFindFormGridClickOK ( rowData ) {
+        angular.element( '#partNumberQuery' ).modal( 'hide' );
+        if (rowData && rowData[0].partNumber) {
+            this.record.ncPn = rowData[0].partNumber;
+        }
+    }
+
+    openProgramFindForm () {
+        angular.element( '#programQuery' ).modal( 'show' );
+        openProgramFindForm( this );
+    }
+
+    programFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#programQuery' ).modal( 'hide' );
+        this.record.ncProgramcode = selectedRow[0].programCode;
+    }
+
+    openFactoryFindForm () {
+        angular.element( '#factoryQuery' ).modal( 'show' );
+        openFactoryFindForm( this );
+    }
+
+    factoryFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#factoryQuery' ).modal( 'hide' );
+        this.record.ncFactoryCode = selectedRow[0].factoryCode;
+    }
+
+    openProjectFindForm () {
+        angular.element( '#projectQuery' ).modal( 'show' );
+        openProjectFindForm( this );
+    }
+
+    projectFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#projectQuery' ).modal( 'hide' );
+        this.record.ncProject = selectedRow[0].project;
+    }
+
+    openContractFindForm () {
+        angular.element( '#contractQuery' ).modal( 'show' );
+        openContractFindForm( this );
+    }
+
+    contractFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#contractQuery' ).modal( 'hide' );
+        this.record.ncContract = selectedRow[0].contract;
+    }
+
+    openCommodityFindForm () {
+        angular.element( '#commodityQuery' ).modal( 'show' );
+        openCommodityFindForm( this );
+    }
+
+    commodityFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#commodityQuery' ).modal( 'hide' );
+        this.record.ncCommodity = selectedRow[0].commRefNum;
+    }
+
+    openReceiverFindForm () {
+        angular.element( '#receiverQuery' ).modal( 'show' );
+        openReceiverFindForm( this );
+    }
+
+    receiverFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#receiverQuery' ).modal( 'hide' );
+        this.record.ncRecNum = selectedRow.receiverNum;
+    }
+
+    openDepartmentFindForm () {
+        angular.element( '#departmentQuery' ).modal( 'show' );
+        openDepartmentFindForm( this );
+    }
+
+    departmentFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#departmentQuery' ).modal( 'hide' );
+        this.record.ncDeptResp = selectedRow[0].deptNumber;
+    }
+
+    openPoNumberFindForm () {
+        angular.element( '#poNumberQuery' ).modal( 'show' );
+        openPoNumberFindForm( this );
+    }
+
+    poNumberFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#poNumberQuery' ).modal( 'hide' );
+        this.record.ncPo = selectedRow[0].poNumber;
+    }
+
+    openSupplierFindForm () {
+        angular.element( '#supplierQuery' ).modal( 'show' );
+        openSupplierFindForm( this );
+    }
+
+    supplierFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#supplierQuery' ).modal( 'hide' );
+        this.record.ncSupplier = selectedRow.supplierNumber;
+    }
+
+    openCustomerFindForm () {
+        angular.element( '#customerQuery' ).modal( 'show' );
+        openCustomerFindForm( this );
+    }
+
+    customerFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#customerQuery' ).modal( 'hide' );
+        this.record.customerNumber = selectedRow[0].customer;
+    }
+
+    openWorkOrderFindForm () {
+        angular.element( '#WorkOrderFind' ).modal( 'show' );
+        openWorkOrderFindForm( this );
+    }
+
+    selectWorkOrderFind ( selectedRow ) {
+        angular.element( '#WorkOrderFind' ).modal( 'hide' );
+        this.record.workOrder = selectedRow.workOrder;
+    }
+
+    openWorkCenterFindForm () {
+        angular.element( '#workCenterQuery' ).modal( 'show' );
+        openWorkCenterFindForm( this );
+    }
+
+    workCenterFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#workCenterQuery' ).modal( 'hide' );
+        this.record.workCenter = selectedRow.workCenter;
+    }
+
+    openDefectLocationFindForm () {
+        angular.element( '#defectLocationQuery' ).modal( 'show' );
+        openDefectLocationFindForm( this );
+    }
+
+    defectLocationFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#defectLocationQuery' ).modal( 'hide' );
+        this.record.ncLocation = selectedRow.defectLocation;
+    }
+
+    openLoginIdForm() {
+        angular.element("#loginIdQuery").modal("show");
+        openLoginIdFindForm(this, false);
+    }
+
+    loginIdFindFormGridClickOK(selectedRowsData) {
+        angular.element("#loginIdQuery").modal("hide");
+        if (selectedRowsData && selectedRowsData.length > 0) {
+            this.record.whoModified = selectedRowsData[0].loginId;
+        }
+    }
+
+    warningClickOk() {
+        angular.element("#warningMessNcHistory").modal("hide");
+    }
+}
+
+export default ncReportsHistoryController;

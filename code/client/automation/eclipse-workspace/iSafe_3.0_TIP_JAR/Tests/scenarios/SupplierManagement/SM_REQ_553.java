@@ -4,7 +4,6 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 import pages.SupplierManagementModule.QueryPage;
 import pages.SupplierManagementModule.GeneralTabPage;
 import pages.SupplierManagementModule.AssociatedDocumentsPage;
@@ -12,21 +11,18 @@ import pages.SupplierManagementModule.AssociatedDocumentsPage;
 public class SM_REQ_553 extends ApplicationKeywords{
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 	QueryPage queryPage;
 	GeneralTabPage generalTab;
 	AssociatedDocumentsPage associaDoc;
 	
 	public SM_REQ_553(BaseClass obj) {
-		// TODO Auto-generated constructor stub
 		super(obj);
 		this.obj=obj;
 	}
 	
 	public void sM_REQ_553()
-	{
-		
+	{		
 		obj.driver = driver;
 
 		accessControl = new AccessControl(obj);
@@ -34,78 +30,31 @@ public class SM_REQ_553 extends ApplicationKeywords{
 		administration=new Administration(obj);
 		generalTab=new GeneralTabPage(obj);
 		associaDoc=new AssociatedDocumentsPage(obj);
-		
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		
+
 		clickOnSideTab("Access Control");
-		clickOnModalTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnModalTab("Login Id");	
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
-		clickOnModalTab("Supplier Master");
-		
-		queryPage.clickOnDropdownBox("-3");
-		queryPage.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		waitLoadingSpinExist();
-		queryPage.clickOnDropdownBox("-2");
-		queryPage.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
-		
+		clickOnModalTab("Supplier Master");		
+		waitForLoadingSpinner();
 		clickOnButton("Find");
-		waitLoadingSpinExist();
 		queryPage.verifyValuesInTableExist();
 		queryPage.clickFirstDataInGridTable();
 		clickOnTab("Associated Documents");
 		navigatedTabCheck("Associated Documents");
-//		associaDoc.retrieveColumnPositionInAssociatedDocuments("DM Number");
-		
 		associaDoc.clickFirstDataInGridTable();
 		
 		queryPage.clickExportButton();
 		queryPage.clickExportAllDataButton();
-		
-		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
-		administration.verifyFileMayInsert("Automation Test.txt");	
-		administration.clickOnFileInsertToDownload("Automation Test.txt");
-		
-		String filePath=windowsSaveDialogPopUpWindow("Automation Test.txt", true);
+				
+		String filePath=windowsSaveDialogPopUpWindow("DataFile.xlsx", true);
+		int rowCount=getRowCountInFileLocation(filePath, "DataFile.xlsx");
+		System.out.println(rowCount);
 		deleteFile(filePath,true);
-		
-		generalTab.deleteAttachedFile("Remove Attachment", "Ok");
-		administration.verifyFileInsertIsDelete("Automation Test.txt");
-		
+				
 		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure || generalTab.testFailure || associaDoc.testFailure) {
 			this.testFailure = true;
 		}
-	}
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

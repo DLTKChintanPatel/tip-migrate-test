@@ -1,3 +1,4 @@
+// LINT_TAG 346FCAAE63A4834A7F0DA52202178C27BC0B6221CBAB1D02CAE08D753193A37C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -18,18 +19,18 @@ import { openProductGroupFindForm } from '../../common/productGroupFindForm/prod
 var parentScope = {};
 var moduleType = "";
 
-class CorrectiveActionFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
-        this.$state = $state
+class CorrectiveActionFindFormController {
+    constructor($stateParams, $state, $q, $scope, dataService) {
+        this.$state = $state;
         this.name = 'correctiveActionFindForm';
-        this.dataService = dataService
-        this.correctiveActionListGridContainer = 'correctiveActionListGridContainer'
+        this.dataService = dataService;
+        this.correctiveActionListGridContainer = 'correctiveActionListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.correctiveActionListGridConfig = this.getCorrectiveActionListGridConfig();
         this.correctiveActionListGridData = [];
         this.findForm = {};
@@ -43,14 +44,14 @@ class CorrectiveActionFindFormController{
         this.customerMRUValues = this.dataService.getMRUList("customerMRU");
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
             return true;
         }
         return false;
     }
 
-    findCorrectiveAction(){
+    findCorrectiveAction() {
         angular.element('#caNumberListTab').trigger('click');
         angular.element('#partNumberListTab').trigger('click');
         angular.element('#receiverNumberListTab').trigger('click');
@@ -59,56 +60,55 @@ class CorrectiveActionFindFormController{
         angular.element('#commodityCodeListTab').trigger('click');
         angular.element('#customerListTab').trigger('click');
 
-        if(this.findForm.caNumber) {
+        if (this.findForm.caNumber) {
             this.dataService.addMRUEntry("caNumberMRU", this.findForm.caNumber);
         }
-        if(this.findForm.partNumber) {
+        if (this.findForm.partNumber) {
             this.dataService.addMRUEntry("partNumberMRU", this.findForm.partNumber);
         }
-        if(this.findForm.receiverNumber) {
+        if (this.findForm.receiverNumber) {
             this.dataService.addMRUEntry("receiverNumberMRU", this.findForm.receiverNumber);
         }
-        if(this.findForm.workOrder) {
+        if (this.findForm.workOrder) {
             this.dataService.addMRUEntry("workOrderMRU", this.findForm.workOrder);
         }
-        if(this.findForm.supplier) {
+        if (this.findForm.supplier) {
             this.dataService.addMRUEntry("supplierMRU", this.findForm.supplier);
         }
-        if(this.findForm.commodityCode) {
+        if (this.findForm.commodityCode) {
             this.dataService.addMRUEntry("commodityCodeMRU", this.findForm.commodityCode);
         }
-        if(this.findForm.customer) {
+        if (this.findForm.customer) {
             this.dataService.addMRUEntry("customerMRU", this.findForm.customer);
         }
 
         this.correctiveActionListGridData = [];
         let params = {
-            caNumber: this.findForm.caNumber || null,
-            partNumber: this.findForm.partNumber || null,
-            receiverNumber: this.findForm.receiverNumber || null,
-            workOrder: this.findForm.workOrder || null,
-            supplier: this.findForm.supplier || null,
-            commodityCode: this.findForm.commodityCode || null,
-            factoryCode: this.findForm.factoryCode || null,
-            locationCode: this.findForm.locationCode || null,
-            customer: this.findForm.customer || null,
-            dateCreated: this.findForm.dateCreated ? this.convertDate(this.findForm.dateCreated) : null,
-            dateClosed: this.findForm.dateClosed ? this.convertDate(this.findForm.dateClosed) : null,
-            dateModified: this.findForm.dateModified ? this.convertDate(this.findForm.dateModified) : null,
-            project: this.findForm.project || null,
-            programCode: this.findForm.programCode || null,
-            partCriticalityCode: this.findForm.partCriticalityCode || null,
-            productGroup: this.findForm.productGroup || null,
-            businessUnit: this.userData.businessUnit,
-            ncTypeToLimitTo: ncTypeToLimitTo
+            "caNumber":            this.findForm.caNumber || null,
+            "partNumber":          this.findForm.partNumber || null,
+            "receiverNumber":      this.findForm.receiverNumber || null,
+            "workOrder":           this.findForm.workOrder || null,
+            "supplier":            this.findForm.supplier || null,
+            "commodityCode":       this.findForm.commodityCode || null,
+            "factoryCode":         this.findForm.factoryCode || null,
+            "locationCode":        this.findForm.locationCode || null,
+            "customer":            this.findForm.customer || null,
+            "dateCreated":         this.findForm.dateCreated ? this.convertDate(this.findForm.dateCreated) : null,
+            "dateClosed":          this.findForm.dateClosed ? this.convertDate(this.findForm.dateClosed) : null,
+            "dateModified":        this.findForm.dateModified ? this.convertDate(this.findForm.dateModified) : null,
+            "project":             this.findForm.project || null,
+            "programCode":         this.findForm.programCode || null,
+            "partCriticalityCode": this.findForm.partCriticalityCode || null,
+            "productGroup":        this.findForm.productGroup || null,
+            "businessUnit":        this.userData.businessUnit,
+            "ncTypeToLimitTo":     ncTypeToLimitTo
         };
 
         this.dataService.findCorrectiveAction(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessCaFindForm').modal('show');
-            }
-            else{
+            } else {
                 this.correctiveActionListGridData = data.data.correctiveActionList;
                 document.getElementById('findCorrectiveActionQueryResultTab').click();
             }
@@ -119,142 +119,142 @@ class CorrectiveActionFindFormController{
         return `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear()}`;
     }
 
-    getCorrectiveActionListGridConfig(){
+    getCorrectiveActionListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getCorrectiveActionListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.correctiveActionListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.correctiveActionRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.correctiveActionRowData = e.data;
-        }
-        return gridConfig; 
+        };
+        return gridConfig;
     }
 
-    getCorrectiveActionListGridColumns(lang){
+    getCorrectiveActionListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'caNumber',
-                caption: lang.CA_NUMBER
+                "alignment": 'center',
+                "dataField": 'canumber',
+                "caption":   lang.CA_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+                "alignment": 'center',
+                "dataField": 'caPn',
+                "caption":   lang.PART_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'receiverNumber',
-                caption: lang.RECEIVER_NUMBER
+                "alignment": 'center',
+                "dataField": 'caRecNum',
+                "caption":   lang.RECEIVER_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
             {
-                alignment: 'center',
-                dataField: 'supplier',
-                caption: lang.SUPPLIER
+                "alignment": 'center',
+                "dataField": 'caSupplier',
+                "caption":   lang.SUPPLIER
             },
             {
-                alignment: 'center',
-                dataField: 'summary',
-                caption: lang.SUMMARY
+                "alignment": 'center',
+                "dataField": 'caSummary',
+                "caption":   lang.SUMMARY
             },
             {
-                alignment: 'center',
-                dataField: 'commodityCode',
-                caption: lang.COMMODITY_CODE
+                "alignment": 'center',
+                "dataField": 'caCommodity',
+                "caption":   lang.COMMODITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'factoryCode',
-                caption: lang.FACTORY_CODE
+                "alignment": 'center',
+                "dataField": 'caFactoryCode',
+                "caption":   lang.FACTORY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'locationCode',
-                caption: lang.LOCATION_CODE
+                "alignment": 'center',
+                "dataField": 'caLocation',
+                "caption":   lang.LOCATION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'customer',
-                caption: lang.CUSTOMER
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.CUSTOMER
             },
             {
-                alignment: 'center',
-                dataField: 'dateCreated',
-                dataType: 'date',
-                caption: lang.DATE_CREATED
+                "alignment": 'center',
+                "dataField": 'caDateCreat',
+                "dataType":  'date',
+                "caption":   lang.DATE_CREATED
             },
             {
-                alignment: 'center',
-                dataField: 'dateClosed',
-                dataType: 'date',
-                caption: lang.DATE_CLOSED
+                "alignment": 'center',
+                "dataField": 'processDateCls',
+                "dataType":  'date',
+                "caption":   lang.DATE_CLOSED
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
             },
             {
-                alignment: 'center',
-                dataField: 'project',
-                caption: lang.PROJECT
+                "alignment": 'center',
+                "dataField": 'caProject',
+                "caption":   lang.PROJECT
             },
             {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE,
+                "alignment": 'center',
+                "dataField": 'caProgramcode',
+                "caption":   lang.PROGRAM_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'partCriticalityCode',
-                caption: lang.PART_CRITICALITY_CODE
+                "alignment": 'center',
+                "dataField": 'caPartCriticality',
+                "caption":   lang.PART_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'productGroup',
-                caption: lang.PRODUCT_GROUP,
+                "alignment": 'center',
+                "dataField": 'productGroup',
+                "caption":   lang.PRODUCT_GROUP,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
 
         return this.columns;
     }
 
-    correctiveActionGridClickOK(){
+    correctiveActionGridClickOK() {
         parentScope.correctiveActionFindFormGridClickOK(this.correctiveActionRowData);
     }
 
-    correctiveActionGridClickCancel(){
+    correctiveActionGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
+    clearFields() {
         this.findForm = {};
         this.correctiveActionRowData = {};
     }
@@ -291,7 +291,7 @@ class CorrectiveActionFindFormController{
 
     queryLocationCode() {
         this.handleQuery('locationQuery');
-        openLocationFindForm(this, { moduleType: moduleType });
+        openLocationFindForm(this, { "moduleType": moduleType });
     }
 
     queryCustomer() {
@@ -456,7 +456,7 @@ class CorrectiveActionFindFormController{
     }
 }
 
-export function openCorrectiveActionFindForm(pageScope, type, ncType){
+export function openCorrectiveActionFindForm(pageScope, type, ncType) {
     angular.element('#correctiveActionQuery').modal('show');
     angular.element('#correctiveActionQueryTab').trigger('click');
     parentScope = pageScope;

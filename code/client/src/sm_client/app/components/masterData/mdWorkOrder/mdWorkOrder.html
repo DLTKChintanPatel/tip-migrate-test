@@ -1,3 +1,15 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.masterdata.mdworkorder.woquery">{{vm.vari[0].WORK_ORDER}}</a>
+        </li>
+    </ul>
+</div>
+
 <div class="white-bk">
     <div class="col-sm-12 col-md-6 col-lg-6">
         <label style="font-size: 18px;"> {{vm.vari[0].WORK_ORDER}}</label>
@@ -105,7 +117,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal fade" id="workOrderDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal" id="workOrderDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">

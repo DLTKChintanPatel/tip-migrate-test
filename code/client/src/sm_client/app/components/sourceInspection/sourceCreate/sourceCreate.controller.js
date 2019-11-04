@@ -1,4 +1,4 @@
-// LINT_TAG 2BF371914E46707BBFEFEFAE1926CD1BEDDAB6F0FBC227E59941D404FE9DAAD4
+// LINT_TAG 28BB3524E41FCBB195E0A0C189085E995D458EC199B6337AABE771FCFFCF49B1
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -18,8 +18,7 @@ class SourceCreateController extends ComponentController {
         this.siscope = $scope;
         this.Scope = $scope.vm;
         this.vari = this.dataService.returnLanguage();
-        this.getPwadmin();
-        this.riSetupData();
+        this.initPromises = [ this.getPwadmin(), this.riSetupData() ];
         this.state = $state;
         this.internalUser = (this.userData.restrictSupplier == null ? true : false);
         if (!this.vari) {
@@ -57,7 +56,7 @@ class SourceCreateController extends ComponentController {
         let params = {
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.getSIConfig(params).then(result => {
+        return this.dataService.getSIConfig(params).then(result => {
             $log.info('Received: ', result.data);
             if (result.data.message) {
                 this.$state.go('error', { "data": this.getVariMessage(result.data.message) });
@@ -74,14 +73,13 @@ class SourceCreateController extends ComponentController {
             "businessUnit": this.userData.businessUnit
         };
 
-        this.dataService.getSiPwAdmin(params).then(data => {
+        return this.dataService.getSiPwAdmin(params).then(data => {
             $log.info('get pwadmin: ', data.data);
             if (data.data.message) {
                 this.$state.go('error', { "data": this.getVariMessage(data.data.message) });
             } else {
-                this.riPwadmin = data.data.riPwAdmin;
-                this.psPwadmin = data.data.psPwAdmin;
-                this.canCreateSiModule = ((this.psPwadmin && this.psPwadmin.allowCreateSi) == 'T');
+                this.riPwAdmin = data.data.riPwAdmin;
+                this.canCreateSiModule = (this.riPwAdmin && this.riPwAdmin.recordSourceInsp == 'T');
             }
         });
     }
@@ -379,8 +377,9 @@ class SourceCreateController extends ComponentController {
                 if (data.isSuccess) {
                     angular.element("#siCreate").modal('hide');
                     this.clearModelFields();
-                    this.siRecord = data;
-                    this.identificationOnCreate();
+                    // this.siRecord = data;
+                    parentScope.siCreateCallback(data);
+                    // this.identificationOnCreate();
                 }
             }
             $log.info('SI CREATE RESULTS: ', this.successCreate);
@@ -411,7 +410,7 @@ class SourceCreateController extends ComponentController {
     }
 
     siValidate() {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             let isValid = true;
             if (this.siConfigData.appliesToSiMan == "T" && this.siConfigData.manufactrValidate == "V" && !this.siPomfgPartNumber) {
                 this.manufactureReq = true;
@@ -445,7 +444,7 @@ class SourceCreateController extends ComponentController {
                         "businessUnit": this.userData.businessUnit,
                         "poNumber":     this.poNumber.toUpperCase(),
                         "poLine":       this.poLineNumber,
-                        "releaseNum":   this.ncRecord.releaseNum
+                        "releaseNum":   this.releaseNum
                     };
                     this.validatePO(params).then(data => {
                         let message = data.message;
@@ -456,6 +455,8 @@ class SourceCreateController extends ComponentController {
                             resolve(true);
                         }
                     });
+                } else {
+                    resolve(true);
                 }
             } else {
                 if (isValid) {
@@ -540,32 +541,32 @@ class SourceCreateController extends ComponentController {
         }
     }
 
-    identificationOnCreate() {
-        let siRecord = this.siRecord;
-        let reqParams = {
-            "risn":         siRecord.risn,
-            "supplier":     siRecord.supplier,
-            "siteCode":     siRecord.siteCode,
-            "lotQty":       siRecord.lotQty,
-            "poNumber":     angular.uppercase(siRecord.poNumber),
-            "poLine":       siRecord.lineNumber,
-            "partNumber":   siRecord.partNumber,
-            "manufacturer": siRecord.manufacturer,
-            "inspStatus":   siRecord.inspStatus,
-            "businessUnit": this.userData.businessUnit
-        };
-        let defer = this.getSiIdentification(reqParams, true);
-        defer.then(data => {
-            $log.info('Received Selected Row Data: ', data);
-            if (data.message) {
-                this.$state.go('error', { "data": data.message });
-            } else {
-                if (data) {
-                    parentScope.siCreateCallback(data);
-                }
-            }
-        });
-    }
+    // identificationOnCreate() {
+    //     let siRecord = this.siRecord;
+    //     let reqParams = {
+    //         "risn":         siRecord.risn,
+    //         "supplier":     siRecord.supplier,
+    //         "siteCode":     siRecord.siteCode,
+    //         "lotQty":       siRecord.lotQty,
+    //         "poNumber":     angular.uppercase(siRecord.poNumber),
+    //         "poLine":       siRecord.lineNumber,
+    //         "partNumber":   siRecord.partNumber,
+    //         "manufacturer": siRecord.manufacturer,
+    //         "inspStatus":   siRecord.inspStatus,
+    //         "businessUnit": this.userData.businessUnit
+    //     };
+    //     let defer = this.getSiIdentification(reqParams, false);
+    //     defer.then(data => {
+    //         $log.info('Received Selected Row Data: ', data);
+    //         if (data.message) {
+    //             this.$state.go('error', { "data": data.message });
+    //         } else {
+    //             if (data) {
+    //                 parentScope.siCreateCallback(data);
+    //             }
+    //         }
+    //     });
+    // }
 
     getSiIdentification(rowData, lockRecord) {
         if (rowData) {
@@ -640,9 +641,11 @@ class SourceCreateController extends ComponentController {
 
 export function openSourceCreateModal(pageScope) {
     parentScope = pageScope;
-    if (childScope.canCreateSiSetup && childScope.canCreateSiModule) {
-        childScope.createSI();
-    }
+    childScope.$q.all(childScope.initPromises).then(() => {
+        if (childScope.canCreateSiSetup && childScope.canCreateSiModule) {
+            childScope.createSI();
+        }
+    });
 }
 
 export default SourceCreateController;

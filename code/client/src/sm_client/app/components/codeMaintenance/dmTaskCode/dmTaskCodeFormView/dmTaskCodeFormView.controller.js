@@ -1,12 +1,12 @@
 // LINT_TAG 515D363C712FF4B6D4560255C293CD61865DE735B364AEDEF0FAD5A44960831E
 'use strict';
 import $log from 'hlog';
-import DMTaskCodeController from '../dmTaskCode.controller'
+import DMTaskCodeController from '../dmTaskCode.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
 
 class DMTaskCodeFormViewController extends DMTaskCodeController {
     constructor(dmTaskCodeFormViewService, dataService, $state, dmTaskCodeDomain, $stateParams, $q, $scope, $timeout, $location, dmTaskCodeService, messageDialogBoxService) {
-        super('dmTaskCodeFormView', dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super('dmTaskCodeFormView', dataService, dmTaskCodeDomain, dmTaskCodeService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -16,12 +16,11 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
         this.memoText = "";
         this.record = {};
         this.memoTextEdited = false;
-        $( "#dmTaskCodeMemo" ).prop('contenteditable', false );
 
         let self = this;
-        if(this.domain.newRecord){
+        if (this.domain.newRecord) {
             this.changeRecordTo(this.getNewTaskCodeRecord());
-        } else{
+        } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
 
@@ -38,37 +37,37 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
         });
     }
 
-    setAttachmentConfig(){
+    setAttachmentConfig() {
         this.dmTaskCodeAttachSettings = {
-            "isViewOnly": this.domain.isScreenReadOnly,
-            "moduleType": "DM",
+            "isViewOnly":          this.domain.isScreenReadOnly,
+            "moduleType":          "DM",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": true,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  true,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
         this.dmTaskCodeAttachSettings.attachmentGrp = this.record.attachGrpTaskPlan;
         this.setupAttachBars(this.dmTaskCodeAttachSettings);
     }
 
-    getNewTaskCodeRecord(){
+    getNewTaskCodeRecord() {
         return {
-            businessUnit: this.userData.businessUnit,
-            appliesToDM: 'T',
-            taskPlanCompletion: "P"
+            "businessUnit":       this.userData.businessUnit,
+            "appliesToDM":        'T',
+            "taskPlanCompletion": "P"
             // whoModified: this.userData.loginId,
             // dateModifiedValue: have to add
-        }
+        };
     }
 
-    changeRecordTo(record){
+    changeRecordTo(record) {
         this.timeout(() => {
             this.record = angular.copy(record);
             this.record.appliesToDM = this.record.appliesToDM == 'T' ? true : false;
-            if(this.userData.menuAccessMap.DMfrmGTaskCodes649 && this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
+            if (this.userData.menuAccessMap.DMfrmGTaskCodes649 && this.userData.menuAccessMap.DMfrmGTaskCodes649.accessType == 'E' && this.userData.businessUnit == this.record.businessUnit) {
                 this.domain.isScreenReadOnly = false;
             } else {
                 this.domain.isScreenReadOnly = true;
@@ -78,9 +77,9 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
         }, 0);
     }
 
-    validationCheck(){
+    validationCheck() {
         let validate = true;
-        if(!this.record.taskCode){
+        if (!this.record.taskCode) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING ? this.vari[0].PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING : 'PLEASE_ENTER_A_TASK_CODE_BEFORE_CONTINUING';
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             validate = false;
@@ -88,37 +87,37 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
         return validate;
     }
 
-    saveData(){
-        if(!this.validationCheck()){
+    saveData() {
+        if (!this.validationCheck()) {
             return;
         }
         let params = {
-            gtaskCode: {
+            "gtaskCode": {
                 ...this.record,
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus,
-                appliesToDM: this.record.appliesToDM == true ? 'T' : 'F'
+                "rstatus":     this.domain.newRecord ? 'A' : this.record.rstatus,
+                "appliesToDM": this.record.appliesToDM == true ? 'T' : 'F'
             },
-            businessUnit: this.userData.businessUnit,
-            taskPlanUpdated: this.prevMemoText == this.memoText ? false : true,
-            taskPlanText: this.memoText,
-            isNew: this.domain.newRecord
+            "businessUnit":    this.userData.businessUnit,
+            "taskPlanUpdated": this.prevMemoText == this.memoText ? false : true,
+            "taskPlanText":    this.memoText,
+            "isNew":           this.domain.newRecord
         };
 
         this.dmTaskCodeService.updateSaveDmTaskCode(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if(data.gtaskCode){
+            } else if (data.gtaskCode) {
                 this.domain.currentSelectedRecord = data.gtaskCode;
                 let index = this.domain.originalGridData.findIndex(item => item.taskCode == this.domain.currentSelectedRecord.taskCode);
-                if(index != -1) {
+                if (index != -1) {
                     this.domain.originalGridData[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridData.push(this.domain.currentSelectedRecord);
                 }
 
-                index = this.domain.originalGridDataResults.findIndex(item => item.taskCode == this.domain.currentSelectedRecord.taskCode)
-                if(index != -1) {
+                index = this.domain.originalGridDataResults.findIndex(item => item.taskCode == this.domain.currentSelectedRecord.taskCode);
+                if (index != -1) {
                     this.domain.originalGridDataResults[index] = this.domain.currentSelectedRecord;
                 } else {
                     this.domain.originalGridDataResults.push(this.domain.currentSelectedRecord);
@@ -127,7 +126,7 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
                 this.changeRecordTo(this.domain.currentSelectedRecord);
                 this.clearFlags();
             }
-        })
+        });
     }
 
     cleanup ( eventType, event ) {
@@ -137,7 +136,7 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                 if (this.domain.recordEdited) {
+                if (this.domain.recordEdited) {
                     event.preventDefault();
                     let warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -157,48 +156,67 @@ class DMTaskCodeFormViewController extends DMTaskCodeController {
         return doLogout;
     }
 
-    getMemoText(){
-
-        if(this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit){
-            $( "#dmTaskCodeMemo" ).prop('contenteditable', false );
-        }else{
-            $( "#dmTaskCodeMemo" ).prop('contenteditable', true );
-        }
+    getMemoText() {
         this.memoTextEdited = false;
-        if(this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0){
+        if (this.record.taskPlanMtsn && this.record.taskPlanMtsn > 0) {
             let params = {
-                rStatus: "A",
-                mtsn: this.record.taskPlanMtsn,
-                moduleType: "G",
-                businessUnit: this.userData.businessUnit
+                "rStatus":      "A",
+                "mtsn":         this.record.taskPlanMtsn,
+                "moduleType":   "G",
+                "businessUnit": this.userData.businessUnit
             };
             this.dataService.getMemo( params )
                 .then( data => {
                     $log.info( 'getMemoText: ', data );
                     if ( data.data.message ) {
-                        this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
                         angular.element('#warningMess').modal('show');
                     } else {
-                         this.memoText = data.data.memoHtml;
-                         this.prevMemoText = data.data.memoHtml;
+                        this.memoText = data.data.memoHtml;
+                        this.prevMemoText = data.data.memoHtml;
                     }
                 } );
-            }
-            else{
-                this.memoText = "";
-            }
+        } else {
+            this.memoText = "";
+        }
     }
-    
+
     saveTaskCodeAttachments(attachmentGrp) {
         this.record.attachGrpTaskPlan = attachmentGrp;
         this.dataModified();
     }
 
-    memoEdit(){
+    memoEdit() {
         this.memoTextEdited = true;
         this.dataModified();
     }
 
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.memoEdit();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isMemoReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoText',
+            "readOnly": 'vm.isMemoReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isMemoReadOnly() {
+        return this.domain.isScreenReadOnly || this.domain.currentSelectedRecord.rstatus == 'I' || this.record.businessUnit != this.userData.businessUnit;
+    }
 }
 
 export default DMTaskCodeFormViewController;

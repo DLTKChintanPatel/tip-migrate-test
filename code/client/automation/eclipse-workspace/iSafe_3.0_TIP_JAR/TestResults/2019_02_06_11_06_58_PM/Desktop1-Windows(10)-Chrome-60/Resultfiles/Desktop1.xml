@@ -1,9 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?><Scenario MachineName="Desktop1">
-  <TestCase description="Verify Business unit List tab in Setup" id="TC012_01_BusinessUnitList">
-    <TestStep Link="" Message="Type 'ex12' in : This is the username for LoginPage" ScreenShotName="" Status="Pass"/>
-  <TestStep Link="" Message="Type 'ex12' in : This is the password for LoginPage" ScreenShotName="" Status="Pass"/>
-  <TestStep Link="" Message="Click on: This is the login button for sign page" ScreenShotName="" Status="Pass"/>
-  <TestStep Link="" Message="Login Sucessful" ScreenShotName="" Status="Pass"/>
-  <TestStep Link="" Message="################################DataSet: 1################################" ScreenShotName="" Status="Info"/>
-  </TestCase>
-</Scenario>

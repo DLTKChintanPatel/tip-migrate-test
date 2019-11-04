@@ -1,4 +1,4 @@
-// LINT_TAG 9E31F1B642CF803950C8C816C7869B054A27160823F03AB8B3C022C0E5D0EFAE
+// LINT_TAG F2E393484F11470FF451337E3F91F179ECF4842BAF2CCF19A00388B9A1DDF8FA
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -11,6 +11,7 @@ class ApprovalGroupController extends ComponentController {
         this.domain = approvalgroupdomain;
         this.Scope = $scope.vm;
         this.scope = $scope;
+        this.timeout = $timeout;
         this.$state = $state;
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
@@ -18,12 +19,10 @@ class ApprovalGroupController extends ComponentController {
         this.approvalGroupService = approvalgroupservice;
         this.vari = this.dataService.returnLanguage();
 
-
-
         if ( !this.vari ) {
             this.initLanguage( $timeout );
         }
-        
+
         let self = this;
         $scope.$on('UPDATE_LANG', function (event, arg) {
             self.vari = self.dataService.returnLanguage();
@@ -41,13 +40,12 @@ class ApprovalGroupController extends ComponentController {
                 this.springlogout();
             }
         });
-
     }
 
     getLoginIdRelationByModule( allRelations, module ) {
         let relationForModule = allRelations.filter( relation => {
             return relation.appliesToModule == module;
-        })
+        });
         return relationForModule;
     }
 
@@ -61,7 +59,7 @@ class ApprovalGroupController extends ComponentController {
             $log.info("updateApprovalGroup:", data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
-                angular.element("#agWarningModal").modal("show");
+                angular.element("#warningModal").modal("show");
             } else {
                 done = data.data.success;
                 if (done) {
@@ -116,33 +114,32 @@ class ApprovalGroupController extends ComponentController {
                 }
             }
         });
-        
     }
 
     // save data
-    saveData(){
+    saveData() {
         this.scope.$broadcast('SAVE_DATA');
     }
 
-    cancelData(){
+    cancelData() {
         this.scope.$broadcast('CANCEL_DATA');
     }
 
-    createRecord(){
+    createRecord() {
         $log.info("createRecord");
         if (this.$state.current.name != 'app.approvalgroup.approvalgroupformview') {
-            this.$state.go('app.approvalgroup.approvalgroupformview', {redirectToState: 'new'});
+            this.$state.go('app.approvalgroup.approvalgroupformview', { "redirectToState": 'new' });
         } else {
             this.scope.$broadcast('CREATE_RECORD');
         }
     }
 
-    deleteRecord(){
+    deleteRecord() {
         this.updateRecord(this.domain.currentSelectedRecord, "I");
         // this.scope.$broadcast('DELETE_RECORD');
     }
 
-    reactivate(){
+    reactivate() {
         this.updateRecord(this.domain.currentSelectedRecord, "A");
         this.scope.$broadcast('REACTIVATE_RECORD');
     }
@@ -187,8 +184,6 @@ class ApprovalGroupController extends ComponentController {
     allowNext () {
         return ( this.domain.originalGridData && this.domain.saveDataDisable && this.domain.currentRecordIndex < ( this.domain.originalGridData.length - 1 ) ) ? true : false;
     }
-
-
 }
 
 export default ApprovalGroupController;

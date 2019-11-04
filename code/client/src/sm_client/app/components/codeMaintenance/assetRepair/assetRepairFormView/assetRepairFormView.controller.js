@@ -32,8 +32,6 @@ class assetRepairFormViewController extends AssetRepairController {
             this.updateDateFormatsToJSFormat(this);
         }
 
-        $( "#commentsText" ).prop('contenteditable', !this.domain.viewOnly );
-
         if (this.domain.recordEdited) {
             this.record = {
                 "businessUnit": this.userData.businessUnit
@@ -52,6 +50,7 @@ class assetRepairFormViewController extends AssetRepairController {
             "viewingDoc":          false
         };
         this.setupAttachBars( this.commentAttachmentSetting );
+        this.commentAttachmentSetting.attachmentGrp = this.record.attachmentGrp || 0;
 
         let self = this;
 
@@ -65,7 +64,7 @@ class assetRepairFormViewController extends AssetRepairController {
                 self.saveDataAsset(self.record);
             } else {
                 self.warningMessage = self.vari[0].ENTER_CLASSIFICATION;
-                this.warningMessOkClickAction = () => {
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => {
                         $('#toolClass').focus();
                     }, 500);
@@ -83,9 +82,11 @@ class assetRepairFormViewController extends AssetRepairController {
             self.record = {
                 "businessUnit": self.userData.businessUnit
             };
+            self.commentAttachmentSetting.attachmentGrp = 0;
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.commentAttachmentSetting.attachmentGrp = self.record.attachmentGrp;
             self.updateDateFormatsToJSFormat(self);
         } );
 
@@ -219,6 +220,29 @@ class assetRepairFormViewController extends AssetRepairController {
 
     saveUpdateAssetRepair(params) {
         return this.dataService.saveUpdateAssetRepair(params).then(result => result.data);
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.recordEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.domain.viewOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsForType',
+            "readOnly": 'vm.domain.viewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

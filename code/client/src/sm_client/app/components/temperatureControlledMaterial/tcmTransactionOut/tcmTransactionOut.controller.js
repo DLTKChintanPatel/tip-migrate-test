@@ -1,4 +1,4 @@
-// LINT_TAG CD1DDE0B2EFB436C7C5DDEC1D2CF4D4694169D5E05315998E906EB2CEA168DB4
+// LINT_TAG FD63020DF3722690887B74751648A09D9E0C1C69BB04081FC993A9FE6F5A447
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -23,6 +23,9 @@ class TcmTransactionOutController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
         this.$timeout = $timeout;
+        this.hideWorkOrderRefresh = true;
+        this.islocateMaterialDisabled = true;
+        this.showInventoryItemNumber = false;
         this.visibleItems = [];
         if (!this.vari) {
             this.initLanguage($timeout);
@@ -72,14 +75,24 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     showLocateMaterialModal() {
-        if (this.objectIsEmpty(this.currentRecord) || this.isNullOrEmpty(this.currentRecord.inventoryItemNumber)) {
-            this.showWarningMessage('PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER');
+        if (this.objectIsEmpty(this.currentRecord) /* || this.isNullOrEmpty(this.currentRecord.inventoryItemNumber */ ) {
+            this.showWarningMessage('INVALID_WO');
         } else {
+            console.log(this.currentRecord);
             let params = {
-                "inventoryItemNumber": this.currentRecord.inventoryItemNumber,
-                "businessUnit":        this.userData.businessUnit
+                //"inventoryItemNumber": null,
+                //"lotCode": this.currentRecord.lotCode,
+                //"container": this.currentRecord.container,
+                //"toolNum": this.currentRecord.toolNum,
+                //"inventoryStatus": this.currentRecord.inventoryStatus,
+                //"poNumber": this.currentRecord.poNumber,
+                //"dateOfInventory": this.currentRecord.dateOfInventory,
+                //"workOrder": this.currentRecord.workOrder,
+                //"receiverNumber": this.currentRecord.receiverNumber,
+                "businessUnit": this.userData.businessUnit
             };
             return this.dataService.findInventoryItemNumberList(params).then(data => {
+                console.log(data);
                 if (data.data.message) {
                     this.showWarningMessage(data.data.message);
                 } else {
@@ -87,7 +100,9 @@ class TcmTransactionOutController extends ComponentController {
                         this.getTcmFilteredWorkOrderBomList();
                         angular.element("#tcmFilteredWorkOrderBomModal").modal("show");
                     } else {
-                        this.showWarningMessage('PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER');
+                        this.islocateMaterialDisabled = true;
+                        this.currentRecord.workOrder = null;
+                        this.showWarningMessage('NO_DATA_PROVIDED_FOR_REQUEST');
                     }
                 }
             });
@@ -95,6 +110,10 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     hideLocateMaterialModal() {
+        //this.islocateMaterialDisabled = true;
+        this.currentRecord.workOrder = null;
+        this.islocateMaterialDisabled = true;
+        this.showInventoryItemNumber = false;
         angular.element("#tcmFilteredWorkOrderBomModal").modal("hide");
     }
 
@@ -109,9 +128,11 @@ class TcmTransactionOutController extends ComponentController {
 
     getTcmFilteredWorkOrderBomList() {
         let params = {
+            "workOrder":    this.currentRecord.workOrder,
             "businessUnit": this.userData.businessUnit
         };
         this.dataService.getTcmFilteredWorkOrderBomList(params).then(data => {
+            console.log(data);
             if (data.message) {
                 this.showWarningMessage(data.message);
             } else {
@@ -508,6 +529,15 @@ class TcmTransactionOutController extends ComponentController {
     }
 
     keydown(event, fieldName) {
+        if (fieldName == 'workOrder') {
+            if (this.currentRecord.workOrder == null || this.currentRecord.workOrder.length == 0) {
+                this.islocateMaterialDisabled = true;
+                this.showInventoryItemNumber = false;
+            } else {
+                this.islocateMaterialDisabled = false;
+                this.showInventoryItemNumber = true;
+            }
+        }
         if (this.currentRecord[fieldName]) {
             if (event.keyCode == 13 || event.keyCode == 9) {
                 if (this.currentRecord.transactionType == 'Inventory' && fieldName == 'inventoryItemNumber') {
@@ -688,6 +718,8 @@ class TcmTransactionOutController extends ComponentController {
         if (fieldName == 'transactionType') {
             if (this.currentRecord.transactionType == 'Inventory') {
                 this.currentRecord.workOrder = '';
+                this.hideWorkOrderRefresh = true;
+                this.islocateMaterialDisabled = true;
                 let dataGrid = getGridInstance(this.gridListContainer);
                 dataGrid.columnOption('workOrder', 'visible', false);
                 dataGrid.columnOption('parentWorkOrder', 'visible', false);
@@ -695,6 +727,7 @@ class TcmTransactionOutController extends ComponentController {
                 this.setFocus('tcm-itemnumber');
             } else {
                 this.currentRecord.inventoryItemNumber = '';
+                this.hideWorkOrderRefresh = false;
                 let dataGrid = getGridInstance(this.gridListContainer);
                 dataGrid.columnOption('workOrder', 'visible', true);
                 dataGrid.columnOption('parentWorkOrder', 'visible', true);

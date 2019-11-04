@@ -1,4 +1,4 @@
-// LINT_TAG 4D0DF6B1D5F4E0ACF78A1B43911D5E5E75FC1D0A0B8B229B79D773AE218097BA
+// LINT_TAG 564747A505F37002F007A7370BB0FC3DAFFB6BE2BB3A15C42B4223F91CD428A7
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -13,6 +13,7 @@ import {
 } from '../../../grid/grid.controller';
 import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingInspectionModals/riAssociatedSubTierSuppliersListing/riAssociatedSubTierSuppliersListing.controller';
+import lodash from 'lodash';
 
 class NonTraceableResultController extends RIResultController {
     constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile) {
@@ -154,6 +155,26 @@ class NonTraceableResultController extends RIResultController {
                         }
                         if (options.data.ncnumber) {
                             container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.ncnumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.ncnumber) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -587,7 +608,10 @@ class NonTraceableResultController extends RIResultController {
                 "receiverNum":  this.domain.modifiedRiIdentRec.riRecord.receiverNum,
                 "businessUnit": this.domain.modifiedRiIdentRec.riRecord.businessUnit
             };
-            openRiAuditTrailModal(params);
+            this.findFormLoaded.riaudittrailmodal = true;
+            this.timeout(() => {
+                openRiAuditTrailModal(params);
+            }, 0);
         }
     }
 
@@ -597,13 +621,19 @@ class NonTraceableResultController extends RIResultController {
             "supplierNumber": this.domain.currentSelectedRI.supplier,
             "siteCode":       this.domain.currentSelectedRI.siteCode
         };
+
+        let prevAssociatedSubtiersRequestDTO = {
+            "businessUnit": this.userData.businessUnit,
+            "riRecordPk":   this.domain.currentSelectedRI.riRecordPk
+        };
+
         this.dataService.getSupplierSubtiersList(associatedSubtiersRequestDTO)
             .then(data => {
                 $log.info('Received: ', data);
-                if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                if (data.data.message) {
+                    this.$state.go('error', { "data": data.data.message });
                 } else {
-                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers;
+                    this.domain.riAssociatedSubTierSuppliersGridData = data.data.subtiers ? data.data.subtiers : [];
                     this.dataService.getAssociatedSupplierSubtiersList(prevAssociatedSubtiersRequestDTO)
                         .then(data => {
                             $log.info('Received: ', data);
@@ -624,21 +654,128 @@ class NonTraceableResultController extends RIResultController {
                                     }
                                 }
                             }
-                            openRIAssociatedSubTierSuppliersListingModal();
+                            this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true;
+                            this.timeout(() => {
+                                openRIAssociatedSubTierSuppliersListingModal();
+                            }, 0);
                         });
                 }
             });
     }
 
-    RIAssocaitedSubTierSuppliersCLickOk() {
-
+    validateAssociatedSubTierSuppliers() {
+        let partStatusRequestDTO = {
+            "partNumber":     this.domain.currentSelectedRI.partNumber,
+            "businessUnit":   this.userData.businessUnit,
+            "supplierNumber": this.domain.currentSelectedRI.supplier,
+            "siteCode":       this.domain.currentSelectedRI.siteCode,
+        };
+        return this.dataService.getPartStatusRecord(partStatusRequestDTO)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                // this.smPartStatusGridData = data.data;
+                    this.smPartStatusData = data.data;
+                    // countOfRecords += 1;
+                    let associatedRows = lodash.get(this, "domain.riAssociatedSubTierSuppliersGridData", [])
+                        .filter(row => row.associatedToReceipt == true);
+                    if (this.domain.currentSelectedRI.inspStatus == "C" ||
+                        this.smPartStatusData.usesSubTierSuppliers == 'F' ||
+                        (this.domain.riSetup.activateSubTierSupplier == "R" &&
+                        associatedRows.length == 0)) {
+                        let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
+                        msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
+                        this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);
+                        return false;
+                    } else {
+                        return true;
+                    }
+                }
+            });
     }
+
+    RIAssocaitedSubTierSuppliersCLickOk() {
+        this.validateAssociatedSubTierSuppliers().then(response => {
+            if (response) {
+                let riSubTierAssociations =  [];
+                var i = 0;
+                for (; i < this.domain.currentSelectedAssociatedSubTierSuppliers.length; i++) {
+                    let associatedSubTier = {};
+                    let index = riSubTierAssociations.findIndex(row => row.subTierNumber === this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber);
+                    if (index != -1) {
+                        continue;
+                    }
+                    associatedSubTier.riRecordPk = this.domain.currentSelectedRI.riRecordPk;
+                    associatedSubTier.businessUnit = this.userData.businessUnit;
+                    associatedSubTier.subTierName = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierName;
+                    associatedSubTier.subTierNumber = this.domain.currentSelectedAssociatedSubTierSuppliers[i].supplierNumber;
+                    riSubTierAssociations.push(associatedSubTier);
+                }
+                let params = {
+                    "riRecordPk":            this.domain.currentSelectedRI.riRecordPk,
+                    "riSubTierAssociations": riSubTierAssociations,
+                    "businessUnit":          this.userData.businessUnit
+                };
+                this.nonTraceableResultService.saveRiSubTierAssociation(params).then(data => {
+                    if (data.message) {
+                        this.warningMessage = data.message;
+                        angular.element('#warningMess').modal('show');
+                    }
+                });
+            }
+        });
+    }
+
     RIAssociatedSubTierSuppliersClickCancel() {
 
     }
 
     disableAddToSupplier() {
         return (this.domain.queryCheckBoxData.completedInspection == 'T' && this.domain.riPwAdmin.editClosedInspection == 'F');
+    }
+
+    getEditorConfigForLotRes() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.valueChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.fieldReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.modifiedRiIdentRec.riRecord.resultText',
+            "readOnly": 'vm.fieldReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForScopeFai() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.scopeMemoText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

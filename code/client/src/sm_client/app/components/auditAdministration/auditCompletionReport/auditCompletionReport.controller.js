@@ -54,6 +54,7 @@ class auditCompletionReportController extends auditAdministrationController {
         let fromDate = new Date();
         fromDate.setDate(fromDate.getDate() - 180);
         this.record.dateCreatedFrom = fromDate;
+        this.activate();
     }
 
     activate() {

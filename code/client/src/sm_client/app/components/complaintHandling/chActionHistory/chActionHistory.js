@@ -1,4 +1,4 @@
-// LINT_TAG 14F767BAD92ECA556FB014D35617823D9C015CE29169B7AD3CFB7FD60F66D720
+// LINT_TAG 293F3E57FE32ED15FD80C8A8AA3B648B4E5A8AD203954A117EFAB966DD0EC670
 'use strict';
 import 'angular-ui';
 import angular from 'angular';
@@ -10,23 +10,24 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import chActionHistoryComponent from './chActionHistory.component';
 import chActionHistoryService from './chActionHistory.svc';
-import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+// import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import TipAdminUIDrawer from '../../common/adminUiDrawer/adminUiDrawer';
 import TipqaUi from '../../common/tipqaUi/tipqaUi';
 
 let chActionHistory = angular.module('chactionhistory', [
-    'ui.router','dx','ngSanitize','app.common','grid','infodrilldownform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    // 'infodrilldownform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.complainthandling.chactionhistory', {
-                url: '/chactionhistory',
-                template: '<chactionhistory></chactionhistory>',
+                "url":      '/chactionhistory',
+                "template": '<chactionhistory></chactionhistory>',
             });
     })
-.directive('chactionhistory', chActionHistoryComponent)
-.factory('chActionHistoryService', chActionHistoryService.factory);
+    .directive('chactionhistory', chActionHistoryComponent)
+    .factory('chActionHistoryService', chActionHistoryService.factory);
 
 export default chActionHistory;

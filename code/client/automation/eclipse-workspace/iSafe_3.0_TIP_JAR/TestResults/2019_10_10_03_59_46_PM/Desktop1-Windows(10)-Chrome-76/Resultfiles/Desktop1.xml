@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?><Scenario MachineName="Desktop1">
+  <TestCase description="Verify Global Product Parameters Menu Item Access" id="TC013_05_MenuItemAccess">
+    <TestStep Link="" Message="[Start]: login" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Type 'admin' in : This is the username for LoginPage" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Type 'admin' in : This is the password for LoginPage" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: This is the login button for sign page" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Login Sucessful" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: login" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="################################DataSet: 1################################" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="NEW Side Panel Module UI Filter" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: module dropdown" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: Side tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on side tab Access Control" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Login Id' item in pop up" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: setValueInSpecificField" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully to set field value in Login Id" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: setValueInSpecificField" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Ok Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="The Ok is clicked " ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: isSpecificColumnPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Login Id is present" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: isSpecificColumnPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: isSpecificColumnPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Security Group is present" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: isSpecificColumnPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: getAllGridColumnValue" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="1 no row 'Security Group' column value is: 'SUPERUSER'" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="2 no row 'Security Group' column value is: 'ENGINEER'" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: getAllGridColumnValue" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="WR-V-35484-0510.01" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Old Side Panel UI" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Side tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on side tab Access Control" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' item in pop up" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: selectDropDownValue" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully selected 'AC' dropdown value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: selectDropDownValue" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully filtered Security Group column with SUPERUSER value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on:  Column" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Dropdown Value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="N dropdown option is clicked" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: scrollUpMenuItemAccess" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: scrollUpMenuItemAccess" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Save Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="The Save is clicked " ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully filtered Security Group column with ENGINEER value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on:  Column" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Dropdown Value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="N dropdown option is clicked" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: scrollUpMenuItemAccess" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: scrollUpMenuItemAccess" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Save Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="The Save is clicked " ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Settings Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: Logout Option" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Logout] is selected from the options" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: login" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Type 'admin' in : This is the username for LoginPage" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Type 'admin' in : This is the password for LoginPage" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: This is the login button for sign page" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Login Sucessful" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: login" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="NEW Side Panel Module UI Filter" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: module dropdown" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: Side tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on side tab Access Control" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: verifyACTabMayNotPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="The Global Product Parameters is not present in this list" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: verifyACTabMayNotPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="WR-V-35484-0510.02" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' item in pop up" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: selectDropDownValue" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully selected 'AC' dropdown value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: selectDropDownValue" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully filtered Security Group column with SUPERUSER value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on:  Column" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Dropdown Value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="V dropdown option is clicked" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: scrollUpMenuItemAccess" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: scrollUpMenuItemAccess" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Save Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="The Save is clicked " ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully filtered Security Group column with ENGINEER value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on:  Column" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Dropdown Value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="V dropdown option is clicked" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: scrollUpMenuItemAccess" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: scrollUpMenuItemAccess" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Save Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="The Save is clicked " ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Settings Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: Logout Option" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Logout] is selected from the options" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: login" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Type 'admin' in : This is the username for LoginPage" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Type 'admin' in : This is the password for LoginPage" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: This is the login button for sign page" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Login Sucessful" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: login" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="NEW Side Panel Module UI Filter" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: module dropdown" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: Side tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on side tab Access Control" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: verifyACTabMayPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="The Global Product Parameters tab is display in this list" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: verifyACTabMayPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="WR-V-35484-0510.03" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' item in pop up" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: selectDropDownValue" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully selected 'AC' dropdown value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: selectDropDownValue" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully filtered Security Group column with SUPERUSER value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on:  Column" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Dropdown Value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="E dropdown option is clicked" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Save Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="The Save is clicked " ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully filtered Security Group column with ENGINEER value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: filterGridColumn" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on:  Column" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Start]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the Grid row" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnGridRow" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownIcon" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Dropdown Value" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="E dropdown option is clicked" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickonMenuItemAccessDropdownOption" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Menu Item Access' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Save Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="The Save is clicked " ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlButton" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Security Group List' tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Settings Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: Logout Option" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Logout] is selected from the options" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: login" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Type 'admin' in : This is the username for LoginPage" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Type 'admin' in : This is the password for LoginPage" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: This is the login button for sign page" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Login Sucessful" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: login" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="NEW Side Panel Module UI Filter" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: module dropdown" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: Side tab" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on side tab Access Control" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnSideTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: verifyACTabMayPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="The Global Product Parameters tab is display in this list" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: verifyACTabMayPresent" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Successfully clicked on the 'Global Product Parameters' item in pop up" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: clickOnAccessControlTab" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="[Start]: logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Click on: Settings Button" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="Click on: Logout Option" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[Logout] is selected from the options" ScreenShotName="" Status="Pass"/>
+  <TestStep Link="" Message="[End]: logout" ScreenShotName="" Status="Info"/>
+  <TestStep Link="" Message="Navigate to : http://10.0.1.198:8080/TipQAWeb/views/login.html" ScreenShotName="" Status="Pass"/>
+  </TestCase>
+</Scenario>

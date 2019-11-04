@@ -93,8 +93,7 @@
             <!-- TODO: -->
             <label class="wrap-lablel"
                 ng-attr-title="{{vm.vari[0].COMMENTS_CHECK_OUT}}">{{vm.vari[0].COMMENTS_CHECK_OUT}}</label>
-            <div id="checkInTransactionMemo1" ng-model="vm.commentsOutMemoText" contenteditable="true"
-                class="form-control input-md" style="overflow:auto;height:100px;" disabled>
+            <div id="checkInTransactionMemo1Container" dx-html-editor="vm.getEditorConfigCheckOut()"></div>
             </div>
         </div>
     </div>
@@ -103,8 +102,7 @@
             <!-- TODO: -->
             <label class="wrap-lablel"
                 ng-attr-title="{{vm.vari[0].COMMENTS_CHECK_IN}}">{{vm.vari[0].COMMENTS_CHECK_IN}}</label>
-            <div id="checkInTransactionMemo2" ng-model="vm.commentsInMemoText" contenteditable="true"
-                class="form-control input-md" style="overflow:auto;height:300px;">
+            <div id="checkInTransactionMemo2Container" dx-html-editor="vm.getEditorConfigCheckIn()"></div>
             </div>
         </div>
     </div>
@@ -133,7 +131,7 @@
 </div>
 
 <!-- Authentication Modal -->
-<div class="modal fade" id="authenticationModal" role="dialog" data-backdrop="static">
+<div class="modal" id="authenticationModal" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 165px;">
         <div class="modal-content" style="height:220px;width:500px;">
             <div class="modal-header">
@@ -178,7 +176,7 @@
 </div>
 
 <!-- Maintenance Details Prevent Default Modal -->
-<div class="modal fade" id="preventDefaultModal" role="dialog" data-backdrop="static">
+<div class="modal" id="preventDefaultModal" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-header">

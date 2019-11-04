@@ -42,7 +42,6 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
          });
 
         $scope.$on('RECORD_EDITABLE', function(event,arg){
-            $('#footerText').attr('contenteditable',!self.isSnProcReportTypeViewOnly());
         });
         
         this.loadBodyTextData();
@@ -51,7 +50,6 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
 
     loadBodyTextData(){
         if(this.domain.selectedListRow){
-            $('#footerText').attr('contenteditable', !this.isSnProcReportTypeViewOnly());
             let memoTextReqDto = {
                 "moduleType": "SN",
                 "rStatus": "A",
@@ -64,21 +62,20 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.footerText = data.memoHtml;
-                            $("#footerText").html(this.footerText);
-                            this.domain.selectedListRow.bodyText = this.footerText
+                            this.domain.selectedListRow.bodyText = this.footerText;
                         }
                         else{
                             $("#footerText").html("");
+                            this.domain.selectedListRow.bodyText = "";
                         }
                     });
             }
             else{
-                $("#footerText").html("");
+                this.domain.selectedListRow.bodyText = "" ;
             }
         }
         else{
-            $("#footerText").html("");
-            $('#footerText').attr('contenteditable',false);
+            this.domain.selectedListRow.bodyText = "";
         }
     }
 
@@ -114,6 +111,29 @@ class SnProcReportTypeBodyCommentsController extends SnProcReportTypeController 
         }
         return doLogout;
      }
+
+     getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.textChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isSnProcReportTypeViewOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.selectedListRow.bodyText',
+            "readOnly": 'vm.isSnProcReportTypeViewOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
   
 }
 

@@ -15,7 +15,8 @@
                                 <label for="supplierSearch">{{vm.vari[0].SUPPLIER}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="supplierSearch" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.supplier" name="supplierSearch" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="supplierSearch" ng-disabled="!vm.userCanEdit" size="30" ng-model="vm.vmrQueryBuildService.supplier" name="supplierSearch" autocomplete="off">
+                                <span ng-click="vm.openVMRSupplierFindForm(false)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
@@ -28,10 +29,10 @@
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="supplierType">{{vm.vari[0].SUPPLIER_TYPE}}</label>
+                                <label for="vendorType">{{vm.vari[0].SUPPLIER_TYPE}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="supplierType" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierType" name="supplierType" autocomplete="off">
+                                <select type="text" class="form-control input-sm" id="vendorType" ng-options="item as item.vendorType for item in vm.supplierTypeList" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.supplierType"></select>
                             </div>    
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
@@ -39,7 +40,7 @@
                                 <label for="srCatagory">{{vm.vari[0].SR_CATEGORY}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="srCatagory" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.supplierCategory" name="srCatagory" autocomplete="off">
+                                <select type="text" class="form-control input-sm" id="srCatagory" ng-options="item as item.srCategory for item in vm.supplierCategoryList" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.supplierCatagory"></select>
                             </div>  
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
@@ -98,10 +99,11 @@
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
                             <div class="col-sm-5">
-                                <label for="partentSupplierid">{{vm.vari[0].SM_PARENT_SUPPLIER_ID}}</label>
+                                <label for="parentSupplierId">{{vm.vari[0].SM_PARENT_SUPPLIER_ID}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="partentSupplierid" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.partentSupplierid" name="partentSupplierid" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="parentSupplierId" ng-disabled="!vm.userCanEdit" size="30" ng-model="vm.vmrQueryBuildService.parentSupplierId" name="parentSupplierId" autocomplete="off">
+                                <span ng-click="vm.openVMRSupplierFindForm(true)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>
                         </div>
                         <div class="col-sm-12 margin-btn-rows">
@@ -109,7 +111,8 @@
                                 <label for="surveyApprovalClass">{{vm.vari[0].SURVEY_APPROVAL_CLASS}}</label>
                             </div>
                             <div class="col-sm-7">
-                                <input type="text" class="form-control input-sm" id="surveyApprovalClass" ng-disabled="!vm.userCanEdit" ng-model="vm.vmrQueryBuildService.resultsFilters.surveyApprovalClass" name="surveyApprovalClass" autocomplete="off">
+                                <input type="text" class="form-control input-sm" id="surveyApprovalClass" ng-disabled="!vm.userCanEdit" size="30" ng-model="vm.vmrQueryBuildService.surveyApprovalClass" name="surveyApprovalClass" autocomplete="off">
+                                <span ng-click="vm.openSurveyApprovalFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
                             </div>  
                         </div>
                     </div>
@@ -148,3 +151,8 @@
         </div>
     </div>
 </div>
+
+<!-- Supplier Find Form -->
+<tipsupplierfindform lang='vm.vari[0]' pagescope='vm'></tipsupplierfindform>
+
+<tipsurveyapprovalfindform lang='vm.vari[0]' pagescope='vm'></tipsurveyapprovalfindform>

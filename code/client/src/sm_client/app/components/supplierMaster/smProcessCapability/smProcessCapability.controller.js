@@ -1,4 +1,4 @@
-// LINT_TAG 3BDE7812159117A4DADC9379E9DD9B4745065CA18D8215707B02E946F7C73BA3
+// LINT_TAG E939C06DF29FC4108E19175DE5D188DCDC70D6CDC802D37B5328407C816FB49E
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -21,10 +21,10 @@ class SmProcessCapabilityController extends SupplierMasterController {
         this.smProcessCapabilityGridData = [];
         this.capabilityCodes = [];
 
+        let self = this;
         if (this.vari) {
             this.smProcessCapabilityGridConfig = this.getListGridConfig(this.vari);
         } else {
-            let self = this;
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
                 self.smProcessCapabilityGridConfig = self.getListGridConfig(self.vari);
@@ -50,7 +50,6 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
         this.loadProcessCapabilities();
 
-        let self = this;
         $scope.$on('SITE_CODE_CHANGED', function(event, arg) {
             //self variable is a workaround to access scope variable in events
             if ( self.domain.currentSupplier.businessUnit != self.userData.businessUnit || self.domain.currentSupplier.rstatus != 'A') {
@@ -247,16 +246,20 @@ class SmProcessCapabilityController extends SupplierMasterController {
 
     loadProcessCapabilities() {
         let params = {
-            "supplierNumber": this.domain.currentSupplierNumber,
-            "siteCode":       this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
-            "businessUnit":   this.domain.supplierBusinessUnit,
-            "loginId":        this.userData.loginId
+            "supplierNumber":           this.domain.currentSupplierNumber,
+            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
+            "businessUnit":             this.domain.supplierBusinessUnit,
+            "loginId":                  this.userData.loginId,
+            "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
         };
+        let self = this;
         this.smProcessCapabilityService.loadProcessCapabilities(params)
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { "data": data.message });
+                    //this.$state.go('error', { "data": data.message });
+                    this.warningMessage = self.vari[0][data.message];
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.smProcessCapabilityGridData = data.supplierProcessCapability;
                 }
@@ -578,6 +581,30 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 300;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateCommentsText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isSmProcessViewOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsText',
+            "readOnly": 'vm.isSmProcessViewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

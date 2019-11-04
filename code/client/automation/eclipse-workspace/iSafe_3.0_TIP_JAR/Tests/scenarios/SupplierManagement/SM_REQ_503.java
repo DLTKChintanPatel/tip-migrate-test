@@ -31,25 +31,21 @@ public class SM_REQ_503 extends ApplicationKeywords{
 		queryPage = new QueryPage(obj);
 		surveyPage= new SurveyResultsPage(obj);
 		
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		
 		clickOnSideTab("Access Control");
-		clickOnModalTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnModalTab("Login Id");	
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");	
 		
 		queryPage.clickOnDropdownBox("-3");
-		queryPage.selectDropdownValueinSuppilerManagement("-3","SR Category");
-		waitLoadingSpinExist();
+		queryPage.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
 		queryPage.clickOnDropdownBox("-2");
-		queryPage.selectDropdownValueinSuppilerManagement("-2","Contained in List");
-		queryPage.selectDescriptionDropDownForSRCategory("MACHINE SHOPS");
+		queryPage.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
 		
 		clickOnButton("Find");
-		waitLoadingSpinExist();
+		waitForLoadingSpinner();
+		clickOnGridRow("smListGridContainer", "2");
 		clickOnTab("Survey Results");
 		navigatedTabCheck("Survey Results");
 		
@@ -57,7 +53,7 @@ public class SM_REQ_503 extends ApplicationKeywords{
 		surveyPage.enterValueFieldLabelsName("Sequence Number","2");
 		surveyPage.enterValueFieldLabelsName("% of Max Weighted Score","40");
 		surveyPage.enterValueFieldLabelsName("Survey Type","High");
-		surveyPage.enterValueFieldLabelsName("% of Quality Passed","60");
+		surveyPage.enterValueFieldLabelsName("% Quantity Passed","60");
 		surveyPage.enterValueFieldLabelsName("Survey Required","Y");
 		surveyPage.enterValueFieldLabelsName("Survey Approval Class","Major");
 		surveyPage.enterDateinInputBox("Date Last Surveyed", "08/02/2019");
@@ -66,41 +62,10 @@ public class SM_REQ_503 extends ApplicationKeywords{
 		surveyPage.enterDateinInputBox("Date Follow Up Completed", "08/02/2019");
 		surveyPage.enterCommentTextfield("Automation Testing");
 		surveyPage.checkCertifiedSupplyCheckbox();
-		surveyPage.clickSaveButton();
+		clickOnConfigurationButton("Save", "pageContent");
 		
 		if(accessControl.testFailure || queryPage.testFailure || surveyPage.testFailure) {
 			this.testFailure = true;
 		}
-	}
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-	
+	}	
 }

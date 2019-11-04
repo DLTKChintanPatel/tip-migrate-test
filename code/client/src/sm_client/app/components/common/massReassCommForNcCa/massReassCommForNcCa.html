@@ -25,13 +25,13 @@
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label >{{vm.moduleDescLable }}</label>
-                        <div ng-model="vm.descText" class="form-control" contenteditable="true" style="height:200px"></div>
+                        <div id="descTextContainer" dx-html-editor="vm.getEditorConfigForDesc()"></div>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
                     <div class="col-sm-12">
                         <label for="description">{{vm.vari[0].ACTION_HISTORY_COMMENTS }}</label>
-                        <div ng-model="vm.actionHistText" class="form-control" contenteditable="true" style="height:200px"></div>
+                        <div id="actionHistTextContainer" dx-html-editor="vm.getEditorConfigForHist()"></div>
                     </div>
                 </div>  
                 <div class="row margin-btn-rows">
@@ -74,7 +74,7 @@
     </div>
 </div>
 
-<div class="modal2 fade" id="warningMessMassReassCommCaNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessMassReassCommCaNc" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

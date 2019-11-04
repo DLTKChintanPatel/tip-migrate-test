@@ -34,64 +34,34 @@ public class SM_REQN_1566 extends ApplicationKeywords {
 		partstatus = new PartStatus(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
+		String businessUnit;
 		
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		supplierManagement.selectFromSettingsDropDown("Change Business Unit");
-		supplierManagement.clickOnExistingBusinessUnitRow("Business Unit", "Submit", "submitBU");
+//		supplierManagement.clickOnExistingBusinessUnitRow("Business Unit", "Submit", "submitBU");
+		filterGridColumn("selectBU","Default BU ?","Yes");
+		businessUnit = getGridColumnValue("selectBU","Business Unit");
+		clickOnGridRow("selectBU",businessUnit,false);
+		clickOnConfigurationButton("Submit","selectBU");
+
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(20);
 		clickOnButton("Find");
-		waitLoadingSpinExist();
+		clickOnButton("Find");
+		clickOnGridRow("smListGridContainer", "1");
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
 		//supplierManagement.deleteDetailsinGrid();
-		supplierManagement.insertOrDeleteButton("plus");
-		selectpartPopUpValue("Query");
-		supplierManagement.multiselectPartyStatus(3);
+		supplierManagement.insertOrDeleteButton("plus", "SMPartStatusParentId");
+		clickOnButton("Query");
 		accessControl.clickOnOkButtonForFindProject("findPartNumberQueryResult", "Ok");
-		supplierManagement.headerValueChecksPartStatusSection("BU","MBU");
+		supplierManagement.headerValueChecksPartStatusSection("BU",businessUnit);
 		
-		
-		
-		
-		if (accessControl.testFailure ||obj.testFailure || supplierManagement.testFailure) {
+		if (accessControl.testFailure || obj.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

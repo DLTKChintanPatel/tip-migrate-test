@@ -477,9 +477,7 @@
         <div class="row mt50">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                <div id="inventoryTabMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="{{vm.disableEditRecord() ? 'false':'true'}}"
-                     class="form-control input-md"
-                     style="overflow:auto;height:300px;"></div>
+                <div id="inventoryTabMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.inventoryMasterAttachSettings"
                                save-parent="vm.saveInventoryMasterAttachments(attachmentGrp)"></attachmentbar>
             </div>

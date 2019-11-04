@@ -1,4 +1,4 @@
-// LINT_TAG 5866C85B18DEFE461A1266D8495C77486669684A978D6A23A2E2394436D9B0BA
+// LINT_TAG F6E3E62F928590D8B49B0421C599F4AA02DEDED91B3B646E07F63ADB71D5CCE4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -54,7 +54,7 @@ class FracasController extends ComponentController {
         params.gFracasIdentifierPk = this.domain.selectedRow.gfracasIdentifierPk;
         params.fracasIdentifier = this.domain.selectedRow.fracasIdentifier;
         params.businessUnit = this.domain.selectedRow.businessUnit ? this.domain.selectedRow.businessUnit : this.userData.businessUnit;
-        params.rStatus = status ? status : this.domain.selectedRow.rstatus;
+        params.rStatus = status ? status : this.domain.selectedRow.rStatus;
         params.description = this.domain.selectedRow.description;
         let self = this;
         let isNew = (!this.domain.selectedRow.gfracasIdentifierPk);
@@ -81,6 +81,7 @@ class FracasController extends ComponentController {
     }
 
     addFracas() {
+        this.domain.recordEdited = true;
         this.domain.selectedRow = {};
         this.domain.selectedRow.businessUnit = this.userData.businessUnit;
         this.domain.selectedRow.rStatus = "A";

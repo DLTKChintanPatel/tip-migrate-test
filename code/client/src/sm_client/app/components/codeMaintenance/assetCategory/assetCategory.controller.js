@@ -52,7 +52,7 @@ class AssetCategoryController extends CodeMaintenanceController {
             "isNew":        this.domain.newRecord,
             "businessUnit": this.userData.businessUnit,
             "category":     record.category,
-            "categoryDesc": record.categoryDesc,
+            "categoryDesc": record.categoryDesc || "",
             "status":       "A"
         };
         this.saveUpdateAssetCategory(params)
@@ -66,6 +66,7 @@ class AssetCategoryController extends CodeMaintenanceController {
                         //this.domain.originalGridData.push(data.assetRecord);
                         this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                        this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].category   = data.category;
                         this.domain.originalGridData[this.domain.currentRecordIndex].categoryDesc   = data.categoryDesc;

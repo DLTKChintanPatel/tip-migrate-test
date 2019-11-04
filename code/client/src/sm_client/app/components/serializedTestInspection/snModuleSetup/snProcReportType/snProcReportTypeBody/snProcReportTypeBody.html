@@ -4,13 +4,13 @@
             <label>{{ vm.vari[0].SHOW_FOOTER}}</label><input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.selectedListRow.addPageFooter" ng-change="vm.dataModified()" ng-disabled="vm.isSnProcReportTypeViewOnly()">
         </div>
         <div class="col-md-9 col-sm-8">
-            <div id="footerText" contenteditable="true" ng-model="vm.domain.selectedListRow.bodyTexts" ng-change="vm.textChanged()"   class="form-control input-md" style="overflow:auto;height:500px"></div>
+            <div id="footerTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
         </div>
     </div>
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="snProcReportTypeBodyWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="snProcReportTypeBodyWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

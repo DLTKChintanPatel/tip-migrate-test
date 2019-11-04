@@ -2,6 +2,7 @@
 'use strict';
 import $log from 'hlog';
 import MotdController from '../motd.controller';
+import moment from 'moment';
 
 class MotdQueryController extends MotdController {
     constructor(motdQueryService, dataService, $state, motdDomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
@@ -41,9 +42,10 @@ class MotdQueryController extends MotdController {
 
     queryData() {
         $log.info( 'queryData' );
-
         let expireDateTo = angular.copy(this.domain.queryData.expireDateTo);
         let expireDateFrom = angular.copy(this.domain.queryData.expireDateFrom);
+        expireDateTo = this.dateToFrmtDate(expireDateTo);
+        expireDateFrom = this.dateToFrmtDate(expireDateFrom);
 
         if (expireDateFrom && !expireDateTo) {
             expireDateTo = expireDateFrom;
@@ -51,7 +53,7 @@ class MotdQueryController extends MotdController {
             expireDateFrom = expireDateTo;
         }
 
-        expireDateTo = expireDateTo ? moment(new Date(expireDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
+        // expireDateTo = expireDateTo ? moment(new Date(expireDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
         let params = {
             "motdSn":          this.domain.queryData.motdSn,

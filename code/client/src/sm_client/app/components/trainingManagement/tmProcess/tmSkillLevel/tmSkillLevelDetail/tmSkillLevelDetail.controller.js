@@ -64,7 +64,6 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
     }
 
     loadCommentData () {
-        $('#commentsText').attr('contenteditable', !this.isTmSkillLevelViewOnly());
         if (this.domain && this.domain.selectedListRow) {
             this.commentAttachmentSetting.attachmentGrp = this.domain.selectedListRow.attachmentGrp;
             if (this.domain.selectedListRow && this.domain.selectedListRow.skillLevelMtsn > 0) {
@@ -77,13 +76,13 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                     this.dataService.getMemo( memoRequestDto )
                         .then( data => {
-                            $("#commentsText").html(data.data.memoHtml);
+                            this.commentsText = data.data.memoHtml;
                         } );
                 } else {
-                    $("#commentsText").html("");
+                    this.commentsText = "";
                 }
             } else {
-                $("#commentsText").html("");
+                this.commentsText = "";
             }
         }
     }
@@ -124,6 +123,30 @@ class TmSkillLevelDetailController extends TmSkillLevelController {
 
     cleanup ( eventType, event ) {
         // return this.cleanupHandlerEvent ( eventType, event ) ;
+    }
+
+    getEditorConfigForComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentsChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isTmSkillLevelViewOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsText',
+            "readOnly": 'vm.isTmSkillLevelViewOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 855E10148A95357FBE38F4440C2BFD9C01979B2AE117A717BF98E64830318D2D
+// LINT_TAG DA5A5FE084FBFBE195913956607C8E381015374A99D07BD361EE83CA9CE7E458
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -16,6 +16,8 @@ class MdManufacturingPlanController extends masterDataController {
         this.mdManufacturingPlanService = mdManufacturingPlanService;
         this.vari = this.dataService.returnLanguage();
         this.operationCodeAccessType = this.userData.menuAccessMap.MDfrmOperation953 ? this.userData.menuAccessMap.MDfrmOperation953.accessType : "N";
+        this.routingAccessType = this.userData.menuAccessMap.MDfrmRouting953 ? this.userData.menuAccessMap.MDfrmRouting953.accessType : "N";
+        this.hideRoutingTab = this.routingAccessType == "N";
 
         if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan")) {
             this.domain.clear();
@@ -257,7 +259,7 @@ class MdManufacturingPlanController extends masterDataController {
 
     disabledPriorReleasedPlan() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-        || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue == 'T'
+        || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue === 'T'
         || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
         || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwPriorRlsPlan == 'F';
     }
@@ -265,7 +267,7 @@ class MdManufacturingPlanController extends masterDataController {
     disabledPriorReleasedPlanCheckbox() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord)
             || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
-            || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwRmvHold == 'F';
+            || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwRmvHold == 'F' || this.$state.current.name != 'app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview';
     }
 
     canUpdatePlan() {
@@ -281,7 +283,9 @@ class MdManufacturingPlanController extends masterDataController {
         this.messageDialogBoxService.show(this.getVariMessage("YOU_ARE_ABOUT_TO_INCREMENT_THE_PLAN_REVISION_AND_CHANGE_THE_PLAN_APPROVAL_STATUS_TO_NEW_DO_YOU_WISH_TO_CONTINUE"),
             this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.updatePlanRevision();
+                this.updatePlanRevision().then(()=>{
+                    this.$state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview');
+                });
             }
         });
     }
@@ -292,15 +296,23 @@ class MdManufacturingPlanController extends masterDataController {
             "planRevision": this.domain.currentSelectedRecord.planRevision,
             "businessUnit": this.userData.businessUnit
         };
-        this.dataService.updateManufacturingPlanForMfg(params)
+        return this.dataService.updateManufacturingPlanForMfg(params)
             .then(result => result.data)
             .then(data => {
                 if (data.message) {
                     this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    this.domain.currentSelectedRecord = data.manufacturingPlan;
-                    this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
-                    this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
+                    data.manufacturingPlan.priorPlanOnHoldValue = data.manufacturingPlan.priorPlanOnHold === 'T' ? true : false;
+                    this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
+                    this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                    let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
+                    if (previousPlanIndex != -1) {
+                        this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                        this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                    } else {
+                        this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                        this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
+                    }
                     this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
                 }
             });
@@ -318,7 +330,17 @@ class MdManufacturingPlanController extends masterDataController {
                     if (data.message) {
                         this.showWarningMessage(data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     } else {
-                        this.removeFromGrid();
+                        this.domain.currentSelectedRecordOriginalData = data.manufacturingPlan;
+                        this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
+                        let previousPlanIndex = this.domain.manufacturingPlanListGridData.findIndex(row => row.planNumber == this.domain.currentSelectedRecord.planNumber);
+                        if (previousPlanIndex != -1) {
+                            this.domain.manufacturingPlanListGridData.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                            this.domain.manufacturingPlanListGridDataResult.splice(previousPlanIndex, 1, this.domain.currentSelectedRecord);
+                        } else {
+                            this.domain.manufacturingPlanListGridData.push(this.domain.currentSelectedRecord);
+                            this.domain.manufacturingPlanListGridDataResult.push(this.domain.currentSelectedRecord);
+                        }
+                        this.scope.$broadcast('MANUFACTURING_PLAN_RECORD_CHANGED');
                     }
                 });
             }
@@ -371,13 +393,13 @@ class MdManufacturingPlanController extends masterDataController {
                     }
                     let routingData = data.data;
                     let findForm = {
-                        "partNumber":            this.domain.currentSelectedRecord.partNumber,
-                        "disablePartNumber":     true,
-                        "partRevision":          this.domain.currentSelectedRecord.partRevision,
-                        "disablePartRevision":   true,
-                        "alternate":             this.domain.currentSelectedRecord.alternate,
-                        "templateRouteCodeUsed": routingData.gRouteCode ? routingData.gRouteCode.routeCode : null,
-                        "disableRouteCodeUsed":  true
+                        "partNumber":          this.domain.currentSelectedRecord.partNumber,
+                        "disablePartNumber":   true,
+                        "partRevision":        this.domain.currentSelectedRecord.partRevision,
+                        "disablePartRevision": true,
+                        "alternate":           this.domain.currentSelectedRecord.alternate,
+                        // "templateRouteCodeUsed": routingData.gRouteCode ? routingData.gRouteCode.routeCode : null,
+                        // "disableRouteCodeUsed":  true
                     };
                     openWorkOrderFindForm(this, null, null, null, true, findForm, true);
                     angular.element('WorkOrderFind').modal('show');
@@ -388,6 +410,10 @@ class MdManufacturingPlanController extends masterDataController {
 
     recordChanged() {
         this.domain.recordEdited = true;
+    }
+
+    openAuditHistory() {
+        this.scope.$broadcast('GET_MANUFACTURING_PLAN_AUDITS');
     }
 }
 

@@ -1,97 +1,104 @@
 package scenarios.CodeMaintenance.SubscriptionIdentifier;
 
-import java.util.Random;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
+import pages.ReceivingInspectionModule.ReceivingInspection;
 
 public class TC016_01_General extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
+	ReceivingInspection receivingInspection;
 
 	public TC016_01_General(BaseClass obj) 
 	{
 		super(obj);
 		this.obj=obj;
-
 	}
-
-
+	
 	public void subscriptionIdentifier_General()
 	{
 		obj.driver = driver;
-
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
+		receivingInspection = new ReceivingInspection(obj);
+		int iteration = 1;
+
 		String loginId = retrieve("LoginId");
 		String subscriptionIdentifier = retrieve("SubscriptionIdentifier");
 		String description = retrieve("Description");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("Login ID", loginId);
 		administration.clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Subscription Identifier");
 
 		//WR-35484-MK0040.04
 		testStepInfo("WR-35484-MK0040.04");
-		clickOnConfigurationButton("New","pageContent");
-		administration.verifyCurrentTab("Subscription Identifier");
-		String newSubscriptionIdentifier = subscriptionIdentifier+"_"+new Random().nextInt(9999);
-		administration.validateSubscriptionIdentifier("Subscription Identifier", newSubscriptionIdentifier);
-		administration.validateSubscriptionIdentifier("Description", description);
-		clickOnConfigurationButton("Save","pageContent");
-		administration.verifyDataisAlreadyCreated("Country Code","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok",newSubscriptionIdentifier);
-		clickOnConfigurationButton("Save","pageContent");
+		setValueInSpecificField("print-view-container", "Subscription Identifier", subscriptionIdentifier, false);
+		clickOnConfigurationButton("Ok","print-view-container");
+		if(verifyGridIsEmpty("CodeMaintenanceSubscriptionIdentifierGridContainer")) {
+			clickOnTab("Query");
+			setValueInSpecificField("print-view-container", "Subscription Identifier", subscriptionIdentifier, false);
+			receivingInspection.selectDeselectCheckboxInReceivingInspection("Active", false);
+			clickOnConfigurationButton("Ok","print-view-container");
+			if(verifyGridIsEmpty("CodeMaintenanceSubscriptionIdentifierGridContainer")){
+				iteration = 2;
+			}else{
+				administration.clickOnButtonTitle("Reactivate");
+			}
+		}
+		for(int i=1; i<=iteration; i++) {
+			clickOnConfigurationButton("New", "pageContent");
+			administration.verifyCurrentTab("Subscription Identifier");
+			administration.validateSubscriptionIdentifier("Subscription Identifier", subscriptionIdentifier);
+			administration.validateSubscriptionIdentifier("Description", description);
+			clickOnConfigurationButton("Save", "pageContent");
+		}
+		administration.verifyDataisAlreadyCreated("Country Code","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok", subscriptionIdentifier);
+		clickOnConfigurationButton("Cancel","pageContent");
 		clickOnTab("Query");
-		administration.clickok("Ok");			
+		administration.clickok("Ok");
 		clickOnTab("List");
-		administration.verifyuserMayCreateRecord("CodeMaintenanceSubscriptionIdentifierGridContainer", newSubscriptionIdentifier,"Subscription Identifier");
+		filterGridColumn("Subscription Identifier", subscriptionIdentifier);
+		administration.verifyuserMayCreateRecord("CodeMaintenanceSubscriptionIdentifierGridContainer", subscriptionIdentifier,"Subscription Identifier");
 		
 		//WR-35484-MK0040.20
 		testStepInfo("WR-35484-MK0040.20");
-		administration.clickOnExistingRow("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+		administration.clickOnExistingRow("Subscription Identifier", subscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		administration.movetobutton("Delete");
 		administration.clickonPopupButton("Delete Record?", "No");
-		administration.verifyTableContains("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+		administration.verifyTableContains("Subscription Identifier", subscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 
-		
 		//WR-35484-MK0040.05
 		testStepInfo("WR-35484-MK0040.05");
-		administration.clickOnExistingRow("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+		administration.clickOnExistingRow("Subscription Identifier", subscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		administration.movetobutton("Delete");
 		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		verifyRecordIsDeleted("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 
-		
 		//WR-35484-MK0040.09
 		testStepInfo("WR-35484-MK0040.09");
 		clickOnTab("Query");
 		administration.clickOnCountryCodeActiveCheckboxtoMakeInactive("Active");
-		//administration.verifyDivCheckboxState("Active","false");
 		administration.clickok("Ok");
-		administration.verifyTableContains("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
-		
-		
+		filterGridColumn("Subscription Identifier", subscriptionIdentifier);
+		administration.verifyTableContains("Subscription Identifier", subscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+
 		//WR-35484-MK0040.06
 		testStepInfo("WR-35484-MK0040.06");
-		administration.clickOnExistingRow("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+		administration.clickOnExistingRow("Subscription Identifier", subscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		scrollToTop();
 		scrollToTop();
 		administration.clickOnButton("Reactivate");
 		clickOnTab("Query");
-		//clickOnButton("Reactivate");	
-		//Go back to query tab and reset check box to active for future test steps:
 		administration.clickOnCountryCodeInActiveCheckboxtoMakeActive("Active");
 		administration.clickok("Ok");
-		administration.verifyuserMayCreateRecord("CodeMaintenanceSubscriptionIdentifierGridContainer", newSubscriptionIdentifier, "Subscription Identifier");		
+		filterGridColumn("Subscription Identifier", subscriptionIdentifier);
+		administration.verifyuserMayCreateRecord("CodeMaintenanceSubscriptionIdentifierGridContainer", subscriptionIdentifier, "Subscription Identifier");
 	
 		//WR-35484-MK0040.07
 		testStepInfo("WR-35484-MK0040.07");
@@ -118,7 +125,7 @@ public class TC016_01_General extends ApplicationKeywords{
 		administration.verifyColumnHeader("Description", "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		administration.verifyColumnHeader("TIP Default", "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		administration.verifyColumnHeader("Business Unit", "CodeMaintenanceSubscriptionIdentifierGridContainer");
-		administration.clickOnExistingRow("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+		administration.clickOnExistingRow("Subscription Identifier", subscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		
 		//WR-35484-MK0040.14
 		testStepInfo("WR-35484-MK0040.14");
@@ -131,13 +138,11 @@ public class TC016_01_General extends ApplicationKeywords{
 		administration.validateInputFieldDisplayed("Description");
 		administration.validateInputFieldDisplayed("Business Unit");
 		administration.validateDivCheckboxDisplayedFalseI2("TIP Default");
-		
-		
+
 		//WR-35484-MK0040.15
 		testStepInfo("WR-35484-MK0040.15");
 		clickOnTab("Query");
 		administration.clickok("Ok");
-	    waitTime(2);
 		administration.verifyCurrentTab("List");
 
 		//WR-35484-MK0040.17
@@ -150,7 +155,6 @@ public class TC016_01_General extends ApplicationKeywords{
 		testStepInfo("WR-35484-MK0040.18");
 		administration.validateDivCheckboxDisplayedFalseI2("TIP Default");
 
-		
 		//WR-35484-MK0040.21
 		testStepInfo("WR-35484-MK0040.21");
 		//NOTE: The subscriptionIdentifier used here should have the check box on this screen unchecked since it defaults that way when creating a new record.
@@ -158,45 +162,52 @@ public class TC016_01_General extends ApplicationKeywords{
 		clickOnConfigurationButton("New","pageContent");
 		administration.verifyCurrentTab("Subscription Identifier");
 		administration.verifyInputFieldEnabled("Subscription Identifier");			
-		administration.enterDatainInputBox("Subscription Identifier", newSubscriptionIdentifier);
+		administration.enterDatainInputBox("Subscription Identifier", subscriptionIdentifier);
 		administration.enterDatainInputBox("Description", description);
 		clickOnConfigurationButton("Save","pageContent");
-		waitTime(2);
 		administration.clickonPopupButton("A duplicate record exists. Please re-enter.", "Ok");
 		clickOnConfigurationButton("Cancel","pageContent");
-	
-	
+
 		//WR-35484-MK0040.01
 		testStepInfo("WR-35484-MK0040.01");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
+		filterGridColumn("Security Group", "SUPERUSER");
+		accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "N");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
+		administration.selectMenuItemProcessAccessType("Access Type", "Subscription Identifier","Form","N");
 		clickOnAccessControlButton("Save","tab_identification");
+
+		clickOnTab("Security Group List");
+		filterGridColumn("Security Group", "ENGINEER");
+		accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
+		clickOnTab("Menu Item Access");
+		administration.selectMenuItemProcessAccessType("Access Type", "Subscription Identifier","Form","N");
+		clickOnAccessControlButton("Save","tab_identification");
+
 		logout();
 		login();
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayNotPresent("Subscription Identifier");
-		
-		
+
 		//WR-35484-MK0040.02
 		testStepInfo("WR-35484-MK0040.02");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
+		filterGridColumn("Security Group", "SUPERUSER");
+		accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "V");
-		administration.scrollUpMenuItemAccess();
-		administration.clickOnTabs("Menu Item Access");
-		waitTime(2);
+		administration.selectMenuItemProcessAccessType("Access Type", "Subscription Identifier","Form","V");
 		clickOnAccessControlButton("Save","tab_identification");
+
+		clickOnTab("Security Group List");
+		filterGridColumn("Security Group", "ENGINEER");
+		accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
+		clickOnTab("Menu Item Access");
+		administration.selectMenuItemProcessAccessType("Access Type", "Subscription Identifier","Form","V");
+		clickOnAccessControlButton("Save","tab_identification");
+
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -208,16 +219,25 @@ public class TC016_01_General extends ApplicationKeywords{
 		testStepInfo("WR-35484-MK0040.03");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
-		accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
 		accessControl.selectDropdownMenuItemAccessValue("AC");
+		filterGridColumn("Security Group", "SUPERUSER");
+		accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
 		clickOnTab("Menu Item Access");
-		administration.clickonMenuItemAccessDropdownIcon("Access Type","Subscription Identifier","tab_identification","Form");
-		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-		administration.scrollUpMenuItemAccess();
+		administration.selectMenuItemProcessAccessType("Access Type", "Subscription Identifier","Form","E");
 		accessControl.SelectValueFromDropdownMenuItemAccess("E");
 		clickOnButton("Default All");
-		waitTime(2);
 		clickOnAccessControlButton("Save","tab_identification");
+		clickOnAccessControlButton("Save","tab_identification");
+
+		clickOnTab("Security Group List");
+		filterGridColumn("Security Group", "ENGINEER");
+		accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
+		clickOnTab("Menu Item Access");
+		administration.selectMenuItemProcessAccessType("Access Type", "Subscription Identifier","Form","E");
+		accessControl.SelectValueFromDropdownMenuItemAccess("E");
+		clickOnButton("Default All");
+		clickOnAccessControlButton("Save","tab_identification");
+
 		logout();
 		login();
 		clickOnSideTab("Access Control");
@@ -230,54 +250,17 @@ public class TC016_01_General extends ApplicationKeywords{
 		testStepInfo("To Stablize the application");
 		administration.clickOnTabs("Query");
 		clickOnButton("Ok");
-		waitTime(2);
-		administration.clickOnExistingRow("Subscription Identifier", newSubscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
+		administration.clickOnExistingRow("Subscription Identifier", subscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		administration.movetobutton("Delete");
 		administration.clickonDeletePopupButton("Delete Record?", "Yes");
-		
-	
+
 		//TODO: WR-35484-MK0040.10 - Must be logged in to MBU for this one
 		//TODO: WR-35484-MK0040.11 - Must be logged in to MBU for this one
 		//TODO: WR-35484-MK0040.12 - Must be logged in to MBU for this one
 		//WR-35484-MK0040.19 - Out of Scope: Requirement related to Report Printing.
 
-
-		if(accessControl.testFailure || administration.testFailure||login_logout.testFailure) {
+		if(accessControl.testFailure || administration.testFailure || receivingInspection.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

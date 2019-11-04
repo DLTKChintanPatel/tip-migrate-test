@@ -1,14 +1,13 @@
-// LINT_TAG 79C63A7D670AF3FED6F3E4D49FCACCAF3E2708BCE3F9CB62A619DF6FD11E286D
+// LINT_TAG 93D130150D779B3E7F292E5F1FBF697E89CB8E1BE583C9C3E430B04C2BE0C3EE
 'use strict';
 import $log from 'hlog';
 
 const AP = new WeakMap();
-class PlanningApprovalTypeDomain{
-    constructor(){
+class PlanningApprovalTypeDomain {
+    constructor() {
         this.resetDomain();
     }
-    
-    
+
     clear () {
         AP.set( this, {} );
         this.recordEdited = false;
@@ -19,35 +18,34 @@ class PlanningApprovalTypeDomain{
         this.screenIsViewOnly = false;
         this.relationDataEdited = false;
         this.queryModel = {
-            active: true
+            "active": true
         };
     }
-    
-    setUserData(data){
+
+    setUserData(data) {
         this.userData = data;
     }
 
     resetDomain() {
-
         this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: true,
-            Delete: true,
-            Accept: true,
-            Cancel: true,
-            Reactive: true
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      true,
+            "Delete":   true,
+            "Accept":   true,
+            "Cancel":   true,
+            "Reactive": true
         };
 
-        this.hideBtn={
-            New: false,
-            Delete: false,
-            Accept: false,
-            Cancel: false,
-            Reactive: true 
-        }
+        this.hideBtn = {
+            "New":      false,
+            "Delete":   false,
+            "Accept":   false,
+            "Cancel":   false,
+            "Reactive": true
+        };
 
         this.gridData = [];
         this.currentRecordIndex = -1;
@@ -55,26 +53,23 @@ class PlanningApprovalTypeDomain{
         this.visibleItems = [];
 
         this.resetQueryModel();
-
     }
 
     setQueryModeBtnState() {
-
         this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: false,
-            Delete: true,
-            Accept: true,
-            Cancel: true,
-            Reactive: true
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      false,
+            "Delete":   true,
+            "Accept":   true,
+            "Cancel":   true,
+            "Reactive": true
         };
     }
 
     setBrowseModeBtnState() {
-
         let index = this.currentRecordIndex;
         this.hideBtn.New = !this.isActiveQuery;
         this.hideBtn.Delete = !this.isActiveQuery;
@@ -82,74 +77,69 @@ class PlanningApprovalTypeDomain{
         this.hideBtn.Cancel = !this.isActiveQuery;
         this.hideBtn.Reactive = this.isActiveQuery;
 
-
         if (this.visibleItems.length > 1) {
-
             this.disableBtn = {
-                First: index == 0,
-                Prev: index == 0,
-                Next: index == (this.visibleItems.length - 1),
-                Last: index == (this.visibleItems.length - 1),
+                "First": index == 0,
+                "Prev":  index == 0,
+                "Next":  index == (this.visibleItems.length - 1),
+                "Last":  index == (this.visibleItems.length - 1),
 
-                New: false,
+                "New": false,
 
-                Delete: (this.visibleItems.length == 0)
+                "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rStatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
 
-                Accept: true,
-                Cancel: true,
-                Reactive: (this.currentRecordIndex == -1)
+                "Accept":   true,
+                "Cancel":   true,
+                "Reactive": (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rStatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
-            }
-        }
-        else {
-
+            };
+        } else {
             this.disableBtn = {
-                First: true,
-                Prev: true,
-                Next: true,
-                Last: true,
+                "First": true,
+                "Prev":  true,
+                "Next":  true,
+                "Last":  true,
 
-                New: false,
+                "New": false,
 
-                Delete: (this.visibleItems.length == 0)
+                "Delete": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rStatus == 'I')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit),
-                Accept: true,
-                Cancel: true,
-                Reactive: (this.visibleItems.length == 0)
+                "Accept":   true,
+                "Cancel":   true,
+                "Reactive": (this.visibleItems.length == 0)
                     || (this.currentRecordIndex == -1)
                     || (this.currentSelectedRecord.rStatus == 'A')
                     || (this.currentSelectedRecord.businessUnit != this.userData.businessUnit)
-            }
+            };
         }
     }
 
     setEditModeBtnState() {
-
         this.disableBtn = {
-            First: true,
-            Prev: true,
-            Next: true,
-            Last: true,
-            New: true,
-            Delete: true,
-            Accept: false,
-            Cancel: false,
-            Reactive: true
+            "First":    true,
+            "Prev":     true,
+            "Next":     true,
+            "Last":     true,
+            "New":      true,
+            "Delete":   true,
+            "Accept":   false,
+            "Cancel":   false,
+            "Reactive": true
         };
     }
 
     resetQueryModel() {
         this.queryModel = {
-            active: true,
-            planningApprovalType: '',
-            planningApprovalDesc: '',
-            approvalGroup: ''
+            "active":               true,
+            "planningApprovalType": '',
+            "planningApprovalDesc": '',
+            "approvalGroup":        ''
         };
     }
 
@@ -181,7 +171,7 @@ class PlanningApprovalTypeDomain{
 
     updateNavigationButtonState() {
         let total = this.recordList.length;
-        this.btnDisabled.first = this.currentSelectedRecord == 0
+        this.btnDisabled.first = this.currentSelectedRecord == 0;
     }
 
     static factory() {

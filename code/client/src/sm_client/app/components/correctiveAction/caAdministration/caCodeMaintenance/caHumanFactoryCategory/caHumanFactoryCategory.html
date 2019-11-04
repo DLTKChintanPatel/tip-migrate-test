@@ -14,7 +14,7 @@
             <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button class="btn" title="End" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
             <button class="btn" title="New" ng-disabled="vm.domain.createNewDisable || vm.domain.viewOnly" ng-click="vm.createRecord()"><i class="glyphicon glyphicon-plus noMargin"></i></button>
-            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.viewOnly" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
+            <button class="btn" title="Delete" ng-disabled="vm.domain.deleteDisable || vm.domain.viewOnly || vm.domain.currentSelectedRecord.rstatus == 'I'" ng-click="vm.deleteRecord()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" title="Save" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.saveData()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" title="Cancel" ng-disabled="vm.domain.saveDataDisable || vm.domain.viewOnly" ng-click="vm.cancelData()"><i class="glyphicon glyphicon-remove noMargin"></i></button>                      
         </div>
@@ -49,7 +49,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="agWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="agWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

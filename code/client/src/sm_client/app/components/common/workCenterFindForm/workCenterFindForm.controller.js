@@ -110,6 +110,9 @@ class WorkCenterFindFormController {
 
     workCenterGridClickCancel() {
         this.clearFields();
+        if (parentScope.workCenterFindFormClickCancel) {
+            parentScope.workCenterFindFormClickCancel();
+        }
     }
 
     clearFields() {

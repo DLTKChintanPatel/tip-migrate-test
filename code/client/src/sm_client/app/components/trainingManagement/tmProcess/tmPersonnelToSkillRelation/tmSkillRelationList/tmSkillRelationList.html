@@ -80,7 +80,7 @@
         <div class="col-md-12 col-sm-12 col-xs-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                <div id="commentsText" contenteditable="false" ng-model="vm.commentsText" ng-change="vm.commentsChanged()" class="form-control input-md input-sm" style="overflow:auto;height:200px"></div>
+                <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfigForComments()"></div>
                 <attachmentbar class="dropdown" settings="vm.commentAttachmentSetting" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </fieldset>
         </div>
@@ -102,7 +102,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="tmSkillRelationListByPersonnelYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="tmSkillRelationListByPersonnelYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -143,7 +143,7 @@
                         <input type="text" class="form-control" ng-model="vm.testModalRecord.testResult" readonly name="none" autocomplete="off">                    
                     </div>
                     <div class="col-md-4">
-                        <select ng-model="vm.domain.testModalRecord.newTestResult" class="form-control"  ng-options="temp for temp in vm.testResultArray" ></select>
+                        <select ng-model="vm.testModalRecord.newTestResult" class="form-control"  ng-options="temp for temp in vm.testResultArray" ></select>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
@@ -154,7 +154,7 @@
                         <input type="text" class="form-control" ng-model="vm.testModalRecord.dateTested" ng-attr-title="{{vm.testModalRecord.dateTested}}"  readonly name="none" autocomplete="off">
                     </div>
                     <div class="col-md-4">
-                        <input type="date" class="form-control" ng-model="vm.testModalRecord.newDateTested">
+                        <input type="date" class="form-control" ng-model="vm.testModalRecord.newDateTested" max="{{vm.currentDate}}">
                     </div>
                 </div>
             </div>
@@ -167,7 +167,7 @@
 </div>
 
 <!-- Emp to Skill Audit Modal -->
-<div class="modal fade" id="empToSkillLevelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="empToSkillLevelAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -214,7 +214,7 @@
                     <div class="col-md-12 col-sm-12 col-xs-12">
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
-                            <div id="commentsTextAudit" contenteditable="false" ng-model="vm.commentsTextAudit" class="form-control input-md input-sm" style="overflow:auto;height:200px"></div>
+                            <div id="commentsTextAuditContainer" dx-html-editor="vm.getEditorConfigForCommentsAudit()"></div>
                             <attachmentbar class="dropdown" settings="vm.commentAttachmentAuditSetting"></attachmentbar>
                         </fieldset>
                     </div>
@@ -228,4 +228,4 @@
 </div>
 
 <!-- Skill Level Find Form -->
-<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
+<tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipskilllevelfindform"></tipskilllevelfindform>

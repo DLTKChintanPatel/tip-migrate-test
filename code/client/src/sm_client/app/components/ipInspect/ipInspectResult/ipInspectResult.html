@@ -16,7 +16,8 @@
                 </div>
             <div class="col-xs-12">
                 <div class="col-xs-12" id="resultInstructionsContainer">
-                    <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                    <!-- <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == 'C' && this.domain.inspectDetails.ipPwadmin.editClosedInsp == 'F')" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea> -->
+                    <div id="inspRemMemoContainer" dx-html-editor="vm.getEditorConfigForInspRem()"></div>
                     <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -146,7 +147,8 @@
                     </div>
                 <div class="col-xs-12">
                     <div class="col-xs-12" id="resultInstructionsContainer">
-                        <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea>
+                        <!-- <textarea ng-change="vm.updateInstructionRemarks()" id="instructionsMemo" ng-readonly="!vm.canEditIP() || vm.domain.inspectDetails.ipRec.inspStatus == 'C'" ng-model="vm.currentInspectorRemarks" class="form-control textarea-smaller" rows="5"></textarea> -->
+                        <div id="inspRemMemoNonTraceContainer" dx-html-editor="vm.getEditorConfigForInspRem()"></div>
                         <attachmentbar  settings="vm.inspectorRemarksAttachSettings" save-parent="vm.saveinspectorRemarksAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
@@ -472,7 +474,7 @@
 </div>
 
 <!-- validateToolsWarnModal -->
-<div class="modal3 fade" id="#validateToolsWarnModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="#validateToolsWarnModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;"ng-trim="false">
@@ -491,7 +493,7 @@
     </div>
 </div>
 <!-- validateToolsPreventModal-->
-<div class="modal3 fade" id="#validateToolsPreventModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal3" id="#validateToolsPreventModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;"ng-trim="false">

@@ -1,4 +1,4 @@
-// LINT_TAG 1A81750E40FCE91E59B9BF3F6A044025AB1900D7CC2EF6F01A347CA072027495
+// LINT_TAG 940734C620FCBC1D9023EE7F6D1495D8EC9F8153F4F42069C56687E4F96E4FCA
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -18,6 +18,7 @@ import { openStandardTextFindForm } from '../../../common/standardTextFindForm/s
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 import { openMaintenanceDetails } from '../../../gageAndTool/common/maintenanceDetails/maintenanceDetails.controller';
+import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class GtProcessPmResultsController extends GtResultController {
     constructor(gtProcessPmResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService) {
@@ -250,13 +251,11 @@ class GtProcessPmResultsController extends GtResultController {
 
     loadResultRemarks() {
         let self = this;
-        $("#inspRemarks").attr('contenteditable', !this.screenIsReadOnly());
         this.currentPrevMaintRec.isRemarkRevised = 'F';
         this.getMemoText(this.currentPrevMaintRec.calRecMtsn).then(data => {
             self.timeout(function () {
                 self.currentPrevMaintRec.remarkText = data;
                 self.orignalPrevMaintRec.remarkText = data;
-                $("#inspRemarks").html(data);
             });
         }).catch(err => {
             // self.showWarningMessages(err);
@@ -343,6 +342,26 @@ class GtProcessPmResultsController extends GtResultController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.toolNum,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     // col.validationRules = [
                     //     {
                     //         type: "required",
@@ -398,17 +417,19 @@ class GtProcessPmResultsController extends GtResultController {
             "ngChangeEventName": "screenDataModified",
         },
         {
-            "id":                    "supplier",
-            "elementType":           "searchableinput",
-            "displayLabelID":        "SUPPLIER",
-            "isVisible":             true,
-            "isReadOnly":            true,
-            "dataSourceName":        "currentPrevMaintRec",
-            "bindValue":             "supplier",
-            "ngClickEventName":      "handleSupplierFindForm",
-            "isRequiredIconVisible": false,
-            "ngChangeEventName":     "screenDataModified",
-            "ngBlurEventName":       "checkSupplier"
+            "id":                      "supplier",
+            "elementType":             "searchableinput",
+            "displayLabelID":          "SUPPLIER",
+            "isVisible":               true,
+            "isReadOnly":              true,
+            "dataSourceName":          "currentPrevMaintRec",
+            "bindValue":               "supplier",
+            "ngClickEventName":        "handleSupplierFindForm",
+            "isRequiredIconVisible":   false,
+            "ngChangeEventName":       "screenDataModified",
+            "ngBlurEventName":         "checkSupplier",
+            "isDrilldown":             true,
+            "drilldownClickEventName": "supplierDrillDownOpen"
 
         },
         {
@@ -1255,7 +1276,6 @@ class GtProcessPmResultsController extends GtResultController {
     }
 
     remarkChanged() {
-        this.currentPrevMaintRec.remarkText = $("inspRemarks").html();
         this.currentPrevMaintRec.isRemarkRevised = 'T';
         this.screenDataModified();
     }
@@ -1284,6 +1304,48 @@ class GtProcessPmResultsController extends GtResultController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.remarkChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.screenIsReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentPrevMaintRec.remarkText',
+            "readOnly": 'vm.screenIsReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.currentPrevMaintRec.supplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.currentPrevMaintRec.siteCode);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            //this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

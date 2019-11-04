@@ -50,16 +50,16 @@
             </div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin && vm.chTypeDomain && !vm.chTypeDomain.showHistory && vm.userData.menuAccessMap.CHfrmChType506.accessType == 'E'">
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromChUIConfig && vm.userData.isWebAdmin && vm.chTypeDomain && !vm.chTypeDomain.showHistory && vm.userData.menuAccessMap.CHfrmChType506.accessType == 'E'">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
-        </div>
+        </div> -->
     </div>
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessChIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal2" id="warningMessChIdent" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -77,7 +77,7 @@
 </div>
 
 <!-- Yes/No Warning Model -->
-<div class="modal2 fade" id="warningMessYesNoChIdent" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal2" id="warningMessYesNoChIdent" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -97,7 +97,7 @@
 </div>
 
 <!-- workflow data modal -->
-<div class="modal fade" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="workflowModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -200,7 +200,7 @@
 </div>
 
 <!-- Physical Accountability data modal -->
-<div class="modal fade" id="physicalAccountabilityModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" id="physicalAccountabilityModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px;">
         <div class="modal-content">
@@ -316,7 +316,7 @@
 </div>
 
 <!-- For Serial warning model -->
-<div class="modal fade" id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMessForSerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -335,7 +335,7 @@
 </div>
 
 <!-- For Serial warning model -->
-<div class="modal fade" id="warningMessForSerialRequired" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" id="warningMessForSerialRequired" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -352,7 +352,7 @@
 </div>
 
 <!-- For Lot warning model -->
-<div class="modal fade" id="warningMessForLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMessForLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -368,7 +368,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="workflowWarningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -386,7 +386,7 @@
 
 
 <!-- Tracebility model -->
-<div class="modal fade" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="tracebility" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -410,7 +410,7 @@
 </div>
 
 <!--Trace by Lot model -->
-<div class="modal fade" id="traceByLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="traceByLot" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 50px;">
         <div class="modal-content">
             <div class="modal-body">
@@ -481,7 +481,7 @@
 </div>
 
 <!--Trace by Serial model -->
-<div class="modal fade" id="traceBySerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="traceBySerial" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -649,8 +649,6 @@
         </div>
     </div>
 </div>
-
-<tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
 
 <!--Saving Confirmation-->
 <div class="modal" id="warnOnUnSavedData" tabindex="-1" role="dialog" aria-labelledby="myModalLabel">
@@ -824,7 +822,7 @@
     </div>
 </div>
 
-<div class="modal fade" id="associatedWorkOrders" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal" id="associatedWorkOrders" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 10px;">
     <div class="modal-dialog modal-lg" role="document">
         <div class="modal-content">
@@ -885,7 +883,7 @@
     </div>
 </div>
 
-<div class="modal2 fade" id="assocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal2" id="assocWoQty" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -915,44 +913,25 @@
 </div>
 
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-
-<tipalternatepartfindform lang="vm.vari[0]" pagescope="vm"></tipalternatepartfindform>
-
-<tipcontractfindform lang="vm.vari[0]" pagescope="vm"></tipcontractfindform>
-
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
-
-<tipfactoryfindform lang="vm.vari[0]" pagescope="vm"></tipfactoryfindform>
-
-<tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
-
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
-
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
-
-<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductgroupfindform>
-
-<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm"></tipproductsubgroupfindform>
-
-<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
-
-<tipprogramfindform lang="vm.vari[0]" pagescope="vm"></tipprogramfindform>
-
-<tipprojectfindform lang="vm.vari[0]" pagescope="vm"></tipprojectfindform>
-
-<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
-
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-
-<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm"></tipworkcenterfindform>
-
-<tipworkorderfindform lang="vm.vari[0]" pagescope="vm"></tipworkorderfindform>
-
+<!-- <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->
+<!-- <tipalternatepartfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipalternatepartfindform'></tipalternatepartfindform>
+<tipcontractfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipcontractfindform'></tipcontractfindform> -->
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipcustomerfindform'></tipcustomerfindform>
+<!-- <tipfactoryfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipfactoryfindform'></tipfactoryfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tiplocationfindform'></tiplocationfindform>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipoperationfindform'></tipoperationfindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tippartnumberfindform'></tippartnumberfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipponumberfindform'></tipponumberfindform>
+<tipproductgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipproductgroupfindform'></tipproductgroupfindform>
+<tipproductsubgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipproductsubgroupfindform'></tipproductsubgroupfindform>
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipprocesscodefindform'></tipprocesscodefindform>
+<tipprogramfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipprogramfindform'></tipprogramfindform>
+<tipprojectfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipprojectfindform'></tipprojectfindform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipreceiverfindform'></tipreceiverfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipsupplierfindform'></tipsupplierfindform>
+<tipworkcenterfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipworkcenterfindform'></tipworkcenterfindform>
+<tipworkorderfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipworkorderfindform'></tipworkorderfindform> -->
 <tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>
-
 <tiptwopaneform lang='vm.vari[0]' pagescope='vm'></tiptwopaneform>
 
 <!-- Data segment find form -->

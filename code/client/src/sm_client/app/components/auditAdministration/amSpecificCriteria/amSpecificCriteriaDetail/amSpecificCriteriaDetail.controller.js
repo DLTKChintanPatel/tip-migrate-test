@@ -1,4 +1,4 @@
-// LINT_TAG 82F86378A503BCE6530383E771AE2DB26307F5E8D9E36C1925C9CE01E7792355
+// LINT_TAG A0581A768598499FD352912F1836CA01D0C2BEEAED4D010EC7BB81ECC8E3B2E8
 'use strict';
 import $log from 'hlog';
 import AmSpecificCriteriaController from '../amSpecificCriteria.controller';
@@ -170,7 +170,6 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
     }
 
     loadInstructionMemoText () {
-        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -189,6 +188,7 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
                         this.domain.memoText = '';
                     }
                     this.dataLoading = false;
+                    this.domain.memoTextEdited = false;
                     deferred.resolve();
                 } );
         } else {
@@ -399,6 +399,46 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
                 break;
         }
         return doLogout;
+    }
+
+    updateTextFlags() {
+        this.domain.memoTextEdited = true;
+        this.isDataModified = true;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.width = '100%';
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.dataChanged();
+                    self.updateTextFlags();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.memoText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 

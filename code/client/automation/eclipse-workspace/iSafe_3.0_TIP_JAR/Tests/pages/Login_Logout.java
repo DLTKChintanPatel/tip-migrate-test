@@ -21,6 +21,7 @@ public class Login_Logout extends ApplicationKeywords{
 	private static final String btn_login = "This is the login button for sign page#id=login";
 	
 	private static final String login_logo="This is the home Page#xpath=//img[@alt='logo']";
+	private static final String side_menu_bar_locator = "Side menu bar locator#xpath=//ul[@id='sideBarMenu']/descendant::span[text()='Master Data']";
 	
 	public void enterUsername(String username){
 
@@ -41,6 +42,7 @@ public class Login_Logout extends ApplicationKeywords{
 			typeIn(txt_username, username);
 			typeIn(txt_password, password);
 			clickOn(btn_login);
+			waitForElementToBeVisible(side_menu_bar_locator, 180);
 			if(isElementPresent(login_logo)) {
 				testStepPassed("Login Sucessful");
 			}

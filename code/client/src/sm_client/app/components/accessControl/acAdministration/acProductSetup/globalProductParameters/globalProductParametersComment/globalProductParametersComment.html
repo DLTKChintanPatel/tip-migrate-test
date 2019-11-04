@@ -3,10 +3,7 @@
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</label>
-                <!--<textarea id="" class="form-control" rows="15" ng-model="vm.specificInstructionRecord.specificInstruction" ng-change="vm.updateSpecificInstructionText()" ng-readonly="vm.screenIsViewOnly"></textarea>-->
-                <!-- <div id="specificInstructionsText" dx-html-editor="vm.getEditorConfig()" contenteditable="true" class="form-control input-md" ng-change="vm.updateSpecificInstructionText()" ng-model="vm.specificInstructionRecord.specificInstruction" style="overflow:auto;height:350px"></div> -->
                 <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
-                
                 <attachmentbar class="dropup" settings="vm.globalParamsAttachmentSettings" save-parent="vm.saveGlobalParamsAttachment(attachmentGrp)"></attachmentbar>
             </div>
         </div>

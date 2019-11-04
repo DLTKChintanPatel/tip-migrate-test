@@ -1,4 +1,4 @@
-// LINT_TAG 46ACA00CD409F0B7D6C58B96F1F26EC36DD9B6C3804333969F45EC6B869DF826
+// LINT_TAG 1B41FCBD2A82557D9440EC079925264BA791C2CBBA53250F5CD7925B282D2A09
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -273,6 +273,7 @@ class CaListController extends CorrectiveActionController {
                 //Unlock ca record unselected row
                 super.unlockCa( e.currentDeselectedRowKeys[0].casn, true );
             }
+            this.domain.allSelectedListRows = e.selectedRowsData;
         };
 
         gridConfig.onRowClick = ( e ) => {
@@ -473,8 +474,15 @@ class CaListController extends CorrectiveActionController {
         if (dataGrid.pageSize() != 8) {
             dataGrid.pageSize(8);
         }
-        dataGrid.selectRows( this.domain.selectedListRow, preserve );
+        if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
+            dataGrid.selectRows( this.domain.allSelectedListRows, preserve );
+        } else {
+            dataGrid.selectRows( this.domain.selectedListRow, preserve );
+        }
         this.scrollToSelectedListRow(dataGrid, this.domain.currentCaRecordIndex);
+        let caData = this.domain.getCaData();
+        let caRecordRec = caData ? caData.caResults : {};
+        super.setHeaderInfo(caRecordRec, this.parentScope);
     }
 
     scrollToSelectedListRow(dataGrid, rowIndex) {

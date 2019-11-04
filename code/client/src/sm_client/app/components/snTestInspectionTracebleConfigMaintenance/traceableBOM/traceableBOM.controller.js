@@ -1,4 +1,4 @@
-// LINT_TAG 876A7BD16E0F819FF5994E2D38B46D0C00F31234A9656A7E635B9EA64735C286
+// LINT_TAG BE4AC9A809A489F2D63971673B90FB8F5E597E380DE3666567674DFEEC2D34DC
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -508,7 +508,6 @@ class TraceableBOMController extends ComponentController {
     }
 
     loadUlHistoryMemoText () {
-        $('#ulHistoryCommentsMemo').attr('contenteditable', false);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -537,7 +536,6 @@ class TraceableBOMController extends ComponentController {
     }
 
     loadLlHistoryMemoText () {
-        $('#llHistoryCommentsMemo').attr('contenteditable', false);
         var deferred = this.$q.defer();
         // crit instruction
         let memoTextReqDto = {
@@ -570,6 +568,11 @@ class TraceableBOMController extends ComponentController {
             const params = {
                 "ulsn":         this.domain.currentSelectedRecord.ulsn,
                 "rev":          this.domain.currentSelectedRecord.ulRev,
+                "bomConfigId":  this.domain.currentSelectedRecord.bomConfigId,
+                "bomRevision":  this.domain.currentSelectedRecord.bomRevision,
+                "ulPartNumber": this.domain.currentSelectedRecord.ulPartNumber,
+                "ulPartRev":    this.domain.currentSelectedRecord.ulPartRev,
+                "workOrder":    this.domain.currentSelectedRecord.workOrder,
                 "businessUnit": this.userData.businessUnit
             };
 
@@ -598,6 +601,81 @@ class TraceableBOMController extends ComponentController {
         //     this.domain.currentSelectedLowerRecord = null;
         //     this.domain.memoText =  "";
         // }
+    }
+
+    getEditorConfigUlCommentsMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateMemoText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly || !vm.domain.currentSelectedRecord';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.memoText',
+            "readOnly": 'vm.isScreenReadOnly || !vm.domain.currentSelectedRecord',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfiCopyBomCommentsMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'vm.isScreenReadOnly || !vm.domain.currentSelectedRecord';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.memoText',
+            "readOnly": 'vm.isScreenReadOnly || !vm.domain.currentSelectedRecord',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfiModifyKeyCommentsMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.modKeyMemo',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigUlHistoryCommentsMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ulHistoryMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigLlHistoryCommentsMemo() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.llHistoryMemoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

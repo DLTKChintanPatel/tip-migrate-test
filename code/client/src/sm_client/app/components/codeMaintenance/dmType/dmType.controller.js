@@ -1,4 +1,4 @@
-// LINT_TAG 6D3933111D7A5102B95CECFC256A500ADD4674BC17F424FB54F052E30B64C19A
+// LINT_TAG 6D9EB01FA91EB8FEAF270684C1CD56E1B5ECC3C72472E46A9C2FE30D4BE5CD5E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -117,6 +117,7 @@ class DMTypeController extends ComponentController {
                     this.domain.deleteDisable = false;
                     this.domain.saveDataDisable = true;
                     this.domain.edited = false;
+                    this.scope.$broadcast('SAVE_CONFIGURATION');
                 }
             }
         });
@@ -126,6 +127,7 @@ class DMTypeController extends ComponentController {
         this.domain.resetDMType();
         this.useHistory = "";
         this.scope.$broadcast('CANCEL_DATA');
+        this.scope.$broadcast('SELECTED_ROW_CHANGED');
     }
 
     createNewDMType() {
@@ -335,6 +337,7 @@ class DMTypeController extends ComponentController {
     }
 
     validateDispositionForce() {
+        let isValidationPassed = true;
         if (this.domain.dmType.reqReviewScheduled == "T") {
             if (this.domain.dmType.dmTypeCode === '' || this.domain.dmType.dmTypeCode === null || this.domain.dmType.dmTypeCode === undefined ) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_TYPE_CODE;
@@ -344,7 +347,7 @@ class DMTypeController extends ComponentController {
                         $("#dmTypeCode").focus();
                     }, 300);
                 };
-                return false;
+                isValidationPassed = false;
             }
             // else if (this.domain.dmType.frequencyNumber === '' || this.domain.dmType.frequencyNumber === null || this.domain.dmType.frequencyNumber === undefined) {
             //     this.warningMessage = this.vari[0].FREQUENCY_TYPE_MANDATE;
@@ -356,9 +359,8 @@ class DMTypeController extends ComponentController {
             //     }
             //     return false;
             // }
-        } else {
-            return true;
         }
+        return isValidationPassed;
     }
 
     checkShouldPreventStateChange() {

@@ -1,4 +1,4 @@
-// LINT_TAG FF01CF7EC93ADA3841E522DFC540964F613BA4268BA29F83AEE9F48C1E32C8A9
+// LINT_TAG F2C316008A92733C4DB8A6B76E05B678C3C4A0E8AEA304F897D8CF7D0413979B
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -10,7 +10,7 @@ import { openPersonnelClassFindForm } from '../../../../common/personnelClassFin
 
 class PersonnelMasterController extends TmPersonnelMasterController {
     constructor ( personnelMasterService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
-        super( 'personnelMaster', dataService, tmpersonnelmasterdomain, personnelMasterService, $state, $stateParams, $q, $scope, $timeout, $location );
+        super( 'personnelMaster', dataService, tmpersonnelmasterdomain, personnelMasterService, $state, $stateParams, $q, $scope, $compile, $timeout );
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -20,11 +20,12 @@ class PersonnelMasterController extends TmPersonnelMasterController {
         this.domain = tmpersonnelmasterdomain;
         this.warningMessOkClickAction = null;
         this.record = {};
+        this.findFormLoaded = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.record = angular.copy(this.domain.currentSelectedRecord);
             this.personnelMasterListData = angular.copy(this.domain.currentSelectedRecord.tmpersonnelJobDTO);
             this.convertDate(this.record);
-            $("#commentsText").attr("contenteditable", !this.isScreenReadOnly());
+            // $("#commentsText").attr("contenteditable", !this.isScreenReadOnly());
         }
 
         if (this.domain.recordEdited) {
@@ -45,7 +46,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
 
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
-            $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
+            // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'SAVE_DATA', function ( ) {
             if ( self.record.personnelId && self.record.personnelId.length > 0) {
@@ -70,7 +71,7 @@ class PersonnelMasterController extends TmPersonnelMasterController {
                 "validDl":        "F",
                 "devPlanCreated": "F",
             };
-            $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
+            // $("#commentsText").attr("contenteditable", !self.isScreenReadOnly());
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
@@ -88,7 +89,6 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     convertDate(record) {
         this.record.plannedStartDate = this.frmtDateToDate( record.plannedStartDate );
         this.record.plannedEndDate = this.frmtDateToDate( record.plannedEndDate );
-
     }
 
     valChanged () {
@@ -101,8 +101,11 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     }
 
     openLoginIdFindFormModal() {
-        angular.element('#loginIdQuery').modal('show');
-        openLoginIdFindForm(this);
+        this.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
     }
     loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
@@ -113,7 +116,10 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     }
 
     openWorkCenterFindFormModal() {
-        openWorkCenterFindForm(this);
+        this.findFormLoaded.tipworkcenterfind = true;
+        this.timeout(() => {
+            openWorkCenterFindForm(this);
+        }, 0);
     }
 
     workCenterFindFormGridClickOK(workCenterRec) {
@@ -124,8 +130,11 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     }
 
     openPersonnelTypeFindFormModal() {
-        angular.element('#personnelTypeQueryModal').modal('show');
-        openPersonnelTypeFindForm(this);
+        this.findFormLoaded.tippersonneltypefindform = true;
+        this.timeout(() => {
+            angular.element('#personnelTypeQueryModal').modal('show');
+            openPersonnelTypeFindForm(this);
+        }, 0);
     }
 
     personnelTypeFindFormGridClickOK(selectedRows) {
@@ -137,8 +146,11 @@ class PersonnelMasterController extends TmPersonnelMasterController {
     }
 
     openPersonnelClassFindFormModal() {
-        angular.element('#personnelClassQueryModal').modal('show');
-        openPersonnelClassFindForm(this);
+        this.findFormLoaded.tippersonnelclassfindform = true;
+        this.timeout(() => {
+            angular.element('#personnelClassQueryModal').modal('show');
+            openPersonnelClassFindForm(this);
+        }, 0);
     }
 
     personnelClassFindFormGridClickOK(selectedRows) {
@@ -151,6 +163,29 @@ class PersonnelMasterController extends TmPersonnelMasterController {
 
     auditTrailBtnClicked() {
         this.scope.$emit("OPEN_AUDIT_TRAIL");
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.domain.recordIsEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.record.commentsText',
+            "readOnly": 'vm.isScreenReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

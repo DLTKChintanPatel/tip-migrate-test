@@ -5,13 +5,11 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Setup;
-import pages.Login_Logout;
 
 public class TC013_01_ActivationTab extends ApplicationKeywords {
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 	Setup setup;
 
@@ -27,14 +25,14 @@ public class TC013_01_ActivationTab extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+		String loginId = getConfigProperty("UserName");
 		String databaseType = retrieve("DatabaseType");
 		String databaseVersion = retrieve("DatabaseVersion");
 		String tipqaDatabaseRevision = retrieve("TipQADatabaseRevision");
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("Login ID", loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Global Product Parameters");
@@ -119,7 +117,7 @@ public class TC013_01_ActivationTab extends ApplicationKeywords {
 		setup.validateInputFieldMayDisplayed("Inactive Users",
 				"Logout User After Specified Time(in minutes) of Inactivity");
 		setup.verifyInputFieldEnabledI1("Logout User After Specified Time(in minutes) of Inactivity");
-		setup.verifyInputFieldType("Logout User After Specified Time(in minutes) of Inactivity", "text"); 
+		setup.verifyInputFieldType("Logout User After Specified Time(in minutes) of Inactivity", "text");
 
 		//WR-V-35484-0520.25 - Out of Scope: Refers to checkbox from 0520.23 which is an invalid requirement. 
 
@@ -163,36 +161,5 @@ public class TC013_01_ActivationTab extends ApplicationKeywords {
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try { 
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

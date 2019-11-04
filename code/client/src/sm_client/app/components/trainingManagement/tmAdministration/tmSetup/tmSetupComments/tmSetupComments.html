@@ -3,7 +3,7 @@
         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
         <div class="row">
             <div class="col-md-12">
-                <div id="setupMemo" ng-model="vm.tmComments" ng-change="vm.commentChanged()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:500px"></div>
+                <div id="setupMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar id="attachmentGrpForTmParams" class="dropdown" settings="vm.setupAttachSettings" save-parent="vm.saveSetupAttachments(attachmentGrp)"></attachmentbar>
             </div>
         </div>
@@ -11,7 +11,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="tmParamsCommentsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="tmParamsCommentsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

@@ -26,7 +26,8 @@ public class PropertiesFile  extends DataDriver{
 	private static String Keyword;
 	private static String description;
 	public static List<String> machineNames = new ArrayList<String>();
-	public static Set<String> tcNames = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
+//	public static Set<String> tcNames = new TreeSet<String>(String.CASE_INSENSITIVE_ORDER);
+	public static List<String> tcNames = new ArrayList<String>();
 	private static String level ="";
 	public static HashMap<String, String> mediumTc= new HashMap<String, String>();
 	public static HashMap<String, String> hardTc= new HashMap<String, String>();

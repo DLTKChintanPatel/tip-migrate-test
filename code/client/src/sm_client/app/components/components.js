@@ -1,4 +1,4 @@
-// LINT_TAG 7DDF9E5C089440AD31EC5E81C29AFE3F0F6C58148FB72DDC8061610AF27064D
+// LINT_TAG 3E9102310378F4D7A6162FC65A13D9484E48D438F0A7CB5133A56CE296FEE41B
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -167,7 +167,7 @@ import './configurationInterface/configurationInterface';
 import recordToolUsage from './gageAndTool/process/transactions/recordToolUsage/recordToolUsage';
 import './gageAndTool/process/gageRR/gageRR';
 import issuedToUpdate from './gageAndTool/process/transactions/issuedToUpdate/issuedToUpdate';
-import './fracas/fracas';
+// import './fracas/fracas';
 import './accessControl/acAdministration/acGeneral/motd/motd';
 
 //Module specific angular modules
@@ -336,7 +336,7 @@ export default angular.module('app.components', [
     "app.traceconfigmassdataentry",
     "app.gagerr",
     riSkipLotGeneral.name,
-    "app.fracas",
+    // "app.fracas",
     ncNotificationTemplate.name,
     chNotificationTemplate.name,
     dmNotificationTemplate.name,

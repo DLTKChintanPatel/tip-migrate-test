@@ -1,31 +1,37 @@
-// LINT_TAG A8DC66AF8399D54D0A878EB915B44261A14BAE72FDB23A350D87E4441E03BAF5
+// LINT_TAG 81A8AF223E98AB64324C9385AD3B58E5E79F998369BB7EAB4E25B9BDA830704F
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
 import GridController from '../../..//grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowIndexByKey, gridDeleteRow } from '../../../grid/grid.controller';
+import { openSupplierFindForm } from '../../../common/supplierFindForm/supplierFindForm.controller';
 
 var rias;
 class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionController {
-    constructor(RIAssociatedSubTierSuppliersListingService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
+    constructor(RIAssociatedSubTierSuppliersListingService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile) {
         super("riAssociatedSubTier", receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
         this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
+        this.$compile = $compile;
         this.RIAssociatedSubTierSuppliersListingService = RIAssociatedSubTierSuppliersListingService;
         this.receivingInspectionService = receivingInspectionService;
         this.associatedSubTierSuppliersGridContainer = this.enums.ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_CONTAINER;
         this.associatedSubTierSuppliersGridGenericName = this.enums.ASSOCIATED_SUB_TIER_SUPPLIERS_GRID_GENERIC_NAME;
         rias = this;
+        this.isCreatingNewRecord = false;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.assocaitedSubTierSuppliersGridConfig = this.getAssociatedSubTierSupplierGridConfig(this);
     }
 
     clickOK() {
         angular.element('#selectassociatedsubtiersupplier').modal('hide');
-        this.domain.currentSelectedAssociatedSubTierSuppliers = getGridInstance(this.associatedSubTierSuppliersGridContainer).getSelectedRowsData();
-        this.parentscope[this.okfunction]();
+        this.saveNewSubTiersToDb().then(res => {
+            this.domain.currentSelectedAssociatedSubTierSuppliers = getGridInstance(this.associatedSubTierSuppliersGridContainer).getSelectedRowsData();
+            this.parentscope[this.okfunction]();
+        });
     }
 
     clickCancel() {
@@ -55,6 +61,10 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         gridConfig.selection = {
             "mode": 'multiple'
         };
+        gridConfig.editing = {
+            "mode":          'cell',
+            "allowUpdating": true
+        };
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -78,7 +88,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
             let dataGrid = getGridInstance(self.associatedSubTierSuppliersGridContainer);
-            if (e.currentSelectedRowKeys.length > 0) {
+            /*if (e.currentSelectedRowKeys.length > 0) {
                 e.currentSelectedRowKeys.forEach(record => {
                     let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
                     if (index != -1) {
@@ -97,14 +107,90 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                         }
                     }
                 });
-            }
+            }*/
             dataGrid.selectRows(e.selectedRowKeys);
+        };
+
+        gridConfig.onEditorPreparing = (e) => {
+            $log.info('onEditorPreparing', e);
+
+            if (e.dataField == "supplierNumber") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.supplierNumber = args.value.toUpperCase();
+                };
+            } else if (e.dataField == 'supplierName') {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    e.row.data.supplierName = args.value;
+                };
+            }
+        };
+
+        gridConfig['onEditingStart'] = (e) => {
+            $log.info('onEditingStart', e);
+        };
+
+        gridConfig.onCellClick = (e) => {
+            if (e.data) {
+                if (e.data.isNew === true) {
+                    e.component.columnOption("supplierNumber", "allowEditing", true);
+                    e.component.columnOption("supplierName", "allowEditing", true);
+                    e.component.columnOption("supplierStatus", "allowEditing", false);
+                    e.component.columnOption("mrpstatus", "allowEditing", false);
+                } else {
+                    e.component.columnOption("supplierNumber", "allowEditing", false);
+                    e.component.columnOption("supplierName", "allowEditing", false);
+                }
+                if (e.data.isNew === true) {
+                    self.selectedSubTierRecordIndex = self.domain.riAssociatedSubTierSuppliersGridData.indexOf(e.data);
+                    e.component.selectRowsByIndexes(self.selectedSubTierRecordIndex);
+                }
+            }
+        };
+
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'supplierNumber') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.supplierNumber) {
+                            container.append(`${options.data.supplierNumber} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openSupplierFindForm(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.supplierNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSupplierFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
+                    };
+                }
+            });
         };
 
         return gridConfig;
     }
 
-    updateValues(e) {
+    /*updateValues(e) {
         if (e.currentSelectedRowKeys.length > 0) {
             e.currentSelectedRowKeys.forEach(record => {
                 let index = this.domain.riAssociatedSubTierSuppliersGridData.findIndex(row => row.supplierNumber === record.supplierNumber);
@@ -121,7 +207,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                 }
             });
         }
-    }
+    }*/
 
     getAssociatedSubTierSuppliersGridColumns(self) {
         let columns = [
@@ -129,7 +215,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                 "alignment":    'center',
                 "dataField":    'associatedToReceipt',
                 "dataType":     "boolean",
-                "allowEditing": true,
+                "allowEditing": false,
                 "caption":      self.vari[0].ASSOCIATED_TO_RECEIPT
             },
             {
@@ -146,10 +232,11 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                 "caption":      self.vari[0].TIER
             },
             {
-                "alignment": 'center',
-                "dataField": 'supplierNumber',
-                "cssClass":  'readonly',
-                "caption":   self.vari[0].SUPPLIER_NUMBER
+                "alignment":     'center',
+                "dataField":     'supplierNumber',
+                "cssClass":      'readonly',
+                "caption":       self.vari[0].SUPPLIER_NUMBER,
+                "customizeText": (e) => e.value ? e.value.toUpperCase() : null,
             },
             {
                 "alignment": 'center',
@@ -165,6 +252,153 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
             },
         ];
         return columns;
+    }
+
+    addNewRecord() {
+        this.isCreatingNewRecord = true;
+        let newSubTierRecord = {
+            "isNew":               true,
+            "associatedToReceipt": true,
+            "supplierName":        null,
+            "tier":                null,
+            "supplierNumber":      null,
+            "supplierStatus":      null,
+            "mrpstatus":           null,
+            "businessUnit":        this.userData.businessUnit,
+            "siteCode":            this.domain.currentSelectedRI.siteCode,
+            "toSave":              true
+        };
+        this.domain.riAssociatedSubTierSuppliersGridData.push(newSubTierRecord);
+        this.selectedSubTierRecord = newSubTierRecord;
+        this.selectedSubTierRecordIndex = this.domain.riAssociatedSubTierSuppliersGridData.length - 1;
+        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 1) {
+            for (var i = 0; i < (this.domain.riAssociatedSubTierSuppliersGridData.length - 1); i++) {
+                let gridRecord = this.domain.riAssociatedSubTierSuppliersGridData[i];
+                if (gridRecord.associatedToReceipt && gridRecord.associatedToReceipt == true) {
+                    newSubTierRecord.associatedToReceipt = false;
+                }
+            }
+        }
+        let dataGrid = getGridInstance(this.associatedSubTierSuppliersGridContainer);
+        dataGrid.selectRowsByIndexes(this.selectedSubTierRecordIndex);
+    }
+
+    deleteDisable() {
+        let currentSelectedRecord = [];
+        let dataGrid = getGridInstance(this.associatedSubTierSuppliersGridContainer);
+        if (dataGrid) {
+            currentSelectedRecord = dataGrid.getSelectedRowsData();
+        }
+        return !(currentSelectedRecord && currentSelectedRecord.length == 1 && currentSelectedRecord[0].toSave === true && !currentSelectedRecord[0].associatedToReceipt);
+    }
+
+    validSupplier() {
+        if (this.selectedSubTierRecord && this.selectedSubTierRecord.supplierNumber) {
+            let params = {
+                "vnumber":      this.selectedSubTierRecord.supplierNumber,
+                "businessUnit": this.selectedSubTierRecord.businessUnit
+            };
+            return this.dataService.getGVendorRecord(params).then(data => {
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else if (data.data.gvendor && data.data.gvendor.vname == this.selectedSubTierRecord.supplierName) {
+                    return true;
+                } else {
+                    return false;
+                }
+            });
+        } else {
+            this.deleteSubTier();
+            var deferred = this.$q.defer();
+            deferred.resolve( [] );
+            return deferred.promise;
+        }
+    }
+
+    saveLocallySubTier() {
+        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
+            this.domain.riAssociatedSubTierSuppliersGridData.forEach(item => {
+                if (item.isNew === true) {
+                    item.isNew = false;
+                    this.selectedSubTierRecord = {};
+                    this.isCreatingNewRecord = false;
+                }
+            });
+        }
+    }
+
+    saveChanges() {
+        this.validSupplier().then(res => {
+            if (res == false) {
+                let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
+                this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                        this.saveLocallySubTier();
+                    }
+                });
+            } else {
+                this.saveLocallySubTier();
+            }
+        });
+    }
+
+    saveNewSubTiersToDb() {
+        let newSubTierRecordToSave = [];
+        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
+            this.domain.riAssociatedSubTierSuppliersGridData.forEach(item => {
+                if (item.toSave === true) {
+                    newSubTierRecordToSave.push(item);
+                }
+            });
+        }
+        let params = {
+            "subtierSupplierList": newSubTierRecordToSave
+        };
+        return this.dataService.saveRiSubtierSuppliers(params).then(data => {
+            if (data.data.message) {
+                let warningMessage = data.data.message;
+                this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
+    }
+
+    deleteSubTier() {
+        let currentSelectedRecordToDelete = getGridInstance(this.associatedSubTierSuppliersGridContainer).getSelectedRowsData();
+        if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length > 0
+            && currentSelectedRecordToDelete && currentSelectedRecordToDelete.length == 1) {
+            let index = this.domain.riAssociatedSubTierSuppliersGridData.indexOf(currentSelectedRecordToDelete[0]);
+            if (index != -1) {
+                this.domain.riAssociatedSubTierSuppliersGridData.splice(index, 1);
+            }
+        }
+    }
+
+    cancelChanges() {
+        if (this.isCreatingNewRecord) {
+            this.domain.riAssociatedSubTierSuppliersGridData.splice(this.domain.riAssociatedSubTierSuppliersGridData.length - 1, 1);
+            if (this.domain.riAssociatedSubTierSuppliersGridData.length > 0) {
+                this.selectedSubTierRecordIndex = 0;
+                let dataGrid = getGridInstance(this.associatedSubTierSuppliersGridContainer);
+                dataGrid.selectRowsByIndexes(this.selectedSubTierRecordIndex);
+            }
+        }
+        this.isCreatingNewRecord = false;
+    }
+
+    openSupplierFindForm(index) {
+        if (this.domain.riAssociatedSubTierSuppliersGridData[index] == this.selectedSubTierRecord) {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }
+    }
+
+    supplierFindFormGridClickOK(rowData) {
+        if (rowData) {
+            this.selectedSubTierRecord.supplierNumber = rowData.supplierNumber;
+            this.selectedSubTierRecord.supplierName = rowData.vName;
+            this.selectedSubTierRecord.businessUnit = rowData.businessUnit;
+        }
     }
 }
 

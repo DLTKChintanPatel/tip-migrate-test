@@ -37,14 +37,14 @@
     </div>
     <div class="row">
         <div class="col-sm-12">
-            <div id="clauseCodeNotes" contenteditable="false" class="form-control input-md" style="overflow:auto;height:200px" ng-model="vm.clauseCodeCommentsModel"></div>
+            <div id="clauseCodeNotesContainer" dx-html-editor="vm.getEditorConfig()"></div>
             <attachmentbar id="clauseCodeToolbar" class="dropdown" settings="vm.clauseCodeAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)" ng-disabled="!vm.domain.currentSelectedRecord"></attachmentbar>
         </div>
     </div>
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="partGroupClauseCodeRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="partGroupClauseCodeRelationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

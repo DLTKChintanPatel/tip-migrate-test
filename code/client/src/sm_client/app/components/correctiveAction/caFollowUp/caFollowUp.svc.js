@@ -1,4 +1,4 @@
-// LINT_TAG BA34942687B0601EBCFBC3DB0EA8839CE2A5417E9FB617A3B2E6111EE9A4AE20
+// LINT_TAG C02C3B9F3BF6F941CA8893D863786FE7ABC5C2FD22777200CFDC52980C321816
 'use strict';
 
 class caFollowUpService {
@@ -16,6 +16,10 @@ class caFollowUpService {
 
     getStandardText ( request ) {
         return this.dataService.getStandardText( request ).then( result => result.data );
+    }
+
+    isTaskPlansCompleted (request) {
+        return this.dataService.isTaskPlansCompleted( request ).then( result => result.data );
     }
 
     getStandardTextGridColumns ( lang ) {

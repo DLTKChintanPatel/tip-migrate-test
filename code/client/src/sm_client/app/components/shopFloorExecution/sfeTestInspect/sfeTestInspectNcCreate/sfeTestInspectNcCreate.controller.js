@@ -1,4 +1,4 @@
-// LINT_TAG 4DCA71707230A0698A0CF597AC401A2298DED2DC88FFB12F0D69352CAE86F26
+// LINT_TAG D77EDBA38D509469447C5C03D862833B29820CCAA882E7C762B64676A2502272
 /* global critCode */
 'use strict';
 import $log from 'hlog';
@@ -282,7 +282,7 @@ class SourceNcCriteriaSelectController extends SfeTestInspectController {
         this.ncRecordParams.isNcCreating = true;
         this.ncRecordParams.createFromSFE = true;
         if (this.isNcCreating) {
-            this.ncRecordParams.isSerialized = true;
+            this.ncRecordParams.isSerialized = this.isSerialized;
             this.ncRecordParams.isLotControlled = false;
         }
         this.ncRecordParams.serialMaster = [];

@@ -1,6 +1,5 @@
-// LINT_TAG 3452FB651B487D7AA160E678509863A1B2882704C365309641C1C62F02601CFA
+// LINT_TAG F1DD6513FF2CCBF70B25DB7349713057EF8B3BDE088D69CCE839FC67C1F041A5
 'use strict';
-import $log from 'hlog';
 import ChTypeController from '../chType.controller';
 import { openLoginIdFindForm } from '../../../../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openPersonApprovalGroupModal } from '../../../../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -14,6 +13,7 @@ class ChActivationController extends ChTypeController {
         this.$state = $state;
         this.chActivationService = chActivationService;
         this.parentScope = $scope.$parent.$parent;
+        this.messageDialogBoxService = messageDialogBoxService;
         let self = this;
     }
 
@@ -31,6 +31,21 @@ class ChActivationController extends ChTypeController {
         }
     }
 
+    validateLoginId(field) {
+        if (this.domain.currentSelectedRecord[field]) {
+            let params = {
+                "loginId": this.domain.currentSelectedRecord[field],
+            };
+            this.dataService.validateAssignToData(params, true).then(result => {
+                if (result.data.message) {
+                    let warningMessage = this.getVariMessage(result.data.message);
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    this.domain.currentSelectedRecord[field] = angular.copy(this.domain.currentSelectedRecordOriginalData[field]);
+                }
+            });
+        }
+    }
+
     openPersonApprovalGroupModal(loginIdForCC) {
         this.loginIdForCC = loginIdForCC;
         angular.element('#reassignModel').modal('show');
@@ -39,9 +54,14 @@ class ChActivationController extends ChTypeController {
 
     approvalGroupFindFormGridClickOK(selectedRows) {
         angular.element('#reassignModel').modal('hide');
-        if (selectedRows && selectedRows[0] && selectedRows[0].loginId) {
-            this.domain.currentSelectedRecord[this.loginIdForCC] = selectedRows[0].loginId;
-            this.dataModified();
+        if (selectedRows && selectedRows[0]) {
+            if (selectedRows[0].apprGrp || selectedRows[0].description) {
+                this.domain.currentSelectedRecord[this.loginIdForCC] = selectedRows[0].apprGrp;
+                this.dataModified();
+            } else if (selectedRows[0].loginId) {
+                this.domain.currentSelectedRecord[this.loginIdForCC] = selectedRows[0].loginId;
+                this.dataModified();
+            }
         }
     }
 

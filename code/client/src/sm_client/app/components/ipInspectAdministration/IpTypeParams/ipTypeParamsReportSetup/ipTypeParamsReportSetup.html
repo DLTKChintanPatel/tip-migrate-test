@@ -26,7 +26,7 @@
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.addPageHeader"/>
                     </div>
                     <div class="col-md-10 col-sm-9 col-xs-8">
-                        <div id="reportHeaderComments" contenteditable="true" ng-model="vm.reportHeaderCommentsText" ng-change="vm.reportHeaderChanged()"   class="form-control input-md" style="overflow:auto;height:300px"></div>
+                        <div id="reportHeaderCommentsContainer" dx-html-editor="vm.getEditorConfigHeader()"></div>
                     </div>
                 </div>
             </fieldset>
@@ -42,7 +42,7 @@
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.addPageFooter"/>
                     </div>
                     <div class="col-md-10 col-sm-9 col-xs-8">
-                        <div id="reportFooterComments" contenteditable="true" ng-model="vm.reportFooterCommentsText" ng-change="vm.reportFooterChanged()"   class="form-control input-md" style="overflow:auto;height:300px"></div>
+                        <div id="reportFooterCommentsContainer" dx-html-editor="vm.getEditorConfigFooter()"></div>
                     </div>
                 </div>
             </fieldset>
@@ -51,7 +51,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="ipTypeParamsReportSetupWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipTypeParamsReportSetupWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

@@ -71,8 +71,7 @@
         <div class="row mt50">
             <div class="col-md-12">
                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TASK_INSTRUCTIONS}}">{{vm.vari[0].TASK_INSTRUCTIONS}}</label>
-                <div id="dmTaskCodeMemo" ng-model="vm.memoText" ng-change="vm.memoEdit()" contenteditable="true" class="form-control input-md"
-                    style="overflow:auto;height:300px;"></div>
+                <div id="dmTaskCodeMemo" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropup" settings="vm.dmTaskCodeAttachSettings" save-parent="vm.saveTaskCodeAttachments(attachmentGrp)"></attachmentbar>
             </div>
         </div>

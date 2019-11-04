@@ -1,4 +1,4 @@
-// LINT_TAG 144B09D75444D8B437603EF634EDD72245A67F838E9912C8963217A73F40D13F
+// LINT_TAG 7AAE62C607B135249C78BAC477C798898239F59416801FA54B005141BE59CB4
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -255,7 +255,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 }
                 if (col.dataField === 'operationStatus') {
                     let operationStatusList = angular.copy(self.domain.operationStatusList);
-                    operationStatusList.push({ "statusCode": '' });
+                    // operationStatusList.push({ "statusCode": '' });
                     col.lookup = {
                         "dataSource":  operationStatusList,
                         "valueExpr":   'statusCode',
@@ -1021,7 +1021,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     getGtCritToolData() {
         this.criteriaToolUsageData = this.domain.gtToolUsageData.filter(toolUsage => {
             return (toolUsage.critCode === this.selectedGtToolCriteria.critCode)
-               // && (toolUsage.critSn === this.selectedGtToolCriteria.critSn)
+            // && (toolUsage.critSn === this.selectedGtToolCriteria.critSn)
                 && (toolUsage.critType === this.selectedGtToolCriteria.critType);
         });
         this.loadRequiredToolsGrid();
@@ -1406,6 +1406,47 @@ class GtProcessToolCriteriaController extends GtProcessController {
             //this.gridKey.toolNum = dataList[0].toolNum;
             this.toolNumEntry.toolNum = dataList[0].toolNum;
         }
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 200;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+        };
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.selectedCriteria.instructionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForRes() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.hasCurrentSkillValidationPassed()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.selectedCriteria.resultText',
+            "readOnly": '!vm.hasCurrentSkillValidationPassed()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

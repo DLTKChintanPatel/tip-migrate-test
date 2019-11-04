@@ -5,8 +5,9 @@
                 <div class="row">
                     <div class="col-sm-12">
                         <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-                        <textarea id="lotResult" name="" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText"
-                            class="form-control" style="height:150px" ng-change="vm.valueChanged()" ng-disabled="vm.fieldReadOnly"></textarea>
+                        <!-- <textarea id="lotResult" name="" ng-model="vm.domain.modifiedRiIdentRec.riRecord.resultText"
+                            class="form-control" style="height:150px" ng-change="vm.valueChanged()" ng-disabled="vm.fieldReadOnly"></textarea> -->
+                        <div id="lotResultContainer" dx-html-editor="vm.getEditorConfigForLotRes()"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -65,7 +66,7 @@
             <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowScrap != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('S', 'qtyScrap')"> {{vm.vari[0].SHORT_FORM_SCR}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowDestroy != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('D', 'qtyDestroyed')"> {{vm.vari[0].SHORT_FORM_DIT}} </button>
             <button type="button" class="btn btn-primary" ng-disabled="!vm.openAllowed()" style="margin: 1px; width:4.5em" ng-click="vm.openTraceable()"> {{vm.vari[0].SHORT_FORM_OPEN}} </button>
-            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 120px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button></button>
+            <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
         </div>
     </div>
     <div class="row">
@@ -171,7 +172,8 @@
                             <div class="row">
                                 <div class="col-sm-12">
                                     <label>{{ vm.vari[0].SCOPE_FAI }}</label>
-                                    <textarea id="" name="" ng-model="vm.scopeMemoText" class="form-control" style="height:100px"></textarea>
+                                    <!-- <textarea id="" name="" ng-model="vm.scopeMemoText" class="form-control" style="height:100px"></textarea> -->
+                                    <div id="scopeMemoTextContainer" dx-html-editor="vm.getEditorConfigForScopeFai()"></div>
                                 </div>
                             </div>
                             <div class="row">
@@ -279,12 +281,9 @@
     </div>
 </div>
 
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-<!-- <rinchistorymodal pagescope='vm'></rinchistorymodal> -->
-
 <!-- validation -->
 <!-- Modal dialogs-->
-<div class="modal3 fade" id="riresultwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal3" id="riresultwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -302,7 +301,7 @@
 </div>
 
 <!-- Confirm Modal -->
-<div class="modal3 fade" id="riresultconfirmmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal3" id="riresultconfirmmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -382,11 +381,13 @@
     </div>
 </div>
 
-<tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm'></tipspcpastresultsdetails>
-<tiplinkednccreationprompt lang='vm.vari[0]' pagescope='vm'></tiplinkednccreationprompt>
-<tipmemotextfindform lang='vm.vari[0]' pagescope='vm'></tipmemotextfindform>
-<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ></ritraceabilitymodal>
-<riaudittrailmodal lang="vm.vari[0]" parentscope="vm"></riaudittrailmodal>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipinfodrilldownform"></tipinfodrilldownform>
+<rinchistorymodal pagescope='vm' ng-if="vm.findFormLoaded.rinchistorymodal"></rinchistorymodal>
+<tipspcpastresultsdetails lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipspcpastresultsdetails"></tipspcpastresultsdetails>
+<tiplinkednccreationprompt lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tiplinkednccreationprompt"></tiplinkednccreationprompt>
+<tipmemotextfindform lang='vm.vari[0]' pagescope='vm' ng-if="vm.findFormLoaded.tipmemotextfindform"></tipmemotextfindform>
+<ritraceabilitymodal parentscope="vm" saveevent="updateTransactList" ng-if="vm.findFormLoaded.ritraceabilitymodal"></ritraceabilitymodal>
+<riaudittrailmodal lang="vm.vari[0]" parentscope="vm" ng-if="vm.findFormLoaded.riaudittrailmodal"></riaudittrailmodal>
 
 <div class="modal" id="failedInventory" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">

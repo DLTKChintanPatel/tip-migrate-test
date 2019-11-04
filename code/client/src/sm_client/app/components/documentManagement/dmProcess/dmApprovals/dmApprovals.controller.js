@@ -1,4 +1,4 @@
-// LINT_TAG B06CCD99C8B166A2D522E105BE49BC86AB9A4CD37AD81877F671D9AFC6A28952
+// LINT_TAG CF5223C7A4BF2D479FA8C264DE9801EDE80BCDC8684D6864DF5F9DE8DA96C49A
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -26,8 +26,12 @@ class DmApprovalsController extends dmProcessController {
         this.dmApprovalsgridCanEdit = false;
         this.changeAppr = {};
 
-        this.yesApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); };
-        this.noApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); };
+        this.yesApprAction = () => {
+            angular.element('#warningMessYesNoDmAppr').modal('hide');
+        };
+        this.noApprAction = () => {
+            angular.element('#warningMessYesNoDmAppr').modal('hide');
+        };
         let self = this;
 
         if (this.vari) {
@@ -55,12 +59,10 @@ class DmApprovalsController extends dmProcessController {
 
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
-        }); 
-
+        });
 
         this.activate();
     }
-
 
     activate() {
         super.activate();
@@ -69,29 +71,29 @@ class DmApprovalsController extends dmProcessController {
         this.setApprovalData();
     }
 
-    deployAttachBars(){
+    deployAttachBars() {
         this.commentsAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "DM",
+            "isViewOnly":          true,
+            "moduleType":          "DM",
             "canInsertAttachment": false,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.updatecommentsAttachSettings = {
-            "isViewOnly": false,
-            "moduleType": "DM",
+            "isViewOnly":          false,
+            "moduleType":          "DM",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.commentsAttachSettings);
@@ -99,7 +101,7 @@ class DmApprovalsController extends dmProcessController {
     }
 
     applyMenuItemAccess() {
-        if(this.userData.menuAccessMap.DMtsApprovals659.accessType === "E" && this.domain.screenViewOnly == false){
+        if (this.userData.menuAccessMap.DMtsApprovals659.accessType === "E" && this.domain.screenViewOnly == false) {
             this.isStatusViewOnly = false;
         } else {
             this.isStatusViewOnly = true;
@@ -114,10 +116,10 @@ class DmApprovalsController extends dmProcessController {
             "mode": 'row'
         };
         gridConfig.bindingOptions = {
-            "dataSource": 'vm.results',
+            "dataSource":            'vm.results',
             'editing.allowUpdating': false,
             'editing.allowDeleting': false,
-            'editing.allowAdding': false,
+            'editing.allowAdding':   false,
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -157,58 +159,61 @@ class DmApprovalsController extends dmProcessController {
     }
 
     addRequirement() {
-        this.addApprovalGrp = true;
-        openPersonApprovalGroupModal(this, "DM_APPROVALS");
+        this.domain.findFormLoaded.tipreassigneefindform = true;
+        this.timeout(() => {
+            this.addApprovalGrp = true;
+            openPersonApprovalGroupModal(this, "DM_APPROVALS");
+        }, 0);
     }
 
     //add requirement click ok
     approvalGroupClickOk(newWhoResp) {
         let params = {
-            "dmsn": this.domain.dmData.dmRecord.dmsn,
-            "docRev": this.domain.dmData.dmRecord.docRev,
-            "approvedBy": null,
-            "businessUnit": this.userData.businessUnit,
-            "datetimeAppr": null,
-            "presp": newWhoResp,
-            "asmntOrder": 0,
+            "dmsn":           this.domain.dmData.dmRecord.dmsn,
+            "docRev":         this.domain.dmData.dmRecord.docRev,
+            "approvedBy":     null,
+            "businessUnit":   this.userData.businessUnit,
+            "datetimeAppr":   null,
+            "presp":          newWhoResp,
+            "asmntOrder":     0,
             "approvalStatus": "",
-            "isNew": true
+            "isNew":          true
 
         };
         this.saveOrUpdateDmAppr(params);
     }
 
-    //mark not applicable 
+    //mark not applicable
     yesMarkNotAppli() {
         let params = {
-            "dmApprPk": this.selectedRowData.dmApprPk,
-            "dmsn": this.domain.dmData.dmRecord.dmsn,
-            "docRev": this.domain.dmData.dmRecord.docRev,
-            "approvedBy": this.userData.loginId,
-            "businessUnit": this.userData.businessUnit,
+            "dmApprPk":       this.selectedRowData.dmApprPk,
+            "dmsn":           this.domain.dmData.dmRecord.dmsn,
+            "docRev":         this.domain.dmData.dmRecord.docRev,
+            "approvedBy":     this.userData.loginId,
+            "businessUnit":   this.userData.businessUnit,
             //"datetimeAppr": this.dateToFrmtDate(this.todayDate),
-            "presp": this.selectedRowData.presp,
-            "asmntOrder": this.selectedRowData.asmntOrder,
+            "presp":          this.selectedRowData.presp,
+            "asmntOrder":     this.selectedRowData.asmntOrder,
             "approvalStatus": 'N/A',
-            "isNew": false,
+            "isNew":          false,
 
         };
         this.saveOrUpdateDmAppr(params);
     }
 
-    //mark as approved 
+    //mark as approved
     markAsApproved(approval) {
         let params = {
-            "dmApprPk": this.selectedRowData.dmApprPk,
-            "dmsn": this.domain.dmData.dmRecord.dmsn,
-            "docRev": this.domain.dmData.dmRecord.docRev,
-            "approvedBy": approval,
-            "businessUnit": this.userData.businessUnit,
+            "dmApprPk":       this.selectedRowData.dmApprPk,
+            "dmsn":           this.domain.dmData.dmRecord.dmsn,
+            "docRev":         this.domain.dmData.dmRecord.docRev,
+            "approvedBy":     approval,
+            "businessUnit":   this.userData.businessUnit,
             //"datetimeAppr": this.dateToFrmtDate(this.todayDate),
-            "presp": this.selectedRowData.presp,
-            "asmntOrder": this.selectedRowData.asmntOrder,
+            "presp":          this.selectedRowData.presp,
+            "asmntOrder":     this.selectedRowData.asmntOrder,
             "approvalStatus": 'ACC',
-            "isNew": false
+            "isNew":          false
         };
         this.saveOrUpdateDmAppr(params);
     }
@@ -216,39 +221,44 @@ class DmApprovalsController extends dmProcessController {
     //mark as reject
     markAsReject(approval) {
         let params = {
-            "dmApprPk": this.selectedRowData.dmApprPk,
-            "dmsn": this.domain.dmData.dmRecord.dmsn,
-            "docRev": this.domain.dmData.dmRecord.docRev,
-            "approvedBy": approval,
-            "businessUnit": this.userData.businessUnit,
+            "dmApprPk":       this.selectedRowData.dmApprPk,
+            "dmsn":           this.domain.dmData.dmRecord.dmsn,
+            "docRev":         this.domain.dmData.dmRecord.docRev,
+            "approvedBy":     approval,
+            "businessUnit":   this.userData.businessUnit,
             //"datetimeAppr": this.dateToFrmtDate(this.todayDate),
-            "presp": this.selectedRowData.presp,
-            "asmntOrder": this.selectedRowData.asmntOrder,
+            "presp":          this.selectedRowData.presp,
+            "asmntOrder":     this.selectedRowData.asmntOrder,
             "approvalStatus": 'REJ',
-            "isNew": false
+            "isNew":          false
         };
         this.saveOrUpdateDmAppr(params);
     }
 
     saveOrUpdateDmAppr(params) {
         this.dataService.saveOrUpdateDmAppr(params).then(data => {
-            if(data.data.message){
-                if(data.data.message === "SELECT_LOGINID_OR_APPROVAL_GRP"){
+            if (data.data.message) {
+                if (data.data.message === "SELECT_LOGINID_OR_APPROVAL_GRP") {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessDmAppr').modal('show');
-                } else if(data.data.message === "DUPLICATE_LOGINID_APPROVAL_GRP"){
+                } else if (data.data.message === "DUPLICATE_LOGINID_APPROVAL_GRP") {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessDmAppr').modal('show');
-                } else if(data.data.message === "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN"){
+                } else if (data.data.message === "APPROVALS_CONTROLLED_AT_PARENT_LEVEL_WARN") {
                     params.byPassPntControl = true;
-                    this.yesApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide');
-                                                 this.saveOrUpdateDmAppr(params); };
-                    this.noApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); };  
-                } else if(data.data.message === "PROCESS_TO_NEXT_STATE"){
+                    this.yesApprAction = () => {
+                        angular.element('#warningMessYesNoDmAppr').modal('hide');
+                        this.saveOrUpdateDmAppr(params);
+                    };
+                    this.noApprAction = () => {
+                        angular.element('#warningMessYesNoDmAppr').modal('hide');
+                    };
+                    angular.element('#warningMessYesNoDmAppr').modal('show');
+                } else if (data.data.message === "PROCESS_TO_NEXT_STATE") {
                     this.domain.dmData.approvals = data.data.dmApprGroup;
                     //reset domain copy
                     this.domain.makeDmCopy();
-                    this.scope.$emit("PROCESS_DM","PROCESS_DM");
+                    this.scope.$emit("PROCESS_DM", "PROCESS_DM");
                 } else {
                     this.warningMessage = data.data.message;
                     angular.element('#warningMessDmAppr').modal('show');
@@ -258,36 +268,36 @@ class DmApprovalsController extends dmProcessController {
                 //reset domain copy
                 this.domain.makeDmCopy();
                 let gridInstance = getGridInstance(this.dmApprovalsGridContainer);
-                gridInstance.selectRowsByIndexes([gridInstance.selectRowsByIndexes(this.selectedRowIndex)]);
+                gridInstance.selectRowsByIndexes([ gridInstance.selectRowsByIndexes(this.selectedRowIndex) ]);
             }
         });
     }
 
-    allowAddReq(){
+    allowAddReq() {
         let disable = false;
-        if(this.isStatusViewOnly){
+        if (this.isStatusViewOnly) {
             disable = true;
         }
-        if(this.domain.dmData.dmRecord.dmStatus != 'WA'){
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
             disable = true;
         }
-        if(this.domain.pwAdmin.alwApprGroupAdd != "T"){
+        if (this.domain.pwAdmin.alwApprGroupAdd != "T") {
             disable = true;
         }
 
         return disable;
     }
 
-    allowNotApplicable(){
+    allowNotApplicable() {
         let disable = false;
-        if(this.isStatusViewOnly){
+        if (this.isStatusViewOnly) {
             disable = true;
         }
-        if(this.domain.dmData.dmRecord.dmStatus != 'WA'){
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
             disable = true;
         }
-        if(this.selectedRowData){
-            if(this.selectedRowData.approvalStatus ){
+        if (this.selectedRowData) {
+            if (this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
         } else {
@@ -297,16 +307,16 @@ class DmApprovalsController extends dmProcessController {
         return disable;
     }
 
-    allowApproved(){
+    allowApproved() {
         let disable = false;
-        if(this.isStatusViewOnly){
+        if (this.isStatusViewOnly) {
             disable = true;
         }
-        if(this.domain.dmData.dmRecord.dmStatus != 'WA'){
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
             disable = true;
         }
-        if(this.selectedRowData){
-            if( this.selectedRowData.approvalStatus ){
+        if (this.selectedRowData) {
+            if ( this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
         } else {
@@ -316,16 +326,16 @@ class DmApprovalsController extends dmProcessController {
         return disable;
     }
 
-    allowReject(){
+    allowReject() {
         let disable = false;
-        if(this.isStatusViewOnly){
+        if (this.isStatusViewOnly) {
             disable = true;
         }
-        if(this.domain.dmData.dmRecord.dmStatus != 'WA'){
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
             disable = true;
         }
-        if(this.selectedRowData){
-            if(this.selectedRowData.approvalStatus){
+        if (this.selectedRowData) {
+            if (this.selectedRowData.approvalStatus || this.selectedRowData.docRev != this.domain.dmData.dmRecord.docRev) {
                 disable = true;
             }
         } else {
@@ -335,44 +345,48 @@ class DmApprovalsController extends dmProcessController {
         return disable;
     }
 
-    allowComments(){
+    allowComments() {
         let disable = false;
-        if(this.isStatusViewOnly){
+        if (this.isStatusViewOnly) {
             disable = true;
         }
-        if(this.domain.dmData.dmRecord.dmStatus != 'WA'){
+        if (this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmStatus != 'WA') {
             disable = true;
         }
 
         return disable;
     }
 
-    clickWarningYesAppr(){
+    clickWarningYesAppr() {
         angular.element('#warningMessYesNoDmAppr').modal('hide');
         this.yesApprAction();
     }
 
-    clickWarningNoAppr(){
+    clickWarningNoAppr() {
         angular.element('#warningMessYesNoDmAppr').modal('hide');
         this.noApprAction();
     }
 
     markNotAppli() {
         this.warningMessage = this.vari[0].MARK_NOT_APPLICABLE_WARN;
-        this.warningMessage = this.warningMessage.replace("%1%",this.selectedRowData.presp);
-        this.yesApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide');
-                                    this.yesMarkNotAppli(); };
-        this.noApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); };
+        this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
+        this.yesApprAction = () => {
+            angular.element('#warningMessYesNoDmAppr').modal('hide');
+            this.yesMarkNotAppli();
+        };
+        this.noApprAction = () => {
+            angular.element('#warningMessYesNoDmAppr').modal('hide');
+        };
         angular.element('#warningMessYesNoDmAppr').modal('show');
     }
 
-    markAsApprovedToggle(){
+    markAsApprovedToggle() {
         let params = {
-                    "loginid":            this.userData.loginId,
-                    "businessUnit":       this.userData.businessUnit,
-                    "responsibleForAppr": this.selectedRowData.presp,
-                    "moduleName":         "DM"
-                };
+            "loginid":            this.userData.loginId,
+            "businessUnit":       this.userData.businessUnit,
+            "responsibleForAppr": this.selectedRowData.presp,
+            "moduleName":         "DM"
+        };
         this.validateApprovedGrp = this.dmApprovalsService.validateApprovedGrp( params )
             .then( data => {
                 $log.info( 'Received: ', data );
@@ -384,10 +398,14 @@ class DmApprovalsController extends dmProcessController {
                         //current user is allowed to approve
                         this.warningMessage = this.vari[0].MARK_LINE_AS_APPROVED;
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-                        this.yesApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide');
-                                                    this.markAsApproved(this.selectedRowData.presp); };
-                        this.noApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); 
-                                                    this.clearChangeAppr()};
+                        this.yesApprAction = () => {
+                            angular.element('#warningMessYesNoDmAppr').modal('hide');
+                            this.markAsApproved(this.userData.loginId);
+                        };
+                        this.noApprAction = () => {
+                            angular.element('#warningMessYesNoDmAppr').modal('hide');
+                            this.clearChangeAppr();
+                        };
                         angular.element('#warningMessYesNoDmAppr').modal('show');
                     } else {
                         this.clearChangeAppr();
@@ -398,7 +416,7 @@ class DmApprovalsController extends dmProcessController {
             } );
     }
 
-    markAsRejectToggle(){
+    markAsRejectToggle() {
         let params = {
             "loginid":            this.userData.loginId,
             "businessUnit":       this.userData.businessUnit,
@@ -416,10 +434,14 @@ class DmApprovalsController extends dmProcessController {
                         //current user is allowed to approve
                         this.warningMessage = this.vari[0].MARK_LINE_AS_REJECT;
                         this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-                        this.yesApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide');
-                                                    this.markAsReject(this.selectedRowData.presp); };
-                        this.noApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); 
-                                                    this.clearChangeAppr()};
+                        this.yesApprAction = () => {
+                            angular.element('#warningMessYesNoDmAppr').modal('hide');
+                            this.markAsReject(this.userData.loginId);
+                        };
+                        this.noApprAction = () => {
+                            angular.element('#warningMessYesNoDmAppr').modal('hide');
+                            this.clearChangeAppr();
+                        };
                         angular.element('#warningMessYesNoDmAppr').modal('show');
                     } else {
                         this.clearChangeAppr();
@@ -448,23 +470,31 @@ class DmApprovalsController extends dmProcessController {
                     angular.element( '#warningMessDmAppr' ).modal( 'show' );
                 } else {
                     if ( data.isValid == true ) {
-                        if(this.changeAppr.from == "APP"){
+                        if (this.changeAppr.from == "APP") {
                             //current user is allowed to approve
                             this.warningMessage = this.vari[0].MARK_LINE_AS_APPROVED;
                             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-                            this.yesApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide');
-                                                        this.markAsApproved(this.changeAppr.userId); };
-                            this.noApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); 
-                                                        this.clearChangeAppr()};
+                            this.yesApprAction = () => {
+                                angular.element('#warningMessYesNoDmAppr').modal('hide');
+                                this.markAsApproved(this.changeAppr.userId);
+                            };
+                            this.noApprAction = () => {
+                                angular.element('#warningMessYesNoDmAppr').modal('hide');
+                                this.clearChangeAppr();
+                            };
                             angular.element('#warningMessYesNoDmAppr').modal('show');
-                        } else if(this.changeAppr.from = "REJ"){
+                        } else if (this.changeAppr.from == "REJ") {
                             //current user is allowed to reject
                             this.warningMessage = this.vari[0].MARK_LINE_AS_REJECT;
                             this.warningMessage = this.warningMessage.replace("%1%", this.selectedRowData.presp);
-                            this.yesApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide');
-                                                        this.markAsReject(this.changeAppr.userId); };
-                            this.noApprAction = () => { angular.element('#warningMessYesNoDmAppr').modal('hide'); 
-                                                        this.clearChangeAppr()};
+                            this.yesApprAction = () => {
+                                angular.element('#warningMessYesNoDmAppr').modal('hide');
+                                this.markAsReject(this.changeAppr.userId);
+                            };
+                            this.noApprAction = () => {
+                                angular.element('#warningMessYesNoDmAppr').modal('hide');
+                                this.clearChangeAppr();
+                            };
                             angular.element('#warningMessYesNoDmAppr').modal('show');
                         }
                     } else {
@@ -473,15 +503,14 @@ class DmApprovalsController extends dmProcessController {
                     }
                 }
             } );
-        
     }
 
-    clearChangeAppr(){
+    clearChangeAppr() {
         this.showInvalidLogin = false;
         this.changeAppr = {};
     }
 
-    setApprovalData(){
+    setApprovalData() {
         this.commentsAttachSettings.attachmentGrp = this.domain.dmData.dmRecord.attachGrpAppr;
         let descriptionMemoReqDto = {
             "moduleType":   "DM",
@@ -517,7 +546,7 @@ class DmApprovalsController extends dmProcessController {
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);
                 angular.element("#warningMess").modal("show");
-            } else if(data.data.dmDocument) {
+            } else if (data.data.dmDocument) {
                 this.domain.dmData.dmRecord = data.data.dmDocument;
                 this.domain.makeDmCopy();
                 this.setApprovalData();
@@ -528,15 +557,15 @@ class DmApprovalsController extends dmProcessController {
     cleanup(eventType, event) {
         $log.info("cleanup eventType =" + eventType);
         var doLogout = true;
-        switch(eventType) {
+        switch (eventType) {
             case "messageHandler":
                 super.cleanup();
                 doLogout = false;
                 break;
             case "stateChange":
-                if(event){
+                if (event) {
                     //Need to show warning when user wants to navigate to different screen without creating a DM
-                    if(!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn){
+                    if (!this.domain.isFromUIConfiguration && !this.domain.saveDataDisable && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dmsn) {
                         this.goingToStateWithoutSaving = super.getGoingToState();
                         event.preventDefault();
                         doLogout = false;
@@ -544,7 +573,7 @@ class DmApprovalsController extends dmProcessController {
                         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                             .then(response => {
                                 if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                                    if(this.goingToStateWithoutSaving){
+                                    if (this.goingToStateWithoutSaving) {
                                         this.domain.saveDataDisable = true;
                                         this.domain.resetDmData();
                                         this.$state.go(this.goingToStateWithoutSaving, {});
@@ -567,7 +596,6 @@ class DmApprovalsController extends dmProcessController {
                 this.unlockDocument(true);
                 doLogout = false;
                 break;
-
         }
         return doLogout;
     }
@@ -575,8 +603,8 @@ class DmApprovalsController extends dmProcessController {
     unlockDocument(cleanup) {
         let params = {
             "businessUnit": this.userData.businessUnit,
-            "loginId": this.userData.loginId,
-            "dmsn": this.domain.dmData.dmRecord.dmsn
+            "loginId":      this.userData.loginId,
+            "dmsn":         this.domain.dmData.dmRecord.dmsn
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
@@ -587,11 +615,41 @@ class DmApprovalsController extends dmProcessController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
-   
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.descriptionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorModelConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.descriptionTextUpdate',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default DmApprovalsController;

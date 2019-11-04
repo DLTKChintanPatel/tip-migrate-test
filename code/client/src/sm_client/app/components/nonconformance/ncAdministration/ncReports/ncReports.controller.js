@@ -1,4 +1,4 @@
-// LINT_TAG DDD873064683052A006684640B75E1FF2F7D9307C71A2545FBAC7F4DB3751E61
+// LINT_TAG 6E0E330990C19F5B6A1377F0D3F265B245E1BF7E732A13247B88EDDAA213838C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -28,6 +28,43 @@ class NcReportsController extends ComponentController {
                 self.springlogout();
             }
         });
+    }
+
+    getDownloadOptions() {
+        var options = [
+            { 'value': 'PDF', 'text': this.vari[0].PDF_FILE },
+            { 'value': 'EXCEL', 'text': this.vari[0].EXCEL_FILE }
+        ];
+        return options;
+    }
+
+    downloadReport() {
+        if (this.domain.downloadReportScope) {
+            this.domain.downloadReportScope.downloadReport();
+        }
+    }
+
+    getNcTypes() {
+        var deferred =  jQuery.Deferred();
+        this.domain.activeNcTypes  = [];
+        this.domain.allNcTypes = [];
+        var params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.getNcTypesForReport(params).then(result => result.data).then(data => {
+            $log.info( 'Received: ', data );
+            if (data.message) {
+                this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                angular.element('#warningModal').modal('show');
+                deferred.reject();
+            } else {
+                this.domain.activeNcTypes = data.activeNcTypes;
+                this.domain.allNcTypes = data.allNcTypes;
+                deferred.resolve();
+            }
+        });
+
+        return deferred.promise();
     }
 }
 export default NcReportsController;

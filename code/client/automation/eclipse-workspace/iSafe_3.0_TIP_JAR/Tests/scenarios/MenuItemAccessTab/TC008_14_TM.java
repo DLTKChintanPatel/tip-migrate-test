@@ -3,6 +3,7 @@ package scenarios.MenuItemAccessTab;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
+import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
 
 public class TC008_14_TM extends ApplicationKeywords{
@@ -10,6 +11,7 @@ public class TC008_14_TM extends ApplicationKeywords{
 	BaseClass obj;
 	AccessControl accessControl;
 	Login_Logout login_logout;
+	AccessControl_MenuItemAccess accessControl_MenuItemAccess;
 
 	public TC008_14_TM(BaseClass obj) 
 	{
@@ -22,11 +24,12 @@ public class TC008_14_TM extends ApplicationKeywords{
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
+		accessControl_MenuItemAccess = new AccessControl_MenuItemAccess(obj);
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String logInId = retrieve("logIn Id");
 		String fieldValue = retrieve("FieldValue");
 	//	String tabelColumndata = retrieve("TabelColumndata");
-		String pageTitle = retrieve("pageTitle");
+		String pageTitle = "Training Management Setup";
 	//String titilevalues = retrieve("values");
 		String contents = retrieve("contents");
 		String action = retrieve("action");
@@ -45,10 +48,10 @@ public class TC008_14_TM extends ApplicationKeywords{
 		String action1 = retrieve("action1");
 		String id = retrieve("id");
 		
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, logInId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login ID");
+//		accessControl.enterQueryDetails(loginIdFieldName, logInId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");	
 
@@ -63,147 +66,115 @@ public class TC008_14_TM extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0025.02");
 		accessControl.verifyDefaultDropdownOption("N");
 		accessControl.validateColumnDetailsMenuItemAccess();
-		
-	
-		
+
+
+
 		// Vasanth 12/03/2019
-		
+
 		//WR-V-35484-0025.03 12/03/2019
 		testStepInfo("WR-V-35484-0025.03");
 		clickOnButton("Module Setup");
 		accessControl.verifyPageTitles(pageTitle, id, action);
-		accessControl.okAndCancelButton(id, action);
-		
+//		accessControl.okAndCancelButton(id, action);
+//		waitForLoadingSpinner();
+
 		//WR-V-35484-0025.04 12/03.2019
 		testStepInfo("WR-V-35484-0025.04");
 		clickOnButton("Module Setup");
-		accessControl.verifyPageTitles(pageTitle, id, action);
+//		accessControl.verifyPageTitles(pageTitle, id, action);
 		accessControl.checkBoxOptions(contents);
 		accessControl.okAndCancelButton(id, action);
-		
-		
-		
+		waitForLoadingSpinner();
+
+
 		//WR-V-35484-0025.05 12/03/2019
 		testStepInfo("WR-V-35484-0025.05");
 		clickOnButton("Module Setup");
-		accessControl.moduleSetUpSingleCheckBox(contents, action, id);
-		
-		
-		
-		
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(pageTitle, contents);
+
+
+
 		//WR-V-35484-0025.06 12/03/2019
 		testStepInfo("WR-V-35484-0025.06");
-		clickOnButton("Module Setup");
+//		clickOnButton("Module Setup");
 		accessControl.contentTitle(values1);
-		accessControl.okAndCancelButton(id, action);
-		
-		
+//		accessControl.okAndCancelButton(id, action);
+//		waitForLoadingSpinner();
+
 		//WR-V-35484-0025.07 12/03/2019
 		testStepInfo("WR-V-35484-0025.07");
-		clickOnButton("Module Setup");
+//		clickOnButton("Module Setup");
 		accessControl.personalMasterOptions(option1, option2, option3);
-		accessControl.okAndCancelButton(id, action);
-		
+//		accessControl.okAndCancelButton(id, action);
+//		waitForLoadingSpinner();
+
 		//WR-V-35484-0025.08 12/03/2019
 		testStepInfo("WR-V-35484-0025.08");
-		clickOnButton("Module Setup");
+//		clickOnButton("Module Setup");
 		accessControl.defaultCheckBox(value2);
-		accessControl.okAndCancelButton(id, action);
-		
+//		accessControl.okAndCancelButton(id, action);
+//		waitForLoadingSpinner();
 		
 		//WR-V-35484-0025.09 12/03/2019
 		testStepInfo("WR-V-35484-0025.09");
-		clickOnButton("Module Setup");
+//		clickOnButton("Module Setup");
 		accessControl.contentTitle(subtitle);
-		accessControl.okAndCancelButton(id, action);
-		
-		
+//		accessControl.okAndCancelButton(id, action);
+//		waitForLoadingSpinner();
+
 		//WR-V-35484-0025.10 12/03/2019
 		testStepInfo("WR-V-35484-0025.10");
-		clickOnButton("Module Setup");
+//		clickOnButton("Module Setup");
 		accessControl.checkBoxOptions(checkbox1);
-		accessControl.okAndCancelButton(id, action);
-		
-		
+//		accessControl.okAndCancelButton(id, action);
+//		waitForLoadingSpinner();
+
 		//WR-V-35484-0025.11 12/03/2019
 		testStepInfo("WR-V-35484-0025.11");
-		clickOnButton("Module Setup");
+//		clickOnButton("Module Setup");
 		accessControl.checkBoxOptions(checkbox2);
-		accessControl.okAndCancelButton(id, action);
-		
-		
+//		accessControl.okAndCancelButton(id, action);
+//		waitForLoadingSpinner();
+
 		// WR-V-35484-0025.12  12/03/2019
 		testStepInfo("WR-V-35484-0025.12");
-		clickOnButton("Module Setup");
+//		clickOnButton("Module Setup");
 		accessControl.checkBoxOptions(checkbox3);
-		accessControl.okAndCancelButton(id, action);
-		
+//		accessControl.okAndCancelButton(id, action);
+//		waitForLoadingSpinner();
+
 		//WR-V-35484-0025.13 12/03/2019
 		testStepInfo("WR-V-35484-0025.13");
-		clickOnButton("Module Setup");
+//		clickOnButton("Module Setup");
 		accessControl.checkBoxOptions(checkbox4);
-		accessControl.okAndCancelButton(id, action);
-		
+//		accessControl.okAndCancelButton(id, action);
+//		waitForLoadingSpinner();
+
 		//WR-V-35484-0025.14 12/03/2019
 		testStepInfo("WR-V-35484-0025.14");
-		clickOnButton("Module Setup");
+//		clickOnButton("Module Setup");
 		accessControl.checkBoxOptions(checkbox5);
 		accessControl.okAndCancelButton(id, action);
-		
+		waitForLoadingSpinner();
+
 		//WR-V-35484-0025.15 12/03/2019
 		testStepInfo("WR-V-35484-0025.15");
 		clickOnButton("Module Setup");
 		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action, id);
+		waitForLoadingSpinner();
 		clickOnButton("Module Setup");
 		accessControl.moduleSetUpSingleCheckBox(contents, action, id);
-		
-		
+
+
 		//WR-V-35484-0025.16 12/03/2019
 		testStepInfo("WR-V-35484-0025.16");
 		clickOnButton("Module Setup");
 		accessControl.moduleSetUpSingleCheckBoxUnCheck(contents, action1, id);
 		clickOnButton("Module Setup");
-		accessControl.moduleSetUpSingleCheckBox(contents, action, id);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(pageTitle, contents);
 		
-		if(accessControl.testFailure) {
+		if(accessControl.testFailure || accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-
-
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

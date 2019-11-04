@@ -48,8 +48,7 @@
                     ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedRecord.showIntroduction" class="dx-check-box-font-fix"></div>
             </div>
             <div class="col-md-10">
-                <div id="chIntroductionMtsn" contenteditable="true" class="form-control input-md" style="overflow:auto;height:300px"
-                    ng-change="vm.valueChanged()" ng-model="vm.domain.modifiedIntroductionText" ng-disabled='vm.isFieldReadOnly()'></div>
+                <div id="chIntroductionMtsnContainer" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
     </fieldset>

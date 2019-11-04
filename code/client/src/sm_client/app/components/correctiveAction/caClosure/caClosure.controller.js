@@ -32,7 +32,11 @@ class CaClosureController extends CorrectiveActionController {
             this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
             this.caType = this.domain.getCaType();
 
-            $scope.$on('CA_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CA_TYPE_CHANGES', () => {
+                this.$state.go( this.stateName, {}, { "reload": this.stateName } );
+            });
+
+            $scope.$on('CA_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go( this.stateName, {}, { "reload": this.stateName } );
             });
         }
@@ -61,11 +65,17 @@ class CaClosureController extends CorrectiveActionController {
             self.domain.clearMemoText();
             self.activate();
         } );
+
         $scope.$on( 'CA_RECORD_SAVE', function () {
             self.saveData().then(data => {
                 self.resetMemoTextFlags();
             });
         } );
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         $scope.$on( 'CA_RECORD_PROCESS', function (event, opt) {
             if (opt && opt.assignTo) {
                 console.log("child", opt.assignTo);
@@ -88,11 +98,13 @@ class CaClosureController extends CorrectiveActionController {
         this.bindDataToScreen();
         if ( this.caRecord && this.caRecord.casn > 0 ) {
             super.lockCa( this.caRecord.casn );
+            super.setHeaderInfo(this.caRecord, this.parentScope);
         }
     }
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#CAClosureParentId .tipitem',
             'ui-floating': true,
@@ -100,6 +112,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.adminDrawerView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             },
             "receive": () => {
                 this.receiving = true;
@@ -115,6 +128,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.generalView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsTeamRecognitionView = {
@@ -124,6 +138,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.teamRecognitionView.map( function ( i ) {
                     return i.id;
                 } ).join( ', ' );
+                self.updateCaType(self);
             }
         };
         this.sortableOptionsTeamRecognitionView = {
@@ -516,6 +531,7 @@ class CaClosureController extends CorrectiveActionController {
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.closureAttachSettings.isViewOnly = true;
+        $('#closureComment').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.adminDrawerView, this.generalView, this.teamRecognitionView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -674,6 +690,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.assingViewDataSources(this.generalView, this.teamRecognitionView, this.adminDrawerView);
                 let combinedArrayOfAllSection = [ this.generalView, this.teamRecognitionView, this.adminDrawerView ];
                 this.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
+                $('#closureComment').attr('contenteditable', !this.lookUpUIElementById["closureComment"].isReadOnly);
                 if (this.isFromCaUIConfig) {
                     // this.setScreenViewOnly();
                     this.setIsStatusViewOnly(true);
@@ -701,6 +718,8 @@ class CaClosureController extends CorrectiveActionController {
     updateCaType(scope) {
         let self = scope;
         self.updateCustomElementsValidations(self);
+        self.caTypeDomain.recordEdited = true;
+        self.caTypeDomain.saveDataDisable = false;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -717,33 +736,35 @@ class CaClosureController extends CorrectiveActionController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.saveCaType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let generalView = this.getViewWithoutDataSources(this.generalView);
-                let teamRecognitionView = this.getViewWithoutDataSources(this.teamRecognitionView);
-                let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        // this.saveCaType().then(success => {
+        //     if (success) {
+        this.domain.setCaType(this.caTypeDomain.currentSelectedRecord);
+        this.caType = this.domain.getCaType();
+        this.updateRecordsToElementsRelation();
+        let generalView = this.getViewWithoutDataSources(this.generalView);
+        let teamRecognitionView = this.getViewWithoutDataSources(this.teamRecognitionView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-                let uiLayout = { "generalView": generalView, "teamRecognitionView": teamRecognitionView, "adminDrawerView": adminDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "generalView": generalView, "teamRecognitionView": teamRecognitionView, "adminDrawerView": adminDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.caType.type,
-                    "typeRev":      this.caType.typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
-                        angular.element('#warningMessCaClo').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.caType.type,
+            "typeRev":      this.caType.typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = "Error saving UI Layout. The layout was not saved. Error is: " + result.message;
+                angular.element('#warningMessCaClo').modal('show');
             }
         });
+        //     }
+        // });
     }
 
     getDefaultContacts () {

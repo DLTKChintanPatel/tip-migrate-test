@@ -5,12 +5,12 @@
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SPECIFIC_CRIT_CODE}}">{{vm.vari[0].SPECIFIC_CRITERIA_CODE}}</label>
                 <input type="text" id="critCode" ng-disabled="vm.critRecord.critSn != 0" ng-model="vm.critRecord.critCode" class="form-control"
-                    ng-change="vm.dataChanged()" capitalize="true" ng-class="{'required-field': vm.element.drawRedBorder}"  name="critCode" autocomplete="off"/>
+                    ng-change="vm.dataChanged()" capitalize="true" maxlength="20" ng-class="{'required-field': vm.element.drawRedBorder}"  name="critCode" autocomplete="off"/>
             </div>
             <div class="col-md-3">
                 <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
                 <input type="text" ng-model="vm.critRecord.critDesc" class="form-control"
-                    ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}"  name="none" autocomplete="off"/>
+                    ng-change="vm.dataChanged()" maxlength="30" ng-class="{'required-field': vm.element.drawRedBorder}"  name="none" autocomplete="off"/>
             </div>
             <div class="col-md-6">
                 <!-- <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].ASSET_NUMBER}}">{{vm.vari[0].ASSET_NUMBER}}</label>
@@ -503,8 +503,13 @@
                 <div class="col-sm-12">
                     <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                     <span ng-show="vm.element.isRequired" class="required">*</span>
-                    <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                    <div id="instructionsMemo" contenteditable="true" ng-model="vm.critRecord.instText" ng-change="vm.instTextEdited()" class="form-control input-md" style="overflow:auto;height:150px"></div>
+                    <span class="pull-right">
+                        <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
+                            <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
+                            <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
+                        </button>
+                    </span>
+                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 </div>
             </div>
             <div class="row">
@@ -520,7 +525,7 @@
 <tippartfamilyfindform lang="vm.vari[0]" pagescope="vm"></tippartfamilyfindform>
 
 <!-- Search Asset Type Modal -->
-<div class="modal2 fade" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header" style="white-space:pre-line;">
@@ -552,7 +557,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="specificCalibrationDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal2" id="specificCalibrationDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -570,7 +575,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="specificCalibrationAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" id="specificCalibrationAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">

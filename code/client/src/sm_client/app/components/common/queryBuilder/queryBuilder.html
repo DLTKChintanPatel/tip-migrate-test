@@ -1,9 +1,9 @@
     <div class="panel-group" id="accordion" ng-if="vm.internalUser">
         <div class="col-sm-12 ">
-            <div class="pull-right">
+            <div class="pull-right" style="width: 45%">
                 <div style="display:inline-block">{{vm.lang.SAVED_QUERIES}}&nbsp;</div>
-                <div style="display:inline-block">
-                    <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.savedQueries"></select>
+                <div style="display:inline-block;width: 75%" >
+                    <select ng-model="vm.selectQueryId" ng-change="vm.onChangeOfSavedQueryDropdown();" class="form-control current-query" ng-options="query.id as query.name for query in vm.queryDdList"></select>
                 </div>
             </div>
             
@@ -68,8 +68,8 @@
                         <div class="form-group" ng-class="{'col-xs-12 col-sm-12 col-md-8': element.width == null}" ng-repeat="query in vm.savedQueries">
                             <div class="row" style="padding-top: 0; padding-bottom: 0;">
                                 <div class="col-xs-12 col-sm-12 col-md-6" style="padding-top: 0; padding-bottom: 0;">{{query.name}}</div>
-                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;"><input type="radio" ng-model="vm.newDefQueryId" ng-value="query.id" ng-click="vm.setDefaultQuery(query)"><label>{{vm.lang.DEFAULT}}</label></div>
-                                <!--<div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;"> <input type="checkbox" ng-model="vm.newDefQueryId" ng-value="query.id" ng-click="vm.setDefaultQuery(query)" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.lang.DEFAULT}}</span></div>-->
+                                <!--<div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;"><input type="radio" ng-model="vm.newDefQueryId" ng-value="query.id" ng-click="vm.setDefaultQuery(query)"><label>{{vm.lang.DEFAULT}}</label></div>-->
+                                <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;" ng-if="vm.qbContext.useDefault"> <input type="checkbox" ng-model="query.isDefault" ng-true-value="'T'" ng-false-value="'F'" ng-click="vm.setDefaultQuery(query)" class="sqm-checkbox"><span style="margin-left:5px;">{{vm.lang.DEFAULT}}</span></div>
                                 <div class="col-xs-12 col-sm-6 col-md-3" style="padding-top: 0; padding-bottom: 0;">
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.editQuery(query)" ng-attr-title="{{vm.lang.EDIT}}"><i class="fa fa-gears"></i></button>
                                     <button style="width:30px" class="btn btn-md btn-sm btn-default" ng-click="vm.cloneQuery(query)" ng-attr-title="{{vm.lang.CLONE}}"><i class="fa fa-clone"></i></button>

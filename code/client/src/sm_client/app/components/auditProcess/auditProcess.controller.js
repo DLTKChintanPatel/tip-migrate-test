@@ -1,4 +1,4 @@
-// LINT_TAG 16FC001AD6FDD6E589F26556D477991F665CA220CC5B0DF62642109E64C32761
+// LINT_TAG 27940761B20EC7E1A36296E3BE25003D00EE847B0B2E2033D397F6752AD1CB84
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -49,11 +49,6 @@ class AuditProcessController extends ComponentController {
         this.loadAndPopulateCodesInDomain();
         this.setPwadmin(self);
 
-        this.isAmSchedulingDisabled = true;
-        if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
-            this.isAmSchedulingDisabled = false;
-        }
-
         $log.info("this.$state: ", this.$state);
     }
 
@@ -98,6 +93,10 @@ class AuditProcessController extends ComponentController {
                     self.$state.go('error', { "data": data.data.message });
                 } else {
                     self.domain.setAmPwadmin(data.data.pwadmin);
+                    self.isAmSchedulingDisabled = true;
+                    if (self.domain.getAmPwadmin() && self.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
+                        self.isAmSchedulingDisabled = false;
+                    }
                 }
             });
         } else {
@@ -351,7 +350,7 @@ class AuditProcessController extends ComponentController {
                 "businessUnit":         this.userData.businessUnit,
                 "contract":             null,
                 "customerName":         null,
-                "customerNumber":       null,
+                "customerNumber":       this.userData.restrictCustomer ? this.userData.restrictCustomer : null,
                 "dateApproved":         null,
                 "dateCompleted":        null,
                 "dateStarted":          null,
@@ -773,6 +772,8 @@ class AuditProcessController extends ComponentController {
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
+                    this.amTypeDomain.recordEdited = true;
+                    this.amTypeDomain.saveDataDisable = false;
                 }
             }
         }

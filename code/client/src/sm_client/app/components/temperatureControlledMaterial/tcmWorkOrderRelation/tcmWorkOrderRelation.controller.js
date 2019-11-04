@@ -1,4 +1,4 @@
-// LINT_TAG 6CF658A400F1C00F03935CA597B6F4451D7171CDA0A40956658D468676B235B0
+// LINT_TAG BB1F06A050C476856159808A4D5DB25784F510A4BB257617B79766EE4522638
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -94,7 +94,9 @@ class TcmWorkOrderRelationController extends ComponentController {
     }
 
     updateInputField() {
+        let tempChildWorkOrder = angular.copy(this.domain.currentInputField.childWorkOrder);
         this.domain.currentInputField = angular.copy(this.domain.currentSelectedRecord || {});
+        this.domain.currentInputField.childWorkOrder = tempChildWorkOrder;
     }
 
     openDeleteConfirmModal() {
@@ -190,6 +192,7 @@ class TcmWorkOrderRelationController extends ComponentController {
     acceptChange() {
         let datagrid = getGridInstance(this.tcmWorkOrderGridContainer);
         let that = this;
+        this.domain.mode = this.enums.FROM_MODE_NEW;
         if (this.domain.mode == this.enums.FROM_MODE_EDIT) {
             // save EDITED data
             let parent = this.domain.currentInputField.parentWorkOrder;
@@ -307,6 +310,7 @@ class TcmWorkOrderRelationController extends ComponentController {
                             }
                         });
                 }
+                this.domain.mode = this.enums.FROM_MODE_BROWSE;
             });
         }
     }
@@ -348,6 +352,10 @@ class TcmWorkOrderRelationController extends ComponentController {
         this.domain.currentInputField.parentWorkOrder = '';
         this.domain.currentInputField.childWorkOrder = '';
         this.queryData();
+    }
+
+    cancelButtonDisabled() {
+        return !(!!this.domain.originalGridData && this.domain.originalGridData.length > 0);
     }
 
     // add a new record

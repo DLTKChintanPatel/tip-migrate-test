@@ -4,7 +4,7 @@
             <div style='display:inline-block; margin-left:15px;'> 
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.domain.recordEdited" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button>
                 <button class="btn btn-md btn-sm btn-primary" ng-disabled="vm.screenViewOnly || vm.userData.gtData.gtPwadmin.insertCriteria != 'T' || vm.domain.recordEdited" ng-click="vm.openInsertCriteria()"> {{ vm.vari[0].INSERT_CRITERIA }}</button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.selectedCriteria" ng-click="vm.showAuditTrail('GT_CAL_RESULT', vm.selectedCriteria.gtCalResultPk, vm.selectedCriteria.businessUnit)">
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.selectedCriteria || !vm.selectedCriteria.gtCalResultPk || !vm.selectedCriteria.businessUnit" ng-click="vm.showAuditTrail('GT_CAL_RESULT', vm.selectedCriteria.gtCalResultPk, vm.selectedCriteria.businessUnit)">
                     <i class="fa fa-history"></i>
                 </button>
                 <!-- <button class="btn btn-md btn-sm btn-primary" ng-disabled="" ng-click="vm.manageRows()"> {{ vm.vari[0].MANAGE_ROWS }}</button> -->
@@ -62,7 +62,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="criteriaInstructionsContainer">
-                         <div id="instructionsMemo" contenteditable="false" ng-model="vm.selectedCriteria.instructionText" class="form-control input-md" style="overflow:auto;height:200px"></div>
+                         <div id="instructionContainer" dx-html-editor="vm.getEditorConfigForIns()"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -78,7 +78,7 @@
                 </div>
                 <div class="row">
                     <div class="col-sm-12" id="criteriaResultContainer">
-                        <div id="resultMemo" contenteditable="{{vm.hasCurrentSkillValidationPassed()}}" class="form-control input-md" ng-change="vm.changedMemotext()" ng-model="vm.selectedCriteria.resultText" style="overflow:auto;height:200px"></div>
+                        <div id="resultContainer" dx-html-editor="vm.getEditorConfigForRes()"></div>
                     </div>
                 </div>
                 <div class="row">
@@ -212,7 +212,7 @@
 </div>
 
 <!-- Record Tools Modal -->
-<div class="modal fade" id="gtProcessRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="gtProcessRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
@@ -302,6 +302,55 @@
     </div>
 </div>
 
+<!-- Audit trail grid model -->
+<div class="modal" id="auditTrailGrid" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; width:70%;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <button type="button" class="close" data-dismiss="modal">&times;</button>
+                <h4 class="modal-title">{{vm.vari[0].AUDIT_TRAIL}}</h4>
+            </div>
+            <div class="modal-body" >
+                {{vm.auditTrailWarningMessage}}
+                <div class="row">
+                    <div class="col-md-12" ng-repeat="item in vm.allAuditTrails">
+                        <div class="panel panel-default panel-border" id="panel1">
+                            <div class="panel-heading">
+                                <h4 class="panel-title">
+                                    <a data-toggle="collapse" data-target="#auditTrailCollapse{{$index}}" class="collapsed">{{vm.vari[0][vm.auditTrailGridHeaders[$index]]}}</a>
+                                </h4>
+                            </div>
+                            <div id="auditTrailCollapse{{$index}}" class="panel-collapse collapse">
+                                <div class="panel-body">
+                                    <tipgrid
+                                        gridcontainer= "vm.auditTrailGridContainers[$index]"
+                                        gridconfig= "vm.auditTrailGridConfigs[$index]"
+                                        results= "vm.auditTrailGridData[$index]"
+                                        gridcanedit= "false">
+                                    </tipgrid>
+                                    <!-- rjw 5/24/18 : implement Memo & Attachment history -->
+                                    <div class="col-md-12" ng-repeat="memo in vm.auditTrailMemoAttach[$index]">
+                                        <div class="slimAttachmentBar">
+                                            <div class="row">
+                                                <div class="col-sm-12">
+                                                    <label>{{vm.vari[0][memo.caption]}}</label>
+                                                    <!-- <span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span> -->
+                                                    <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px" contenteditable="false"></div>
+                                                    <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    </br>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
 
 <tipmemotextfindform lang="vm.vari[0]" pagescope="vm"></tipmemotextfindform>
 <tipcommoncriteriafindform lang='vm.vari[0]' pagescope='vm'></tipcommoncriteriafindform>

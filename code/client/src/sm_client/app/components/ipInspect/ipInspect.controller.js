@@ -1,4 +1,4 @@
-// LINT_TAG CB2F1F48D2AC057AC1275F81EB60D620131EC8D2BDC7D2CAB77F42358CFD813E
+// LINT_TAG F306A8C9D64A0F58EE29B5514013DFF1D51114267BAA5EDE832A376AF674B974
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -628,6 +628,33 @@ class IpInspectController extends ComponentController {
                 "ngChangeEventName": "iptypeChange",
             },
             {
+                "id":             "hostOrderNumber",
+                "elementType":    "input",
+                "displayLabelID": "HOST_ORDER_NUMBER",
+                "isVisible":      true,
+                "isReadOnly":     false,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "newRec",
+                "bindValue":      "hostOrderNumber",
+                "maxlength":      "130"
+            },
+            {
+                "id":                "workOrder",
+                "elementType":       "searchableinput",
+                "displayLabelID":    "WORK_ORDER",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "workOrder",
+                "ngClickEventName":  "openWorkOrderFind",
+                "maxlength":         "50",
+                "ngChangeEventName": "workOrderChanged",
+                "ngBlurEventName":   "getWorkOrderData"
+            },
+            {
                 "id":               "partNumber",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "PART_NUMBER",
@@ -663,73 +690,6 @@ class IpInspectController extends ComponentController {
                 "dataSourceName": "newRec",
                 "bindValue":      "partRevision",
                 "maxlength":      "10"
-            },
-            {
-                "id":               "location",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "LOCATION_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "location",
-                "ngClickEventName": "openLocationFind",
-                "maxlength":        "60"
-            },
-            {
-                "id":               "factoryCode",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "FACTORY_CODE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "factoryCode",
-                "ngClickEventName": "openFactoryFind",
-                "maxlength":        "10"
-            },
-            {
-                "id":               "warehouse",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "WAREHOUSE",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "warehouse",
-                "ngClickEventName": "openWarehouseFind",
-                "maxlength":        "8"
-            },
-            {
-                "id":               "project",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "PROJECT",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "project",
-                "ngClickEventName": "openProjectFind",
-                "maxlength":        "50"
-            },
-            {
-                "id":                "workOrder",
-                "elementType":       "searchableinput",
-                "displayLabelID":    "WORK_ORDER",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "newRec",
-                "bindValue":         "workOrder",
-                "ngClickEventName":  "openWorkOrderFind",
-                "maxlength":         "50",
-                "ngChangeEventName": "workOrderChanged",
-                "ngBlurEventName":   "getWorkOrderData"
             },
             {
                 "id":               "operationCode",
@@ -770,6 +730,32 @@ class IpInspectController extends ComponentController {
                 "maxlength":      "10"
             },
             {
+                "id":               "project",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "PROJECT",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "project",
+                "ngClickEventName": "openProjectFind",
+                "maxlength":        "50"
+            },
+            {
+                "id":               "contract",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "CONTRACT",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "contract",
+                "ngClickEventName": "openContractFind",
+                "maxlength":        "130"
+            },
+            {
                 "id":               "workCenter",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "WORK_CENTER",
@@ -781,6 +767,19 @@ class IpInspectController extends ComponentController {
                 "bindValue":        "workCenter",
                 "ngClickEventName": "openWorkCenterFind",
                 "maxlength":        "30"
+            },
+            {
+                "id":               "location",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "LOCATION_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "location",
+                "ngClickEventName": "openLocationFind",
+                "maxlength":        "60"
             },
             {
                 "id":             "drawingRev",
@@ -795,6 +794,19 @@ class IpInspectController extends ComponentController {
                 "maxlength":      "10"
             },
             {
+                "id":               "factoryCode",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "FACTORY_CODE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "factoryCode",
+                "ngClickEventName": "openFactoryFind",
+                "maxlength":        "10"
+            },
+            {
                 "id":               "programCode",
                 "elementType":      "searchableinput",
                 "displayLabelID":   "PROGRAM_CODE",
@@ -806,6 +818,31 @@ class IpInspectController extends ComponentController {
                 "bindValue":        "programCode",
                 "ngClickEventName": "openProgramFind",
                 "maxlength":        "20"
+            },
+            {
+                "id":               "warehouse",
+                "elementType":      "searchableinput",
+                "displayLabelID":   "WAREHOUSE",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "warehouse",
+                "ngClickEventName": "openWarehouseFind",
+                "maxlength":        "8"
+            },
+            {
+                "id":                "reinspect",
+                "elementType":       "checkbox",
+                "displayLabelID":    "REINSPECTION",
+                "isVisible":         true,
+                "isReadOnly":        false,
+                "isRequired":        false,
+                "drawRedBorder":     false,
+                "dataSourceName":    "newRec",
+                "bindValue":         "reinspect",
+                "ngChangeEventName": "reinspectChanged"
             },
             {
                 "id":             "salesOrderNumber",
@@ -830,43 +867,6 @@ class IpInspectController extends ComponentController {
                 "dataSourceName": "newRec",
                 "bindValue":      "salesOrderLineNumber",
                 "maxlength":      "10"
-            },
-            {
-                "id":               "contract",
-                "elementType":      "searchableinput",
-                "displayLabelID":   "CONTRACT",
-                "isVisible":        true,
-                "isReadOnly":       false,
-                "isRequired":       false,
-                "drawRedBorder":    false,
-                "dataSourceName":   "newRec",
-                "bindValue":        "contract",
-                "ngClickEventName": "openContractFind",
-                "maxlength":        "130"
-            },
-            {
-                "id":                "reinspect",
-                "elementType":       "checkbox",
-                "displayLabelID":    "REINSPECTION",
-                "isVisible":         true,
-                "isReadOnly":        false,
-                "isRequired":        false,
-                "drawRedBorder":     false,
-                "dataSourceName":    "newRec",
-                "bindValue":         "reinspect",
-                "ngChangeEventName": "reinspectChanged"
-            },
-            {
-                "id":             "hostOrderNumber",
-                "elementType":    "input",
-                "displayLabelID": "HOST_ORDER_NUMBER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "newRec",
-                "bindValue":      "hostOrderNumber",
-                "maxlength":      "130"
             },
         ];
 
@@ -1080,6 +1080,7 @@ class IpInspectController extends ComponentController {
                         }
 
                         if ( this.domain.externalDomain ) {
+                            this.scope.$emit('IP_INSP_CREATED_UPDATE_OP_STATUS');
                             this.domain.externalDomain.refreshData = true;
                         }
                     }
@@ -3015,7 +3016,6 @@ class IpInspectController extends ComponentController {
                     serialsList.push(serialNumObj);
                     this.disOkRemoveSerialBtn = false;
                 }
-
                 this.traceBySerialGridData = angular.copy(serialsList);
                 this.numberOfSn = this.traceBySerialGridData.length;
             }
@@ -3121,10 +3121,7 @@ class IpInspectController extends ComponentController {
         };
         gridConfig.height = 350;
         gridConfig.bindingOptions = {
-            "dataSource":            'vm.results',
-            'editing.allowUpdating': 'true',
-            'editing.allowDeleting': 'true',
-            'editing.allowAdding':   'true',
+            "dataSource": 'vm.results'
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);

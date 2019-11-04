@@ -1,4 +1,4 @@
-// LINT_TAG 13A53E580C8CC3C3866F55F53BB40D20E77D61E657FA2D2D56CDF7DD0571F8B6
+// LINT_TAG 96D4331815F86F67B7B77189450429A26B27832FE3BD29D0814C32338159C0D2
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -16,6 +16,7 @@ import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/al
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindForm.controller';
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
+import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class ChProductComplaintController extends ComplaintHandlingController {
     constructor ( chProductComplaintService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain) {
@@ -55,7 +56,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.domain.clear();
             this.chTypeDomain = chTypeDomain;
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
-            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CH_TYPE_CHANGES', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+
+            $scope.$on('CH_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
@@ -132,6 +137,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
             this.process();
         } );
 
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         this.chStdDisElement = {
             "id":         "tancstddis",
             "isReadOnly": true,
@@ -207,12 +216,18 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
+            "stop":        () => {
+                self.updateChType(self);
+            },
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -232,7 +247,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -252,7 +270,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -272,7 +293,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -292,7 +316,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
             "connectWith": '#CHProductComplaintParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -398,7 +425,17 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy () {
-        this.viewInfoDrilldown( this.chProductComplaint.product.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown( this.chProductComplaint.product.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO );
+        }, 0);
+    }
+
+    drilldownSupervisor () {
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown( this.chProductComplaint.product.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.SUPERVISOR );
+        }, 0);
     }
 
     defaultUiFields () {
@@ -1159,12 +1196,15 @@ class ChProductComplaintController extends ComplaintHandlingController {
     // }
 
     handleCaSearch () {
-        angular.element( '#correctiveActionQuery' ).modal( 'show' );
-        if ( this.chType.useTypeToCaTypeRel === 'T' ) {
-            openCorrectiveActionFindForm( this, 'CH', this.chType.typeCode );
-        } else {
-            openCorrectiveActionFindForm( this, 'CH', null );
-        }
+        this.domain.findFormLoaded.tipcorrectiveactionfindform = true;
+        this.timeout(() => {
+            angular.element('#correctiveActionQuery').modal('show');
+            if (this.chType.useTypeToCaTypeRel === 'T') {
+                openCorrectiveActionFindForm(this, 'CH', this.chType.typeCode);
+            } else {
+                openCorrectiveActionFindForm(this, 'CH', null);
+            }
+        }, 0);
     }
 
     loadCHProductComplaintData () {
@@ -1350,6 +1390,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
         self.chType.productGroupValidate = self.lookUpUIElementById.productGroup.validationType;
         self.chType.productSubGroupValidate = self.lookUpUIElementById.productSubGroup.validationType;
 
+        self.chTypeDomain.recordEdited = true;
+
         // self.chType.forceDefectQty = self.lookUpUIElementById.defectQty.forceRequired? "T" : "F";
         // self.chType.defLocValidate = self.lookUpUIElementById.defectLocation.validationType;
         // self.chType.lockDefLocFld = self.lookUpUIElementById.defectLocation.isLocked? "T" : "F";
@@ -1405,7 +1447,7 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     process () {
         this.processClick = true;
-        this.saveCustomElementsData(this.chProductComplaint.product.chLetter);
+        this.saveCustomElementsData(this.chProductComplaint.product ? this.chProductComplaint.product.chLetter : null);
         this.validateChProductComplaintData().then( () => {
             this.saveData().then( () => {
                 this.validateQty().then( () => {
@@ -1853,8 +1895,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
                         angular.element('#warningMess').modal('show');
                     }
                     if ( data.isCreateApprovalGroup ) {
-                        self.isCreateApprovalGroup = data.isCreateApprovalGroup;
-                        openPersonApprovalGroupModal( self, "CH_APPROVALS" );
+                        this.domain.findFormLoaded.tipreassigneefindform = true;
+                        this.timeout(() => {
+                            self.isCreateApprovalGroup = data.isCreateApprovalGroup;
+                            openPersonApprovalGroupModal( self, "CH_APPROVALS" );
+                        }, 0);
                     } else {
                         let reqParams = {
                             "chnumber":       data.chRecord.chnumber,
@@ -2549,6 +2594,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     }
                 }
                 this.enableDisableFields();
+                $('#commentsText').attr('contenteditable', !this.lookUpUIElementById["commentsText"].isReadOnly);
+                $('#eventProblemDescription').attr('contenteditable', !this.lookUpUIElementById["eventProblemDescription"].isReadOnly);
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
                         super.lockCh(this.chRecord.chsn);
@@ -2584,38 +2631,40 @@ class ChProductComplaintController extends ComplaintHandlingController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.saveChType().then( success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let chType = this.chType.chType;
-                let typeRev = this.chType.typeRev;
-                let generalView = this.getViewWithoutDataSources( this.generalView );
-                let complaintView = this.getViewWithoutDataSources( this.complaintView );
-                let productInfoView = this.getViewWithoutDataSources( this.productInfoView );
-                let productCommentView = this.getViewWithoutDataSources( this.productCommentView );
-                let problemDescriptionView = this.getViewWithoutDataSources( this.problemDescriptionView );
-                let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
+        // this.saveChType().then( success => {
+        //     if (success) {
+        this.domain.setChType( this.chTypeDomain.currentSelectedRecord );
+        this.chType = this.domain.getChType();
+        this.updateRecordsToElementsRelation();
+        let chType = this.chType.chType;
+        let typeRev = this.chType.typeRev;
+        let generalView = this.getViewWithoutDataSources( this.generalView );
+        let complaintView = this.getViewWithoutDataSources( this.complaintView );
+        let productInfoView = this.getViewWithoutDataSources( this.productInfoView );
+        let productCommentView = this.getViewWithoutDataSources( this.productCommentView );
+        let problemDescriptionView = this.getViewWithoutDataSources( this.problemDescriptionView );
+        let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
 
-                let uiLayout = { "generalView": generalView, "complaintView": complaintView, "productInfoView": productInfoView, "productCommentView": productCommentView, "problemDescriptionView": problemDescriptionView, "CHDrawerView": CHDrawerView };
-                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "generalView": generalView, "complaintView": complaintView, "productInfoView": productInfoView, "productCommentView": productCommentView, "problemDescriptionView": problemDescriptionView, "CHDrawerView": CHDrawerView };
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.chType.chType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info( "UI Layout save obj:", params );
-                super.saveUILayout( params ).then( result =>{
-                    if ( result.message ) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element( '#warningMessChDiscrep' ).modal( 'show' );
-                    }
-                } );
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.chType.chType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result =>{
+            if ( result.message ) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessChDiscrep' ).modal( 'show' );
             }
-        });
+        } );
+        //     }
+        // });
     }
 
     allocatedDeallocate () {
@@ -3138,8 +3187,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openWorkOrderFindForm() {
-        angular.element('#WorkOrderFind').modal('show');
-        openWorkOrderFindForm(this);
+        this.domain.findFormLoaded.tipworkorderfindform = true;
+        this.timeout(() => {
+            angular.element('#WorkOrderFind').modal('show');
+            openWorkOrderFindForm(this);
+        }, 0);
     }
 
     selectWorkOrderFind(selectedRow) {
@@ -3152,7 +3204,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     insertPartNumber() {
-        openPartNumberFindForm(this, true);
+        this.domain.findFormLoaded.tippartnumberfindform = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -3162,12 +3217,29 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openManufacturingSiteFindForm() {
-        //TODO - Need to create manufacturer site find form
+        if (!this.domain.isScreenReadOnly) {
+            this.domain.findFormLoaded.tipmanufacturesitefindform = true;
+            this.timeout(() => {
+                angular.element('#manufacturerQuery').modal('show');
+                openManufacturerFindForm(this);
+            }, 0);
+        }
+    }
+
+    manufacturerFindFormGridClickOK(rows) {
+        angular.element('#manufacturerQuery').modal('hide');
+        if (rows.length > 0) {
+            this.chProductComplaint.product.manufactureSite = rows[0].manufacturer;
+            this.dataModified();
+        }
     }
 
     openLocationFindForm() {
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, this.enums.MODULE_NAME.CH);
+        this.domain.findFormLoaded.tiplocationfindform = true;
+        this.timeout(() => {
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this, this.enums.MODULE_NAME.CH);
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRow) {
@@ -3176,8 +3248,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openProjectFindForm() {
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this);
+        this.domain.findFormLoaded.tipprojectfindform = true;
+        this.timeout(() => {
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRow) {
@@ -3186,8 +3261,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.domain.findFormLoaded.tipcontractfindform = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
@@ -3196,15 +3274,21 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openSupPartFindForm() {
-        this.focusId = 'supplierPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.chProductComplaint.product.partNumber);
+        this.domain.findFormLoaded.tipalternatepartfindform = true;
+        this.timeout(() => {
+            this.focusId = 'supplierPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.chProductComplaint.product.partNumber);
+        }, 0);
     }
 
     openMfgPartFindForm() {
-        this.focusId = 'mfgPartNumber';
-        angular.element('#alternatePartQuery').modal('show');
-        openAlternatePartFindForm(this, this.chProductComplaint.product.partNumber);
+        this.domain.findFormLoaded.tipalternatepartfindform = true;
+        this.timeout(() => {
+            this.focusId = 'mfgPartNumber';
+            angular.element('#alternatePartQuery').modal('show');
+            openAlternatePartFindForm(this, this.chProductComplaint.product.partNumber);
+        }, 0);
     }
 
     alternatePartGridClickOK(selectedRow) {
@@ -3219,12 +3303,15 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openProgramFindForm() {
-        let findFormParams = {};
-        findFormParams.moduleType = "CH";
-        findFormParams.useChTypeToProgram = this.chType.useTypeToProgramRel;
-        findFormParams.chType = this.chType.chType;
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this, findFormParams);
+        this.domain.findFormLoaded.tipprogramfindform = true;
+        this.timeout(() => {
+            let findFormParams = {};
+            findFormParams.moduleType = "CH";
+            findFormParams.useChTypeToProgram = this.chType.useTypeToProgramRel;
+            findFormParams.chType = this.chType.chType;
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this, findFormParams);
+        }, 0);
     }
 
     programFindFormGridClickOK(selectedRow) {
@@ -3324,24 +3411,27 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openStandardTextFind() {
-        angular.element( '#standardTextQuery' ).modal( 'show' );
-        if (this.complaintVisible) {
-            let copyToAttachmentDTO = {
-                "moduleType":    this.problemAttachSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.problemAttachSettings.businessUnit,
-                "attachmentGrp": this.problemAttachSettings.attachmentGrp
-            };
-            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChComplaint", copyToAttachmentDTO );
-        } else {
-            let copyToAttachmentDTO = {
-                "moduleType":    this.commentAttachSettings.moduleType,
-                "rStatus":       "A",
-                "businessUnit":  this.commentAttachSettings.businessUnit,
-                "attachmentGrp": this.commentAttachSettings.attachmentGrp
-            };
-            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChProduct", copyToAttachmentDTO );
-        }
+        this.domain.findFormLoaded.tipstandardtextfindform = true;
+        this.timeout(() => {
+            angular.element('#standardTextQuery').modal('show');
+            if (this.complaintVisible) {
+                let copyToAttachmentDTO = {
+                    "moduleType":    this.problemAttachSettings.moduleType,
+                    "rStatus":       "A",
+                    "businessUnit":  this.problemAttachSettings.businessUnit,
+                    "attachmentGrp": this.problemAttachSettings.attachmentGrp
+                };
+                openStandardTextFindForm(this, this.userData.businessUnit, "appliesToChComplaint", copyToAttachmentDTO);
+            } else {
+                let copyToAttachmentDTO = {
+                    "moduleType":    this.commentAttachSettings.moduleType,
+                    "rStatus":       "A",
+                    "businessUnit":  this.commentAttachSettings.businessUnit,
+                    "attachmentGrp": this.commentAttachSettings.attachmentGrp
+                };
+                openStandardTextFindForm(this, this.userData.businessUnit, "appliesToChProduct", copyToAttachmentDTO);
+            }
+        }, 0);
     }
 
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {
@@ -3372,8 +3462,11 @@ class ChProductComplaintController extends ComplaintHandlingController {
     }
 
     openworkSupervisorFindForm() {
-        angular.element( '#loginIdQuery' ).modal( 'show' );
-        openLoginIdFindForm(this);
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            angular.element( '#loginIdQuery' ).modal( 'show' );
+            openLoginIdFindForm(this);
+        }, 0);
     }
 
     loginIdFindFormGridClickOK(rows) {
@@ -3381,6 +3474,20 @@ class ChProductComplaintController extends ComplaintHandlingController {
         this.chProductComplaint.product.workSupervisor = rows[0].loginId;
         this.dataModified();
     }
+
+    getEditorConfigForStandardDisp() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.standardDispoModalValue',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
 }
 
 export default ChProductComplaintController;

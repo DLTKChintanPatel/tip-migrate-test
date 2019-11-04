@@ -1,4 +1,4 @@
-// LINT_TAG A8419F90D028BF9D46180411A1AB6A418385F8F449D952AF22DE36A7CA0AEA20
+// LINT_TAG 62C542BA6D16AC37A39D51B83EBDF88266F03A36EA52C702E174D2389FA7134F
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -48,11 +48,18 @@ class TcManageIndentureController extends TraceableConfigurationController {
                 self.springlogout();
             }
         } );
+        this.printEvaluateFields = {
+            'ca': true,
+            'ch': true,
+            'ip': true,
+            'nc': true,
+            'ri': true,
+        };
     }
 
     ncNodeView(value) {
         if (value == "show") {
-            this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, this.state, true);
+            this.nodeView.nodeViewConfig(this.tcIndenturedNodeList, this.state, true, this);
             //$(".hasNc").css("background-color", "#ff3333");
             $(".isNcButOpen").css("background-color", "#ff3333");
             $(".isNcButClosed").css("background-color", "#33ff33");
@@ -68,7 +75,7 @@ class TcManageIndentureController extends TraceableConfigurationController {
     removeNcNode(listData) {
         let temp = angular.copy(listData);
         let tcIndenturedNodeListWithoutNc = this.removeNcFromChild(temp);
-        this.nodeView.nodeViewConfig(temp, this.state, true);
+        this.nodeView.nodeViewConfig(temp, this.state, true, this.scope);
     }
 
     removeNcFromChild(nodes) {
@@ -199,6 +206,60 @@ class TcManageIndentureController extends TraceableConfigurationController {
     openPage() {
         this.pageWidth = "col-md-8";
         this.chartWidth = "col-md-4";
+    }
+
+    printTraceableConfigReport() {
+        if (this.disablePrintButton()) {
+            return;
+        }
+        let self = this;
+        let params = {
+            "traceableIndenturedTreeView": this.tcIndenturedGridList,
+            "upperLevelRecord":            this.traceableconfigurationdomain.tcSelectedRow,
+            "selectedIndenturedRecord":    this.traceableconfigurationdomain.manageIndenturedSelectedRow,
+            "generateCH":                  this.printEvaluateFields.ch,
+            "generateCA":                  this.printEvaluateFields.ca,
+            "generateIP":                  this.printEvaluateFields.ip,
+            "generateNC":                  this.printEvaluateFields.nc,
+            "generateRI":                  this.printEvaluateFields.ri,
+            "businessUnit":                this.userData.businessUnit
+        };
+        this.dataService.traceableConfigurationPrintFunction(params)
+            .then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                // fileName = "traceableConfigReports/"+fileName;
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+            });
+        // this.dataService.generateCSVForTraceableConfigReport(params).then(result => {
+        //     var contentDispositionHeader = result.headers('Content-Disposition');
+        //     var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+        //     var file = new Blob([ result.data ], { "type": 'text/csv' });
+        //     let dllink = document.createElement('a');
+        //     dllink.href = window.URL.createObjectURL(file);
+        //     // fileName = "traceableConfigReports/"+fileName;
+        //     dllink.setAttribute("download", fileName);
+        //     document.body.appendChild(dllink);
+        //     dllink.click();
+        //     document.body.removeChild(dllink);
+        // });
+    }
+
+    disablePrintButton() {
+        return this.isNullOrEmpty(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
+    }
+
+    setCurrentSelectedFromChartView(partNumber) {
+        this.traceableconfigurationdomain.manageIndenturedSelectedRow = this.tcIndenturedGridList.find(row => row.partNumber === partNumber);
+        if (this.traceableconfigurationdomain.manageIndenturedSelectedRow) {
+            this.traceableIndenturedListsData(this.traceableconfigurationdomain.manageIndenturedSelectedRow);
+        }
     }
 }
 

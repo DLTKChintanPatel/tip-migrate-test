@@ -29,46 +29,27 @@ public class SM_REQN_1580 extends ApplicationKeywords {
 		String loginId = retrieve("LoginId");
 
 		testStepInfo("The Application shall allow the internal user with edit capability to insert a new supplier master record");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		selectFromSettingsDropDown("Change Business Unit");
-		administration.clickOnExistingBusinessUnitRow("Business Unit", "Submit", "submitBU");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
+//		selectFromSettingsDropDown("Change Business Unit");
+//		administration.clickOnExistingBusinessUnitRow("Business Unit", "Submit", "submitBU");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(5);
 		clickOnButton("Find");
-		waitTime(3);
+		clickOnButton("Find");
 		supplierMaster.generalTabFieldValidation();
+		clickOnConfigurationButton("Cancel","pageContent");
 		supplierMaster.addressTabFieldValidation();
+		clickOnConfigurationButton("Cancel","pageContent");
 		supplierMaster.surveyResultTabFieldValidation();
+		clickOnConfigurationButton("Cancel","pageContent");
 		supplierMaster.reportSetupTabFieldValidation();
-		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+		clickOnConfigurationButton("Cancel","pageContent");
+
+		if (obj.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
 		}
-
-	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
 	}
 }

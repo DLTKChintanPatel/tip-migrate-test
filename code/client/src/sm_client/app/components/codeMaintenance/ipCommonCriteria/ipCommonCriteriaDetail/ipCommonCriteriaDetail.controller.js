@@ -1,4 +1,4 @@
-// LINT_TAG BD9A2836D83972ADA7071B333A4036D1C2B19E59603AEDA4CA444DC07B947252
+// LINT_TAG 5A27182C583D8CCF651ECA3C15830CC24D313F613624AF895B828B48D79FFB4C
 'use strict';
 import $log from 'hlog';
 import IpCommonCriteriaController from '../ipCommonCriteria.controller';
@@ -168,7 +168,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
+            // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "bmp" ]
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );
@@ -244,7 +244,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.ipcommoncriteriadomain.createNewDisable = false;
             this.ipcommoncriteriadomain.deleteDisable = false;
         }
-        $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
         this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
         this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
@@ -544,7 +543,6 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
         this.methodList = [];
         this.methodElementArrayList = [];
         this.levelList = [];
-        this.inspectionLevelList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.ipCommonCriteriaDetailService.getDescriptionListsData().then( data =>{
@@ -562,7 +560,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.skillLevelList, this.skillLevelElementArrayList, "skillLevel" );
                 this.generateElementArrayFromObjects( this.defectLocationList, this.defectLocationElementArrayList, "defectLocation" );
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", false );
-                this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
+                // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel" );
+                if (this.critRecord && this.critRecord.planCode) {
+                    this.dependentListPopulateDefault();
+                }
                 deferred.resolve();
             }
         } );
@@ -584,7 +585,7 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
 
     methodChanged () {
         if ( this.critRecord.planCode == "1916" ) {
-            if ( !this.critRecord.classification || !this.getFieldValue( "classCriticalityCode", this.critRecord.classification, "classification", this.classCodeList ) ) {
+            if ( !this.critRecord.classification || !this.getFieldValue( "classification", this.critRecord.classification, "classification", this.classCodeList ) ) {
                 this.warningMessage = this.vari[0].CLASSCODE_REQUIRED_1916;
                 this.okExecute = "methodReset";
                 angular.element( "#ipCommonCriteriaDetailWarningModal" ).modal( "show" );
@@ -623,16 +624,17 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
     dependentListPopulateDefault () {
         // dependent on planCode and classification
         let cls = this.critRecord.classification;
-        let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
+        let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
         let pcode = this.critRecord.planCode;
         let tarr;
         switch ( pcode ) {
             case "1916":
-                let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
+                let tempArray = this.classCodeList.filter( item => item.classification );
                 this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
 
+                if (!tarr.map(item => item.inspectionLevel).includes(this.critRecord.inspectionLevel)) {
                 switch ( level ) {
                     case 'Minor':
                         this.critRecord.inspectionLevel = this.ipcommoncriteriadomain.ipSetup.initMinorSampLvl1916;
@@ -642,19 +644,25 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                         break;
                     case 'Critical':
                         tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                        this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
                         this.critRecord.inspectionLevel = "1916-VII";
                         break;
                     default:
                         break;
                 }
+                } else if (level == 'Critical') {
+                    tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel");
+                    this.critRecord.inspectionLevel = "1916-VII";
+                }
+
                 this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
                 break;
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification" );
-                tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel" );
+                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel" );
                 break;
         }
     }
@@ -680,9 +688,10 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             } else {
                 this.inspectionLevelDisable = false;
             }
+            this.percentQtyDisable = true;
         } else if ( this.critRecord.planCode == "1916" ) {
             let cls = this.critRecord.classification;
-            let level = this.getFieldValue( "classCriticalityCode", cls, "classification", this.classCodeList );
+            let level = this.getFieldValue( "classification", cls, "classification", this.classCodeList );
             switch ( level ) {
                 case 'Minor':
                 case 'Major':
@@ -743,17 +752,14 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        //$( "#instructionsMemo" ).html( this.instructionMemoText );
                         this.critRecord.instText = this.instructionMemoText;
                     } else {
-                        //$( "#instructionsMemo" ).html( "" );
                         this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 } );
         } else {
-            //$( "#instructionsMemo" ).html( "" );
             this.critRecord.instText = "";
             deferred.resolve();
         }
@@ -1069,6 +1075,23 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             return parseFloat( fieldValue ).toFixed( this.critRecord.minimumDecimalPrecision );
         }
         return fieldValue;
+    }
+
+    isPlanCodeSpecial () {
+        switch (this.critRecord.planCode) {
+            case "F":
+                return true;
+            case "%":
+                return true;
+            case "AUTO":
+                return true;
+            case "Z14":
+                return true;
+            case "1916":
+                return true;
+            default:
+                return false;
+        }
     }
 
     openIpCommonCriteriaHistory () {
@@ -1600,6 +1623,40 @@ class IpCommonCriteriaListController extends IpCommonCriteriaController {
             this.domain.customDataEdited = true;
             this.isDataModified = true;
         });
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.width = '100%';
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instTextEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.instText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 

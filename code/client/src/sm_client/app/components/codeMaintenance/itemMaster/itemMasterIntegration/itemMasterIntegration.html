@@ -29,7 +29,7 @@
                         </div>
                         <div class="margin-btn-rows has-feedback">
                             <div ng-hide="vm.itemMasterRecord.tcmOverConsumptionVld == 'N'">
-                                <label>{{vm.vari[0].SEND_BUYER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.sendBuyerMatOverConsNotif" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                                <label>{{vm.vari[0].SEND_PLANNER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.sendBuyerMatOverConsNotif" ng-true-value="'T'" ng-false-value="'F'" ></span>
                             </div>
                         </div>
                     </div>
@@ -128,7 +128,7 @@
 <tipdesignauthorityfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipdesignauthorityfindform>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

@@ -1,46 +1,46 @@
-// LINT_TAG DE53766E5F801D7CAC293B246F42411130831D31E34B9E87DD43F30CA5D24067
+// LINT_TAG 6B48B4FA69780A8DF01A785CCA531967D73EA42E16BC16B9F093091D97C2DA8
 'use strict';
 import $log from 'hlog';
-import TmRoomSetupController from '../tmRoomSetup.controller'
+import TmRoomSetupController from '../tmRoomSetup.controller';
 
 class TmRoomSetupQueryController extends TmRoomSetupController {
     constructor(tmRoomSetupQueryService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmroomsetupservice) {
-        super(tmRoomSetupQueryService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope)
+        super(tmRoomSetupQueryService, dataService, $state, tmroomsetupdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.tmRoomSetupQueryService = tmRoomSetupQueryService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.tmRoomSetupService = tmroomsetupservice;
-        this.domain = tmroomsetupdomain;     
+        this.domain = tmroomsetupdomain;
 
         let self = this;
 
         $scope.$on( 'RECORD_CHANGED', function ( event, arg ) {
             $log.info( 'recordChanged' );
         } );
+    }
 
-    } 
-
-    clearQuery(){
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            roomSetup: this.domain.queryData.roomSetup,
-            roomSetupDesc: this.domain.queryData.roomSetupDesc,
-            rStatus: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit
+            "roomSetup":     this.domain.queryData.roomSetup,
+            "roomSetupDesc": this.domain.queryData.roomSetupDesc,
+            "rStatus":       this.domain.active == true ? "A" : "I",
+            "businessUnit":  this.userData.businessUnit
         };
         this.dataService.getTmRoomSetupList( params )
             .then( data => {
                 $log.info( 'getTmRoomSetupList: ', data );
                 if ( data.data.message ) {
-                    this.scope.$emit("SET_WARNING_MESS",data.data.message);
+                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.domain.originalGridData = data.data.roomSetupList;
@@ -50,7 +50,6 @@ class TmRoomSetupQueryController extends TmRoomSetupController {
                 }
             } );
     }
-  
 }
 
 export default TmRoomSetupQueryController;

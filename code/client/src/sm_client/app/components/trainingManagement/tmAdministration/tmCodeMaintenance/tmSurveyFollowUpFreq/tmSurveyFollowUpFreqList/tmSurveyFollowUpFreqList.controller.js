@@ -1,16 +1,17 @@
-// LINT_TAG 33295C30AC2D88C84D670D367CDEBDEDB04A57EC205B792F10485CD0ED3AE7DB
+// LINT_TAG 1C1CC6185E7080BD4F0DBFF13565894D2785DD25695F5BE8654998616D338D05
 'use strict';
 import $log from 'hlog';
-import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller'
+import TmSurveyFollowUpFreqController from '../tmSurveyFollowUpFreq.controller';
 import GridController from './../../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../../grid/grid.controller';
 
 class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController {
     constructor(tmSurveyFollowUpFreqListService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope, $location, $timeout, tmsurveyfollowupfreqservice) {
-        super(tmSurveyFollowUpFreqListService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope)
+        super(tmSurveyFollowUpFreqListService, dataService, $state, tmsurveyfollowupfreqdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.tmSurveyFollowUpFreqListService = tmSurveyFollowUpFreqListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -22,8 +23,8 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
 
         let self = this;
 
-        this.routingListGridData = []
-        if(this.domain.originalGridData){
+        this.routingListGridData = [];
+        if (this.domain.originalGridData) {
             this.routingListGridData = this.domain.originalGridData;
         }
 
@@ -33,10 +34,9 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
         $scope.$on( 'DELETE_DATA', function ( event, arg ) {
             self.updateGridRow();
         } );
+    }
 
-    } 
-
-    updateGridRow(){
+    updateGridRow() {
         let dataGrid = getGridInstance( this.gridListContainer );
         dataGrid.selectRows(this.domain.currentSelectedRecord, false );
     }
@@ -50,14 +50,14 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
             "mode": 'row'
         };
         gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e ); 
+            $log.info( 'onContentReady', e );
             var keys = e.component.getSelectedRowKeys();
-            if(self.domain.originalGridData.length > 0){
+            if (self.domain.originalGridData.length > 0) {
                 if ( keys.length == 0 &&  self.domain.currentSelectedRecord == null) {
                     e.component.selectRowsByIndexes( 0 );
                     self.domain.currentRecordIndex = 0;
-                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0]: {};
-                }else{
+                    self.domain.currentSelectedRecord = (self.domain.originalGridData && self.domain.originalGridData.length > 0) ? self.domain.originalGridData[0] : {};
+                } else {
                     e.component.selectRowsByIndexes(self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord));
                     self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord);
                     self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(self.domain.currentSelectedRecord)];
@@ -65,14 +65,14 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
             }
         };
         gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );  
+            $log.info( 'onSelectionChanged', e );
             self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.selectedRowsData[0]);
-            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];           
+            self.domain.currentSelectedRecord = self.domain.originalGridData[self.domain.originalGridData.indexOf(e.selectedRowsData[0])];
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if (gridDoubleClick(e)) {
-                self.navToFormViewTab(); 
+                self.navToFormViewTab();
             } else {
                 self.domain.currentRecordIndex = self.domain.originalGridData.indexOf(e.data);
                 self.domain.currentSelectedRecord = e.data;
@@ -81,27 +81,26 @@ class TmSurveyFollowUpFreqListController extends TmSurveyFollowUpFreqController 
         return gridConfig;
     }
 
-    getListGridColumns(lang){
+    getListGridColumns(lang) {
         let columns = [
-           {            
-               alignment: 'center',
-               dataField: 'surveyFreq',
-               caption: lang.SURVEY_FOLLOWUP_FREQUENCY
-           }, 
-           {            
-                alignment: 'center',
-                dataField: 'surveyFreqDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'surveyFreq',
+                "caption":   lang.SURVEY_FOLLOWUP_FREQUENCY
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'surveyFreqDesc',
+                "caption":   lang.DESCRIPTION
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
-  
 }
 
 export default TmSurveyFollowUpFreqListController;

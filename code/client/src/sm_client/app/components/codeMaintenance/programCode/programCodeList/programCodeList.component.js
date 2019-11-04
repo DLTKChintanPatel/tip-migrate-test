@@ -1,17 +1,17 @@
-// LINT_TAG 2C44852A0EDA22F9A5644A6F88A95B0FE4B23222D5751A9E5AAA5E7736D63C60
+// LINT_TAG 536D941EED7136527AF01F8BA61F4E784435D804D0F96494ABC1D9BB8FC7DCCB
 'use strict';
 import template from './programCodeList.html!text';
 import controller from './programCodeList.controller';
 
-let programCodeListComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let programCodeListComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default programCodeListComponent;

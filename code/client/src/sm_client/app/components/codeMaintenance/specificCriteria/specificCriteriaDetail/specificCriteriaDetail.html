@@ -607,8 +607,13 @@
             <div class="col-sm-12">
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="vm.element.isRequired" class="required">*</span>
-                <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                <div id="instructionsMemo" ng-model="vm.critRecord.instText" ng-change="vm.instTextEdited()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:150px"></div>
+                <span class="pull-right">
+                    <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
+                        <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
+                        <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
+                    </button>
+                </span>
+                <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
         <div class="row">
@@ -637,7 +642,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="specCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="specCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -651,7 +656,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="criteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="criteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -683,7 +688,7 @@
     </div>
 </div>
  <!-- Search Asset Type Modal -->
-    <div class="modal2 fade" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-header" style="white-space:pre-line;">
@@ -715,7 +720,7 @@
     </div>
 
     <!-- Asset Type Modal -->
-    <div class="modal2 fade" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-header" style="white-space:pre-line;">
@@ -747,7 +752,7 @@
     </div>
 
     <!-- Record Tools Modal -->
-    <div class="modal fade" id="riRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal" id="riRecordTools" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 5px; margin-bottom: 5px">
             <div class="modal-content">
                 <div class="modal-header">
@@ -816,7 +821,7 @@
     </div>
 </div>
 <!-- SPC Criteria -->
-<div class="modal2 fade" id="specCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="specCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
         <div class="modal-content" ng-disabled="vm.getDisabled()">
             <div class="modal-header">
@@ -915,7 +920,7 @@
 </div>
 
 <!-- Custom Data Calculation Modal-->
-<div class="modal fade" id="customDataCalcModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="customDataCalcModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-md" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
         <div class="modal-content">
             <div class="modal-header">

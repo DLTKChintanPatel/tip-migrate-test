@@ -1,13 +1,13 @@
-// LINT_TAG A279273718816278F36B287C8B2437E83F4B1B8FB027D6501117F084A32102BF
+// LINT_TAG EB94D4948B9520CF8B2D09D07C227A0DD8DE745AACA01AE2A689B93B71F6B1D7
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
 import dmEvaluationController from '../dmEvaluation.controller';
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig } from '../../../../grid/grid.controller';
-import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
-import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
-import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
+// import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
+// import { openCustomerFindForm } from '../../../../common/customerFindForm/customerFindForm.controller';
+// import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openProjectFindForm } from '../../../../common/projectFindForm/projectFindForm.controller';
 import { openContractFindForm } from '../../../../common/contractFindForm/contractFindForm.controller';
 import { openProgramFindForm } from '../../../../common/programFindForm/programFindForm.controller';
@@ -60,8 +60,10 @@ class DmParentDocumentController extends dmEvaluationController {
             this.domain.dmData.dmRecord = {};
             this.isFromUIConfiguration = true;
             this.dmtypedomain = dmtypedomain;
-            this.domain.dmData.dmType = dmtypedomain.dmType;
-            this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+            if (this.dmtypedomain) {
+                this.domain.dmData.dmType = dmtypedomain.dmType;
+                this.loadUILayout(this.domain.dmData.dmType.dmTypeCode);
+            }
         } else {
             this.isFromUIConfiguration = false;
             if (this.domain.dmData && this.domain.dmData.dmRecord) {
@@ -97,16 +99,25 @@ class DmParentDocumentController extends dmEvaluationController {
             this.process();
         });
 
+        $scope.$on('RECORD_CHANGED', () => {
+            self.$state.go( self.stateName, {}, { "reload": self.stateName } );
+        });
+
         $scope.$on('SELECTED_ROW_CHANGED', () => {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         });
 
         $scope.$on('DM_SAVE_CHANGES', () => {
-            this.saveData();
+            self.saveData();
+        });
+
+        $scope.$on('SAVE_CONFIGURATION', () => {
+            self.domain.dmData.dmType = self.dmtypedomain.dmType;
+            self.saveConfiguration();
         });
 
         $scope.$on('DM_CANCEL_CHANGES', () => {
-            this.cancelChanges();
+            self.cancelChanges();
         });
 
         if (self.vari) {
@@ -235,11 +246,14 @@ class DmParentDocumentController extends dmEvaluationController {
     // }
 
     openProjectFindForm() {
-        let findFormParams = {};
-        // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
+        this.domain.findFormLoaded.tipprojectfindform = true;
+        this.timeout(() => {
+            let findFormParams = {};
+            // findFormParams.useProgramToProject = 'F'; // Need to discuss for this param //this.ncType.useProgramToProject;
 
-        angular.element('#projectQuery').modal('show');
-        openProjectFindForm(this, findFormParams);
+            angular.element('#projectQuery').modal('show');
+            openProjectFindForm(this, findFormParams);
+        }, 0);
     }
 
     projectFindFormGridClickOK(selectedRow) {
@@ -251,28 +265,37 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openContractFindForm() {
-        angular.element('#contractQuery').modal('show');
-        openContractFindForm(this);
+        this.domain.findFormLoaded.tipcontractfindform = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('show');
+            openContractFindForm(this);
+        }, 0);
     }
 
     contractFindFormGridClickOK(selectedRow) {
-        angular.element('#contractQuery').modal('hide');
-        this.domain.dmData.dmRecord.project = selectedRow[0].project;
-        this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
-        this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
-        this.recordEdited();
+        this.domain.findFormLoaded.tipcontractfindform = true;
+        this.timeout(() => {
+            angular.element('#contractQuery').modal('hide');
+            this.domain.dmData.dmRecord.project = selectedRow[0].project;
+            this.domain.dmData.dmRecord.contract = selectedRow[0].contract;
+            this.domain.dmData.dmRecord.priorityRating = selectedRow[0].priorityRating;
+            this.recordEdited();
+        }, 0);
     }
 
     openProgramFindForm() {
-        let findFormParams = {};
-        findFormParams.moduleType = "";
-        findFormParams.useContractToProgram = 'F'; // Need to discuss for this param //this.ncType.useContractToProgram;
-        findFormParams.contract = this.domain.dmData.dmRecord.contract;
-        findFormParams.useProjectToProgram = 'F'; // Need to discuss for this param //this.ncType.useProjectToProgram;
-        findFormParams.project = this.domain.dmData.dmRecord.project;
+        this.domain.findFormLoaded.tipprogramfindform = true;
+        this.timeout(() => {
+            let findFormParams = {};
+            findFormParams.moduleType = "";
+            findFormParams.useContractToProgram = 'F'; // Need to discuss for this param //this.ncType.useContractToProgram;
+            findFormParams.contract = this.domain.dmData.dmRecord.contract;
+            findFormParams.useProjectToProgram = 'F'; // Need to discuss for this param //this.ncType.useProjectToProgram;
+            findFormParams.project = this.domain.dmData.dmRecord.project;
 
-        angular.element('#programQuery').modal('show');
-        openProgramFindForm(this, findFormParams);
+            angular.element('#programQuery').modal('show');
+            openProgramFindForm(this, findFormParams);
+        }, 0);
     }
 
     programFindFormGridClickOK(selectedRow) {
@@ -282,8 +305,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openLocationForm() {
-        angular.element('#locationQuery').modal('show');
-        openLocationFindForm(this, null); // Need to discuss for this param//enums.MODULE_NAME_NC
+        this.domain.findFormLoaded.tiplocationfindform = true;
+        this.timeout(() => {
+            angular.element('#locationQuery').modal('show');
+            openLocationFindForm(this, null); // Need to discuss for this param//enums.MODULE_NAME_NC
+        }, 0);
     }
 
     locationFindFormGridClickOK(selectedRow) {
@@ -293,8 +319,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openFactoryFindForm() {
-        angular.element('#factoryQuery').modal('show');
-        openFactoryFindForm(this); // Need to discuss for this param //"DM"
+        this.domain.findFormLoaded.tipfactoryfindform = true;
+        this.timeout(() => {
+            angular.element('#factoryQuery').modal('show');
+            openFactoryFindForm(this); // Need to discuss for this param //"DM"
+        }, 0);
     }
 
     factoryFindFormGridClickOK(selectedRow) {
@@ -304,8 +333,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openDepartmentFindForm() {
-        angular.element('#departmentQuery').modal('show');
-        openDepartmentFindForm(this);
+        this.domain.findFormLoaded.tipdepartmentfindform = true;
+        this.timeout(() => {
+            angular.element('#departmentQuery').modal('show');
+            openDepartmentFindForm(this);
+        }, 0);
     }
 
     departmentFindFormGridClickOK(selectedRow) {
@@ -315,20 +347,29 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openAuthorFindForm() {
-        this.idSwitch = 'author';
-        openLoginIdFindForm(this);
-        angular.element('#loginIdQuery').modal('show');
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            this.idSwitch = 'author';
+            openLoginIdFindForm(this);
+            angular.element('#loginIdQuery').modal('show');
+        }, 0);
     }
 
     openOwnerFind() {
-        this.idSwitch = 'owner';
-        openLoginIdFindForm(this);
-        angular.element('#loginIdQuery').modal('show');
+        this.domain.findFormLoaded.tiploginidfindform = true;
+        this.timeout(() => {
+            this.idSwitch = 'owner';
+            openLoginIdFindForm(this);
+            angular.element('#loginIdQuery').modal('show');
+        }, 0);
     }
 
     openProductSubgroup() {
-        angular.element('#productSubGroupQuery').modal('show');
-        openProductSubGroupFindForm(this);
+        this.domain.findFormLoaded.tipproductsubgroupfindform = true;
+        this.timeout(() => {
+            angular.element('#productSubGroupQuery').modal('show');
+            openProductSubGroupFindForm(this);
+        }, 0);
     }
 
     productSubGroupFindFormGridClickOK(selectedRow) {
@@ -340,8 +381,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openFracasIdentifierFind() {
-        angular.element('#fracasIdentifierQuery').modal('show');
-        openFracasIdentifierFindForm(this);
+        this.domain.findFormLoaded.tipfracasidentifierfindform = true;
+        this.timeout(() => {
+            angular.element('#fracasIdentifierQuery').modal('show');
+            openFracasIdentifierFindForm(this);
+        }, 0);
     }
 
     fracasIdentifierFindFormGridClickOK(rows) {
@@ -353,8 +397,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openProductgroup() {
-        angular.element('#productGroupQuery').modal('show');
-        openProductGroupFindForm(this);
+        this.domain.findFormLoaded.tipproductgroupfindform = true;
+        this.timeout(() => {
+            angular.element('#productGroupQuery').modal('show');
+            openProductGroupFindForm(this);
+        }, 0);
     }
 
     productGroupFindFormGridClickOK(selectedRow) {
@@ -366,8 +413,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openDmCategory() {
-        angular.element('#dmCategoryQuery').modal('show');
-        openDMCategoryFindForm(this);
+        this.domain.findFormLoaded.tipdmcategoryfindform = true;
+        this.timeout(() => {
+            angular.element('#dmCategoryQuery').modal('show');
+            openDMCategoryFindForm(this);
+        }, 0);
     }
 
     dmCategoryFindFormGridClickOK(selectedRows) {
@@ -393,8 +443,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openKeyword() {
-        angular.element('#keywordQueryDm').modal('show');
-        openkeywordFindForm(this);
+        this.domain.findFormLoaded.tipkeywordfindform = true;
+        this.timeout(() => {
+            angular.element('#keywordQueryDm').modal('show');
+            openkeywordFindForm(this);
+        }, 0);
     }
 
     keywordFindFormGridClickOK(selectedRows) {
@@ -536,8 +589,28 @@ class DmParentDocumentController extends dmEvaluationController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (this.userData.businessUnit) {
+                        if (options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openKeyword(${options.rowIndex})"></i>`)(self.Scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.keyword,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openKeyword(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -704,7 +777,29 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     clickDownload() {
-        this.downloadFile(this.domain.dmData.dmRecord);
+        if (!this.domain.dmData.dmType.rptHeader) {
+            this.downloadFile(this.domain.dmData.dmRecord);
+            return;
+        }
+        let self = this;
+        let params = {
+            "dmsn":         this.domain.dmData.dmRecord.dmsn,
+            "pageHeader":   this.domain.dmData.dmType.rptHeader,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.dmPrintReportHeader(params)
+            .then(result => {
+                var contentDispositionHeader = result.headers('Content-Disposition');
+                var fileName = contentDispositionHeader.split(';')[1].trim().split('=')[1].slice(1, -1);
+                var file = new Blob([ result.data ], { "type": 'octet/stream' });
+                let dllink = document.createElement('a');
+                dllink.href = window.URL.createObjectURL(file);
+                dllink.setAttribute("download", fileName);
+                document.body.appendChild(dllink);
+                dllink.click();
+                document.body.removeChild(dllink);
+                self.downloadFile(self.domain.dmData.dmRecord);
+            });
     }
 
     // downloadFile(data) {
@@ -1015,23 +1110,35 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     allowCheckIn() {
-        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' && !this.domain.screenViewOnly);
+        return (
+            !this.screenIsViewOnly &&
+                this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId &&
+                this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T'
+                && !this.domain.screenViewOnly);
     }
 
     allowCheckOut() {
-        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' && !this.domain.screenViewOnly);
+        return (
+            !this.screenIsViewOnly &&
+            this.domain.dmData && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout &&
+            this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' &&
+            !this.domain.screenViewOnly);
     }
 
     allowUndoCheckout() {
-        return (!this.screenIsViewOnly && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId && this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' && !this.domain.screenViewOnly);
-    }
-
-    allowViewFamily() {
-
+        return (
+            !this.screenIsViewOnly &&
+                this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.checkedoutBy == this.userData.loginId &&
+                this.domain.pwAdmin && this.domain.pwAdmin.allowUndochkout == 'T' &&
+                !this.domain.screenViewOnly);
     }
 
     allowTaskPlanning() {
         return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord && this.domain.dmData.dmRecord.detailTaskPlanReq === 'T');
+    }
+
+    allowPrintReportHeader() {
+        return (this.domain && this.domain.dmData && this.domain.dmData.dmRecord);
     }
 
     viewDocFamily() {
@@ -1131,7 +1238,10 @@ class DmParentDocumentController extends dmEvaluationController {
             "ncDataField":       'ncsn',       //ncsn or ncnumber in defaultLine/serialList
             "isSerialized":      false,
         };
-        openLinkedNcCreationPrompt( self, params);
+        this.domain.findFormLoaded.tiplinkednccreationprompt = true;
+        this.timeout(() => {
+            openLinkedNcCreationPrompt( self, params);
+        }, 0);
     }
 
     createLinkedNcCallback(ncRecord, selectedLetters) {
@@ -1159,12 +1269,14 @@ class DmParentDocumentController extends dmEvaluationController {
                 "alignment":    'center',
                 "dataField":    'keyword',
                 "caption":      lang.KEYWORD,
+                "dataType":     'string',
                 "allowEditing": true,
             },
             {
                 "alignment":    'center',
                 "dataField":    'businessUnit',
                 "caption":      lang.BUSINESS_UNIT,
+                "dataType":     'string',
                 "allowEditing": false,
                 "cssClass":     'readonly',
             }
@@ -1178,12 +1290,15 @@ class DmParentDocumentController extends dmEvaluationController {
             {
                 "dataField": "dmsn",
                 "caption":   lang.DOC_NUM,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
-                "dataField":    "docRev",
-                "caption":      lang.DM_REVISION,
-                "alignment":    "center",
+                "dataField": "docRev",
+                "caption":   lang.DM_REVISION,
+                "alignment": "center",
+
+                "dataType":     'string',
                 "cellTemplate": function (container, options) {
                     if (options.data.docSuperseded == 'T') {
                         container.addClass('tip-yellow-background');
@@ -1196,21 +1311,25 @@ class DmParentDocumentController extends dmEvaluationController {
             {
                 "dataField": "dmStatus",
                 "caption":   lang.DOC_STATUS,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "docTitle",
                 "caption":   lang.DOC_TITLE,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "filename",
                 "caption":   lang.DOCUMENT,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "ownedByParent",
                 "caption":   lang.OWNED_BY_PARENT,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
@@ -1226,26 +1345,31 @@ class DmParentDocumentController extends dmEvaluationController {
             {
                 "dataField": "documentRevision",
                 "caption":   lang.DOCUMENT_REVISION,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmCategory",
                 "caption":   lang.DM_CATEGORY_CODE,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmTypeCode",
                 "caption":   lang.DM_TYPE_CODE,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "dmReferenceDoc",
                 "caption":   lang.REFERENCE_DOCUMENT,
+                "dataType":  'string',
                 "alignment": "center",
             },
             {
                 "dataField": "documentIdentifier",
                 "caption":   lang.IDENTIFIER,
+                "dataType":  'string',
                 "alignment": "center",
             }
         ];
@@ -1260,6 +1384,7 @@ class DmParentDocumentController extends dmEvaluationController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions() {
+        let self = this;
         this.sortableOptionsAdminDrawer = {
             "connectWith": '#parentDocumentId .tipitem',
             "ui-floating": true,
@@ -1267,6 +1392,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.adminDrawerView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 // console.log('After: ' + logEntry);
             },
             "receive": () => {
@@ -1303,6 +1429,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.criticalView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1329,6 +1456,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.projectView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1355,6 +1483,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.classificationView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1381,6 +1510,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.linkView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1407,6 +1537,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 var logEntry = this.nonconfomView.map(function (i) {
                     return i.id;
                 }).join(', ');
+                self.updateDMType(self);
                 //  console.log('After: ' + logEntry);
             },
             "helper":  'clone',
@@ -1461,7 +1592,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "typeRev":      1,
                 "businessUnit": this.userData.businessUnit
             };
-            super.loadUILayout(params).then(result => {
+            super.loadUILayout(params, true).then(result => {
                 if (result && angular.isString(result.layoutObject)) {
                     let uiLayoutObj = angular.fromJson(result.layoutObject);
                     if (uiLayoutObj) {
@@ -1545,6 +1676,10 @@ class DmParentDocumentController extends dmEvaluationController {
         self.dmtypedomain.dmType.categoryValidate = self.lookUpUIElementById[25].validationType;
         self.dmtypedomain.dmType.priorityValidate = self.lookUpUIElementById[20].validationType;
         self.dmtypedomain.dmType.factoryValidate = self.lookUpUIElementById[8].validationType;
+        self.dmtypedomain.createNewDisable = true;
+        self.dmtypedomain.deleteDisable = true;
+        self.dmtypedomain.saveDataDisable = false;
+        self.dmtypedomain.edited = true;
     }
 
     //
@@ -2060,21 +2195,21 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isNullIconVisible":       false,
                 "isValidationIconVisible": false
             },
-            {
-                "id":                      11,
-                "elementType":             "checkbox",
-                "displayLabelID":          "PARENT_DOCUMENT",
-                "isVisible":               true,
-                "isReadOnly":              false,
-                "dataSourceName":          "domain.dmData.dmRecord",
-                "ngChangeEventName":       "dataUpdated",
-                "bindValue":               "parentDocument",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     false,
-                "isNullIconVisible":       false,
-                "isValidationIconVisible": false
-            },
+            // {
+            //     "id":                      11,
+            //     "elementType":             "checkbox",
+            //     "displayLabelID":          "PARENT_DOCUMENT",
+            //     "isVisible":               true,
+            //     "isReadOnly":              false,
+            //     "dataSourceName":          "domain.dmData.dmRecord",
+            //     "ngChangeEventName":       "dataUpdated",
+            //     "bindValue":               "parentDocument",
+            //     "isLockIconVisible":       false,
+            //     "isRequiredIconVisible":   false,
+            //     "isLookupIconVisible":     false,
+            //     "isNullIconVisible":       false,
+            //     "isValidationIconVisible": false
+            // },
             {
                 "id":                      17,
                 "elementType":             "checkbox",
@@ -2310,7 +2445,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "elementType":             "number",
                 "displayLabelID":          "RELEASE_NUMBER",
                 "isVisible":               true,
-                "isReadOnly":              false,
+                "isReadOnly":              true,
                 "dataSourceName":          "domain.dmData.dmRecord",
                 "ngChangeEventName":       "dataUpdated",
                 "bindValue":               "releaseNum",
@@ -2451,8 +2586,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openAuditFindForm() {
-        angular.element('#auditQuery').modal('show');
-        openAuditFindForm(this, false);
+        this.domain.findFormLoaded.tipauditfindform = true;
+        this.timeout(() => {
+            angular.element('#auditQuery').modal('show');
+            openAuditFindForm(this, false);
+        },  0);
     }
 
     auditFindFormGridClickOK(rows) {
@@ -2465,8 +2603,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openReceiverFindForm() {
-        angular.element('#receiverQuery').modal('show');
-        openReceiverFindForm(this);
+        this.domain.findFormLoaded.tipreceiverfindform = true;
+        this.timeout(() => {
+            angular.element('#receiverQuery').modal('show');
+            openReceiverFindForm(this);
+        }, 0);
     }
 
     receiverFindFormGridClickOK(row) {
@@ -2479,8 +2620,11 @@ class DmParentDocumentController extends dmEvaluationController {
     }
 
     openPoNumberFindForm() {
-        angular.element('#poNumberQuery').modal('show');
-        openPoNumberFindForm(this);
+        this.domain.findFormLoaded.tipponumberfindform = true;
+        this.timeout(() => {
+            angular.element('#poNumberQuery').modal('show');
+            openPoNumberFindForm(this);
+        }, 0);
     }
 
     poNumberFindFormGridClickOK(rows) {
@@ -2551,6 +2695,25 @@ class DmParentDocumentController extends dmEvaluationController {
         };
         $log.info('params: ' + params);
         this.dataService.unlockDocument(params, cleanup);
+    }
+
+    openZoomMemoForm ( element ) {
+        this.zoomElement = element;
+        angular.element( "#zoomMemo" ).modal( "show" );
+        openZoomMemoForm( this );
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.agingCommentModel',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -22,7 +22,7 @@
                     </select>
                 </div>
                 <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
-                    <input type="text" class="form-control" ng-model="vm.classificationCodeDesc"  name="none" autocomplete="off"/>
+                    <input type="text" class="form-control" ng-model="vm.classificationCodeDesc" ng-disabled="true"  name="none" autocomplete="off"/>
                 </div>
             </div>
         </div>
@@ -282,20 +282,20 @@
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].BI_LATETERAL }}">
-                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly"
+                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="B"> {{ vm.vari[0].BI_LATETERAL }}
                         </label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].UNILATERAL }}">
-                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly"
+                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="U"> {{ vm.vari[0].UNILATERAL }}
                         </label>
 
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].UNILATERAL_MAX_ONLY }}">
-                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly"
+                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="X"> {{ vm.vari[0].UNILATERAL_MAX_ONLY }}
                         </label>
                     </div>
@@ -303,25 +303,25 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_ONLY }}">
-                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly"
+                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="N"> {{ vm.vari[0].UNILATERAL_MIN_ONLY }}
                         </label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].UNILATERAL_MIN_MAX }}">
-                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly"
+                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="M"> {{ vm.vari[0].UNILATERAL_MIN_MAX }}
                         </label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].TARGET_ONLY }}">
-                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly"
+                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="T"> {{ vm.vari[0].TARGET_ONLY }}
                         </label>
                     </div>
                     <div class="col-md-3 col-sm-3 col-xs-6">
                         <label ng-attr-title="{{vm.vari[0].DATA_COLLECTION }}">
-                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly"
+                            <input type="radio" ng-change="vm.handleTolearenceTypeSelection()" ng-disabled="vm.isScreenReadOnly || vm.toleranceControlDisable"
                                 ng-model="vm.critRecord.toleranceType" value="D"> {{ vm.vari[0].DATA_COLLECTION }}
                         </label>
                     </div>
@@ -356,8 +356,7 @@
                         <label class="section-font-size-header">{{ vm.vari[0].CHARECTERISTIC }}</label>
                     </div>
                     <div class="col-md-6 col-sm-6 col-xs-12">
-                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_NUMBER_OF_TOOL_REQUIRED}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION
-                            }}</label>
+                        <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}">{{vm.vari[0].MINIMUM_DECIMAL_PRECISION}}</label>
                         <input type="number" ng-change="vm.dataChanged()" id="minimumDecimalPrecision" ng-disabled="vm.isScreenReadOnly || vm.minimumDecimalDisable"
                             ng-model="vm.critRecord.minimumDecimalPrecision" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" />
                     </div>
@@ -365,8 +364,7 @@
                  <!-- <fieldset ng-disabled="vm.fieldSet"> -->
                     <div class="row margin-btn-rows">
                         <div class="col-md-6 col-sm-6 col-xs-12">
-                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM
-                                }}</label>
+                            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].MINIMUM}}">{{vm.vari[0].MINIMUM}}</label>
                             <input type="text" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly || vm.specMinDisable"
                                 ng-model="vm.critRecord.specMin" class="form-control" ng-class="{'required-field': vm.drawRedBorder}"  name="none" autocomplete="off"/>
                         </div>
@@ -518,7 +516,13 @@
             <div class="col-sm-12">
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="vm.element.isRequired" class="required">*</span>
-                <div id="instructionsMemo" ng-model="vm.critRecord.instText" ng-change="vm.instTextEdited()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:150px"></div>
+                <span class="pull-right">
+                    <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
+                        <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
+                        <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
+                    </button>
+                </span>
+                <div id="instructionsMemo" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
         <div class="row">
@@ -531,7 +535,7 @@
 </div>
 
 <!-- Search Asset Type Modal -->
-<div class="modal2 fade" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header" style="white-space:pre-line;">
@@ -563,7 +567,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="commonCalibrationDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal2" id="commonCalibrationDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -581,7 +585,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="commonCalibrationAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" id="commonCalibrationAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">

@@ -52,7 +52,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-12">
             <label>{{ vm.vari[0].INSPECTORS_REMARKS }}</label>
-            <div id="inspRemarks" ng-change="vm.remarkChanged()" ng-model="vm.remarkText" class="form-control" style="height:150px" contenteditable="true"></div>
+            <div id="inspRemarkContainer" dx-html-editor="vm.getEditorConfig()"></div>
             <attachmentbar class="dropdown" settings="vm.inspectorsRemarksSettings" save-parent="vm.inspectorsRemarksSaveEvent(attachmentGrp)"> </attachmentbar>
         </div>
     </div>
@@ -118,7 +118,7 @@
 </div>
 
 <!-- Audit Modal -->
-<div class="modal fade" id="stdToolUsageAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="stdToolUsageAuditModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

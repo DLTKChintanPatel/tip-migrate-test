@@ -61,6 +61,12 @@
             </div>
             <div style="clear: both;"></div>
         </div>
+        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsFirstPassYieldView" ng-model="vm.firstPassYieldView" ng-if="vm.caData.caTypes.activateFirstPass === 'T'">
+            <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.firstPassYieldView">
+                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+            </div>
+            <div style="clear: both;"></div>
+        </div>
         <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsRootCauseView" ng-model="vm.rootCauseView" ng-if="vm.caData.caTypes.typeStyle === 'T'">
             <b><span ng-if="vm.caData.caTypes.typeStyle === 'T'">D4 </span>{{vm.vari[0].ROOT_CAUSE_ANALYSIS}}</b><br/><br/>
             <div ng-class="{'form-group col-xs-12 col-sm-6 col-md-4': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}" ng-if="element.isVisible" ng-repeat="element in vm.rootCauseView">
@@ -83,11 +89,11 @@
             <div style="clear: both;"></div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromCaUIConfig"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin && vm.caTypeDomain && !vm.caTypeDomain.isScreenReadOnly">
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromCaUIConfig && vm.userData.isWebAdmin && vm.caTypeDomain && !vm.caTypeDomain.isScreenReadOnly">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
-        </div>
+        </div> -->
     </div>
 </div>
 
@@ -121,7 +127,7 @@
 </div>
 
 <!-- Standard Text Modal -->
-<div class="modal fade" id="standardTextSelect" tabindex="-1" role="dialog" data-backdrop="static" >
+<div class="modal" id="standardTextSelect" tabindex="-1" role="dialog" data-backdrop="static" >
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">

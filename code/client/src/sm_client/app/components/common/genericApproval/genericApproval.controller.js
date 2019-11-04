@@ -1,4 +1,4 @@
-// LINT_TAG 9F7DADF71463AB13F40698BE88A7EFE2EB9817ED526BB43340528D62398F7B16
+// LINT_TAG 8DCF72BB02B0B43057EEB7C715BED541E90AD04431ECF0D2AF54080141532ADF
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -124,11 +124,11 @@ class GaApprovalsController extends ComponentController {
         this.dateCompleted = null;
         this.whoCompleted = null;
         if (this.parentObject && this.parentObject.planApprovalStatus && this.parentObject.planApprovalStatus != "NEW") {
-            if (this.parentObject.dateModified) {
-                this.dateCompleted = new Date(this.parentObject.dateModified);
+            if (this.parentObject.dateModifiedRouting) {
+                this.dateCompleted = new Date(this.parentObject.dateModifiedRouting);
             }
-            if (this.parentObject.whoModified) {
-                this.whoCompleted = this.parentObject.whoModified;
+            if (this.parentObject.whoModifiedRouting) {
+                this.whoCompleted = this.parentObject.whoModifiedRouting;
             }
         }
     }
@@ -215,12 +215,13 @@ class GaApprovalsController extends ComponentController {
                 "specInstSn":            this.specInstSn,
                 "planItem":              this.planItem,
                 "planNumber":            this.planNumber,
-                "planRivision":          this.planRevision,
+                "planRevision":          this.planRevision,
                 "businessUnit":          this.businessUnit,
                 "itemValue":             this.itemValue,
                 "gPlanningApprovalType": this.planApprovalType,
-                "planRevision":          this.planRevision,
             };
+            this.dateCompleted = null;
+            this.whoCompleted = null;
             this.gaApprovalsService.readyForApproval(params).then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
@@ -231,6 +232,14 @@ class GaApprovalsController extends ComponentController {
                     }
                     if (this.parentVm.refreshParentData) {
                         this.parentVm.refreshParentData();
+                    }
+                    if (data.gWorkOrderResponse) {
+                        if (data.gWorkOrderResponse.dateModifiedRouting) {
+                            this.dateCompleted = new Date(data.gWorkOrderResponse.dateModifiedRouting);
+                        }
+                        if (data.gWorkOrderResponse.whoModifiedRouting) {
+                            this.whoCompleted = data.gWorkOrderResponse.whoModifiedRouting;
+                        }
                     }
                 }
             });
@@ -353,18 +362,22 @@ class GaApprovalsController extends ComponentController {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
                             this.validationFinish = true;
+                            this.markApprovalAs(status);
                         } else {
+                            this.nextStatus = status;
                             let message = this.getVariMessage(data.message);
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
                                 .then(res => {
                                     if (res === this.enums.MESSAGE_DIALOG_BOX.OK) {
                                         // show change approval modal
                                         angular.element("#changeApprovalModel").modal('show');
-                                        this.validationFinish = true;
                                         this.checkLoginId = true;
                                     }
                                 });
                         }
+                    } else {
+                        this.validationFinish = true;
+                        this.markApprovalAs(status);
                     }
                 });
             return;
@@ -394,7 +407,8 @@ class GaApprovalsController extends ComponentController {
             "planRevision":       this.planRevision,
             "planApprovalStatus": status,
             "businessUnit":       this.businessUnit,
-            "approvalList":       [ this.selectedRowData ]
+            "approvalList":       [ this.selectedRowData ],
+            "workOrder":          this.planItem === "WORK ORDER" ? this.parentObject.workOrder : null
         };
         this.gaApprovalsService.createUpdatePlanApprovals(params)
             .then(data => {
@@ -439,17 +453,20 @@ class GaApprovalsController extends ComponentController {
                 .then(data => {
                     if (data.message) {
                         if (data.message === "NO_VALIDATION_REQUIRED") {
-                            // valid
+                            this.changeAppr();
                         } else {
                             let message = this.getVariMessage(data.message);
                             this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK)
                                 .then(res => {
                                     if (res === this.enums.MESSAGE_DIALOG_BOX.OK) {
                                         // show change approval modal
+                                        this.checkLoginId = true;
                                         angular.element("#changeApprovalModel").modal('show');
                                     }
                                 });
                         }
+                    } else {
+                        this.changeAppr();
                     }
                 });
         } else {
@@ -468,7 +485,8 @@ class GaApprovalsController extends ComponentController {
                         this.showWarningMessage(data.message);
                         this.apprModelClear();
                     } else {
-                        if ( data.isValid == true ) {
+                        if (data.isValid == true) {
+                            this.validationFinish = true;
                             this.markApprovalAs(this.nextStatus);
                             this.apprModelClear();
                         } else {
@@ -554,6 +572,32 @@ class GaApprovalsController extends ComponentController {
                     self.loadGAApprovalsGrid();
                 }
             } );
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.memoTextModal',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

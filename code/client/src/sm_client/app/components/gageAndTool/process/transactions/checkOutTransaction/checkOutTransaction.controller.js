@@ -1,4 +1,4 @@
-// LINT_TAG 3EBC40725D4F4D6ADAE45E740ACBA6E6F5B87CEA26D73F4ADB121CD3106CC505
+// LINT_TAG BA3F2ED4EB49CC4A89E4DA6A7F55EEF3BF6B3058D4D1598FAC2FA7B6624413D0
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -562,6 +562,9 @@ class CheckOutTransactionController extends ComponentController {
     removeTransactionFromCheckOut() {
         if (this.domain.screenName == 'OutByEmployee') {
             this.domain.employeeCheckedOutList = this.domain.employeeCheckedOutList.concat(this.domain.selectedRows);
+            for (var i = 0; i < this.domain.employeeCheckedOutList.length; i++) {
+                this.domain.employeeCheckedOutList[i].locationCode = this.domain.outByEmployeeInfo.locationCode;
+            }
         }
         let toolList = this.domain.selectedRows.map(row => row.toolNum);
         this.domain.originalTreeListData = this.domain.originalTreeListData.filter(row => !toolList.includes(row.toolNum));
@@ -679,22 +682,22 @@ class CheckOutTransactionController extends ComponentController {
         return this.checkOutTransactionService.validateAssetNumberWithStatus(params);
     }
 
-    updateCommentsWithHtml() {
-        let commentsText = "";
-        if (this.domain.screenName == "OutToSupplier") {
-            commentsText = $("#checkOutSupplierComments").html();
-            this.domain.outToSupplierInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-        } else if (this.domain.screenName == "OutToTransfer") {
-            commentsText = $("#checkOutTransferComments").html();
-            this.domain.outToTransferInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-        } else if (this.domain.screenName == "OutByEmployee") {
-            commentsText = $("#checkOutEmployeeComments").html();
-            this.domain.outByEmployeeInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-        } else if (this.domain.screenName == "OutToCustomer") {
-            commentsText = $("#checkOutCustomerComments").html();
-            this.domain.outToCustomerInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
-        }
-    }
+    // updateCommentsWithHtml() {
+    //     let commentsText = "";
+    //     if (this.domain.screenName == "OutToSupplier") {
+    //         commentsText = $("#checkOutSupplierComments").html();
+    //         this.domain.outToSupplierInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
+    //     } else if (this.domain.screenName == "OutToTransfer") {
+    //         commentsText = $("#checkOutTransferComments").html();
+    //         this.domain.outToTransferInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
+    //     } else if (this.domain.screenName == "OutByEmployee") {
+    //         // commentsText = this.domain.outByEmployeeInfo.commentsText;
+    //         // this.domain.outByEmployeeInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
+    //     } else if (this.domain.screenName == "OutToCustomer") {
+    //         commentsText = $("#checkOutCustomerComments").html();
+    //         this.domain.outToCustomerInfo.commentsText = this.removeHeadAndBodyTagsFromHTML(commentsText);
+    //     }
+    // }
 
     checkOutTransactionData(warningAccepted = [], contDespiteFails = false) {
         // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
@@ -705,7 +708,7 @@ class CheckOutTransactionController extends ComponentController {
         //     return item;
         // })
         if (this.isScreenDataValid()) {
-            this.updateCommentsWithHtml();
+            // this.updateCommentsWithHtml();
             let params = {
                 "transactionToolList": this.domain.selectedRows.map(row => row.toolNum),
                 "gtType":              this.userData.gtData.gtype,
@@ -999,19 +1002,19 @@ class CheckOutTransactionController extends ComponentController {
 
     setCheckOutCommentsAccessByScreen(accessType) {
         if (this.domain.screenName == 'OutToSupplier') {
-            this.setCheckOutCommentDivAccess("checkOutSupplierComments", accessType);
+            this.domain.bySuppCommentEditable = accessType;
         } else if (this.domain.screenName == 'OutByEmployee') {
-            this.setCheckOutCommentDivAccess("checkOutEmployeeComments", accessType);
+            this.domain.byEmpCommentEditable = accessType;
         } else if (this.domain.screenName == 'OutToCustomer') {
-            this.setCheckOutCommentDivAccess("checkOutCustomerComments", accessType);
+            this.domain.byCustCommentEditable = accessType;
         } else if (this.domain.screenName == 'OutToTransfer') {
-            this.setCheckOutCommentDivAccess("checkOutTransferComments", accessType);
+            this.domain.byTransCommentEditable = accessType;
         }
     }
 
-    setCheckOutCommentDivAccess(id, accessType) {
-        $("#" + id).attr('contenteditable', accessType);
-    }
+    // setCheckOutCommentDivAccess(id, accessType) {
+    //     $("#" + id).attr('contenteditable', accessType);
+    // }
 
     allowCreate() {
         return this.domain.header.toolNum && this.domain.header.toolNum.length;
@@ -1031,10 +1034,10 @@ class CheckOutTransactionController extends ComponentController {
     }
 
     resetScreenData() {
-        $("#checkOutEmployeeComments").attr('contenteditable', false);
-        $("#checkOutSupplierComments").attr('contenteditable', false);
-        $("#checkOutCustomerComments").attr('contenteditable', false);
-        $("#checkOutTransferComments").attr('contenteditable', false);
+        this.domain.byEmpCommentEditable = false;
+        this.domain.bySuppCommentEditable = false;
+        this.domain.byCustCommentEditable = false;
+        this.domain.byTransCommentEditable = false;
 
         this.domain.outByEmployeeInfo = {};
         this.domain.outByEmployeeInfo.dateTakenForUI = this.domain.transactionDate;

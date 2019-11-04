@@ -5,7 +5,6 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
-import pages.NonconformanceModule.*;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class SM_REQ_856 extends ApplicationKeywords {

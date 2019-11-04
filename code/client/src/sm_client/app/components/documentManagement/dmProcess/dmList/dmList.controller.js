@@ -1,4 +1,4 @@
-// LINT_TAG 361715FAAFB1C27A6B50F9CE75C211E120A158C28C21AF42653C89B06E5EF476
+// LINT_TAG 3DF4E3720302C53D3E08F7CBDF7D05E7D76E993D795CD90094162F6531FE52D3
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -66,16 +66,15 @@ class dmListController extends dmProcessController {
         if (url && url.searchParams && url.searchParams.get("dmsn")) {
             let dmNumber = url.searchParams.get("dmsn");
             if (dmNumber) {
-
                 let conditions = {
-                    "relation": "AND",
+                    "relation":   "AND",
                     "conditions": [
-                        { "columnValue": 402, "operationValue": "51", "criteriaValue": [dmNumber] }
+                        { "columnValue": 402, "operationValue": "51", "criteriaValue": [ dmNumber ] }
                     ]
                 };
 
                 let params = {
-                    "queryType": "DM",
+                    "queryType":  "DM",
                     "conditions": JSON.stringify(conditions)
                 };
 
@@ -114,6 +113,8 @@ class dmListController extends dmProcessController {
         gridConfig.columnAutoWidth = true;
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            e.component.beginUpdate();
             $log.info('onContentReady', e);
             superOnContentReady(e, true);
 
@@ -177,12 +178,15 @@ class dmListController extends dmProcessController {
                     dataGrid.repaint();
                 }
             }
+            e.component.endUpdate();
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             // self.domain.clear();
         };
         gridConfig.onRowClick = (e) => {
+            $log.info(`onRowClick start: ${new Date().getTime() - this.domain.startMs}`);
             // standard gridDoubleClick doesn't work, as we need both single & double click.
             // the only difference is whether or not we navigate to the new page
             if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
@@ -201,6 +205,7 @@ class dmListController extends dmProcessController {
             }
             self.domain.obsoleteDis = (e.data.dmStatus == 'OBS' ? true : false || e.data.dmStatus == 'VD' ? true : false);
             this.lastRowCLickedId = e.rowIndex;
+            $log.info(`onRowClick end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.onRowRemoving = (e) => {
             $log.info('onRowRemoving', e);
@@ -210,6 +215,8 @@ class dmListController extends dmProcessController {
         };
         // gridConfig.stateStoring = self.ourInitGridStateStoring(self.dmListGridContainer, self.dmListGenericName);
         gridConfig.onToolbarPreparing = (e) => {
+            $log.info(`onToolbarPreparing start: ${new Date().getTime() - this.domain.startMs}`);
+            e.component.beginUpdate();
             getToolBarConfig(e, self, self.dmListGridContainer, self.dmListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton);
             let mr = {
                 "location": "after",
@@ -225,8 +232,18 @@ class dmListController extends dmProcessController {
             e.toolbarOptions.items.push(mr);
             //Add pivot grid button
             activatePivotGrid(e, self.vari[0], self.pivotGridConfig, self.dmListGridData);
+            e.component.endUpdate();
+            $log.info(`onToolbarPreparing end: ${new Date().getTime() - this.domain.startMs}`);
         };
         return gridConfig;
+    }
+
+    refreshData () {
+        if ( this.domain.lastQuery ) {
+            this.queryArg.autoLoad = false;
+            var params = this.domain.lastQuery;
+            this.loadDmListGrid( params );
+        }
     }
 
     ourInitGridStateStoring(gridContainer, genericConfigName) {
@@ -256,9 +273,12 @@ class dmListController extends dmProcessController {
         var self = this;
         //params = {}; //TODO - Remove
         if (params) {
+            $log.info(`queryDmDocument start: ${new Date().getTime() - this.domain.startMs}`);
             this.dmListGridData = this.dataService.queryDmDocument(params)
                 .then(data => {
+                    $log.info(`queryDmDocument received: ${new Date().getTime() - this.domain.startMs}`);
                     $log.info('loadDmListGrid Received: ', data);
+                    getGridInstance(this.dmListGridContainer).beginUpdate();
                     if (data.data.message) {
                         self.$state.go('error', { "data": data.data.message });
                     } else {
@@ -276,6 +296,7 @@ class dmListController extends dmProcessController {
                             //this.listGridSelect(data.data.resultList[0]);
                         }
                     }
+                    getGridInstance(this.dmListGridContainer).endUpdate();
                     $log.info('RESULTS: ', data);
                 });
         }
@@ -284,7 +305,7 @@ class dmListController extends dmProcessController {
     changeSelectedRow() {
         let dataGrid = getGridInstance(this.dmListGridContainer);
         dataGrid.selectRows(this.domain.selectedListRow, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentDmRecordIndex);
+        // this.scrollToSelectedListRow(dataGrid, this.domain.currentDmRecordIndex);
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

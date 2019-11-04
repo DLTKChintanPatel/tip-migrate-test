@@ -6,7 +6,7 @@
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
-            <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
+            <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" maxlength="30" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" name="none" autocomplete="off"/>
         </div>
         <div class="col-md-3">
             <label>{{ vm.vari[0].CLASSIFICATION_CODE }}</label><span ng-show="vm.isRequired" class="required">*</span>
@@ -43,9 +43,9 @@
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REFERENCE_LOCATION}}">{{vm.vari[0].REFERENCE_LOCATION }}</label>
             <input type="text" ng-model="vm.critRecord.referenceLocation" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/>
         </div>
-        <div class="col-md-3 form-group has-feedback">
-            <label class="fixed-length" style="width:240px;" ng-attr-title="{{vm.vari[0].COMPONENT_PART_NUMBER}}">{{vm.vari[0].COMPONENT_PART_NUMBER }}</label>
-            <input type="text" ng-model="vm.critRecord.componentPartNumber" ng-disabled="vm.isScreenReadOnly" class="form-control input" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/><span ng-click="vm.critRecord && !vm.isScreenReadOnly && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> 
+        <div class="col-md-3">
+            <label class="wrap-lablel" style="width:240px;" ng-attr-title="{{vm.vari[0].COMPONENT_PART_NUMBER}}">{{vm.vari[0].COMPONENT_PART_NUMBER }}</label>
+            <input type="text" ng-model="vm.critRecord.componentPartNumber" ng-disabled="vm.isScreenReadOnly" class="form-control input" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.drawRedBorder}" name="none" autocomplete="off"/><span ng-click="vm.critRecord && !vm.isScreenReadOnly && vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);margin-top: 20px;" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span> 
         </div>
     </div>
     <div class="row margin-btn-rows">   
@@ -59,7 +59,7 @@
                 ng-options="temp.value as temp.label for temp in vm.accountabilityValues"></select>             
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
+            <label class="fixed-length" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
             <input type="text" ng-model="vm.critRecord.businessUnit" class="form-control" readonly  name="none" autocomplete="off"/>
         </div>
     </div>
@@ -615,8 +615,13 @@
             <div class="col-sm-12">
                 <label>{{ vm.vari[0].CRITERIA_INSTRUCTION }}</label>
                 <span ng-show="vm.element.isRequired" class="required">*</span>
-                <!-- <textarea id="" name="" maxlength="{{vm.element.maxlength}}" ng-model="vm.criteriaInsreuctionText" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" style="height:83px"  ng-disabled="vm.isReadOnly" ></textarea> -->
-                <div id="instructionsMemo" ng-model="vm.critRecord.instText" ng-change="vm.instTextEdited()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:150px"></div>
+                <span class="pull-right">
+                    <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
+                        <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
+                        <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
+                    </button>
+                </span>
+                <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
         <div class="row">
@@ -645,7 +650,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="specCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="specCriteriaDetailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -659,7 +664,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="criteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="criteriaAuditTrailModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 40px; width: 80%;">
         <div class="modal-content">
             <div class="modal-header">
@@ -692,7 +697,7 @@
 </div>
 
  <!-- Search Asset Type Modal -->
- <div class="modal2 fade" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+ <div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header" style="white-space:pre-line;">
@@ -724,7 +729,7 @@
 </div>
 
 <!-- SPC Criteria -->
-<div class="modal2 fade" id="specCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="specCriteriaSpcCritModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-md" role="document" style="margin-top: 50px;">
         <div class="modal-content" ng-disabled="vm.getDisabled()">
             <div class="modal-header">
@@ -826,7 +831,7 @@
 </div>
 
 <!-- Custom Data Calculation Modal-->
-<div class="modal fade" id="customDataCalcModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="customDataCalcModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-md" role="document" style="margin-top: 50px !important; margin-bottom: 5px; width:60%;">
         <div class="modal-content">
             <div class="modal-header">

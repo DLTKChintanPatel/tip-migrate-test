@@ -125,7 +125,8 @@
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SUPPLIER_RATING_SETTINGS}}">{{vm.vari[0].SUPPLIER_RATING_SETTINGS}}</legend>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3 col-xs-12">
-                        <label> {{vm.vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'" ng-change="vm.dataModified()" ng-model="vm.domain.currentBuRecord.activateSupplierBySiteCode" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                        <label> {{vm.vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE }} <span><input type="checkbox" ng-disabled="true" ng-change="vm.dataModified();vm.showSMWarningMessage()" ng-model="vm.domain.currentBuRecord.activateSupplierBySiteCode" ng-true-value="'T'" ng-false-value="'F'" > </span></label>
+                        <!-- <label> {{vm.vari[0].ACTIVATE_SUPPLIER_BY_SITE_CODE }} <span><input type="checkbox" ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'" ng-change="vm.dataModified();vm.showSMWarningMessage()" ng-model="vm.domain.currentBuRecord.activateSupplierBySiteCode" ng-true-value="'T'" ng-false-value="'F'" > </span></label> -->
                     </div>
                     <div class="col-md-2 col-sm-2 col-xs-9" ng-if="vm.domain.currentBuRecord.activateSupplierBySiteCode == 'T'">
                         <label style="float:right"> {{vm.vari[0].DEFAULT_SITE_CODE }} </label>
@@ -403,7 +404,7 @@
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="businessIntegrationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="businessIntegrationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body">
@@ -417,3 +418,19 @@
         </div>
     </div>
 </div>
+
+<!-- Yes/No Modal -->
+<div class="modal2" id="businessIntegrationSMWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog" role="document" style="margin-top: 160px;">
+        <div class="modal-content">
+            <div class="modal-body" style="white-space:pre-line;">
+                {{vm.warningYesNoMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}" ng-click="vm.softWarningMessageClickNo()"><div class="fixed-length" >{{vm.vari[0].NO}}</div></button>
+                <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.softWarningMessageClickYes()"><div class="fixed-length" >{{vm.vari[0].YES}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+

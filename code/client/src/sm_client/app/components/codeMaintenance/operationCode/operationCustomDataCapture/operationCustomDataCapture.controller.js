@@ -1,4 +1,4 @@
-// LINT_TAG 2389381F9284E6B665D8C7D91CA3615314E11C3357617E1BE30502DC179E5B6C
+// LINT_TAG 453316A9C2F1508E9E7CD39DBB32D0A0E9C33D55AB17FB2CE84E0735F8EB0C45
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -59,7 +59,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
     }
 
     applyUserAccess () {
-        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)) {
+        if ( this.operationRecord.rstatus == "I" || this.operationRecord.businessUnit != this.userData.businessUnit  || !this.domain.accessType || this.domain.accessType == "V" || (!this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode") && this.domain.currentSelectedOperationRecord.planNumber)
+        || (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")
+        && this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus == "APPROVED")) {
             this.screenIsViewOnly = true;
             this.setScreenViewOnly();
             if ( !this.domain.accessType ) {
@@ -290,18 +292,20 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 "caption":         this.vari[0].PIECE
             }
         ];
-        for ( let i = 0; i < customDataCaptureView.length; i++ ) {
-            if (customDataCaptureView[i].dataCaptureLevel == 'P') {
-                let column = {
-                    "alignment":          'center',
-                    "dataField":          customDataCaptureView[i].elementId,
-                    "caption":            customDataCaptureView[i].label,
-                    "dataType":           'boolean',
-                    "headerCellTemplate": (columnHeader, headerInfo) => {
-                        columnHeader.append(self.$compile(`<br/><a href="#" ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
-                    }
-                };
-                columns.push(column);
+        if (customDataCaptureView) {
+            for ( let i = 0; i < customDataCaptureView.length; i++ ) {
+                if (customDataCaptureView[i].dataCaptureLevel == 'P') {
+                    let column = {
+                        "alignment":          'center',
+                        "dataField":          customDataCaptureView[i].elementId,
+                        "caption":            customDataCaptureView[i].label,
+                        "dataType":           'boolean',
+                        "headerCellTemplate": (columnHeader, headerInfo) => {
+                            columnHeader.append(self.$compile(`<br/><a href="#" ng-click="vm.openModalForPieceLevelElements(${headerInfo.column.dataField})">${customDataCaptureView[i].label}</a> <i class="glyphicon glyphicon-remove show-pointer" ng-click="vm.deleteElementGridClick(${headerInfo.column.dataField})"></i>`)(self.scope));
+                        }
+                    };
+                    columns.push(column);
+                }
             }
         }
         this.viewPieceGrid = columns.length > 1 ? true : false;
@@ -452,7 +456,9 @@ class OperationCustomDataCaptureController extends OperationCodeController {
             //Update the Piece Level grid
             let updatedColumns = this.generateColumnsFromElements();
             let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-            dataGrid.option("columns", updatedColumns);
+            if (dataGrid) {
+                dataGrid.option("columns", updatedColumns);
+            }
             this.dataModified();
         } else {
             this.elemetToDelete = element;
@@ -493,17 +499,17 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                                 this.customDataCalcGridData[newElementToAdd.elementId] = [];
                             }
                         }
-            //Update the Piece Level grid
-            this.loadUILayout();
-            this.loadPieceLevelDataCaptureGrid();
-            // let updatedColumns = this.generateColumnsFromElements();
-            // let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-            // if (!dataGrid) {
-            //     // TODO
-            //     this.loadPieceLevelDataCaptureGrid();
-            //     dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
-            // }
-            // dataGrid.option("columns", updatedColumns);
+                        //Update the Piece Level grid
+                        this.loadUILayout();
+                        this.loadPieceLevelDataCaptureGrid();
+                        // let updatedColumns = this.generateColumnsFromElements();
+                        // let dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+                        // if (!dataGrid) {
+                        //     // TODO
+                        //     this.loadPieceLevelDataCaptureGrid();
+                        //     dataGrid = getGridInstance(this.pieceLevelDataCaptureGridContainer);
+                        // }
+                        // dataGrid.option("columns", updatedColumns);
                         this.dataModified();
                     }
                 }
@@ -519,26 +525,38 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
         this.getDataSegments().then( data => {
             //find segments by matching element Id
-            timeLapseEvent.attributes.forEach(element => {
+            for (var i = 0; i < timeLapseEvent.attributes.length; i++) {
+                let element = timeLapseEvent.attributes[i];
                 let segment = data.find(x => x.guiElementsPk === element.elementsPk);
                 if ( segment ) {
                     if ( element.warnMinutes )
                         segment.warnMinutes = element.warnMinutes;
                     if ( element.warnPriorToFailure )
                         segment.warnPriorToFailure = element.warnPriorToFailure;
+                    if ( element.minDuration )
+                        segment.minDuration = element.minDuration;
+                    if ( element.maxDuration )
+                        segment.maxDuration = element.maxDuration;
 
                     segment.stepOrder = null;
                     segment.subStepOrder = null;
                     segment.operationCodeEvaluated = null;
-                    segment.operationCodeCollectionPk = null;
+                    segment.operationCodeCollectionPk = i > 0 ? this.operationRecord.goperationPk : null;
                     segment.attributes = JSON.parse(segment.attributes);
                     dataSegments.push(segment);
                 }
-            });
+            }
 
             if (dataSegments.length) {
                 this.getOperationCodes().then( data => {
                     this.operationCodeCollections = data;
+                    if (this.objectIsEmpty(this.mdManufacturingPlanDomain)
+                    || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+                        this.operationCodeCollections.push({
+                            "operationCodeCollectionPk": this.domain.currentSelectedOperationRecord.goperationPk,
+                            "operationCode":             this.domain.currentSelectedOperationRecord.operationCode
+                        });
+                    }
                     timeLapseEvent.attributes = dataSegments;
 
                     if ( isNew ) {
@@ -830,16 +848,28 @@ class OperationCustomDataCaptureController extends OperationCodeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk" && e.row.data.elementType === "datetime") {
-                var valueChangedSuper = e.editorOptions.onValueChanged;
-                e.editorOptions.onValueChanged = (args) => {
-                    selectedRow.attributes.forEach(element => {
-                        if (element.elementType === 'timeControlled') {
-                            element.operationCodeEvaluated = args.value;
-                        }
-                    });
-                    valueChangedSuper(args);
-                };
+            if (e.parentType === "dataRow" && e.dataField === "operationCodeCollectionPk") {
+                if (e.row.data.elementType == 'timeLapseEvent') {
+                    e.editorOptions.readOnly = true;
+                } else if (e.row.data.elementType === "datetime") {
+                    var valueChangedSuper = e.editorOptions.onValueChanged;
+                    e.editorOptions.onValueChanged = (args) => {
+                        selectedRow.attributes.forEach(element => {
+                            if (element.elementType === 'timeLapseEvent') {
+                                element.operationCodeEvaluated = args.value;
+                            }
+                        });
+                        valueChangedSuper(args);
+                    };
+                }
+            }
+        };
+
+        gridConfig.onCellPrepared = (e) => {
+            if (e.row && e.column.dataField == 'label' && e.data.elementType == 'timeLapseEvent') {
+                e.cellElement.addClass('readonly');
+                let fieldHtml = "<div>" + (e.displayValue || "") + "</div>";
+                e.cellElement.html(fieldHtml);
             }
         };
 
@@ -862,6 +892,17 @@ class OperationCustomDataCaptureController extends OperationCodeController {
                 this.customDataCaptureView[i].isDataModified = false;
             }
         }
+
+        var isModified = false;
+        this.originalTimeLapseEvents.forEach(event => {
+            for ( var i = 0;i < this.customDataCaptureView.length;i++ ) {
+                if (this.customDataCaptureView[i].guiElementsPk === event.guiElementsPk && this.customDataCaptureView[i].isDataModified) {
+                    isModified = true;
+                }
+            }
+        });
+
+        this.isDataModified = isModified || this.isDataModified;
     }
 
     checkValidity(customDataCaptureView) {
@@ -931,8 +972,15 @@ class OperationCustomDataCaptureController extends OperationCodeController {
 
     getOperationCodes() {
         let params = {
-            "businessUnit": this.userData.businessUnit,
+            "businessUnit": this.userData.businessUnit
         };
+
+        // get plan related op codes
+        if (!this.objectIsEmpty(this.mdManufacturingPlanDomain)
+            && !this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            params.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber;
+            params.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
+        }
 
         return this.dataService.getRoutingOpCodes(params).then(data => {
             $log.info('routingList: ', data);

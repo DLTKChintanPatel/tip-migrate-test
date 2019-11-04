@@ -1,4 +1,4 @@
-<div class="modal fade" id="massUpdateWorkOrderWorkInstruction" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false"  aria-labelledby="myModalLabel">
+<div class="modal" id="massUpdateWorkOrderWorkInstruction" tabindex="-1" role="dialog" data-backdrop="static" data-keyboard="false"  aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 90px !important;">
         <div class="modal-content">
             <div class="modal-header">
@@ -35,8 +35,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
                         <label>{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                        <div id="specificInstructionMassUpdateWorkOrder" contenteditable="true" class="form-control input-md" 
-                            style="overflow:auto;height:100px" ng-model="vm.specificInstructionText" ng-disabled="true"></div>
+                        <div id="specificInstructionMassUpdateWorkOrderContainer" dx-html-editor="vm.getEditorConfigSpecIns()"></div>
                         <attachmentbar class="dropdown" settings="vm.attachmentSettings"></attachmentbar>
                     </div>
                 </div>
@@ -66,8 +65,7 @@
                 {{vm.vari[0].STEP_ORDER_NOTES}}
             </div>
             <div class="modal-body">
-                <div id="notesMassUpdateWorkOrder" contenteditable="true" class="form-control input-md" 
-                    style="overflow:auto;height:100px" ng-model="vm.stepOrderNoteText" ng-disabled="true"></div>
+                <div id="notesMassUpdateWorkOrderContainer" dx-html-editor="vm.getEditorConfigNotes()"></div>
                 <attachmentbar class="dropdown" settings="vm.stepOrderAttachmentSettings"></attachmentbar>
             </div>
             <div class="modal-footer">

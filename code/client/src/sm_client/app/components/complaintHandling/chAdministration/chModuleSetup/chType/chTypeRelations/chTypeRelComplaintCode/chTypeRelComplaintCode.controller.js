@@ -1,4 +1,4 @@
-// LINT_TAG 1659AF5824A56A89269FBFB1F9557849E80ABCB2A17A96104FA231EAA92AA6EC
+// LINT_TAG CC034580322134F443B1CBD85F9DB644240BD8F50E46EEA517EC0A88A0206A0A
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -11,9 +11,8 @@ import {
 
 import { openComplaintCodeFindForm } from '../../../../../../common/complaintCodeFindForm/complaintCodeFindForm.controller';
 
-
-class ChTypeRelComplaintCodeController extends ChTypeController{
-    constructor(chTypeRelComplaintCodeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, chTypeService, messageDialogBoxService){
+class ChTypeRelComplaintCodeController extends ChTypeController {
+    constructor(chTypeRelComplaintCodeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, chTypeService, messageDialogBoxService) {
         super('chTypeRelComplaintCode', chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
@@ -21,7 +20,7 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         this.$compile = $compile;
         this.chTypeRelComplaintCodeService = chTypeRelComplaintCodeService;
         this.parentScope = $scope.$parent.$parent;
-        
+
         let self = this;
         this.gridData = [];
         this.isCreatingNewRelation = false;
@@ -30,12 +29,12 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         this.selectMultipleRelation = false;
 
         this.gridContainer = this.enums.CH_TYPE_REL_COMPLAINT_CODE_GRID_CONTAINER;
-        this.gridGenericName = this.enums.CH_TYPE_REL_COMPLAINT_CODE_GRID_GENERIC_NAME;       
-        this.scope.$on('CH_SHOW_HISTORY_CHANGED',function(event,arg){
+        this.gridGenericName = this.enums.CH_TYPE_REL_COMPLAINT_CODE_GRID_GENERIC_NAME;
+        this.scope.$on('CH_SHOW_HISTORY_CHANGED', function(event, arg) {
             self.setRelationTabAccess();
         });
-        this.scope.$on('CH_TYPE_RECORD_CHANGED',function(event,arg){
-            if(!self.domain.showHistory) {
+        this.scope.$on('CH_TYPE_RECORD_CHANGED', function(event, arg) {
+            if (!self.domain.showHistory) {
                 self.loadGridData.call(self);
             }
         });
@@ -44,29 +43,29 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
     }
 
     setRelationTabAccess() {
-        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
     }
 
-    loadGridData(){
+    loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType){
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
             let params = {
-                chType: this.domain.currentSelectedRecord.chType,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
-            
+                "chType":       this.domain.currentSelectedRecord.chType,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
+
             this.chTypeRelComplaintCodeService.getChTypeToComplaintCodeList(params).then(data => {
-                if(data.message){
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else{
-                    if(data.chTypeToComplaintList != null){
+                } else {
+                    if (data.chTypeToComplaintList != null) {
                         this.gridData = data.chTypeToComplaintList;
-                    } else{
+                    } else {
                         this.gridData = [];
                     }
                 }
@@ -74,31 +73,31 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         }
     }
 
-    getGridConfig(){
+    getGridConfig() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = self.chTypeRelComplaintCodeService.getGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results' 
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0){
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelation;
-                if(keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))){
+                if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     $log.info('Selecting First Row');
                     e.component.selectRowsByIndexes(0);
                     self.selectedRelation = e.component.getSelectedRowsData()[0];
-                } else{
+                } else {
                     e.component.selectRows(self.selectedRelation, false);
                 }
             }
@@ -110,16 +109,16 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
 
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
-            if(self.domain.relationDataEdited == false){
-                if(e.data){
+            if (self.domain.relationDataEdited == false) {
+                if (e.data) {
                     self.selectedRelation = e.data;
                 }
             }
             e.component.selectRows(self.selectedRelation, false);
-            if(self.relationIsScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)){
+            if (self.relationIsScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("complaintCode", "allowEditing", false);
-            } else{
+            } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("complaintCode", "allowEditing", true);
             }
@@ -128,40 +127,60 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(self.selectedRelation, false);
-        };  
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if(self.domain.relationDataEdited == false){
+            if (self.domain.relationDataEdited == false) {
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             }
-            if(self.domain.relationDataEdited == true && self.selectedRelation != e.data){
+            if (self.domain.relationDataEdited == true && self.selectedRelation != e.data) {
                 e.cancel = true;
             }
         };
-        
+
         let superCustomizerColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizerColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
             }
-            $.each(columns, function(index, col){
-                if(col.dataField === 'complaintCode'){
+            $.each(columns, function(index, col) {
+                if (col.dataField === 'complaintCode') {
                     col.cellTemplate = (container, options) => {
-                        if(options.data.complaintCode){
+                        if (options.data.complaintCode) {
                             container.append(`${options.data.complaintCode} `);
-                        } else{
+                        } else {
                             container.append(`${""} `);
                         }
-                        if(!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit){
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridComplaintCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.complaintCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridComplaintCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_COMPLAINT_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_COMPLAINT_CODE
                         },
                     ];
                 }
@@ -170,8 +189,8 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if(e.dataField == "complaintCode"){
-                e.editorOptions.onValueChanged = function(args){
+            if (e.dataField == "complaintCode") {
+                e.editorOptions.onValueChanged = function(args) {
                     $log.info('onValueChanged', args);
                     e.row.data.complaintCode = args.value.toUpperCase();
                     self.domain.relationDataEdited = true;
@@ -187,55 +206,55 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         return gridConfig;
     }
 
-    openGridComplaintCodeFindForm(index){
+    openGridComplaintCodeFindForm(index) {
         let dataGrid = getGridInstance(this.gridContainer);
         let record = dataGrid.getKeyByRowIndex(index);
-        if(!(this.domain.relationDataEdited && record != this.selectedRelation)){
+        if (!(this.domain.relationDataEdited && record != this.selectedRelation)) {
             this.selectMultipleRelation = false;
-            if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation){
+            if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
                 angular.element('#complaintCodeQuery').modal('show');
                 openComplaintCodeFindForm(this, this.selectMultipleRelation);
             }
         }
     }
 
-    insertMultipleRelation(){
+    insertMultipleRelation() {
         this.selectMultipleRelation = true;
         angular.element('#complaintCodeQuery').modal('show');
         openComplaintCodeFindForm(this, this.selectMultipleRelation);
     }
 
-    complaintFindFormGridMultipleClickOK(selectedRows){
-        if(selectedRows && selectedRows.length > 0){
+    complaintFindFormGridMultipleClickOK(selectedRows) {
+        if (selectedRows && selectedRows.length > 0) {
             let exist = selectedRows.some(item => this.gridData.some(item2 => item2.complaintCode == item.complaintCode));
-            if(exist){
+            if (exist) {
                 let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_COMPLAINT_CODE_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else{
+            } else {
                 let self = this;
                 let relationList = [];
-                selectedRows.forEach(function(element){
-                    if(element.complaintCode){
+                selectedRows.forEach(function(element) {
+                    if (element.complaintCode) {
                         let relationRecord = {
-                            chType: self.domain.currentSelectedRecord.chType,
-                            complaintCode: element.complaintCode, 
-                            origBusinessUnit: element.businessUnit,
-                            businessUnit: self.userData.businessUnit
-                        }
+                            "chType":           self.domain.currentSelectedRecord.chType,
+                            "complaintCode":    element.complaintCode,
+                            "origBusinessUnit": element.businessUnit,
+                            "businessUnit":     self.userData.businessUnit
+                        };
                         relationList.push(relationRecord);
                     }
                 });
                 let params = {
-                    chTypeToComplaintList: relationList,
-                    businessUnit: this.userData.businessUnit
+                    "chTypeToComplaintList": relationList,
+                    "businessUnit":          this.userData.businessUnit
                 };
                 this.saveRelations(params);
             }
         }
     }
 
-    complaintFindFormGridClickOK(selectedRow){
-        if(selectedRow && selectedRow.complaintCode){
+    complaintFindFormGridClickOK(selectedRow) {
+        if (selectedRow && selectedRow.complaintCode) {
             this.selectedRelation.complaintCode = selectedRow.complaintCode;
             this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
             this.selectedRelation.description = selectedRow.complaintDesc;
@@ -243,31 +262,31 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         }
     }
 
-    addRelation(){
+    addRelation() {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            chType: this.domain.currentSelectedRecord.chType,
-            complaintCode: null,
-            description: null,
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit
-        }
+            "chType":           this.domain.currentSelectedRecord.chType,
+            "complaintCode":    null,
+            "description":      null,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         let index = this.gridData.length - 1;
         let dataGrid = getGridInstance(this.gridContainer);
-        dataGrid.selectedRowsByIndexs(index);
+        dataGrid.selectRowsByIndexes(index);
         this.openGridComplaintCodeFindForm(index);
     }
 
-    cancelRelationChanges(){
-        if(this.isCreatingNewRelation){
+    cancelRelationChanges() {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0){
+            if (this.gridData.length > 0) {
                 this.selectedRelation = this.gridData[0];
             }
-        } else{
+        } else {
             let index = this.gridData.indexOf(this.selectedRelation);
             this.selectedRelation = this.selectedRelationOriginalData;
             this.gridData[index] = this.selectedRelation;
@@ -277,15 +296,19 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         this.selectMultipleRelation = false;
     }
 
-    saveRelationChanges(){
-
-        if(this.selectedRelation.complaintCode) {
-            if(this.gridData.map(item => {return item.complaintCode}).indexOf(this.selectedRelation.complaintCode) == this.gridData.map(item => {return item.complaintCode}).lastIndexOf(this.selectedRelation.complaintCode)) {
+    saveRelationChanges() {
+        if (this.selectedRelation.complaintCode) {
+            if (this.gridData.map(item => {
+                return item.complaintCode;
+            }).indexOf(this.selectedRelation.complaintCode) == this.gridData.map(item => {
+                return item.complaintCode
+                ;
+            }).lastIndexOf(this.selectedRelation.complaintCode)) {
                 let params = {
-                    chTypeToComplaintList: [this.selectedRelation],
-                    businessUnit: this.userData.businessUnit
+                    "chTypeToComplaintList": [ this.selectedRelation ],
+                    "businessUnit":          this.userData.businessUnit
                 };
-                this.saveRelations(params)
+                this.saveRelations(params);
             } else {
                 let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_COMPLAINT_CODE_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -296,18 +319,18 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         }
     }
 
-    saveRelations(params){
+    saveRelations(params) {
         this.chTypeRelComplaintCodeService.saveUpdateChTypeToComplaintCode(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else{
-                if(data.chTypeToComplaintList && data.chTypeToComplaintList.length > 0){
-                    if(this.selectMultipleRelation){
+            } else {
+                if (data.chTypeToComplaintList && data.chTypeToComplaintList.length > 0) {
+                    if (this.selectMultipleRelation) {
                         this.gridData.push(...data.chTypeToComplaintList);
-                    } else{
+                    } else {
                         let index = this.gridData.indexOf(this.selectedRelation);
-                        if(index != -1){
+                        if (index != -1) {
                             this.selectedRelation = data.chTypeToComplaintList[0];
                             this.gridData[index] = this.selectedRelation;
                         }
@@ -320,39 +343,39 @@ class ChTypeRelComplaintCodeController extends ChTypeController{
         });
     }
 
-    openDeleteRelationConfirmation(){
+    openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES){
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
-    deleteRelation(){
+    deleteRelation() {
         let params = {
-            chTypeToComplaint: this.selectedRelation,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "chTypeToComplaint": this.selectedRelation,
+            "businessUnit":      this.selectedRelation.businessUnit
+        };
 
         this.chTypeRelComplaintCodeService.deleteChTypeToComplaintCode(params).then(data => {
-            if(data.message){
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else{
+            } else {
                 this.removeFromRelationGrid();
             }
         });
     }
 
-    removeFromRelationGrid(){
-        if(this.gridData && this.gridData.length > 0){
+    removeFromRelationGrid() {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1){
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0){
+                if (this.gridData.length > 0) {
                     this.selectedRelation = this.gridData[0];
-                } else{
+                } else {
                     this.selectedRelation = {};
                 }
             }

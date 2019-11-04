@@ -1,13 +1,14 @@
-// LINT_TAG 60D0693DE57DFACA1904BE7EC62AD5CB5BEF07B6F8456639550C463C1614435F
+// LINT_TAG 7B725444C06AEB918426676B8A8D2C20EAD12154578E6D207419DA762DC52EC8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import { openAlternatePartFindForm } from '../../common/alternatePartFindForm/alternatePartFindForm.controller';
+import { openBinLocationFindForm } from '../../common/binLocationFindForm/binLocationFindForm.controller';
 import { openContractFindForm } from '../../common/contractFindForm/contractFindForm.controller';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
 import { openFactoryFindForm } from '../../common/factoryFindForm/factoryFindForm.controller';
+import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import { openLocationFindForm } from '../../common/locationFindForm/locationFindForm.controller';
-import { openBinLocationFindForm } from '../../common/binLocationFindForm/binLocationFindForm.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
@@ -18,18 +19,18 @@ import { openProductSubGroupFindForm } from '../../common/productSubGroupFindFor
 import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
 import { openProjectFindForm } from '../../common/projectFindForm/projectFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openTwoPaneForm } from '../../common/twoPaneForm/twoPaneForm.controller';
 import { openWorkCenterFindForm } from '../../common/workCenterFind/workCenterFind.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
-import { openStepOrderFindForm } from '../../common/stepOrderFindForm/stepOrderFindForm.controller';
-import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes, gridDoubleClick } from '../../grid/grid.controller';
+import GridController, { getGridInstance, gridDeleteRow, gridDoubleClick, gridGetRowIndexByKey, gridGetSelectedRowsData, gridSaveEditData, gridSelectRows, gridSelectRowsByIndexes } from '../../grid/grid.controller';
 import NonconformanceController from '../nonconformance.controller';
 
 class NcIdentificationController extends NonconformanceController {
-    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService) {
-        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService);
+    constructor(ncIdentificationService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService) {
+        super('ncIdentification', dataService, nonconformancedomain, ncIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService);
         this.stateName = $state.current.name;
         this.$state = $state;
         this.$scope = $scope;
@@ -162,6 +163,10 @@ class NcIdentificationController extends NonconformanceController {
 
         $scope.$on('NC_RECORD_SAVE', function () {
             self.saveData();
+        });
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
         });
 
         $scope.$on( 'CANCEL_DATA', () => {
@@ -341,6 +346,9 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncRecord.modLinkFrom = 'NC';
                 this.ncRecord.modLinkTransactSn = 0;
                 this.ncRecord.modLinkSn = this.dataService.tempNcData.ncRecord.ncsn;
+                this.ncRecord.ncLotQty = this.dataService.tempNcData.lineQty;
+                this.ncRecord.ncQtyInsp = this.dataService.tempNcData.lineQty;
+                this.ncRecord.ncQtyNc = this.dataService.tempNcData.lineQty;
                 /**
                  * Clearing this value is necessary or
                  * else we will be saving the child NC with the parent's NCSN and corrupt the data.
@@ -420,6 +428,9 @@ class NcIdentificationController extends NonconformanceController {
             "receive":     () => {
                 this.receiving = true;
             },
+            "stop": () => {
+                self.updateNcType(self);
+            },
             "update": () => {
                 super.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType, this);
             }
@@ -431,6 +442,9 @@ class NcIdentificationController extends NonconformanceController {
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
             },
             "update": () => {
                 if (this.receiving) {
@@ -452,6 +466,9 @@ class NcIdentificationController extends NonconformanceController {
             "receive":     () => {
                 this.receiving = true;
             },
+            "stop": () => {
+                self.updateNcType(self);
+            },
             "update": () => {
                 if (this.receiving) {
                     this.quantityView.map(function (i) {
@@ -472,6 +489,9 @@ class NcIdentificationController extends NonconformanceController {
             "receive":     () => {
                 this.receiving = true;
             },
+            "stop": () => {
+                self.updateNcType(self);
+            },
             "update": () => {
                 if (this.receiving) {
                     this.standardView.map(function (i) {
@@ -491,6 +511,9 @@ class NcIdentificationController extends NonconformanceController {
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
             },
             "update": () => {
                 if (this.receiving) {
@@ -1660,8 +1683,23 @@ class NcIdentificationController extends NonconformanceController {
                 this.enableDisableFields();
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockNc(this.ncRecord.ncsn);
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcIdent').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessNcIdent').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
                     }
+                    super.setHeaderInfo( this.ncRecord, this.parentScope );
                 }
                 if (this.isFromNcUIConfig) {
                     this.uiConfigSetup(); //Only for NcType maintenance
@@ -1753,7 +1791,7 @@ class NcIdentificationController extends NonconformanceController {
 
         this.setElementState("binLocationCode", "F", this.ncType.binLocationValidate, "F");
         this.setElementState("customerNcnumber", "F", this.ncType.custNcNumberValidate, "F");
-        this.setElementState("customerNumber", this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
+        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : this.ncType.lockCustomerNumber, this.ncType.customerNumberValidate, "F");
         this.setElementState("dueDate", this.ncType.lockDueDate, "O", "F");
         this.setElementState("dmDocRev", "T", "O", "F");
         this.setElementState("fracasIdentifier", "F", this.ncType.validateFracasIdentifier, "F");
@@ -1801,6 +1839,11 @@ class NcIdentificationController extends NonconformanceController {
             }
         }
 
+        //TODO - Remove this in future once we support all modules not just parent NC
+        if (this.ncRecord && this.ncRecord.modLinkFrom != 'NC') {
+            this.lookUpUIElementById.modLinkSn.externalLinkEventName = null;
+        }
+
         // let canViewCost = this.userData.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
         this.setElementState("ncPnCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
         this.setElementState("partExtendedCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
@@ -1837,7 +1880,7 @@ class NcIdentificationController extends NonconformanceController {
         // Part number related fields use the same Validate rule, only ncPn can be edited
         this.setElementState("ncPn", this.ncType.lockPnFldGen, this.ncType.pnValidate, "F");
         this.setElementState("ncPnDesc", "T", this.ncType.pnValidate, "F");
-        this.setElementState("ncPnRev", "T", this.ncType.pnValidate, this.ncType.forcePartRevision);
+        this.setElementState("ncPnRev", this.ncType.lockPnRevFldGen, this.ncType.pnValidate, this.ncType.forcePartRevision);
         this.setElementState("ncModelNumber", "T", this.ncType.pnValidate, "F");
 
         this.setElementState("ncCommodity", this.ncType.lockCommodity, this.ncType.commodityValidate, "F");
@@ -1941,9 +1984,12 @@ class NcIdentificationController extends NonconformanceController {
         self.ncType.poValidate = self.lookUpUIElementById.ncLn.validationType;
         self.ncType.pnValidate = self.lookUpUIElementById.ncPn.validationType;
         self.ncType.lockPnFldGen = self.lookUpUIElementById.ncPn.isLocked ? "T" : "F";
+        self.ncType.lockPnRevFldGen = self.lookUpUIElementById.ncPnRev.isLocked ? "T" : "F";
         self.ncType.forcePartRevision = self.lookUpUIElementById.ncPnRev.forceRequired ? "T" : "F";
         self.ncType.gageValidate = self.lookUpUIElementById.ncToolNum.validationType;
         self.ncType.lockGageCode = self.lookUpUIElementById.ncToolNum.isLocked ? "T" : "F";
+        self.ncType.ncReleaseValidate = self.lookUpUIElementById.releaseNum.validationType;
+        self.ncType.lockNcReleaseNum = self.lookUpUIElementById.releaseNum.isLocked ? "T" : "F";
 
         self.nctypesetupdomain.saveDataDisable = false;
     }
@@ -1973,6 +2019,10 @@ class NcIdentificationController extends NonconformanceController {
             this.domain.isNcUpdating = true;
             this.ncRecord.ncWhoResp = this.userData.loginId;
             this.domain.ncTypeModified = true;
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
+            }
         }
         if (this.ncRecord.ncLotQty && this.ncRecord.ncLotQty == 1) {
             this.ncRecord.ncQtyNc = this.ncRecord.ncLotQty;
@@ -2037,6 +2087,8 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.warehouse = woData.warehouse;
         this.ncRecord.ncFactoryCode = woData.factoryCode;
         this.ncRecord.ncContract = woData.contract;
+        this.ncRecord.ncPnCost = woData.partStdCost;
+        this.ncRecord.dueDate = (woData.schCompleteDate ? this.frmtDateToDate(woData.schCompleteDate) : null);
     }
 
     loadPartNumberDetails(partNumber) {
@@ -2136,7 +2188,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "isSummaryElement":        true
         },
         {
             "id":                      "workOrder",
@@ -2246,7 +2299,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "isDrilldown":             true,
+            "drilldownClickEventName": "supplierDrillDownOpen"
         },
         {
             "id":                      "siteCode",
@@ -2565,7 +2620,9 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     true,
             "isNullIconVisible":       true,
-            "isValidationIconVisible": true
+            "isValidationIconVisible": true,
+            "isDrilldown":             true,
+            "drilldownClickEventName": "partNumberDrillDownOpen"
         },
         {
             "id":             "ncPnDesc",
@@ -2586,7 +2643,7 @@ class NcIdentificationController extends NonconformanceController {
             "isReadOnly":              true, // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncPnRev",
-            "isLockIconVisible":       false,
+            "isLockIconVisible":       true,
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
@@ -3144,7 +3201,8 @@ class NcIdentificationController extends NonconformanceController {
             "isRequiredIconVisible":   false,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "externalLinkEventName":   "navigateToChildNc"
         },
         {
             "id":                      "dmDocRev",
@@ -3325,7 +3383,7 @@ class NcIdentificationController extends NonconformanceController {
             return;
         }
 
-        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0) && (this.ncType.poNumberValidate == "V" || this.ncType.poNumberValidate == "N")) {
+        if (this.ncRecord && this.ncRecord.ncPo && this.ncRecord.ncLn && (this.ncRecord.releaseNum || this.ncRecord.releaseNum == 0)) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "poNumber":     (this.ncRecord.ncPo).toUpperCase(),
@@ -3404,37 +3462,39 @@ class NcIdentificationController extends NonconformanceController {
     saveConfiguration() {
         //First save NC Type then use new revision of NC type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveNcType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let ncType = this.ncType.typeCode;
-                let typeRev = this.ncType.typeRev;
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
-                let quantityView = this.getViewWithoutDataSources(this.quantityView);
-                let standardView = this.getViewWithoutDataSources(this.standardView);
-                let partView = this.getViewWithoutDataSources(this.partView);
-                let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
+        // this.saveNcType().then(success => {
+        // if (success) {
+        this.domain.setNcType(this.nctypesetupdomain.ncType);
+        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.updateRecordsToElementsRelation();
+        let ncType = this.ncType.typeCode;
+        let typeRev = this.ncType.typeRev;
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let quantityView = this.getViewWithoutDataSources(this.quantityView);
+        let standardView = this.getViewWithoutDataSources(this.standardView);
+        let partView = this.getViewWithoutDataSources(this.partView);
+        let NCDrawerView = this.getViewWithoutDataSources(this.NCDrawerView);
 
-                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "standardView": standardView, "partView": partView, "adminDrawerView": NCDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     ncType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessNcIdent').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     ncType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessNcIdent').modal('show');
             }
         });
+        // }
+        // });
     }
 
     loadTraceByLotGrid() {
@@ -4009,7 +4069,10 @@ class NcIdentificationController extends NonconformanceController {
                     if ((!super.getGoingToState().includes("app.nonconformance") || super.getGoingToState().includes("app.nonconformance.nclist")) && this.ncRecord && this.ncRecord.ncsn > 0) {
                         super.unlockNc(this.ncRecord.ncsn, true);
                         this.domain.stateToReturn = null;
+                        this.domain.previousState = null;
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -4022,6 +4085,7 @@ class NcIdentificationController extends NonconformanceController {
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveNcDataToDb(true);
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;
@@ -4041,7 +4105,13 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncBuyer = rec.partBuyer;
         this.ncRecord.ncPn = rec.partNumber;
         this.ncRecord.ncPnDesc = rec.partDesc;
-        this.ncRecord.ncPnRev = rec.partRevision;
+
+        /**
+         * Only if there is no workorder or receiver number or PO
+         */
+        if (!this.ncRecord.workOrder && !this.ncRecord.ncRecNum  && !this.ncRecord.ncPo) {
+            this.ncRecord.ncPnRev = rec.partRevision;
+        }
         this.ncRecord.ncCommodity = rec.commRefNum;
         this.ncRecord.ncModelNumber = rec.modelNumber;
         this.ncRecord.ncPartCriticality = rec.partCriticalityCode;
@@ -4053,6 +4123,7 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncEndItemSn = rec.endingSerialNumber;
         this.loadedPn = this.ncRecord.ncPn;
         this.ncRecord.ncDrawNum = rec.drawingNumber;
+        this.ncRecord.ncPnCost = rec.partStdCost;
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
@@ -4076,7 +4147,10 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncPo = selectedRow[0].poNumber;
         this.ncRecord.ncLn = selectedRow[0].poLine;
         this.ncRecord.releaseNum = selectedRow[0].releaseNum;
+        this.ncRecord.ncPn = selectedRow[0].partNumber;
+        this.ncRecord.ncSupplier = selectedRow[0].supplier;
         this.dataModified();
+        this.loadPartNumberDetails(this.ncRecord.ncPn);
     }
 
     openCustomerFindForm() {
@@ -4173,6 +4247,7 @@ class NcIdentificationController extends NonconformanceController {
         } else {
             this.ncRecord.workOrder = selectedRow.workOrder;
             this.ncRecord.ncPriority = selectedRow.priorityRating;
+            this.ncRecord.dueDate = (selectedRow.schCompleteDate ? this.frmtDateToDate(selectedRow.schCompleteDate) : null);
             this.workOrderModified();
         }
     }
@@ -5682,6 +5757,27 @@ class NcIdentificationController extends NonconformanceController {
         this.getNcRecordInfoAfterDescrpCreation();
     }
 
+    navigateToParentDoc() {
+        if (this.ncRecord && this.ncRecord.modLinkSn && this.ncRecord.modLinkFrom) {
+            switch (this.ncRecord.modLinkFrom) {
+                case "NC":
+                    this.navigateToChildNc();
+                    break;
+                case "RI"://Or any other module
+                    //TODO
+                    break;
+                default:
+                    break;
+            }
+        }
+    }
+
+    navigateToChildNc() {
+        if (this.ncRecord.modLinkSn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.ncRecord.modLinkSn, "stateToReturn": this.$state.current.name });
+        }
+    }
+
     saveRiTransactForTraceable() {
         let serialNumberArray = this.stateParams.ncDataInfo.ncRecordParams.serialMaster.map(row=> row.serialNumber);
         let tranactList = this.stateParams.ncDataInfo.transactionList;
@@ -5790,6 +5886,29 @@ class NcIdentificationController extends NonconformanceController {
                     super.navigateToPage('ncdiscrepancy');
                 }
             });
+    }
+
+    supplierDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.ncRecord.ncSupplier, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.ncRecord.siteCode);
+    }
+
+    partNumberDrillDownOpen() {
+        this.showInfoDrilldownFrom(this.ncRecord.ncPn, this.vari[0].PART_NUMBER, this.enums.INFO_DRILLDOWN_TYPE.PARTNUMBER);
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type, fieldData2) {
+        if (!this.isNullOrEmpty(fieldData) && type != null) {
+            let params = {
+                "drilldownValue":  fieldData,
+                "drilldownValue2": fieldData2,
+                "businessUnit":    this.userData.businessUnit,
+                "drilldownType":   type
+            };
+            this.findFormLoaded.infoDrillDown = true;
+            this.timeout(() => {
+                showInfoDrilldown(this, caption, params);
+            }, 0);
+        }
     }
 }
 

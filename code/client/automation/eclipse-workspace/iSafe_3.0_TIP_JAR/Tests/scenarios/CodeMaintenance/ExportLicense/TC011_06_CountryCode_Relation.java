@@ -4,13 +4,11 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 
 public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 
 	public TC011_06_CountryCode_Relation(BaseClass obj) 
@@ -25,18 +23,15 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+
 		String exportLicense = retrieve("ExportLicense");
 		String countryCode = retrieve("countryCode");
 		String countryName=retrieve("countryName");
-		String countryCodes = retrieve("countryCodes");
-		String popupHeaderName = retrieve("popupHeaderName");
-		//String exportLoginId = retrieve("ExportLoginId");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login ID");	
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Export License");
 		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
@@ -137,6 +132,8 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0450.18");
 		
 		int revisionNoBeforeClickApply=administration.verifyRevisionNoInCountryCodeTab("Revision",countryCode,"countryCodeExportRelListGridContainer" );
+		administration.clickOnExistingGridColumns("Country Code", countryCode, "countryCodeExportRelListGridContainer");
+		administration.deleteExistingGridRowFromCountryCodeTab("Country Code", "countryCodeExportRelListGridContainer", "Delete", "Do you want to Delete the Record?", "Yes");
 		administration.clickonGridButton("pageContent","Insert Multiple");
 		//accessControl.enterQueryDetailsofProjectAccess("Country Code", "countryCodeExportRelListGridContainer");
 		administration.enterQueryDetailsfindForm("Country Code", countryCode);
@@ -158,33 +155,4 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 			this.testFailure = true;
 		}
 	}
-
-	public void login() {
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

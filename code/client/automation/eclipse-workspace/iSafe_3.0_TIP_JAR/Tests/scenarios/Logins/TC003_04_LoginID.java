@@ -15,7 +15,7 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 	Administration administration;
 	Setup setup;
 
-	public TC003_04_LoginID(BaseClass obj) 
+	public TC003_04_LoginID(BaseClass obj)
 	{
 		super(obj);
 		this.obj=obj;
@@ -51,12 +51,13 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		String countryCodeName= retrieve("CountryCodeName");
 		String auditTrialButtoName= retrieve("AuditTrialButtoName");
 		String recordStatus= retrieve("RecordStatus");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, "indium2");
-		clickOnButton("Ok");
-		administration.clickOnExistingRow("Login ID", "indium2", loginListResultsGridId);
-		administration.clickOnTabs("Logins");
+
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, getConfigProperty("UserName"));
+//		clickOnButton("Ok");
+//		administration.clickOnExistingRow("Login ID", getConfigProperty("UserName"), loginListResultsGridId);
+//		administration.clickOnTabs("Logins");
 		
 /*
 		//WR-V-35484-0004.18
@@ -541,55 +542,18 @@ public class TC003_04_LoginID extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0004.25");
 		accessControl.clickonPopupButton("Clear Failed Login Count?", "Yes");
 		administration.verifyFailedLoginCountisZero("Failed Login Count");
-*/	
-		
-		
+*/
+
+
 		//WR-V-35484-0004.74
 		testStepInfo("WR-V-35484-0004.74");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
+		clickOnAccessControlTab("Login Id");
 		administration.clickOnTabs("Logins");
 		accessControl.verifyAuditButtonInRevision("Audit Trail");
-		
-		
-		
-		
-		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
+
+		if(accessControl.testFailure || administration.testFailure || obj.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

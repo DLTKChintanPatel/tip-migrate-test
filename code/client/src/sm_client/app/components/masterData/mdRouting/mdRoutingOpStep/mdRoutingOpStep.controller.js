@@ -1,16 +1,20 @@
-// LINT_TAG B3A632022D66C229FBBC44B240259EE5CDEC5169170BC851911E9838D6B45244
+// LINT_TAG A70A4D22698730F1441115A7D765D66A6DAE9318E89990E0279A9499760627FC
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
 import { gridAddRow, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
 import { openMassUpdateWorkOrder } from './massUpdateWorkOrder/massUpdateWorkOrder.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
+
 import $log from 'hlog';
 
 class mdRoutingOpStepController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, mdroutingdomain, mdroutingOpStepservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = mdroutingdomain;
-        this.Scope = $scope;
+        this.$scope = $scope;
+        this.$compile = $compile;
+        this.$timeout = $timeout;
         // this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
@@ -18,6 +22,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         this.vari = this.dataService.returnLanguage();
         this.operationCodes = [];
         this.getOperationCodes();
+        this.findFormLoaded = {};
 
         this.opStepListGridData = [];
         this.gridListContainer = 'routingOpStepGridListContainer';
@@ -25,6 +30,7 @@ class mdRoutingOpStepController extends mdRoutingController {
 
         if (this.domain.routingData && this.domain.routingData.operationSteps) {
             this.opStepListGridData = this.domain.routingData.operationSteps;
+            this.fillOpCodeDesc();
         }
         this.domain.applyOrCancelShow = false;
 
@@ -39,15 +45,21 @@ class mdRoutingOpStepController extends mdRoutingController {
 
         var self = this;
 
+        self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
+        self.forceNavigateToRouteTab = false;
         $scope.$on('ROUTING_CREATE', function(event, arg) {
+            self.forceNavigateToRouteTab = true;
             self.navigateToRouteTab();
         });
 
         $scope.$on('ROUTING_CHANGED', function(event, arg) {
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
             self.opStepListGridData = self.domain.routingData.operationSteps;
+            self.fillOpCodeDesc();
             if (self.opStepListGridData.length > 0) {
                 self.selectedStepIndex = 0;
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
+                self.opRecordedEdited = false;
                 let dataGrid = getGridInstance( self.gridListContainer );
                 dataGrid.selectRows(self.selectedStep, false );
             }
@@ -55,7 +67,7 @@ class mdRoutingOpStepController extends mdRoutingController {
         });
 
         $scope.$on('$stateChangeStart', function(event, toState, toParams, fromState, fromParams) {
-            if (self.domain.recordEdited) {
+            if (self.domain.recordEdited && !self.forceNavigateToRouteTab) {
                 event.preventDefault();
                 self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
                 angular.element('#generalRoutingOpWarningModal').modal('show');
@@ -80,33 +92,37 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     addStepRelation() {
-        var self = this;
-        //this.domain.recordEdited = true;
-        this.opRecordedEdited = true;
-        this.opNewRecord = true;
-        //gridAddRow(this.gridListContainer);
-        let params = {
-            "stepOrderSub":           1,
-            "routeNumber":            self.domain.routingData.routeCode.routeNumber,
-            "altOperation":           "N",
-            "launchExternalType":     "N",
-            "routingSequenceId":      self.domain.routingData.routeCode.routingSequenceId,
-            "opControlInspection":    'F',
-            "opControlManufacturing": 'F',
-            "opControlOsp":           'F',
-            "fromHost":               'F',
-            "reworkStep":             'F'
-
-        };
-        this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
-        if (this.selectedStepIndex > this.opStepListGridData.length) {
-            this.selectedStepIndex = this.opStepListGridData.length;
+        if (this.selectedStep == null || this.saveStepRelation()) {
+            var self = this;
+            //this.domain.recordEdited = true;
+            this.opRecordedEdited = true;
+            this.opNewRecord = true;
+            //gridAddRow(this.gridListContainer);
+            let params = {
+                "stepOrderSub":           1,
+                "routeNumber":            self.domain.routingData.routeCode.routeNumber,
+                "altOperation":           "N",
+                "launchExternalType":     "N",
+                "routingSequenceId":      self.domain.routingData.routeCode.routingSequenceId,
+                "opControlInspection":    'F',
+                "opControlManufacturing": 'F',
+                "opControlOsp":           'F',
+                "fromHost":               'F',
+                "reworkStep":             'F',
+                "operationCode":          "",
+                "planNumber":             0,
+                "planRevision":           0
+            };
+            this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
+            if (this.selectedStepIndex > this.opStepListGridData.length) {
+                this.selectedStepIndex = this.opStepListGridData.length;
+            }
+            this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
+            this.selectedStep = params;
+            this.newRec = this.selectedStepIndex;
+            let dataGrid = getGridInstance( this.gridListContainer );
+            dataGrid.selectRowsByIndexes( this.selectedStepIndex );
         }
-        this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
-        this.selectedStep = params;
-        this.newRec = this.selectedStepIndex;
-        let dataGrid = getGridInstance( this.gridListContainer );
-        dataGrid.selectRowsByIndexes( this.selectedStepIndex );
     }
 
     RowValidation(data) {
@@ -154,12 +170,15 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     saveStepRelation() {
+        let success = false;
         if (this.RowValidation(this.selectedStep) == true) {
             this.opRecordedEdited = false;
             this.opNewRecord = false;
             this.newRec = this.selectedStepIndex;
             this.domain.applyOrCancelShow = true;
+            success = true;
         }
+        return success;
     }
 
     rowCancelChanges() {
@@ -201,6 +220,8 @@ class mdRoutingOpStepController extends mdRoutingController {
                 let dataGrid = getGridInstance( this.gridListContainer );
                 dataGrid.selectRows(this.selectedStep, false );
                 this.domain.applyOrCancelShow = true;
+            } else {
+                this.domain.applyOrCancelShow = true;
             }
         } else {
             this.warningMessage = this.vari[0].DELETE_RECORD_QUESTION;
@@ -215,6 +236,7 @@ class mdRoutingOpStepController extends mdRoutingController {
     }
 
     trueToT(obj) {
+        obj.operationCode = obj.operationCode ? obj.operationCode.toUpperCase() :  obj.operationCode;
         obj.opControlManufacturing = obj.opControlManufacturing === true || obj.opControlManufacturing == 'T' ? 'T' : 'F';
         obj.opControlInspection = obj.opControlInspection === true || obj.opControlInspection == 'T' ? 'T' : 'F';
         obj.opControlOsp = obj.opControlOsp === true || obj.opControlOsp == 'T' ? 'T' : 'F';
@@ -267,6 +289,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                         }
                         this.domain.applyOrCancelShow = false;
                         this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+                        this.fillOpCodeDesc();
                         this.openMassUpdate();
                     }
                 });
@@ -296,8 +319,11 @@ class mdRoutingOpStepController extends mdRoutingController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode":          'cell',
-            "allowUpdating": self.domain.active == false ? false : true,
+            "mode": 'cell',
+        };
+        gridConfig.bindingOptions = {
+            "editing.allowUpdating": "vm.gridcanedit",
+            "dataSource":            "vm.results"
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -389,15 +415,27 @@ class mdRoutingOpStepController extends mdRoutingController {
                     };
                 }
                 if ( col.dataField === 'operationCode' ) {
-                    col.lookup = {
-                        "dataSource": function (options) {
-                            var dataSourceConfiguration = {
-                                "store": self.operationCodes
-                            };
-                            return dataSourceConfiguration;
-                        },
-                        "valueExpr":   'operationCode',
-                        "displayExpr": 'operationCode'
+                    col.cellTemplate = (container, options) => {
+                        container.append(`${options.data.operationCode}`);
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.operationCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
                     };
                 }
             });
@@ -406,55 +444,53 @@ class mdRoutingOpStepController extends mdRoutingController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
 
-            if ( e.dataField == "operationCode" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.operationCode = args.value;
-                    for (var i = 0; i < self.operationCodes.length ; i++) {
-                        if (self.operationCodes[i].operationCode == args.value) {
-                            e.row.data.opcodeRevision = self.operationCodes[i].revision;
-                            // e.row.data.fromHost = self.operationCodes[i].opControlFromHost;
-                            e.row.data.opControlInspection = self.operationCodes[i].opControlInspection;
-                            e.row.data.opControlManufacturing = self.operationCodes[i].opControlManufacturing;
-                            e.row.data.opControlOsp = self.operationCodes[i].opControlOsp;
-                            e.row.data.reworkStep = self.operationCodes[i].reworkStep;
-                            // e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
-                            // e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
-                            e.row.data.businessUnit = self.operationCodes[i].businessUnit;
-                            e.row.data.launchExternalType = self.operationCodes[i].launchExternalType;
-                        }
-                    }
-
-                    //self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            }
-
-            if ( e.dataField != "operationCode" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    if (self.opRecordedEdited == false) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    $log.info( 'onValueChanged', args );
-                    e.setValue(args.value);
-                    self.opRecordedEdited = true;
-                    //self.domain.recordEdited = true;
-                };
-            }
+            // if ( e.dataField == "operationCode" ) {
+            //     e.editorOptions.onValueChanged = function ( args ) {
+            //         $log.info( 'onValueChanged', args );
+            //         e.row.data.operationCode = args.value.toUpperCase();
+            //         this.fillRowOpCodeDesc(e.row.data);
+            //         self.opRecordedEdited = true;
+            //     };
+            // }
 
             if ( e.parentType == 'dataRow' ) {
                 if ( e.dataField == 'operationCode' ) {
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.operationCode = args.value.toUpperCase();
+                        self.fillRowOpCodeDesc(e.row.data);
+                        self.opRecordedEdited = true;
+                    };
                     //e.editorOptions.maxLength = 20;
                 } else if ( e.dataField == 'launchExternalType' ) {
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
                 } else if ( e.dataField == 'deptCode' ) {
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
                 } else if ( e.dataField == 'workCenter' ) {
                     self.opRecordedEdited = true;
                     e.editorElement.addClass( "uppercase" );
                     e.editorOptions.onValueChanged = function ( args ) {
-                        e.row.data.workCenter = args.value;
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.row.data.workCenter = args.value.toUpperCase();
                         let params = {
                             "workCenter":   e.row.data.workCenter,
                             "businessUnit": self.userData.businessUnit
@@ -474,14 +510,57 @@ class mdRoutingOpStepController extends mdRoutingController {
                     };
                 } else if ( e.dataField == 'reworkType' ) {
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
                 } else if ( e.dataField == 'operationHours' ) {
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
                 } else if ( e.dataField == 'altOperation' ) {
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
                 } else if ( e.dataField == 'priorityOverrideType' ) {
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
                 } else if ( e.dataField == 'routingSequenceId' ) {
                     e.editorElement.addClass( "uppercase" );
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value.toUpperCase());
+                        self.opRecordedEdited = true;
+                    };
+                } else  {
+                    e.editorOptions.onValueChanged = function ( args ) {
+                        if (!self.opRecordedEdited) {
+                            self.selectedStepCopy = angular.copy(self.selectedStep);
+                        }
+                        e.setValue(args.value);
+                        self.opRecordedEdited = true;
+                    };
                 }
             }
         };
@@ -567,6 +646,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                 } else {
                     this.operationCodes = data.data.operationList;
                     this.gridListConfig = this.getListGridConfigs();
+                    this.fillOpCodeDesc();
                 }
             });
     }
@@ -594,9 +674,10 @@ class mdRoutingOpStepController extends mdRoutingController {
                 "caption":   lang.OPERATION_CODE
             },
             {
-                "alignment": 'center',
-                "dataField": 'operationDesc',
-                "caption":   lang.DESCRIPTION,
+                "alignment":    'center',
+                "dataField":    'operationDesc',
+                "caption":      lang.DESCRIPTION,
+                "allowEditing": false
             },
             {
                 "alignment": 'center',
@@ -739,6 +820,72 @@ class mdRoutingOpStepController extends mdRoutingController {
 
     openMassUpdate() {
         openMassUpdateWorkOrder(this, this.oldRouteCode, this.domain.routingData.routeCode.routeRev, true);
+    }
+
+    openOperationFindForm(index) {
+        if (this.domain.active) {
+            let datagrid = getGridInstance(this.gridListContainer);
+            this.gridKey = datagrid.getKeyByRowIndex(index);
+            if (this.opRecordedEdited) {
+                if (this.selectedStep !== this.gridKey) {
+                    return;
+                }
+            }
+            this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
+            this.selectedStep = this.gridKey;
+            datagrid.selectRows(this.selectedStep, false);
+            this.findFormLoaded.operationFindForm = true;
+            this.$timeout(() => {
+                let params = {
+                    "fixedPlanNumber": true,
+                    "planNumber":      0
+                };
+                openOperationFindForm(this, params, false);
+            }, 0);
+        }
+    }
+
+    selectOperationFind (rows) {
+        // this.findFormLoaded.operationFindForm = false;
+        if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
+            if (!this.opRecordedEdited) {
+                this.selectedStepCopy = angular.copy(this.selectedStep);
+            }
+            this.gridKey.operationCode = rows[0].operationCode;
+            this.gridKey.launchExternalType = rows[0].launchExternalType;
+            this.gridKey.reworkStep = rows[0].reworkStep;
+            this.gridKey.opControlInspection = rows[0].opControlInspection;
+            this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
+            this.gridKey.opControlOsp = rows[0].opControlOsp;
+            this.gridKey.opcodeRevision = rows[0].revision;
+            this.gridKey.operationDesc = rows[0].operationDesc;
+            this.gridKey.businessUnit = rows[0].businessUnit;
+            this.opRecordedEdited = true;
+        }
+    }
+
+    fillRowOpCodeDesc (row) {
+        for (let j = 0; j < this.operationCodes.length ; j++) {
+            if (row.operationCode == this.operationCodes[j].operationCode) {
+                row.launchExternalType = this.operationCodes[j].launchExternalType;
+                row.reworkStep = this.operationCodes[j].reworkStep;
+                row.opControlInspection = this.operationCodes[j].opControlInspection;
+                row.opControlManufacturing = this.operationCodes[j].opControlManufacturing;
+                row.opControlOsp = this.operationCodes[j].opControlOsp;
+                row.opcodeRevision = this.operationCodes[j].revision;
+                row.operationDesc = this.operationCodes[j].operationDesc;
+                row.businessUnit = this.operationCodes[j].businessUnit;
+                break;
+            }
+        }
+    }
+
+    fillOpCodeDesc() {
+        if (this.opStepListGridData) {
+            for (let i = 0; i < this.opStepListGridData.length ; i++) {
+                this.fillRowOpCodeDesc(this.opStepListGridData[i]);
+            }
+        }
     }
 }
 

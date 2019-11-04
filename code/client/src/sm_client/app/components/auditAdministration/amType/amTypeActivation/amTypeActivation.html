@@ -11,7 +11,7 @@
                             ng-disabled="!vm.domain.newRecord" 
                             ng-model="vm.domain.currentSelectedRecord.auditTypeCode" 
                             ng-change="vm.dataChanged()"
-                         name="auditType" autocomplete="off"/>
+                         name="auditType" autocomplete="off" maxlength="10" />
                     </div>
                     <div class="col-md-3">
                         <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION }}</label>
@@ -19,7 +19,7 @@
                             ng-model="vm.domain.currentSelectedRecord.typeDesc"
                             ng-disabled="vm.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
-                            ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off" 
+                            ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off" maxlength="40" 
                          name="none"/>
                     </div>
                     <div class="col-md-3">
@@ -38,7 +38,7 @@
                             ng-disabled="vm.isScreenReadOnly"
                             ng-change="vm.dataChanged()"
                             ng-class="{'required-field': vm.drawRedBorder}"
-                         name="none" autocomplete="off"/>
+                         name="none" autocomplete="off" maxlength="8" />
                     </div>
                 </div>       
             </div>

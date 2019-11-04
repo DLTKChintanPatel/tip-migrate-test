@@ -1,4 +1,4 @@
-// LINT_TAG EA551ED95D84B694FB0393301ED86A42F0E8F5E061122F583824D263EFC4F440
+// LINT_TAG E93910702D59219796E554CF400C744E2E074382880B732DBF2E7125A75E34D2
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -8,8 +8,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class NcApprovalsController extends NonconformanceController {
-    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService ) {
-        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
+    constructor ( ncApprovalsService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
+        super( 'ncApprovals', dataService, nonconformancedomain, ncApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.location = $location;
         this.ncScope = $scope;
@@ -90,10 +90,10 @@ class NcApprovalsController extends NonconformanceController {
             self.activate();
         } else {
             if (this.domain.isNcUpdating || this.domain.isNcCreating) {
-            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
-            angular.element( '#warningMessNcAppr' ).modal( 'show' );
+                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
+                angular.element( '#warningMessNcAppr' ).modal( 'show' );
+            }
         }
-    }
     }
 
     activate () {
@@ -358,13 +358,13 @@ class NcApprovalsController extends NonconformanceController {
                         this.ncApprovalsService.getApprovalData( params )
                             .then( result => {
                                 if ( result.message ) {
-                                    this.warningMessage = data.message;
+                                    this.warningMessage = this.vari[0][result.message];
                                     angular.element( '#warningMessNcAppr' ).modal( 'show' );
                                 } else {
                                     this.loginIdGridData = result.loginIdList;
                                     if ( this.loginIdGridData && this.loginIdGridData.length > 0 ) {
                                         this.loginIdGridConfig = this.getLoginIdGridConfig();
-                                        self.doProcessToNextStatus = true;
+                                        this.doProcessToNextStatus = true;
                                         angular.element( '#loginIdModal' ).modal( 'show' );
                                     } else {
                                         this.ncRecord.ncWhoResp = result.approvalGroup;
@@ -1028,7 +1028,11 @@ class NcApprovalsController extends NonconformanceController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
+                    this.domain.stateToReturn = null;
+                    this.domain.previousState = null;
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -1043,6 +1047,7 @@ class NcApprovalsController extends NonconformanceController {
                 super.cleanup();
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                     super.unlockNc(this.ncRecord.ncsn, true);
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -1098,6 +1103,32 @@ class NcApprovalsController extends NonconformanceController {
                 }, 0);
             });
         }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncData.descriptionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfig2() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.ncData.descriptionText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 export default NcApprovalsController;

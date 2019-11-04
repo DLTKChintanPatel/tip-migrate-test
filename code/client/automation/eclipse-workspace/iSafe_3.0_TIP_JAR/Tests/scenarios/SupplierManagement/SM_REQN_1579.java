@@ -39,21 +39,14 @@ public class SM_REQN_1579 extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		
-		clickOnSideTab("Access Control");
-		clickOnModalTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnModalTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");
-		
-		queryPage.clickOnDropdownBox("-3");
-		queryPage.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		waitLoadingSpinExist();
-		queryPage.clickOnDropdownBox("-2");
-		queryPage.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
-		
 		clickOnButton("Find");
-		waitLoadingSpinExist();
+		clickOnButton("Find");
 		queryPage.verifyValuesInTableExist();
 		queryPage.clickFirstDataInGridTable();
 		clickOnTab("General");
@@ -61,47 +54,17 @@ public class SM_REQN_1579 extends ApplicationKeywords{
 		
 		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
 		administration.verifyFileMayInsert("Automation Test.txt");	
-		administration.clickOnFileInsertToDownload("Automation Test.txt");
+//		administration.clickOnFileInsertToDownload("Automation Test.txt");
 		
-		String filePath=windowsSaveDialogPopUpWindow("Automation Test.txt", true);
-		deleteFile(filePath,true);
+//		String filePath=windowsSaveDialogPopUpWindow("Automation Test.txt", true);
+//		deleteFile(filePath,true);
 		
 		generalTab.deleteAttachedFile("Remove Attachment", "Ok");
+		waitTime(1);
 		administration.verifyFileInsertIsDelete("Automation Test.txt");
 		
-		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure) {
+		if(obj.testFailure || administration.testFailure || generalTab.testFailure) {
 			this.testFailure = true;
 		}
 	}
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-	
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 8F9ADA22BDE60EA42D7045F18BF3F278A38085990C9D20C6461C368A70564496
+// LINT_TAG B7CD93BD54CC6C7FF3F5E8288D6339D452A58D19900CDBBA669819DB672F1909
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -9,8 +9,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class ncCauseCorrectiveActionController extends NonconformanceController {
-    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService ) {
-        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService );
+    constructor ( ncCauseCorrectiveActionService, dataService, $state, nonconformancedomain, $stateParams, $q, $scope, $compile, $location, $timeout, nctypesetupdomain, messageDialogBoxService, notificationService ) {
+        super( 'ncCauseCorrectiveAction', dataService, nonconformancedomain, ncCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.ncScope = $scope;
         this.siState = this.domain.getSiStateData();
@@ -68,6 +68,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         });
 
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
+
         $scope.$on( 'NC_RECORD_SAVE', function () {
             // self.saveCustomElementsData( self.ncLineItem.ncLetter );
             self.saveData();
@@ -103,9 +107,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             self.activate();
         } else {
             if (this.domain.isNcUpdating || this.domain.isNcCreating) {
-            self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
-            angular.element( '#warningMessNcCause' ).modal( 'show' );
-        }
+                self.warningMessage = self.vari[0].SAVE_IDENTIFICATION_FIRST;
+                angular.element( '#warningMessNcCause' ).modal( 'show' );
+            }
         }
         setTimeout( function () {
             self.dataLoading = false;
@@ -122,12 +126,16 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsAdminDrawerView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.updateNcType(self);
             },
             "update": () => {
                 super.checkValidationType(this.NCDrawerView, this.receiving, this.updateNcType, this);
@@ -136,7 +144,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.sortableOptionsGeneralView = {
             "connectWith": '#NCCauseParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.updateNcType(self);
+            },
         };
 
         if ( !this.userData.isWebAdmin || !this.isFromNcUIConfig ) {
@@ -185,6 +196,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     dataModified () {
         if ( this.ncRecord.ncsn && !this.dataLoading ) {
             this.domain.isNcUpdating = true;
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockNc(this.ncRecord.ncsn);
+            }
         }
     }
 
@@ -430,11 +445,12 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     checkFromState () {
         if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
             this.$state.go( 'app.sourceinspection.sourceresults' );
-        } else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
-            this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
         } else if (this.siState == "app.shopfloorexecution.sfeipinspect.sfeipinspectresult") {
             this.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectresult');
         }
+        // else if ( this.siState == "app.shopfloorexecution.sfetestinspect.sfetestinspectnccreate" ) {
+        //     this.$state.go( 'app.shopfloorexecution.sfetestinspect.sfetestinspectcreate' );
+        // }
     }
 
     setActiveRecord ( index ) {
@@ -520,8 +536,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
         this.resetMemoTextFlags();
-        this.loadMemoTextForLetter();
-        this.assignViewDataSources( this.generalView, this.NCDrawerView );
+        let promise1 = this.loadMemosForLine();
+        promise1.then( () => {
+            this.assignViewDataSources( this.generalView, this.NCDrawerView );
+        } );
     }
 
     updateMemosTextForLetter () {
@@ -552,7 +570,22 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncLineItem.isTextRevised = 'T';
     }
 
-    loadMemoTextForLetter () {
+    loadMemosForLine (  ) {
+        var deferred = this.$q.defer();
+        // if ( lineIndex > -1 && this.ncData.nclines.length > lineIndex ) {
+        let promise1 = this.loadCauseTextForLetter(  );
+        let promise2 = this.loadCorrActionMemoTextForLetter(  );
+        Promise.all( [ promise1, promise2 ] ).then( function () {
+            deferred.resolve( [] );
+        } );
+        // } else {
+        //     deferred.resolve( [] );
+        // }
+        return deferred.promise;
+    }
+
+    loadCauseTextForLetter() {
+        var deferred1 = this.$q.defer();
         let self = this;
         let causeMemoReqDto = {
             "moduleType":   "NC",
@@ -566,17 +599,27 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
             if ( caMemoText != null ) {
                 this.ncLineItem.causeDescription = caMemoText;
+                deferred1.resolve( [] );
             } else {
-                this.ncCaCoService.getMemoText( causeMemoReqDto )
+                return this.ncCaCoService.getMemoText( causeMemoReqDto )
                     .then( data => {
-                        self.ncLineItem.causeDescription = data.text;
-                        self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        if (causeMemoReqDto.mtsn == this.ncLineItem.causeMtsn) {
+                            self.ncLineItem.causeDescription = data.text;
+                            self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        }
+                        deferred1.resolve( [] );
                     } );
             }
         } else {
             this.ncLineItem.causeDescription = '';
+            deferred1.resolve( [] );
         }
+        return deferred1.promise;
+    }
 
+    loadCorrActionMemoTextForLetter () {
+        var deferred2 = this.$q.defer();
+        let self = this;
         let correctMemoReqDto = {
             "moduleType":   "NC",
             "rStatus":      "A",
@@ -589,16 +632,23 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
             if ( coMemoText != null ) {
                 this.ncLineItem.correctiveActionDescription = coMemoText;
+                deferred2.resolve( [] );
             } else {
-                this.ncCaCoService.getMemoText( correctMemoReqDto )
+                return this.ncCaCoService.getMemoText( correctMemoReqDto )
                     .then( data => {
-                        self.ncLineItem.correctiveActionDescription = data.text;
-                        self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        if (correctMemoReqDto.mtsn == this.ncLineItem.correctMtsn) {
+                            self.ncLineItem.correctiveActionDescription = data.text;
+                            self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        }
+                        deferred2.resolve( [] );
                     } );
             }
         } else {
             this.ncLineItem.correctiveActionDescription = '';
+            deferred2.resolve( [] );
         }
+
+        return deferred2.promise;
     }
 
     saveCauseAttachments ( attachmentGrp ) {
@@ -643,6 +693,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.setIsStatusViewOnly( true, canEditThisStatus );
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
+        $('#causeDescription').attr('contenteditable', false);
+        $('#correctiveActionDescription').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.NCDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -650,7 +702,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     setIsStatusViewOnly ( disabled, canEditThisStatus ) {
         this.domain.setProcessEnabled( !disabled );
         if (!canEditThisStatus) {
-        this.isStatusViewOnly = disabled;
+            this.isStatusViewOnly = disabled;
         }
         if (this.isStatusViewOnly) {
             if (this.ncRecord && this.ncRecord.ncsn > 0) {
@@ -1018,7 +1070,21 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
                 if (this.ncRecord && this.ncRecord.ncsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockNc(this.ncRecord.ncsn);
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessNcIdent').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessNcIdent').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
                     }
                 }
                 this.enableDisableFields();
@@ -1050,8 +1116,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.setElementState("subtierSupplier", "F", this.ncType.subtierSupplierValidate, "F");
             this.setElementState("caCode", "F", "O", this.ncType.fillCcWca, this.ncType.editCauseOnCauseTab);
             this.setElementState("causeDescription", "F", "O", "F", this.ncType.editCauseDescOnCauseTab);
+            $('#causeDescription').attr('contenteditable', !this.lookUpUIElementById["causeDescription"].isReadOnly);
             this.setElementState("corrCode", "F", "O", this.ncType.fillCaWca, this.ncType.editCaOnCauseTab);
             this.setElementState("correctiveActionDescription", "F", "O", "F", this.ncType.editCaDescOnCauseTab);
+            $('#correctiveActionDescription').attr('contenteditable', !this.lookUpUIElementById["correctiveActionDescription"].isReadOnly);
         } else {
             setTimeout(() => this.enableDisableFields(), 0);
         }
@@ -1095,32 +1163,34 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     saveConfiguration () {
         //First save NC Type then use new revision of NC type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveNcType().then( success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
-                let generalView = this.getViewWithoutDataSources( this.generalView );
+        // this.saveNcType().then( success => {
+        //     if (success) {
+        this.domain.setNcType(this.nctypesetupdomain.ncType);
+        this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
+        this.updateRecordsToElementsRelation();
+        let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
+        let generalView = this.getViewWithoutDataSources( this.generalView );
 
-                let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView };
-                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "adminDrawerView": NCDrawerView, "generalView": generalView };
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     this.ncType.typeCode,
-                    "typeRev":      this.ncType.typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info( "UI Layout save obj:", params );
-                super.saveUILayout( params ).then( result => {
-                    if ( result.message ) {
-                        this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element( '#warningMessNcCause' ).modal( 'show' );
-                    }
-                } );
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     this.ncType.typeCode,
+            "typeRev":      this.ncType.typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result => {
+            if ( result.message ) {
+                this.warningMessage = this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessNcCause' ).modal( 'show' );
             }
-        });
+        } );
+        //     }
+        // });
     }
 
     openTaskPlanning () {
@@ -1230,9 +1300,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     // this.saveData();
                     if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn ) {
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.domain.stateToReturn = null;
+                        this.domain.previousState = null;
                     } else {
                         // this.updateMemosTextForLetter();
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -1248,6 +1322,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;

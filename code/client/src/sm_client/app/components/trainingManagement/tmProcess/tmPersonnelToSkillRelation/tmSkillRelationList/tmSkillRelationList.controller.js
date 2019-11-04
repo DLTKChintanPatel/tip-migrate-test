@@ -1,4 +1,4 @@
-// LINT_TAG 5DFEDA2F68EEB15CB67E34D69E57283DB76773B5D76EF99645BE824BF8C1A5D8
+// LINT_TAG 97F64FA982212384D9C69D26C6AA26CD37B623BD3C288BEC6CA1228F01F3308
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -21,6 +21,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         this.dataService = dataService;
         this.$compile = $compile;
 
+        this.findFormLoaded = {};
         this.tmSkillRelationListGridContainer = this.enums.TM_SKILL_RELATION_BY_PERSONNEL_GRID_CONTAINER;
         this.tmSkillRelationListGenericName = this.enums.TM_SKILL_RELATION_BY_PERSONNEL_GRID_GENERIC_NAME;
         this.tmSkillRelationListGridData = [];
@@ -183,6 +184,26 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                         }
                         if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.skillLevel,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -381,8 +402,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
             let datagrid = getGridInstance(this.tmSkillRelationListGridContainer);
             this.gridDataKey = datagrid.getKeyByRowIndex(index);
             if (this.gridDataKey && !this.gridDataKey.gskillsToEmpPk) {
-                angular.element("#skillLevelQuery").modal("show");
-                openSkillLevelFindForm(this);
+                this.findFormLoaded.tipskilllevelfindform = true;
+                this.timeout(() => {
+                    angular.element("#skillLevelQuery").modal("show");
+                    openSkillLevelFindForm(this);
+                }, 0);
             }
         }
     }
@@ -454,15 +478,10 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
 
     loadSkillRelatedData() {
         this.loadTestGridData();
-        if (this.selectedSkillRowData) {
-            $('#commentsText').attr('contenteditable', !this.isTmSkillRelationByPersonnelViewOnly() );
-        } else {
-            $('#commentsText').attr('contenteditable', false );
-        }
         this.commentAttachmentSetting.attachmentGrp = this.selectedSkillRowData ? this.selectedSkillRowData.attachmentGrp : 0;
         if (this.domain.selectedListRow && this.selectedSkillRowData) {
             if (this.selectedSkillRowData.commentText && this.selectedSkillRowData.isCommentTextRevised == 'T') {
-                $("#commentsText").html(this.selectedSkillRowData.commentText);
+                // Do nothing
             } else if (this.selectedSkillRowData.skillRelMtsn > 0) {
                 let memoRequestDto = {
                     "moduleType":   "G",
@@ -473,16 +492,16 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                     this.dataService.getMemo( memoRequestDto )
                         .then( data => {
-                            $("#commentsText").html(data.data.memoHtml);
+                            this.commentsText = data.data.memoHtml;
                         } );
                 } else {
-                    $("#commentsText").html("");
+                    this.commentsText = "";
                 }
             } else {
-                $("#commentsText").html("");
+                this.commentsText = "";
             }
         } else {
-            $("#commentsText").html("");
+            this.commentsText = "";
         }
     }
 
@@ -500,6 +519,7 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
     // Test Result
 
     openTestResultModal() {
+        this.currentDate = this.getCurrentDate();
         this.testModalRecord = {};
         this.testModalRecord.testScore = this.selectedSkillRowData.testScore;
         this.testModalRecord.newTestScore = null;
@@ -508,6 +528,12 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         this.testModalRecord.dateTested = this.dateToFrmtDateDetailed(this.selectedSkillRowData.dateTested);
         this.testModalRecord.newDateTested = null;
         angular.element("#testResultModal").modal("show");
+    }
+
+    getCurrentDate() {
+        let currentDate = new Date();
+        currentDate = this.dateToFrmtDateYyyyMmDd(currentDate);
+        return currentDate;
     }
 
     testResultModalClickOk() {
@@ -755,15 +781,64 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                 if ( memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0 ) {
                     this.dataService.getMemo( memoRequestDto )
                         .then( data => {
-                            $("#commentsTextAudit").html(data.data.memoHtml);
+                            this.commentsTextAudit = data.data.memoHtml;
+                            // $("#commentsTextAudit").html(data.data.memoHtml);
                         } );
                 } else {
-                    $("#commentsTextAudit").html("");
+                    this.commentsTextAudit = "";
+                    // $("#commentsTextAudit").html("");
                 }
             } else {
-                $("#commentsTextAudit").html("");
+                this.commentsTextAudit = "";
+                // $("#commentsTextAudit").html("");
             }
         }
+    }
+
+    getEditorConfigForComments() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentsChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isCommentsReadOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsText',
+            "readOnly": 'vm.isCommentsReadOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    isCommentsReadOnly() {
+        let isReadOnly = true;
+        if (this.selectedSkillRowData) {
+            isReadOnly = this.isTmSkillRelationByPersonnelViewOnly() ;
+        }
+        return isReadOnly;
+    }
+
+    getEditorConfigForCommentsAudit() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.commentsTextAudit',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

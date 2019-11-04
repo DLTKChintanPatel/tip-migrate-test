@@ -19,7 +19,7 @@
                         ng-attr-title="{{vm.vari[0].AGENT_SERVER}}">{{vm.vari[0].AGENT_SERVER}}</label>
                 </div>
                 <div class="col-md-3">
-                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.agentInfoListEscalation.agentServer">
+                    <select class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.agentInfoListEscalation.agentServer" ng-change="vm.valueChanged()">
                         <option ng-repeat="select in vm.agentServerList" value="{{select}}">{{select}}</option>
                     </select>
                 </div>

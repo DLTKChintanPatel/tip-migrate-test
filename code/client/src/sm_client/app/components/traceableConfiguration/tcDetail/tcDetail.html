@@ -1,4 +1,17 @@
 
+<div class="page-bar" ng-if="vm.$state.current.name.includes('app.traceableconfiguration') || vm.$state.current.name.includes('app.traceconfigmassdataentry')" style="margin: 0px">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.traceableconfiguration" ng-if="vm.$state.current.name.includes('app.traceableconfiguration')" >{{vm.vari[0].TRACEABLE_CONFIGURATION}}</a>
+            <a ui-sref="app.traceconfigmassdataentry" ng-if="vm.$state.current.name.includes('app.traceconfigmassdataentry')" >{{vm.vari[0].MASS_DATA_ENTRY}}</a>
+        </li>
+    </ul>
+</div>
+
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="" class="white-bk">
         <div>
@@ -208,7 +221,7 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.upperLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
-                    <textarea id="upperLevelComments" class="form-control" rows="4" ng-model="vm.upperLevelComments" ng-change="vm.updateUpperLevelCommentsText()" ng-readonly="vm.configurationComplete || vm.lockUlConfigCmnt(vm.configurationComplete) || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')"></textarea>
+                    <div id="upperLevelCommentsContainer" dx-html-editor="vm.getEditorConfigForUpperComm()"></div>
                     <attachmentbar class="dropdown" settings="vm.upperLevelAttachSettings" save-parent="vm.saveUpperLevelAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -218,7 +231,7 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].LOWER_LEVEL_COMMENTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                     </span>
-                    <textarea id="lowerLevelComments" class="form-control" rows="4" ng-model="vm.lowerLevelComments" ng-change="vm.updateLowerLevelCommentsText()" ng-readonly="vm.configurationComplete || !vm.allowChangeNontraceFields() || (vm.domain.externalDomain == null && vm.domain.accessType != 'E')"></textarea>
+                    <div id="lowerLevelCommentsContainer" dx-html-editor="vm.getEditorConfigForLowerComm()"></div>
                     <attachmentbar class="dropdown" settings="vm.lowerLevelAttachSettings" save-parent="vm.saveLowerLevelAttachments(attachmentGrp)"></attachmentbar>
                 </div>
             </div>
@@ -595,8 +608,7 @@
                                         <label class="wrap-lablel ng-binding" style="width:95px">Upper Level Comments</label>
                                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
-                                    <textarea id="" class="form-control ng-pristine ng-valid ng-empty ng-touched" rows="4" ng-model="vm.upperLevelAuditComments" ng-change="vm.updateUpperLevelAuditCommentsText()" readonly="">
-                                    </textarea>
+                                    <div id="upperLevelCommentsContainer1" dx-html-editor="vm.getEditorConfigForUpperComm1()"></div>
                                     <attachmentbar class="dropdown ng-isolate-scope" settings="vm.upperLevelAuditAttachSettings" save-parent="">
                                     </attachmentbar>
                                 </div>
@@ -621,7 +633,7 @@
                                         <label class="wrap-lablel ng-binding" style="width:95px">Lower Level Comments</label>
                                         <label ng-click="vm.openZoomMemoForm(vm.lowerLevelTextArea)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                                     </span>
-                                    <textarea id="" class="form-control ng-pristine ng-valid ng-empty ng-touched" rows="4" ng-model="vm.lowerLevelAuditComments" ng-change="vm.updateLowerLevelAuditCommentsText()"readonly=""></textarea>
+                                    <div id="lowerLevelCommentsContainer1" dx-html-editor="vm.getEditorConfigForLowerComm1()"></div>
                                     <attachmentbar class="dropdown ng-isolate-scope" settings="vm.lowerLevelAuditAttachSettings" save-parent="">
                                     </attachmentbar>
                                 </div>
@@ -800,7 +812,7 @@
                             <div class="col-md-12 col-sm-12 col-xs-12">    
                                 <fieldset class="scheduler-border">
                                     <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].UPPER_LEVEL_COMMENTS}}">{{vm.vari[0].UPPER_LEVEL_COMMENTS}}</legend>
-                                    <textarea ng-model="vm.newTcRecord.upperLevelComments" class="form-control input-md input-sm" rows="4"></textarea>
+                                    <div id="newUpperLevelCommentsContainer" dx-html-editor="vm.getEditorConfigForNewUpperCom()"></div>
                                 </fieldset>
                             </div> 
                         </div>

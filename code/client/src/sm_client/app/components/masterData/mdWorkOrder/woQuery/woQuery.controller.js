@@ -1,4 +1,4 @@
-// LINT_TAG 88A49094695B74A4F5A1C0208B7DD0BE1CD5FDC58ED48804E242CFDFB944FB9A
+// LINT_TAG 97903FEA8C3CC72B5563FCED6732611A6979BF10D86F5361C952DCD77EB91B9F
 'use strict';
 import $log from 'hlog';
 // import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -303,12 +303,12 @@ class WOQueryController extends MasterDataController {
             "routeType":               this.dataObject.mdRoutingType ? this.dataObject.mdRoutingType : null,
             'planNumber':              this.dataObject.planNumber,
             'planRevision':            this.dataObject.planRevision,
-            'alternate':               this.dataObject.alternate
+            'alternate':               this.dataObject.alternate,
+            'priority':                this.dataObject.priority,
         };
     }
 
     clearAllFields() {
-        this.domain.clear();
         this.dataObject.mdWorkOrder = "";
         this.dataObject.mdWOStatus = [];
         this.dataObject.mdWOType = "";

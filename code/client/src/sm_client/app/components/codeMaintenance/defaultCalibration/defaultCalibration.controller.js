@@ -253,9 +253,6 @@ class DefaultCalibrationController extends ComponentController {
         } else {
             params.isNew = false;
         }
-        if (useHist) {
-            params.useHist = useHist;
-        }
         //this.defaultCalibrationService.saveDefaultCalibration( params ).then( data =>{
         this.defaultCalibrationService.SaveOrUpdateDefaultCalibration( this.domain.modifiedCritRecord ).then( data =>{
             $log.info( "saveDataToDb result: ", data );

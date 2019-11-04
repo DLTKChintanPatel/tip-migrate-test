@@ -1,4 +1,4 @@
-// LINT_TAG 5170E13ED2FB88F20BA45CD9F0DF4A04B342ADD7A5531A9B664082EFA86939E8
+// LINT_TAG AA2DB72F952F0CB3C66E5A804C891C65792E05AE3DEB4729E2243279496C262
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -202,13 +202,16 @@ class ncReportsParetoController extends ncReportsController {
         this.record.showBlank = true;
         this.record.ncStatus = [
             { "value": 'NEW', "text": '{{vm.vari[0].NEW_MULTI_SELECT}}' },
-            { "value": 'SPR', "text": '{{vm.vari[0].SPR_MULTI_SELECT}}' },
+            { "value": 'SPR', "text": '{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}' },
             { "value": 'WCA', "text": '{{vm.vari[0].WCA_MULTI_SELECT}}' },
             { "value": 'WPD', "text": '{{vm.vari[0].WPD_MULTI_SELECT}}' },
             { "value": 'WD', "text": '{{vm.vari[0].WD_MULTI_SELECT}}' },
             { "value": 'WA', "text": '{{vm.vari[0].WA_MULTI_SELECT}}' },
             { "value": 'WCL', "text": '{{vm.vari[0].WCL_MULTI_SELECT}}' },
         ];
+        if (this.userData.restrictCustomer) {
+            this.record.customerNumber = this.userData.restrictCustomer;
+        }
     }
 
     minQuantity() {

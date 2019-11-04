@@ -137,7 +137,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
                     this.loadComment(keyData);
                 });
             } else {
-                $("#clauseCodeNotes").html("");
+                this.clauseCodeCommentsModel = "";
                 this.clauseCodeAttachmentSettings.attachmentGrp = 0;
                 this.setupAttachBars(this.clauseCodeAttachmentSettings);
             }
@@ -204,7 +204,7 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
             this.loadComment(record);
             this.changeSelectedRow();
         } else {
-            $('#clauseCodeNotes').html('');
+            this.clauseCodeCommentsModel = "";
             this.clauseCodeAttachmentSettings.attachmentGrp = 0;
             this.setupAttachBars(this.clauseCodeAttachmentSettings);
         }
@@ -220,10 +220,10 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
         if (memoRequestDto.mtsn != null && memoRequestDto.mtsn != 0) {
             this.dataService.getMemo(memoRequestDto)
                 .then(data => {
-                    $("#clauseCodeNotes").html(data.data.memoHtml);
+                    this.clauseCodeCommentsModel = data.data.memoHtml;
                 });
         } else {
-            $("#clauseCodeNotes").html("");
+            this.clauseCodeCommentsModel = "";
         }
         this.clauseCodeAttachmentSettings.attachmentGrp = keyData.attachmentGrp;
         this.setupAttachBars(this.clauseCodeAttachmentSettings);
@@ -300,6 +300,19 @@ class RiMaintenanceClauseCodeController extends RiMaintenanceController {
             }
         ];
         return columns;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.clauseCodeCommentsModel',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

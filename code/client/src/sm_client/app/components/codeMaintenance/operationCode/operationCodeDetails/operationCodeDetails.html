@@ -95,19 +95,6 @@
                     <attachmentbar class="dropdown" settings="vm.attachmentSettings" save-parent="vm.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.attachmentSettings.isViewOnly"></attachmentbar>
                 </div>
             </div> -->
-
-            <div>
-                <!--<div class="equal-margin">
-                    <hr class="sqm-hr ">
-                    <label class="sr-cat-header-fontsize wrap-lablel" style="width:270px;" ng-attr-title="{{vm.vari[0].DATA_CAPTURE}}">{{vm.vari[0].DATA_CAPTURE}}</label>
-                </div>-->
-                <div>
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly || vm.isPlanApproved"/><label>{{vm.vari[0].CUSTOM_DATA_CAPTURE}}</label>
-                </div>
-                <!-- <div>
-                    <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'" ng-disabled="vm.screenIsViewOnly"/><label>{{vm.vari[0].PART_MODIFICATION_POP_UP}}</label>
-                </div> -->
-            </div>
             <div class="equal-margin">
                 <hr class="sqm-hr ">
                 <label>{{ vm.vari[0].DM_TEMPLATE_TOOLBAR }}</label>
@@ -234,7 +221,7 @@
 </div>
 
  <!-- Search Asset Type Modal -->
- <div class="modal2 fade" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+ <div class="modal2" id="assetTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header" style="white-space:pre-line;">
@@ -266,7 +253,7 @@
 </div>
     
 <!-- Warning Modal -->
-<div class="modal2 fade" id="operationCodeDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="operationCodeDetailsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" >
@@ -280,7 +267,7 @@
 </div>
 
 <!-- Audit Trail Modal -->
-<div class="modal fade" id="operationCodeAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="operationCodeAuditTrailWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

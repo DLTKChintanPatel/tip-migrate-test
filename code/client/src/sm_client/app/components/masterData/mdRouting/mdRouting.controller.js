@@ -1,11 +1,11 @@
-// LINT_TAG 2B8D1CBFA0DBB3EDB735DCB20CBD4DB72593595A11B75C94F42212A6C657F7E5
+// LINT_TAG 17BADC46FF965BB568A4C1847CDA6B13D73ED0F98B2BAF7F25B92D240A5643A6
 'use strict';
 import masterDataController from '../masterData.controller';
 import GridController from '../../grid/grid.controller';
 import $log from 'hlog';
 
 class mdRoutingController extends masterDataController {
-    constructor ( dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
         super( 'mdRouting', dataService, mdroutingdomain, mdroutingservice, $state, $stateParams, $q, $scope, $timeout );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
@@ -61,6 +61,8 @@ class mdRoutingController extends masterDataController {
                 "routingSequenceId": routeData.routingSequenceId,
                 "routeRev":          routeData.routeRev,
                 "routeNumber":       routeData.routeNumber,
+                "planNumber":        routeData.planNumber,
+                "planRevision":      routeData.planRevision,
                 "rStatus":           this.domain.active ? "A" : "I"
             };
             this.dataService.getRoutingData(params)

@@ -1,24 +1,13 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification" style="margin-bottom: 100px">
     <div id="NCDiscrepancyParentId" class="white-bk">
         <div class="row">
-            <div class="col-sm-4">
-                <div class="pull-left">
-                    <button class="btn btn-default" ng-disabled="vm.saveDataDisable" ng-click="vm.clickFirst()">
-                        <span class="glyphicon glyphicon-ok noMargin"></span>
-                    </button>
-                    <button class="btn btn-default" ng-disabled="!vm.saveDataDisable" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
-                        ng-click="vm.clickDelete()">
-                        <span class="glyphicon glyphicon-minus"></span>
-                    </button>
-                </div>
-            </div>
             <div class="col-sm-5">
                 <label>{{ vm.vari[0].DOCUMENT_REVISION}}</label>
-                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled=""  name="docRev" autocomplete="off"/>
+                <input type="text" id="docRev" ng-model="vm.domain.dmData.dmRecord.docRev" class="form-control" ng-disabled="true"  name="docRev" autocomplete="off"/>
             </div>
             <div class="col-sm-3">
                 <label>&nbsp;</label>
-                <button class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="vm.isStatusViewOnly || !vm.taskPlanEnable || vm.isFromNcUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
+                <button style="margin-top: 23px" class="btn btn-sm btn-primary btn-md" type="button" name="button" ng-click="vm.openTaskPlanning()" ng-disabled="vm.isStatusViewOnly || !vm.allowTaskPlanning() || vm.isFromNcUIConfig">{{vm.vari[0].TASK_PLANNING}}</button>
             </div>
         </div>
         <!-- <tipadminuidrawer ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin" sortable-obptions="vm.sortableOptionsNCDrawer" elements-array="vm.NCDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
@@ -30,7 +19,7 @@
                         <label for="programCode">{{vm.vari[0].REVISION}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <input class="form-control input-sm" ng-model="vm.domain.dmData.dmRecord.revision">
+                                <input class="form-control input-sm" ng-disabled="true" ng-model="vm.domain.dmData.dmRecord.revision">
                             </div>
                             <div class="col-md-6">
                                 <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="" ng-click="vm.showAuditTrail('DM', vm.domain.dmData.dmRecord.dmsn, vm.domain.dmData.dmRecord.businessUnit)">
@@ -63,20 +52,20 @@
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.dmTypeInDM.lockSupersededFld === 'T'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.revSupersedesPreRev"
-                                ng-Change="changeDetected()" />
+                                ng-change="vm.dataUpdated()" />
                             {{vm.vari[0].REVISION_SUPERSEDES_PREVIOUS_REVISIONS}}
                         </label>
                     </div>
                     <div class="col-md-4">
                         <label for="docReviewDate">{{vm.vari[0].DATE_PERIODIC_REVIEW_DUE}}</label>
                         <input type="date" class="form-control input-sm" ng-disable="this.domain.dmTypeInDM.alwEditPeriodicReview === 'P'"
-                            ng-model="vm.domain.dmData.dmRecord.docReviewDate" ng-change="changeDetected()">
+                            ng-model="vm.domain.dmData.dmRecord.docReviewDate" ng-change="vm.dataUpdated()">
                     </div>
                     <div class="col-md-4" style="height: 58px; padding-top: 30px;" ng-click="verifyNoUpdate()">
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.isVerified"
-                                ng-Change="changeDetected()" />
+                                ng-change="vm.dataUpdated()" />
                             {{vm.vari[0].VERIFIED_NO_UPDATE_NEEDED}}
                         </label>
                     </div>
@@ -101,7 +90,7 @@
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.allowViewFromPortal"
-                                ng-Change="changeDetected()" />
+                                ng-change="vm.dataUpdated()" />
                             {{vm.vari[0].ALLOW_DOCUMENT_TO_BE_VIEWED_PORTAL}}
                         </label>
                     </div>
@@ -109,81 +98,73 @@
                         <label>
                             <input type="checkbox" class="ng-pristine ng-untouched ng-valid ng-empty" ng-disabled="vm.screenIsViewOnly || vm.domain.dmTypeInDM.lockReleaseSecdOnly === 'T'"
                                 ng-true-value="'T'" ng-false-value="'F'" ng-model="vm.domain.dmData.dmRecord.alwReleaseSecdOnly"
-                                ng-Change="changeDetected()" />
+                                ng-change="vm.dataUpdated()" />
                             {{vm.vari[0].RELEASE_THE_SECONDARY_INSTEAD}}
                         </label>
                     </div>
                 </fieldset>
             </div>
         </div>
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
+        <div ng-hide="!vm.generalView.length > 0" class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsGeneralView" ng-model="vm.generalView">
             <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.generalView">
                 <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
             </div>
             <div style="clear: both;"></div>
         </div>
+        <div class="row">
+            <div class="form-group col-xs-12 col-sm-6 col-md-8" >
+                <fieldset class="scheduler-border tipitem">
+                    <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].NOTIFICATION}}">{{vm.vari[0].NOTIFICATION}}</legend>
+                    <div class="row">
+                        <div class="col-md-4">
+                            <!-- <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()"
+                                ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].AUDIT_TRIAL}}</button> -->
+                        </div>
+                        <div class="col-sm-8">
+                            <div class="pull-right">
+                                <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
+                                    <div class="col-sm-12">
+                                        <!-- <button class="btn btn-default" ng-disabled="vm.notificationPrev()" ng-click="vm.clickFirst()">
+                                            <span class="glyphicon glyphicon-step-backward "></span>
+                                        </button>
+                                        <button class="btn btn-default" ng-disabled="vm.notificationPrev()" ng-click="vm.clickPrevious()">
+                                            <span class="glyphicon glyphicon-backward "></span>
+                                        </button>
+                                        <button class="btn btn-default" ng-disabled="vm.notificationNext()" ng-click="vm.clickNext()">
+                                            <span class="glyphicon glyphicon-forward "></span>
+                                        </button>
+                                        <button class="btn btn-default" ng-disabled="vm.notificationNext()" ng-click="vm.clickLast()">
+                                            <span class="glyphicon glyphicon-step-forward "></span>
+                                        </button> -->
+                                        <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.notificationEdited" ng-click="vm.addNotification()">
+                                            <span class="glyphicon glyphicon-plus"></span>
+                                        </button>
+                                        <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.notificationEdited" ng-click="vm.deleteNotification()">
+                                            <span class="glyphicon glyphicon-minus"></span>
+                                        </button>
+                                        <button class="btn btn-default" title="Save" ng-disabled="!vm.notificationEdited" ng-click="vm.saveDmNotifications()">
+                                            <span class="glyphicon glyphicon-ok noMargin"></span>
+                                        </button>
+                                        <button class="btn btn-default" ng-disabled="!vm.notificationEdited" ng-click="vm.cancelNotification()">
+                                            <span class="glyphicon glyphicon-remove"></span>
+                                        </button>
+                                    </div>
 
-        <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView">
-            <div class="form-group col-xs-12 col-sm-6 col-md-6" ng-hide="vm.isNcNonTraceable">
-                <div class="row">
-                    <div class="col-md-4">
-                        <button class="btn btn-sm btn-primary" type="button" name="button" ng-click="vm.reassignNcPrompt()"
-                            ng-disabled="!vm.isCreateDm()" ng-if="vm.domain.userHasEditAccess">{{vm.vari[0].AUDIT_TRIAL}}</button>
-                    </div>
-                    <div class="col-sm-8">
-                        <div class="pull-right">
-                            <div class="row margin-btn-rows" style="margin-left: 0px;margin-right: 0px">
-                                <div class="col-sm-12">
-                                    <button class="btn btn-default" ng-click="vm.clickFirst()">
-                                        <span class="glyphicon glyphicon-step-backward "></span>
-                                    </button>
-                                    <button class="btn btn-default" ng-click="vm.clickPrevious()">
-                                        <span class="glyphicon glyphicon-backward "></span>
-                                    </button>
-                                    <button class="btn btn-default" ng-click="vm.clickNext()">
-                                        <span class="glyphicon glyphicon-forward "></span>
-                                    </button>
-                                    <button class="btn btn-default" ng-click="vm.clickLast()">
-                                        <span class="glyphicon glyphicon-step-forward "></span>
-                                    </button>
-                                    <button class="btn btn-default" ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickAdd()">
-                                        <span class="glyphicon glyphicon-plus"></span>
-                                    </button>
-                                    <button class="btn btn-default" ng-disabled="!vm.canDeleteLetter()" ng-hide="vm.ncRecord.ncStatus == 'WPD'"
-                                        ng-click="vm.clickDelete()">
-                                        <span class="glyphicon glyphicon-minus"></span>
-                                    </button>
-                                    <button class="btn ng-scope" title="Save" ng-disabled="!vm.saveOrCancelData()"
-                                        ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button>
-
-                                    <button class="btn btn-default" ng-disabled="vm.isStatusViewOnly || vm.hasDependency"
-                                        ng-hide="vm.ncRecord.ncStatus == 'WPD'" ng-click="vm.clickCancel()">
-                                        <span class="glyphicon glyphicon-remove"></span>
-                                    </button>
                                 </div>
-
                             </div>
                         </div>
                     </div>
-                </div>
-                <tipgrid gridcontainer="vm.dmReleaseGridContainer" gridconfig="vm.dmReleaseGridConfig" results="vm.dmReleaseGridData"></tipgrid>
-            </div>
-            <div ng-class="{'form-group  col-xs-12 col-sm-6 col-md-4 col-lg-3': element.isVisible}" ng-repeat="element in vm.standardView">
-                <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+                    <tipgrid gridcontainer="vm.dmReleaseGridContainer" gridconfig="vm.dmReleaseGridConfig" results="vm.dmReleaseGridData"></tipgrid>
+                </fieldset>
             </div>
             <div style="clear: both;"></div>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromNcUIConfig && vm.userData.isWebAdmin">
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
-            </div>
-        </div>
     </div>
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNcDiscrep" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal2" id="warningMessNcDiscrep" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -220,19 +201,17 @@
 </div>
 
 <!-- Reassign and Find Assignee model -->
-<tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform>
-
-<tipcorrectiveactionfindform lang='vm.vari[0]' pagescope='vm'></tipcorrectiveactionfindform>
+<!-- <tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform> -->
+<!-- <tipcorrectiveactionfindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipcorrectiveactionfindform'></tipcorrectiveactionfindform> -->
 
 <!-- Part Number Find Form -->
-<tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>
-
+<!-- <tippartnumberfindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipcorrectiveactionfindform'></tippartnumberfindform> -->
 <tipzoommemoform lang='vm.vari[0]' pagescope='vm'></tipzoommemoform>
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' id='vm.Scope.$id'></tipinfodrilldownform>
+<!-- <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform> -->
+<!-- <tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' id='vm.Scope.$id'></tipinfodrilldownform> -->
 
 <!-- Data segment find form -->
-<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>
+<!-- <tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform> -->
 
 <!-- audit trail -->
 <div ng-include="'./app/common/html/global/auditTrail.html'"></div>

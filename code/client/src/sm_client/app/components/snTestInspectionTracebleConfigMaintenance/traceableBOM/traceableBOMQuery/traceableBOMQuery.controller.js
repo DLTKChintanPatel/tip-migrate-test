@@ -1,4 +1,4 @@
-// LINT_TAG 5B679C47CF866FE0753D12B09233D38FD7EF006C405E1B374D9BD631EE8E5509
+// LINT_TAG C489DA03C047661AFE9C1469005C95E7AB5482EC89D43E440D4107F6E9092228
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -48,6 +48,8 @@ class TraceableBOMQueryController extends TraceableBOMController {
             ...this.domain.query,
             "businessUnit": this.userData.businessUnit
         };
+
+        params.ulDateRevised = this.dateToFrmtDate(this.domain.query.ulDateRevised);
 
         this.transformTraceCodeStates(params);
 

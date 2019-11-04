@@ -1,4 +1,4 @@
-// LINT_TAG 42463869C418CE652B851746F2690AFA9B335F08529FD8D90ADD3C7FCFD2C43F
+// LINT_TAG 2C21CCEF86EF0625E9426B46409E1C5AE3FDAD5C6898A0A21F7DACBC8970A839
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../approvalGroup.controller';
@@ -103,10 +103,11 @@ class ApprovalGroupFormViewController extends ApprovalGroupController {
             angular.element( '#warningModal' ).modal( 'show' );
         } else {
             this.saveRecord(this.segmentRecord).then( () => {
+                this.loadData();
                 if (this.isNew) {
                     this.isNew = false;
+                    this.$state.go( 'app.approvalgroup.approvalgroupformview.amloginidrelation', {}, { "reload": 'app.approvalgroup.approvalgroupformview.amloginidrelation' } );
                 }
-                this.loadData();
                 this.setUserAccess();
             });
         }

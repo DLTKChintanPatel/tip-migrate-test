@@ -31,13 +31,13 @@
           <div dx-check-box='{value: true, text: vm.vari[0].AUTHORITY_TO_APPROVE}' ng-model="vm.authorizedOnly" ng-change="vm.changeAuthority()" class="dx-check-box-font-fix"></div>
         </label>
         <button class="btn btn-primary" type="button" name="button"
-            ng-disabled=" vm.mdSetup.alwAddRequirement != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' "
+            ng-disabled=" vm.mdSetup.alwAddRequirement != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'"
             ng-click="vm.addRequirement()">{{vm.vari[0].ADD_REQUIREMENT}}</button>
         <button class="btn btn-primary" type="button" name="button"
-            ng-disabled=" vm.mdSetup.allowApprovalOverride != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' "
+            ng-disabled=" vm.mdSetup.allowApprovalOverride != 'T' || vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' || (vm.planApprovalStatus == 'WAITING' && !vm.isAllApproved && !vm.isAllNotPlanItemSelected)"
             ng-click="vm.markApprovalAs('N/A')">{{vm.vari[0].MARK_NOT_APPLICABLE}}</button>
         <button class="btn btn-primary" type="button" name="button"
-            ng-disabled=" vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'"
+            ng-disabled=" vm.isViewOnly() || vm.planApprovalStatus != 'WAITING' || (vm.planApprovalStatus == 'WAITING' && !vm.isAllApproved && !vm.isAllNotPlanItemSelected)"
             ng-click="vm.validateApproval('ACC')">{{vm.vari[0].MARK_AS_APPROVED}}</button>
         <button class="btn btn-primary" type="button" name="button"
             ng-disabled=" vm.isViewOnly() || vm.planApprovalStatus != 'WAITING'"
@@ -62,13 +62,13 @@
         savestate= "vm.saveGridConfigOkClick"
         deletestate= "vm.onGridConfigDeleteClick"
         pagescope= "vm">
+    </tipgrid>
   </div>
   
   <div>
       <div class="row">
           <div class="col-sm-12" id="approvalsContainer">
-              <div id="instructionsMemo" contenteditable="false" ng-disabled="true" ng-model="vm.memoText"
-                  class="form-control input-md" style="overflow:auto;resize:both;height:100px" readonly></div>
+                <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigIns()"></div>
           </div>
       </div>
       <div class="row">
@@ -137,8 +137,7 @@
                     <form class="form-horizontal" role="form">
                         <div class="row">
                             <div class="col-sm-12">
-                                <div class="form-control input-md" ng-model="vm.memoTextModal" contenteditable="true"
-                                    style="overflow:auto;resize:both;height:300px"></div>
+                                <div id="memoTextModalContainer" dx-html-editor="vm.getEditorConfigModal()"></div>
                             </div>
                         </div>
                         <div class="row">

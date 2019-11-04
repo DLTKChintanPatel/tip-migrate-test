@@ -1,4 +1,4 @@
-// LINT_TAG 42A51AF5BFDDC173D1D467D7D3C3A9DFE1FF9AABE6DDD0353FE6486F0790ACD7
+// LINT_TAG B03B2DD4F0D3C037A1A96ABBF335F41CABCA17AA5BE95AFC96A42F3C9D74CDD5
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -160,6 +160,17 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridLoginIdFieldModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, cellInfo) => {
+                        $("<div class='cell-findform-editbox'>")
+                            .dxTextBox({
+                                "value":          cellInfo.data.loginid,
+                                "onValueChanged": function(e) {
+                                    cellInfo.setValue(e.value);
+                                },
+                            })
+                            .appendTo(cellElement);
+                        cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openGridLoginIdFieldModal(${cellInfo.rowIndex})"></i>`)(self.scope));
+                    };
                 }
             } );
         };
@@ -247,9 +258,10 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                     e.data.loginid = "";
                     e.cancel = true;
                 }
-            } else {
-                e.cancel = true;
             }
+            // else {
+            //     e.cancel = true;
+            // }
         };
         gridConfig['onRowInserted'] = (e) => {
             $log.info('onRowInserted', e);
@@ -288,6 +300,7 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
     addRow() {
         let dataGrid = getGridInstance(this.loginIdRelationListGridContainer);
         dataGrid.addRow();
+        dataGrid.saveEditData();
         this.dataChangedInGrid();
     }
 
@@ -341,13 +354,10 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         if (selectedRowData && !this.selectMultiple) {
             if (selectedRowData && selectedRowData[0].loginId) {
                 if (!this.checkIfSameRecordExist(selectedRowData[0].loginId)) {
-                    let idx = this.gridDataKey.dataRowIndex;
-                    let datagrid = getGridInstance(this.loginIdRelationListGridContainer);
-                    datagrid.cellValue(idx, 'loginid', selectedRowData[0].loginId);
-                    datagrid.cellValue(idx, 'firstname', selectedRowData[0].firstName);
-                    datagrid.cellValue(idx, 'lastname', selectedRowData[0].lastName);
+                    this.gridDataKey.loginid = selectedRowData[0].loginId;
+                    this.gridDataKey.firstname = selectedRowData[0].firstName;
+                    this.gridDataKey.lastname = selectedRowData[0].lastName;
                     this.dataChangedInGrid();
-                    this.updateDomainRelationRecords();
                     this.selectMultiple = false;
                 } else {
                     this.warningMessage = this.vari[0].DUPLICATE_LOGIN_RECORD_EXPORT_REL_EXIST;

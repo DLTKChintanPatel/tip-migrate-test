@@ -11,7 +11,8 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].DISP_TASK_INSTR}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.taskElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
-                        <textarea id="taskPlanTextArea" ng-disabled="vm.disableTextArea(true)" class="form-control" rows="6" ng-model="vm.taskPlanText" ng-change="vm.updateTaskPlanText()" ></textarea>
+                        <!-- <textarea id="taskPlanTextArea" ng-disabled="vm.disableTextArea(true)" class="form-control" rows="6" ng-model="vm.taskPlanText" ng-change="vm.updateTaskPlanText()" ></textarea> -->
+                        <div id="commentsTextContainerTaskPlan" dx-html-editor="vm.getEditorConfigForTaskPlan()"></div>
                         <attachmentbar class="dropdown" settings="vm.dispoTaskInsAttachSettings" save-parent="vm.saveTaskPlanAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
@@ -21,7 +22,8 @@
                         <label class="wrap-lablel" style="width:95px">{{vm.vari[0].RESULTS}}</label>
                         <label ng-click="vm.openZoomMemoForm(vm.resultElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                         </span>
-                        <textarea  class="form-control" ng-disabled="vm.disableTextArea(false)" rows="6" ng-model="vm.resultsText" ng-change="vm.updateResultText()" ></textarea>
+                        <!-- <textarea  class="form-control" ng-disabled="vm.disableTextArea(false)" rows="6" ng-model="vm.resultsText" ng-change="vm.updateResultText()" ></textarea> -->
+                        <div id="commentsTextContainerResultText" dx-html-editor="vm.getEditorConfigForResultText()"></div>
                         <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
@@ -51,7 +53,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessNcTask" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessNcTask" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -79,7 +81,7 @@
                                 <tipgrid gridcontainer="vm.ncTaskCodesGridContainer" gridconfig="vm.ncTaskCodesGridConfig" results="vm.ncTaskCodesGridData"></tipgrid>
                             </div>
                             <div class="col-sm-12">
-                                <textarea id="" class="form-control" rows="6" ng-model="vm.ncTaskCodeText" readonly ></textarea>
+                                <div id="commentsTextContainerTaskCodeSelect" dx-html-editor="vm.getEditorConfigForTaskCodeSelect()"></div>
                                 <attachmentbar class="dropdown" settings="vm.ncTaskPlanCodeAttachSettings"></attachmentbar>
                             </div>
                         </div>
@@ -115,7 +117,7 @@
                                 <tipgrid gridcontainer="vm.taskPlanTemplateLowerGridContainer" gridconfig="vm.taskPlanTemplateLowerGridConfig" results="vm.taskPlanTemplateLower"></tipgrid>
                             </div>
                             <div class="col-sm-12">
-                                <textarea id="" class="form-control" rows="5" ng-model="vm.ncTaskTemplateCodeText" readonly ></textarea>
+                                <div id="commentsTextContainerTemplateSelect" dx-html-editor="vm.getEditorConfigForTemplateSelect()"></div>
                                 <attachmentbar class="dropdown" settings="vm.ncTaskTemplateCodeAttachSettings"></attachmentbar>
                             </div>
                         </div>
@@ -136,7 +138,25 @@
                 <br/>
             </div>
             <div class="modal-footer">
-                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.doNavBack ? vm.saveAndNavBack(true) : vm.saveTaskPlans(true, false, true)" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.doNavBack ? vm.saveAndNavBack(true, vm.continueWithoutAssignTo) : vm.saveTaskPlans(true, false, true, vm.continueWithoutAssignTo)" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!--Empty Assigned To warn modal-->
+<div class="modal" id="warnOnEmptyAssignedTo" tabindex="-1" role="dialog"  aria-labelledby="myModalLabel">
+    <div class="modal-dialog"  style="margin-top: 200px;width:700px;height:500px;" role="document">
+        <div class="modal-content">
+            <div class="modal-body" style="font-size:16px;" ng-attr-title="{{vm.vari[0].warningMessage }} {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}">
+                {{vm.warningMessage}}
+                <br/>
+                {{vm.vari[0].DO_YOU_WISH_TO_CONTINUE}}
+                <br/>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-primary" type="button" data-dismiss="modal" ng-click="vm.doNavBack ? vm.saveAndNavBack(vm.continueWithoutResultComment, true) : vm.saveTaskPlans(true, false, vm.continueWithoutResultComment, true)" ng-attr-title="{{vm.vari[0].YES}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].YES}}</div></button>
                 <button class="btn btn-primary" type="button" data-dismiss="modal" ng-attr-title="{{vm.vari[0].NO}}"><div class="fixed-length" style="width: 35px;">{{vm.vari[0].NO}}</div></button>
             </div>
         </div>

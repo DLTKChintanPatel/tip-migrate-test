@@ -1,12 +1,12 @@
-// LINT_TAG E27FA488F76B92FEFE51E8A016ADDAFD1FAF29E9417DD650D8122DE8C8C01C8F
+// LINT_TAG 9F13BC40EE7A884E27877252C86FF693BA3B3871B7D724204FDAA14F876A9007
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import $log from 'hlog';
 import { openMassUpdateWorkOrder } from '../mdRoutingOpStep/massUpdateWorkOrder/massUpdateWorkOrder.controller';
 
 class mdRoutingRouteController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, mdroutingdomain, mdroutingRouteservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = mdroutingdomain;
         this.Scope = $scope.vm;
         // this.$stateParams = $stateParams;
@@ -16,7 +16,9 @@ class mdRoutingRouteController extends mdRoutingController {
         this.vari = this.dataService.returnLanguage();
         if ( this.domain.routingData ) {
             this.routeCode = this.domain.routingData.routeCode;
-            this.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
+            if (this.routeCode) {
+                this.routeCode.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(this.routeCode.dateModified);
+            }
         } else {
             this.routeCode = [];
         }
@@ -28,7 +30,9 @@ class mdRoutingRouteController extends mdRoutingController {
         }
 
         var self = this;
+        self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
         $scope.$on( 'ROUTING_CHANGED', function ( event, arg ) {
+            self.domain.isRouteReadOnly = self.domain.routingData.routeCode.planNumber > 0;
             self.routeCode = self.domain.routingData.routeCode;
             self.routeCode.dateModifiedValue = self.dateToFrmtDateDetailedWithoutAmPm(self.routeCode.dateModified);
         } );

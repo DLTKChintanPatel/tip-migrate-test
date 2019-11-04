@@ -1,9 +1,9 @@
-// LINT_TAG 3595E4188753B2118E1052CF261D5F1744A71260D5CB7DF37D1DF7330928A14
+// LINT_TAG 815E5C274BBF24FD14226989B3AE6FCAA052236B9472A673E87CFCD491E1B0FF
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../amCommodityToCommonRelation.controller';
 import GridController from '../../../grid/grid.controller';
-import { gridGetSelectedRowKeys , getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridSelectRows, gridSaveEditData, gridGetRowIndexByKey, gridGetSelectedRowsDataAll } from '../../../grid/grid.controller';
 import { openCommonCriteriaFindForm } from '../../../common/commonCriteriaFindForm/commonCriteriaFindForm.controller';
 
 class AmCommodityToCommonCritController extends CommodityToCommonRelation {
@@ -11,7 +11,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         super('amCommodityToCommonCrit', dataService, amcommoditytocommonrelationdomain, amCommodityToCommonCritService, $state, $stateParams, $q, $scope);
         // super.activate();
         this.amCommodityToCommonCritListGridContainer = 'amCommodityToCommonCritListGridContainer';
-        this.commonCritListGridContainer = 'commonCritListGridContainer'
+        this.commonCritListGridContainer = 'commonCritListGridContainer';
         this.dataService = dataService;
         this.queryInactiveCriterias = false;
         this.isScreenReadOnly = false;
@@ -21,8 +21,8 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         this.domain = amcommoditytocommonrelationdomain;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
-        if(this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389.accessType == "V"){
-            this.isScreenReadOnly = true
+        if (this.userData.menuAccessMap.AMfrmAmCommodityToCriteria389.accessType == "V") {
+            this.isScreenReadOnly = true;
         }
         this.originalGridData = [];
         this.amCommodityToCommonCritListGridData = [];
@@ -34,44 +34,52 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         this.relationDataEdited = false;
         this.loadCommonCritList();
         var self = this;
-        $scope.$on('COMMODITY_CHANGED',function(event,arg){
+        $scope.$on('COMMODITY_CHANGED', function(event, arg) {
             self.loadCommonCritList();
-         });
+        });
 
+        $scope.$on( '$stateChangeStart', function ( event ) {
+            if ( self.relationDataEdited ) {
+                event.preventDefault();
+                self.scope.$emit("SET_WARNING_MESS", self.vari[0].SAVE_DATA_WARNING);
+                angular.element('#warningMess').modal('show');
+            }
+            // transitionTo() promise will be rejected with
+            // a 'transition prevented' error
+        } );
     }
 
     refreshMapSource() {
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.amCommodityToCommonCritListGridData.slice(),
-            paginate: false
-        }); 
+            "store":    this.amCommodityToCommonCritListGridData.slice(),
+            "paginate": false
+        });
     }
 
-    getActiveInactiveCriterias(){
+    getActiveInactiveCriterias() {
         this.loadCommonCritList();
     }
 
-    loadCommonCritList(){
+    loadCommonCritList() {
         this.relationDataEdited = false;
         this.relationNewRecord = false;
         this.multiSelectCommonCritFindForm = false;
         let currentCommodityCode = this.domain.getCurrentCommodityCodeData();
-        if(currentCommodityCode && $('#commodityCode').val()){
-            let params ={
-                commRef: currentCommodityCode.commRefNum,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                activatedCriterias: !this.queryInactiveCriterias,
-                getAllRecords: false
-            }
+        if (currentCommodityCode && $('#commodityCode').val()) {
+            let params = {
+                "commRef":                currentCommodityCode.commRefNum,
+                "businessUnit":           this.userData.businessUnit,
+                "parentBusinessUnit":     this.userData.masterBusinessUnit,
+                "allowQueryLbuCodeMaint": this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+                "activatedCriterias":     !this.queryInactiveCriterias,
+                "getAllRecords":          false
+            };
             this.amCommodityToCommonCritService.getCommodityToCommonCriteriaList(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#commodityCritWarningModal').modal('show');
-                }
-                else{
-                    this.amCommodityToCommonCritListGridData = data.commodityToCommonCritList
+                } else {
+                    this.amCommodityToCommonCritListGridData = data.commodityToCommonCritList;
                     this.originalGridData = angular.copy(this.amCommodityToCommonCritListGridData);
                     this.refreshMapSource();
                     this.relationDataEdited = false;
@@ -80,30 +88,29 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                         this.changeSelectedRow();
                     }
                 }
-            })
+            });
         }
     }
 
-
-    getCommodityToCommonCritGridConfig(){
+    getCommodityToCommonCritGridConfig() {
         const self = this;
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.amCommodityToCommonCritService.getCommodityToCommonCritListGridColumns(this.vari[0]);
         gridConfig['paging'] = {
-            pageSize: 10
-        }
-        gridConfig['height'] = 500
+            "pageSize": 10
+        };
+        gridConfig['height'] = 500;
 
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
+            "dataSource": 'vm.results'
+        };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": !self.isScreenReadOnly,
         };
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
-            superOnContentReady(e);  
+        gridConfig['onContentReady'] = (e) => {
+            superOnContentReady(e);
             $log.info('onContentReady', e);
             let dataGrid = getGridInstance(this.amCommodityToCommonCritListGridContainer);
             let lastSelectedRow = self.currentSelectedRecord;
@@ -113,46 +120,46 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
             } else if (lastSelectedRow) {
                 this.changeSelectedRow();
             }
-            if(!this.isScreenReadOnly){
+            if (!this.isScreenReadOnly) {
                 this.initDragging(e.element, this);
             }
             let filter =  dataGrid.getCombinedFilter();
             let sortOptions =  dataGrid.getDataSource() ? dataGrid.getDataSource().sort() : null;
-            this.mapSource.filter(filter ? filter: null);
-            this.mapSource.sort(sortOptions ? sortOptions:null);
+            this.mapSource.filter(filter ? filter : null);
+            this.mapSource.sort(sortOptions ? sortOptions : null);
             this.domain.commodityCritList = this.mapSource.store()._array;
             // dataGrid.filter(filter);
-            let self_ = this
-            if (filter || sortOptions){
+            let self_ = this;
+            if (filter || sortOptions) {
                 this.mapSource.load()
-                .done(function (items) {
-                    $log.info('My filtered datasource', items);
-                    
-                    self_.domain.commodityCritList= items;
-                });
+                    .done(function (items) {
+                        $log.info('My filtered datasource', items);
+
+                        self_.domain.commodityCritList = items;
+                    });
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             if (!this.relationDataEdited) {
                 this.currentSelectedRecord = e.data;
             }
             this.changeSelectedRow();
-        }
+        };
 
         gridConfig['onRowPrepared'] = (e) => {
             $log.info('rowPrepared', e);
             if (e.rowType != 'data')
                 return;
             e.rowElement.addClass('myRow').data('keyValue', e.key);
-        }
+        };
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'critCode') {
                     col.cellTemplate = (container, options) => {
@@ -163,6 +170,26 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.critCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCommonCritGridFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -195,34 +222,40 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                     }
                 };
             }
+            if (e.dataField == 'critCodeOrder') {
+                e.editorOptions.maxLength = 10;
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.critCodeOrder = args.value;
+                    self.relationDataEdited = true;
+                };
+            }
         };
-        return gridConfig;   
+        return gridConfig;
     }
-    
-    changeSelectedRow(){
+
+    changeSelectedRow() {
         let dataGrid = getGridInstance(this.amCommodityToCommonCritListGridContainer);
         dataGrid.selectRows(this.currentSelectedRecord, false);
     }
 
-
     initDragging($gridElement, self) {
         $gridElement.find('.myRow').draggable({
-            cursor: "move",
-            helper: 'clone',
-            start: function(event, ui) {
-            var $originalRow = $(this),
-                $clonedRow = ui.helper;
-            var $originalRowCells = $originalRow.children(),
-                $clonedRowCells = $clonedRow.children();
-            for (var i = 0; i < $originalRowCells.length; i++)
-                $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
-            $clonedRow
-            .width($originalRow.width())
-            .addClass('drag-helper');
+            "cursor": "move",
+            "helper": 'clone',
+            "start":  function(event, ui) {
+                var $originalRow = $(this),
+                    $clonedRow = ui.helper;
+                var $originalRowCells = $originalRow.children(),
+                    $clonedRowCells = $clonedRow.children();
+                for (var i = 0; i < $originalRowCells.length; i++)
+                    $($clonedRowCells.get(i)).width($($originalRowCells.get(i)).width());
+                $clonedRow
+                    .width($originalRow.width())
+                    .addClass('drag-helper');
             }
         });
         $gridElement.find('.myRow').droppable({
-            drop: function(event, ui) {
+            "drop": function(event, ui) {
                 let draggingRowKey = ui.draggable.data("keyValue");
                 let targetRowKey = $(event.target).data("keyValue");
                 let draggingIndex = null;
@@ -249,7 +282,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 changedCriterias.push(self.amCommodityToCommonCritListGridData[draggingIndex]);
                 $gridElement.dxDataGrid("instance").refresh();
                 $gridElement.dxDataGrid("instance").repaint();
-                self.saveCommodityToCommonCritList(changedCriterias)
+                self.saveCommodityToCommonCritList(changedCriterias);
             }
         });
     }
@@ -257,7 +290,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
     openCommonCritGridFindForm(index) {
         let dataGrid = getGridInstance(this.amCommodityToCommonCritListGridContainer);
         this.locationGridKey = dataGrid.getKeyByRowIndex(index);
-        if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey){
+        if ((this.relationDataEdited || this.relationNewRecord) && this.currentSelectedRecord != this.locationGridKey) {
             return;
         }
         this.gridDataCopyBeforeInserting = angular.copy(this.amCommodityToCommonCritListGridData);
@@ -277,7 +310,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
             if (hasDuplicate) {
                 this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
                 angular.element('#commodityCritWarningModal').modal('show');
-            } else if(!this.multiSelectCommonCritFindForm) {
+            } else if (!this.multiSelectCommonCritFindForm) {
                 this.locationGridKey.critCode = selectedCriterias[0].critCode;
                 this.locationGridKey.critDesc = selectedCriterias[0].critDesc;
                 this.locationGridKey.critCodeOrder = selectedCriterias[0].critCodeOrder;
@@ -289,17 +322,17 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
                 this.relationDataEdited = true;
             } else {
                 const newCriterias = [];
-                for(let i=0;i<selectedCriterias.length ; i++){
-                    let criteriaObj ={
-                        critCode: selectedCriterias[i].critCode,
-                        critDesc: selectedCriterias[i].critDesc,
-                        critCodeOrder: selectedCriterias[i].critCodeOrder,
-                        origBusinessUnit: selectedCriterias[i].businessUnit,
-                        businessUnit: this.userData.businessUnit,
-                        commRefNum: this.domain.getCurrentCommodityCodeData().commRefNum,
-                        rStatus: "A"
-                    }
-                    newCriterias.push(criteriaObj)
+                for (let i = 0;i < selectedCriterias.length ; i++) {
+                    let criteriaObj = {
+                        "critCode":         selectedCriterias[i].critCode,
+                        "critDesc":         selectedCriterias[i].critDesc,
+                        "critCodeOrder":    selectedCriterias[i].critCodeOrder,
+                        "origBusinessUnit": selectedCriterias[i].businessUnit,
+                        "businessUnit":     this.userData.businessUnit,
+                        "commRefNum":       this.domain.getCurrentCommodityCodeData().commRefNum,
+                        "rStatus":          "A"
+                    };
+                    newCriterias.push(criteriaObj);
                 }
 
                 this.saveCommodityToCommonCritList(newCriterias);
@@ -307,7 +340,7 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         }
     }
 
-    openCommonCritQueryModal(){
+    openCommonCritQueryModal() {
         this.gridDataCopyBeforeInserting = angular.copy(this.amCommodityToCommonCritListGridData);
 
         this.multiSelectCommonCritFindForm = true;
@@ -315,135 +348,129 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
         openCommonCriteriaFindForm(this, 'AM', true);
     }
 
-    clearFields(){
+    clearFields() {
         this.commonCritDescription = "";
         this.commonCritCode = "";
     }
 
-    closeCommonCritQueryModal(){
+    closeCommonCritQueryModal() {
         this.clearFields();
     }
 
-    commonCritGridClickCancel(){
+    commonCritGridClickCancel() {
         angular.element('#commonCriteriaQueryModal1').modal('hide');
     }
 
-    saveCommodityToCommonCritData(){
-        this.saveCommodityToCommonCritList([this.currentSelectedRecord]);
+    saveCommodityToCommonCritData() {
+        this.saveCommodityToCommonCritList([ this.currentSelectedRecord ]);
     }
 
-    saveCommodityToCommonCritList(criteriaList){
+    saveCommodityToCommonCritList(criteriaList) {
         let params = {
-            auditCommodityCodeToCommonCritList: criteriaList,
-            commRefNum: this.domain.getCurrentCommodityCodeData().commRefNum,
-            businessUnit: this.userData.businessUnit,
-            parentBusinessUnit: this.userData.masterBusinessUnit,
-            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            loginId: this.userData.loginId,
-            activateCriterias: true
-        }
+            "auditCommodityCodeToCommonCritList": criteriaList,
+            "commRefNum":                         this.domain.getCurrentCommodityCodeData().commRefNum,
+            "businessUnit":                       this.userData.businessUnit,
+            "parentBusinessUnit":                 this.userData.masterBusinessUnit,
+            "allowQueryLbuCodeMaint":             this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "loginId":                            this.userData.loginId,
+            "activateCriterias":                  true
+        };
         this.amCommodityToCommonCritService.saveCommodityToCommonCritData(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#commodityCritWarningModal').modal('show');
                 if (this.multiSelectCommonCritFindForm) {
-                    this.loadCommonCritList()
+                    this.loadCommonCritList();
                 }
-            }
-            else{
+            } else {
                 this.relationDataEdited = false;
-                this.loadCommonCritList()
+                this.loadCommonCritList();
             }
-        })
+        });
     }
 
-    activateCommodityToCommonCritData(){
+    activateCommodityToCommonCritData() {
         let dataGrid = getGridInstance(this.amCommodityToCommonCritListGridContainer);
         let selectedCriterias = dataGrid.getSelectedRowsData();
-        let criteriasToBeActivated = []
-        for(let i=0;i<selectedCriterias.length ; i++){
-            let criteriaObj ={
-                amCommToCritPk: selectedCriterias[i].amCommToCritPk,
-                critCode: selectedCriterias[i].critCode,
-                critDesc: selectedCriterias[i].critDesc,
-                critCodeOrder: selectedCriterias[i].critCodeOrder,
-                origBusinessUnit: selectedCriterias[i].origBusinessUnit,
-                businessUnit: selectedCriterias[i].businessUnit,
-                commRefNum: this.domain.getCurrentCommodityCodeData().commRefNum,
-                rStatus: "A"
-            }
-            criteriasToBeActivated.push(criteriaObj)
+        let criteriasToBeActivated = [];
+        for (let i = 0;i < selectedCriterias.length ; i++) {
+            let criteriaObj = {
+                "amCommToCritPk":   selectedCriterias[i].amCommToCritPk,
+                "critCode":         selectedCriterias[i].critCode,
+                "critDesc":         selectedCriterias[i].critDesc,
+                "critCodeOrder":    selectedCriterias[i].critCodeOrder,
+                "origBusinessUnit": selectedCriterias[i].origBusinessUnit,
+                "businessUnit":     selectedCriterias[i].businessUnit,
+                "commRefNum":       this.domain.getCurrentCommodityCodeData().commRefNum,
+                "rStatus":          "A"
+            };
+            criteriasToBeActivated.push(criteriaObj);
         }
         let params = {
-            auditCommodityCodeToCommonCritList:criteriasToBeActivated ,
-            commRefNum: this.domain.getCurrentCommodityCodeData().commRefNum,
-            businessUnit: this.userData.businessUnit,
-            parentBusinessUnit: this.userData.masterBusinessUnit,
-            allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-            loginId: this.userData.loginId,
-            activateCriterias: true
-        }
+            "auditCommodityCodeToCommonCritList": criteriasToBeActivated,
+            "commRefNum":                         this.domain.getCurrentCommodityCodeData().commRefNum,
+            "businessUnit":                       this.userData.businessUnit,
+            "parentBusinessUnit":                 this.userData.masterBusinessUnit,
+            "allowQueryLbuCodeMaint":             this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+            "loginId":                            this.userData.loginId,
+            "activateCriterias":                  true
+        };
         this.amCommodityToCommonCritService.saveCommodityToCommonCritData(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element('#commodityCritWarningModal').modal('show');
-            }
-            else{
+            } else {
                 this.relationDataEdited = false;
-                this.loadCommonCritList()
+                this.loadCommonCritList();
             }
-        })
+        });
     }
 
     openDeleteConfirmationModal() {
         let warningMessage = this.vari[0].DELETE_REC_YES_NO;
         this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
             .then(response => {
-                if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     this.deactivateCommodityToCommonCritData();
                 }
             });
     }
 
-    deactivateCommodityToCommonCritData(){
+    deactivateCommodityToCommonCritData() {
         let dataGrid = getGridInstance(this.amCommodityToCommonCritListGridContainer);
         let selectedCriteriaRelationToBeDeactivated = dataGrid.getSelectedRowsData();
-        if(selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit){
+        if (selectedCriteriaRelationToBeDeactivated[0].businessUnit == this.userData.businessUnit) {
             let params = {
-                auditCommodityCodeToCommonCritList: selectedCriteriaRelationToBeDeactivated,
-                commRefNum: this.domain.getCurrentCommodityCodeData().commRefNum,
-                businessUnit: this.userData.businessUnit,
-                parentBusinessUnit: this.userData.masterBusinessUnit,
-                allowQueryLbuCodeMaint: this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
-                loginId: this.userData.loginId,
-                activateCriterias: false
-            }
+                "auditCommodityCodeToCommonCritList": selectedCriteriaRelationToBeDeactivated,
+                "commRefNum":                         this.domain.getCurrentCommodityCodeData().commRefNum,
+                "businessUnit":                       this.userData.businessUnit,
+                "parentBusinessUnit":                 this.userData.masterBusinessUnit,
+                "allowQueryLbuCodeMaint":             this.userData.consolidatedSecurityGroup.allowQueryLbuCodeMaint,
+                "loginId":                            this.userData.loginId,
+                "activateCriterias":                  false
+            };
             this.amCommodityToCommonCritService.saveCommodityToCommonCritData(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element('#commodityCritWarningModal').modal('show');
-                }
-                else{
+                } else {
                     this.relationDataEdited = false;
-                    this.loadCommonCritList()
+                    this.loadCommonCritList();
                 }
-            })
-        }
-        else{
-            
+            });
         }
     }
 
     addCommodityCommonCrit() {
         const newCommodityToCommonCrit = {
-            critCode: '',
-            critDesc: '',
-            critCodeOrder: '',
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
-            commRefNum: this.domain.getCurrentCommodityCodeData().commRefNum,
-            rStatus: "A"
-        }
+            "critCode":         '',
+            "critDesc":         '',
+            "critCodeOrder":    '',
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit,
+            "commRefNum":       this.domain.getCurrentCommodityCodeData().commRefNum,
+            "rStatus":          "A"
+        };
 
         this.amCommodityToCommonCritListGridData.push(newCommodityToCommonCrit);
         this.refreshMapSource();
@@ -464,9 +491,6 @@ class AmCommodityToCommonCritController extends CommodityToCommonRelation {
             this.changeSelectedRow();
         }
     }
-
-
 }
-
 
 export default AmCommodityToCommonCritController;

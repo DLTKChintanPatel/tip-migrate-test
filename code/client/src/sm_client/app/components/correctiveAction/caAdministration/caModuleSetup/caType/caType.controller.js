@@ -67,6 +67,7 @@ class CaTypeController extends ComponentController {
         }
         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED');
+        this.Scope.$broadcast('CA_TYPE_RECORD_CHANGED_CHILD');
     }
 
     dataModified() {
@@ -177,7 +178,8 @@ class CaTypeController extends ComponentController {
                     this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
                     this.domain.updateCaTypeGridData();
                     this.domain.clearFlags();
-                    this.scope.$broadcast("CA_TYPE_RECORD_CHANGED");
+                    this.Scope.$broadcast("CA_TYPE_RECORD_CHANGED");
+                    this.Scope.$broadcast("SAVE_CONFIGURATION");
                 }
             });
         } else {
@@ -188,7 +190,7 @@ class CaTypeController extends ComponentController {
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
-        this.scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
+        this.Scope.$broadcast('CANCEL_CA_TYPE_CHANGES');
     }
 
     getNewCAType() {
@@ -274,7 +276,7 @@ class CaTypeController extends ComponentController {
             "editFactoryWoReverseValue":       false,
             "editFlwCommOnFlwTabValue":        false,
             "editFracasWoReverseValue":        false,
-            "editLocationCodeWoReverseValue":  true,
+            "editLocationCodeWoReverseValue":  false, // DDD: Changed to false for 37679
             "editPartWoReverseValue":          false,
             "editPopupWoReverseDiscValue":     false,
             "editPopupWoReverseFlwValue":      false,

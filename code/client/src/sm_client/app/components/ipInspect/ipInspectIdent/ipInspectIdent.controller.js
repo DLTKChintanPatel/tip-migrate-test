@@ -58,6 +58,10 @@ class IpInspectIdentController extends IpInspectController {
             }
         } );
 
+        $scope.$on( 'RECORD_CHANGED_CHILD', function () {
+            self.getData();
+        } );
+
         $scope.$on( 'RECORD_CHANGED', function () {
             self.getData();
         } );
@@ -78,6 +82,10 @@ class IpInspectIdentController extends IpInspectController {
         $scope.$on( 'IP_FOCUS', function ( arg ) {
             $log.info( "IP_FOCUS", arg );
         } );
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("ipInspectIdentParentId", displayAdminPane);
@@ -201,6 +209,8 @@ class IpInspectIdentController extends IpInspectController {
         self.iptypeparamsdomain.selectedListRow.requireStepOrderSub = self.lookUpUIElementById.stepOrderSub.forceRequired ? "T" : "F";
 
         self.iptypeparamsdomain.saveDataDisable = false;
+        self.iptypeparamsdomain.dataChanged = true;
+        self.iptypeparamsdomain.deleteDisable = true;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1176,6 +1186,9 @@ class IpInspectIdentController extends IpInspectController {
             "connectWith": '#ipInspectIdentParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
+            "stop":        () => {
+                self.updateIpType(self);
+            }
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#ipInspectIdentParentId .tipitem',
@@ -1183,6 +1196,9 @@ class IpInspectIdentController extends IpInspectController {
             "helper":      'clone',
             "receive":     () => {
                 this.receiving = true;
+            },
+            "stop": () => {
+                self.updateIpType(self);
             },
             "update": function ( e, ui ) {
                 if ( !ui.item.sortable.received &&
@@ -1244,34 +1260,34 @@ class IpInspectIdentController extends IpInspectController {
     saveConfiguration() {
         //First save IP Type then use new revision of IP type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveIpType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
-                let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
-                let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
+        // this.saveIpType().then(success => {
+        //     if (success) {
+        this.updateRecordsToElementsRelation();
+        let ipType = this.iptypeparamsdomain.selectedListRow.typeCode;
+        let typeRev = this.iptypeparamsdomain.selectedListRow.typeRev;
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let adminDrawerView = this.getViewWithoutDataSources(this.adminDrawerView);
 
-                let uiLayout = { "criticalView": criticalView,  "adminDrawerView": adminDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "criticalView": criticalView,  "adminDrawerView": adminDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     ipType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMess').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     ipType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMess').modal('show');
             }
         });
+        //     }
+        // });
     }
 
     setScreenViewOnly () {
@@ -1470,8 +1486,8 @@ class IpInspectIdentController extends IpInspectController {
 
     workCenterFindFormGridClickOK ( rowData ) {
         angular.element( '#workCenterQuery' ).modal( 'hide' );
-        if (rowData && rowData.length > 0) {
-            this.domain.inspectDetails.ipRec.workCenter = rowData[0].workCenter;
+        if (rowData) {
+            this.domain.inspectDetails.ipRec.workCenter = rowData.workCenter;
             this.valChanged();
         }
     }
@@ -1482,7 +1498,7 @@ class IpInspectIdentController extends IpInspectController {
     }
 
     customerFindFormGridClickOK ( rowData ) {
-        angular.element( '#customerQuery' ).modal( 'show' );
+        angular.element( '#customerQuery' ).modal( 'hide' );
         if (rowData && rowData.length > 0) {
             this.domain.inspectDetails.ipRec.customerNumber = rowData[0].customer;
             this.valChanged();

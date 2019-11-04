@@ -5,7 +5,6 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
-import sun.security.krb5.internal.crypto.Nonce;
 
 public class SM_REQ_979 extends ApplicationKeywords {
 	BaseClass obj;
@@ -38,7 +37,7 @@ public class SM_REQ_979 extends ApplicationKeywords {
 		clickOnTab("Code Usage");
 		nonconformance.clickOnSubTab("codeUsageGeneral");
 		nonconformance.clickOnCheckBoxCodeUsage("Auto Fill Nonconformance Description for Line A with NC Summary");
-		nonconformance.clickOnSpecialButton("Save");
+		clickOnConfigurationButton("Save","pageContent");
 		logout();
 		login("presup1", "presup1");
 		clickOnSideTab("Nonconformance");

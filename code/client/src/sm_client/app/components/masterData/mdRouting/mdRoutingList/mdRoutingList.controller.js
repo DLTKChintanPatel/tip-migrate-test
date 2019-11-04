@@ -1,4 +1,4 @@
-// LINT_TAG BEF8595CB1111ACE0523DEDD16B07A8062160251D9A2A3A688552C24B1B720B5
+// LINT_TAG B9E5F2C243DF61EFAAE19946126170D5EFEBE9BF81C6BDFD4DA2A959EAD58BC3
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -6,8 +6,8 @@ import { getGridInstance, gridDoubleClick } from '../../../grid/grid.controller'
 import $log from 'hlog';
 
 class mdRoutingListController extends mdRoutingController {
-    constructor ( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout ) {
-        super( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
+        super( dataService, mdroutingdomain, mdroutingListservice, $state, $stateParams, $q, $scope, $timeout, $compile );
         this.domain = mdroutingdomain;
         this.Scope = $scope;
         $scope.name = "mdRoutingList";
@@ -72,6 +72,7 @@ class mdRoutingListController extends mdRoutingController {
             $log.info( 'onSelectionChanged', e );
             self.domain.selectedRoutingIndex = self.domain.routingList.indexOf(e.selectedRowsData[0]);
             self.domain.selectedRouting = self.domain.routingList[self.domain.routingList.indexOf(e.selectedRowsData[0])];
+            self.domain.isRouteReadOnly = self.domain.selectedRouting.planNumber > 0;
             self.getRouteCodeData(self.domain.selectedRouting, false);
         };
         gridConfig.onRowClick = ( e ) => {

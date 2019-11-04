@@ -34,13 +34,13 @@
     <div class="row">
         <div class="col-sm-12">
             <label>{{ vm.vari[0].REVIEW_APPROVAL_COMMENTS }}</label>
-            <div id="reviewApprovalComments" ng-model="vm.critRecord.reviewText" ng-change="vm.reviewTextEdited()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:500px"></div>
+            <div id="reviewApprovalComments" dx-html-editor="vm.getEditorConfig()"></div>
         </div>
     </div>
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="ipCommonCriteriaReviewWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipCommonCriteriaReviewWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
         <div class="modal-dialog" role="document" style="margin-top: 160px;">
             <div class="modal-content">
                 <div class="modal-body" style="white-space:pre-line;">

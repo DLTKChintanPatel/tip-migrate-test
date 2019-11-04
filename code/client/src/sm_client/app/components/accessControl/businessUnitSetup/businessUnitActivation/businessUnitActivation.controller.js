@@ -1,4 +1,4 @@
-// LINT_TAG 5655DDA01377BB1F02E7EE4D30A9ED2735E9B1F2E14BA089EAD4A68C5B2212C1
+// LINT_TAG 24CB0A69E6C39E1EF02BB8B3CBA8FA30CFFB4D9B6A36FA69DEF09CDD3B05718B
 'use strict';
 import $log from 'hlog';
 import BusinessUnitSetupController from '../businessUnitSetup.controller';
@@ -84,6 +84,13 @@ class BusinessUnitActivationController extends BusinessUnitSetupController {
                 this.currentBuType = "STANDALONE";
             }
         }
+    }
+
+    timeChargingModified() {
+        if (this.domain.currentBuRecord.activateTimeCharging != 'T') {
+            this.domain.currentBuRecord.allowMultiTime = 'F';
+        }
+        this.dataModified();
     }
 
     //Find Form Start

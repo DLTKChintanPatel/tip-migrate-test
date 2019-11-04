@@ -35,10 +35,12 @@ public class TC008_04_CA extends ApplicationKeywords{
 		String pageTitle= retrieve("pageTitle");
 		String action1= retrieve("action1");
 		String id = retrieve("id");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, logInId);
-		clickOnButton("Ok");
+
+
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login ID");
+//		accessControl.enterQueryDetails(loginIdFieldName, logInId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");	
 				
@@ -54,6 +56,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		accessControl.verifyDefaultDropdownOption("N");
 		accessControl.validateColumnDetailsMenuItemAccess();
 
+		clickOnButton("Module Setup");
 		//WR-V-35484-0013.05 Base Script Developed We want to insert Model Name not yet Tested. Developed on 9/1/2019
 		testStepInfo("WR-V-35484-0013.05");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Maintain Module Specific Message of the Day");
@@ -148,7 +151,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		
 		//WR-V-35484-0013.28 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.28");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Selection of Cc... Email Login ID When Reassigning a Document");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Corrective Action Setup","Allow Selection of CC... Email Login ID When Reassigning a Document");
 		
 		//WR-V-35484-0013.29 Base Script Developed We want to insert Model Name not yet Tested. Developed on 10/1/2019
 		testStepInfo("WR-V-35484-0013.29");
@@ -222,7 +225,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0013.03");
 		//clickOnButton("Module Setup");
 		accessControl.verifyPage("Corrective Action Setup");
-		accessControl.okAndCancelButton(id, action);
+		accessControl.clickOnButton1("Ok","correctiveActionModule");
 		
 
 		// access control WR-V-35484-0013.04 12/03/2019
@@ -230,7 +233,7 @@ public class TC008_04_CA extends ApplicationKeywords{
 		clickOnButton("Module Setup");
 		accessControl.verifyPage("Corrective Action Setup");
 		accessControl.innerText(titilevalues);
-		accessControl.okAndCancelButton(id, action);
+		accessControl.clickOnButton1("Ok","correctiveActionModule");
 		
 		// access control WR-V-35484-0013.46 12/03/2019
 
@@ -261,45 +264,8 @@ public class TC008_04_CA extends ApplicationKeywords{
 		accessControl.verifyCheckboxDefaultValueisTrue("Corrective Action Setup","Maintain Module Specific Message of the Day");
 		accessControl.clickOnButton1("Ok","correctiveActionModule");
 
-		if(accessControl.testFailure || login_logout.testFailure || accessControl_MenuItemAccess.testFailure) {
+		if(accessControl.testFailure || accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
-		
-		
-	
 	}
-	
-	
-	
-
-	public void login() {
-		
-		
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

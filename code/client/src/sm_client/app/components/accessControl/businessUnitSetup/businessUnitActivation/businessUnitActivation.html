@@ -378,17 +378,32 @@
         <div class="col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].SFE_SHOP_FLOOR_CONTROL}}">{{vm.vari[0].SFE_SHOP_FLOOR_CONTROL}}</legend>
-                <div class="col-md-8 col-sm-12"></div>
+                <div class="col-md-4 col-sm-12"></div>
                 <div class="col-md-4 col-sm-12">
                     <div class="row">
                         <div class="col-sm-12">
                             <div class="row">
                                 <div class="col-md-6 col-sm-10">
-                                    <label style="float:right">{{vm.vari[0].ACTION_TIME_CHARGING_DATA_COLLECTION}}</label>
+                                    <label style="float:right">{{vm.vari[0].ACTIVATE_TIME_CHARGING_DATA_COLLECTION}}</label>
                                 </div>
                                 <div class="col-md-1 col-sm-2">
                                     <input type="checkbox" ng-model="vm.domain.currentBuRecord.activateTimeCharging" ng-true-value="'T'" ng-false-value="'F'"
-                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.dataModified()">
+                                        ng-disabled="vm.screenIsViewOnly" ng-change="vm.timeChargingModified()">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4 col-sm-12">
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="row">
+                                <div class="col-md-6 col-sm-10">
+                                    <label style="float:right">{{vm.vari[0].ALLOW_MULTI_TIME}}</label>
+                                </div>
+                                <div class="col-md-1 col-sm-2">
+                                    <input type="checkbox" ng-model="vm.domain.currentBuRecord.allowMultiTime" ng-true-value="'T'" ng-false-value="'F'"
+                                        ng-disabled="vm.screenIsViewOnly || vm.domain.currentBuRecord.activateTimeCharging != 'T'" ng-change="vm.dataModified()">
                                 </div>
                             </div>
                         </div>
@@ -402,7 +417,7 @@
 <tipreassigneefindform lang="vm.vari[0]" pagescope="vm"></tipreassigneefindform>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="businessSetupWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" id="businessSetupWarningModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">

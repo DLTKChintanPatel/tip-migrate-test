@@ -26,7 +26,7 @@
                             <tipgrid gridcontainer="vm.caStdTextsListGridContainer" gridconfig="vm.caStdTextsListGridConfig" results="vm.caStdTextsListGridData"></tipgrid>
                         </div>
                         <div class="col-sm-6">
-                            <div id="caStdText" contenteditable="false" class="form-control input-md" style="overflow:auto;height:400px" ng-model="vm.caStdTextCommentsModel"></div>
+                            <div id="caStdTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
                             <attachmentbar id="caStdTextToolbar" class="dropdown" settings="vm.caStdTextAttachmentSettings" save-parent="vm.dmTemplateAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
                         </div>
                     </div>
@@ -37,7 +37,7 @@
 </div>
     
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessCaFindForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
+<div class="modal2" id="warningMessCaFindForm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-text;">

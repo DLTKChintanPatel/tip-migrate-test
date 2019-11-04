@@ -1,4 +1,4 @@
-// LINT_TAG 539353BAA5A45893A1E3907E5CEBBDF8C33770724836B8E85ADA07DE35707237
+// LINT_TAG 171D739CB381FE571C636287DA06F9D9882841B8624B0CB65D165B39300DF00F
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -82,10 +82,14 @@ class configurationInterfaceController extends ComponentController {
         this.domain.recordEdited = true;
     }
 
-    saveChanges() {
-        this.showWarningMessage('CHANGES_APPLIED_ON_NEXT_CYCLE').then(res => {
+    saveChanges(agentStatus) {
+        if (agentStatus == 'Active' || agentStatus == 'Running') {
+            this.showWarningMessage('CHANGES_APPLIED_ON_NEXT_CYCLE').then(res => {
+                this.Scope.$broadcast('SAVE_CONFIGURATION_INTERFACE_CHANGES');
+            });
+        } else {
             this.Scope.$broadcast('SAVE_CONFIGURATION_INTERFACE_CHANGES');
-        });
+        }
     }
 
     runOnce() {

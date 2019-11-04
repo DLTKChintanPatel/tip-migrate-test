@@ -1,4 +1,4 @@
-// LINT_TAG 1D8CBFACCE9566D02FBF1A6CF688156727922EA464E84DB5B356D11C91528209
+// LINT_TAG 9E3FC947050C81EA62BA43026FAD0558C63D304A4B4D6E853DCCF2A79F5C3135
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -9,23 +9,25 @@ import * as dx from 'DevExpress';
 import Grid from '../../grid/grid';
 import chListService from './chList.svc';
 import chListComponent from './chList.component';
-import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
+// import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import copyMultiNcForm from '../../common/copyMultiNcForm/copyMultiNcForm';
 
 let chList = angular.module('chList', [
-	'ui.router','dx','ngSanitize','app.common', 'grid', 'infodrilldownform', 'copymultincform'
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
+    // 'infodrilldownform',
+    // 'copymultincform'
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.complainthandling.chlist', {
-                url: '/chlist',
-                template: '<chlist></chlist>',
-                params: {data: null}
+                "url":      '/chlist',
+                "template": '<chlist></chlist>',
+                "params":   { "data": null }
             });
     })
-.directive('chlist', chListComponent)
-.factory('chListService', ['$compile', chListService.factory]);
+    .directive('chlist', chListComponent)
+    .factory('chListService', [ '$compile', chListService.factory ]);
 
 export default chList;

@@ -1,4 +1,4 @@
-// LINT_TAG B06CD82BCAB176F8B3F84B2CE292E1D9B8CB0DFFEC86C389E279AB19E072C39A
+// LINT_TAG E66DA3EA2D523A3544E9E866D3DCE4BAB69E09203B752EB95D77C888011C824D
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -33,7 +33,11 @@ class chClosureController extends ComplaintHandlingController {
             this.domain.clear();
             this.chTypeDomain = chTypeDomain;
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
-            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CH_TYPE_CHANGES', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+
+            $scope.$on('CH_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
@@ -71,6 +75,10 @@ class chClosureController extends ComplaintHandlingController {
             //Called from UI config tab of CH Type Setup
             self.$state.go( self.stateName, {}, { "reload": self.stateName } );
         } );
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
+        });
 
         $scope.$on( 'CH_RECORD_SAVE', function () {
             self.saveData();
@@ -142,20 +150,30 @@ class chClosureController extends ComplaintHandlingController {
 
     /** initUISortingOptions sets the bootstrap ui-sortable options. these allow ui fields to be dragged and dropped. */
     initUISortingOptions () {
+        let self = this;
         this.sortableOptionsCHDrawer = {
             "connectWith": '#CHClosureId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
+            "stop":        () => {
+                self.chTypeDomain.recordEdited = true;
+            },
         };
         this.sortableOptionsGeneralView = {
             "connectWith": '#CHClosureId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.chTypeDomain.recordEdited = true;
+            },
         };
         this.sortableOptionsStandardView = {
             "connectWith": '#CHClosureId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.chTypeDomain.recordEdited = true;
+            },
         };
 
         if ( !this.userData.isWebAdmin || !this.isFromChUIConfig || this.userData.menuAccessMap.CHfrmChType506.accessType != 'E') {
@@ -213,7 +231,10 @@ class chClosureController extends ComplaintHandlingController {
     }
 
     drilldownRevisedBy() {
-        this.viewInfoDrilldown(this.chLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chLineItem.loginid, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
 
     defaultUiFields () {
@@ -872,7 +893,7 @@ class chClosureController extends ComplaintHandlingController {
                 } else {
                     this.setScreenViewOnly();
                 }
-
+                $('#clsCommentsText').attr('contenteditable', !this.lookUpUIElementById["clsCommentsText"].isReadOnly);
                 // this.updateViews();
                 this.drawAsterisks();
             } );
@@ -904,35 +925,37 @@ class chClosureController extends ComplaintHandlingController {
 
     /** Save UI layout configuration into the database */
     saveConfiguration () {
-        this.saveChType().then( success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let chType = this.chType.chType;
-                let typeRev = this.chType.typeRev;
-                let generalView = this.getViewWithoutDataSources( this.generalView );
-                let standardView = this.getViewWithoutDataSources( this.standardView );
-                let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
+        // this.saveChType().then( success => {
+        //     if (success) {
+        this.domain.setChType( this.chTypeDomain.currentSelectedRecord );
+        this.chType = this.domain.getChType();
+        this.updateRecordsToElementsRelation();
+        let chType = this.chType.chType;
+        let typeRev = this.chType.typeRev;
+        let generalView = this.getViewWithoutDataSources( this.generalView );
+        let standardView = this.getViewWithoutDataSources( this.standardView );
+        let CHDrawerView = this.getViewWithoutDataSources( this.CHDrawerView );
 
-                let uiLayout = { "generalView": generalView, "standardView": standardView, "CHDrawerView": CHDrawerView };
-                let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "generalView": generalView, "standardView": standardView, "CHDrawerView": CHDrawerView };
+        let uiLayoutString = angular.toJson( uiLayout ); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     chType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info( "UI Layout save obj:", params );
-                super.saveUILayout( params ).then( result => {
-                    if ( result.message ) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element( '#warningMessChClose' ).modal( 'show' );
-                    }
-                } );
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     chType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info( "UI Layout save obj:", params );
+        super.saveUILayout( params ).then( result => {
+            if ( result.message ) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element( '#warningMessChClose' ).modal( 'show' );
             }
-        });
+        } );
+        //     }
+        // });
     }
 
     openStandardTextFind() {
@@ -942,8 +965,11 @@ class chClosureController extends ComplaintHandlingController {
             "businessUnit":  this.clsAttachSettings.businessUnit,
             "attachmentGrp": this.clsAttachSettings.attachmentGrp
         };
-        angular.element( '#standardTextQuery' ).modal( 'show' );
-        openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChClose", copyToAttachmentDTO );
+        this.domain.findFormLoaded.tipstandardtextfindform = true;
+        this.timeout(() => {
+            angular.element( '#standardTextQuery' ).modal( 'show' );
+            openStandardTextFindForm( this, this.userData.businessUnit, "appliesToChClose", copyToAttachmentDTO );
+        }, 0);
     }
 
     standardTextFindFormGridClickOK ( memo, attachmentGrp, attachmentGrpUpdated ) {

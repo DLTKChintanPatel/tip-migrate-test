@@ -53,7 +53,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="serialNumAssignmentsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="serialNumAssignmentsParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -67,7 +67,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="serialNumAssignmentsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="serialNumAssignmentsYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -82,7 +82,7 @@
 </div>
 
 <!-- Audit Modal -->
-<div class="modal fade" id="modifyKeyData" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="modifyKeyData" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -117,7 +117,7 @@
                     <div class="col-md-12"> 
                         <fieldset class="scheduler-border">
                             <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}">{{vm.vari[0].OPTIONAL_COMMENTS_REASON_FOR_CHANGE}}</legend>
-                            <div id="modifyComment" contenteditable="true" ng-model="vm.modifyComment" class="form-control input-md" style="overflow:auto;height:250px"></div>
+                            <div id="modifyCommentContainer" dx-html-editor="vm.getEditorConfig()"></div>
                         </fieldset>
                     </div>
                 </div>

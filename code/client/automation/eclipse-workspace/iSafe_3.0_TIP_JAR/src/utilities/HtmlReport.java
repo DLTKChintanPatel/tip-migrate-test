@@ -36,14 +36,14 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 
 	public static int couchDBDocRows=1;
 	public static String backgroudColour="";
-	public int totalTCSuccess=0;
-	public int totalTCFail=0;
-	public int totalTCSkip=0;
+	public static int totalTCSuccess=0;
+	public static int totalTCFail=0;
+	public static int totalTCSkip=0;
 	String projectName="";
 	String clientLogoPath="/Logos/client_logo.jpg";
 	String indiumSoftwareLogo="./Logos/Indium-Software-Logo.jpg";
 	long totalDurationInMillis=0;
-	String totalDuration="";
+	static String totalDuration="";
 	String buildNo="";
 	String machine="";
 	String os="";
@@ -51,7 +51,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 	String browser="";
 	String browserVersion="";
 	int totalTC=PropertiesFile.tcNames.size();
-	int totalPassPercentage=0;
+	static int totalPassPercentage=0;
 	int totalFailPercentage=0;
 	int totalSkipPercentage=0;
 	static long totalGridDuration=0;

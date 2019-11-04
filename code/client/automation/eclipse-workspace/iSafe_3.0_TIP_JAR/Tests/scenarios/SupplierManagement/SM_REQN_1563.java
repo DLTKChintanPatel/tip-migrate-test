@@ -2,67 +2,64 @@ package scenarios.SupplierManagement;
 
 import iSAFE.ApplicationKeywords;
 import baseClass.BaseClass;
-import iSAFE.ApplicationKeywords;
-import pages.AccessControl;
-import pages.AccessControl_BusinessUnit;
 import pages.Administration;
-import pages.Login_Logout;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.SupplierManagementModule.*;
-import pages.SupplierManagementModule.QueryPage;
 import pages.SupplierManagementModule.GeneralTabPage;
 
 public class SM_REQN_1563 extends ApplicationKeywords{
-	
+
 	BaseClass obj;
-	AccessControl accessControl;
-	Login_Logout login_logout;
+	SupplierMaster supplierMaster;
+	SupplierManagement supplierManagement;
+	Nonconformance nonconformance;
 	Administration administration;
-	QueryPage queryPage;
 	GeneralTabPage generalTab;
-	PartStatus partStatus;
-	
+
 	public SM_REQN_1563(BaseClass obj) {
 		// TODO Auto-generated constructor stub
 		super(obj);
 		this.obj=obj;
 	}
-	
+
 	public void sM_REQN_1563()
 	{
-		
-		obj.driver = driver;
 
-		accessControl = new AccessControl(obj);
-		queryPage = new QueryPage(obj);
+		obj.driver = driver;
+		supplierMaster = new SupplierMaster(obj);
+		nonconformance = new Nonconformance(obj);
+		supplierManagement = new SupplierManagement(obj);
 		administration=new Administration(obj);
 		generalTab=new GeneralTabPage(obj);
-		partStatus=new PartStatus(obj);
-		
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		
-		clickOnSideTab("Access Control");
-		clickOnModalTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+
+
 		clickOnSideTab("Supplier Management");
-		clickOnModalTab("Supplier Master");
-		
-		queryPage.clickOnDropdownBox("-3");
-		queryPage.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		waitLoadingSpinExist();
-		queryPage.clickOnDropdownBox("-2");
-		queryPage.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
-		
-		clickOnButton("Find");
-		waitLoadingSpinExist();
-		queryPage.verifyValuesInTableExist();
-		queryPage.clickFirstDataInGridTable();
-		clickOnTab("Part Status");
-		navigatedTabCheck("Part Status");
-		
-		partStatus.clickFirstDataInGridTable();
-		
+		clickOnAccessControlTab("Supplier Master");
+		clickOnConfigurationButton("Create", "pageContent");
+		String supplierNameValue = getConfigProperty("TestDataPrefix")+getRandomString(4).toUpperCase();
+		nonconformance.setValueInSpecificField("Supplier", supplierNameValue);
+		selectDropDownValue("SR Category", "", true, false);
+		clickOnConfigurationButton("Save", "pageContent");
+		clickOnTab("Query", false);
+		supplierManagement.selectSupplierFindType("Supplier Number", false);
+		supplierManagement.selectSupplierFilterType("Equals", false);
+		supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", supplierNameValue);
+		clickOnButton("Find", false);
+		clickOnGridRow(supplierMaster.divIDsmListGridContainer, supplierNameValue, false);
+		clickOnTab("Address", false);
+		clickOnButton("New", false);
+		nonconformance.setValueInSpecificField("Site Code", "100");
+		clickOnConfigurationButton("Save", "pageContent");
+		clickOnTab("Part Certification");
+		supplierManagement.insertOrDeleteButton("plus", "SMListParentId");
+		clickOnButton("Query");
+		String txt_Value = supplierMaster.getValueFromQueryList();
+		clickOnGridRow(supplierMaster.divIDpartListGridContainer, txt_Value, false);
+		clickOnConfigurationButton("Ok", "partNumberFindForm");
+		selectDropDownValue("Host Organization", "", true, true);
+		clickOnFindFormOK();
+
+		clickOnGridRow(supplierMaster.divIDsmPartCertificationGridContainer, txt_Value, false);
 		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
 		administration.verifyFileMayInsert("Automation Test.txt");	
 		administration.clickOnFileInsertToDownload("Automation Test.txt");
@@ -73,39 +70,9 @@ public class SM_REQN_1563 extends ApplicationKeywords{
 		generalTab.deleteAttachedFile("Remove Attachment", "Ok");
 		administration.verifyFileInsertIsDelete("Automation Test.txt");
 		
-		if(accessControl.testFailure || queryPage.testFailure || administration.testFailure || partStatus.testFailure || generalTab.testFailure) {
+		if(administration.testFailure || supplierManagement.testFailure || generalTab.testFailure || nonconformance.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
 		}
 	}
-	
-	public void login() {
 
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-	
 }

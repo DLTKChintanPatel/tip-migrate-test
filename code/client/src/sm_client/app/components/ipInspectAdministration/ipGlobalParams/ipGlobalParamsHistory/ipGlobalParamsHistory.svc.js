@@ -1,4 +1,4 @@
-// LINT_TAG FB05C413AFE8104049549F68EAAA3BF90F7150DBA91142DB96DED586C5F445FB
+// LINT_TAG FB2A571C8D2C520B201600817D8A01557F3242A8D6DF80199B028B4DBB48A3A4
 'use strict';
 
 class ipGlobalParamsHistoryService {
@@ -6,31 +6,31 @@ class ipGlobalParamsHistoryService {
         this.dataService = dataService;
     }
 
-    getIpGlobalParamsHistoryList(request){
+    getIpGlobalParamsHistoryList(request) {
         return this.dataService.getIpGlobalParamsHistoryList(request).then(result => result.data);
     }
 
-    getIpSetupHistoryListGridColumns(lang){
+    getIpSetupHistoryListGridColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'ipsetupSn',
-                caption: lang.REVISION
-            },
-            {            
-                alignment: 'center',
-                dataField: 'revisionDate',
-                caption: lang.DATE_MODIFIED,
-                dataType : 'datetime'
+            {
+                "alignment": 'center',
+                "dataField": 'ipsetupSn',
+                "caption":   lang.REVISION
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.BUSINESS_UNIT
-            }, 
+                "alignment": 'center',
+                "dataField": 'revisionDate',
+                "caption":   lang.DATE_MODIFIED,
+                "dataType":  'datetime'
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
+            },
         ];
 
-        return columns
+        return columns;
     }
 
     static factory ( dataService ) {

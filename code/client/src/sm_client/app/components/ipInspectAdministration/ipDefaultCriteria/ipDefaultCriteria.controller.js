@@ -1,4 +1,4 @@
-// LINT_TAG 54CA6EC7D080986CB624E210C9DA6D7C0EF268A4AE89981751B00FDBD4FD368C
+// LINT_TAG CA1537FE18C131BE0050A5EA7903DE25F195845C61347F6FB8542F75C2734F51
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -221,17 +221,14 @@ class IpDefaultCriteriaController extends ComponentController {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        //$("#instructionsMemo").html(this.instructionMemoText);
                         this.critRecord.instText = this.instructionMemoText;
                     } else {
-                        //$("#instructionsMemo").html("");
                         this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 });
         } else {
-            //$("#instructionsMemo").html("");
             this.critRecord.instText = "";
             deferred.resolve();
         }
@@ -658,6 +655,40 @@ class IpDefaultCriteriaController extends ComponentController {
     defectLocationFindFormGridClickOK(selectedRow) {
         angular.element('#defectLocationQuery').modal('hide');
         this.critRecord.defectLocation = selectedRow.defectLocation;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.width = '100%';
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instTextEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.instText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 

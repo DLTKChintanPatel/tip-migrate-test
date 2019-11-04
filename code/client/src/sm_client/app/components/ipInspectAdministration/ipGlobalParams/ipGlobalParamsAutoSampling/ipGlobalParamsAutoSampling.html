@@ -78,7 +78,7 @@
                     <div class="col-md-3 col-sm-9 col-xs-3 ">
                         <span>
                             <select class="form-control" ng-model="vm.domain.selectedListRow.ipInitAutoLevel" ng-disabled="!vm.domain.setScreenAccess()" ng-change="vm.dataChanged()">
-                                <option ng-repeat="select in vm.domain.autoLevelElementArrayList" value="{{select}}">{{select}}</option>
+                                <option ng-repeat="select in vm.domain.autoLevelElementArrayList | orderBy: autoLevel " value="{{select}}">{{select}}</option>
                             </select> 
                         </span>
                     </div>
@@ -195,7 +195,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="ipGlobalParamsActivationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipGlobalParamsActivationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

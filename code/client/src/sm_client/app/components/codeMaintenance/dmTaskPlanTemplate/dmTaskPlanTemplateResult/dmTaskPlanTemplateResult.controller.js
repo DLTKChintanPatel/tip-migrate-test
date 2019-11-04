@@ -1,4 +1,4 @@
-// LINT_TAG 75BF3C9EBE9A497CD907D62A05E030874FBDFDD6A0D77FE80630EB571ED6D321
+// LINT_TAG D4D21054B367488AC6598DC45182D23F0AB2F226977AF24FF25C6C3A24F9E1DC
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -286,6 +286,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
             } else if (row.data.businessUnit != this.userData.businessUnit) {
                 row.cancel = true;
             } else {
+                this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].forEach(relation => {
                     if (relation.templateLLSN == this.domain.currentSelectedRelation.templateLLSN) {
                         this.oldData = angular.copy(relation);
@@ -301,6 +302,7 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                 row.cancel = true;
             } else {
                 this.domain.currentSelectedRelation = row.data;
+                this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] = this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] ? this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN] : [];
                 this.domain.originalRelationData[this.domain.currentSelectedRecord.templateULSN].forEach(relation => {
                     if (relation.templateLLSN == this.domain.currentSelectedRelation.templateLLSN) {
                         this.oldData = angular.copy(relation);
@@ -355,6 +357,26 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.taskCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
                 if (col.dataField === 'assignTo') {
                     col.cellTemplate = (container, options) => {
@@ -365,6 +387,26 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.assignTo,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -491,11 +533,12 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     }
 
     dmTaskInsertMultiple(relationList) {
+        let taskSequence = 1;
         relationList = relationList.map(row => {
             row.taskCode = row.taskCode;
             row.templateULSN = this.domain.currentSelectedRecord.templateULSN;
             row.businessUnit = this.userData.businessUnit;
-            row.taskSequence = 1;
+            row.taskSequence = taskSequence++;
             return row;
         });
         let params = {
@@ -741,6 +784,29 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
     allowPrev() {
         let index = this.domain.currentRelationGridResults.indexOf(this.domain.currentSelectedRelation);
         return !this.domain.recordEdited && !this.domain.relationRecordEdited && this.domain.currentRelationGridResults.length && index;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateText();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.canEditMemo()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.templateText',
+            "readOnly": '!vm.canEditMemo()',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

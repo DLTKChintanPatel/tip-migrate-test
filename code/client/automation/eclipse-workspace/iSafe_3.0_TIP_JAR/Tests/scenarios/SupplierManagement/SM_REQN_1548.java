@@ -28,55 +28,33 @@ public class SM_REQN_1548 extends ApplicationKeywords {
 		String loginId = retrieve("LoginId");
 		String dropdown1WireFrame  = retrieve("Dropdown1WireFrame");
 		String dropdown2WireFrame  = retrieve("Dropdown2WireFrame");
-		String suppilerName = retrieve("SuppilerName");
+		String suppilerName = "Supplier 1";
 		String textbox = retrieve("TextBox");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");	
 /*		selectFromSettingsDropDown("Change Business Unit");
 		administration.clickOnExistingBusinessUnitRow("Business Unit","Submit","submitBU");
 		*/
-		supplierMaster.clickOnDropdownBox("-3");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
-		supplierMaster.clickOnDropdownBox("-2");
-		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
-	    waitTime(8);
+//		supplierMaster.clickOnDropdownBox("-3");
+//		supplierMaster.selectDropdownValueinSuppilerManagement("-3",dropdown1WireFrame);
+//		supplierMaster.clickOnDropdownBox("-2");
+//		supplierMaster.selectDropdownValueinSuppilerManagement("-2",dropdown2WireFrame);
 		clickOnButton("Find");
-	    waitTime(5);
-		supplierMaster.clickOnSuppilerMasterExistingRow("Supplier Name", suppilerName, "smListGridContainer");
+		clickOnButton("Find");
+//		nonconformance.clickOnGridFirstRow("smListGridContainer");
+		clickOnGridRow("smListGridContainer", "1");
 		//clickOnTab("General");
 		supplierMaster.verifyFieldisDisabled(textbox);
 
 
 		
 
-		if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
+		if (obj.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
-		}
-
-	}
-
-	public void login() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
 		}
 
 	}

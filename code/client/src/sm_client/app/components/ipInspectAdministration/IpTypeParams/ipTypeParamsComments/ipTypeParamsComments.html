@@ -3,7 +3,7 @@
         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].COMMENTS}}">{{vm.vari[0].COMMENTS}}</legend>
         <div class="row">
             <div class="col-md-12 col-xs-12 col-sm-12">
-                <div id="ipTypeComments" contenteditable="true" ng-model="vm.ipTypeComments" ng-change="vm.commentChanged()"   class="form-control input-md" style="overflow:auto;height:500px"></div>
+                <div id="ipTypeCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar id="attachmentGrpForIpType" class="dropdown" settings="vm.ipTypeAttachmentSettings" save-parent="vm.ipTypeAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </div>
         </div>
@@ -11,7 +11,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="ipTypeParamsCommentsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipTypeParamsCommentsWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

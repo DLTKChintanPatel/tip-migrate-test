@@ -1,4 +1,4 @@
-// LINT_TAG EB0B01A1375BE612EBB8191E3AF6C9BFE98AA1B5887E63B2B8C1B7CE58AD8FD1
+// LINT_TAG EF459700152DCB8E37C8B52D9329B6AF29496184D73ADBCA9047F65EB6510275
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -128,7 +128,13 @@ class OperationCodeController extends ComponentController {
     }
 
     createNewOperationCode() {
+        this.domain.isNewOperationCodeMode = true;
         this.opCodeScope.$broadcast('CREATE_OPERATION_CODE');
+        if (this.$state.current.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode")) {
+            this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodedetails");
+        } else {
+            this.$state.go("app.operationcode.operationcodedetails");
+        }
     }
 
     triggerDelete() {
@@ -354,7 +360,7 @@ class OperationCodeController extends ComponentController {
         || this.objectIsEmpty(this.mdManufacturingPlanDomain)
         || this.objectIsEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)
         ||  this.mdManufacturingPlanDomain.currentSelectedRecord.planApprovalStatus != "NEW"
-        || this.domain.currentSelectedOperationRecord.planNumber != null
+        || this.domain.currentSelectedOperationRecord.planNumber != 0
         || this.domain.currentSelectedOperationRecord.commonOperation == "T";
     }
 
@@ -367,6 +373,11 @@ class OperationCodeController extends ComponentController {
 
     refreshList() {
         this.opCodeScope.$broadcast('REFRESH_OPERATION_CODE_LIST');
+    }
+
+    toggleShowCurrentOperation() {
+        this.domain.showCurrentOperationSelected = !this.domain.showCurrentOperationSelected;
+        this.opCodeScope.$broadcast('CHANGE_CURRENT_PLAN');
     }
 }
 

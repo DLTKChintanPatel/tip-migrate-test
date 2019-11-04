@@ -83,9 +83,9 @@
     <div class="row margin-btn-rows">
         <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].MANUFACTURER}}</label>
-            <input id="manufacturer" type="text" ng-model="vm.domain.headerData.manufacturer" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="manufacturer" autocomplete="off">
+            <input id="manufacturer" type="text" ng-model="vm.domain.headerData.manufacturer" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="manufacturer" autocomplete="off"><span ng-click="(vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderManufacturerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
-        <div class="col-md-3 col-sm-3">
+        <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].PO_NUMBER}}</label>
             <input type="text" ng-model="vm.domain.headerData.poNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off">
         </div>
@@ -93,9 +93,9 @@
             <label>{{ vm.vari[0].PO_LINE_NUMBER}}</label>
             <input id="poLine" type="number" ng-model="vm.domain.headerData.poLine" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" >
         </div>
-        <div class="col-md-3 col-sm-3">
+        <div class="col-md-3 col-sm-3 has-feedback">
             <label>{{ vm.vari[0].CUSTOMER}}</label>
-            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="!vm.domain.recordCreationInProcess || vm.domain.headerDisable" ng-disabled="true" name="none" autocomplete="off">
+            <input type="text" ng-model="vm.domain.headerData.customerNumber" class="form-control" ng-disabled="vm.userData.restrictCustomer || !vm.domain.recordCreationInProcess || vm.domain.headerDisable" capitalize="true" name="none" autocomplete="off"><span ng-click="(!vm.userData.restrictCustomer && vm.domain.recordCreationInProcess && !vm.domain.headerDisable) && vm.openHeaderCustomerFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
         </div>
     </div>
 </div>
@@ -147,7 +147,7 @@
 <tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipmanufacturerfindform>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="specCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="specCriteriaParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -161,7 +161,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal2 fade" id="specCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="specCriteriaYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -176,7 +176,7 @@
 </div>
 
 <!-- Copy Wizard Modal -->
-<div class="modal fade" id="copyWizardModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="copyWizardModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

@@ -47,6 +47,7 @@ class ChTypeController extends ComponentController {
         this.setAccess();
         this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
         this.Scope.$broadcast('CH_TYPE_RECORD_CHANGED');
+        this.Scope.$broadcast('CH_TYPE_RECORD_CHANGED_CHILD');
     }
 
     setAccess() {
@@ -227,7 +228,8 @@ class ChTypeController extends ComponentController {
                 this.domain.updateChTypeGridData();
                 this.domain.clearFlags();
                 this.domain.setCustomerTypeDetails();
-                this.scope.$broadcast("CH_TYPE_RECORD_CHANGED");
+                this.Scope.$broadcast("CH_TYPE_RECORD_CHANGED");
+                this.Scope.$broadcast("SAVE_CONFIGURATION");
             }
         });
     }
@@ -235,7 +237,7 @@ class ChTypeController extends ComponentController {
     cancelChanges() {
         this.domain.currentSelectedRecord = angular.copy(this.domain.currentSelectedRecordOriginalData);
         this.domain.clearFlags();
-        this.scope.$broadcast('CANCEL_CH_TYPE_CHANGES');
+        this.Scope.$broadcast('CANCEL_CH_TYPE_CHANGES');
     }
 
     getNewCHType() {

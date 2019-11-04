@@ -1,4 +1,4 @@
-// LINT_TAG 6901F4867CB0298181F016DA2338B4FFC34C9E96AF89FDAF2E1EBA2BD012D9AD
+// LINT_TAG 5807C06A46016C305BA79B03AF2328C03122F4889EEF3BC0FCDB7E8A6E1B5CFD
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -44,6 +44,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.validatingSkillLevelValue = null;
         this.validatingSkillLevelValueSn = null;
         this.reqToolListingData = [];
+        this.findFormLoaded = {};
         this.toolNumEntry = {
             "toolNum":            "",
             "toolNumDesc":        "",
@@ -205,7 +206,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             this.validatingSkillLevel = true;
             this.validatingSkillLevelValue = params.value;
             this.validatingSkillLevelValueSn = params.valueSn;
-            checkSkillValidation(this, params);
+            this.findFormLoaded.tipskillvalidation = true;
+            this.timeout(() => {
+                checkSkillValidation(this, params);
+            }, 0);
         }
     }
 
@@ -417,20 +421,22 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.setupAttachBars(this.resultAttachSettings);
     }
 
-    criteriaStatusUpdate(rowData) {
-        // if (rowData.row.data.failQty > 0) {
-        //     rowData.row.data.operationStatus = this.domain.riSetup.dfltCritStatus;
-        // } else if (rowData.row.data.failQty < 1 && rowData.row.data.passQty > 0) {
-        //     rowData.row.data.operationStatus = this.domain.riSetup.dfltCritStatus;
-        // } else if (rowData.row.data.failQty == 0 && rowData.row.data.passQty == 0) {
-        //     rowData.row.data.operationStatus = "";
-        // }
+    criteriaStatusUpdate(row) {
+        if (!row.operationStatus) {
+            if (row.failQty > 0) {
+                row.operationStatus = this.domain.riSetup.dfltCritStatus;
+            } else if (row.failQty < 1 && row.passQty > 0) {
+                row.operationStatus = this.domain.riSetup.dfltCritStatus;
+            }
+        } else if (row.operationStatus == this.domain.riSetup.dfltCritStatus && row.failQty == 0 && row.passQty == 0) {
+            row.operationStatus = "";
+        }
     }
 
     loadInspectionData() {
         this.zoom = 1;
-        $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
-        $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
+        // $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
+        // $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
         //this.resultAttachSettings.attachmentGrp = this.domain.currentSelectedRICriteria.resultAttachmentGrp;
         this.getAttachmentImage(this.domain.currentSelectedRICriteria ? this.domain.currentSelectedRICriteria.attachmentGrpViewable : 0);
         // this.getAttachmentImage(6);
@@ -441,7 +447,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     // on selection Changed
     reqSerialMeasurement() {
         var canContinue = true;
-        if (this.inspectionData.riRecord.isSerialized == 'T' && this.domain.riSetup.requireSerialMeasurements == 'T') {
+        if (this.inspectionData.riRecord.isLotControlled != 'T' && this.inspectionData.riRecord.isSerialized == 'T' && this.domain.riSetup.requireSerialMeasurements == 'T') {
             if (this.domain.currentSelectedRICriteria.serialNum === 'undefined' || this.domain.currentSelectedRICriteria.serialNum == null) {
                 if (this.domain.currentSelectedRICriteria.measure) {
                     canContinue = false;
@@ -717,9 +723,6 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     }
                     e.component.selectRows([ e.row.data ], false);
                 };
-                //had issues with focus after grid was updating
-                // e.component.selectRowsByIndexes(this.domain.currentRICriteriaIndex);
-                self.criteriaStatusUpdate(e);
             }
         };
 
@@ -919,11 +922,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.validationData.overrideAttachmentGrp = attachmentGrp;
                 this.validationData.whoApprovedOverride =  whoApproved;
             }
-            $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
-            $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
+            // $('#resultRemarks').attr('contenteditable', (this.getInspStatus() != 'C') && !this.fieldReadOnly);
+            // $('#instructions').attr('contenteditable', (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly);
         } else {
-            $('#resultRemarks').attr('contenteditable', false);
-            $('#instructions').attr('contenteditable', false);
+            // $('#resultRemarks').attr('contenteditable', false);
+            // $('#instructions').attr('contenteditable', false);
         }
         this.getAttachmentSettings();
     }
@@ -1081,8 +1084,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     findFormCommonCrit() {
-        angular.element('#commonCriteriaQuery').modal('show');
-        openCommonCriteriaFindForm(this, "RI");
+        this.findFormLoaded.tipcommoncriteriafindform = true;
+        this.timeout(() => {
+            angular.element('#commonCriteriaQuery').modal('show');
+            openCommonCriteriaFindForm(this, "RI");
+        }, 0);
     }
 
     commonCriteriaFindFormGridClickOK(rowData) {
@@ -1225,8 +1231,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     // Standard Remarks
     openStandardRemarks() {
-        angular.element('#memoTextQuery').modal('show');
-        openMemoTextFindForm(this, "appliesToRiCriteria");
+        this.findFormLoaded.tipmemotextfindform = true;
+        this.timeout(() => {
+            angular.element('#memoTextQuery').modal('show');
+            openMemoTextFindForm(this, "appliesToRiCriteria");
+        }, 0);
     }
 
     memoTextFindFormGridClickOK(data, attachmentGrp) {
@@ -2251,7 +2260,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.whoModified, this.vari[0].REVISED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -2261,7 +2273,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.reviewedBy, this.vari[0].REVIEWED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.reviewedBy, this.vari[0].REVIEWED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -2271,7 +2286,10 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.completedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.completedBy, this.vari[0].COMPLETED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
     }
@@ -2433,6 +2451,12 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.domain.RICriteriaListData[c].failQty = data.failQty;
             }
         }
+
+        for (let c = 0; c < this.domain.RICriteriaListData.length; c++) {
+            if (this.domain.RICriteriaListData[c].riResultPk == data.riResultPk) {
+                this.criteriaStatusUpdate(this.domain.RICriteriaListData[c]);
+            }
+        }
     }
 
     isSerialPiecePairMember(array, pair) {
@@ -2480,8 +2504,11 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     openAssetNumberFindForm() {
         if (!this.toolNumEntry.toolBeingValidated) {
-            angular.element('#assetNumberQuery').modal('show');
-            openAssetNumberFindForm(this, false, null, null);
+            this.findFormLoaded.tipassetnumberfindform = true;
+            this.timeout(() => {
+                angular.element('#assetNumberQuery').modal('show');
+                openAssetNumberFindForm(this, false, null, null);
+            }, 0);
         }
     }
 
@@ -3102,6 +3129,62 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         } else {
             this.domain.setFlagChange(true);
         }
+    }
+
+    getEditorConfigForIns() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedInstructionsMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.getInsTextEditingState()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRICriteria.instructionsText',
+            "readOnly": '!vm.getInsTextEditingState()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigForResult() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.changedMemotext();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.getResultRemarksEditingState()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentSelectedRICriteria.resultText',
+            "readOnly": '!vm.getResultRemarksEditingState()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getResultRemarksEditingState() {
+        return (this.getInspStatus() != 'C') && !this.fieldReadOnly;
+    }
+
+    getInsTextEditingState() {
+        return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly;
     }
 }
 

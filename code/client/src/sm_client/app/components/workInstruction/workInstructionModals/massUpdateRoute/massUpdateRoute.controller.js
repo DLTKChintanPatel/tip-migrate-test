@@ -1,7 +1,8 @@
-// LINT_TAG A6D97A32AE0DCCD239DCB405DA0438564F5232DB61C848745DF3C959E03FCF8B
+// LINT_TAG A9B09FE685CBF974B335C27C86D3EE8FC486374C8BAE890C88123BBE25A05CFE
 'use strict';
 import Enums from "../../../common/enums";
 import GridController, { getGridInstance } from '../../../grid/grid.controller';
+import { getDefaultHtmlEditorConfig } from '../../../components.controller';
 let childScope = {};
 let parentScope = {};
 class MassUpdateRouteController {
@@ -148,6 +149,8 @@ class MassUpdateRouteController {
                 "routeRev":          this.currentRouteCode.routeRev,
                 "routeNumber":       this.currentRouteCode.routeNumber,
                 "routingSequenceId": this.currentRouteCode.routingSequenceId,
+                "planNumber":        this.currentRouteCode.planNumber,
+                "planRevision":      this.currentRouteCode.planRevision,
                 "businessUnit":      this.userData.businessUnit
             };
             this.dataService.getRouteOpStepRelForWorkInstrcutionMassUpdate(params).then(result => result.data)
@@ -413,6 +416,19 @@ class MassUpdateRouteController {
 
     allowUpdate() {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.specificInstructionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CC078469B2B34C428B3921CEB556813562F3DB2D85CB6DF25C496C1798AB355B
+// LINT_TAG A4E2EF5B676FF8F38B877FE9DFDE6A8DAB2121622C27DC32C48C8A58B47A1BC3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -451,8 +451,10 @@ class LinkedNcCreationPromptController {
 
 export function openLinkedNcCreationPrompt( pageScope, params ) {
     parentScope = pageScope;
-    componentScope.setup( params );
-    componentScope.createNc();
+    if (componentScope) {
+        componentScope.setup( params );
+        componentScope.createNc();
+    }
 }
 
 export default LinkedNcCreationPromptController;

@@ -1,3 +1,16 @@
+<div class="page-bar">
+    <ul class="page-breadcrumb">
+        <li>
+            <a ui-sref="app.dashboard">{{vm.vari[0].HOME}}</a>
+            <i class="fa fa-circle"></i>
+        </li>
+        <li>
+            <a ui-sref="app.masterdata.mdrouting.mdroutingquery">{{vm.vari[0].ROUTING}}</a>
+        </li>
+    </ul>
+</div>
+
+
 <div class="white-bk">
     <div class="row">
         <div class="col-md-6">
@@ -21,7 +34,7 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.allowCreate()" ng-click="vm.createRouting()" >
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.domain.selectedRouting || !vm.allowDelete() || vm.domain.screenIsViewOnly" ng-click="vm.requestDelete()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="!vm.domain.selectedRouting || !vm.allowDelete() || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-click="vm.requestDelete()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.recordEdited == true" ng-click="vm.requestSave()">
@@ -163,7 +176,7 @@
                             </div>
                         </div>
                     </div>
-                    <div id="historyOpSteps" class="tab-pane fade">
+                    <div id="historyOpSteps" class="tab-pane">
                         <div class="row">
                             <div class="col-sm-12">
                                 <tipgrid
@@ -185,7 +198,7 @@
 </div>
 
 <!-- Copy Route Code Modal -->
-<div class="modal fade" id="copyRouteCodeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="copyRouteCodeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog mode-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header">

@@ -185,7 +185,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="interfaceProfileWarningModal" tabindex="-1" role="dialog" data-backdrop="static" 
+<div class="modal2" id="interfaceProfileWarningModal" tabindex="-1" role="dialog" data-backdrop="static" 
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -202,7 +202,7 @@
 </div>
 
 <!-- Save Modal -->
-<div class="modal fade" id="interfaceProfileModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" id="interfaceProfileModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="width: 700;" role="document" style="margin-top: 160px;">
         <div class="modal-content" style="width: 700px;">
@@ -240,7 +240,7 @@
                         </button>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_VERSION}}">{{vm.vari[0].INTERFACE_VERSION}}</label>
                     </div>
@@ -250,7 +250,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].DATABASE_TYPE}}">{{vm.vari[0].DATABASE_TYPE}}</label>
                     </div>
@@ -260,7 +260,7 @@
                         </select>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].CONNECTION_URL}}">{{vm.vari[0].CONNECTION_URL}}</label>
                     </div>
@@ -268,7 +268,7 @@
                         <input type="input" ng-disabled="vm.screenIsViewOnly" class="form-control" ng-model="vm.queryData.dbConnUrl"/>
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label style="float:right" ng-attr-title="{{vm.vari[0].INTERFACE_TYPE}}">{{vm.vari[0].SCHEMA_NAME}}</label>
                     </div>
@@ -276,7 +276,7 @@
                         <input type="text" class="form-control" ng-disabled="vm.screenIsViewOnly" ng-model="vm.queryData.schemaName" name="none" autocomplete="off">
                     </div>
                 </div>
-                <div class="row margin-btn-rows">
+                <div class="row margin-btn-rows" ng-hide="vm.queryData.mrpType == 'TIPQA'">
                     <div class="col-md-3 col-sm-5 col-xs-3">
                         <label for="schPassword" style="float:right" ng-disabled="vm.screenIsViewOnly" ng-attr-title="{{vm.vari[0].Password}}">{{vm.vari[0].PASSWORD}}</label>
                     </div>
@@ -307,7 +307,7 @@
 </div>
 
 <!-- Deltek WebService Config Modal -->
-<div class="modal fade" id="deltekWebServiceConfigModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" id="deltekWebServiceConfigModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" style="width: 850px;" role="document" style="margin-top: 160px;">
         <div class="modal-content">
@@ -408,7 +408,7 @@
 </div>
 
 <!-- Export DCL / DML Modal -->
-<div class="modal fade" id="interfaceSelectOutputModal" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal" id="interfaceSelectOutputModal" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">

@@ -7,6 +7,7 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.Setup;
 import pages.SupplierManagementModule.SupplierMaster;
 
@@ -21,6 +22,7 @@ public class SM_REQ_506  extends ApplicationKeywords {
 	Login_Logout login_logout;
 	Setup setup;
 	SupplierMaster supplierMaster;
+	Nonconformance nonconformance;
 
 
 	public SM_REQ_506(BaseClass obj) {
@@ -35,6 +37,7 @@ public class SM_REQ_506  extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		setup = new Setup(obj); 
 		supplierMaster =new SupplierMaster(obj);
+		nonconformance = new Nonconformance(obj);
 		
 		 String siteCode = supplierMaster.getAlphaNumericString(5);
 		
@@ -47,62 +50,40 @@ public class SM_REQ_506  extends ApplicationKeywords {
 		String txt_secondary=retrieve("Secondary Contact");
 		String txt_secondaryValue=retrieve("Secondary Value");
 		
-		String txt_siteCode=retrieve("Site Code");
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
+		clickOnConfigurationButton("Create", "pageContent");
+		SupplierMaster.supplier = getConfigProperty("TestDataPrefix")+getRandomString(4);
+		nonconformance.setValueInSpecificField("Supplier", SupplierMaster.supplier);
+		nonconformance.setValueInSpecificField("Parent Supplier ID",getConfigProperty("TestDataPrefix")+getRandomString(4));
+		nonconformance.selectDropDownValue("SR Category",null,true);
+		clickOnConfigurationButton("Save", "pageContent");
 
+
+		clickOnTab("Query");
 		clickOnButton("Find");
-
+		clickOnButton("Find");
+		filterGridColumn("Supplier", SupplierMaster.supplier);
+		clickOnGridRow("smListGridContainer", "1");
 		clickOnTab("Address");
-		waitTime(5);
 		supplierMaster.clickButton("New");
-		supplierMaster.enterText(txt_siteCode, siteCode);
-		supplierMaster.enterText(txt_internal, txt_internalValue);
-		supplierMaster.enterText(txt_secondary, txt_secondaryValue);
-		supplierMaster.clickButton("Save");
-		supplierMaster.verifyFieldisDisabled("Site Code");		
+		waitTime(1);
+		nonconformance.setValueInSpecificField("Site Code", SupplierMaster.siteCode);
+		nonconformance.setValueInSpecificField("Primary Internal Contact", getConfigProperty("UserName"));
+		nonconformance.setValueInSpecificField("Secondary Internal Contact", getConfigProperty("secondUsername"));
+		clickOnTab("Address");
+		clickOnConfigurationButton("Save", "pageContent");
+		supplierMaster.verifyFieldisDisabled("Site Code");
 
-		if (accessControl.testFailure || setup.testFailure||supplierMaster.testFailure ) {
+		if (nonconformance.testFailure||supplierMaster.testFailure ) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }
 
 

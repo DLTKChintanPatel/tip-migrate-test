@@ -2,20 +2,20 @@
     <div class="row margin-btn-rows">
         <div class="col-md-8 col-sm-8">
             <div class="row" style="margin-bottom: 10px !important;">
-                <div class="col-sm-2">
+                <div class="col-sm-1">
                     <label>{{vm.vari[0].AM_TYPE}}</label>
                 </div>
-                <div class="col-sm-1">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.auditTypeCode" readonly name="none" autocomplete="off">
+                <div class="col-sm-2">
+                    <input type="text" class="form-control" ng-attr-title="{{vm.domain.currentSelectedRecord.auditTypeCode}}" ng-value="vm.domain.currentSelectedRecord.auditTypeCode" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-4">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-attr-title="{{vm.domain.currentSelectedRecord.typeDesc}}" ng-value="vm.domain.currentSelectedRecord.typeDesc" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-attr-title="{{vm.domain.currentSelectedRecord.businessUnit}}" ng-value="vm.domain.currentSelectedRecord.businessUnit" readonly name="none" autocomplete="off">
                 </div>
             </div>
             <div class="row">
@@ -23,19 +23,19 @@
                     <label>{{vm.vari[0].REVISION}}</label>
                 </div>
                 <div class="col-sm-1">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-attr-title="{{vm.domain.currentSelectedRecord.typeRev}}" ng-value="vm.domain.currentSelectedRecord.typeRev" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-1 text-right">
                     <label>{{vm.vari[0].REVISED_BY}}</label>
                 </div>
                 <div class="col-sm-2">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-attr-title="{{vm.domain.currentSelectedRecord.whoModified}}" ng-value="vm.domain.currentSelectedRecord.whoModified" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-2 text-right">
                     <label>{{vm.vari[0].DATE_REVISED}}</label>
                 </div>
                 <div class="col-sm-3">
-                    <input type="text" class="form-control" ng-value="vm.domain.currentSelectedRecord.revDate" readonly name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-attr-title="{{vm.domain.currentSelectedRecord.revDate}}" ng-value="vm.domain.currentSelectedRecord.revDate" readonly name="none" autocomplete="off">
                 </div>
                 <div class="col-sm-1">
                     <button class="btn btn-default" ng-hide="vm.domain.showHistory" title="{{vm.vari[0].HISTORY}}" ng-click="vm.toggleHistory()">{{vm.vari[0].HISTORY}}</button>
@@ -129,7 +129,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal2 fade" id="amTypeWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="amTypeWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -143,7 +143,7 @@
 </div>
 
 <!-- Yes/No Modal -->
-<div class="modal fade" id="amTypeYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="amTypeYesNoParentWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

@@ -4,20 +4,18 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Setup;
-import pages.Login_Logout;
 import pages.SupplierManagementModule.SupplierManagement;
-import pages.SupplierManagementModule.PartStatus;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQN_1565 extends ApplicationKeywords{
 	
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
-	Setup setup;
+	Nonconformance nonconformance;
 	SupplierManagement supplierManagement;
-	
-	PartStatus partstatus;
+    SupplierMaster supplierMaster;
+
 
 	public SM_REQN_1565(BaseClass obj) {
 		super(obj);
@@ -29,71 +27,71 @@ public class SM_REQN_1565 extends ApplicationKeywords{
 
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		setup = new Setup(obj);
 		supplierManagement =new SupplierManagement(obj);
-		partstatus = new PartStatus(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String suppilerName = retrieve("SuppilerName");
-		String loginId = retrieve("LoginId");
+		nonconformance = new Nonconformance(obj);
+        supplierMaster = new SupplierMaster(obj);
+		String loginIDList;
+
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");
-		waitTime(10);
-		clickOnButton("Find");
-		waitTime(10);
-		clickOnTab("Part Status");
-		supplierManagement.navigatedTabCheck("Part Status");
-		partstatus.manipulation();
-		supplierManagement.selectpartPopUpValue("Query");
-		supplierManagement.multiselectPartyStatus(2);
-		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
-		supplierManagement.datasizeVerification("dx-datagrid-rowsview",3);
-		supplierManagement.multiselectPartyStatus();
-		supplierManagement.selectbytext("Mass Update");
-		supplierManagement.massupdateDropDown();
-		supplierManagement.statusconfirmation("Ok");
-		supplierManagement.buttonSave();
+		clickOnAccessControlTab("Login Id");
+		nonconformance.setValueInSpecificField("Login ID", getConfigProperty("UserName"), false);
+		clickOnConfigurationButton("Ok", "reporting");
+		clickOnTab("List", false);
+		loginIDList = getGridColumnValue(accessControl.divIDaccessControlLoginIdListGridContainer, "Business Unit");
+
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Business Unit");
+        accessControl.clickOnBusinessUnitSetupGridRow(loginIDList, false);
+		clickOnTab("Interface", false);
+		accessControl.selectDeselectHostOrganizationCheckbox( true);
+		nonconformance.setValueInSpecificField("Default Host Organization for ASL Management", "INV", true);
+		nonconformance.setValueInSpecificField("Allowed Host Organizations for ASL Management", "INV;MCA", true);
+		clickOnConfigurationButton("Save", "pageContent");
+
+        clickOnSideTab("Supplier Management");
+        clickOnAccessControlTab("Supplier Master");
+        clickOnConfigurationButton("Create", "pageContent");
+        String supplierNameValue = getConfigProperty("TestDataPrefix") + getRandomString(4).toUpperCase();
+        nonconformance.setValueInSpecificField("Supplier", supplierNameValue);
+        selectDropDownValue("SR Category", "", true, false);
+        clickOnConfigurationButton("Save", "pageContent");
+        clickOnTab("Query", false);
+        supplierManagement.selectSupplierFindType("Supplier Number", false);
+        supplierManagement.selectSupplierFilterType("Equals", false);
+        supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", supplierNameValue);
+        clickOnButton("Find", false);
+        clickOnGridRow(supplierMaster.divIDsmListGridContainer, supplierNameValue, false);
+        clickOnTab("Address", false);
+        clickOnButton("New", false);
+        nonconformance.setValueInSpecificField("Site Code", "100");
+        clickOnConfigurationButton("Save", "pageContent");
+        clickOnTab("Part Status");
+        supplierManagement.insertOrDeleteButton("plus", "SMPartStatusParentId");
+        clickOnButton("Query");
+        String txt_Value = getGridColumnValue(supplierMaster.divIDpartNumberListGridContainer,"Part Number");
+        clickOnGridRow(supplierMaster.divIDpartNumberListGridContainer, txt_Value, true);
+        clickOnGridRow(supplierMaster.divIDpartNumberListGridContainer, "2");
+        clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
+
+        supplierMaster.selectMultipleSelectionCheckbox();
+        supplierMaster.verifySelectAllColumnIsAdded();
+        selectDeselectGridColumnAllRowCheckbox(supplierMaster.divIDsmPartStatusGridContainer, true);
+        clickOnConfigurationButton("Mass Update", "SMPartStatusParentId");
+        selectDropDownValue("Status", "APPROVED", false, true);
+        clickOnConfigurationButton("Ok", "massUpdate");
 		supplierManagement.verifyBlankHostErrorMsg();
+
+		//Revert back Host Organization Settings
+        reLogin();
+        clickOnSideTab("Access Control");
+        clickOnAccessControlTab("Business Unit");
+        accessControl.clickOnBusinessUnitSetupGridRow(loginIDList, false);
+        clickOnTab("Interface", false);
+        accessControl.selectDeselectHostOrganizationCheckbox( false);
+        clickOnConfigurationButton("Save", "pageContent");
 		
-		//supplierManagement
-		
-		
-		
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure || login_logout.testFailure ||partstatus.testFailure) {
+		if (accessControl.testFailure || supplierManagement.testFailure || nonconformance.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;
-		}
-
-	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
 		}
 
 	}

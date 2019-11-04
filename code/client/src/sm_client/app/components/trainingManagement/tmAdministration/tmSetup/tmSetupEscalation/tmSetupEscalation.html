@@ -62,6 +62,9 @@
                 <div class="equal-margin has-feedback">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}">{{vm.vari[0].CLASS_REGISTRATION_NOTIFICATION_TO}}</label>
                     <input type="text" ng-disabled="!vm.domain.setScreenAccess()" class="form-control" capitalize="true" ng-model="vm.domain.currentSelectedRecord.trainingCoordinatorId" ng-change="vm.dataChanged()" name="none" autocomplete="off">
+                    <span ng-click="vm.domain.setScreenAccess() && vm.openPersonnelIdFindFormModal()" style="pointer-events: auto;cursor:pointer; top: 21px" class="form-control-feedback">
+                        <i class="fa fa-ellipsis-v"></i>
+                    </span>
                 </div>
             </div>
         </div>
@@ -102,7 +105,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="tmParamsEscalationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="tmParamsEscalationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">
@@ -114,3 +117,6 @@
         </div>
     </div>
 </div>
+
+
+<tippersonnelidfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippersonnelidfindform"></tippersonnelidfindform>

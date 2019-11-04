@@ -18,10 +18,6 @@ class CommentsController extends RiParametersController {
         this.getAttachmentSettings();
         this.setContentEditableAttributes();
         this.memoLoading = false;
-        let comments = document.getElementById('riSetupComments');
-        comments.addEventListener('input', () => {
-            this.updateRIParamsCommentsText();
-        });
         this.loadMemoFields();
         this.scope.$on('CANCEL_RI_PARAMETERS_CHANGES', () => {
             this.setContentEditableAttributes();
@@ -42,14 +38,13 @@ class CommentsController extends RiParametersController {
 
     setCommentsElement(){
         this.memoLoading = true;
-        $('#riSetupComments').html(this.domain.currentSelectedRevision.commentsText);
+        this.unusedHeaderModel = this.domain.currentSelectedRevision.commentsText;
         this.timeout(()=>{
             this.memoLoading = false;
         },300);
     }
 
     setContentEditableAttributes() {
-        $('#riSetupComments').attr('contenteditable', !this.isFieldDisabled());
     }
 
     loadMemoFields() {
@@ -62,14 +57,14 @@ class CommentsController extends RiParametersController {
                 this.setCommentsElement();
             }
         } else {
-            $('#riSetupComments').html('');
+            this.unusedHeaderModel = "";
         }
     }
 
     updateRIParamsCommentsText() {
-        if (!this.memoLoading && $('#riSetupComments').html() != this.domain.currentSelectedRevision.commentsText) {
+        if (!this.memoLoading && this.unusedHeaderModel != this.domain.currentSelectedRevision.commentsText) {
             this.domain.commentsTextUpdated = true;
-            this.domain.currentSelectedRevision.commentsText = $('#riSetupComments').html();
+            this.domain.currentSelectedRevision.commentsText = this.unusedHeaderModel;
             this.domain.recordIsEdited = true;
         }
         this.scope.$apply();
@@ -94,6 +89,28 @@ class CommentsController extends RiParametersController {
         this.domain.currentSelectedRevision.attachmentGrp = attachmentGrp;
     }
 
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateRIParamsCommentsText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isFieldDisabled()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.unusedHeaderModel',
+            "readOnly": 'vm.isFieldDisabled()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default CommentsController;

@@ -74,7 +74,7 @@ public class SM_REQN_1626 extends ApplicationKeywords {
 		nonConformance.getTextNc("WCA");
 		clickOnButton("Process");
 		nonConformance.getTextNc("WPD");
-		ncSetup.setLabelMandatoryVerifications("GeneralView", "Process Code");
+		assertEquals(ncSetup.labelFieldMandatoryVerifications("Process Code"), true, "Label is not Mandatory");
 		//Reset the Configurations
 		clickOnSideTab("Nonconformance");	
 		waitTime(3);

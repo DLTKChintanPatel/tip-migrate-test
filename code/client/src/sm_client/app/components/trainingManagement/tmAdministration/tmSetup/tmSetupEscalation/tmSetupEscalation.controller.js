@@ -1,20 +1,24 @@
+// LINT_TAG CE87C40E7CB6CDD3D524CE880FF46364A9EEFA7DC30D3E51E330DA7F6D4D0384
 'use strict';
 import $log from 'hlog';
-import TmSetupController from '../tmSetup.controller'
+import TmSetupController from '../tmSetup.controller';
 import GridController from './../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick } from './../../../../grid/grid.controller';
+import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
 
 class TmSetupEscalationController extends TmSetupController {
     constructor(tmSetupEscalationService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope, $location, $timeout, tmsetupservice) {
-        super(tmSetupEscalationService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope)
+        super(tmSetupEscalationService, dataService, $state, tmsetupdomain, $stateParams, $q, $scope);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.tmSetupEscalationService = tmSetupEscalationService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.tmSetupService = tmsetupservice;
         this.domain = tmsetupdomain;
+        this.findFormLoaded = {};
 
         let self = this;
 
@@ -37,8 +41,22 @@ class TmSetupEscalationController extends TmSetupController {
                 self.vari = self.dataService.returnLanguage();
             } );
         }
+    }
 
-    }   
+    openPersonnelIdFindFormModal() {
+        this.findFormLoaded.tippersonnelidfindform = true;
+        setTimeout(() => {
+            angular.element("#personnelIdQuery").modal("show");
+            openPersonnelIdFindForm(this, false);
+        }, 0);
+    }
+
+    personnelIdFindFormGridClickOK(selectedRow) {
+        if (selectedRow) {
+            this.domain.currentSelectedRecord.trainingCoordinatorId = selectedRow.personnelId;
+            this.dataChanged();
+        }
+    }
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
@@ -47,7 +65,7 @@ class TmSetupEscalationController extends TmSetupController {
             case "stateChange":
                 super.cleanup();
                 $log.info( "goingtostate=", super.getGoingToState() );
-                if(this.domain.currentSelectedRecord){
+                if (this.domain.currentSelectedRecord) {
                     if (this.domain.dataChanged && (!super.getGoingToState().includes("tmsetup") || super.getGoingToState().includes("tmsetuplist"))) {
                         event.preventDefault();
                         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
@@ -67,7 +85,7 @@ class TmSetupEscalationController extends TmSetupController {
                 break;
         }
         return doLogout;
-     }
+    }
 }
 
 export default TmSetupEscalationController;

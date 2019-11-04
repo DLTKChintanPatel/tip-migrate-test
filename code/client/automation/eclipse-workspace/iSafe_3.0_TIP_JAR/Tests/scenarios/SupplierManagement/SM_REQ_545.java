@@ -4,16 +4,17 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.SupplierManagementModule.PartStatus;
 import pages.SupplierManagementModule.SupplierManagement;
+import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQ_545 extends ApplicationKeywords {
 
 	BaseClass obj;
-	AccessControl accessControl;
-	Login_Logout login_logout;
+	SupplierMaster supplierMaster;
 	SupplierManagement supplierManagement;
-	PartStatus partstatus;
+	Nonconformance nonconformance;
 
 	public SM_REQ_545(BaseClass obj) {
 		super(obj);
@@ -23,71 +24,54 @@ public class SM_REQ_545 extends ApplicationKeywords {
 
 
 	public void tC_SM_REQ_545() {
+
 		obj.driver = driver;
-		accessControl = new AccessControl(obj);
-		supplierManagement =new SupplierManagement(obj);
-		partstatus = new PartStatus(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		obj.clickOnSideTab("Access Control");
-		obj.clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		obj.clickOnButton("Ok");
-		obj.clickOnSideTab("Supplier Management");
-		obj.clickOnAccessControlTab("Supplier Master");
-		waitTime(10);
-		obj.clickOnButton("Find");
-		obj.waitLoadingSpinExist();
-		obj.clickOnTab("Part Status");
-		supplierManagement.navigatedTabCheck("Part Status");
-		supplierManagement.deleteDetailsinGrid();
-		partstatus.manipulation();
-		accessControl.enterQueryDetailsofProjectAccess("Part Number", "MBUTESTPART");
-		obj.clickOnButton("Query");
-		accessControl.clickOnOkButtonForFindProject("partNumberQuery","Ok");
-		supplierManagement.addDropdownandsupplierstatus("Approved", "Supplier Status","Part Number", "SMPartStatusParentId", "MBUTESTPART");
-		supplierManagement.addDropdownandsupplierstatus("AM1", "Host Organization","Part Number", "SMPartStatusParentId", "MBUTESTPART");
-		supplierManagement.saveButton();
-		waitTime(5);		
-		supplierManagement.singleClickOnSuppilerMasterExistingRow("Part Number", "MBUTESTPART", "SMPartStatusParentId");
-		supplierManagement.insertOrDeleteButton("minus");
-		supplierManagement.deleteYesNo("Yes");
-		
-		
-		if (obj.testFailure || accessControl.testFailure || supplierManagement.testFailure || partstatus.testFailure) {
+		supplierMaster = new SupplierMaster(obj);
+		nonconformance = new Nonconformance(obj);
+		supplierManagement = new SupplierManagement(obj);
+
+        clickOnSideTab("Supplier Management");
+        clickOnAccessControlTab("Supplier Master");
+        clickOnConfigurationButton("Create", "pageContent");
+        String supplierNameValue = getConfigProperty("TestDataPrefix") + getRandomString(4).toUpperCase();
+        nonconformance.setValueInSpecificField("Supplier", supplierNameValue);
+        selectDropDownValue("SR Category", "", true, false);
+        clickOnConfigurationButton("Save", "pageContent");
+        clickOnTab("Query", false);
+        supplierManagement.selectSupplierFindType("Supplier Number", false);
+        supplierManagement.selectSupplierFilterType("Equals", false);
+        supplierMaster.enterTextData("vm.element.dataSource[vm.element.bindValue]", supplierNameValue);
+        clickOnButton("Find", false);
+        clickOnGridRow(supplierMaster.divIDsmListGridContainer, supplierNameValue, false);
+        clickOnTab("Address", false);
+        clickOnButton("New", false);
+        nonconformance.setValueInSpecificField("Site Code", "100");
+        clickOnConfigurationButton("Save", "pageContent");
+		clickOnTab("Part Status");
+		supplierManagement.insertOrDeleteButton("plus", "SMPartStatusParentId");
+		clickOnButton("Query");
+		String txt_Value = getGridColumnValue(supplierMaster.divIDpartNumberListGridContainer,"Part Number");
+		clickOnGridRow(supplierMaster.divIDpartNumberListGridContainer, txt_Value, true);
+		clickOnGridRow(supplierMaster.divIDpartNumberListGridContainer, "2");
+		clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
+
+
+		supplierMaster.selectMultipleSelectionCheckbox();
+		supplierMaster.verifySelectAllColumnIsAdded();
+		selectDeselectGridColumnAllRowCheckbox(supplierMaster.divIDsmPartStatusGridContainer, true);
+		clickOnConfigurationButton("Mass Update", "SMPartStatusParentId");
+		selectDropDownValue("Status", "APPROVED", false, true);
+		clickOnConfigurationButton("Ok", "massUpdate");
+		selectDropdownValueIntoGridColumnFirstRow(supplierMaster.divIDsmPartStatusGridContainer, "Supplier Status", "UNAPPROVED");
+		clickOnConfigurationButton("Save", "pageContent");
+		supplierMaster.selectMultipleSelectionCheckbox();
+		selectDeselectGridColumnAllRowCheckbox(supplierMaster.divIDsmPartStatusGridContainer, true);
+		supplierMaster.insertOrDeleteButton("minus", "SMPartStatusParentId");
+
+
+
+		if (supplierMaster.testFailure || supplierManagement.testFailure || nonconformance.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

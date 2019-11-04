@@ -423,8 +423,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].CLAUSE_ID_NOTES }}</label>
-                                <div id="clauseIdNotes" ng-disabled="true" contenteditable="false" class="form-control input-md" ng-model="vm.clauseIdNotesText"
-                                    style="overflow:auto;height:75px"></div>
+                                <div id="clauseIdNotesContainer" dx-html-editor="vm.getEditorConfigClauseNote()"></div>
                             </div>
                         </div>
                         <div class="row">
@@ -439,8 +438,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].PURCHASE_ORDER_LINE_NOTES }}</label>
-                                <div id="poLineNotes" ng-disabled="true" contenteditable="false" class="form-control input-md" ng-model="vm.poLineText"
-                                    style="overflow:auto;height:75px"></div>
+                                <div id="poLineNotesContainer" dx-html-editor="vm.getEditorConfigLineNotes()"></div>
                             </div>
                         </div>
                         <div class="row">
@@ -455,8 +453,7 @@
                         <div class="row">
                             <div class="col-sm-12">
                                 <label>{{ vm.vari[0].PURCHASE_ORDER_HEADER_NOTES }}</label>
-                                <div id="poLineHeaderNotes" ng-disabled="true" contenteditable="false" class="form-control input-md" ng-model="vm.poLineHeaderText"
-                                    style="overflow:auto;height:75px"></div>
+                                <div id="poLineHeaderNotesContainer" dx-html-editor="vm.getEditorConfigHeaderNotes()"></div>
                             </div>
                         </div>
                     <div class="row">
@@ -476,7 +473,7 @@
         </div>
     </div>
 </div>
-<div class="modal3 fade" id="riinspwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal3" id="riinspwarningmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -494,7 +491,7 @@
 </div>
 
 <!-- Confirm Modal -->
-<div class="modal3 fade" id="riconfirmmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal3" id="riconfirmmodal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -574,20 +571,20 @@
     </div>
 </div>
 
-<tipwarehousefindform lang="vm.vari[0]" pagescope="vm"></tipwarehousefindform>
-<tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
-<tippartgroupfindform lang="vm.vari[0]" pagescope="vm"></tippartgroupfindform>
-<tipcommodityfindform lang="vm.vari[0]" pagescope="vm"></tipcommodityfindform>
-<tipsupplierfindform lang="vm.vari[0]" pagescope="vm"></tipsupplierfindform>
-<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
-<tipcustomerfindform lang="vm.vari[0]" pagescope="vm"></tipcustomerfindform>
-<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm"></tippartfamilyfindform>
-<tipsourcecreate lang="vm.vari[0]" pagescope="vm"></tipsourcecreate>
-<tipoperationfindform lang="vm.vari[0]" pagescope="vm"></tipoperationfindform>
+<tipwarehousefindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipwarehousefindform"></tipwarehousefindform>
+<tippartnumberfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippartnumberfindform"></tippartnumberfindform>
+<tippartgroupfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippartgroupfindform"></tippartgroupfindform>
+<tipcommodityfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipcommodityfindform"></tipcommodityfindform>
+<tipsupplierfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipsupplierfindform"></tipsupplierfindform>
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipmanufacturerfindform"></tipmanufacturerfindform>
+<tipcustomerfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipcustomerfindform"></tipcustomerfindform>
+<tippartfamilyfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tippartfamilyfindform"></tippartfamilyfindform>
+<tipsourcecreate lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipsourcecreate"></tipsourcecreate>
+<tipoperationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.tipoperationfindform"></tipoperationfindform>c
 <!-- Initiation Modal -->
-<riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK"></riinitiationmodal>
-<riskiplotmodal parentscope="vm" lang="vm.vari[0]"></riskiplotmodal>
-<rinchistorymodal pagescope='vm'></rinchistorymodal>
+<riinitiationmodal parentscope="vm" okfunction="RIInitiationClickOK" ng-if="vm.findFormLoaded.riinitiationmodal"></riinitiationmodal>
+<riskiplotmodal parentscope="vm" lang="vm.vari[0]" ng-if="vm.findFormLoaded.riskiplotmodal"></riskiplotmodal>
+<rinchistorymodal pagescope='vm' ng-if="vm.findFormLoaded.rinchistorymodal"></rinchistorymodal>
 
 <riinventorymaster lang="vm.vari[0]" parentscope="vm" okfunction="riInventoryMasterClickOk"
-                   cancelfunction="riInventoryMasterClickCancel"></riinventorymaster>
+                   cancelfunction="riInventoryMasterClickCancel" ng-if="vm.findFormLoaded.riinventorymaster"></riinventorymaster>

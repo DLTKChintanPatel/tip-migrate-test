@@ -9,8 +9,8 @@
                         <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.skipactive"/>
                     </div>
                     <div class="col-md-4 col-sm-6 col-xs-12 ">
-                        <label>{{vm.vari[0].ACTIVATE_OFFLINE_PROCESSING}}</label>
-                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateIpOffline"/>
+                        <!-- <label>{{vm.vari[0].ACTIVATE_OFFLINE_PROCESSING}}</label>
+                        <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.activateIpOffline"/> -->
                     </div>
                 </div>
                 <div class="row">
@@ -25,7 +25,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="ipGlobalParamsActivationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="ipGlobalParamsActivationWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

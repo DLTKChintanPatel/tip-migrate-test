@@ -1,4 +1,4 @@
-// LINT_TAG 67C96AC89BF686183399EB14A44E2068B1D953A13EE650578DCFC38F33E9F34A
+// LINT_TAG CE61D5DCF51110107744550CD565ABCD2C87CB2D9C5A26A9531F63941476C05
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -294,8 +294,11 @@ class ChApprovalsController extends ComplaintHandlingController {
             } );
     }
     addRequirement () {
-        this.addApprovalGrp = true;
-        openPersonApprovalGroupModal( this, "CH_APPROVALS" );
+        this.domain.findFormLoaded.tipreassigneefindform = true;
+        this.timeout(() => {
+            this.addApprovalGrp = true;
+            openPersonApprovalGroupModal( this, "CH_APPROVALS" );
+        }, 0);
     }
 
     saveCommentAttachments ( attachmentGrp ) {
@@ -844,9 +847,38 @@ class ChApprovalsController extends ComplaintHandlingController {
         let key = datagrid.getKeyByRowIndex(index);
         if (key) {
             datagrid.byKey(key).then(data => {
-                this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                this.domain.findFormLoaded.tipinfodrilldownform = true;
+                this.timeout(() => {
+                    this.viewInfoDrilldown(data.approvedby, this.vari[0].APPROVED_BY, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+                }, 0);
             });
         }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.chData.descriptionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfig2() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'false';
+        editorConfig.bindingOptions = {
+            "value":    'vm.chData.descriptionText',
+            "readOnly": 'false',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 export default ChApprovalsController;

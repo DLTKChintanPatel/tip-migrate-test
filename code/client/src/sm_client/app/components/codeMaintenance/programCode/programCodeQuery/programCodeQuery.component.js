@@ -1,17 +1,17 @@
-// LINT_TAG E9E14416A996A205DF4A9DF80E52491431F59DB9177D670BA1BC61269207391B
+// LINT_TAG 631A5EE7E3B6E4E2FB17C8BEB03D2DD99A63C3E2617E9849721EAEEF4CB14ED8
 'use strict';
 import template from './programCodeQuery.html!text';
 import controller from './programCodeQuery.controller';
 
-let programCodeQueryComponent = function(){
-	return {
-		template,
-		controller,
-		restrict: 'E',
-		controllerAs: 'vm',
-		scope: {},
-		bindToController: true
-	};
+let programCodeQueryComponent = function() {
+    return {
+        template,
+        controller,
+        "restrict":         'E',
+        "controllerAs":     'vm',
+        "scope":            {},
+        "bindToController": true
+    };
 };
 
 export default programCodeQueryComponent;

@@ -1,4 +1,4 @@
-// LINT_TAG FABA16F4BBE04A29B27D8B799E7CBB960723908ECAA435544DEAB3E53BBB9D8D
+// LINT_TAG 4E4B7DD2CAB454FE7D86CD378A7045DA98561E30584CADE03D42C6C06375CD76
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -18,18 +18,20 @@ class SpcPastResultsController extends ComponentController {
         this.spcPartResultsCaTypeGridContainer = "spcPartResultsCaTypeGridContainer";
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
-        if(!this.dataService.getCaReturning() && !this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcpastresults")){
+        if (!this.dataService.getCaReturning() && !this.$state.previousState.name.includes("app.statisticalprocesscontrol.spcpastresults")) {
             this.domain.clear();
         }
-        
-        setTimeout(() => { this.dataService.setCaReturning(false); }, 0);
+
+        setTimeout(() => {
+            this.dataService.setCaReturning(false);
+        }, 0);
 
         this.domain.readOnly = !this.userData.menuAccessMap.SPCfrmSpcPastResults302 || this.userData.menuAccessMap.SPCfrmSpcPastResults302 !== 'E' || this.userData.businessUnitObj.buIsMasterBu !== 'F';
         $log.info("SpcPastResults:", this);
         if (!this.vari) {
             this.initLanguage(timeout);
         }
-        
+
         if (this.vari) {
             this.caTypeListGridConfig = this.getCaTypeListGridConfigs();
         } else {
@@ -122,7 +124,7 @@ class SpcPastResultsController extends ComponentController {
 
     setRecord(record) {
         this.domain.currentSelectedRecord = record;
-        if(Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object) {
+        if (Object.keys(this.domain.currentSelectedRecord).length === 0 && this.domain.currentSelectedRecord.constructor === Object) {
             this.domain.sessionAvailable = false;
         } else {
             this.domain.sessionAvailable = true;
@@ -132,8 +134,8 @@ class SpcPastResultsController extends ComponentController {
 
     createCa() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-        }
+            "businessUnit": this.userData.businessUnit,
+        };
         this.spcPastResultsService.getCaTypesListForSpc(params).then(data => {
             $log.info('Received: ', data);
             if (data.message) {
@@ -144,7 +146,7 @@ class SpcPastResultsController extends ComponentController {
                 if (this.caTypeListGridData.length > 1) {
                     angular.element('#caTypeModal').modal('show');
                 } else if (this.caTypeListGridData.length == 1) {
-                    this.createCaWithCaType(this.caTypeListGridData[0].type)
+                    this.createCaWithCaType(this.caTypeListGridData[0].type);
                 } else {
                     this.messageDialogBoxService.show(this.vari[0].NO_TYPES_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
                 }
@@ -154,57 +156,204 @@ class SpcPastResultsController extends ComponentController {
 
     selectedCaType() {
         let rows = getGridInstance(this.spcPartResultsCaTypeGridContainer).getSelectedRowsData();
-        if(rows.length > 0) {
+        if (rows.length > 0) {
             this.createCaWithCaType(rows[0]);
         }
     }
 
+    getSetup() {
+        if (!this.setup) {
+            let params = { "businessUnit": this.userData.businessUnit };
+            return this.dataService.listSpcSetups(params).then(data => {
+                if (data.data.message) {
+                    let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                } else if (data.data.spcSetupList.length > 0) {
+                    this.setup = data.data.spcSetupList[0];
+                    return true;
+                } else {
+                    this.messageDialogBoxService.show(this.vari[0].NO_SPC_SETUP_AVAILABLE, this.enums.MESSAGE_DIALOG_BOX.OK);
+                    return false;
+                }
+            });
+        } else {
+            return Promise.resolve(true);
+        }
+    }
+
     createCaWithCaType(caType) {
-        let params = {
-            loginId: this.userData.loginId,
-            isCaCreating: true,
-            isCaUpdating: false,
-            isCaDeleting: false,
-            userAcceptedAllWarnings : true,
-            businessUnit: this.userData.businessUnit,
-            correct: {
-                caType: caType.type,
-                caStatus: 'NEW',
-                caPn: this.domain.currentSelectedRecord.partNumber,
-                caPnRev: this.domain.currentSelectedRecord.partRevision,
-                workOrder: this.domain.currentSelectedRecord.workOrder,
-                businessUnit: this.userData.businessUnit,
-                typeRev: 1
-            },
-            followupText: '',
-            effectivenessText: '',
-            dateExtendedComments: ''
-        };
-        this.spcPastResultsService.saveCaIdentification(params).then(data => {
-            if(data.isSuccess) {
-                this.handleCreatedCaRecord(data.caRecord, caType);
-            } else {
-                this.messageDialogBoxService.show('Unable to create CA! This should never happen!', this.enums.MESSAGE_DIALOG_BOX.OK);
-            }
+        this.getSetup().then(() => {
+            let params_ = {
+                "partNumber":   this.domain.currentSelectedRecord.partNumber,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
+            this.dataService.getItemMaster(params_).then(data => {
+                let itemMaster = data.data.itemMaster;
+                if (!itemMaster) {
+                    itemMaster = {};
+                }
+                let workOrderPromise;
+                if (this.domain.currentSelectedRecord.workOrder) {
+                    let params__ = {
+                        "workOrder":    this.domain.currentSelectedRecord.workOrder,
+                        "businessUnit": this.domain.currentSelectedRecord.businessUnit
+                    };
+                    workOrderPromise = this.dataService.getWorkOrder(params__);
+                } else {
+                    workOrderPromise = Promise.resolve({ "data": { "workOrder": null } });
+                }
+                workOrderPromise.then(data => {
+                    let workOrder = data.data.workOrder;
+                    let params = {
+                        "loginId":                 this.userData.loginId,
+                        "isCaCreating":            true,
+                        "isCaUpdating":            false,
+                        "isCaDeleting":            false,
+                        "userAcceptedAllWarnings": true,
+                        "businessUnit":            this.userData.businessUnit,
+                        "correct":                 {
+                            "caType":            caType.type,
+                            "caStatus":          'NEW',
+                            "caPn":              this.domain.currentSelectedRecord.partNumber,
+                            "caPnRev":           this.domain.currentSelectedRecord.partRevision,
+                            "workOrder":         this.domain.currentSelectedRecord.workOrder,
+                            "caCommodity":       itemMaster.commRefNum,
+                            "caBuyer":           itemMaster.partBuyer,
+                            "planner":           itemMaster.partPlanner,
+                            "caDrawNum":         itemMaster.drawingNumber,
+                            "productGroup":      itemMaster.prodGroup,
+                            "productSubgroup":   itemMaster.productSubgroup,
+                            "caPartCriticality": itemMaster.partCriticalityCode,
+                            "factoryCode":       itemMaster.factoryCode,
+                            "caProject":         workOrder ? workOrder.project : null,
+                            "fracasIdentifier":  workOrder ? workOrder.fracasIdentifier : null,
+                            "workSupervisor":    workOrder ? workOrder.workSupervisor : null,
+                            "modLinkFrom":       'SPC',
+                            "modLinkSn":         this.domain.currentSelectedRecord.sessionSn,
+                            // mslLevel: itemMaster.mslLevel,
+                            // partStdCost: itemMaster.partStdCost,
+                            // partDescription: itemMaster.partDesc,
+                            "businessUnit":      this.userData.businessUnit,
+                            "typeRev":           1
+                        },
+                        "followupText":         '',
+                        "effectivenessText":    '',
+                        "dateExtendedComments": ''
+                    };
+                    this.spcPastResultsService.saveCaIdentification(params).then(data => {
+                        if (data.isSuccess) {
+                            this.handleCreatedCaRecord(data.caRecord, caType);
+                        } else {
+                            this.messageDialogBoxService.show('Unable to create CA! This should never happen!', this.enums.MESSAGE_DIALOG_BOX.OK);
+                        }
+                    });
+                });
+            });
         });
+    }
+
+    getNextDateInRange (caRecord, caType) {
+        if (caType.containment == 'T') {
+            if (caType.defaultContainDays) {
+                let params = {
+                    "businessUnit": this.userData.businessUnit,
+                    "indexDate":    caRecord.caExtension ? caRecord.caExtension : this.dateToFrmtDate(caRecord.caDateCreat),
+                    "offset":       caType.defaultContainDays
+                };
+                return this.dataService.getNextDateInRange(params).then(data => {
+                    return data.data.nextDateInRange ? this.frmtDateToDate(data.data.nextDateInRange) : null;
+                });
+            } else {
+                return Promise.resolve(new Date());
+            }
+        } else {
+            return Promise.resolve(null);
+        }
     }
 
     handleCreatedCaRecord(caRecord, caType) {
         let params = {
-            casn: caRecord.casn,
-            businessUnit: this.userData.businessUnit,
-            loginId: this.userData.loginId,
-            isCaViewOnly: false
+            "casn":         caRecord.casn,
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "isCaViewOnly": false
         };
         this.spcPastResultsService.getCaRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = vm.vari[0][data.message] ? vm.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 $log.info('getCaRecord', data);
-//                this.dataService.setCaData(data);
-                // this.dataService.setCaReturnState(this.$state.current.name);
-                this.$state.go('app.correctiveaction.caidentification', { caParams: data, caReturnState: this.$state.current.name } );
+                let caRecord = data.caResults;
+                let violation = false;
+                if (this.setup.activateControlRules) {
+                    let subgroup = this.domain.currentSelectedRecord;
+                    let xbarViolation = subgroup.xbar1OutsideZoneA === 'T' || subgroup.xbar2Of3SuccInZoneA === 'T' || subgroup.xbar4Of5SuccInZoneB === 'T' || subgroup.xbar8SuccInZoneC === 'T' || subgroup.xbar9SuccInZoneC === 'T' || subgroup.xbar6ConsTrend === 'T' || subgroup.xbar14ConsAlt === 'T' || subgroup.xbar8ConsNotInZoneC === 'T' || subgroup.xbar15ConsInZoneC === 'T';
+                    let rangeViolation = subgroup.range1OutsideZoneA === 'T' || subgroup.range2Of3SuccInZoneA === 'T' || subgroup.range4Of5SuccInZoneB === 'T' || subgroup.range8SuccInZoneC === 'T' || subgroup.range9SuccInZoneC === 'T' || subgroup.range6ConsTrend === 'T' || subgroup.range14ConsAlt === 'T' || subgroup.range8ConsNotInZoneC === 'T' || subgroup.range15ConsInZoneC === 'T';
+                    violation = xbarViolation || rangeViolation;
+                }
+                this.getNextDateInRange(caRecord, caType).then(date => {
+                    let calineDList = [
+                        {
+                            "casn":                       caRecord.casn,
+                            "caLetter":                   "A",
+                            "discrepMtsn":                0,
+                            "descriptionText":            violation ? this.getVariMessage('CA_GENERATED_FROM_AN_SPC_SESSION_WHERE_ONE_OR_MORE_CONTROL_RULES_WERE_VIOLATED') : null,
+                            "revisedBy":                  null,
+                            "revisedDate":                null,
+                            "popupComplete":              'F',
+                            "attachmentGrp":              0,
+                            "caCategory":                 '',
+                            "businessUnit":               this.userData.businessUnit,
+                            "revision":                   1,
+                            "isTextRevised":              violation ? 'T' : 'F',
+                            "processCode":                '',
+                            "caLetterOrd":                0,
+                            "isPopupRevised":             'F',
+                            "isAttachmentRevised":        'F',
+                            "eraImplemented":             'F',
+                            "eraPerformedBy":             '',
+                            "dateEraComplete":            null,
+                            "eraMtsn":                    0,
+                            "eraAttachmentGrp":           0,
+                            "isEraTextRevised":           'F',
+                            "isEraAttachmentRevised":     'F',
+                            "containImplemented":         'F',
+                            "containPerformedBy":         '',
+                            "dateContainComplete":        null,
+                            "containMtsn":                0,
+                            "containAttachmentGrp":       0,
+                            "isContainTextRevised":       'F',
+                            "isContainAttachmentRevised": 'F',
+                            "d2ProblemDefined":           'F',
+                            "dateContainmentDue":         date,
+                            "isLetterDeleted":            'F',
+                            "defectLocation":             '',
+                            "riskCompleted":              'F',
+                            "riskCompletedBy":            '',
+                            "dateRiskCompleted":          null,
+                            "riskMtsn":                   0,
+                            "riskAttachmentGrp":          0,
+                            "isRiskTextRevised":          'F',
+                            "isRiskAttachmentRevised":    'F',
+                            "riskAssessmentLevel":        ''
+                        }
+                    ];
+                    let params_ = {
+                        "caLineDList":   calineDList,
+                        "casn":          caRecord.casn,
+                        "businessUnit":  this.userData.businessUnit,
+                        "loginId":       this.userData.loginId,
+                        "correct":       caRecord,
+                        "riskInitiated": false
+                    };
+                    //                  this.dataService.setCaData(data);
+                    // this.dataService.setCaReturnState(this.$state.current.name);
+                    this.dataService.saveCaDiscrepancy(params_).then(() => {
+                        this.$state.go('app.correctiveaction.caidentification', { "caParams": data, "caReturnState": this.$state.current.name } );
+                    });
+                });
             }
         });
     }

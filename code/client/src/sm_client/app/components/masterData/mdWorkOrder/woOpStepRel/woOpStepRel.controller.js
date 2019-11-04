@@ -1,4 +1,4 @@
-// LINT_TAG 125CCB39605023626A3EC1C415202473F5480A1AB80607C3FE518AFADF07412F
+// LINT_TAG 5A162A8670D0D3C6EF768BEC82185C631BC48926B04DE3692B7796DDEA1D2496
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -10,6 +10,7 @@ import { openWorkCenterFindForm } from '../../../common/workCenterFindForm/workC
 import { openProcessCodeFindForm } from '../../../common/processCodeFindForm/processCodeFindForm.controller';
 import { openAssetNumberFindForm } from '../../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openSkillLevelFindForm } from '../../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 
 class WOOpStepRelController extends MasterDataController {
     constructor(woOpStepRelService, dataService, $state, mdworkorderdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
@@ -24,6 +25,7 @@ class WOOpStepRelController extends MasterDataController {
         this.vari = this.dataService.returnLanguage();
         this.parentScope = $scope.$parent.$parent.vm;
         this.isScreenReadOnly = true;
+        this.findFormLoaded = {};
 
         if (this.domain.mdSetup.alwEditWorkOrder == 'T' && this.domain.selectedListRow && this.domain.selectedListRow.workOrderStatus != 'CLS') {
             this.isScreenReadOnly = false;
@@ -80,8 +82,6 @@ class WOOpStepRelController extends MasterDataController {
 
         this.setupAttachBars(this.stepOrderAttachSettings);
 
-        this.gridListConfig = this.getListGridConfigs();
-
         $scope.$on('tip:logout', () => {
             $log.info("woOpStepRel tip:logout");
             self.removeOrAddListeners(false);
@@ -111,7 +111,9 @@ class WOOpStepRelController extends MasterDataController {
         this.workOrderStepGridContainer = this.enums.WO_OPERATION_STEP_GRID_CONTAINER;
         this.workOrderStepGridGenericName = this.enums.WO_OPERATION_STEP_GRID_GENERIC_NAME;
         this.operationCodes = [];
-        this.getOperationCodes();
+        this.getOperationCodes().then(data=>{
+            this.gridListConfig = this.getListGridConfigs();
+        });
         if (this.userData.businessUnitObj.allowEditRouteFromHost == "F") {
             this.allowEditRouteFromHost = false;
         } else {
@@ -316,7 +318,16 @@ class WOOpStepRelController extends MasterDataController {
                         } else {
                             this.domain.currentGridResults[this.domain.currentWORecordIndex] = data.data.workOrder;
                         }
-                        this.domain.selectedListRow = data.data.workOrder;
+                        if (this.domain.selectedListRow == null) {
+                            this.domain.selectedListRow = {};
+                        }
+                        if (data.data.workOrder == null) {
+                            data.data.workOrder = {};
+                        }
+                        this.domain.selectedListRow = {
+                            ...this.domain.selectedListRow,
+                            ...data.data.workOrder
+                        };
                         this.convertDates(this.domain.selectedListRow);
                         this.auditTrailRouteRev = this.domain.selectedListRow.routeRev;
                         this.maxRouteRev = this.domain.selectedListRow.routeRev;
@@ -418,7 +429,7 @@ class WOOpStepRelController extends MasterDataController {
             //     e.component.selectRowsByIndexes(self.newRec);
             // }
             var index = self.opStepListGridData.indexOf(e.data);
-            if ((self.opRecordedEdited == true && index != self.selectedStepIndex) || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)) {
+            if ((self.opRecordedEdited == true && e.key != self.selectedStep) || (e.key && e.key.fromHost == "T" && !this.allowEditRouteFromHost)) {
                 e.cancel = true;
             }
         };
@@ -457,15 +468,35 @@ class WOOpStepRelController extends MasterDataController {
                     };
                 }
                 if (col.dataField === 'operationCode') {
-                    col.lookup = {
-                        "dataSource": function (options) {
-                            var dataSourceConfiguration = {
-                                "store": self.operationCodes
-                            };
-                            return dataSourceConfiguration;
-                        },
-                        "valueExpr":   'operationCode',
-                        "displayExpr": 'operationCode'
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.operationCode) {
+                            container.append(`${options.data.operationCode} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.operationCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
                     };
                 }
                 if (col.dataField === 'deptCode') {
@@ -477,6 +508,26 @@ class WOOpStepRelController extends MasterDataController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.departmentFind(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.deptCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.departmentFind(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -491,6 +542,26 @@ class WOOpStepRelController extends MasterDataController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.processCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openProcessCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
                 if (col.dataField === 'toolNum') {
                     col.cellTemplate = (container, options) => {
@@ -501,6 +572,26 @@ class WOOpStepRelController extends MasterDataController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.toolNum,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openAssetNumberFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -515,6 +606,26 @@ class WOOpStepRelController extends MasterDataController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.skillLevel,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
                 if (col.dataField === 'workCenter') {
                     col.cellTemplate = (container, options) => {
@@ -527,6 +638,26 @@ class WOOpStepRelController extends MasterDataController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.workCenter,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             });
         };
@@ -535,44 +666,331 @@ class WOOpStepRelController extends MasterDataController {
             $log.info('onEditorPreparing', e);
 
             if (e.dataField == "operationCode") {
+                e.editorElement.addClass( "uppercase" );
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
-                    e.row.data.operationCode = args.value;
-                    for (var i = 0; i < self.operationCodes.length; i++) {
-                        if (self.operationCodes[i].operationCode == args.value) {
-                            e.row.data.opcodeRevision = self.operationCodes[i].revision;
-                            // e.row.data.fromHost = self.operationCodes[i].opControlFromHost;
-                            e.row.data.opControlInspection = self.operationCodes[i].opControlInspection;
-                            e.row.data.opControlManufacturing = self.operationCodes[i].opControlManufacturing;
-                            e.row.data.opControlOsp = self.operationCodes[i].opControlOsp;
-                            e.row.data.reworkStep = self.operationCodes[i].reworkStep;
-                            // e.row.data.hostOrganization = self.operationCodes[i].hostOrganization;
-                            // e.row.data.hostMrpType = self.operationCodes[i].hostMrpType;
-                            e.row.data.businessUnit = self.operationCodes[i].businessUnit;
-                            e.row.data.launchExternalType = self.operationCodes[i].launchExternalType;
-                        }
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
                     }
-
+                    e.row.data.operationCode = args.value.toUpperCase();
+                    self.fillRowOpCodeDesc(e.row.data);
                     self.domain.recordEdited = true;
                     self.opRecordedEdited = true;
                 };
-            }
-
-            if (e.dataField != "operationCode") {
+            } else if (e.dataField == "skillLevel") {
+                e.editorElement.addClass( "uppercase" );
                 e.editorOptions.onValueChanged = function (args) {
-                    if (self.opRecordedEdited == false) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
                         self.selectedStepCopy = angular.copy(self.selectedStep);
                     }
-                    $log.info('onValueChanged', args);
-                    e.setValue(args.value);
-                    self.opRecordedEdited = true;
+                    e.row.data.skillLevel = args.value.toUpperCase();
                     self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "toolNum") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.toolNum = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "processCode") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.processCode = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "priorityOverrideType") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.priorityOverrideType = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "altOperation") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.altOperation = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "operationHours") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.operationHours = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "reworkType") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.reworkType = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "reworkStep") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.reworkStep = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "workCenter") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.workCenter = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "deptCode") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.deptCode = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "opControlOsp") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.opControlOsp = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "opControlManufacturing") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.opControlManufacturing = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "opControlInspection") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.opControlInspection = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "qtyMfg") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.qtyMfg = args.value;
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "qtyNcr") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.qtyNcr = args.value;
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "qtyScrap") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.qtyScrap = args.value;
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "qtyAccepted") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.qtyAccepted = args.value;
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "launchExternalType") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.launchExternalType = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "operationStatus") {
+                e.editorElement.addClass( "uppercase" );
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.operationStatus = args.value.toUpperCase();
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "stepOrderSub") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.stepOrderSub = args.value;
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "stepOrderDesc") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.stepOrderDesc = args.value;
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
+                };
+            } else if (e.dataField == "stepOrder") {
+                e.editorOptions.onValueChanged = function (args) {
+                    $log.info('onValueChanged', args);
+                    if (!self.opRecordedEdited) {
+                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                    }
+                    e.row.data.stepOrder = args.value;
+                    self.domain.recordEdited = true;
+                    self.opRecordedEdited = true;
                 };
             }
         };
 
         return gridConfig;
     }
+
+    openOperationFindForm(index) {
+        if (this.domain.active && !this.isScreenReadOnly) {
+            let datagrid = getGridInstance(this.workOrderStepGridContainer);
+            this.gridKey = datagrid.getKeyByRowIndex(index);
+            if (this.opRecordedEdited) {
+                if (this.selectedStep !== this.gridKey) {
+                    return;
+                }
+            }
+            this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
+            this.selectedStep = this.gridKey;
+            datagrid.selectRows(this.selectedStep, false);
+            this.findFormLoaded.operationFindForm = true;
+            this.timeout(() => {
+                let params = {
+                };
+                openOperationFindForm(this, params, false);
+            }, 0);
+        }
+    }
+
+    selectOperationFind (rows) {
+        // this.findFormLoaded.operationFindForm = false;
+        if (rows && rows.length > 0 && rows[0] && rows[0].operationCode) {
+            if (!this.opRecordedEdited) {
+                this.selectedStepCopy = angular.copy(this.selectedStep);
+            }
+            this.gridKey.operationCode = rows[0].operationCode;
+            this.gridKey.operationDesc = rows[0].operationDesc;
+            this.gridKey.opcodeRevision = rows[0].revision;
+            // this.gridKey.fromHost = rows[0].opControlFromHost;
+            this.gridKey.opControlInspection = rows[0].opControlInspection;
+            this.gridKey.opControlManufacturing = rows[0].opControlManufacturing;
+            this.gridKey.opControlOsp = rows[0].opControlOsp;
+            this.gridKey.reworkStep = rows[0].reworkStep;
+            // this.gridKey.hostOrganization = rows[0].hostOrganization;
+            // this.gridKey.hostMrpType = rows[0].hostMrpType;
+            this.gridKey.businessUnit = rows[0].businessUnit;
+            this.gridKey.launchExternalType = rows[0].launchExternalType;
+            this.gridKey.planNumber = rows[0].planNumber;
+            this.gridKey.planRevision = rows[0].planRevision;
+            this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
+        }
+    }
+
+    fillRowOpCodeDesc (row) {
+        for (let j = 0; j < this.operationCodes.length; j++) {
+            if (row.operationCode == this.operationCodes[j].operationCode) {
+                row.operationDesc = this.operationCodes[j].operationDesc;
+                row.opcodeRevision = this.operationCodes[j].revision;
+                // row.fromHost = this.operationCodes[j].opControlFromHost;
+                row.opControlInspection = this.operationCodes[j].opControlInspection;
+                row.opControlManufacturing = this.operationCodes[j].opControlManufacturing;
+                row.opControlOsp = this.operationCodes[j].opControlOsp;
+                row.reworkStep = this.operationCodes[j].reworkStep;
+                // row.hostOrganization = this.operationCodes[j].hostOrganization;
+                // row.hostMrpType = this.operationCodes[j].hostMrpType;
+                row.businessUnit = this.operationCodes[j].businessUnit;
+                row.launchExternalType = this.operationCodes[j].launchExternalType;
+                row.planNumber = this.operationCodes[j].planNumber;
+                row.planRevision = this.operationCodes[j].planRevision;
+            }
+        }
+    }
+
+    // fillOpCodeDesc() {
+    //     if (this.opStepListGridData) {
+    //         for (let i = 0; i < this.opStepListGridData.length ; i++) {
+    //             this.fillRowOpCodeDesc(this.opStepListGridData[i]);
+    //         }
+    //     }
+    // }
 
     getRouteCodeData() {
         if (this.domain.selectedListRow && this.auditTrailRouteRev <= this.domain.selectedListRow.routeRev && this.auditTrailRouteRev != null) {
@@ -600,7 +1018,7 @@ class WOOpStepRelController extends MasterDataController {
             "businessUnit": this.userData.businessUnit,
         };
 
-        this.dataService.getRoutingOpCodes(params).then(data => {
+        return this.dataService.getAllRoutingOpCodes(params).then(data => {
             $log.info('routingList: ', data);
             if (data.data.message) {
                 this.warningMessage = this.getVariMessage(data.data.message);

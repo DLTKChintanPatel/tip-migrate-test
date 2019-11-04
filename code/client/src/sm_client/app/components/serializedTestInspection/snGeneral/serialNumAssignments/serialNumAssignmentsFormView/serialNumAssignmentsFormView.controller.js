@@ -11,7 +11,6 @@ import { openWorkOrderFindForm } from '../../../../common/workOrderFindForm/work
 import GridController from '../../../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../../../grid/grid.controller';
 
-
 class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
     constructor(serialNumAssignmentsFormViewService, dataService, $state, serialnumassignmentsdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('serialNumAssignmentsFormView', dataService, serialnumassignmentsdomain, serialNumAssignmentsFormViewService, $state, $stateParams, $q, $scope, $timeout, $location);
@@ -24,14 +23,14 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         this.serialNumAssignmentsFormViewService = serialNumAssignmentsFormViewService;
         this.parentScope = $scope.$parent.$parent.vm;
         this.userData = this.dataService.getUser().getUserData();
-        this.dataService = dataService
+        this.dataService = dataService;
 
         this.historyListGridContainer = this.enums.SN_SERIAL_ASSIGNS_HIST_LIST_GRID_CONTAINER;
         this.historyListGenericName = this.enums.SN_SERIAL_ASSIGNS_HIST_LIST_GENERIC_NAME;
         this.historyList = [];
 
         var self = this;
-        
+
 
         $scope.$on( 'tip:logout', () => {
             $log.info("serialNumAssignmentsFormView tip:logout");
@@ -47,18 +46,19 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
             }
         });
 
-
         $scope.$on( 'LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event,arg){
+        $scope.$on('RECORD_CHANGED_OR_SAVED_OR_CANCELED', function(event, arg) {
             self.loadCommentData();
-         });
+        });
 
         this.initAttachmentBars();
-        
-        this.timeout(() => { this.loadCommentData(); }, 0);
+
+        this.timeout(() => {
+ this.loadCommentData(); 
+}, 0);
     }
 
     initAttachmentBars () {
@@ -77,26 +77,24 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         this.setupAttachBars( this.snAttachmentSettings );
     }
 
-    
-    loadCommentData(){
-        if(this.domain.selectedListRow){
+    loadCommentData() {
+        if (this.domain.selectedListRow) {
             this.domain.selectedListRow.dateModifiedString = this.domain.selectedListRow ? this.frmtDateToDate(this.domain.selectedListRow.dateModified) : "";
         }
         $('#snComments').attr('contenteditable', !this.isSerialNumAssignmentsViewOnly());
         this.loadCommentsTextData();
     }
 
-    loadCommentsTextData(){
-        $("#snComments").html("");
+    loadCommentsTextData() {
+        this.snComments = "";
         this.snAttachmentSettings.attachmentGrp = 0;
-        if(this.domain.selectedListRow){
-            $('#snComments').attr('contenteditable',!this.isSerialNumAssignmentsViewOnly());
+        if (this.domain.selectedListRow) {
             this.snAttachmentSettings.attachmentGrp = this.domain.selectedListRow.custSnAttachmentGrp;
             this.snAttachmentSettings.isViewOnly = this.isSerialNumAssignmentsViewOnly();
             let memoTextReqDto = {
-                "moduleType": "G",
-                "rStatus": "A",
-                "mtsn": this.domain.selectedListRow.custSnMtsn,
+                "moduleType":   "G",
+                "rStatus":      "A",
+                "mtsn":         this.domain.selectedListRow.custSnMtsn,
                 "businessUnit": this.domain.selectedListRow.businessUnit
             };
 
@@ -105,124 +103,119 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
                     .then(data => {
                         if (data && data.memoHtml !== null && data.memoHtml !== "") {
                             this.snComments = data.memoHtml;
-                            $("#snComments").html(this.snComments);
-                            this.domain.selectedListRow.commentsText = this.snComments
-                        }
-                        else{
-                            $("#snComments").html("");
+                            this.domain.selectedListRow.commentsText = this.snComments;
+                        } else {
+                            this.snComments = "";
                         }
                     });
+            } else {
+                this.snComments = "";
             }
-            else{
-                $("#snComments").html("");
-            }
-        }
-        else{
-            $('#snComments').attr('contenteditable',false);
+        } else {
+            $('#snComments').attr('contenteditable', false);
         }
     }
 
-    snAttachmentSaveEvent(attachmentGrp){
+    snAttachmentSaveEvent(attachmentGrp) {
         this.domain.selectedListRow.custSnAttachmentGrp = attachmentGrp;
         this.domain.selectedListRow.isCustSnAttachmentRevised = "T";
         this.dataModified();
     }
 
-    commentChanged(){
-        this.domain.selectedListRow.commentsText = $("#snComments").html();
+    commentChanged() {
+        this.domain.selectedListRow.commentsText = this.snComments;
         this.domain.selectedListRow.isCustSnTextRevised = "T";
         this.dataModified();
     }
 
-    openLocationFindFormModal(){
+    openLocationFindFormModal() {
         angular.element("#locationQuery").modal("show");
-        openLocationFindForm(this, {"moduleType" : "SN"}, false);
+        openLocationFindForm(this, { "moduleType": "SN" }, false);
     }
 
-    locationFindFormGridClickOK(selectedRows){
-        angular.element('#locationQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    locationFindFormGridClickOK(selectedRows) {
+        angular.element('#locationQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.locateCode = selectedRows[0].locateCode;
             this.dataModified();
         }
     }
 
-    openProjectFindFormModal(){
-        angular.element("#projectQuery").modal("show")
+    openProjectFindFormModal() {
+        angular.element("#projectQuery").modal("show");
         openProjectFindForm(this, {}, false, false);
     }
 
-    projectFindFormGridClickOK(selectedRows){
-        angular.element('#projectQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    projectFindFormGridClickOK(selectedRows) {
+        angular.element('#projectQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.project = selectedRows[0].project;
             this.dataModified();
         }
     }
 
-    openContractFindFormModal(){
-        angular.element("#contractQuery").modal("show")
+    openContractFindFormModal() {
+        angular.element("#contractQuery").modal("show");
         openContractFindForm(this, false);
     }
 
-    contractFindFormGridClickOK(selectedRows){
-        angular.element('#contractQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    contractFindFormGridClickOK(selectedRows) {
+        angular.element('#contractQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.contract = selectedRows[0].contract;
             this.dataModified();
         }
     }
 
-    openCustomerFindFormModal(){
-        angular.element("#customerQuery").modal("show")
+    openCustomerFindFormModal() {
+        angular.element("#customerQuery").modal("show");
         openCustomerFindForm(this);
     }
 
-    customerFindFormGridClickOK(selectedRows){
-        angular.element('#customerQuery').modal("hide")
-        if(selectedRows && selectedRows.length > 0){
+    customerFindFormGridClickOK(selectedRows) {
+        angular.element('#customerQuery').modal("hide");
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.customerNumber = selectedRows[0].customer;
             this.dataModified();
         }
     }
 
-    openWorkOrderFindFormModal(){
-        angular.element("#WorkOrderFind").modal("show")
+    openWorkOrderFindFormModal() {
+        angular.element("#WorkOrderFind").modal("show");
         openWorkOrderFindForm(this, null, null);
     }
 
-    selectWorkOrderFind(selectedListRow){
-        angular.element("#WorkOrderFind").modal("hide")
-        if(selectedListRow){
+    selectWorkOrderFind(selectedListRow) {
+        angular.element("#WorkOrderFind").modal("hide");
+        if (selectedListRow) {
             this.domain.selectedListRow.workOrder = selectedListRow.workOrder;
             this.dataModified();
         }
     }
 
-    openPartNumberFindFormModal(){
+    openPartNumberFindFormModal() {
         openPartNumberFindForm(this, true);
     }
 
-    partNumberFindFormGridClickOK(selectedRows){
+    partNumberFindFormGridClickOK(selectedRows) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
-        if(selectedRows && selectedRows.length > 0){
+        if (selectedRows && selectedRows.length > 0) {
             this.domain.selectedListRow.partNumber = selectedRows[0].partNumber;
             this.dataModified();
         }
     }
 
-    openAuditTrail(){
-        let params ={
-            partNumber: this.domain.selectedListRow.partNumber,
-            serialnum: this.domain.selectedListRow.serialnum,
-            businessUnit: this.domain.selectedListRow.businessUnit
-        }
+    openAuditTrail() {
+        let params = {
+            "partNumber":   this.domain.selectedListRow.partNumber,
+            "serialnum":    this.domain.selectedListRow.serialnum,
+            "businessUnit": this.domain.selectedListRow.businessUnit
+        };
         this.serialNumAssignmentsFormViewService.getGSerialAssignHistList(params).then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element("#warningMessSerialNumAssignmentsQueryModal").modal("show");
-            }
-            else{
+            } else {
                 angular.element("#serialNumAssignmentsAuditModal").modal("show");
                 this.internalCustSnRelHistoryListGridConfig = this.getHistoryListGridConfig(this);
                 this.historyList = data.gSerialAssignAuditList;
@@ -256,7 +249,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.stateStoring = initGridStateStoring( this, this.historyListGridContainer, this.historyListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
@@ -266,7 +259,7 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
         };
         return gridConfig;
     }
-   
+
 
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
@@ -292,8 +285,30 @@ class SerialNumAssignmentsFormViewController extends SerialNumAssignments {
                 break;
         }
         return doLogout;
-     }
-  
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.commentChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isSerialNumAssignmentsViewOnly()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.snComments',
+            "readOnly": 'vm.isSerialNumAssignmentsViewOnly()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default SerialNumAssignmentsFormViewController;

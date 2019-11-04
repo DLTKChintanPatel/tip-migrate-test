@@ -54,7 +54,7 @@
         <div>
             <div class="row">
                 <div class="col-sm-12" id="approvalsContainer">
-                    <div id="instructionsMemo" contenteditable="false" ng-disabled="true" ng-model="vm.memoText" class="form-control input-md" style="overflow:auto;resize:both;height:100px" readonly></div>
+                    <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigForIns()"></div>
                 </div>
             </div>
             <div class="row">
@@ -115,7 +115,7 @@
                 <form  class="form-horizontal" role="form">
                     <div class="row">
                         <div class="col-sm-12">
-                            <div class="form-control input-md" ng-model="vm.memoTextModal" contenteditable="true" style="overflow:auto;resize:both;height:300px"></div>
+                            <div id="instructionsMemoCommentsContainer" dx-html-editor="vm.getEditorConfigForComments()"></div>
                         </div>
                     </div>
                     <div class="row">

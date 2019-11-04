@@ -1,4 +1,4 @@
-// LINT_TAG A469C9EB76B65DFB4117F605E2B41AD439845598A3B32E41EE95CC0D0710D32E
+// LINT_TAG 9C82F1A5DA8AC9DD7073353CB84E975E5FE409C5F35B67768CE8D9B60553CC68
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1792,6 +1792,9 @@ class IpInspectResultController extends IpInspectController {
                     this.openIpNcCriteriaSelect( "save", null, null, null, "save" );
                 }, 250 );
             }
+        } else {
+            let warningMessage = this.vari[0].NO_FAILED_CRITERIA;
+            this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
         }
     }
 
@@ -3131,6 +3134,30 @@ class IpInspectResultController extends IpInspectController {
                 this.traceHistoryMemoText = res.data.text;
             }
         });
+    }
+
+    getEditorConfigForInspRem() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 150;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            $log.info('onContentReady');
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateInstructionRemarks();
+                }
+            });
+        };
+        editorConfig.readOnly = '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentInspectorRemarks',
+            "readOnly": '!vm.canEditIP() || (vm.domain.inspectDetails.ipRec.inspStatus == "C" && this.domain.inspectDetails.ipPwadmin.editClosedInsp == "F")',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

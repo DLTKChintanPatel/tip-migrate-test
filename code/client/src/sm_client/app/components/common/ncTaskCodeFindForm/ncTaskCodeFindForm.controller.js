@@ -1,4 +1,4 @@
-// LINT_TAG 876CBA3B8E43F808CC51D112BCF3B1A6081B2DE9403B644C4E0A2F5BAD15D9F5
+// LINT_TAG B7DE6E15E3D877966520B5BCD18A742E174383657352403BC94D83ECC1C34C30
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -10,24 +10,23 @@ var multiSelect = false;
 class NcTaskCodeFindFormController {
     constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'ncTaskCodeFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.taskCodeListGridContainer = 'taskCodeListGridContainer'
+        this.taskCodeListGridContainer = 'taskCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
 
-
         this.taskCodeAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "G",
+            "isViewOnly":          true,
+            "moduleType":          "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.taskCodeAttachSettings);
@@ -48,33 +47,32 @@ class NcTaskCodeFindFormController {
     initialize() {
         this.taskCodeListGridConfig = this.getTaskCodeListGridConfig();
         this.taskCodeListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findTaskCodes() {
         angular.element('#fndTaskCoResult').trigger('click');
         this.taskCodeListGridData = [];
         let params = {
-            taskCode: this.findForm.taskCode,
-            taskDesc: this.findForm.taskDesc,
-            businessUnit: this.userData.businessUnit,
-            skillLevel: this.findForm.skillLevel
-        }
+            "taskCode":     this.findForm.taskCode,
+            "taskDesc":     this.findForm.taskDesc,
+            "businessUnit": this.userData.businessUnit,
+            "skillLevel":   this.findForm.skillLevel
+        };
         this.dataService.findTaskCodeList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#taskCodeQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.taskCodeListGridData = data.data.taskCodeList;
                 this.isOKDisabled = (!this.taskCodeListGridData || (this.taskCodeListGridData.length == 0));
             }
@@ -87,9 +85,9 @@ class NcTaskCodeFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -105,36 +103,36 @@ class NcTaskCodeFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.taskCodeRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.getTaskCodeNotesData(e.data);
             this.taskCodeRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
     getTaskCodeListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'taskCode',
-                caption: lang.TASK_CODE
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'taskDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'taskDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'skillLevel',
-                caption: lang.SKILL_LEVEL
+                "alignment": 'center',
+                "dataField": 'skillLevel',
+                "caption":   lang.SKILL_LEVEL
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -143,8 +141,7 @@ class NcTaskCodeFindFormController {
     clickNcTaskCodeOkFunction() {
         let dataGrid = getGridInstance(this.taskCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.ncTaskCodeFindFormGridClickOK(selectedRows)
-
+        parentScope.ncTaskCodeFindFormGridClickOK(selectedRows);
     }
 
     getTaskCodeNotesData(data) {
@@ -174,15 +171,12 @@ class NcTaskCodeFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.taskCodeRowData = {}
+        this.findForm = {};
+        this.taskCodeRowData = {};
     }
-
 }
 
 export function openNcTaskCodeFindForm(pageScope, selectionModeMultiple) {
-    angular.element('#taskCodeQuery').trigger('click');
-    
     parentScope = pageScope;
 
     if (selectionModeMultiple) {
@@ -195,7 +189,7 @@ export function openNcTaskCodeFindForm(pageScope, selectionModeMultiple) {
         multiSelect = false;
     }
 
-    angular.element('#findtaskCodeQuery').trigger('click');
+    angular.element('#fndtaskCodeQuery').trigger('click');
 }
 
 export default NcTaskCodeFindFormController;

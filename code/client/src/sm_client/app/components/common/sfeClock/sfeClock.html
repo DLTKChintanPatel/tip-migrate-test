@@ -44,7 +44,85 @@
 <tipnonconformancefindform lang='vm.vari[0]' pagescope='vm'></tipnonconformancefindform>
 <tiptwopaneform lang='vm.vari[0]' pagescope='vm'></tiptwopaneform>
 
-<div class="modal3 fade" id="sfeClockWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="sfeClockMultiModal" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">{{vm.vari[0].CURRENT_CLOCKED_IN_USERS}}</h5>
+                <div class="row margin-btn-rows">
+                    <button type="button" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOn()">{{vm.vari[0].CLOCK_ON}}</button>
+                    <button type="button" ng-disabled="vm.sfeClockGridData.length < 1" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOff()">{{vm.vari[0].CLOCK_OFF}}</button>
+                    <button type="button" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiCancel()">{{vm.vari[0].CANCEL}}</button>
+                    <button type="button" ng-disabled="!vm.loginid || vm.loginAuthenticated != vm.loginid" class="btn btn-sm btn-default btn-primary" ng-click="vm.sfeClockMultiOK()">{{vm.vari[0].OK}}</button>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-4 col-sm-12">
+                        <div>
+                            <label>{{vm.vari[0].LOGIN_ID}}</label>
+                            <input type="text" ng-model="vm.loginid" class="form-control input-sm" ng-disabled="vm.isLoginDisabled || !vm.onFlag" name="none" autocomplete="off" ng-change="vm.loginChanged()"/>
+                        </div>
+                    </div>
+                    <div class="col-md-5 col-sm-12">
+                        <div>
+                            <label>{{vm.vari[0].PASSWORD}}</label>
+                            <input id="pwInput" type="password" ng-model="vm.password" class="form-control input-sm" ng-disabled="vm.isPwDisabled || (vm.loginid && vm.loginAuthenticated == vm.loginid)" name="none" autocomplete="off"/>
+                        </div>
+                    </div>
+                    <div class="col-md-3 col-sm-12">
+                        <div>
+                            <label>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</label>
+                            <button type="button" class="btn btn-sm btn-default" ng-disabled="!vm.loginid || vm.loginAuthenticated == vm.loginid" ng-click="vm.sfeClockAuth()">{{vm.vari[0].AUTHENTICATE}}</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows" ng-disabled="vm.laborTypeDisable">
+                    <div class="col-sm-12">
+                        <span><b>{{vm.vari[0].BEGIN_CHARGING_TIME_TO_THIS_OPERATION}}</b><br/></span>
+                    </div>
+                    <div class="col-sm-3">
+                        <label>
+                            {{vm.vari[0].LABOR_TYPE}}:
+                        </label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="SET"><label> {{vm.vari[0].SETUP}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = true" ng-disabled="vm.laborTypeDisable" value="REG"><label> {{vm.vari[0].REGULAR}}</label>
+                    </div>
+                    <div class="col-sm-3">
+                        <input type="radio"  ng-model="vm.laborType" ng-click="vm.isNcNumberDisabled = false" ng-disabled="vm.laborTypeDisable" value="REW"><label> {{vm.vari[0].REWORK}}</label>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-5 has-feedback">
+                        <label>{{vm.vari[0].NC_NUMBER}}</label>
+                        <input type="text" ng-model="vm.ncNumber" class="form-control input-sm" ng-disabled="vm.isLoginDisabled || vm.laborTypeDisable || vm.isNcNumberDisabled" name="none" autocomplete="off"/><span ng-click="!vm.isNcNumberDisabled && vm.openNcNumberFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback "><i class="fa fa-ellipsis-v"/></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-sm-12">
+                        <tipgrid
+                            gridcontainer="vm.sfeClockGridContainer"
+                            gridconfig="vm.sfeClockGridConfig"
+                            results="vm.sfeClockGridData"
+                            gridcanedit="vm.sfeClockgridCanEdit"
+                            lang="vm.vari[0]"
+                            pagescope="vm">
+                        </tipgrid>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="modal3" id="sfeClockWarning" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

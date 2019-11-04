@@ -11,10 +11,18 @@
             </span>
         </div>
         <div class="row" ng-if="vm.activateBySiteCode">
-            <span style="display:inline-block" class="pull-right">
+            <span style="display:inline-block" class="pull-left">
+                <!-- <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button> -->
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.createAddress()" ng-hide="vm.isSmAddressViewOnly">{{vm.vari[0].NEW}}</button>
             </span>
         </div>
+
+        <!-- <div class="row">
+            <span style="white-space:nowrap; display:inline-block" class="pull-left">
+                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited" ng-click="vm.createAddress()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" ng-disabled="vm.isSmAddressViewOnly || vm.addressEdited || vm.smRecord.useForReports == 'T'" ng-click="vm.clickDeleteAddress()"><span class="glyphicon glyphicon-minus"></span></button>
+            </span>
+        </div> -->
         <!-- <tipadminuidrawer  sortable-obptions="vm.sortableOptionsSMDrawer" elements-array="vm.adminDrawerView" lang="vm.vari[0]" is-visible="true"></tipadminuidrawer> -->
         <div>
             <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsCriticalView" ng-model="vm.criticalView">

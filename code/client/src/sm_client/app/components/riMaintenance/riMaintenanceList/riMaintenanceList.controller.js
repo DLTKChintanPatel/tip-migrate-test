@@ -1,4 +1,4 @@
-// LINT_TAG A64B7C3CB1C4693A62DD46CD464EF0700FE3AE8102C33E8FB343F03C2E793FC2
+// LINT_TAG 915FFB9D1980C42EE8450A9FA1E967CF15FF2801DA52AC175E0FBF4590BFA112
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -25,6 +25,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.riMaintenanceGridContainer = this.enums.RI_MAINTENANCE_LIST_GRID_CONTAINER;
         this.riMaintenanceGenericName = this.enums.RI_MAINTENANCE_LIST_GENERIC_NAME;
+        this.savedQuery = null;
 
         let self = this;
 
@@ -36,13 +37,13 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             "paginate": false
         });
         this.riMaintenanceGridConfig = this.getListGridConfig(this);
-
+        0;
         this.queryArg = {
-            "queryType":    'RI',
+            "queryType":    'RI_M',
             "accessName":   '',
             "useDefault":   true,
-            "loadFunction": this.loadRIListGrid,
-            "autoLoad":     false,
+            "loadFunction": this.handleQuery,
+            "autoLoad":     true,
             "ctx":          this
         };
 
@@ -52,7 +53,13 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         });
     }
 
-    loadRIListGrid(params) {
+    refreshList() {
+        if (this.savedQuery) {
+            this.loadRIListGrid(this.savedQuery);
+        }
+    }
+
+    handleQuery(params) {
         params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
         params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
         params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
@@ -64,8 +71,15 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         } else if ( this.domain.queryCheckBoxData.skippable === false) {
             params.skippable = "F";
         }
+        this.savedQuery = angular.copy(params);
+        this.loadRIListGrid(params);
+    }
+
+    loadRIListGrid(params) {
         let self = this;
+        $log.info(`queryRIList start: ${new Date().getTime() - this.domain.startMs}`);
         this.riMaintenanceListService.queryRIList(params).then( data => {
+            $log.info(`queryRIList received: ${new Date().getTime() - this.domain.startMs}`);
             $log.info("queryRIList result: ", data);
             if ( data.message ) {
                 let warningMessage = self.getVariMessage(data.message);
@@ -109,8 +123,10 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
+            $log.info(`onContentReady start: ${new Date().getTime() - this.domain.startMs}`);
+            e.component.beginUpdate();
             $log.info('onContentReady');
-            superOnContentReady(e);
+            superOnContentReady(e, true);
             let dataGrid = getGridInstance(self.riMaintenanceGridContainer);
 
             if (this.domain.riMaintenanceListData.length > 0) {
@@ -152,10 +168,25 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                         });
                 }
             }
+            e.component.endUpdate();
+            $log.info(`onContentReady end: ${new Date().getTime() - this.domain.startMs}`);
         };
         gridConfig.stateStoring = initGridStateStoring(self, self.riMaintenanceGridContainer, self.riMaintenanceGenericName);
         gridConfig.onToolbarPreparing = (e) => {
             getToolBarConfig(e, self, self.riMaintenanceGridContainer, self.riMaintenanceGenericName, self.gridConfigList, self.vari[0]);
+            let mr = {
+                "location": "before",
+                "widget":   "dxButton",
+                "options":  {
+                    "hint":    self.vari[0].REFRESH,
+                    "icon":    "refresh",
+                    "onClick": function () {
+                        self.refreshList();
+                    },
+                },
+                "style": "padding-bottom: 6px"
+            };
+            e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
             if (gridDoubleClick(e)) {

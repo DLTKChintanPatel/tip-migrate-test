@@ -28,24 +28,24 @@ public class TC008_10_SFE extends ApplicationKeywords{
 		String loginIdFieldName = retrieve("LoginIdFieldName");
 		String loginId = retrieve("LoginId");
 		String fieldValue = retrieve("FieldValue");
-		String mainTitle=retrieve("SFE_Title");
-		String subTitle1=retrieve("SFE_SubTitle1");
-		String subTitle2=retrieve("SFE_SubTitle2");
-		String checkBox1=retrieve("checkBox1");
-		String checkBox2=retrieve("checkBox2");
-		String checkBox3=retrieve("checkBox3");
-		String checkBox4=retrieve("checkBox4");
-		String checkBox5=retrieve("checkBox5");
-		String checkBox6=retrieve("checkBox6");
-		String checkBox7=retrieve("checkBox7");
-		String checkBox8=retrieve("checkBox8");
-		String checkBox9=retrieve("checkBox9");
+		String mainTitle= "Shop Floor Execution Setup";
+		String subTitle1="Work Assignment Privileges";
+		String subTitle2="Shop Floor User Personnel Type";
+		String checkBox1="Maintain Module Specific Message of the Day";
+		String checkBox2="Allow viewing of Work Order Notes on the SFE Process Screen";
+		String checkBox3="Allow viewing of related Nonconformances on the SFE Process Screen";
+		String checkBox4="Allow user to view all Time Charges against a Work Order";
+		String checkBox5="By Department";
+		String checkBox6="Supervised By";
+		String checkBox7="Inspection";
+		String checkBox8="Manufacturing";
+		String checkBox9="Other";
 		
 		String tabelColumndata = retrieve("TabelColumndata");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login ID");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");	
 		
@@ -129,42 +129,5 @@ public class TC008_10_SFE extends ApplicationKeywords{
 		if(accessControl.testFailure||accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
-		
-		
-	
 	}
-	
-	
-	
-
-	public void login() {
-		
-		
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

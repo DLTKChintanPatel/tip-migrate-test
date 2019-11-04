@@ -1,4 +1,4 @@
-// LINT_TAG 1055EFE03DC53CEE3311BB270F6292A2431AAFB038E5AA65AE78A4E5A14FB45A
+// LINT_TAG EC659C598556E0DB628558C3C950E25F252EEE0B8263721B50274E7A45BAA98E
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -231,6 +231,12 @@ class RiSpecificCriteriaController extends ComponentController {
         });
     }
 
+    openHeaderManufacturerFindForm() {
+        this.findFormTarget = 'header';
+        angular.element('#manufacturerQuery').modal('show');
+        openManufacturerFindForm(this);
+    }
+
     openCopyCriteriaManufacturerFind() {
         this.findFormTarget = 'copyCriteria';
         angular.element('#manufacturerQuery').modal('show');
@@ -250,6 +256,8 @@ class RiSpecificCriteriaController extends ComponentController {
                 this.copyWizQuery.manufacturer = selectRows[0].manufacturer;
             } else if (this.findFormTarget == 'newHeaderCriteria') {
                 this.newHeaderObj.manufacturer = selectRows[0].manufacturer;
+            } else if (this.findFormTarget == 'header') {
+                this.domain.headerData.manufacturer = selectRows[0].manufacturer;
             }
         }
     }
@@ -286,14 +294,16 @@ class RiSpecificCriteriaController extends ComponentController {
         }
     }
 
-    openCustomerFindForm() {
+    openHeaderCustomerFindForm() {
         angular.element('#customerQuery').modal('show');
         openCustomerFindForm(this);
     }
 
     customerFindFormGridClickOK(selectedRow) {
         angular.element('#customerQuery').modal('hide');
-        this.domain.headerData.customer = selectedRow[0].customer;
+        if (selectedRow && selectedRow[0] && selectedRow[0].customer) {
+            this.domain.headerData.customerNumber = selectedRow[0].customer;
+        }
     }
 
     saveRecord() {
@@ -546,6 +556,7 @@ class RiSpecificCriteriaController extends ComponentController {
                     this.domain.savedDataWarningMsgs.splice(index, 1);
                     this.domain.userAcceptedWarnings.push(this.domain.focusId);
                 }
+                angular.element("#specCriteriaYesNoParentWarningModal").modal("hide");
                 this.showNextWarningMessage();
                 break;
             }

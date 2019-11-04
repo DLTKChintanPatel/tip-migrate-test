@@ -1,4 +1,4 @@
-// LINT_TAG 7D043C98F0962798AF1518510F87044B99934F67FFBB9A77B09230D8C14CEAB8
+// LINT_TAG B9FD557FDA54C39D9884869E9C30629CD3D7103ACD404323CDED143E4CD76B5F
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -158,6 +158,26 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridTaskPlanTemplateFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.templateName,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridTaskPlanTemplateFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -172,8 +192,28 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openCustomerFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        if (!self.isScreenReadOnlyGrid && options.data.businessUnit == self.userData.businessUnit && !self.userData.restrictCustomer) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openCustomerFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.customerNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (!self.isScreenReadOnlyGrid && options.data.businessUnit == self.userData.businessUnit && !self.userData.restrictCustomer) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCustomerFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -195,9 +235,12 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         return gridConfig;
     }
     openCustomerFindForm(index) {
-        this.selectMultipleRelation = false;
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.domain.findFormLoaded.tipcustomerfindform = true;
+        this.timeout(() => {
+            this.selectMultipleRelation = false;
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
     customerFindFormGridClickOK(res) {
         angular.element('#customerQuery').modal('hide');
@@ -216,10 +259,13 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         this.domain.relationDataEdited = true;
     }
     openGridTaskPlanTemplateFindForm(index) {
-        this.selectMultipleRelation = false;
-        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
-            openCaTaskPlanTemplateFindForm(this, this.selectMultipleRelation);
-        }
+        this.domain.findFormLoaded.tipcataskplantemplatefindform = true;
+        this.timeout(() => {
+            this.selectMultipleRelation = false;
+            if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+                openCaTaskPlanTemplateFindForm(this, this.selectMultipleRelation);
+            }
+        }, 0);
     }
 
     caTaskPlanTemplateFindFormGridClickOK(selectedRow) {
@@ -378,11 +424,13 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment": 'center',
                 "dataField": 'customerNumber',
+                "dataType":  'string',
                 "caption":   lang.CUSTOMER,
             },
             {
                 "alignment":    'center',
                 "dataField":    'customerName',
+                "dataType":     'string',
                 "caption":      lang.CUSTOMER_NAME,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -390,6 +438,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'siteId',
+                "dataType":     'string',
                 "caption":      lang.SITE_ID,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -397,6 +446,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'institution',
+                "dataType":     'string',
                 "caption":      lang.INSTITUTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -404,6 +454,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'state',
+                "dataType":     'string',
                 "caption":      lang.STATE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -411,6 +462,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'address1',
+                "dataType":     'string',
                 "caption":      lang.ADDRESS_LINE_1,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -418,6 +470,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'address2',
+                "dataType":     'string',
                 "caption":      lang.ADDRESS_LINE_2,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -425,6 +478,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'address3',
+                "dataType":     'string',
                 "caption":      lang.ADDRESS_LINE_3,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -432,6 +486,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'address4',
+                "dataType":     'string',
                 "caption":      lang.ADDRESS_LINE_4,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -450,6 +505,7 @@ class DmAssociatedCustomersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'

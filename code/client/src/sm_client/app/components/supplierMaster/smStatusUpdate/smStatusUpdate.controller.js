@@ -187,7 +187,8 @@ class SmStatusUpdateController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
-                    this.$state.go('error', { "data": this.warningMessage });
+                    //this.$state.go('error', { "data": this.warningMessage });
+                    angular.element('#warningMess').modal('show');
                 } else {
                     this.smSupplierStatusGridData = data.supplierStatusList;
                 }

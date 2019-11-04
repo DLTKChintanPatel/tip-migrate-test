@@ -1,4 +1,4 @@
-// LINT_TAG 4F18C24B93CC4EBD7BA613917456A469A7978EB74A698248A2D15621BAD56D91
+// LINT_TAG 3EB8A821D2A61E893422054830BEA118A7DC60C5E4D05E2FABB18A7F72BD3B92
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -11,7 +11,7 @@ import {
     gridDoubleClick
 } from './../../../../grid/grid.controller';
 
-import { openCauseCodeFindForm } from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
+// import { openCauseCodeFindForm } from '../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
 import { openPartNumberFindForm } from '../../../../common/partNumberFindForm/partNumberFindForm.controller';
 class DmAssociatedPartNumbersController extends dmEvaluationController {
     constructor(dmAssociatedPartNumbersService, dataService, $state, dmprocessdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, $http, $window) {
@@ -152,8 +152,28 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openPartNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        if (!self.isScreenReadOnlyGrid && options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openPartNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.partNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (!self.isScreenReadOnlyGrid && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPartNumberFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -176,8 +196,11 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
     }
 
     openPartNumberFindForm() {
-        angular.element('#partNumberQuery').modal('show');
-        openPartNumberFindForm(this, true);
+        this.domain.findFormLoaded.tippartnumberfindform = true;
+        this.timeout(() => {
+            angular.element('#partNumberQuery').modal('show');
+            openPartNumberFindForm(this, true);
+        }, 0);
     }
 
     partNumberFindFormGridClickOK(res) {
@@ -223,8 +246,11 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
     }
 
     insertMultipleRelation() {
-        angular.element('#partNumberQuery').modal('show');
-        openPartNumberFindForm(this, false);
+        this.domain.findFormLoaded.tippartnumberfindform = true;
+        this.timeout(() => {
+            angular.element('#partNumberQuery').modal('show');
+            openPartNumberFindForm(this, false);
+        }, 0);
     }
 
     addRelation() {
@@ -355,11 +381,13 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment": 'center',
                 "dataField": 'partNumber',
+                "dataType":  'string',
                 "caption":   lang.PART_NUMBER
             },
             {
                 "alignment":    'center',
                 "dataField":    'description',
+                "dataType":     'string',
                 "caption":      lang.DESCRIPTION,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -367,6 +395,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'designAuthority',
+                "dataType":     'string',
                 "caption":      lang.DESIGN_AUTHORITY,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -374,6 +403,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'partGroup',
+                "dataType":     'string',
                 "caption":      lang.PART_GROUP,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -381,6 +411,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'partCriticalityCode',
+                "dataType":     'string',
                 "caption":      lang.PART_CRITICALITY_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -388,6 +419,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'comodityCode',
+                "dataType":     'string',
                 "caption":      lang.COMMODITY_CODE,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -395,6 +427,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'buyer',
+                "dataType":     'string',
                 "caption":      lang.BUYER,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -402,6 +435,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'planner',
+                "dataType":     'string',
                 "caption":      lang.PLANNER,
                 "allowEditing": false,
                 "cssClass":     'readonly'
@@ -420,6 +454,7 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
             {
                 "alignment":    'center',
                 "dataField":    'whoModified',
+                "dataType":     'string',
                 "caption":      lang.REVISED_BY,
                 "allowEditing": false,
                 "cssClass":     'readonly'

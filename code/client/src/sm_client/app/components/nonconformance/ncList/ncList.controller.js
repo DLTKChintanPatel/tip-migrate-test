@@ -1,4 +1,4 @@
-// LINT_TAG A98BA71F7250D78790C8F82132D2655ADEA962183CCDD025E10695C045CF709F
+// LINT_TAG A25E3FB31F25E5CAF31503A7A66AA69EE84EEE1FF78BC0E8F8593BA8AE0BF197
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -318,7 +318,8 @@ class NcListController extends NonconformanceController {
             "pageSize": 8
         };
         gridConfig.scrolling.columnRenderingMode = 'virtual';
-        gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.rowRenderingMode = 'virtual';
+        // gridConfig.scrolling.mode = 'infinite';
         gridConfig.height = 500;
 
         gridConfig.bindingOptions = {
@@ -329,6 +330,29 @@ class NcListController extends NonconformanceController {
         };
         gridConfig.selection = {
             "mode": 'multiple'
+        };
+        gridConfig.summary = {
+            "groupItems": [ {
+                "column":        "ncLotQty",
+                "summaryType":   "sum",
+                "displayFormat": "{0} Lots",
+            }, {
+                "column":        "ncQtyNc",
+                "summaryType":   "sum",
+                "displayFormat": "{0} NC Quantity",
+            }, {
+                "column":            "partExtendedCost",
+                "summaryType":       "max",
+                "valueFormat":       "currency",
+                "showInGroupFooter": false,
+                "alignByColumn":     true
+            }, {
+                "column":            "partExtendedCost",
+                "summaryType":       "sum",
+                "valueFormat":       "currency",
+                "displayFormat":     "Total Cost: {0}",
+                "showInGroupFooter": true
+            } ]
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -424,6 +448,7 @@ class NcListController extends NonconformanceController {
                     self.domain.clear();
                 }
             }
+            this.domain.allSelectedListRows = e.selectedRowsData;
             self.setPhysAcctButtons(e);
         };
         gridConfig.onRowClick = (e) => {
@@ -434,11 +459,14 @@ class NcListController extends NonconformanceController {
                 this.clickTimer = null;
                 this.lastRowCLickedId = e.rowIndex;
                 // console.log('double');
-                self.listGridSelect(e.data, true);
+                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                    self.listGridSelect(e.data, true);
+                }
             } else {
                 this.clickTimer = setTimeout(function () {
-                    // console.log('single');
-                    self.listGridSelect(e.data, false, true);
+                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+                        self.listGridSelect(e.data, false, true);
+                    }
                 }, 350);
             }
             this.lastRowCLickedId = e.rowIndex;
@@ -750,9 +778,16 @@ class NcListController extends NonconformanceController {
         }
         let dataGrid = getGridInstance(this.ncListGridContainer);
         if ( dataGrid ) {
-            dataGrid.selectRows(this.domain.getSelectedListRow(), false);
+            if (this.domain.allSelectedListRows && this.domain.allSelectedListRows.length > 1) {
+                dataGrid.selectRows( this.domain.allSelectedListRows, false );
+            } else {
+                dataGrid.selectRows(this.domain.getSelectedListRow(), false);
+            }
             this.scrollToSelectedListRow(dataGrid, this.domain.currentGridResults.indexOf(this.domain.selectedListRow));
         }
+        let ncData = this.domain.getNcData();
+        let ncRec = ncData ? ncData.ncRecord : {};
+        super.setHeaderInfo(ncRec, this.parentScope);
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

@@ -64,7 +64,7 @@
                 </div>
                 <div class="row">
                     <div class="col-xs-12 col-sm-12 col-md-6" style="max-height:350px;overflow:auto;display:inline-block;width:100%;">
-                        <img ng-hide="vm.domain.currentBuRecord.reportHeaderImage == null || vm.domain.currentBuRecord.reportHeaderImage == '' " ng-src="data:image/*;base64,{{vm.buHeaderImage}}" id="bu-header-image" style="height:inherit;display:block;margin-left:0px;margin-right: auto;"/>
+                        <img ng-hide="vm.domain.currentBuRecord.reportHeaderImage == null || vm.domain.currentBuRecord.reportHeaderImage == '' " ng-src="data:image/*;base64,{{vm.domain.buHeaderImage}}" id="bu-header-image" style="height:inherit;display:block;margin-left:0px;margin-right: auto;"/>
                     </div>
                 </div>
             </fieldset>
@@ -74,7 +74,7 @@
         <div class="col-md-8 col-sm-12">
             <fieldset class="scheduler-border">
                 <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].HOME_SCREEN_COMMENTS}}">{{vm.vari[0].HOME_SCREEN_COMMENTS}}</legend>
-                <div id="homeScreenComments"  ng-model="vm.commentsText" ng-change="vm.commentChanged()" contenteditable="true" class="form-control input-md" style="overflow:auto;height:200px"></div>
+                <div id="commentsTextContainer" dx-html-editor="vm.getEditorConfig()"></div>
                 <attachmentbar class="dropdown" settings="vm.homeScreenCommentsAttachSettings" save-parent="vm.commentAttachmentSaveEvent(attachmentGrp)"></attachmentbar>
             </fieldset>
         </div>
@@ -141,7 +141,7 @@
 </div>
 
 <!-- Warning Modal -->
-<div class="modal fade" id="businessSetupWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="businessSetupWarningModal1" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body">

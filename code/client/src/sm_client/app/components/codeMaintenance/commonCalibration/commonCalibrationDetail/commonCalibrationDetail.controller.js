@@ -1,4 +1,4 @@
-// LINT_TAG 2663ACEE9D12590351EFCDF9B70BC9615DBC27576432B73722F860553513C126
+// LINT_TAG 9AA5A0E419F0BAFEBC08A7767F776B1D1935F3D167FD09D148CD11C2196758FE
 'use strict';
 import $log from 'hlog';
 import CommonCalibrationController from '../commonCalibration.controller';
@@ -377,8 +377,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.inspectLevelChanged();
             if (!this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F") {
                 this.loadInstructionMemoText();
-            } else {
-                $("#instructionsMemo").html(this.critRecord.instText);
             }
             this.updateHeaderInfo(this.critRecord);
             this.getRequiredToolsGridList(this.critRecord);
@@ -407,7 +405,6 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.commoncalibrationdomain.saveDataDisable = this.commoncalibrationdomain.modifiedCritRecord || this.isDataModified ? false : true;
         if (this.commoncalibrationdomain.accessType != "E" || (this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit)) {
             // this.isScreenReadOnly = true;
-            $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
@@ -466,14 +463,15 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.toleranceControlDisable = true;
             this.measurementReqDisable = true;
             this.critRecord.allowAttributeSpecs = "F";
-            this.critRecord.minimumDecimalPrecision = "F";
+            //this.critRecord.minimumDecimalPrecision = "F";
             this.critRecord.measurementReq = "F";
             // this.critRecord.allowAttributeSpecs = "F"
             this.emptyCharecteristicFields();
         } else {
-            this.critRecord.minimumDecimalPrecision = "F";
+            this.toleranceControlDisable = false;
+            //this.critRecord.minimumDecimalPrecision = "F";
             this.measurementReqDisable = false;
-            this.critRecord.measurementReq = "T";
+            this.critRecord.measurementReq = "F";
             this.critRecord.allowAttributeSpecs = "F";
             this.emptyCharecteristicFields();
             // if (!this.dataLoading) {
@@ -488,11 +486,11 @@ class CommonCalibrationListController extends CommonCalibrationController {
         if (this.critRecord.measurementReq == "T") {
             this.minimumDecimalDisable = false;
             this.toleranceControlDisable = false;
-            this.critRecord.minimumDecimalPrecision = "F";
+            //this.critRecord.minimumDecimalPrecision = "F";
             this.fieldSet = false;
             this.mesureMentClicks = false;
             if (!this.dataLoading) {
-                this.critRecord.minimumDecimalPrecision = null;
+                //this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
             }
@@ -500,10 +498,10 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.mesureMentClicks = false;
             this.minimumDecimalDisable = false;
             this.toleranceControlDisable = true;
-            this.critRecord.minimumDecimalPrecision = "F";
+            //this.critRecord.minimumDecimalPrecision = "F";
             this.fieldSet = false;
             if (!this.dataLoading) {
-                this.critRecord.minimumDecimalPrecision = null;
+                //this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
             }
@@ -511,8 +509,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.fieldSet = true;
             this.toleranceControlDisable = true;
             // this.measurementReqDisable = true;
-            this.critRecord.allowAttributeSpecs = "F";
-            this.critRecord.minimumDecimalPrecision = null;
+            //this.critRecord.allowAttributeSpecs = "F";
+            //this.critRecord.minimumDecimalPrecision = null;
             this.critRecord.measurementReq = "F";
             this.mesureMentClicks = true;
             this.minimumDecimalDisable = true;
@@ -521,9 +519,9 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.bilateralToleranceDisable = true;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
-            this.targetDisable = true;
+            //this.targetDisable = true;
             if (!this.dataLoading) {
-                this.critRecord.minimumDecimalPrecision = null;
+                //this.critRecord.minimumDecimalPrecision = null;
                 this.critRecord.gdtPrimary = null;
                 this.critRecord.units2 = null;
             }
@@ -566,7 +564,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
     }
 
     classCodeChanged() {
-        this.populateDescriptionField("classificationCodeDesc", "toolClass", "classification", this.assetClasificationRecords);
+        this.populateDescriptionField("classificationCodeDesc", "description", "classification", this.assetClasificationRecords);
         // if (this.critRecord.planCode == "1916") {
         //     this.classificationCodeDesc = ;
         // }
@@ -740,16 +738,15 @@ class CommonCalibrationListController extends CommonCalibrationController {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        $("#instructionsMemo").html(this.instructionMemoText);
                         this.critRecord.instText = this.instructionMemoText;
                     } else {
-                        $("#instructionsMemo").html("");
+                        this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 });
         } else {
-            $("#instructionsMemo").html("");
+            this.critRecord.instText = "";
             deferred.resolve();
         }
 
@@ -899,7 +896,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
-        $("#instructionsMemo").html("");
+        this.critRecord.instText = "";
         this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
@@ -948,7 +945,7 @@ class CommonCalibrationListController extends CommonCalibrationController {
         } else if (this.critRecord.toleranceType == "B") {
             this.specMinDisable = true;
             this.specMaxDisable = true;
-            this.bilateralToleranceDisable = true;
+            this.bilateralToleranceDisable = false;
             this.positiveToleranceDisable = true;
             this.negativeToleranceDisable = true;
             this.targetDisable = false;
@@ -956,8 +953,8 @@ class CommonCalibrationListController extends CommonCalibrationController {
             this.specMinDisable = true;
             this.specMaxDisable = true;
             this.bilateralToleranceDisable = true;
-            this.positiveToleranceDisable = true;
-            this.negativeToleranceDisable = true;
+            this.positiveToleranceDisable = false;
+            this.negativeToleranceDisable = false;
             this.targetDisable = false;
         } else if (this.critRecord.toleranceType == "N") {
             this.specMinDisable = false;
@@ -1168,6 +1165,40 @@ class CommonCalibrationListController extends CommonCalibrationController {
                     }
                 }
             } );
+        }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.width = '100%';
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instTextEdited();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.instText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
         }
     }
 }

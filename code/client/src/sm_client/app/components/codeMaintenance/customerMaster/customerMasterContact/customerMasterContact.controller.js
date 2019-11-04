@@ -1,4 +1,4 @@
-// LINT_TAG 4294AFEAEA483084DD7C791A09CE0C13A616CAD7CFE4EA56A58D185DD1A039D0
+// LINT_TAG A5B9C2B9E5B8533F6520A3B2DCD6AD7756EC7F290B2EF1FC3E06772B797C3B2E
 'use strict';
 import $log from 'hlog';
 import CustomerMasterController from '../customerMaster.controller';
@@ -153,31 +153,37 @@ class CustomerMasterContactController extends CustomerMasterController {
 
     getCustomerSiteContactData() {
         $log.info('getCustomerSiteContactData');
-        let params = {
-            "siteId":         this.siteData.siteId,
-            "customerNumber": this.siteData.customerNumber,
-            "RStatus":        "A",
-            "businessUnit":   this.userData.businessUnit
-        };
-        this.dataService.getCustomerSiteContactData(params)
-            .then(data => {
-                $log.info('getCustomerSiteContactData: ', data);
-                if (data.data.message) {
-                    this.scope.$emit("SET_WARNING_MESS", data.data.message);
-                    angular.element('#warningMess').modal('show');
-                } else {
-                    this.contactList = data.data.customerSiteContactsData;
-                    if (this.contactList.length > 0) {
-                        this.selectedContactIndex = 0;
-                        this.selectedContact = this.contactList[this.selectedContactIndex];
-                        this.selectedContactOrig = angular.copy(this.selectedContact);
+        if (this.siteDataList.length > 0) {
+            let params = {
+                "siteId":         this.siteData.siteId,
+                "customerNumber": this.siteData.customerNumber,
+                "RStatus":        "A",
+                "businessUnit":   this.userData.businessUnit
+            };
+            this.dataService.getCustomerSiteContactData(params)
+                .then(data => {
+                    $log.info('getCustomerSiteContactData: ', data);
+                    if (data.data.message) {
+                        this.scope.$emit("SET_WARNING_MESS", data.data.message);
+                        angular.element('#warningMess').modal('show');
                     } else {
-                        this.contactList = [];
-                        this.selectedContact = null;
-                        this.selectedContactOrig = null;
+                        this.contactList = data.data.customerSiteContactsData;
+                        if (this.contactList.length > 0) {
+                            this.selectedContactIndex = 0;
+                            this.selectedContact = this.contactList[this.selectedContactIndex];
+                            this.selectedContactOrig = angular.copy(this.selectedContact);
+                        } else {
+                            this.contactList = [];
+                            this.selectedContact = null;
+                            this.selectedContactOrig = null;
+                        }
                     }
-                }
-            });
+                });
+        } else {
+            this.contactList = [];
+            this.selectedContact = null;
+            this.selectedContactOrig = null;
+        }
     }
 
     getListGridConfigs(self) {

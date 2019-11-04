@@ -1,4 +1,4 @@
-// LINT_TAG 9C2AEF8D05BCA80A5536626444952BA7205906DB2EC81621854D940440A01F5
+// LINT_TAG CA5DC9AEA6DA56ED92B04E4607A032537F9B85C1AADBCD46D2CB730959B337F6
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -28,6 +28,7 @@ import chType from './chAdministration/chModuleSetup/chType/chType';
 import messageDialogBox from '../messageDialogBox/messageDialogBox';
 import LinkedCaCreationPrompt from '../common/linkedCaCreationPrompt/linkedCaCreationPrompt';
 import LinkedNcCreationPrompt from '../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
+import StandardTextFindForm from '../common/standardTextFindForm/standardTextFindForm';
 
 let complaintHandlingComponent = function () {
     return {
@@ -61,7 +62,8 @@ let complaintHandling = angular.module( 'app.complainthandling', [
     'linkedcacreationprompt',
     'linkednccreationprompt',
     chType.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    StandardTextFindForm.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

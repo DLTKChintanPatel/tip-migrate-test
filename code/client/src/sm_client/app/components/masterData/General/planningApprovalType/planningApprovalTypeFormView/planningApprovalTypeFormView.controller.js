@@ -1,4 +1,4 @@
-// LINT_TAG 814431F08F27A9BDFD1F295E00B708DBF43D0166290EB9E2B48B0CE67DF127E2
+// LINT_TAG 3E367AF7402358E63905764007FAA29829CBEA7FF301DB6AD785E7A30A45FF69
 'use strict';
 import $log from 'hlog';
 import PlanningApprovalTypeController from './../planningApprovalType.controller';
@@ -120,6 +120,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         }, 0);
 
         this.domain.formMode = this.enums.FROM_MODE_BROWSE;
+        this.formMode = this.enums.FROM_MODE_BROWSE;
     }
 
     setFormEditMode() {
@@ -253,7 +254,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 if (col.dataField === 'approvalGroup') {
                     col.editCellTemplate = (container, options) => {
                         let templtet = `<div class="row"><div class="col-sm-10"><input type="text" id="approvalGroup" class="form-control"`;
-                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()"`;
+                        templtet += `class="form-control input-sm" ng-change="vm.gridValueChanged()" capitalize="true"`;
                         templtet += `ng-model="vm.customEditField.approvalGroup"/>`;
                         templtet += `</div><div class="col-sm-2" text-center">`;
                         templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click="vm.openFindForm(${options.rowIndex})">`;
@@ -424,7 +425,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
         let record = this.currentSelectedRecord;
         this.planningApprovalTypeFormViewService
             .deleteApprovalGroup(record).then(response => {
-                if (response.message != 'RECORD_DELETED') {
+                if (response.message && response.message != 'RECORD_DELETED') {
                     let warningMessage = response.message;
                     this.messageDialogBoxService.show(warningMessage,
                         this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -495,6 +496,7 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK)
                 .then(() => {
                     this.focusGridApprovalGroupField();
+                    this.formMode = this.enums.FROM_MODE_BROWSE;
                 });
             return d.promise();
         }
@@ -535,6 +537,9 @@ class PlanningApprovalTypeFormViewController extends PlanningApprovalTypeControl
                 } else {
                     //this.curr.0
                     this.setApprovalsBrowseModeBtnState();
+                    this.domain.currentSelectedRecord.whoModified = data2.approvalType.whoModified;
+                    this.domain.currentSelectedRecord.dateModifiedValue = this.dateToFrmtDateDetailedWithoutAmPm(data2.approvalType.dateModified);
+                    this.scope.$broadcast('APPROVAL_TYPE_RECORD_CHANGED');
                     d.resolve();
                 }
             });

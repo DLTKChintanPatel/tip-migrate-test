@@ -1,4 +1,4 @@
-// LINT_TAG A617EFC23D3896B485C86C9D889CA3E5C23A3657B2A17132DA4F21412CC04476
+// LINT_TAG B3CCE69786C582CCD0058B84C0430439D2D96DADA48D36A916BD14A7508783CE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -277,7 +277,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             this.hideSerialBtn = true;
         }
         this.BOMulPartRev = data.snSetup.substPartRev;
-        this.isSerialized = data.isSerialized;
+        // this.isSerialized = data.isSerialized;
         this.showImgPlus = data.snSetup.usingSpecInstructions !== "F";
         this.showSingleMultiple = data.snSetup.allowMultipleTiEntry === "T" && !data.isFailChain;
         this.showCustom = data.operation.snPopupType === "Custom T/I Pop Up" && data.operationCustomPopup.enablePopup === "T";
@@ -291,7 +291,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
         // this.disallowDefectFreeComments = data.snSetup.allowCommentWithZeroDefect === "F";
         this.setForceCompDetailParam(data);
         this.hideComponentdetail = (data.snSetup.disableCompDetails === "T" && data.snSetup.reqCnfmDfctInfo === "F" && data.snSetup.useRefdesigCompFromBom === "F" && data.snSetup.forceCompDetailsByDefect === "F" && this.forceCompDetail === "F");
-        this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
+        // this.disableRetestCheckbox = this.isSerialized && data.snSetup.setRetstReinspct === "T" && data.snSetup.alwRetstReinspct === "T";
         this.hideGetSupplierBtn = this.dataObject.snSetup.supplierValidate === "D" || this.dataObject.snSetup.componentValidate === "D" || this.dataObject.snSetup.componentSnValidate === "D";
         this.hideDateCodeEntry = !(data.snSetup.allowDateCodeEntry === "T");
         //this.disableDateCodeEntry = data.inspectionQuantity > 1;
@@ -1408,6 +1408,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
             } else {
                 this.hasDestroyedSerial = false;
                 if (data.data.serializedWorkOrder == true) {
+                    this.isSerialized = true;
                     this.serialNumbers = [];
                     this.assignedSerialNumbers = [];
                     this.serialNumbers = data.data.gSerialUnassigned;
@@ -1442,6 +1443,7 @@ class SfeTestInspectCreateController extends SfeTestInspectController {
                         }
                     }
                 }
+                this.disableRetestCheckbox = this.isSerialized && this.dataObject.snSetup.setRetstReinspct === "T" && this.dataObject.snSetup.alwRetstReinspct === "T";
             }
         });
     }

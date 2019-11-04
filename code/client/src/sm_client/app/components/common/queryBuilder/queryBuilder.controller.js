@@ -1,4 +1,4 @@
-// LINT_TAG 3BF1F853106DCDB9F9C56B4C5DE2E8B8730F69FEC06D386B8BE3F52F79FCB659
+// LINT_TAG DF50BD1AE95831E0F07A385DF6505C608DB8B901082F29431736D2ED1328CB01
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -30,7 +30,7 @@ class QueryBuilderController extends ComponentController {
         this.counter = 1;
         this.showActive = false;
         this.isQueryViewOnly = false;
-        this.internalUser = (this.userData.restrictSupplier == null ? true : false);
+        this.internalUser = (this.userData.restrictSupplier == null && this.userData.restrictCustomer == null ? true : false);
         this.queryType = null;
         this.useDefault = true;
         this.showList = true;
@@ -158,13 +158,7 @@ class QueryBuilderController extends ComponentController {
     removeQuery(query) {
         $log.info("removeQuery: ", query);
         this.newQuery = angular.copy(query);
-        if (query.isDefault == 'T' && this.savedQueries.length > 1) {
-            this.warningMessage = this.vari[0].DELETE_DEFAULT_NOT;
-            angular.element('#warningMess').modal('show');
-            // cannot delete default unless it's only query
-        } else {
-            angular.element('#DeleteQueryModal').modal('show');
-        }
+        angular.element('#DeleteQueryModal').modal('show');
     }
 
     cancelQuery() {
@@ -264,10 +258,15 @@ class QueryBuilderController extends ComponentController {
     }
 
     setDefaultQuery(query) {
-        $log.info("setDefaultQuery ", query, this.newDefQueryId);
-        if ( query.isDefault == 'F') {
-            query.isDefault = 'T';
-            this.saveQueryData(query);
+        $log.info("setDefaultQuery ", query);
+        this.saveQueryData(query);
+        // clear other checks
+        if (query.isDefault == 'T') {
+            for (let item in this.savedQueries) {
+                if (item.id != query.id && item.isDefault == 'T') {
+                    item.isDefault = 'F';
+                }
+            }
         }
     }
 
@@ -393,8 +392,12 @@ class QueryBuilderController extends ComponentController {
                 });
                 if ( this.internalUser ) {
                     this.getUserSavedQueries();
-                } else {
+                } else if (this.userData.restrictSupplier && this.userData.restrictAccessToCustomer == null) {
                     this.getSupplierQuery();
+                } else if (this.userData.restrictSupplier == null && this.userData.restrictCustomer) {
+                    this.getCustomerQuery();
+                } else {
+                    this.getSupplierAndCustomerQuery();
                 }
                 // run the default
                 if ( this.qbContext.autoLoad ) {
@@ -507,16 +510,21 @@ class QueryBuilderController extends ComponentController {
                 let tempQueries = data.data.queries;
 
                 this.savedQueries = [];
-
+                this.queryDdList = [];
+                let newq = { "id": 0, "name": " " };
+                this.queryDdList.push(newq);
+                this.selectQueryId = 0;
+                
                 if ( tempQueries && tempQueries.length > 0 ) {
-                    for ( var item of tempQueries ) {
+                    for ( let item of tempQueries ) {
                         let queryDetails = JSON.parse(item.conditions);
-                        var newq = { "id":        item.id,
+                        let newq = { "id":        item.id,
                             "name":      item.name,
                             "isDefault": item.qDefault,
                             "details":   queryDetails
                         };
                         this.savedQueries.push(newq);
+                        this.queryDdList.push(newq);
                         if ( newq.isDefault == 'T' ) {
                             this.defaultQuery = newq;
                             this.defaultQueryId = newq.id;
@@ -526,7 +534,7 @@ class QueryBuilderController extends ComponentController {
                             this.isDefault = 'T';
                             this.selectQueryId = newq.id;
                         }
-                    }
+                    } 
                 }
                 if ( eid ) {
                     this.selectQueryId = eid;
@@ -553,6 +561,7 @@ class QueryBuilderController extends ComponentController {
             }
             params.conditions = JSON.stringify(crit);
             this.loadData(params);
+            this.selectQueryId = 0;
         }
     }
 
@@ -586,6 +595,28 @@ class QueryBuilderController extends ComponentController {
         let query = {
             "id":        -1,
             "name":      "defaultSupplier",
+            "isDefault": 'F'
+        };
+        query.details = { "conditions": [] } ;
+        this.defaultQuery = query;
+        this.defaultQueryId = -1;
+    }
+
+    getCustomerQuery() {
+        let query = {
+            "id":        -1,
+            "name":      "defaultCustomer",
+            "isDefault": 'F'
+        };
+        query.details = { "conditions": [] } ;
+        this.defaultQuery = query;
+        this.defaultQueryId = -1;
+    }
+
+    getSupplierAndCustomerQuery() {
+        let query = {
+            "id":        -1,
+            "name":      "defaultSupplierAndCustomer",
             "isDefault": 'F'
         };
         query.details = { "conditions": [] } ;
@@ -851,8 +882,10 @@ class QueryBuilderController extends ComponentController {
 
     onChangeOfSavedQueryDropdown() {
         $log.info("onChangeOfSavedQueryDropdown", this.selectQueryId);
-        let query = this.getSavedQueryById(this.selectQueryId);
-        this.runQuery(query);
+        if (this.selectQueryId != 0) {
+            let query = this.getSavedQueryById(this.selectQueryId);
+            this.runQuery(query);
+        }
     }
 
     onColumnChange(bindValue, id) {
@@ -1173,20 +1206,16 @@ class QueryBuilderController extends ComponentController {
         let qdef = this.newQuery.isDefault;
 
         if ( this.qbContext.useDefault ) {
-            if ( !this.savedQueries || this.savedQueries.length == 0 ) {
-                qdef = "T";
-            }
-            if ( this.savedQueries.length == 1 && equery ) {
-                qdef = "T";
-            }
             if ( this.newQuery.isDefault == 'T') {
                 qdef = 'T';
+            } else {
+                qdef = 'F';
             }
         } else {
             qdef = "F";
         }
 
-        this.newQuery.isDefault = qdef;
+        this.newQuery.qDefault = qdef;
         this.newQuery.details = crit;
 
         this.saveQueryData(this.newQuery);
@@ -1227,10 +1256,15 @@ class QueryBuilderController extends ComponentController {
             "id":        this.newQuery.id,
             "queryType": this.qbContext.queryType
         };
-        this.dataService.deleteUserQuery(params).then(data => {
-            console.log('query deleted successfully');
-            self.getUserSavedQueries();
-            self.waitForDefaultQuery(this.$timeout, 1);
+        this.dataService.deleteUserQuery(params).then( data => {
+            if (data.data.message) {
+                this.warningMessage = this.getVariMessage(data.data.message);
+                angular.element('#warningMess').modal('show');
+            } else {
+                $log.info('query deleted successfully');
+                self.getUserSavedQueries();
+                self.waitForDefaultQuery(this.$timeout, 1);
+            }
         });
     }
 
@@ -1335,80 +1369,80 @@ class QueryBuilderController extends ComponentController {
             //break;
         }
         if (isValid) {
-        switch ( valType ) {
-            case "doublenumber":
-                if ( !criteriaValue[0] || !criteriaValue[1] ) {
-                    isValid = false;
+            switch ( valType ) {
+                case "doublenumber":
+                    if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                        isValid = false;
                     //break validate;
-                }
-                if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
-                    isValid = false;
+                    }
+                    if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                        isValid = false;
                     //break validate;
-                }
-                if ( !(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1])) ) {
-                    isValid = false;
+                    }
+                    if ( !(typeof criteriaValue[1] === 'number' && isFinite(criteriaValue[1])) ) {
+                        isValid = false;
                     //break validate;
-                }
-                break;
-            case "doubledate":
-                if ( !criteriaValue[0] || !criteriaValue[1] ) {
-                    isValid = false;
+                    }
+                    break;
+                case "doubledate":
+                    if ( !criteriaValue[0] || !criteriaValue[1] ) {
+                        isValid = false;
                     //break validate;
-                }
-                if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
+                    }
+                    if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) &&
                         (typeof criteriaValue[1] === 'string' || criteriaValue[1] instanceof String) ) {
-                    if ( !dateRegExp.test(criteriaValue[0]) || !dateRegExp.test(criteriaValue[1]) ) {
-                        isValid = false;
+                        if ( !dateRegExp.test(criteriaValue[0]) || !dateRegExp.test(criteriaValue[1]) ) {
+                            isValid = false;
                         //break validate;
-                    }
-                } else {
-                    isValid = false;
-                    //break validate;
-                }
-                break;
-            case "number":
-                if ( !criteriaValue[0] ) {
-                    isValid = false;
-                    //break validate;
-                }
-                if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
-                    isValid = false;
-                    // break validate;
-                }
-                break;
-            case "date":
-                if ( !criteriaValue[0] ) {
-                    isValid = false;
-                    // break validate;
-                }
-                if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
-                    if ( !dateRegExp.test(criteriaValue[0]) ) {
+                        }
+                    } else {
                         isValid = false;
-                        //break validate;
-                    }
-                } else {
-                    isValid = false;
                     //break validate;
-                }
-                break;
-            default:
+                    }
+                    break;
+                case "number":
+                    if ( !criteriaValue[0] ) {
+                        isValid = false;
+                    //break validate;
+                    }
+                    if ( !(typeof criteriaValue[0] === 'number' && isFinite(criteriaValue[0])) ) {
+                        isValid = false;
+                    // break validate;
+                    }
+                    break;
+                case "date":
+                    if ( !criteriaValue[0] ) {
+                        isValid = false;
+                    // break validate;
+                    }
+                    if ( (typeof criteriaValue[0] === 'string' || criteriaValue[0] instanceof String) ) {
+                        if ( !dateRegExp.test(criteriaValue[0]) ) {
+                            isValid = false;
+                        //break validate;
+                        }
+                    } else {
+                        isValid = false;
+                    //break validate;
+                    }
+                    break;
+                default:
                 // covers "text", "listtext", "choice", and "choicemulti"
-                if ( !criteriaValue[0] ) {
-                    isValid = false;
-                    // break validate;
-                }
-                if ( criteriaValue[0] == null ) {
-                    isValid = false;
-                    //break validate;
-                }
-                for ( let j = 0; j < criteriaValue.length; j++ ) {
-                    if ( !(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String) ) {
+                    if ( !criteriaValue[0] ) {
                         isValid = false;
-                        //break validate;
+                    // break validate;
                     }
-                }
-                break;
-        }
+                    if ( criteriaValue[0] == null ) {
+                        isValid = false;
+                    //break validate;
+                    }
+                    for ( let j = 0; j < criteriaValue.length; j++ ) {
+                        if ( !(typeof criteriaValue[j] === 'string' || criteriaValue[j] instanceof String) ) {
+                            isValid = false;
+                        //break validate;
+                        }
+                    }
+                    break;
+            }
         }
         return isValid;
     }

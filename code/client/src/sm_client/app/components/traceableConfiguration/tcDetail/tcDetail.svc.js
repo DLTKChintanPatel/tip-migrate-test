@@ -1,4 +1,4 @@
-// LINT_TAG 5DB3BB5F50B4EE8EB338ECE9CCCDDEDCBDA7558F8B1DCB6777BEEFC911B7B8AA
+// LINT_TAG E8CDE7303E5EC2B208AD03981592A78F5E0A790358B571A277F751740181D34E
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -94,6 +94,23 @@ class tcDetailService {
     getLowerLevelGridColumns ( lang, userCanEdit, domain, isMassDataEntry ) {
         $log.info( "getLowerLevelGridColumns: ", userCanEdit );
         let massDataEntryActivation = isMassDataEntry ? true : false;
+        let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
+        let serialNumberLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
+        let lotCodeLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
+        let dateCodeLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
+        let heatCodeLookup = {
+            "dataSource":    null,
+            "allowClearing": true
+        };
         let columns = [
             {
                 "alignment":    'center',
@@ -107,10 +124,7 @@ class tcDetailService {
                 "dataField":    'llSerialNumber',
                 "allowEditing": userCanEdit,
                 "caption":      lang.LOWER_LEVEL_SERIAL_NUMBER,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                }
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? serialNumberLookup : undefined
             },
             {
                 "alignment":    'center',
@@ -234,20 +248,14 @@ class tcDetailService {
                 "dataField":    'lotCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang.LOT_CODE : lang.LOWER_LEVEL_LOT_CODE,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                }
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? lotCodeLookup : undefined
             },
             {
                 "alignment":    'center',
                 "dataField":    'dateCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang.DATE_CODE : lang.LOWER_LEVEL_DATE_CODE,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                }
+                "lookup":       businessUnitObj.usePickListCreateConfig == 'T' ? dateCodeLookup : undefined
             },
             {
                 "alignment":    'center',
@@ -260,10 +268,7 @@ class tcDetailService {
                 "dataField":    'heatCode',
                 "allowEditing": userCanEdit,
                 "caption":      !massDataEntryActivation ? lang.HEAT_CODE : lang.LOWER_LEVEL_HEAT_CODE,
-                "lookup":       {
-                    "dataSource":    null,
-                    "allowClearing": true
-                }
+                "lookup":       businessUnitObj.referentialTraceability == 'T' ? heatCodeLookup : undefined
             },
             {
                 "alignment":    'center',
@@ -1913,7 +1918,7 @@ class tcDetailService {
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }
-            // e.oldData.validateSerialNumber = true;
+            e.newData.validateSerialNumber = e.oldData.traceBySerialNumber == 'T';
             thisScope.skipLowerLevelValidation = false;
         }
 
@@ -2027,7 +2032,9 @@ class tcDetailService {
             ( e.newData.supplier || e.newData.supplier === "" && e.oldData.supplier !== "" ) ||
             ( e.newData.faiNumber || e.newData.faiNumber === "" && e.oldData.faiNumber !== "" ) ||
             ( e.newData.ecpNumber || e.newData.ecpNumber === "" && e.oldData.ecpNumber !== "" ) ||
-            ( e.newData.softwareCscName || e.newData.softwareCscName === "" && e.oldData.softwareCscName !== "" ) ) {
+            ( e.newData.softwareCscName || e.newData.softwareCscName === "" && e.oldData.softwareCscName !== "" ) ||
+            ( e.newData.shelfLifeExpiration || e.newData.shelfLifeExpiration == null && e.oldData.shelfLifeExpiration != null ) ||
+            ( e.newData.shelfLifeWipExpiration || e.newData.shelfLifeWipExpiration == null && e.oldData.shelfLifeWipExpiration != null ) ) {
             // ||
             // (e.oldData.softwareRequired == "T" && ((!e.oldData.softwareVersion && !e.newData.softwareVersion) || (e.oldData.softwareVersion && e.oldData.softwareVersion == "")))) {
             if ( e.newData.llSerialNumber === undefined ) {
@@ -2141,6 +2148,23 @@ class tcDetailService {
                 thisScope.llPartNumberChanged = e.newData.llPartNumber != e.oldData.llPartNumber;
             }
 
+            if (e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "") {
+                e.newData.llRefDesignator = angular.uppercase(e.newData.llRefDesignator);
+                if (!e.oldData.isInserted) {
+                    e.newData.isModified = true;
+                }
+            }
+            if (e.newData.stepOrder || e.newData.stepOrder === "" && e.oldData.stepOrder !== "") {
+                if (!e.oldData.isInserted) {
+                    e.newData.isModified = true;
+                }
+            }
+            if (e.newData.stepOrderSub || e.newData.stepOrderSub === "" && e.oldData.stepOrderSub !== "") {
+                if (!e.oldData.isInserted) {
+                    e.newData.isModified = true;
+                }
+            }
+
             if ( !e.oldData.isInserted ) {
                 e.newData.isModified = true;
             }
@@ -2161,6 +2185,7 @@ class tcDetailService {
                             let warnings = JSON.parse( data.notFoundFieldMessage );
                             let inValidSnPnCombination = JSON.parse( data.notValidSnPnCombination );
                             if ( errors || inValidSnPnCombination ) {
+                                e.component.cancelEditData();
                                 d.reject();
                             } else {
                                 d.resolve();
@@ -2176,46 +2201,32 @@ class tcDetailService {
                     } );
             }
         }
-        if ( e.newData.llRefDesignator || e.newData.llRefDesignator === "" && e.oldData.llRefDesignator !== "" ) {
-            e.newData.llRefDesignator = angular.uppercase( e.newData.llRefDesignator );
-            if ( !e.oldData.isInserted ) {
-                e.newData.isModified = true;
-            }
-        }
-        if ( e.newData.stepOrder || e.newData.stepOrder === "" && e.oldData.stepOrder !== "" ) {
-            if ( !e.oldData.isInserted ) {
-                e.newData.isModified = true;
-            }
-        }
-        if ( e.newData.stepOrderSub || e.newData.stepOrderSub === "" && e.oldData.stepOrderSub !== "" ) {
-            if ( !e.oldData.isInserted ) {
-                e.newData.isModified = true;
-            }
-        }
     }
 
     validateLowerLevelRowInputs ( e ) {
         let qryParms = {};
         qryParms.id = e.oldData.id;
-        qryParms.partNumber = e.newData.llPartNumber;
-        qryParms.serialNumber = e.newData.llSerialNumber;
-        qryParms.lotCode = e.newData.lotCode;
-        qryParms.dateCode = e.newData.dateCode;
-        qryParms.traceCode = e.newData.traceCode;
-        qryParms.heatCode = e.newData.heatCode;
-        qryParms.workOrder = e.newData.workOrder;
-        qryParms.inventoryItemNumber = e.newData.inventoryItemNumber;
-        qryParms.receiverNumber = e.newData.receiverNumber;
+        qryParms.partNumber = e.newData.llPartNumber != undefined ? e.newData.llPartNumber : e.oldData.llPartNumber;
+        qryParms.serialNumber = e.newData.llSerialNumber != undefined ? e.newData.llSerialNumber : e.oldData.llSerialNumber;
+        qryParms.lotCode = e.newData.lotCode != undefined ? e.newData.lotCode : e.oldData.lotCode;
+        qryParms.dateCode = e.newData.dateCode != undefined ? e.newData.dateCode : e.oldData.dateCode;
+        qryParms.traceCode = e.newData.traceCode != undefined ? e.newData.traceCode : e.oldData.traceCode;
+        qryParms.heatCode = e.newData.heatCode != undefined ? e.newData.heatCode : e.oldData.heatCode;
+        qryParms.workOrder = e.newData.workOrder != undefined ? e.newData.workOrder : e.oldData.workOrder;
+        qryParms.inventoryItemNumber = e.newData.inventoryItemNumber != undefined ? e.newData.inventoryItemNumber : e.oldData.inventoryItemNumber;
+        qryParms.receiverNumber = e.newData.receiverNumber != undefined ? e.newData.receiverNumber : e.oldData.receiverNumber;
         qryParms.businessUnit = this.dataService.getUser().getUserData().businessUnit;
         qryParms.masterBusinessUnit = this.dataService.getUser().getUserData().masterBusinessUnit;
-        qryParms.validateLotCode = e.oldData.validateLotCode;
-        qryParms.validateDateCode = e.oldData.validateDateCode;
-        qryParms.validateTraceCode = e.oldData.validateTraceCode;
-        qryParms.validateHeatCode = e.oldData.validateHeatCode;
-        qryParms.validateWorkOrder = e.oldData.validateWorkOrder;
-        qryParms.validateReceiverNumber = e.oldData.validateReceiverNumber;
-        qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration;
-        qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration;
+        qryParms.validateSerialNumber = e.newData.validateSerialNumber;
+        qryParms.validatePartNumber = e.newData.validatePartNumber;
+        qryParms.validateLotCode = e.newData.validateLotCode;
+        qryParms.validateDateCode = e.newData.validateDateCode;
+        qryParms.validateTraceCode = e.newData.validateTraceCode;
+        qryParms.validateHeatCode = e.newData.validateHeatCode;
+        qryParms.validateWorkOrder = e.newData.validateWorkOrder;
+        qryParms.validateReceiverNumber = e.newData.validateReceiverNumber;
+        qryParms.shelfLifeExpiration = e.newData.shelfLifeExpiration != undefined ? e.newData.shelfLifeExpiration : e.oldData.shelfLifeExpiration;
+        qryParms.shelfLifeWipExpiration = e.newData.shelfLifeWipExpiration != undefined ? e.newData.shelfLifeWipExpiration : e.oldData.shelfLifeWipExpiration;
         // qryParms.software
         $log.warn( 'validateLowerLevelRowInputs:qryParms', qryParms );
         let rtn = this.checkLowerLevelRowInputs( qryParms )
@@ -2235,10 +2246,10 @@ class tcDetailService {
         let warningStringShelf = "";
         let warningStringShelfWip = "";
         if ( inValidSnPnCombination ) {
-            thisScope.warningMessage = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID + " \n";
+            let message = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID + " \n";
             let dataGrid = getGridInstance( thisScope.tcLowerLevelGridContainer );
             Object.keys( inValidSnPnCombination ).some( function ( key, index, _arr ) {
-                thisScope.warningMessage += inValidSnPnCombination[key] + " \n";
+                message = inValidSnPnCombination[key] + " \n";
                 let keyNum = dataGrid.getRowIndexByKey( Number( key ) );
                 if ( dataGrid.getCellElement( keyNum, "llSerialNumber" ) ) {
                     dataGrid.getCellElement( keyNum, "llSerialNumber" ).addClass( "tip-red-background" );
@@ -2248,7 +2259,13 @@ class tcDetailService {
                 }
             }, this );
             getGridInstance( thisScope.tcLowerLevelGridContainer ).selectRows( [ rowData.id ], false );
-            angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+            if (errorString) {
+                thisScope.warningMessage = message;
+                angular.element( '#warningMessageTcDetail' ).modal( 'show' );
+            } else {
+                thisScope.warningMessageYesNo = message;
+                angular.element( '#warningMessageYesNoModal' ).modal( 'show' );
+            }
         } else if ( errorString ) {
             Object.keys( errorString ).some( function ( key, index, _arr ) {
                 switch ( key ) {

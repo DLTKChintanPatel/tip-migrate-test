@@ -152,7 +152,7 @@
     <div class="row margin-btn-rows">
         <fieldset class="scheduler-border">
             <legend class="scheduler-border"> {{vm.vari[0].COMMENTS}} </legend>
-            <div id="checkOutEmployeeComments" class="form-control" contenteditable="false" ng-model="vm.domain.outByEmployeeInfo.commentsText" style="height:300px"></div>
+            <div id="checkOutEmployeeCommentsContainer" dx-html-editor="vm.getEditorConfig()"></div>
         </fieldset>
     </div>
 
@@ -167,7 +167,7 @@
 <tipworkcenterfind pagescope="vm" lang="vm.vari[0]"></tipworkcenterfind>
 
 <!-- Audit Modal -->
-<div class="modal fade" id="employeeCheckedOutModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="employeeCheckedOutModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-header" style="text-align: center">

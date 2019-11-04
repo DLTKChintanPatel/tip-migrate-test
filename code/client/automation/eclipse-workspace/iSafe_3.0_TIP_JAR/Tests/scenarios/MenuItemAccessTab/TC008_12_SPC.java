@@ -38,7 +38,7 @@ public class TC008_12_SPC extends ApplicationKeywords{
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
-	clickOnAccessControlTab("Menu Item Access");	
+		clickOnAccessControlTab("Menu Item Access");
 		
 		//WR-V-35484-0023.01
 		testStepInfo("WR-V-35484-0023.01");
@@ -63,7 +63,7 @@ public class TC008_12_SPC extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0023.04");
 		accessControl.selectDropdownMenuItemAccessValue("SPC");
 		clickOnTab("Menu Item Access");
-		//clickOnButton("Module Setup");
+		clickOnButton("Module Setup");
 		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(" Statistical Process Control ","Maintain Module Specific Message of the Day");
 		
 		//WR-V-35484-0023.05

@@ -1,4 +1,4 @@
-// LINT_TAG E86E84F6A5895FCC79E4EF2BF9A71AEF7EFBD8B3620A423F59912A79D9F1E54B
+// LINT_TAG E1F12C4A36E190C791883DD4A2540D1C7FC0271279E2DB3608ED095472732B93
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -62,7 +62,11 @@ class ChIdentificationController extends ComplaintHandlingController {
             this.domain.clear();
             this.chTypeDomain = chTypeDomain;
             this.domain.setChType(this.chTypeDomain.currentSelectedRecord);
-            $scope.$on('CH_TYPE_RECORD_CHANGED', () => {
+            $scope.$on('CANCEL_CH_TYPE_CHANGES', () => {
+                this.$state.go(this.stateName, {}, { "reload": this.stateName });
+            });
+
+            $scope.$on('CH_TYPE_RECORD_CHANGED_CHILD', () => {
                 this.$state.go(this.stateName, {}, { "reload": this.stateName });
             });
             $scope.$on('CH_SHOW_HISTORY_CHANGED', () => {
@@ -122,6 +126,10 @@ class ChIdentificationController extends ComplaintHandlingController {
 
         $scope.$on('CH_RECORD_SAVE', function () {
             self.saveData();
+        });
+
+        $scope.$on('SAVE_CONFIGURATION', function () {
+            self.saveConfiguration();
         });
 
         //        $scope.$on( 'CH_RECORD_REVERSE', ( event, args ) => {
@@ -258,13 +266,19 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.sortableOptionsCHDrawer = {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
-            "helper":      'clone'
+            "helper":      'clone',
+            "stop":        () => {
+                self.updateChType(self);
+            },
         };
         this.sortableOptionsCriticalView = {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -284,7 +298,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -304,7 +321,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -324,7 +344,10 @@ class ChIdentificationController extends ComplaintHandlingController {
             "connectWith": '#CHIdentificationParentId .tipitem',
             'ui-floating': true,
             "helper":      'clone',
-            "receive":     () => {
+            "stop":        () => {
+                self.updateChType(self);
+            },
+            "receive": () => {
                 this.receiving = true;
             },
             "update": () => {
@@ -1166,8 +1189,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         let lotQtyReadonly = (this.chType.lockChLotQty == 'T' && !this.domain.isChCreating) || (this.chType.lockChLotQty == 'T' && this.isFromChUIConfig) ? 'T' : 'F';
         this.setElementState("chSummary", "F", "O", this.chType.forceChSummary);
         this.setElementState("chQtyCh", "F", "O", this.chType.reqComplaintQuantity);
-        this.setElementState("customerNumber", "F", this.chType.customerValidate, "F");
-        this.setElementState("customerType", "F", this.chType.customerTypeValidate, "F");
+        this.setElementState("customerNumber", this.userData.restrictCustomer ? "T" : "F", this.chType.customerValidate, "F");
+        this.setElementState("customerType", this.userData.restrictCustomer ? "T" : "F", this.chType.customerTypeValidate, "F");
         this.setElementState("sourceCode", "F", this.chType.sourceValidate, "F");
         this.setElementState("fracasIdentifier", "F", this.chType.validateFracasIdentifier, "F");
         this.setElementState("institution", "F", this.chType.institutionValidate, this.chType.reqInstitution);
@@ -1192,6 +1215,8 @@ class ChIdentificationController extends ComplaintHandlingController {
         self.chType.validateFracasIdentifier = self.lookUpUIElementById.fracasIdentifier.validationType;
         self.chType.institutionValidate = self.lookUpUIElementById.institution.validationType;
         self.chType.reqInstitution = self.lookUpUIElementById.institution.forceRequired ? "T" : "F";
+
+        self.chTypeDomain.recordEdited = true;
     }
 
     /**Set typeCodeSetup to true for each element so that user can value validationType icons such as lock, validate, lookup... */
@@ -1280,7 +1305,8 @@ class ChIdentificationController extends ComplaintHandlingController {
             "isRequiredIconVisible":   true,
             "isLookupIconVisible":     false,
             "isNullIconVisible":       false,
-            "isValidationIconVisible": false
+            "isValidationIconVisible": false,
+            "isSummaryElement":        true
         },
         {
             "id":                      "chAuthor",
@@ -1403,7 +1429,7 @@ class ChIdentificationController extends ComplaintHandlingController {
         this.reportedByView = [
             {
                 "id":                      "reportedByName",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "NAME",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1419,7 +1445,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByOccup",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "TITLE_OCCUPATION",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1435,7 +1461,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByAddr1",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_1",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1451,7 +1477,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByAddr2",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_2",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1467,7 +1493,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByAddr3",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ADDRESS_3",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1483,7 +1509,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByPhone",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "PHONE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1499,7 +1525,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByFax",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "FAX",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1515,7 +1541,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByEmail",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "EMAIL",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1531,7 +1557,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByCity",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "CITY",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1547,7 +1573,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByState",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "STATE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -1563,7 +1589,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             },
             {
                 "id":                      "reportedByZip",
-                "elementType":             "input",
+                "elementType":             "mixedcaseinput",
                 "displayLabelID":          "ZIP_CODE",
                 "isVisible":               true,
                 "drawRedBorder":           false,
@@ -2030,37 +2056,39 @@ class ChIdentificationController extends ComplaintHandlingController {
     saveConfiguration() {
         //First save CH Type then use new revision of CH type to go with UI layout
         //TODO: Need to find a way to save UI layout for all the screen at once so it increment only revision by 1
-        this.saveChType().then(success => {
-            if (success) {
-                this.updateRecordsToElementsRelation();
-                let chType = this.chType.chType;
-                let typeRev = this.chType.typeRev;
-                let criticalView = this.getViewWithoutDataSources(this.criticalView);
-                let quantityView = this.getViewWithoutDataSources(this.quantityView);
-                let customerIdentificationView = this.getViewWithoutDataSources(this.customerIdentificationView);
-                let reportedByView = this.getViewWithoutDataSources(this.reportedByView);
-                let CHDrawerView = this.getViewWithoutDataSources(this.CHDrawerView);
+        // this.saveChType().then(success => {
+        //     if (success) {
+        this.domain.setChType( this.chTypeDomain.currentSelectedRecord );
+        this.chType = this.domain.getChType();
+        this.updateRecordsToElementsRelation();
+        let chType = this.chType.chType;
+        let typeRev = this.chType.typeRev;
+        let criticalView = this.getViewWithoutDataSources(this.criticalView);
+        let quantityView = this.getViewWithoutDataSources(this.quantityView);
+        let customerIdentificationView = this.getViewWithoutDataSources(this.customerIdentificationView);
+        let reportedByView = this.getViewWithoutDataSources(this.reportedByView);
+        let CHDrawerView = this.getViewWithoutDataSources(this.CHDrawerView);
 
-                let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "customerIdentificationView": customerIdentificationView, "reportedByView": reportedByView, "adminDrawerView": CHDrawerView };
-                let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
+        let uiLayout = { "criticalView": criticalView, "quantityView": quantityView, "customerIdentificationView": customerIdentificationView, "reportedByView": reportedByView, "adminDrawerView": CHDrawerView };
+        let uiLayoutString = angular.toJson(uiLayout); //Angular toJson strips out any $$ properties.
 
-                let params = {
-                    "loginId":      this.userData.loginId,
-                    "screenName":   this.name,
-                    "typeCode":     chType,
-                    "typeRev":      typeRev,
-                    "businessUnit": this.userData.businessUnit,
-                    "layoutObject": uiLayoutString
-                };
-                $log.info("UI Layout save obj:", params);
-                super.saveUILayout(params).then(result => {
-                    if (result.message) {
-                        this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
-                        angular.element('#warningMessChIdent').modal('show');
-                    }
-                });
+        let params = {
+            "loginId":      this.userData.loginId,
+            "screenName":   this.name,
+            "typeCode":     chType,
+            "typeRev":      typeRev,
+            "businessUnit": this.userData.businessUnit,
+            "layoutObject": uiLayoutString
+        };
+        $log.info("UI Layout save obj:", params);
+        super.saveUILayout(params).then(result => {
+            if (result.message) {
+                this.warningMessage = this.vari[0].ERROR_SAVING_UI_LAYOUT + result.message;
+                angular.element('#warningMessChIdent').modal('show');
             }
         });
+        //     }
+        // });
     }
 
     getCurrentDBTime() {
@@ -2217,8 +2245,11 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.domain.findFormLoaded.tipcustomerfindform = true;
+        this.timeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
 
     customerFindFormGridClickOK(selectedRow) {
@@ -2229,16 +2260,29 @@ class ChIdentificationController extends ComplaintHandlingController {
     }
 
     drilldownAuthor() {
-        this.viewInfoDrilldown(this.chRecord.chInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chRecord.chAuthor, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+            // this.viewInfoDrilldown(this.chRecord.chInspector, this.vari[0].AUTHOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
     drilldownSupervisor() {
-        this.viewInfoDrilldown(this.chRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chRecord.workSupervisor, this.vari[0].WORK_SUPERVISOR, this.enums.INFO_DRILLDOWN_TYPE.ASSIGNTO);
+        }, 0);
     }
     drilldownBuyer() {
-        this.viewInfoDrilldown(this.chRecord.chBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chRecord.chBuyer, this.vari[0].PART_BUYER, this.enums.INFO_DRILLDOWN_TYPE.BUYER);
+        }, 0);
     }
     drilldownPlanner() {
-        this.viewInfoDrilldown(this.chRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        this.domain.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            this.viewInfoDrilldown(this.chRecord.planner, this.vari[0].PART_PLANNER, this.enums.INFO_DRILLDOWN_TYPE.PLANNER);
+        }, 0);
     }
 
     //for RI modal

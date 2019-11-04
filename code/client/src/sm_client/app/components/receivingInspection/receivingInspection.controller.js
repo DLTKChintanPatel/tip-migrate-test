@@ -1,4 +1,4 @@
-// LINT_TAG 6C107F63DA42F643A762B3307E06AF369BC7476505933F68BEDA35A9986CD0D5
+// LINT_TAG 6FB9FB98F09D7D5A6BF66A2CE1CEA63540D5DEDDBFA14050001F5BE0C2AF576B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,6 +8,9 @@ class ReceivingInspectionController extends ComponentController {
     constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, loadRiSetupData = true) {
         super(name, dataService, $state, $q, $scope, receivingInspectionDomain);
         this.domain = receivingInspectionDomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.dataService.getStartMs();
+        }
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
@@ -51,10 +54,10 @@ class ReceivingInspectionController extends ComponentController {
             this.canCreateSiSetup = this.domain.riSetup.activateSrcInsp == 'T';
         }
 
-        if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
+        if (this.objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         } else {
-            this.canCreateSiModule = ((this.domain.psPwAdmin && this.domain.psPwAdmin.allowCreateSi) == 'T');
+            this.canCreateSiModule = (this.domain.riPwAdmin && this.domain.riPwAdmin.recordSourceInsp == 'T');
         }
     }
 
@@ -461,8 +464,7 @@ class ReceivingInspectionController extends ComponentController {
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
-                    this.domain.setPsPwAdmin(data.data.psPwAdmin);
-                    this.canCreateSiModule = ((data.data.psPwAdmin && data.data.psPwAdmin.allowCreateSi) == 'T');
+                    this.canCreateSiModule = (data.data.riPwAdmin && data.data.riPwAdmin.recordSourceInsp == 'T');
                 }
             });
     }
@@ -560,7 +562,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     saveRITransactList(serialOnly = false) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             let params = {
                 "serialOnly":           !!serialOnly,
                 "businessUnit":         this.domain.modifiedRiIdentRec.riRecord.businessUnit,
@@ -585,7 +587,7 @@ class ReceivingInspectionController extends ComponentController {
     // Transaction Validation part
 
     handleTransactListValidation(message, serialOnly) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             let errors;
             let isJson = true;
             let self = this;
@@ -652,7 +654,7 @@ class ReceivingInspectionController extends ComponentController {
     }
 
     showNextTransactionWarningMessage(serialOnly) {
-        return new Promise((resolve, reject) => {
+        return this.$q((resolve, reject) => {
             if (this.domain.savedDataConfirmMsgs.length) {
                 let key = this.domain.savedDataConfirmMsgs[0][0];
                 let ekey = this.domain.savedDataConfirmMsgs[0][1];
@@ -667,6 +669,7 @@ class ReceivingInspectionController extends ComponentController {
                         reject(response);
                     } else {
                         this.userAcceptedWarnings.push(this.domain.focusId);
+                        this.domain.savedDataConfirmMsgs.slice(0, 1);
                         this.showNextTransactionWarningMessage(serialOnly).then(res => resolve(res).catch(err => reject(err)));
                     }
                 });

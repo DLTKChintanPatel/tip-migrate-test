@@ -58,19 +58,19 @@ class CaActionHistoryService {
                 "alignment":          'center',
                 "dataField":          'actionDate',
                 "caption":            lang.DATE_OF_ACTION,
-                "dataType":           'string',
+                "dataType":           'datetime',
                 "calculateCellValue": function(data) {
-                    let cellvalue = data.actionDate ? vm.dateToFrmtDateDetailed(data.actionDate) : "";
+                    let cellvalue = data.actionDate ? vm.dateToFrmtDateDetailedWithoutAmPm(data.actionDate) : "";
                     return cellvalue;
                 },
             },
             {
                 "alignment":          'center',
                 "dataField":          'prevActionDate',
-                "dataType":           'string',
+                "dataType":           'datetime',
                 "caption":            lang.DATE_OF_PREVIOUS_ACTION,
                 "calculateCellValue": function (data) {
-                    let cellvalue = data.prevActionDate ? vm.dateToFrmtDateDetailed(data.prevActionDate) : "";
+                    let cellvalue = data.prevActionDate ? vm.dateToFrmtDateDetailedWithoutAmPm(data.prevActionDate) : "";
                     return cellvalue;
                 },
             },

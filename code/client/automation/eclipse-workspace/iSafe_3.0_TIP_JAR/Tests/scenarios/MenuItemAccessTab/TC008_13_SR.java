@@ -29,12 +29,12 @@ public class TC008_13_SR extends ApplicationKeywords{
 		String loginId = retrieve("LoginId");
 		String fieldValue = retrieve("FieldValue");
 		String tabelColumndata = retrieve("TabelColumndata");
-		String title=retrieve("title");
-		String checkBox1=retrieve("checkBox1");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
+		String title="Supplier Rating Setup";
+		String checkBox1="Maintain Module Specific Message of the Day";
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login ID");
+//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");	
 		
@@ -61,10 +61,10 @@ public class TC008_13_SR extends ApplicationKeywords{
 		/*accessControl.selectDropdownMenuItemAccessValue("SR");
 		clickOnTab("Menu Item Access");
 		clickOnButton("Module Setup");*/
-		accessControl_MenuItemAccess.clickOnCheckBox(checkBox1);
+		accessControl_MenuItemAccess.clickOnSRCheckBox("General SR Setup",checkBox1);
 		accessControl_MenuItemAccess.clickOnButton("Ok", "supplierRatingModule");
 		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.clickOnCheckBox(checkBox1);
+		accessControl_MenuItemAccess.clickOnSRCheckBox("General SR Setup",checkBox1);
 		accessControl_MenuItemAccess.clickOnButton("Ok", "supplierRatingModule");
 		
 		//WR-V-35484-0024.05
@@ -72,51 +72,11 @@ public class TC008_13_SR extends ApplicationKeywords{
 		/*accessControl.selectDropdownMenuItemAccessValue("SR");
 		clickOnTab("Menu Item Access");*/
 		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.clickOnCheckBox(checkBox1);
+		accessControl_MenuItemAccess.clickOnSRCheckBox("General SR Setup",checkBox1);
 		accessControl_MenuItemAccess.clickOnButton("Cancel", "supplierRatingModule");
-		
-		
-		
-		
+
 		if(accessControl.testFailure || accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
-		
-		
-	
 	}
-	
-	
-	
-
-	public void login() {
-		
-		
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

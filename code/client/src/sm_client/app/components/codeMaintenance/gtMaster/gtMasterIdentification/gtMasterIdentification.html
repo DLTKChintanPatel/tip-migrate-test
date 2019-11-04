@@ -45,11 +45,11 @@
             </fieldset>
         </div>
         <div ng-include="'./app/common/html/global/validationTypeInfo.html'" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin && vm.gttypedomain && !vm.gttypedomain.screenIsViewOnly"></div>
-        <div class="fixed-footer-button" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin && vm.gttypedomain && !vm.gttypedomain.screenIsViewOnly">
+        <!-- <div class="fixed-footer-button" ng-show="vm.isFromGtMasterUIConfig && vm.userData.isWebAdmin && vm.gttypedomain && !vm.gttypedomain.screenIsViewOnly">
             <div class="div-display-inline">
                 <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveConfiguration()">{{vm.vari[0].SAVE_CONFIGURATION}}</button>
             </div>
-        </div>
+        </div> -->
     </div>
 </div>
 <div class="modal" id="warningMessGTMasterIdentification" tabindex="-1" role="dialog" data-backdrop="static">
@@ -68,7 +68,7 @@
     </div>
 </div>
 <!-- Yes/No Warning Model -->
-<div class="modal2 fade" id="warningMessYesNoGtIdent" tabindex="-1" role="dialog" data-backdrop="static"
+<div class="modal2" id="warningMessYesNoGtIdent" tabindex="-1" role="dialog" data-backdrop="static"
     aria-labelledby="myModalLabel" style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -114,3 +114,4 @@
 <tipdepartmentfindform lang="vm.vari[0]" pagescope="vm"></tipdepartmentfindform>
 <tiplocationfindform lang="vm.vari[0]" pagescope="vm"></tiplocationfindform>
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm"></tipskilllevelfindform>
+<tipzoommemoform lang="vm.vari[0]" pagescope="vm"></tipzoommemoform>

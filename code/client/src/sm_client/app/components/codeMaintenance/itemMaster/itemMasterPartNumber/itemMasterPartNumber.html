@@ -386,17 +386,17 @@
             <div class="margin-betn-divs">
                 <span style="padding:0 !important">{{vm.vari[0].REVISION}}</span>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-10">
+                    <div class="col-md-12">
                         <label>{{vm.vari[0].REVISED_BY }} </label>  <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.whoModified" readonly name="none" autocomplete="off">
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-10">
-                        <label>{{vm.vari[0].DATE_REVISED }} </label>  <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.dateModified" readonly name="none" autocomplete="off"></span>
+                    <div class="col-md-12">
+                        <label>{{vm.vari[0].DATE_REVISED }} </label>  <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.dateModified" readonly name="none" autocomplete="off"></span>
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-10">
+                    <div class="col-md-12">
                         <label>{{vm.vari[0].BUSINESS_UNIT }} </label> <span><input type="text" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" class="form-control" ng-model="vm.itemMasterRecord.businessUnit" readonly name="none" autocomplete="off"></span>
                     </div>
                 </div>
@@ -405,7 +405,7 @@
                 <span style="padding:0 !important">{{vm.vari[0].TRACE_BY}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].SERIAL_NUMBER}} </label><span> <input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label>{{vm.vari[0].SERIAL_NUMBER}} </label><span> <input type="checkbox" style="margin-left:2px;" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" ></span>
                     </div>
                     <div class="col-md-6 col-sm-6">
                         <label>{{vm.vari[0].HEAT_CODE}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByHeatCode" ng-true-value="'T'" ng-false-value="'F'" ></span>
@@ -546,7 +546,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal fade" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="warningMess" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

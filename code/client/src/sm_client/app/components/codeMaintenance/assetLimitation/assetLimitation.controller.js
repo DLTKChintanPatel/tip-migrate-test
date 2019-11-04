@@ -64,12 +64,9 @@ class AssetLimitationController extends CodeMaintenanceController {
                 } else {
                     if ( this.domain.newRecord == true ) {
                         //this.domain.originalGridData.push(data.assetRecord);
-                        this.domain.originalGridData.push(params);
+                        this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
-                        this.domain.currentSelectedRecord.toolLimitationCode = data.toolLimitationCode;
-                        this.domain.currentSelectedRecord.toolLimitationDesc = data.toolLimitationDesc;
-                        this.domain.currentSelectedRecord.revisedBy = data.revisedBy;
-                        this.domain.currentSelectedRecord.dateRevised = data.dateRevised;
+                        this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].toolLimitationDesc   = data.toolLimitationDesc;
                         this.domain.originalGridData[this.domain.currentRecordIndex].revisedBy   = data.revisedBy;

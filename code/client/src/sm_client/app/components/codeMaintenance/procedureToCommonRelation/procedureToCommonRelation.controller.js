@@ -21,32 +21,11 @@ class ProcedureToCommonRelationController extends ComponentController {
     }
 
     getProgramData(programData, onClick) {
-        let params = {
-            businessUnit: this.userData.businessUnit,
-            programCode: programData.programCode,
+        if (onClick) {
+            this.navigateToResultRelTab();
+        } else {
+            this.Scope.$broadcast('PROGRAM_CODE_CHANGED');
         }
-        this.dataService.getProgramNcrApprovalData(params)
-            .then(data => {
-                $log.info('programNcrApprovalData: ', data);
-                if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#generalProgramNcrApprovalWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.programNcrApprovalData){
-                        this.domain.programCodeNcrApprovalData = data.data.programNcrApprovalData;
-                    }else{
-                        this.domain.programCodeNcrApprovalData = [];
-                    }
-                    
-                    if (onClick) {
-                        this.navigateToResultRelTab();
-                    } else {
-                        this.Scope.$broadcast('PROGRAM_CODE_CHANGED');
-                    }
-
-                }
-            });
     }
 
     navigateToListTab() {
@@ -56,39 +35,37 @@ class ProcedureToCommonRelationController extends ComponentController {
     navigateToResultRelTab() {
         this.$state.go('app.proceduretocommonrelation.proceduretocommonrelationformview');
     }
-    
+
     //navigation
     prevRecord() {
         if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex > 0) {
             this.domain.selectedProgramIndex--;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.getProgramData(this.domain.selectedProgram);
         }
     }
 
     nextRecord() {
         if (this.domain.programCodeList && this.domain.programCodeList.length > 1 && this.domain.selectedProgramIndex < this.domain.programCodeList.length - 1) {
             this.domain.selectedProgramIndex++;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.getProgramData(this.domain.selectedProgram);
         }
-
     }
 
     firstRecord() {
         if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
             this.domain.selectedProgramIndex = 0;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.getProgramData(this.domain.selectedProgram);
         }
-
     }
 
     lastRecord() {
         if (this.domain.programCodeList && this.domain.programCodeList.length > 1) {
             this.domain.selectedProgramIndex = this.domain.programCodeList.length - 1;
-            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex]
-            this.getProgramData(this.domain.selectedProgram)
+            this.domain.selectedProgram = this.domain.programCodeList[this.domain.selectedProgramIndex];
+            this.getProgramData(this.domain.selectedProgram);
         }
     }
 

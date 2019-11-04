@@ -1,4 +1,4 @@
-// LINT_TAG FC5C8A16DFD8AAE687806DF64A71E1B98087C4C6E78076C60EBE6FE3C2B8A23E
+// LINT_TAG A2642A1992AFCF6BC72D69D6C1A1CF3EDC6BAF1C9D26E7D9072A1F3EC970801B
 'use strict';
 import $log from 'hlog';
 import caEscalationController from '../caEscalation.controller';
@@ -104,8 +104,8 @@ class caEscalationQueryController extends caEscalationController {
     }
 
     correctiveActionFindFormGridClickOK ( row ) {
-        if ( row && row.caNumber) {
-            this.queryData.canumber = row.caNumber;
+        if ( row && row.canumber) {
+            this.queryData.canumber = row.canumber;
             angular.element( '#correctiveActionQuery' ).modal( 'hide' );
         }
     }

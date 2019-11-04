@@ -1,4 +1,38 @@
 <div class="white-bk">
+
+    <!-- Audit Trail Modal -->
+    <div class="modal" id="mdManufacturingPlanAuditTrailListModal" tabindex="-1" role="dialog"
+        data-backdrop="static" aria-labelledby="myModalLabel">
+        <div class="modal-dialog modal-lg" role="document" style="margin-top: 160px;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title text-center">{{vm.vari[0].MANUFACTURING_PLAN_HISTORY}}</h5>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-lg-12 col-sm-12">
+                            <tipgrid gridcontainer="vm.mdManufacturingPlanAuditTrailListGridContainer"
+                                gridconfig="vm.mdManufacturingPlanAuditTrailListGridConfig"
+                                results="vm.mdManufacturingPlanAuditTrailListGridData"
+                                stategenericname="vm.mdManufacturingPlanAuditTrailListGenericName"
+                                selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.mdManufacturingPlanAuditTrailListGridContainer]"
+                                lang="vm.vari[0]" securitygroups="vm.securityGroups"
+                                savestate="vm.saveGridConfigOkClick" deletestate="vm.onGridConfigDeleteClick"
+                                pagescope="vm" >
+                            </tipgrid>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-dismiss="modal"
+                        ng-attr-title="{{vm.vari[0].OK}}">
+                        <div class="fixed-length" style="width: 30px;">{{vm.vari[0].OK}}</div>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="col-md-12">
         <!-- Form -->
         <div class="row">
@@ -99,7 +133,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <div id="changeComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel1"></div>
+                    <div id="changeCommentsContainer" dx-html-editor="vm.getEditorConfigChangeComm()"></div>
                 </div>
             </div>
             <div class="row">
@@ -119,7 +153,7 @@
             </div>
             <div class="row">
                 <div class="col-sm-12">
-                    <div id="planComments" contenteditable="true" class="form-control input-md" style="overflow:auto;resize:both;height:150px" ng-model="vm.demoModel2"></div>
+                    <div id="planCommentsContainer" dx-html-editor="vm.getEditorConfigPlanComment()"></div>
                 </div>
             </div>
             <div class="row">
@@ -153,7 +187,7 @@
 <tippartnumberfindform lang="vm.vari[0]" pagescope="vm"></tippartnumberfindform>
 
 <!-- Modal to select Planning Approval Type -->
-<div class="modal2 fade" id="planningApprovalTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal2" id="planningApprovalTypeModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px; width: 300px">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

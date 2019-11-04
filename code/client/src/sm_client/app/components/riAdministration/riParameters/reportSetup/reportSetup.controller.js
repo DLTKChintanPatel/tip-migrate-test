@@ -4,7 +4,7 @@ import $log from 'hlog';
 import RiParametersController from '../riParameters.controller';
 class ReportSetupController extends RiParametersController {
     constructor(reportSetupService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $location, $timeout, riParametersService, messageDialogBoxService) {
-        super("reportSetup", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("reportSetup", riParametersService, dataService, $state, riParametersDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -23,18 +23,10 @@ class ReportSetupController extends RiParametersController {
 
         this.pageHeaderLoading = false;
         this.setContentEditableAttributes();
-        let pageHeader = document.getElementById('riSetupPageHeader');
-        pageHeader.addEventListener('input', () => {
-            this.updateRIParamsPageHeaderText();
-        });
         this.pageFooterLoading = false;
-        let pageFooter = document.getElementById('riSetupPageFooter');
-        pageFooter.addEventListener('input', () => {
-            this.updateRIParamsPageFooterText();
-        });
 
         this.loadMemoFields();
-        this.scope.$on('CANCEL_RI_PARAMETERS_CHANGES',()=>{
+        this.scope.$on('CANCEL_RI_PARAMETERS_CHANGES', ()=>{
             this.setContentEditableAttributes();
             this.loadMemoFields();
         });
@@ -45,13 +37,14 @@ class ReportSetupController extends RiParametersController {
     }
 
     setContentEditableAttributes() {
-        $('#riSetupPageFooter').attr('contenteditable', !this.isFieldDisabled());
-        $('#riSetupPageHeader').attr('contenteditable', !this.isFieldDisabled());
+        // $('#riSetupPageFooter').attr('contenteditable', !this.isFieldDisabled());
+        // $('#riSetupPageHeader').attr('contenteditable', !this.isFieldDisabled());
     }
 
     setPageHeaderElement() {
         this.pageHeaderLoading = true;
-        $('#riSetupPageHeader').html(this.domain.currentSelectedRevision.pageHeaderText);
+        // $('#riSetupPageHeader').html(this.domain.currentSelectedRevision.pageHeaderText);
+        this.unusedHeaderModel2 = this.domain.currentSelectedRevision.pageHeaderText;
         this.timeout(() => {
             this.pageHeaderLoading = false;
         }, 300);
@@ -74,33 +67,81 @@ class ReportSetupController extends RiParametersController {
                 this.setPageFooterElement();
             }
         } else {
-            $('#riSetupPageHeader').html('');
+            this.unusedHeaderModel2 = "";
             $('#riSetupPageFooter').html('');
         }
     }
 
     updateRIParamsPageHeaderText() {
-        if (!this.pageHeaderLoading && $('#riSetupPageHeader').html() != this.domain.currentSelectedRevision.pageHeaderText) {
+        if (!this.pageHeaderLoading && this.unusedHeaderModel2 != this.domain.currentSelectedRevision.pageHeaderText) {
             this.domain.pageHeaderTextUpdated = true;
-            this.domain.currentSelectedRevision.pageHeaderText = $('#riSetupPageHeader').html();
+            this.domain.currentSelectedRevision.pageHeaderText = this.unusedHeaderModel2;
+            this.valueChanged();
         }
     }
 
     setPageFooterElement() {
         this.pageFooterLoading = true;
         $('#riSetupPageFooter').html(this.domain.currentSelectedRevision.pageFooterText);
+        this.unusedHeaderModel3 = this.domain.currentSelectedRevision.pageFooterText;
         this.timeout(() => {
             this.pageFooterLoading = false;
         }, 300);
     }
 
     updateRIParamsPageFooterText() {
-        if (!this.pageFooterLoading && $('#riSetupPageFooter').html() != this.domain.currentSelectedRevision.pageFooterText) {
+        if (!this.pageFooterLoading && this.unusedHeaderModel3 != this.domain.currentSelectedRevision.pageFooterText) {
             this.domain.pageFooterTextUpdated = true;
-            this.domain.currentSelectedRevision.pageFooterText = $('#riSetupPageFooter').html();
+            this.domain.currentSelectedRevision.pageFooterText = this.unusedHeaderModel3;
+            this.valueChanged();
         }
     }
 
+    getEditorConfigHeader() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateRIParamsPageHeaderText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isFieldDisabled()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.unusedHeaderModel2',
+            "readOnly": 'vm.isFieldDisabled()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigFooter() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateRIParamsPageFooterText();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isFieldDisabled()';
+        editorConfig.bindingOptions = {
+            "value":    'vm.unusedHeaderModel3',
+            "readOnly": 'vm.isFieldDisabled()',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default ReportSetupController;

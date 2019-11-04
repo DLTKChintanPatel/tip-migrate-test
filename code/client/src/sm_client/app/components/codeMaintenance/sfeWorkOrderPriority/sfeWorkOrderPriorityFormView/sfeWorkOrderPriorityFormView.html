@@ -1,0 +1,31 @@
+<div class=" white-bk" style="padding:20px">
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].PRIORITY}}</label>
+                <input type="text" maxlength="20" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'"
+                    class="form-control" ng-model="vm.record.priority" ng-change="vm.valueChanged()" name="none"
+                    capitalize="true" autocomplete="off" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].PRIORITY_SEQ}}</label>
+                <input type="number" ng-disabled="vm.readOnly || vm.record.rstatus == 'I'" class="form-control"
+                    ng-model="vm.record.prioritySequence" ng-change="vm.valueChanged()" name="none"
+                    autocomplete="off" />
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 col-sm-12">
+            <div class="equal-margin">
+                <label>{{vm.vari[0].BUSINESS_UNIT}}</label>
+                <input type="text" class="form-control" ng-model="vm.record.businessUnit" ng-change="vm.valueChanged()"
+                    readonly name="none" autocomplete="off" />
+            </div>
+        </div>
+    </div>
+</div>

@@ -167,7 +167,7 @@
 </div>
 
 <!-- General warning model -->
-<div class="modal2 fade" id="warningMessDm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
+<div class="modal2" id="warningMessDm" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel"
     style="margin-top: 40px;">
     <div class="modal-dialog" role="document">
         <div class="modal-content">
@@ -197,8 +197,7 @@
                     <hr>
                     <div class="row">{{vm.vari[0].COMMENTS_ON_WHY_THIS_DOCUMENT_IS_BEING_REVERSED}}<span class="red-color">*</span></div>
                     <div class="row">
-                        <div id="documentReversalComments" contenteditable="true" class="form-control input-md" style="overflow:auto;height:400px"
-                            ng-model="vm.documentReversalCommentModel"></div>
+                        <div id="documentReversalCommentsContainer" dx-html-editor="vm.getEditorConfigDocReversalComments()"></div>
                     </div>
                 </div>
             </div>
@@ -406,7 +405,7 @@
 </div>
 
 <!-- Obsolete Comments Modal -->
-<div class="modal fade" id="obsoleteCommentsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="obsoleteCommentsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -417,8 +416,7 @@
                     <div class="col-md-12 col-sm-12">
                         <hr>
                         <div class="row">
-                            <div id="documentObsoletedComments" contenteditable="true" class="form-control input-md"
-                                style="overflow:auto;height:400px" ng-model="vm.documentObsoleteCommentModel"></div>
+                            <div id="documentObsoletedCommentsContainer" dx-html-editor="vm.getEditorConfigObsComm()"></div>
                         </div>
                         <!-- <div class="equal-margin">
                                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
@@ -438,7 +436,7 @@
 </div>
 
 <!-- Reverse Comments Modal -->
-<div class="modal fade" id="reverseCommentsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="reverseCommentsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -450,8 +448,7 @@
                         <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.vari[0].PLEASE_ENTER_REVERSE_COMMENTS }}</span></div>
                         <div class="row">
                             <div class="col-md-12">
-                                <div id="documentReverseComments" contenteditable="true" class="form-control input-md"
-                                    style="overflow:auto;height:400px" ng-model="vm.documentReverseCommentModel"></div>
+                                <div id="documentReverseCommentsContainer" dx-html-editor="vm.getEditorConfigDocRevComm()"></div>
                             </div>
                         </div>
                     </div>
@@ -467,7 +464,7 @@
 </div>
 
 <!-- Reassign Comments Modal -->
-<div class="modal fade" id="reassignCommentsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="reassignCommentsModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -507,8 +504,7 @@
                             <div ng-if="vm.errorMessageShow" style="color: red"><span>{{ vm.vari[0].PLEASE_ENTER_REASSIGN_COMMENTS }}</span></div>
                             <div class="row">
                                 <div class="col-md-12">
-                                    <div id="documentReassignComments" contenteditable="true" class="form-control input-md"
-                                        style="overflow:auto;height:400px" ng-model="vm.documentReassignCommentModel"></div>
+                                    <div id="documentReassignCommentsContainer" dx-html-editor="vm.getEditorConfigDocReassignComm()"></div>
                                 </div>
                             </div>
                         </div>
@@ -525,7 +521,7 @@
 </div>
 
 <!-- Subscription Modal -->
-<div class="modal fade" id="dmSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="dmSubscriptionModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px;">
         <div class="modal-content">
             <div class="modal-header">
@@ -557,11 +553,10 @@
     </div>
 </div>
 
-<!-- <tipreassigneefindform lang='vm.vari[0]' pagescope='vm'></tipreassigneefindform> -->
-
-<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
-
-<tiploginidfindform lang='vm.vari[0]' pagescope='vm'></tiploginidfindform>
-<tipauditfindform lang="vm.vari[0]" pagescope="vm"></tipauditfindform>
-<tipreceiverfindform lang="vm.vari[0]" pagescope="vm"></tipreceiverfindform>
-<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
+<tipreassigneefindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipreassigneefindform'></tipreassigneefindform>
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tipinfodrilldownform'></tipinfodrilldownform>
+<tiploginidfindform lang='vm.vari[0]' pagescope='vm' ng-if='vm.domain.findFormLoaded.tiploginidfindform'></tiploginidfindform>
+<tipauditfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipauditfindform'></tipauditfindform>
+<tipreceiverfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipreceiverfindform'></tipreceiverfindform>
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm" ng-if='vm.domain.findFormLoaded.tipponumberfindform'></tipponumberfindform>
+<tiplocationfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.domain.findFormLoaded.tiplocationfindform"></tiplocationfindform>

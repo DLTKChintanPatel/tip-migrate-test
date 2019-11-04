@@ -1,4 +1,4 @@
-// LINT_TAG A767D64F2E7A859F54F464A0DDB44D8520B557282B64250FE9951E77B8BF2D9A
+// LINT_TAG 7016CD8C9A6D07BC042F06A618FB53ADCAC9F67DE49F44E24B3312DB28B572A8
 'use strict';
 import BusinessUnitSetupController from '../../businessUnitSetup.controller';
 import { openSecurityGroupFindForm } from '../../../../common/securityGroupFindForm/securityGroupFindForm.controller';
@@ -146,6 +146,11 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
             params.revisedBy = this.userData.loginId;
             params.dateRevised = new Date();
             params.businessUnit = this.userData.businessUnit;
+            if (params.mrpType == 'TIPQA') {
+                params.dbConnUrl = "N/A";
+                params.interfaceDbType = "N/A";
+                params.mrpVersion = "N/A";
+            }
             this.dataService.saveInterFaceProfile(params).then(data => {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
@@ -164,20 +169,30 @@ class businessUnitGeneralInterfaceController extends BusinessUnitSetupController
     }
 
     removeQuery(query) {
-        let params = {
-            "businessUnit":  query.businessUnit,
-            "profileName":   query.profileName,
-            "deleteProfile": true
-        };
-        this.dataService.deleteInterFaceProfile(params).then(data => {
-            if (data.data.message) {
-                this.warningMessage = data.data.message;
-                angular.element("#interfaceProfileWarningModal").modal("show");
-            } else {
-                angular.element("#interfaceProfileModal").modal("hide");
-                this.getInterfaceProfile();
+        let message = this.vari[0].DELETE_INTERFACE_PROFILE_WARN_MSG;
+        message = message.replace('%1%', query.profileName);
+        this.showDeleteWarningMessage(message).then( confirm => {
+            if (confirm == 'Yes') {
+                let params = {
+                    "businessUnit":  query.businessUnit,
+                    "profileName":   query.profileName,
+                    "deleteProfile": true
+                };
+                this.dataService.deleteInterFaceProfile(params).then(data => {
+                    if (data.data.message) {
+                        this.warningMessage = data.data.message;
+                        angular.element("#interfaceProfileWarningModal").modal("show");
+                    } else {
+                        angular.element("#interfaceProfileModal").modal("hide");
+                        this.getInterfaceProfile();
+                    }
+                });
             }
         });
+    }
+
+    showDeleteWarningMessage(message) {
+        return this.messageDialogBoxService.show(this.getVariMessage(message), this.enums.MESSAGE_DIALOG_BOX.YESNO);
     }
 
     editProfile(query) {

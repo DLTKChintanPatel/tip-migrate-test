@@ -15,7 +15,9 @@ class NcActionHistoryController extends NonconformanceController {
         this.warningMessage = "";
         this.$scope = $scope;
         this.$compile = $compile;
-
+        this.parentScope = $scope.$parent.$parent.vm;
+        this.ncData = this.domain.getNcData();
+        this.ncRec = this.ncData ? this.ncData.ncRecord : {};
         this.ncActionHistoryGridContainer = this.enums.NONCONFORMANCE_ACTION_HISTORY_GRID_CONTAINER;
         this.ncActionHistoryGenericName = this.enums.NONCONFORMANCE_ACTION_HISTORY_GENERIC_NAME;
         this.ncActionHistoryData = [];
@@ -77,6 +79,7 @@ class NcActionHistoryController extends NonconformanceController {
                     }
                 }
             } );
+            super.setHeaderInfo(this.ncRec, this.parentScope);
         }
     }
 
@@ -147,6 +150,8 @@ class NcActionHistoryController extends NonconformanceController {
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.domain.selectedListRow && this.domain.selectedListRow.ncsn ) {
                     super.unlockNc(this.domain.selectedListRow.ncsn, true);
+                    this.domain.stateToReturn = null;
+                    this.domain.previousState = null;
                 }
                 doLogout = false;
                 break;
@@ -160,6 +165,19 @@ class NcActionHistoryController extends NonconformanceController {
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.currentActionHistoryComments',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

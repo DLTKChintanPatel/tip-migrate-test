@@ -12,7 +12,7 @@
                         <div class="row">
                             <div class="col-md-12">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-                                <input type="text" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" maxlength="60" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeDesc"  name="none" autocomplete="off">
+                                <input type="text" class="form-control"  ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" maxlength="60" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeDesc"  name="none" autocomplete="off">
                             </div>
                         </div>
                         <div class="row">
@@ -21,7 +21,7 @@
                                 <input id="routeNumber" type="number" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || !vm.domain.newRecord" max="9999999999" ng-change="vm.startedEditing()" ng-model="vm.routeCode.routeNumber">
                             </div>
                             <div class="col-md-6" style="padding-top: 20px">
-                                <input type="checkbox" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.routeCode.routeReleased" ng-true-value="'T'" ng-false-value="'F'" ><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
+                                <input type="checkbox" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeReleased" ng-true-value="'T'" ng-false-value="'F'" ><label> {{vm.vari[0].ROUTING_RELEASED}}</label>
                             </div>
                         </div>
                         <div class="row">
@@ -37,18 +37,18 @@
                         <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].ROUTING_TYPE}}">{{vm.vari[0].ROUTING_TYPE}}</label>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.routeCode.routeType" value="P"><label> {{vm.vari[0].PRIMARY}}</label>
+                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="P"><label> {{vm.vari[0].PRIMARY}}</label>
                             </div>
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.routeCode.routeType" value="S"><label> {{vm.vari[0].STANDARD}}</label>
+                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="S"><label> {{vm.vari[0].STANDARD}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.routeCode.routeType" value="R"><label> {{vm.vari[0].REWORK}}</label>
+                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="R"><label> {{vm.vari[0].REWORK}}</label>
                             </div>
                             <div class="col-md-6">
-                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-model="vm.routeCode.routeType" value="O"><label> {{vm.vari[0].OTHER}}</label>
+                                <input type="radio" ng-change="vm.startedEditing()" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly || vm.domain.isRouteReadOnly" ng-model="vm.routeCode.routeType" value="O"><label> {{vm.vari[0].OTHER}}</label>
                             </div>
                         </div>
                         <div class="row">
@@ -68,7 +68,7 @@
                             </div>
                             <div class="col-md-6">
                                 <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_STATUS}}">{{vm.vari[0].APPROVAL_STATUS}}</label>
-                                <input type="text" class="form-control" ng-disabled="vm.domain.active == false || vm.domain.screenIsViewOnly" ng-change="vm.startedEditing()" ng-model="vm.routeCode.planApprovalStatus">
+                                <input type="text" class="form-control" ng-change="vm.startedEditing()" ng-model="vm.routeCode.planApprovalStatus" readonly>
                             </div>
                         </div>
                     </div>

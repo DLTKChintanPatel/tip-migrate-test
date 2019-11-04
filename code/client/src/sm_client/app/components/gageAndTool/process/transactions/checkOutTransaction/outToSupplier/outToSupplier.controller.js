@@ -128,6 +128,19 @@ class OutToSupplierController extends CheckOutTransactionController {
             this.domain.outToSupplierInfo.poLineNumber = selectedRow[0].poLine;
         }
     }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 350;
+        editorConfig.readOnly = '!vm.domain.bySuppCommentEditable';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.outToSupplierInfo.commentsText',
+            "readOnly": '!vm.domain.bySuppCommentEditable',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
 }
 
 export default OutToSupplierController;

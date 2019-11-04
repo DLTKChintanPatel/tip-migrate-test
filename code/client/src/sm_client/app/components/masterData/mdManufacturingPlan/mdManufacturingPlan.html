@@ -1,108 +1,158 @@
 <div class="white-bk">
     <div class="row">
         <div class="col-md-6">
-            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px" ng-attr-title="{{vm.vari[0].MANUFACTURING_PLAN}}">{{vm.vari[0].MANUFACTURING_PLAN}}</label>
+            <label class="sr-cat-header-fontsize wrap-lablel" style="width:160px"
+                ng-attr-title="{{vm.vari[0].MANUFACTURING_PLAN}}">{{vm.vari[0].MANUFACTURING_PLAN}}</label>
         </div>
         <div class="col-md-6">
             <div class="pull-right">
-                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()" ng-click="vm.firstRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrev()"
+                    ng-click="vm.firstRecord()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].BACK}}" ng-disabled="!vm.allowPrev()"
+                    ng-click="vm.prevRecord()">
                     <i class="glyphicon glyphicon-backward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].FORWARD}}" ng-disabled="!vm.allowNext()"
+                    ng-click="vm.nextRecord()">
                     <i class="glyphicon glyphicon-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()" ng-click="vm.lastRecord()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].END}}" ng-disabled="!vm.allowNext()"
+                    ng-click="vm.lastRecord()">
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.MDfrmManufacturingPlan953 && vm.userData.menuAccessMap.MDfrmManufacturingPlan953.accessType == 'E')" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.addNewRecord()" >
+                <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}"
+                    ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.MDfrmManufacturingPlan953 && vm.userData.menuAccessMap.MDfrmManufacturingPlan953.accessType == 'E')"
+                    ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.addNewRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.openDeleteConfirmModal()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}"
+                    ng-disabled="vm.domain.recordEdited || vm.domain.isScreenReadOnly"
+                    ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.openDeleteConfirmModal()">
                     <i class="glyphicon glyphicon-minus noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.saveChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}"
+                    ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly"
+                    ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.saveChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.cancelChanges()">
+                <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}"
+                    ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly"
+                    ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.cancelChanges()">
                     <i class="glyphicon glyphicon-remove noMargin"></i>
                 </button>
-                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}" ng-disabled="!vm.domain.recordEdited || vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="">
+                <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_HISTORY}}"
+                    ng-disabled="vm.domain.isScreenReadOnly" ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'"
+                    ng-click="vm.openAuditHistory()">
                     <i class="fa fa-history noMargin"></i>
                 </button>
-                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}" ng-disabled="!(vm.userData.menuAccessMap.MDfrmManufacturingPlan953 && vm.userData.menuAccessMap.MDfrmManufacturingPlan953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit" ng-hide="!vm.domain.currentSelectedRecord.rStatus || vm.domain.currentSelectedRecord.rStatus != 'I'" ng-click="vm.deleteOrReactivateManufacturingPlan('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
+                <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}"
+                    ng-disabled="!(vm.userData.menuAccessMap.MDfrmManufacturingPlan953 && vm.userData.menuAccessMap.MDfrmManufacturingPlan953.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
+                    ng-hide="vm.domain.hideReactiveBtn"
+                    ng-click="vm.deleteOrReactivateManufacturingPlan('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
             </div>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6">
-            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].UPDATE_PLAN}}" ng-disabled="!vm.canUpdatePlan()" ng-click="vm.updatePlanClick()">{{vm.vari[0].UPDATE_PLAN}}</button>
-            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL_PLAN_REVISION}}" ng-click="vm.cancelPlanRevision()" ng-disabled="vm.disabledCancelPlanRivision()">{{vm.vari[0].CANCEL_PLAN_REVISION}}</button>
-            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}" ng-click="vm.applyPriorReleasedPlan()" ng-disabled="vm.disabledPriorReleasedPlan()">{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}</button>
+            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].UPDATE_PLAN}}" ng-disabled="!vm.canUpdatePlan()"
+                ng-click="vm.updatePlanClick()">{{vm.vari[0].UPDATE_PLAN}}</button>
+            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].CANCEL_PLAN_REVISION}}"
+                ng-click="vm.cancelPlanRevision()"
+                ng-disabled="vm.disabledCancelPlanRivision()">{{vm.vari[0].CANCEL_PLAN_REVISION}}</button>
+            <button class="btn btn-primary" ng-attr-title="{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}"
+                ng-click="vm.applyPriorReleasedPlan()"
+                ng-disabled="vm.disabledPriorReleasedPlan()">{{vm.vari[0].APPLY_PRIOR_RELEASED_PLAN}}</button>
         </div>
         <div class="col-md-6" style="padding-top: 20px">
-            <div dx-check-box="{bindingOptions: {disabled: 'vm.disabledPriorReleasedPlanCheckbox()'}}" ng-model="vm.domain.currentSelectedRecord.priorPlanOnHoldValue"></div>
-            <label> Place prior released plan on hold pending approval of new revision </label>
+            <div dx-check-box="{bindingOptions: {disabled: 'vm.disabledPriorReleasedPlanCheckbox()'}}"
+                ng-model="vm.domain.currentSelectedRecord.priorPlanOnHoldValue" ng-change="vm.recordChanged()"></div>
+            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLACE_PRIOR_RELEASE_ON_HOLD}}">{{vm.vari[0].PLACE_PRIOR_RELEASE_ON_HOLD}}</label>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_NUMBER}}">{{vm.vari[0].PLAN_NUMBER}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planNumber" readonly>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planNumber"
+                readonly>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_REVISION}}">{{vm.vari[0].PLAN_REVISION}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planRevision" readonly>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planRevision"
+                readonly>
         </div>
         <div class="col-md-3">
-            <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PLAN_APPROVAL_STATUS}}">{{vm.vari[0].PLAN_APPROVAL_STATUS}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.planApprovalStatus" readonly>
+            <label class="wrap-lablel"
+                ng-attr-title="{{vm.vari[0].PLAN_APPROVAL_STATUS}}">{{vm.vari[0].PLAN_APPROVAL_STATUS}}</label>
+            <input type="text" class="form-control input-sm"
+                ng-model="vm.domain.currentSelectedRecord.planApprovalStatus" readonly>
         </div>
     </div>
     <div class="row">
         <div class="col-md-6">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber" readonly>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partNumber"
+                readonly>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partDesc" readonly>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partDesc"
+                readonly>
         </div>
         <div class="col-md-3">
             <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision" readonly>
+            <input type="text" class="form-control input-sm" ng-model="vm.domain.currentSelectedRecord.partRevision"
+                readonly>
         </div>
     </div>
 </div>
 
 <div class="Header-drawable-wrapper">
-    <div class="row"> 
+    <div class="row">
         <div class="col-md-12">
             <ul class="nav nav-tabs" role="tablist">
                 <li id="list" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist"
-                        aria-controls="" role="tab"> {{vm.vari[0].LIST}} </a>
+                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel"
+                        ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist" aria-controls=""
+                        role="tab"> {{vm.vari[0].LIST}} </a>
                 </li>
                 <li id="plan" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_0" ng-attr-title="{{vm.vari[0].PLAN}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview"
-                        aria-controls="" role="tab"> {{vm.vari[0].PLAN}} </a>
+                    <a id="tab_0" ng-attr-title="{{vm.vari[0].PLAN}}" class="inner_tab wrap-lablel"
+                        ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanformview" aria-controls=""
+                        role="tab"> {{vm.vari[0].PLAN}} </a>
                 </li>
                 <li id="planApproval" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_2" ng-attr-title="{{vm.vari[0].PLAN_APPROVAL}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanapproval"
-                        aria-controls="" role="tab"> {{vm.vari[0].PLAN_APPROVAL}} </a>
+                    <a id="tab_2" ng-attr-title="{{vm.vari[0].PLAN_APPROVAL}}" class="inner_tab wrap-lablel"
+                        ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanapproval" aria-controls=""
+                        role="tab"> {{vm.vari[0].PLAN_APPROVAL}} </a>
                 </li>
-                <li id="routing" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_3" ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute"
+                <li id="routing" role="presentation" ui-sref-active="active" style="max-width:18em" ng-hide="vm.hideRoutingTab">
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3"
+                        ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel"
                         aria-controls="" role="tab"> {{vm.vari[0].ROUTING}} </a>
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber != null" id="tab_3"
+                        ng-attr-title="{{vm.vari[0].ROUTING}}" class="inner_tab wrap-lablel"
+                        ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanrouting.mdmanufacturingplanroutingroute"
+                        aria-controls="" role="tab"> {{vm.vari[0].ROUTING}} </a>
+
                 </li>
                 <li id="operationCode" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_3" ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist({accessType: vm.operationCodeAccessType})"
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3"
+                        ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
+                        aria-controls="" role="tab"> {{vm.vari[0].OPERATION_CODE}} </a>
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber != null" id="tab_3"
+                        ng-attr-title="{{vm.vari[0].OPERATION_CODE}}" class="inner_tab wrap-lablel"
+                        ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanoperationcode.mdmanufacturingplanoperationcodelist({accessType: vm.operationCodeAccessType})"
                         aria-controls="" role="tab"> {{vm.vari[0].OPERATION_CODE}} </a>
                 </li>
                 <li id="specificInstructions" role="presentation" ui-sref-active="active" style="max-width:18em">
-                    <a id="tab_3" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist"
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber == null" id="tab_3"
+                        ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
+                        aria-controls="" role="tab"> {{vm.vari[0].SPECIFIC_INSTRUCTIONS}} </a>
+                    <a ng-if="vm.domain.currentSelectedRecord.planNumber != null" id="tab_3"
+                        ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel"
+                        ui-sref="app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist"
                         aria-controls="" role="tab"> {{vm.vari[0].SPECIFIC_INSTRUCTIONS}} </a>
                 </li>
             </ul>

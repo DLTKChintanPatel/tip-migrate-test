@@ -47,7 +47,7 @@ class SubscriptionIdentifierQueryController extends SubscriptionIdentifierContro
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData = data.subscriptionIdentifierList.map(row => {
-                        row.tipDefault = (row.tipDefault == 'T') ? true : false;
+                        row.tipDefault_ = (row.tipDefault == 'T') ? true : false;
                         return row;
                     });
                     this.domain.originalGridData = modifiedData;

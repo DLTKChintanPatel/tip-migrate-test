@@ -40,15 +40,6 @@ class ProgramToNotificationRelationReviewController extends ProgramToNotificatio
             self.vari = self.dataService.returnLanguage();
         } );
 
-        $( '#reviewApprovalComments' ).on( "DOMSubtreeModified", function () {
-            console.log( "DOMSubtreeModified: reviewApprovalComments" );
-            if ( !self.dataLoading ) {
-                self.critRecord.isReviewTextRevised = 'T';
-                self.critRecord.reviewText = $( "#reviewApprovalComments" ).html();
-                self.dataChanged();
-            }
-        } );
-
         $scope.$on( 'CRIT_RECORD_CHANGED_OR_SAVED_OR_CANCELED', function ( event, arg ) {
             self.isDataModified = false;
             self.clear;
@@ -70,8 +61,6 @@ class ProgramToNotificationRelationReviewController extends ProgramToNotificatio
             this.dateCompleted = this.dateToFrmtDateDetailed(this.critRecord.dateCompleted);
             if ( this.critRecord.isReviewTextRevised == 'F' ) {
                 this.loadReviewCommentMemoText();
-            } else {
-                $( "#reviewApprovalComments" ).html( this.critRecord.reviewText );
             }
         }
         this.manageScreenAccess();
@@ -86,7 +75,6 @@ class ProgramToNotificationRelationReviewController extends ProgramToNotificatio
         this.programtonotificationrelationdomain.saveDataDisable = this.programtonotificationrelationdomain.modifiedCritRecord ? false : true;
         if ( this.programtonotificationrelationdomain.accessType != "E" || this.programtonotificationrelationdomain.ipSetup.reqCritApproval == "F" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
-            $( '#reviewApprovalComments' ).attr( 'contenteditable', !this.isScreenReadOnly );
             this.programtonotificationrelationdomain.deleteDisable = true;
             if ( this.programtonotificationrelationdomain.accessType != "E" ) {
                 this.programtonotificationrelationdomain.createNewDisable = true;
@@ -115,18 +103,16 @@ class ProgramToNotificationRelationReviewController extends ProgramToNotificatio
             return this.programToNotificationRelationReviewService.getMemoText( memoTextReqDto )
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
-                        this.reviewComment = data.memoHtml;
                         this.dataLoading = true;
-                        $( "#reviewApprovalComments" ).html( this.reviewComment );
-                        this.critRecord.reviewText = this.reviewComment;
+                        this.critRecord.reviewText = data.memoHtml;
                     } else {
-                        $( "#reviewApprovalComments" ).html( "" );
+                        this.critRecord.reviewText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 } );
         } else {
-            $( "#reviewApprovalComments" ).html( "" );
+            this.critRecord.reviewText = "";
             deferred.resolve();
         }
 
@@ -208,6 +194,30 @@ class ProgramToNotificationRelationReviewController extends ProgramToNotificatio
                 break;
         }
         return doLogout;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 550;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.critRecord.isReviewTextRevised = 'T';
+                    self.dataChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.reviewText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

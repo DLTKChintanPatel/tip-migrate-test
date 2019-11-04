@@ -47,6 +47,7 @@ class ExportLicenseFormViewController extends ExportLicenseController {
 
         $scope.$on('CANCEL_DATA', function (event, arg) {
             self.domain.currentSelectedRecord = angular.copy(self.domain.copycurrentSelectedRecord);
+            self.domain.exportLicenseRelations = angular.copy(self.domain.orignialExportLicenseRelations);
             self.initializeData();
         });
 

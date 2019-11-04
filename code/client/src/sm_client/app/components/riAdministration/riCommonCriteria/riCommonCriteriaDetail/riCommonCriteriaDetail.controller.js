@@ -1,4 +1,4 @@
-// LINT_TAG EA60D483684C461ADED56C89F40F03963F387D8BA2CD773A0D80040DC067B258
+// LINT_TAG 833A3F1B6786423BC705FDEDA24C56ACED9B4916537A2B81111644747F9B6668
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -213,7 +213,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 if (!this.domain.selectedListRow.isInstTextRevised || this.domain.selectedListRow.isInstTextRevised == "F") {
                     this.loadInstructionMemoText();
                 } else {
-                    $("#instructionsMemo").html(this.domain.selectedListRow.instText);
+                    this.instructionMemoText = this.domain.selectedListRow.instText;
                 }
             }
             // this.updateHeaderInfo(this.domain.selectedListRow)
@@ -237,7 +237,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.domain.saveDataDisable = this.domain.recordCreationInProcess ? false : true;
         if ( !this.domain.selectedListRow || (this.domain.accessType != "E" || ( this.domain.selectedListRow && this.domain.selectedListRow.businessUnit != this.userData.businessUnit))) {
             this.isScreenReadOnly = true;
-            $('#instructionsMemo').attr('contenteditable', !this.isScreenReadOnly);
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
@@ -279,7 +278,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.methodList = [];
         this.methodElementArrayList = [];
         this.levelList = [];
-        this.inspectionLevelList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.riCommonCriteriaDetailService.getCommCritDescriptionListsData().then( data =>{
@@ -299,22 +297,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
                 // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 if (this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
-                    this.getInspectionLevelListByPlanCode();
+                    this.dependentListPopulateDefault();
                 }
                 deferred.resolve();
             }
         } );
         return deferred.promise;
-    }
-
-    getInspectionLevelListByPlanCode() {
-        let filteredLevelList = [];
-        for (let level of this.levelList) {
-            if (this.domain.selectedListRow && (level.planCode == this.domain.selectedListRow.planCode || (!this.isPlanCodeSpecial() && !level.planCode))) {
-                filteredLevelList.push(level);
-            }
-        }
-        this.generateElementArrayFromObjects(filteredLevelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
     }
 
     isPlanCodeSpecial () {
@@ -339,7 +327,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         if ( this.domain.selectedListRow.planCode == "1916" ) {
             if ( this.domain.selectedListRow.classification && this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
                 this.getAqlSampleListByPlanCode();
-                this.getInspectionLevelListByPlanCode();
                 this.enableDisableBasedOnPlanCode();
                 this.dependentListPopulateDefault();
                 this.oldClassification = this.domain.selectedListRow.classification;
@@ -374,7 +361,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
         // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
-        this.getInspectionLevelListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
         this.dataChanged();
@@ -391,7 +377,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         // this.domain.selectedListRow.percentQty = null;
         // this.domain.selectedListRow.aql = null;
         this.getAqlSampleListByPlanCode();
-        this.getInspectionLevelListByPlanCode();
         if (this.domain.selectedListRow.planCode != '1916') {
             this.enableDisableBasedOnPlanCode();
         }
@@ -416,22 +401,28 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
                 this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName"  );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName"  );
 
-                switch ( level ) {
-                    case 'Minor':
-                        this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
-                        break;
-                    case 'Major':
-                        this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
-                        break;
-                    case 'Critical':
-                        tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName"  );
-                        this.domain.selectedListRow.inspectionLevel = "1916-VII";
-                        break;
-                    default:
-                        break;
+                if (!tarr.map(item => item.inspectionLevel).includes(this.domain.selectedListRow.inspectionLevel)) {
+                    switch (level) {
+                        case 'Minor':
+                            this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
+                            break;
+                        case 'Major':
+                            this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
+                            break;
+                        case 'Critical':
+                            tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                            this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
+                            this.domain.selectedListRow.inspectionLevel = "1916-VII";
+                            break;
+                        default:
+                            break;
+                    }
+                } else if (level == 'Critical') {
+                    tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
+                    this.domain.selectedListRow.inspectionLevel = "1916-VII";
                 }
 
                 // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
@@ -440,8 +431,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
-                tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName" );
+                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                 break;
         }
     }
@@ -536,17 +527,15 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                     if (data && data.memoHtml !== null && data.memoHtml !== "") {
                         this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        $("#instructionsMemo").html(this.instructionMemoText);
                         this.domain.selectedListRow.instText = this.instructionMemoText;
                     } else {
-                        $("#instructionsMemo").html("");
+                        this.instructionMemoText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 });
         } else {
             this.instructionMemoText = "";
-            $("#instructionsMemo").html("");
             deferred.resolve();
         }
 
@@ -690,7 +679,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
 
     instructionsModified() {
         this.domain.selectedListRow.isInstTextRevised = 'T';
-        this.domain.selectedListRow.instText = $( "#instructionsMemo" ).html();
+        this.domain.selectedListRow.instText = this.instructionMemoText;
         this.dataChanged();
     }
 
@@ -763,7 +752,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.requiredToolsList = [];
         this.domain.requiredToolsList = [];
         // this.isToolNumberDisable = true;
-        $( "#instructionsMemo" ).html( "" );
+        this.instructionMemoText = "";
         this.emptyDescriptionFields();
         this.enableDisableMeasurmentReq();
         this.defaultPreloadDataCaptureInfo();
@@ -772,7 +761,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         if ( this.domain.selectedListRow.planCode ) {
             // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
-            this.getInspectionLevelListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
         }
@@ -1538,6 +1526,40 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             this.messageDialogBoxService.show(this.getVariMessage('SAVE_DATA_WARNING'), this.enums.MESSAGE_DIALOG_BOX.OK);
         } else {
             angular.element('#customDataCalcModal').modal('hide');
+        }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.width = '100%';
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.instructionsModified();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.instructionMemoText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
         }
     }
 }

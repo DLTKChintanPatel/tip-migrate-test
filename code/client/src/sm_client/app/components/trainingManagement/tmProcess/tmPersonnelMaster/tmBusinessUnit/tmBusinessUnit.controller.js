@@ -1,4 +1,4 @@
-// LINT_TAG 24BF839D61DD2F541F90578905D53627345AB997535A0B6FF1CA08B643A2614B
+// LINT_TAG 5710F6B400C90272BA461D86E809B82B3A17FD480BE40FFB7635447EBFCFA396
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -6,6 +6,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridGetRowInde
 import { openLocationFindForm } from '../../../../common/locationFindForm/locationFindForm.controller';
 import { openSupplierFindForm } from '../../../../common/supplierFindForm/supplierFindForm.controller';
 import { openJobCodeFindForm } from '../../../../common/jobCodeFindForm/jobCodeFindForm.controller';
+import { showInfoDrilldown } from '../../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openPersonnelIdFindForm } from '../../../../common/personnelIdFindForm/personnelIdFindForm.controller';
 
 class TmBusinessUnitController extends TmPersonnelMasterController {
     constructor ( tmBusinessUnitService, dataService, $state, tmpersonnelmasterdomain, $stateParams, $q, $scope, $compile, $location, $timeout) {
@@ -22,6 +24,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         this.tmBusinessUnitListGenericName = this.enums.LOCATION_CODE_BIN_LOCATION_GENERIC_NAME;
         this.tmBusinessUnitListData = [];
         this.record = {};
+        this.findFormLoaded = {};
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.loadBusinessUnitData();
         }
@@ -146,6 +149,26 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openJobCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.jobCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openJobCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             });
         };
@@ -216,8 +239,11 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
         this.gridDataCopyBeforeInserting = angular.copy(this.tmBusinessUnitListData);
         this.oldRecord = this.gridKey;
         this.multiSelectFindForm = false;
-        angular.element("#jobCodeQuery").modal('show');
-        openJobCodeFindForm(this);
+        this.findFormLoaded.tipjobcodefindform = true;
+        this.timeout(() => {
+            angular.element("#jobCodeQuery").modal('show');
+            openJobCodeFindForm(this);
+        }, 0);
     }
 
     jobCodeFindFormGridClickOK(data) {
@@ -237,24 +263,28 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                 "allowEditing": true,
                 "alignment":    'center',
                 "dataField":    'jobCode',
+                "dataType":     'string',
                 "caption":      lang.JOB_CODE
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'jobCodeDesc',
+                "dataType":     'string',
                 "caption":      lang.DESCRIPTION
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'origBusinessUnit',
+                "dataType":     'string',
                 "caption":      lang.ORIGINATING_BUSINESS_UNIT
             },
             {
                 "allowEditing": false,
                 "alignment":    'center',
                 "dataField":    'businessUnit',
+                "dataType":     'string',
                 "caption":      lang.BUSINESS_UNIT
             },
 
@@ -378,10 +408,13 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     }
 
     openLocationCodeFindForm() {
-        angular.element('#locationQuery').modal('show');
-        let findFormParams = {};
-        findFormParams.moduleType = "TM";
-        openLocationFindForm(this, findFormParams, false);
+        this.findFormLoaded.tiplocationfindform = true;
+        this.timeout(() => {
+            angular.element('#locationQuery').modal('show');
+            let findFormParams = {};
+            findFormParams.moduleType = "TM";
+            openLocationFindForm(this, findFormParams, false);
+        }, 0);
     }
 
     locationFindFormGridClickOK(data) {
@@ -391,8 +424,11 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     }
 
     openSupplierFindForm() {
-        angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this);
+        this.findFormLoaded.tipsupplierfindform = true;
+        this.timeout(() => {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }, 0);
     }
 
     supplierFindFormGridClickOK(selectedRow) {
@@ -410,6 +446,37 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
     instructorChanged() {
         this.domain.recordIsEdited();
         this.record.instructor == 'F' ? this.record.supplier = '' : true;
+    }
+
+    personalMasterFindForm() {
+        this.findFormLoaded.tippersonnelidfindform = true;
+        this.timeout(() => {
+            angular.element('#personnelIdQuery').modal('show');
+            openPersonnelIdFindForm(this);
+        }, 0);
+    }
+
+    personnelIdFindFormGridClickOK(row) {
+        if (row.personnelId) {
+            this.record.supervisor = row.personnelId;
+            this.domain.recordIsEdited();
+        }
+        angular.element('#personnelIdQuery').modal('hide');
+    }
+
+    showInfoDrilldownFrom(fieldData, caption, type) {
+        this.findFormLoaded.tipinfodrilldownform = true;
+        this.timeout(() => {
+            if (!this.isNullOrEmpty(fieldData) && type != null) {
+                let params = {
+                    "drilldownValue":  "",
+                    "drilldownValue2": fieldData,
+                    "businessUnit":    this.userData.businessUnit,
+                    "drilldownType":   type
+                };
+                showInfoDrilldown(this, caption, params);
+            }
+        }, 0);
     }
 }
 

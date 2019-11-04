@@ -1,4 +1,4 @@
-// LINT_TAG 9A928766259BA93DE0B7E225C4804EEC8FC571EF9C28E347E2D08F6B593F18CA
+// LINT_TAG 1471C7ED8B2F2BEEE39853D62D8E4823926BCA459DDE83DE595A0816DC3A7EB6
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -45,6 +45,7 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.scope = $scope;
         this.timeout = $timeout;
         this.$compile = $compile;
+        this.findFormLoaded = {};
         this.RIPurchasingDetailsGridContainer = this.enums.RI_PURCHASING_DETAILS_GRID_CONTAINER;
         this.inspectionTypeList = [ 'F', 'L', 'P', 'E' ];
         this.keyDataGridContainer = this.enums.RI_MODIFY_KEY_DATA_GRID_CONTAINER;
@@ -188,16 +189,25 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openSkipLotModal() {
-        openRISkipLotModal();
+        this.findFormLoaded.riskiplotmodal = true;
+        this.timeout(() => {
+            openRISkipLotModal();
+        }, 0);
     }
 
     openInitiationModal() {
-        openRIInitiationModal(this);
+        this.findFormLoaded.riinitiationmodal = true;
+        this.timeout(() => {
+            openRIInitiationModal(this);
+        }, 0);
     }
 
     openRiNcHistoryModal() {
         if (this.domain.riSetup.dispRiNcBthHst != 'N') {
-            openRiNcHistoryModal();
+            this.findFormLoaded.rinchistorymodal = true;
+            this.timeout(() => {
+                openRiNcHistoryModal();
+            }, 0);
         }
     }
 
@@ -206,8 +216,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             if (this.domain.riSetup.promptToAssociateInventory === 'F') {
                 resolve();
             } else {
-                openRIInventoryMasterModal(this);
-                this.resolveInventoryPromise = resolve;
+                this.findFormLoaded.riinventorymaster = true;
+                this.timeout(() => {
+                    openRIInventoryMasterModal(this);
+                    this.resolveInventoryPromise = resolve;
+                }, 0);
             }
         });
     }
@@ -245,17 +258,17 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
             groupedInventories.push({ "transact": currentTransact, "inventoryList": currentInventoryList });
         });
 
-        const invalidRows = selectedRows
-            ? selectedRows.filter(inventory => inventory.shelfLifeExpirationDate !== moment(self.domain.currentSelectedRI.shelfLifeExpire).format('MM/DD/YYYY'))
-            : [];
+        // const invalidRows = selectedRows
+        //     ? selectedRows.filter(inventory => inventory.shelfLifeExpirationDate !== moment(self.domain.currentSelectedRI.shelfLifeExpire).format('MM/DD/YYYY'))
+        //     : [];
 
         return new Promise((resolve, reject) => {
             if (qtySnError) {
                 this.messageDialogBoxService.show(this.vari[0].MORE_INVENTORY_RECORDS_SELECTED, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (invalidRows.length > 0) {
-                self.invalidInventories = invalidRows;
-                self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
-                angular.element('#riinvalidinventories').modal('show');
+            // } else if (invalidRows.length > 0) {
+            //     self.invalidInventories = invalidRows;
+            //     self.invalidInventoryGridConfig = new GridController().getGridDefaultConfig();
+            //     angular.element('#riinvalidinventories').modal('show');
             } else if (lessInventoryWarning) {
                 self.messageDialogBoxService.show(this.vari[0].SELECTED_INVENTORIES_LESS_THAN_RECEIVER_QUANTITY, this.enums.MESSAGE_DIALOG_BOX.YESNO)
                     .then(response => {
@@ -280,7 +293,6 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                 const params = {
                     "transactList": groupedInventories,
                     "businessUnit": self.userData.businessUnit,
-                    "certNum":      self.domain.currentSelectedRI.certNum,
                     "inspectedBy":  self.domain.currentSelectedRI.inspBy
                 };
                 self.dataService.updateAssociatedInventories(params);
@@ -772,7 +784,10 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     // find forms
 
     openPartNumberFindForm() {
-        openPartNumberFindForm(this);
+        this.findFormLoaded.tippartnumberfindform = true;
+        this.timeout(() => {
+            openPartNumberFindForm(this);
+        }, 0);
     }
     partNumberFindFormGridClickOK(data) {
         this.previewCriteriaFields.partNumber = data[0].partNumber;
@@ -780,8 +795,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openPartGroupFindForm() {
-        angular.element('#partGroupQuery').modal('show');
-        openPartGroupFindForm(this);
+        this.findFormLoaded.tippartgroupfindform = true;
+        this.timeout(() => {
+            angular.element('#partGroupQuery').modal('show');
+            openPartGroupFindForm(this);
+        }, 0);
     }
     partGroupFindFormGridClickOK(data) {
         this.previewCriteriaFields.partGroup = data[0].partGroup;
@@ -789,8 +807,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openCommodityFindForm() {
-        angular.element('#commodityQuery').modal('show');
-        openCommodityFindForm(this);
+        this.findFormLoaded.tipcommodityfindform = true;
+        this.timeout(() => {
+            angular.element('#commodityQuery').modal('show');
+            openCommodityFindForm(this);
+        }, 0);
     }
     commodityFindFormGridClickOK(data) {
         this.previewCriteriaFields.commRefNum = data[0].commRefNum;
@@ -798,8 +819,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openSupplierFindForm() {
-        angular.element('#supplierQuery').modal('show');
-        openSupplierFindForm(this);
+        this.findFormLoaded.tipsupplierfindform = true;
+        this.timeout(() => {
+            angular.element('#supplierQuery').modal('show');
+            openSupplierFindForm(this);
+        }, 0);
     }
     supplierFindFormGridClickOK(data) {
         this.previewCriteriaFields.supplier = data.supplierNumber;
@@ -810,9 +834,12 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openManufacturerFindForm() {
-        this.fromKeyData = false;
-        angular.element('#manufacturerQuery').modal('show');
-        openManufacturerFindForm(this);
+        this.findFormLoaded.tipmanufacturerfindform = true;
+        this.timeout(() => {
+            this.fromKeyData = false;
+            angular.element('#manufacturerQuery').modal('show');
+            openManufacturerFindForm(this);
+        }, 0);
     }
     manufacturerFindFormGridClickOK(data) {
         if (this.fromKeyData == true) {
@@ -825,8 +852,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openCustomerFindForm() {
-        angular.element('#customerQuery').modal('show');
-        openCustomerFindForm(this);
+        this.findFormLoaded.tipcustomerfindform = true;
+        this.timeout(() => {
+            angular.element('#customerQuery').modal('show');
+            openCustomerFindForm(this);
+        }, 0);
     }
     customerFindFormGridClickOK(data) {
         this.previewCriteriaFields.customer = data[0].customer;
@@ -834,8 +864,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openWarehouseFindForm() {
-        angular.element('#warehouseQuery').modal('show');
-        openWarehouseFindForm(this);
+        this.findFormLoaded.tipwarehousefindform = true;
+        this.timeout(() => {
+            angular.element('#warehouseQuery').modal('show');
+            openWarehouseFindForm(this);
+        }, 0);
     }
     warehouseFindFormGridClickOK(data) {
         this.previewCriteriaFields.warehouse = data.warehouse;
@@ -843,8 +876,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openPartFamilyFindForm() {
-        angular.element('#partFamilyQuery').modal('show');
-        openPartFamilyFindForm(this);
+        this.findFormLoaded.tippartfamilyfindform = true;
+        this.timeout(() => {
+            angular.element('#partFamilyQuery').modal('show');
+            openPartFamilyFindForm(this);
+        }, 0);
     }
     partFamilyFindFormGridClickOK(data) {
         this.previewCriteriaFields.partFamily = data[0].partFamily;
@@ -857,8 +893,11 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
         this.currentSelectedKeyData = data;
         this.currentSelectedKeyDataIndex = index;
         this.changeSelectedKeyData();
-        openManufacturerFindForm(this);
-        angular.element('#manufacturerQuery').modal('show');
+        this.findFormLoaded.tipmanufacturerfindform = true;
+        this.timeout(() => {
+            openManufacturerFindForm(this);
+            angular.element('#manufacturerQuery').modal('show');
+        }, 0);
     }
 
     // Purchasing Details
@@ -1086,10 +1125,52 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
     }
 
     openSourceCreateModal() {
-        openSourceCreateModal(this);
+        this.findFormLoaded.tipsourcecreate = true;
+        this.timeout(() => {
+            openSourceCreateModal(this);
+        }, 0);
     }
 
     siCreateCallback(siData) {
+    }
+
+    getEditorConfigClauseNote() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.clauseIdNotesText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigLineNotes() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.poLineText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigHeaderNotes() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.poLineHeaderText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

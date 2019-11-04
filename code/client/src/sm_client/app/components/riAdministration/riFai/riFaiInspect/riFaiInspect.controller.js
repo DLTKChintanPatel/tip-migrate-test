@@ -73,7 +73,6 @@ class RiFaiInspectController extends RiFaiController {
         if ( this.domain.isNewRecord ) {
             this.newRecord( this );
         } else {
-            $('#faiScope').attr('contenteditable', !this.userViewOnly);
             this.initAttachmentBars();
             this.getFaiScope();
         }
@@ -143,7 +142,6 @@ class RiFaiInspectController extends RiFaiController {
         self.domain.setCurrentRecordToNew();
         self.setSelections();
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
-        $('#faiScope').attr('contenteditable', !this.userViewOnly);
         self.initAttachmentBars();
     }
 
@@ -647,6 +645,29 @@ class RiFaiInspectController extends RiFaiController {
             this.warningMessage = this.vari[0].FAI_REVIEW_QUESTION;
             angular.element( '#reviewWarningMessYesNo' ).modal( 'hide' );
         }
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.valChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.userViewOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.domain.currentRecord.faiScope',
+            "readOnly": 'vm.userViewOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 18FE195EA044581BE0263B464E4E5C0AA370D20A12D7927A40E4FA0CCD7A2246
+// LINT_TAG 914B490084CFC6D35A00DCE641CA5793DB12055E2C23EC369A5E6CFAF45E7D07
 'use strict';
 import $log from 'hlog';
 import DefaultCalibrationController from '../defaultCalibration.controller';
@@ -94,15 +94,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.defaultcalibrationdomain.createNewDisable = false;
         this.defaultcalibrationdomain.deleteDisable = false;
         this.updateButtons();
-
-        $( '#instructionsMemo' ).on( "DOMSubtreeModified", function () {
-            console.log( "DOMSubtreeModified: instructionsMemo" );
-            if ( !self.dataLoading ) {
-                self.critRecord.isInstTextRevised = 'T';
-                self.critRecord.instText = $( "#instructionsMemo" ).html();
-                self.dataChanged();
-            }
-        } );
 
         // $( '#frequency' ).on( 'input', function () {
         //     var value = $( this ).val();
@@ -214,8 +205,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.inspectLevelChanged();
             if ( !this.critRecord.isInstTextRevised || this.critRecord.isInstTextRevised == "F" ) {
                 this.loadInstructionMemoText();
-            } else {
-                $( "#instructionsMemo" ).html( this.critRecord.instText );
             }
             this.updateHeaderInfo( this.critRecord );
         } else {
@@ -236,7 +225,6 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.defaultcalibrationdomain.saveDataDisable = this.defaultcalibrationdomain.modifiedCritRecord || this.isDataModified ? false : true;
         if ( this.defaultcalibrationdomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;this.preloadQtyType = true;
-            $( '#instructionsMemo' ).attr( 'contenteditable', !this.isScreenReadOnly );
             this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
             this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
@@ -272,7 +260,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             this.measurementShowDisable = true;
             this.critRecord.measurementReq = "F";
             this.critRecord.allowAttributeSpecs = "F";
-            this.toleranceControlDisable = true;
+            this.toleranceControlDisable = false;
             if ( !this.dataLoading ) {
                 this.critRecord.measurementReq == "F";
             }
@@ -499,18 +487,16 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
             return this.defaultCalibrationDetailService.getMemoText( memoTextReqDto )
                 .then( data => {
                     if ( data && data.memoHtml !== null && data.memoHtml !== "" ) {
-                        this.instructionMemoText = data.memoHtml;
                         this.dataLoading = true;
-                        $( "#instructionsMemo" ).html( this.instructionMemoText );
-                        this.critRecord.instText = this.instructionMemoText;
+                        this.critRecord.instText = data.memoHtml;
                     } else {
-                        $( "#instructionsMemo" ).html( "" );
+                        this.critRecord.instText = "";
                     }
                     this.dataLoading = false;
                     deferred.resolve();
                 } );
         } else {
-            $( "#instructionsMemo" ).html( "" );
+            this.critRecord.instText = "";
             deferred.resolve();
         }
 
@@ -676,7 +662,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         this.instructionAttachSettings.attachmentGrp = 0;
         this.visibleAttachmentSettings.attachmentGrp = 0;
         this.isToolNumberDisable = true;
-        $( "#instructionsMemo" ).html( "" );
+        this.critRecord.instText = "";
         this.emptyDescriptionFields();
         //this.enableDisableFrequencyFields();
         this.enableDisableMeasurmentReq();
@@ -856,7 +842,9 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                     if ( data.gtCalCriteriahst ) {
                         this.specificCalibrationHistoryList = data.gtCalCriteriahst;
                     }
-                    getGridInstance(this.defaultCalibrationListGridContainer).refresh();
+                    setTimeout(() =>{
+                        getGridInstance(this.defaultCalibrationListGridContainer).refresh();
+                    }, 100);
                 }
             } );
         }
@@ -879,10 +867,7 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         gridConfig.height = 300;
         gridConfig.pageSize = 10;
         gridConfig.bindingOptions = {
-            'dataSource':            'vm.results',
-            'editing.allowUpdating': false,
-            'editing.allowDeleting': false,
-            'editing.allowAdding':   false,
+            'dataSource': 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
@@ -902,12 +887,12 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.defaultCalibrationListGridContainer, self.defaultCalibrationListGenericName );
-        gridConfig.onToolbarPreparing = ( e ) => {
-            getToolBarConfig( e, self, self.defaultCalibrationListGridContainer, self.defaultCalibrationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
-            //Add pivot grid button
-            activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
-        };
+        // gridConfig.stateStoring = initGridStateStoring( self, self.defaultCalibrationListGridContainer, self.defaultCalibrationListGenericName );
+        // gridConfig.onToolbarPreparing = ( e ) => {
+        //     getToolBarConfig( e, self, self.defaultCalibrationListGridContainer, self.defaultCalibrationListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
+        //     //Add pivot grid button
+        //     activatePivotGrid( e, self.vari[0], self.pivotGridConfig, self.ncListGridData );
+        // };
         return gridConfig;
     }
 
@@ -956,6 +941,41 @@ class DefaultCalibrationListController extends DefaultCalibrationController {
                 break;
         }
         this.okExecute = null;
+    }
+
+    getEditorConfig() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.width = '100%';
+        // editorConfig.readOnly = 'vm.zoomElement.isReadOnly';
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.critRecord.isInstTextRevised = 'T';
+                    self.dataChanged();
+                }
+            });
+        };
+        editorConfig.readOnly = 'vm.isScreenReadOnly';
+        editorConfig.bindingOptions = {
+            "value":    'vm.critRecord.instText',
+            "readOnly": 'vm.isScreenReadOnly',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '250px');
+        }
     }
 }
 

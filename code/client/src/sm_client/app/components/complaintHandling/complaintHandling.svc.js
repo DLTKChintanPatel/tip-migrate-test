@@ -1,4 +1,4 @@
-// LINT_TAG 5556FC4BE6A713FE5AAA520484E278A2BF430D4CF9A5E09C0734552534F64B02
+// LINT_TAG D458850F168DEBDB01DAEA38F75EC21298F7BBF59589A8514C5658E3397EDBB
 'use strict';
 
 class ComplaintHandlingService {
@@ -69,12 +69,26 @@ class ComplaintHandlingService {
         return columns;
     }
 
-    getChSubscriptionGridColumns ( lang ) {
+    getChSubscriptionGridColumns ( lang, self) {
         let columns = [
             {
-                "alignment": 'center',
-                "dataField": 'loginId',
-                "caption":   lang.LOGIN_ID
+                "alignment":        'center',
+                "dataField":        'loginId',
+                "caption":          lang.LOGIN_ID,
+                "editCellTemplate": function(cellElement, cellInfo) {
+                    $("<div class='cell-findform-editbox'>")
+                        .dxTextBox({
+                            "value":          cellInfo.data.loginId,
+                            "onValueChanged": function(e) {
+                                cellInfo.setValue(e.value);
+                                self.dataChangedInGrid();
+                                cellInfo.data.isEdited = "T";
+                            },
+                        })
+                        .appendTo(cellElement);
+                    cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openLoginIdFindForm(${cellInfo.rowIndex})"></i>`)(self.chscope));
+                },
+                "width": "213px"
             },
             {
                 "alignment": 'center',
@@ -82,75 +96,75 @@ class ComplaintHandlingService {
                 "caption":   lang.SUBSCRIPTION_IDENTIFIER
             },
             {
-                "alignment": 'center',
-                "dataField": 'firstName',
-                "caption":   lang.FIRST_NAME,
+                "alignment":    'center',
+                "dataField":    'firstName',
+                "caption":      lang.FIRST_NAME,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'lastName',
-                "caption":   lang.LAST_NAME,
+                "alignment":    'center',
+                "dataField":    'lastName',
+                "caption":      lang.LAST_NAME,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'deptNum',
-                "caption":   lang.DEPARTMENT_NUMBER,
+                "alignment":    'center',
+                "dataField":    'deptNum',
+                "caption":      lang.DEPARTMENT_NUMBER,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'deptName',
-                "caption":   lang.DEPARTMENT_NAME,
+                "alignment":    'center',
+                "dataField":    'deptName',
+                "caption":      lang.DEPARTMENT_NAME,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'phone',
-                "caption":   lang.PHONE,
+                "alignment":    'center',
+                "dataField":    'phone',
+                "caption":      lang.PHONE,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'phoneExtension',
-                "caption":   lang.PHONE_EXTENSION,
+                "alignment":    'center',
+                "dataField":    'phoneExtension',
+                "caption":      lang.PHONE_EXTENSION,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'email',
-                "caption":   lang.EMAIL,
+                "alignment":    'center',
+                "dataField":    'email',
+                "caption":      lang.EMAIL,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'personnelTitle',
-                "caption":   lang.TITLE_OCCUPATION,
+                "alignment":    'center',
+                "dataField":    'personnelTitle',
+                "caption":      lang.TITLE_OCCUPATION,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             },
             {
-                "alignment": 'center',
-                "dataField": 'dateModified',
-                "caption":   lang.DATE_REVISED,
-                "allowEditing": false,
-                "cssClass":  'readonly',
+                "alignment":     'center',
+                "dataField":     'dateModified',
+                "caption":       lang.DATE_REVISED,
+                "allowEditing":  false,
+                "cssClass":      'readonly',
                 "customizeText": e => e.value ? this.dateToFrmtDate(e.value) : ''
             },
             {
-                "alignment": 'center',
-                "dataField": 'whoModified',
-                "caption":   lang.REVISED_BY,
+                "alignment":    'center',
+                "dataField":    'whoModified',
+                "caption":      lang.REVISED_BY,
                 "allowEditing": false,
-                "cssClass":  'readonly'
+                "cssClass":     'readonly'
             }
         ];
         return columns;

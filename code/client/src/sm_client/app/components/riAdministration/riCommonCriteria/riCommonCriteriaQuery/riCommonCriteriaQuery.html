@@ -18,7 +18,7 @@
                     <label class="wrap-lablel" style="float: right;" ng-attr-title="{{vm.vari[0].COMMON_CRITERIA_CODE}}">{{vm.vari[0].COMMON_CRITERIA_CODE}}</label>
                 </div>
                 <div class="col-md-7 col-sm-6">
-                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critCode" maxlength="20" capitalize="true" name="none" autocomplete="off">
+                    <input type="text" class="form-control" ng-model="vm.domain.queryObject.critCode" maxlength="20" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCommonCriteriaFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
             </div>
             <div class="row margin-btn-rows">
@@ -93,6 +93,7 @@
     </div>
 </div>
 
+<tipcommoncriteriafindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcommoncriteriafindform>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tiploginidfindform>
 <tipskilllevelfindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipskilllevelfindform>
 <tipcriteriaclasscodefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1070;"></tipcriteriaclasscodefindform>
@@ -100,7 +101,7 @@
 
 
 <!-- Warning Modal -->
-<div class="modal fade" id="riCommonCriteriaQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+<div class="modal" id="riCommonCriteriaQueryWarningModal" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
     <div class="modal-dialog" role="document" style="margin-top: 160px;">
         <div class="modal-content">
             <div class="modal-body" style="white-space:pre-line;">

@@ -1,12 +1,16 @@
-// LINT_TAG 4A06D0A5E54D29DFF46B49AFF4580477E79B4EDE205F36CD7A24107B42F37884
+// LINT_TAG F05EBAA78B49DCD282864D50442D28BA6E6B13B96945749AAE4E5A15EAA5490
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
+import { openSourceCreateModal } from '../sourceInspection/sourceCreate/sourceCreate.controller';
 
 class RiMaintenanceController extends ComponentController {
     constructor(name, riMaintenanceService, dataService, $state, riMaintenanceDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
         super(name, dataService, $state, $q, $scope);
         this.domain = riMaintenanceDomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = this.dataService.getStartMs();
+        }
         this.Scope = $scope.vm;
         this.segmentScope = $scope;
         this.dataService = dataService;
@@ -43,11 +47,11 @@ class RiMaintenanceController extends ComponentController {
             this.domain.isScreenReadOnly = false;
         }
 
-        if (this.objectIsEmpty(this.domain.riSetup)) {
+        if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riSetup)) {
             this.riSetupData();
         }
 
-        if (this.objectIsEmpty(this.domain.riPwAdmin) || this.objectIsEmpty(this.domain.psPwAdmin)) {
+        if ($state.current.name.includes('rimaintenancelist') || this.objectIsEmpty(this.domain.riPwAdmin)) {
             this.getPwAdmin();
         }
     }
@@ -83,7 +87,6 @@ class RiMaintenanceController extends ComponentController {
                     });
                 } else {
                     this.domain.setRiPwAdmin(data.data.riPwAdmin);
-                    this.domain.setPsPwAdmin(data.data.psPwAdmin);
                 }
             });
     }
@@ -162,12 +165,31 @@ class RiMaintenanceController extends ComponentController {
     createRecord() {
         if (!this.domain.isIdentificationTabEdited) {
             this.createInspOrigin = 'R';
-            angular.element('#createRiModal').modal('show');
+            if (this.domain.riSetup.activateSrcInsp == 'T') {
+                angular.element('#createRiModal').modal('show');
+            } else {
+                this.doCreateRecord();
+            }
         }
     }
 
     doCreateRecord() {
-        this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin });
+        if (this.createInspOrigin != 'S') {
+            this.$state.go('app.rimaintenance.rimaintenanceidentification', { "createNewRecord": true, "createInspOrigin": this.createInspOrigin });
+        } else {
+            this.findFormLoaded.tipsourcecreate = true;
+            this.timeout(() => {
+                openSourceCreateModal(this);
+            }, 0);
+        }
+    }
+
+    siCreateCallback (data) {
+        this.findFormLoaded.tipsourcecreate = false;
+        this.domain.currentSelectedRI = { "risn": data.risn };
+        this.initializeRiRecord().then(() => {
+            this.$state.go('app.rimaintenance.rimaintenanceidentification', {});
+        });
     }
 
     fillArray(src, dest) {
@@ -303,14 +325,18 @@ class RiMaintenanceController extends ComponentController {
         let params = {};
         params.risn = this.domain.currentSelectedRI.risn;
         params.businessUnit = this.userData.businessUnit;
-        this.riMaintenanceService.getRIIdent(params).then(data => {
-            $log.info("getRIIdent results: ", data);
-            if (data.message) {
-                this.warningMessage = this.getVariMessage(data.message);
-                angular.element('#warningMessRiIdent').modal('show');
-            } else {
-                this.initializeRiRecordWithData(data);
-            }
+        return this.$q((resolve, reject) => {
+            this.riMaintenanceService.getRIIdent(params).then(data => {
+                $log.info("getRIIdent results: ", data);
+                if (data.message) {
+                    this.warningMessage = this.getVariMessage(data.message);
+                    angular.element('#warningMessRiIdent').modal('show');
+                    reject([]);
+                } else {
+                    this.initializeRiRecordWithData(data);
+                    resolve([]);
+                }
+            });
         });
     }
 

@@ -1,10 +1,12 @@
-// LINT_TAG 29CE9C67F5DED6D47CE5753347F9236FDFC1001513F8D3E1D9CC31AFE2CDB214
+// LINT_TAG 4809F34060CEA126970316F49AAA50ED14AE2D8B308528BEBB037179C56F1A92
 'use strict';
 import GridController from '../../../../grid/grid.controller';
 import {
     getGridInstance
 } from '../../../../grid/grid.controller';
 import Enums from "../../../../common/enums";
+import { getDefaultHtmlEditorConfig } from "../../../../components.controller";
+
 let childScope = {};
 let parentScope = {};
 class MassUpdateWorkOrderController {
@@ -537,6 +539,32 @@ class MassUpdateWorkOrderController {
 
     allowUpdate() {
         return this.upperGridData && this.upperGridData.filter(row => row.selected == true).length;
+    }
+
+    getEditorConfigSpecIns() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.specificInstructionText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
+    }
+
+    getEditorConfigStepNotes() {
+        let self = this;
+        let editorConfig = getDefaultHtmlEditorConfig();
+        editorConfig.height = 250;
+        editorConfig.readOnly = 'true';
+        editorConfig.bindingOptions = {
+            "value":    'vm.stepOrderNoteText',
+            "readOnly": 'true',
+            "disabled": 'false'
+        };
+        return editorConfig;
     }
 }
 

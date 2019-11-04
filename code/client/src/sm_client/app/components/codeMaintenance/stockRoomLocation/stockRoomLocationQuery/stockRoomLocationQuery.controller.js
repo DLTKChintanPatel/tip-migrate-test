@@ -24,12 +24,10 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
 
     clearQuery() {
         $log.info('clearQuery');
-        this.domain.queryData = [];
-        this.queryData = [];
+        this.domain.queryData = {};
     }
 
     queryData() {
-        $log.info('queryData');
         let params = {
             "location":     this.domain.queryData.location,
             "locationDesc": this.domain.queryData.locationDesc,
@@ -38,11 +36,11 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
             "status":       this.domain.active == true ? "A" : "I",
             "businessUnit": this.userData.businessUnit,
 
-            "primaryGtLocationContact": this.queryData.primaryGtLocationContact ? this.queryData.primaryGtLocationContact : null,
+            "primaryGtLocationContact": this.domain.queryData.primaryGtLocationContact ? this.domain.queryData.primaryGtLocationContact : null,
 
-            "secondaryGtLocationContact": this.queryData.secondaryGtLocationContact ? this.queryData.secondaryGtLocationContact : null,
+            "secondaryGtLocationContact": this.domain.queryData.secondaryGtLocationContact ? this.domain.queryData.secondaryGtLocationContact : null,
 
-            "alternateGtLocationContact": this.queryData.alternateGtLocationContact ? this.queryData.alternateGtLocationContact : null,
+            "alternateGtLocationContact": this.domain.queryData.alternateGtLocationContact ? this.domain.queryData.alternateGtLocationContact : null,
         };
         this.listStockRoomLocation(params)
             .then(data => {
@@ -51,7 +49,7 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMesslistStockRoomLocationQuery').modal('show');
                 } else {
-                    this.domain.originalGridData = data.gtLocationList;
+                    this.domain.originalGridData = data.gtLocationList || [];
                     this.domain.currentRecordIndex = null;
                     this.domain.currentSelectedRecord = null;
                     this.navToListTab();
@@ -62,7 +60,7 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
         this.flag = false;this.flag1 = false;this.flag2 = false;
         angular.element('#loginIdQuery').modal('show');
 
-        if (this.queryData.primaryGtLocationContact != undefined)
+        if (this.domain.queryData.primaryGtLocationContact != undefined)
             this.flag = true;
         else
             this.flag = true;this.flag2 = false;this.flag1 = false;
@@ -71,7 +69,7 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
     openLoginIdFindForm1() {
         this.flag = false;this.flag1 = false;this.flag2 = false;
         angular.element('#loginIdQuery').modal('show');
-        if (this.queryData.secondaryGtLocationContact != undefined)
+        if (this.domain.queryData.secondaryGtLocationContact != undefined)
             this.flag1 = true;
         else
             this.flag = false;this.flag2 = false;this.flag1 = true;
@@ -80,7 +78,7 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
     openLoginIdFindForm2() {
         this.flag = false;this.flag1 = false;this.flag2 = false;
         angular.element('#loginIdQuery').modal('show');
-        if (this.queryData.alternateGtLocationContact != undefined)
+        if (this.domain.queryData.alternateGtLocationContact != undefined)
             this.flag2 = true;
         else
             this.flag = false;
@@ -90,18 +88,18 @@ class StockRoomLocationQueryController extends StockRoomLocationController {
     }
     loginIdFindFormGridClickOK(rowData) {
         angular.element('#loginIdQuery').modal('hide');
-        if (this.queryData.primaryGtLocationContact == '' || (this.queryData.primaryGtLocationContact == undefined && this.flag == true))
-            this.queryData.primaryGtLocationContact = rowData[0].loginId;
-        else if (this.queryData.primaryGtLocationContact != undefined && this.flag == true)
-            this.queryData.primaryGtLocationContact = rowData[0].loginId;
-        else if (this.queryData.secondaryGtLocationContact == '' || (this.queryData.secondaryGtLocationContact == undefined && this.flag1 == true))
-            this.queryData.secondaryGtLocationContact = rowData[0].loginId;
-        else if (this.queryData.secondaryGtLocationContact != undefined && this.flag1 == true)
-            this.queryData.secondaryGtLocationContact = rowData[0].loginId;
-        else if (this.queryData.alternateGtLocationContact == '' || (this.queryData.alternateGtLocationContact == undefined && this.flag2 == true))
-            this.queryData.alternateGtLocationContact = rowData[0].loginId;
-        else if (this.queryData.alternateGtLocationContact != undefined && this.flag2 == true)
-            this.queryData.alternateGtLocationContact = rowData[0].loginId;
+        if (this.domain.queryData.primaryGtLocationContact == '' || (this.domain.queryData.primaryGtLocationContact == undefined && this.flag == true))
+            this.domain.queryData.primaryGtLocationContact = rowData[0].loginId;
+        else if (this.domain.queryData.primaryGtLocationContact != undefined && this.flag == true)
+            this.domain.queryData.primaryGtLocationContact = rowData[0].loginId;
+        else if (this.domain.queryData.secondaryGtLocationContact == '' || (this.domain.queryData.secondaryGtLocationContact == undefined && this.flag1 == true))
+            this.domain.queryData.secondaryGtLocationContact = rowData[0].loginId;
+        else if (this.domain.queryData.secondaryGtLocationContact != undefined && this.flag1 == true)
+            this.domain.queryData.secondaryGtLocationContact = rowData[0].loginId;
+        else if (this.domain.queryData.alternateGtLocationContact == '' || (this.domain.queryData.alternateGtLocationContact == undefined && this.flag2 == true))
+            this.domain.queryData.alternateGtLocationContact = rowData[0].loginId;
+        else if (this.domain.queryData.alternateGtLocationContact != undefined && this.flag2 == true)
+            this.domain.queryData.alternateGtLocationContact = rowData[0].loginId;
     }
     // loginIdFindFormGridClickOK1(rowData1){
     //     angular.element('#loginIdQuery').modal('hide');

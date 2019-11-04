@@ -1,4 +1,4 @@
-// LINT_TAG 5C38F415E664EBA15B8B544D9780B35187B4014BA89BF4FF99D8329D52626E75
+// LINT_TAG D30F6C0D26712D7543B1AA1B3EE36264B242F1CC56336D21A8133B2E028DEADE
 'use strict';
 import $log from 'hlog';
 import OperationCodeController from '../operationCode.controller';
@@ -64,13 +64,14 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.mdManufacturingPlanDomain = mdManufacturingPlanDomain;
         this.initializeVariables();
 
-        // if ( this.domain.isNewOperationCodeMode ) {
-        //     this.domain.isNewOperationCodeMode = false;
-        //     self1.createNewOperationCode();
-        // }
+        if (this.domain.isNewOperationCodeMode) {
+            this.domain.isNewOperationCodeMode = false;
+            self1.createNewOperationCode();
+        }
     }
 
     initializeVariables () {
+        this.domain.createNewDisable = false;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = false;
         this.isDataModified = false;
@@ -194,7 +195,7 @@ class OperationCodeDetailsController extends OperationCodeController {
         this.operationRecord.launchExternalType = "N";
         this.operationRecord.opControlFromHost = "F";
         this.operationRecord.opControlInspection = "F";
-        this.operationRecord.opControlManufacturing = "F";
+        this.operationRecord.opControlManufacturing = "T";
         this.operationRecord.opControlOsp = "F";
         this.operationRecord.revision = 0;
         this.operationRecord.customPopupRevision = null;
@@ -222,10 +223,11 @@ class OperationCodeDetailsController extends OperationCodeController {
 
         this.dateModified = "";
 
+        this.domain.createNewDisable = true;
         this.routeCodeOrOpenWOUpdated = false;
         this.domain.deleteDisable = true;
         this.domain.saveDataDisable = false;
-        this.isDataModified = false;
+        this.isDataModified = true;
         this.warningMessage = "";
         this.operationMethodList = {
             "":  this.vari[0].BLANK,
@@ -450,6 +452,10 @@ class OperationCodeDetailsController extends OperationCodeController {
                 } else {
                     this.operationCodeAuditTrailListGridData = [];
                 }
+
+                let dataGrid = getGridInstance(this.operationCodeAuditTrailListGridContainer);
+                dataGrid.refresh();
+                dataGrid.repaint();
             }
         } );
     }
@@ -506,6 +512,8 @@ class OperationCodeDetailsController extends OperationCodeController {
     operationMethodChanged () {
         if ( this.operationRecord.launchExternalType != 'N' ) {
             this.operationRecord.reqSfeWitness == 'N';
+        } else {
+            this.operationRecord.opControlManufacturing = "T";
         }
     }
 
@@ -536,6 +544,9 @@ class OperationCodeDetailsController extends OperationCodeController {
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else if (this.operationRecord.opControlInspection === 'T' && !(this.operationRecord.launchExternalType == "I" || this.operationRecord.launchExternalType == "S")) {
                 this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_CONTROL_SET_TO_INSPECTION_MUST_HAVE_DEFAULT_OPERATION_METHOD_I_OR_S;
+                angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
+            } else if (this.operationRecord.opControlManufacturing === 'F' && this.operationRecord.launchExternalType == "N") {
+                this.warningMessage = this.vari[0].OPERATION_CODE_WITH_OPERATION_METHOD_SET_TO_MANUFACT_MUST_HAVE_DEFAULT_OPERATION_TYPE_MANU;
                 angular.element( "#operationCodeDetailsWarningModal" ).modal( "show" );
             } else {
                 if ( this.isDataModified ) {
@@ -576,6 +587,7 @@ class OperationCodeDetailsController extends OperationCodeController {
                             this.isNew = false;
                             this.updateIsApprovalStatus();
                             let formParams = {
+                                "isFromMfgPlan":   this.isFromMfgPlan,
                                 "operationRecord": this.operationRecord
                             };
                             openOperationUpdateForm(this, formParams);

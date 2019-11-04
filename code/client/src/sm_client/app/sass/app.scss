@@ -2225,6 +2225,20 @@ $screen-md-min: 992px !default;
   content: "\f08e";
 }
 
+.fa-lock:before {
+  content:"\f023";
+}
+
+.fa-unlock:before {
+  content:"\f09c"
+}
+
+.fa-lg {
+  font-size:1.33333333em;
+  line-height:.75em;
+  vertical-align:-15%
+}
+
 //title
 //nav-link
 //nav-toggle
@@ -4350,23 +4364,23 @@ input[type=checkbox], input[type=radio] {
 //   background-color: #364150;
 // }
 
-#accordion > li > a, .panel-body {
-  border: solid;
-  display: block;
-  position: relative;
-  margin: 0;
-  border: 0px;
-  padding: 10px 0px;
-  text-decoration: none;
-  font-size: 14px;
-  font-weight: 300;
-  background-color: #364150;
-  color: #BFC1C5;}
+// #accordion > li > a, .panel-body {
+//   border: solid;
+//   display: block;
+//   position: relative;
+//   margin: 0;
+//   border: 0px;
+//   padding: 10px 0px;
+//   text-decoration: none;
+//   font-size: 14px;
+//   font-weight: 300;
+//   background-color: #364150;
+//   color: #BFC1C5;}
  
-  #accordion > li > a, .white-bg{
-    background-color: white;
-    color: black
-}
+//   #accordion > li > a, .white-bg{
+//     background-color: white;
+//     color: black
+// }
 
 
 /* custom code started */
@@ -4611,6 +4625,16 @@ div.camera-modal > div.modal-dialog {
     background-color: skyblue;
 }
 
+.dx-datagrid-group-opened {
+	color: #3693F8;
+    font-size: 22px;
+}
+
+.dx-datagrid-group-closed {  
+	color: #3693F8;
+    font-size: 22px;
+} 
+
 .filterApplied {
   background-color: lemonchiffon;
 }
@@ -4645,13 +4669,18 @@ div.camera-modal > div.modal-dialog {
 }
 
 .cell-findform-edit {
-  margin: -0.5em -0.5em -0.5em -0.5em;
-  padding: 12px 17px 10px 10px;
-  display: inline-block;
+  position:relative;
+  top:-20px;
+  padding: 0.0em 0.9em 0.0em 0.5em;
+  margin-bottom: -30px;
   pointer-events: auto;
   cursor: pointer;
 }
 
 .cell-findform-editbox {
-  display: inline-block;
+  position: relative;
+}
+
+.dx-htmleditor {
+  overflow : auto
 }

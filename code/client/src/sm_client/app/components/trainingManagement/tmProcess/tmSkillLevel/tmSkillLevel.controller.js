@@ -1,4 +1,4 @@
-// LINT_TAG 9F2AE48F80B89CAD5C959D041F033DDB7CCD7006B79C7FDA817B7782BCF1C6B6
+// LINT_TAG 58F65389088DC29A3D6A0C92A76221FF000F8E4958139C98BFA8F0D863497D96
 'use strict';
 import $log from 'hlog';
 //import TrainingManagementController from '../../trainingManagement.controller';
@@ -10,7 +10,11 @@ class TmSkillLevelController extends ComponentController {
     constructor ( name, dataService, tmskillleveldomain, tmskilllevelservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = tmskillleveldomain;
+        if (!this.domain.startMs) {
+            this.domain.startMs = dataService.getStartMs();
+        }
         this.Scope = $scope.vm;
+        this.timeout = $timeout;
         this.parentScope = $scope;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
