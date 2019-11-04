@@ -1,4 +1,4 @@
-// LINT_TAG C13923B133FF4385C3532C138832A3D8FFF41E7D38E5D803887CAAB0B0DC4E1A
+// LINT_TAG 222744F6F2905AB48B2B6C926C915AF51701788DA15B0A129548C13EFB2CF475
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GPlanningApprovalType;
@@ -70,7 +70,7 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
                 sql.append("    and G_PLANNING_APPROVAL_TYPE.PLANNING_APPROVAL_DESC = :description \n");
             }
         }
-
+        sql.append("    ORDER BY G_PLANNING_APPROVAL_TYPE.PLANNING_APPROVAL_TYPE \n");
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
         if(!StringHelper.isNullorEmpty(req.getApprovalType())){
@@ -84,7 +84,7 @@ public class GPlanningApprovalTypeDAO extends BaseDAO {
         }
 
         List<GPlanningApprovalType> response = new ArrayList<>();
-
+        
         List<Object[]> qlist = query.list();
         for ( Object item[] : qlist ){
             GPlanningApprovalType type = new GPlanningApprovalType();

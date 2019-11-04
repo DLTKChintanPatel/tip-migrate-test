@@ -1,4 +1,4 @@
-// LINT_TAG 35C5E8D57F1D1594B5BDDAA8DB50C8F9AD59665E58372635BD33D4AFC0828F1
+// LINT_TAG 9B25DBECB5B4984DF9BF6350B1FCD597120C4C6D3464604E875A038130B7FD2D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -222,11 +222,11 @@ public class RoutingListRequestDTO extends BaseRequestDTO{
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
     
 }

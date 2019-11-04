@@ -1,4 +1,4 @@
-// LINT_TAG BFB70CA2711CA7E0B22BC04ACCC64F13596F5AE489AFEEC950ED05DCAA580876
+// LINT_TAG ED550E38A7FC4822EAD2BE9F91E61E6E78DE0E74073E8B9755394435A440C0F6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -54,31 +54,31 @@ public class CopyOperationCodeRequestDTO {
     }
 
     public Long getNewPlanNumber() {
-        return newPlanNumber;
+        return (newPlanNumber != null ? newPlanNumber : 0L);
     }
 
     public void setNewPlanNumber(Long newPlanNumber) {
-        this.newPlanNumber = newPlanNumber;
+        this.newPlanNumber = (newPlanNumber != null ? newPlanNumber : 0L);
     }
 
     public Long getOldPlanNumber() {
-        return oldPlanNumber;
+        return (oldPlanNumber != null ? oldPlanNumber : 0L);
     }
 
     public void setOldPlanNumber(Long oldPlanNumber) {
-        this.oldPlanNumber = oldPlanNumber;
+        this.oldPlanNumber = (oldPlanNumber != null ? oldPlanNumber : 0L);
     }
 
     public Long getOldPlanRevision() {
-        return oldPlanRevision;
+        return (oldPlanRevision != null ? oldPlanRevision : 0L);
     }
 
     public void setOldPlanRevision(Long oldPlanRevision) {
-        this.oldPlanRevision = oldPlanRevision;
+        this.oldPlanRevision = (oldPlanRevision != null ? oldPlanRevision : 0L);
     }
 
     public void setNewPlanRevision(Long newPlanRevision) {
-        this.newPlanRevision = newPlanRevision;
+        this.newPlanRevision = (newPlanRevision != null ? newPlanRevision : 0L);
     }
 
     public void setNewPlanApprovalStatus(String newPlanApprovalStatus) {
@@ -86,7 +86,7 @@ public class CopyOperationCodeRequestDTO {
     }
 
     public Long getNewPlanRevision() {
-        return newPlanRevision;
+        return (newPlanRevision != null ? newPlanRevision : 0L);
     }
 
     public String getNewPlanApprovalStatus() {

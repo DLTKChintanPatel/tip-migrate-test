@@ -123,7 +123,7 @@
       </column>
     </property>
     <property name="project" type="string">
-      <column length="30" name="PROJECT">
+      <column length="50" name="PROJECT">
         <comment>Project: Project that the product is ordered for (from host system).</comment>
       </column>
     </property>
@@ -393,6 +393,9 @@
     </property>
     <property name="contract" type="string">
       <column length="130" name="CONTRACT"/>
+    </property>
+    <property name="usedIn1916Samp" type="string">
+      <column length="1" name="USED_IN_1916_SAMP" not-null="true"/>
     </property>
   </class>
 </hibernate-mapping>

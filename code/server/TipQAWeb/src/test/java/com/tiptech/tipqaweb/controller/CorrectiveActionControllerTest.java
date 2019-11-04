@@ -1,4 +1,4 @@
-// LINT_TAG BEE34CEB6E0D2CEB914BA540BE3A784D3E4CFDEDF57BA9E488E685FB26E49228
+// LINT_TAG E3FE4F2DEC9251E4527234465C65D7052012005342595158A7117C54F9BD4C65
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.CAApprovalCommentsRequestDTO;
@@ -16,7 +16,6 @@ import com.tiptech.tipqaservices.dto.CASortApprovalRequestDTO;
 import com.tiptech.tipqaservices.dto.CASortApprovalResponseDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaApprovalsListResponseDTO;
-import com.tiptech.tipqaservices.dto.CaBaseDTO;
 import com.tiptech.tipqaservices.dto.CaListRequestDTO;
 import com.tiptech.tipqaservices.dto.CaListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaProcessRequestDTO;
@@ -38,6 +37,7 @@ import com.tiptech.tipqaservices.dto.CorrectiveActionResponseDTO;
 import com.tiptech.tipqaservices.dto.CreateLinkedCAFromAMRequestDTO;
 import com.tiptech.tipqaservices.dto.PartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignCaResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
@@ -1361,7 +1361,7 @@ public class CorrectiveActionControllerTest {
     public void testDownloadReport() {
         try {
             //Arrange
-            CaBaseDTO req = null;
+            CaReportRequestDTO req = null;
             CorrectiveActionController instance = new CorrectiveActionController();
             
             //Act
@@ -1385,7 +1385,7 @@ public class CorrectiveActionControllerTest {
     public void testDownloadReport_EmptyRequest() {
         try {
             //Arrange
-            CaBaseDTO req = new CaBaseDTO();
+            CaReportRequestDTO req = new CaReportRequestDTO();
             CorrectiveActionController instance = new CorrectiveActionController();
 
             //Act

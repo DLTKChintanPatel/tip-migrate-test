@@ -9,6 +9,28 @@
  New Fields: SHELF_LIFE_WIP_EXPIRATION_DATE
 */
 
-IF COL_LENGTH('TCM_INVENTORY','SHELF_LIFE_WIP_EXPIRATION_DATE') IS NULL ALTER TABLE TCM_INVENTORY ADD SHELF_LIFE_WIP_EXPIRATION_DATE DATETIME;
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190718b'
 
-Insert Into SQL_UPDATE values ('m190718b', '7.10.10', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.10';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	IF COL_LENGTH('TCM_INVENTORY','SHELF_LIFE_WIP_EXPIRATION_DATE') IS NULL ALTER TABLE TCM_INVENTORY ADD SHELF_LIFE_WIP_EXPIRATION_DATE DATETIME;
+
+    -- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------	
+	execute update_end_step @p_update_filename = @filename;	
+	
+end
+go

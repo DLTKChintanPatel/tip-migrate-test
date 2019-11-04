@@ -1,4 +1,4 @@
-// LINT_TAG BD3FA76099FB4846304E5DC78A7A5C0A6F1015D5BEFF63D32E8C11A1D86CF4B5
+// LINT_TAG 855F20050202B58464255EAB9D145AC0396CA84E3761C328D6222B541FA555A9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GContract;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
@@ -167,15 +168,14 @@ public class StgWorkOrderDAO extends BaseDAO{
     
     public Boolean saveWorkOrder(StgWorkOrder workOrder, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-//        Transaction tx = null;
+        Transaction tx = null;
         
-        Session session = null;
+        Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.getCurrentSession();
             validateWorkOrder(workOrder, logId, agentInfo, logs);
             if (workOrder.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(workOrder);
@@ -183,8 +183,7 @@ public class StgWorkOrderDAO extends BaseDAO{
                 else{
                     session.update(workOrder);
                 }
-
-//                tx.commit();
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order: " + workOrder.getWorkOrder(), logs);
             }
@@ -194,12 +193,11 @@ public class StgWorkOrderDAO extends BaseDAO{
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            session.close();
+            if (tx != null) {
+                tx.rollback();
+            }
         } finally {
-//            session.close();
+            session.close();
         }
         
         return response;
@@ -328,4 +326,17 @@ public class StgWorkOrderDAO extends BaseDAO{
         stgWorkOrder.setHostMrpType(stgWorkOrder.validate("HOST_MRP_TYPE", stgWorkOrder.getHostMrpType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWorkOrder.setHostOrganization(stgWorkOrder.validate("HOST_ORGANIZATION", stgWorkOrder.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
     }
+
+    public String getContractFromGontract(String project, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GContract.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("project", project));
+        GContract contract = (GContract) cr.uniqueResult();
+        if(contract != null) {
+            return contract.getContract();
+        }
+        return null;
+    }
+
 }

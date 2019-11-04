@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.GVendorDAO;
 import com.tiptech.tipqadatamodel.dao.SrSetupDAO;
 import com.tiptech.tipqadatamodel.dao.BidCalculatorDAO;
+import com.tiptech.tipqadatamodel.dao.GVendorSitesDAO;
 import com.tiptech.tipqadatamodel.domain.BidCalculatorRating;
 import com.tiptech.tipqadatamodel.domain.BidCalculatorRatingFactors;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -45,6 +46,12 @@ public class BidCalculatorService {
     @Autowired
     private BusinessUnitDAO businessUnitDao;
     
+    @Autowired
+    private GVendorSitesDAO gVendorSitesDAO;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
     public BidCalculatorResponseDTO getSupplierData(BidCalculatorRequestDTO request) throws Exception{
         
         BidCalculatorResponseDTO response = new BidCalculatorResponseDTO();
@@ -64,6 +71,8 @@ public class BidCalculatorService {
         List<BidCalculatorRatingFactors> ratingFactors = supplierManagementDao.getSupplierRatingFactors(request);
         
         List<BidCalculatorRating> rating = new ArrayList();
+        
+        response.setSiteList(gVendorSitesDAO.getVendorSiteList(request.getSupplierId(), request.getBusinessUnit(), "A", "T".equals(userInfo.isActivateSupplierBySiteCode()) ? "F" : "T"));
         
         response.setSupplierId(request.getSupplierId());
         response.setSupplierName(gVendor.getVName());

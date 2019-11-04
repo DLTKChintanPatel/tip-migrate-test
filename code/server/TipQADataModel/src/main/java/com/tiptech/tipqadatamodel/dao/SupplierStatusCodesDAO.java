@@ -1,4 +1,4 @@
-// LINT_TAG 1F8B3CE6CDC89788C0275C9D2C452A4A88D80564EC7E4FF41CF3B2F481B54693
+// LINT_TAG BBFA6EBEE4C8149D16587EADD06859D71BA144A702DC2D7A3C7058ECE407BD97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.apache.commons.lang.StringUtils;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
@@ -154,9 +155,9 @@ public class SupplierStatusCodesDAO extends BaseDAO{
         sql.append(" VS.STATUS_DESC ");
         sql.append(" FROM SR_STAT_CHANGE SC ");
         sql.append(" LEFT JOIN SR_VALID_STATUS VS ON ");
-        sql.append(" VS.SUPPLIER_STATUS = SC.SUPPLIER_STATUS AND ");
-        sql.append(" VS.BUSINESS_UNIT IN :BUSINESS_UNIT_LIST WHERE ");
-        sql.append(" SC.BUSINESS_UNIT = :BUSINESS_UNIT AND ");
+        sql.append("   VS.SUPPLIER_STATUS = SC.SUPPLIER_STATUS AND ");
+        sql.append("   VS.BUSINESS_UNIT = :BUSINESS_UNIT WHERE ");
+        sql.append(" SC.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) AND ");
         sql.append(" SC.V_NUMBER = :SUPPLIER ");
         if ( !StringUtils.isEmpty(siteCode) ) {
             sql.append("AND SC.SITE_CODE = :SITE_CODE ");
@@ -213,6 +214,39 @@ public class SupplierStatusCodesDAO extends BaseDAO{
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    private List<SrStatChange> getStatusChanges(String vendorNum, String siteCode, String businessUnit) { 
+        Session session = sessionFactory.getCurrentSession();
+        
+        Criteria cr = session.createCriteria(SrStatChange.class);
+        cr.add(Restrictions.eq("VNumber", vendorNum));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("siteCode", siteCode));
+        List response = cr.list();
+        return response;
+    }
+    
+    private SrStatChange getRecordByChangeTime(String businessUnit, Date cDatetime, String vendorNum, String siteCode) {
+       Session session = sessionFactory.getCurrentSession();
+       Criteria cr = session.createCriteria(SrStatChange.class);
+       cr.add(Restrictions.eq("businessUnit", businessUnit));
+       cr.add(Restrictions.eq("CDatetime", cDatetime));
+       cr.add(Restrictions.eq("VNumber", vendorNum));
+       cr.add(Restrictions.eq("siteCode", siteCode));
+       SrStatChange response = (SrStatChange) cr.uniqueResult();
+       return response;
+    }
+    
+    public void processStatusChange(Session session, String vendorNum, String defaultSiteCode, String siteCode, String businessUnit) {
+        List<SrStatChange> statsChange = getStatusChanges(vendorNum, defaultSiteCode, businessUnit);
+        for (SrStatChange statChange : statsChange) {
+            Date cDatetime = statChange.getCDatetime();
+            if (!isNull(getRecordByChangeTime(businessUnit, cDatetime, vendorNum, siteCode))) {
+                statChange.setSiteCode(siteCode);
+                session.save(statChange);
+            }
+        }
     }
     
     public Boolean updateGHostVendorStatus(GHostVendorStatus gHostVendorStatus){

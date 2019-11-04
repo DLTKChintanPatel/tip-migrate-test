@@ -1,3 +1,4 @@
+// LINT_TAG D51B355DA81D9A87BB8F8D7ACCFF3B7D548E53AC2FB708271AEF2D10DCF6AA41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +18,7 @@ public class ApprovalGroupToLoginDTO extends BaseDTO {
     private String loginId;
     private String firstName;
     private String lastName;
+    private String email;
     private boolean useAsPrimary;
     
     public ApprovalGroupToLoginDTO(Object[] queryResult){
@@ -25,6 +27,7 @@ public class ApprovalGroupToLoginDTO extends BaseDTO {
         this.firstName = (String)queryResult[2];
         this.lastName = (String)queryResult[3];
         this.useAsPrimary = StringHelper.simpleStringToBoolean((String)queryResult[4]);
+        this.email = (String)queryResult[5];
     }
     
     public String getApprovalGroup() {
@@ -65,5 +68,13 @@ public class ApprovalGroupToLoginDTO extends BaseDTO {
 
     public void setUseAsPrimary(boolean useAsPrimary) {
         this.useAsPrimary = useAsPrimary;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
     }
 }

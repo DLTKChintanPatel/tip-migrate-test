@@ -1,4 +1,4 @@
-// LINT_TAG 62789D82851BCB8FE71DD5D781E31100A3A2255241925B481E57D37511CBBCCD
+// LINT_TAG 35D5E6A9847F4229860912CF12EA2B2EB06E0A6FC12AA25A16DA68CE3ED5570A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiFirstArticle;
@@ -41,6 +41,11 @@ public class RiFirstArticleDAO extends BaseDAO {
 
     @Autowired
     private DateUtils dateUtils;
+    
+    public RiFirstArticle getRiFirstArticle(long risn, String busUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getRiFirstArticle(session, risn, busUnit);
+    }
     
     public RiFirstArticle getRiFirstArticle(Session session, long risn, String busUnit) {
         CriteriaBuilder builder = session.getCriteriaBuilder();

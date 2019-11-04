@@ -1,4 +1,4 @@
-// LINT_TAG ECF5F547B9F56B88490A56CD86ABF79C03781E88A48D0278F64B4F99D4DE0B41
+// LINT_TAG EFA8451E78E172801AD5C24B62A76BD3590B29D85BB1FE08118DA93E8C7CEB4E
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -45,6 +45,8 @@ import static com.tiptech.tipqaservices.util.DebugUtility.objToString;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import static java.util.Objects.isNull;
+
+import java.util.Date;
 import java.util.List;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -127,11 +129,12 @@ public class OperationCodeService {
     
     public SaveOperationCodeResponseDTO saveOrUpdateOperationCodeData(SaveOperationCodeDataRequestDTO request) throws SQLException, Exception{
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
+        Date dateModified = dateUtils.getCurrentDBDate();
         if(!isNull(request)){
             List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
             if(request.isIsOperationCodeDetailUpdated()){
                 ManufacturingPlanDTO existingManufacturingPlanDto = new ManufacturingPlanDTO();
-                if(!isNull(request.getOperationRecord().getPlanNumber())){
+                if(request.getOperationRecord().getPlanNumber() != 0){
                     existingManufacturingPlanDto = manufacturingPlanDAO.getLatestManufacturingPlan(request.getOperationRecord().getPlanNumber(), request.getOperationRecord().getBusinessUnit(), businessUnits);
                 }
                 if(isNull(existingManufacturingPlanDto)){
@@ -175,7 +178,7 @@ public class OperationCodeService {
                                 response.setMessage("HAS_ACTIVE_ROUTE_CODE_WITH_OPERATION_WARNING");
                             } else {
                                 request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
-                                request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
+                                request.getOperationRecord().setDateModified(dateModified);
                                 request.getOperationRecord().setWhoModified(userInfo.getLoginId());
                                 request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
                                 // If plan number is null then we do not need to add plan revision
@@ -183,6 +186,9 @@ public class OperationCodeService {
                                     request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                                 }
                                 GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
+                                if(changeEvent != null) {
+                                    changeEvent.setDateModified(dateModified);
+                                }
                                 operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());
                                 response.setOperationRecord(request.getOperationRecord());                                
                                 response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 
@@ -199,14 +205,17 @@ public class OperationCodeService {
                         boolean operationCodeExist = !isNull(fetchedOperationRecord);
                         if(!operationCodeExist){
                             request.getOperationRecord().setRevision(request.getOperationRecord().getRevision() + 1);
-                            request.getOperationRecord().setDateModified(dateUtils.getCurrentDBDate());
+                            request.getOperationRecord().setDateModified(dateModified);
                             request.getOperationRecord().setWhoModified(userInfo.getLoginId());
                             request.getOperationRecord().setPlanNumber(request.getOperationRecord().getPlanNumber());
                             // If plan number is null then we do not need to add plan revision
-                            if(isNull(request.getOperationRecord().getPlanRevision()) && request.getOperationRecord().getPlanNumber() != null){
+                            GManufacturingChangeRecord changeEvent = null;
+                            if(request.getOperationRecord().getPlanRevision() == 0 && request.getOperationRecord().getPlanNumber() != 0){
                                 request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
+                                changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
+                                changeEvent.setDateModified(dateModified);
                             }
-                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, null, request.getRequiredToolsList());
+                            operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), true, changeEvent, request.getRequiredToolsList());
                             response.setOperationRecord(request.getOperationRecord());
                             response.setRequiredToolsList(operationDAO.getOpCriteriaReqToolList(request.getOperationRecord().getOperationCode(), 
                                     request.getOperationRecord().getRevision(), 
@@ -240,7 +249,7 @@ public class OperationCodeService {
     
     public GManufacturingChangeRecord updateChangeEventForOperationCode(GOperation operationCode) throws SQLException {
         GManufacturingChangeRecord changeEvent = null;
-        if(operationCode.getPlanNumber() != null && operationCode.getPlanRevision() != null) {
+        if(operationCode.getPlanNumber() != 0 && operationCode.getPlanRevision() != 0) {
             List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(operationCode.getBusinessUnit());;
             businessUnitList.add(operationCode.getBusinessUnit());
             changeEvent = manufacturingPlanService.updateChangeEventForAll(
@@ -470,6 +479,12 @@ public class OperationCodeService {
             CustomElementGetResponseDTO customElementsForOldOperation = customDataCaptureService.getElementsByCustomRecord(customElementRequest);
             if(customElementsForOldOperation.getCustomRecordDetail() != null) {
                 customDataCaptureService.copyElementsToNewRecord(customElementsForOldOperation.getElements(), newOperationRecord.getGOperationPk(), newOperationRecord.getRevision(), customElementsForOldOperation.getCustomRecordDetail().getModuleName(), userInfo.getLoginId(), customElementsForOldOperation.getCustomRecordDetail().getEnableCustomDataCapture());
+                // copy operation time lapse Data
+                List<GOperation> oldOperationList = new ArrayList<>();
+                oldOperationList.add(oldOperationRecord);
+                 List<GOperation> newOperationList = new ArrayList<>();
+                newOperationList.add(newOperationRecord);
+                customDataCaptureService.copyOperationTimeLapseEventData(oldOperationList, newOperationList);
             }
             response.setOperationRecord(newOperationRecord);
         }

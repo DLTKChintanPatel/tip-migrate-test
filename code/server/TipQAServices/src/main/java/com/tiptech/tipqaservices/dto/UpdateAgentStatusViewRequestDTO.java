@@ -1,4 +1,4 @@
-// LINT_TAG 5F48152BC0CA97124A0ADC41066AF356329CE9917C0E8CEE2E07662D9FAAC410
+// LINT_TAG 425E33E7CC84EB709515EF8C41E88C8D4ADAE29F0A617F8BCCE9F16163CDB895
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -14,6 +14,7 @@ public class UpdateAgentStatusViewRequestDTO extends BaseRequestDTO{
     private String oraPurchaseSupplierOnly;
     private String oraDeleteSupplier;
     private String currentBusinessUnit;
+    private String agentServer;
 
     public long getAgentStatusPk() {
         return agentStatusPk;
@@ -94,4 +95,8 @@ public class UpdateAgentStatusViewRequestDTO extends BaseRequestDTO{
     public void setCurrentBusinessUnit(String currentBusinessUnit) {
         this.currentBusinessUnit = currentBusinessUnit;
     }
+
+    public String getAgentServer() { return agentServer; }
+
+    public void setAgentServer(String agentServer) { this.agentServer = agentServer; }
 }

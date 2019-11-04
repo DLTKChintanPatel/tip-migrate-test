@@ -9,7 +9,36 @@
  New Fields: 
 */
 
-INSERT INTO CONDITIONAL_FIELD VALUES ('timeLapseExpirationDate', 'SN', 'TIME_LAPSE_EXPIRATION_DATE', 14, 'tcmDate');
-INSERT INTO CONDITIONAL_FIELD VALUES ('timeLapseWarning', 'SN', 'TIME_LAPSE_WARNING', 15, 'tcmDate');
-
-Insert Into SQL_UPDATE values ('o190807d', '7.10.10', SYSDATE, SYSDATE);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190807d';
+  res := update_begin_step(filename, '7.10.10');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'INSERT INTO CONDITIONAL_FIELD VALUES (''timeLapseExpirationDate'', ''SN'', ''TIME_LAPSE_EXPIRATION_DATE'', 14, ''tcmDate'')';
+	  
+	  Execute Immediate
+	  'INSERT INTO CONDITIONAL_FIELD VALUES (''timeLapseWarning'', ''SN'', ''TIME_LAPSE_WARNING'', 15, ''tcmDate'')';
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

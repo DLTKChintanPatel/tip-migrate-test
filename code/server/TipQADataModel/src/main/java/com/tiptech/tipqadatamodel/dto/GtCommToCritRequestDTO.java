@@ -14,6 +14,7 @@ public class GtCommToCritRequestDTO extends BaseRequestDTO{
  
      private String commRefNum;
      private String critCode;
+     private String critCodeDesc;
      private Long critCodeOrder;
      private String businessUnit;
      private boolean isNew;
@@ -65,6 +66,14 @@ public class GtCommToCritRequestDTO extends BaseRequestDTO{
 
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
+    }
+
+    public String getCritCodeDesc() {
+        return critCodeDesc;
+    }
+
+    public void setCritCodeDesc(String critCodeDesc) {
+        this.critCodeDesc = critCodeDesc;
     }
      
      

@@ -42,7 +42,7 @@ Contributor(s):
 <hibernate-mapping>
     <class mutable="false" name="com.tiptech.tipqadatamodel.domain.QField" optimistic-lock="version" table="Q_FIELD">
         <id name="id" type="long">
-            <column name="ID" precision="10" scale="0"/>
+            <column name="ID" precision="10" scale="0" not-null="true"/>
         </id>
         <property name="displayKey" type="string">
             <column length="50" name="DISPLAY_KEY" not-null="true">
@@ -50,17 +50,17 @@ Contributor(s):
             </column>
         </property>
         <property name="groupingKey" type="string">
-            <column length="50" name="GROUPING_KEY" not-null="false">
+            <column length="50" name="GROUPING_KEY">
                 <comment>This will key into the language property file for correct display</comment>
             </column>
         </property>
         <property name="qOpGroupName" type="string">
-            <column length="20" name="Q_OP_GROUP_NAME" not-null="false">
+            <column length="20" name="Q_OP_GROUP_NAME">
                 <comment>This will control which operations are accessible</comment>
             </column>
         </property>
         <property name="dbField" type="string">
-            <column length="257" name="DB_FIELD" not-null="true">
+            <column length="349" name="DB_FIELD" not-null="true">
                 <comment>table.column of db field</comment>
             </column>
         </property>

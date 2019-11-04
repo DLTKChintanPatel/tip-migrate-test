@@ -1,4 +1,4 @@
-// LINT_TAG CEA58462B732216F11757942977E13A69EA8A4902CDF74D33F328334F46FB3C5
+// LINT_TAG 7BE68ADEC269F659C888B315A6759EE05971DC73EADE4BA50B4733054B4F8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -9,6 +9,7 @@ import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GWarehouse;
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.RiMaster;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotHist;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnBomUpper;
@@ -25,6 +26,7 @@ import com.tiptech.tipqadatamodel.dto.ItemApprovalRequest;
 import com.tiptech.tipqadatamodel.dto.LowerLevelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartNumberResponseDTO;
 import com.tiptech.tipqadatamodel.dto.Popup75InfoObjDTO;
+import com.tiptech.tipqadatamodel.dto.TcBOMRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TcBOMUpperQueryRequestDTO;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import java.math.BigDecimal;
@@ -327,7 +329,7 @@ public class ItemDAO extends BaseDAO {
     }
 
     @Transactional
-    public List<LowerLevelResponseDTO> getTraceableConfigurationLowerLevelAuditTrail(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnitList) {
+    public List<LowerLevelResponseDTO> getTraceableConfigurationLowerLevelAuditTrail(String businessUnit, Long ulsn, BigDecimal ulRev, List<String> businessUnits) {
         StringBuilder sb = getLowerLevelResponseSelect();
         
         sb.append(" WHERE SN_LOWER_LEVEL.LL_ULSN = :LL_ULSN  ");
@@ -338,7 +340,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
-        query.setParameterList("BUSINESS_UNIT_LIST", businessUnitList);
+        query.setParameterList("BUSINESS_UNIT_LIST", businessUnits);
         query.setParameter("LL_ULSN", ulsn);
         query.setParameter("UL_REV", ulRev);
 
@@ -2784,25 +2786,25 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public SnBomUpper getUpperBomRecord(String businessUnit, String partRev, String partNumber){
+    public SnBomUpper getUpperBomRecord(String businessUnit, long ulsn, String ulPartNumber, BigDecimal ulRev){
         Session session = sessionFactory.getCurrentSession();
-        StringBuilder sql = new StringBuilder(200);
+        StringBuilder sql = new StringBuilder(500);
         sql.append("SELECT UL.UL_PART_NUMBER, GI.PART_DESC, UL.ULSN, UL.WORK_ORDER, UL.BUSINESS_UNIT, UL.UL_REV  ");
         sql.append("FROM SN_BOM_UPPER UL, G_ITEM_MASTER GI ");
         sql.append("WHERE UL.UL_PART_NUMBER = GI.PART_NUMBER ");
         sql.append("AND UL.BUSINESS_UNIT = GI.BUSINESS_UNIT ");
         sql.append("AND UL.UL_PART_NUMBER = :partNumber ");
-        sql.append("AND UL.UL_PART_REV = :partRev ");
+        sql.append("AND UL.UL_REV = :ulRev ");
         sql.append("AND UL.R_STATUS = 'A' ");
-//        sql.append("AND SN_BOM_UPPER.ULSN = :ulsn ");
+        sql.append("AND UL.ULSN = :ulsn ");
         sql.append("AND (UL.WORK_ORDER = 'N/A' OR UL.WORK_ORDER IS NULL ) ");
         sql.append("AND  UL.BUSINESS_UNIT = :businessUnit ");
 
         
         SQLQuery query = session.createSQLQuery(sql.toString());
-        query.setParameter("partNumber", partNumber);
-        query.setParameter("partRev", partRev);
-//        query.setParameter("ulsn", ulsn);
+        query.setParameter("partNumber", ulPartNumber);
+        query.setParameter("ulRev", ulRev);
+        query.setParameter("ulsn", ulsn);
         query.setParameter("businessUnit", businessUnit);
         Object[] queryResult = (Object[]) query.uniqueResult();
         SnBomUpper snBomUpper = null;
@@ -2917,12 +2919,12 @@ public class ItemDAO extends BaseDAO {
                 " WHERE 1 = 1 \n " +
                 " AND up.BOM_REVISION = (SELECT MAX(BOM_REVISION) FROM SN_BOM_UPPER up2 WHERE up2.ULSN = up.ULSN AND up2.BUSINESS_UNIT = up.BUSINESS_UNIT)" +
                 " AND up.R_STATUS = :rStatus \n ");
-        sql.append(" AND up.BUSINESS_UNIT IN (:businessUnit) \n ");
+        sql.append(" AND up.BUSINESS_UNIT = :businessUnit \n ");
         String llQuery = getBOMUpperLevelQueryListLL(req);
         if(!isNullorEmpty(llQuery)) {
            sql.append(" AND (up.ULSN IN ( SELECT lw.LL_ULSN FROM SN_BOM_LOWER lw \n " +
                    " LEFT JOIN G_ITEM_MASTER lwitem ON lwitem.PART_NUMBER = lw.LL_PART_NUMBER and lwitem.BUSINESS_UNIT = lw.BUSINESS_UNIT \n " +
-                   " WHERE 1=1 AND lw.BUSINESS_UNIT IN (:businessUnit) \n ");
+                   " WHERE 1=1 AND lw.BUSINESS_UNIT = :businessUnit \n ");
            sql.append( llQuery );
            sql.append(" ) ) \n ");
         }
@@ -2932,7 +2934,8 @@ public class ItemDAO extends BaseDAO {
         }
         SQLQuery query = session.createSQLQuery(sql.toString());
         
-        query.setParameterList("businessUnit", businessUnitList);
+        query.setParameter("businessUnit", req.getBusinessUnit());
+//        query.setParameterList("businessUnits", businessUnitList);
         
         if(req.getActive() != null && req.getActive() == false){
             query.setParameter("rStatus", "I");
@@ -3176,12 +3179,53 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomLower> getBomLower(long ulsn, BigDecimal rev, List<String> businessUnits) {
+    public SnBomUpper getBomUpper(TcBOMRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnBomUpper.class);
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("ulsn", request.getUlsn()));
+        
+        if(request.getRev() != null){
+           cr.add(Restrictions.eq("ulRev",  request.getRev())); 
+        } 
+        
+        if(request.getBomConfigId() != null){
+           cr.add(Restrictions.eq("bomConfigId",  request.getBomConfigId())); 
+        }
+        
+        if(request.getBomRevision()!= null){
+           cr.add(Restrictions.eq("bomRevision",  request.getBomRevision())); 
+        } 
+        
+        if(request.getUlPartNumber()!= null){
+           cr.add(Restrictions.eq("ulPartNumber",  request.getUlPartNumber())); 
+        }
+        
+        if(request.getUlPartRev()!= null){
+           cr.add(Restrictions.eq("ulPartRev",  request.getUlPartRev())); 
+        } 
+        
+        if(request.getWorkOrder()!= null){
+           cr.add(Restrictions.eq("workOrder",  request.getWorkOrder())); 
+        }
+         
+        if(request.getrStatus() == null){
+            cr.add(Restrictions.eq("RStatus", "A")); 
+        } else {
+            cr.add(Restrictions.eq("RStatus", request.getrStatus())); 
+        }
+        
+        SnBomUpper upper = (SnBomUpper) cr.uniqueResult();
+        return upper;
+    }
+    
+    @Transactional
+    public List<SnBomLower> getBomLower(long ulsn, BigDecimal rev, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnBomLower.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("llUlsn", ulsn));
-        cr.add(Restrictions.eq("ulRev",  rev.stripTrailingZeros())); 
+        cr.add(Restrictions.eq("ulRev",  rev)); //TODO Why and Why not: rev.stripTrailingZeroes()
         List<SnBomLower> lower = cr.list();
         return lower;
     }
@@ -3233,10 +3277,10 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomUpper> getsnBomUpperLevelHist(Long ulsn, List<String> businessUnits) {
+    public List<SnBomUpper> getsnBomUpperLevelHist(Long ulsn, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(SnBomUpper.class);
-        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ulsn", ulsn));
         List<SnBomUpper> snBomUpper = cr.list();
         return snBomUpper;
@@ -3291,6 +3335,7 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulPartRev", ulPartRev));
         cr.add(Restrictions.eq("workOrder", workOrder));
         cr.add(Restrictions.eq("bomConfigId", bomConfigId));
+        cr.add(Restrictions.eq("RStatus", "A"));
 
         SnBomUpper snBomUpper = (SnBomUpper) cr.uniqueResult();
 
@@ -3370,5 +3415,77 @@ public class ItemDAO extends BaseDAO {
             response.setPartCriticalityDesc((String)queryResponseList[3]);
         }
         return response;
+    }
+    
+    @Transactional
+    public List<RiRecord> getRiRecordsForTraceeableConfigurationReport(String pn, String sn, String lotCode, String heatCode, String dateCode, String businessUnit){
+        StringBuilder sb = new StringBuilder(1024);
+        sb.append("SELECT r.RISN, r.RECEIVER_NUM, r.PART_NUMBER  \n");
+        sb.append("FROM ri_record r, ri_transact rsm  \n");
+        sb.append("WHERE r.business_unit = :businessUnit  \n");
+        sb.append("AND r.business_unit = rsm.business_unit  \n");
+        sb.append("AND r.receiver_num = rsm.receiver_num  \n");
+        
+        sb.append("AND r.part_number = :pn  \n");  
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          sb.append("AND rsm.beginning_sn = :sn  \n");  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          sb.append("AND rsm.lot_code = :lotCode  \n");  
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          sb.append("AND rsm.heat_code = :heatCode  \n");  
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          sb.append("AND rsm.date_code = :dateCode  \n");  
+        }
+        
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery query = session.createSQLQuery(sb.toString());
+        query.setParameter("businessUnit", businessUnit);
+        
+        query.setParameter("pn", pn); 
+        if ( StringUtils.isNotEmpty( sn ) ) {
+          query.setParameter("sn", sn);  
+        }
+        if ( StringUtils.isNotEmpty( lotCode ) ) {
+          query.setParameter("lotCode", lotCode);   
+        } 
+        if ( StringUtils.isNotEmpty( heatCode ) ) {
+          query.setParameter("heatCode", heatCode);   
+        }
+        if ( StringUtils.isNotEmpty( dateCode ) ) {
+          query.setParameter("dateCode", dateCode);   
+        }
+        List <Object[]> resultList = query.getResultList();
+        
+        List<RiRecord> recordList = new ArrayList();
+        
+        for (Object[] result : resultList) {
+            int i = 0;
+            RiRecord record = new RiRecord();
+            record.setRisn((result[i] != null)?((BigDecimal)result[i]).longValueExact() : 0);
+            i++;
+            record.setReceiverNum((String) result[i++]);
+            record.setPartNumber((String) result[i++]);
+            recordList.add(record);
+        }
+        
+        return recordList;
+    }
+    
+    @Transactional
+    public GItemMaster getItemMasterActiveInactive(String partNumber, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        return getItemMasterActiveInactive( partNumber, businessUnits, session);
+    }
+
+    public GItemMaster getItemMasterActiveInactive(String partNumber, List<String> businessUnits, Session session) {
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+
+        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        return gItemMaster;
     }
 }

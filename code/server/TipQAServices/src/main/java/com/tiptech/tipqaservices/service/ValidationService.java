@@ -1,4 +1,4 @@
-// LINT_TAG E4C9C6F8BC0F9AC34DDC0AD549DE9DA2B8080BDB9234AA7A4AAAFAF872360831
+// LINT_TAG 6D13DB04E4106346C1F8A99EFDE516101D1B29EEADAA0841B61B82696F37C9C5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2104,7 +2104,7 @@ public class ValidationService {
             debugMessage.append("\n snSetUpPartNumberValidationType = ").append(snSetUpPartNumberValidationType);
             logger.debug(debugMessage.toString());
             
-            if(!(ValidationType.Off.equals(shelfLifeExpirValidationType))){
+            if(!(ValidationType.Off.equals(shelfLifeExpirValidationType)) && "T".equals(gItemMaster.getTraceByShelfLife())){
                 ResultAndMessage shelfLifeExpirResultAndMessage = validateShelfLifeExpir(shelfLifeExpiration, shelfLifeExpirValidationType, now);
                 isShelfLifeExpirValid =  shelfLifeExpirResultAndMessage.isIsSuccessful();
                 if(!isShelfLifeExpirValid){

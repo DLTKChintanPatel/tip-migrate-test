@@ -1,4 +1,4 @@
-// LINT_TAG 1B501714A653CFB9481B92D8EC43B77789D103B4276B565E558011E46D863EE
+// LINT_TAG E00A5367F8FEC3139591F73D0C1D64DCB81C55590EC51317826BF45727B46038
 
 package com.tiptech.tipqaservices.dto;
 
@@ -9,19 +9,19 @@ public class RoutingOpRequestDTO extends BaseRequestDTO {
     private Long planRevision;
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 }
 

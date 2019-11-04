@@ -1,15 +1,15 @@
-// LINT_TAG 1464606CE21EF34F6A8C6D811CA50AF90CD520C6E7748CD66D87161D2E78C724
+// LINT_TAG 12EEDBE05F9926D029941BC6ACC32C5EB6C2CE4944697D2C85564BCEF1A796E3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
-import com.tiptech.tipqadatamodel.util.EnumTypes;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -24,15 +24,14 @@ import java.util.List;
 @Transactional
 public class GWorkOrderDAO {
     private static final Logger logger = LogManager.getLogger(TCMWORelationDAO.class);
-    private final SessionFactory factory;
 
     @Autowired
-    public GWorkOrderDAO(SessionFactory factory) {
-        this.factory = factory;
-    }
+    private SessionFactory factory;
 
     @Autowired
     public AgentLog agentLog;
+
+
 
     public Session getSession() {
         return factory.getCurrentSession();
@@ -87,17 +86,7 @@ public class GWorkOrderDAO {
         return getSingleOrNull(q);
     }
 
-    public Boolean updateWorkOrder(GWorkOrders gWorkOrders, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
-        Session session = getSession();
-        try {
-            session.update(gWorkOrders);
-            return true;
-        }
-        catch (Exception e) {
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(), "Error Updating work order: " + gWorkOrders.getCustomerId() + gWorkOrders.getWorkOrder() + "; Exception: " + e.getMessage()));
-            throw e;
-        }
-    }
+
 
     <T> T getSingleOrNull(Query<T> query) {
         try {
@@ -105,5 +94,26 @@ public class GWorkOrderDAO {
         } catch (Exception e) {
             return null;
         }
+    }
+
+    public boolean updaetGWorkOrder(GWorkOrders gWorkOrders, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception {
+        boolean response = false;
+        Session session = factory.openSession();
+        Transaction tx = null;
+        try {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.update(gWorkOrders);
+            tx.commit();
+            response = true;
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw  e;
+        } finally {
+            session.close();
+        }
+        return response;
     }
 }

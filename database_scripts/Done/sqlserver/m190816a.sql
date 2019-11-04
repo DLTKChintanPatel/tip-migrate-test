@@ -8,50 +8,72 @@
        desc: 
 */
 
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (842, 'SERIALIZED_RECEIPT', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.IS_SERIALIZED');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (843, 'SOURCE_INSPECTION', 'RI_INFO_GROUP', 'number', 'RI_RECORD.SRCSN');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (844, 'CURRENT_OPERATION', 'RI_INFO_GROUP', 'text', 'RI_RECORD.CURRENT_OPERATION');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (869, 'CURRENT_OPERATION_DESCRIPTION', 'RI_INFO_GROUP', 'text', 'RI_RECORD.CURRENT_OPER_DESC');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (846, 'RECEIPT_LINE', 'RI_INFO_GROUP', 'number', 'RI_RECORD.RECEIPT_LINE');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (847, 'HAS_INSPECTORS_REMARK_ATTACHMENT', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.HAS_INSPECTOR_ATTACH');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (848, 'AUTOMATED_RECEIVER', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.AUTO_RECEIVER');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (849, 'REINSPECTION', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.REINSPECT');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (850, 'LOCATION_CODE', 'RI_INFO_GROUP', 'text', 'RI_RECORD.LOCATION');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (851, 'PROGRAM_CODE', 'RI_INFO_GROUP', 'text', 'RI_RECORD.PROGRAM_CODE');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (852, 'WAREHOUSE', 'RI_INFO_GROUP', 'text', 'RI_RECORD.WAREHOUSE');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (853, 'COUNTRY', 'RI_INFO_GROUP', 'text', 'RI_RECORD.COUNTRY');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (854, 'COUNTRY_OF_MELT', 'RI_INFO_GROUP', 'text', 'RI_RECORD.COUNTRY_OF_MELT');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (855, 'HOST_ORGANIZATION', 'RI_INFO_GROUP', 'text', 'RI_RECORD.HOST_ORGANIZATION');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (856, 'HOST_ORDER_NUMBER', 'RI_INFO_GROUP', 'text', 'RI_RECORD.HOST_ORDER_NUMBER');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (857, 'DATE_CREATED', 'RI_INFO_GROUP', 'date', 'RI_RECORD.DATE_CREATED');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (858, 'CLAUSE_ID', 'RI_INFO_GROUP', 'inspOrigin', 'RI_PO_LINE_ITEM_CLAUSE.CLAUSE_CODE');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (859, 'TRACEABLE_MFG', 'RI_INFO_GROUP', 'text', 'RI_TRANSACT.MANUFACTURER');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (860, 'SYSTEM_LOT', 'RI_INFO_GROUP', 'text', 'RI_TRANSACT.SYSTEM_LOT');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (861, 'MANUFACTURER_PROCESS_REF', 'RI_INFO_GROUP', 'text', 'RI_RECORD.MFG_PROCESS_REF');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (862, 'INSPECTION_ORIGIN', 'RI_INFO_GROUP', 'text', 'RI_RECORD.INSP_ORIGIN');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (863, 'LOT_CODE', 'RI_INFO_GROUP', 'text', 'SHAND_LOT_CODE');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (864, 'DATE_CODE', 'RI_INFO_GROUP', 'text', 'SHAND_DATE_CODE');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (865, 'HEAT_CODE', 'RI_INFO_GROUP', 'text', 'SHAND_HEAT_CODE');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (866, 'TRACE_CODE', 'RI_INFO_GROUP', 'text', 'SHAND_TRACE_CODE');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (867, 'MANUFACTURER_CAGE_CODE', 'RI_INFO_GROUP', 'text', 'RI_RECORD.MFG_CAGE_CODE');
-insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (868, 'INSPECTION_STATUS', 'RI_INFO_GROUP', 'inspStatus', 'RI_RECORD.INSP_STATUS');
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190816a'
 
-update q_field set DISPLAY_KEY = 'PART_DESCRIPTION' where id = 369;
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.11';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (842, 'SERIALIZED_RECEIPT', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.IS_SERIALIZED');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (843, 'SOURCE_INSPECTION', 'RI_INFO_GROUP', 'number', 'RI_RECORD.SRCSN');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (844, 'CURRENT_OPERATION', 'RI_INFO_GROUP', 'text', 'RI_RECORD.CURRENT_OPERATION');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (869, 'CURRENT_OPERATION_DESCRIPTION', 'RI_INFO_GROUP', 'text', 'RI_RECORD.CURRENT_OPER_DESC');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (846, 'RECEIPT_LINE', 'RI_INFO_GROUP', 'number', 'RI_RECORD.RECEIPT_LINE');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (847, 'HAS_INSPECTORS_REMARK_ATTACHMENT', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.HAS_INSPECTOR_ATTACH');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (848, 'AUTOMATED_RECEIVER', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.AUTO_RECEIVER');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (849, 'REINSPECTION', 'RI_INFO_GROUP', 'tfOnly', 'RI_RECORD.REINSPECT');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (850, 'LOCATION_CODE', 'RI_INFO_GROUP', 'text', 'RI_RECORD.LOCATION');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (851, 'PROGRAM_CODE', 'RI_INFO_GROUP', 'text', 'RI_RECORD.PROGRAM_CODE');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (852, 'WAREHOUSE', 'RI_INFO_GROUP', 'text', 'RI_RECORD.WAREHOUSE');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (853, 'COUNTRY', 'RI_INFO_GROUP', 'text', 'RI_RECORD.COUNTRY');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (854, 'COUNTRY_OF_MELT', 'RI_INFO_GROUP', 'text', 'RI_RECORD.COUNTRY_OF_MELT');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (855, 'HOST_ORGANIZATION', 'RI_INFO_GROUP', 'text', 'RI_RECORD.HOST_ORGANIZATION');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (856, 'HOST_ORDER_NUMBER', 'RI_INFO_GROUP', 'text', 'RI_RECORD.HOST_ORDER_NUMBER');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (857, 'DATE_CREATED', 'RI_INFO_GROUP', 'date', 'RI_RECORD.DATE_CREATED');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (858, 'CLAUSE_ID', 'RI_INFO_GROUP', 'inspOrigin', 'RI_PO_LINE_ITEM_CLAUSE.CLAUSE_CODE');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (859, 'TRACEABLE_MFG', 'RI_INFO_GROUP', 'text', 'RI_TRANSACT.MANUFACTURER');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (860, 'SYSTEM_LOT', 'RI_INFO_GROUP', 'text', 'RI_TRANSACT.SYSTEM_LOT');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (861, 'MANUFACTURER_PROCESS_REF', 'RI_INFO_GROUP', 'text', 'RI_RECORD.MFG_PROCESS_REF');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (862, 'INSPECTION_ORIGIN', 'RI_INFO_GROUP', 'text', 'RI_RECORD.INSP_ORIGIN');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (863, 'LOT_CODE', 'RI_INFO_GROUP', 'text', 'SHAND_LOT_CODE');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (864, 'DATE_CODE', 'RI_INFO_GROUP', 'text', 'SHAND_DATE_CODE');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (865, 'HEAT_CODE', 'RI_INFO_GROUP', 'text', 'SHAND_HEAT_CODE');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (866, 'TRACE_CODE', 'RI_INFO_GROUP', 'text', 'SHAND_TRACE_CODE');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (867, 'MANUFACTURER_CAGE_CODE', 'RI_INFO_GROUP', 'text', 'RI_RECORD.MFG_CAGE_CODE');
+	insert into q_field (ID, DISPLAY_KEY, GROUPING_KEY, Q_OP_GROUP_NAME, DB_FIELD) values (868, 'INSPECTION_STATUS', 'RI_INFO_GROUP', 'inspStatus', 'RI_RECORD.INSP_STATUS');
 
-update q_choice set op_id = '299' where op_id = '298' and q_value in ('A', 'I');
+	update q_field set DISPLAY_KEY = 'PART_DESCRIPTION' where id = 369;
 
-insert into q_op_group (name) values ('inspOrigin');
-insert into q_op_group (name) values ('inspStatus');
+	update q_choice set op_id = '299' where op_id = '298' and q_value in ('A', 'I');
 
-insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed) values ('303', 'TEXT_CONTAINED_IN_LIST', 'inspOrigin', 'col in (snip)', 'choicemulti', 'T');
-insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed) values ('304', 'TEXT_CONTAINED_IN_LIST', 'inspStatus', 'col in (snip)', 'choicemulti', 'T');
+	insert into q_op_group (name) values ('inspOrigin');
+	insert into q_op_group (name) values ('inspStatus');
 
-insert into q_choice (op_id, q_order, q_value, display_key) values ('303', 1, 'I', 'INTERNAL');
-insert into q_choice (op_id, q_order, q_value, display_key) values ('303', 2, 'R', 'RECEIVER');
-insert into q_choice (op_id, q_order, q_value, display_key) values ('303', 3, 'S', 'SOURCE');
+	insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed) values ('303', 'TEXT_CONTAINED_IN_LIST', 'inspOrigin', 'col in (snip)', 'choicemulti', 'T');
+	insert into q_operation (id, display_key, q_op_group_name, template, value_type, value_allowed) values ('304', 'TEXT_CONTAINED_IN_LIST', 'inspStatus', 'col in (snip)', 'choicemulti', 'T');
 
-insert into q_choice (op_id, q_order, q_value, display_key) values ('304', 1, 'W', 'WAITING');
-insert into q_choice (op_id, q_order, q_value, display_key) values ('304', 2, 'S', 'STARTED');
-insert into q_choice (op_id, q_order, q_value, display_key) values ('304', 3, 'C', 'COMPLETED');
+	insert into q_choice (op_id, q_order, q_value, display_key) values ('303', 1, 'I', 'INTERNAL');
+	insert into q_choice (op_id, q_order, q_value, display_key) values ('303', 2, 'R', 'RECEIVER');
+	insert into q_choice (op_id, q_order, q_value, display_key) values ('303', 3, 'S', 'SOURCE');
 
-Insert Into SQL_UPDATE values ('m190816a', '7.10.11', GETDATE(), GETDATE());
+	insert into q_choice (op_id, q_order, q_value, display_key) values ('304', 1, 'W', 'WAITING');
+	insert into q_choice (op_id, q_order, q_value, display_key) values ('304', 2, 'S', 'STARTED');
+	insert into q_choice (op_id, q_order, q_value, display_key) values ('304', 3, 'C', 'COMPLETED');
+
+    -- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------	
+	execute update_end_step @p_update_filename = @filename;	
+	
+end
+go

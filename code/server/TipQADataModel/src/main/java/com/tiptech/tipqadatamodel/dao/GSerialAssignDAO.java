@@ -1,4 +1,4 @@
-// LINT_TAG D370952AAA91CA8C71BAE79541B63864450E912E9A5007E9FE9B99D18A29AE39
+// LINT_TAG 5AFC451B4937467288381CF9C6707BA258860C2EA56FA4883AF204403AFFDF2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -688,7 +688,9 @@ public class GSerialAssignDAO {
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
-        query.setParameter("loginId", loginId);
+        if("T".equals(checkProjectAccess)){
+            query.setParameter("loginId", loginId);
+        }
         query.setParameterList("buList", buList);
         if(!isNullorEmpty(internalSerialNumber)){
             query.setParameter("internalSerialNumber", internalSerialNumber);
@@ -766,6 +768,89 @@ public class GSerialAssignDAO {
         return records;
     }
     
+    private StringBuilder getSnTransHistFields(StringBuilder sql) {
+        sql.append(" SN_TRANS_HIST.SERIALNUM, ");
+        sql.append(" SN_TRANS_HIST.PART_NUMBER, ");
+        sql.append(" SN_TRANS_HIST.OPERATION, ");
+        sql.append(" SN_TRANS_HIST.OPDATETIME, ");
+        sql.append(" SN_TRANS_HIST.OPERATOR, ");
+        sql.append(" SN_TRANS_HIST.DEFECTNUM, ");
+        sql.append(" SN_TRANS_HIST.COMPONENT, ");
+        sql.append(" SN_TRANS_HIST.DESIGNATE, ");
+        sql.append(" SN_TRANS_HIST.COMPVEND, ");
+        sql.append(" SN_TRANS_HIST.TRANS_HIST_MTSN, ");
+        sql.append(" SN_TRANS_HIST.OPERRESP, ");
+        sql.append(" SN_TRANS_HIST.QUE_TIME_HRS, ");
+        sql.append(" SN_TRANS_HIST.RETEST_INSP, ");
+        sql.append(" SN_TRANS_HIST.DEFECT_QTY, ");
+        sql.append(" SN_TRANS_HIST.NCSN, ");
+        sql.append(" SN_TRANS_HIST.SNSN, ");
+        sql.append(" SN_TRANS_HIST.FAILURE_SN, ");
+        sql.append(" SN_TRANS_HIST.FAILURE_GROUPING, ");
+        sql.append(" SN_TRANS_HIST.FAILURE_PARENT, ");
+        sql.append(" SN_TRANS_HIST.ESS_SET_NUMBER, ");
+        sql.append(" SN_TRANS_HIST.ESS_SET_POSITION, ");
+        sql.append(" SN_TRANS_HIST.ESS_OCCURANCE_NUM, ");
+        sql.append(" SN_TRANS_HIST.ESS_SESSION_SN, ");
+        sql.append(" SN_TRANS_HIST.ESS_TESTDATE, ");
+        sql.append(" SN_TRANS_HIST.DPM_COUNTED, ");
+        sql.append(" SN_TRANS_HIST.ATTACHMENT_GRP, ");
+        sql.append(" SN_TRANS_HIST.DEFECT_POPUP_SN, ");
+        sql.append(" SN_TRANS_HIST.BUSINESS_UNIT, ");
+        sql.append(" SN_TRANS_HIST.PART_REV, ");
+        sql.append(" SN_TRANS_HIST.R_STATUS, ");
+        sql.append(" SN_TRANS_HIST.WORK_ORDER, ");
+        sql.append(" SN_TRANS_HIST.PREV_WORK_ORDER, ");
+        sql.append(" SN_TRANS_HIST.NCNUMBER, ");
+        sql.append(" SN_TRANS_HIST.NC_LETTER, ");
+        sql.append(" SN_TRANS_HIST.LINE_QTY, ");
+        sql.append(" SN_TRANS_HIST.WORK_CENTER, ");
+        sql.append(" SN_TRANS_HIST.DATE_CODE, ");
+        sql.append(" SN_TRANS_HIST.ACCEPTED, ");
+        sql.append(" SN_TRANS_HIST.DATE_CODE_QUANTITY, ");
+        sql.append(" SN_TRANS_HIST.LOT_CODE, ");
+        sql.append(" SN_TRANS_HIST.REVISION, ");
+        sql.append(" SN_TRANS_HIST.WHO_MODIFIED, ");
+        sql.append(" SN_TRANS_HIST.DATE_MODIFIED, ");
+        sql.append(" SN_TRANS_HIST.IS_TEXT_REVISED, ");
+        sql.append(" SN_TRANS_HIST.IS_ATTACHMENT_REVISED, ");
+        sql.append(" SN_TRANS_HIST.SN_POPUP_TYPE, ");
+        sql.append(" SN_TRANS_HIST.CUSTOM_POP_REVISION, ");
+        sql.append(" SN_TRANS_HIST.STORED_UID, ");
+        sql.append(" SN_TRANS_HIST.RAW_UID, ");
+        sql.append(" SN_TRANS_HIST.CONCATENATED_UID, ");
+        sql.append(" SN_TRANS_HIST.STEP_ORDER, ");
+        sql.append(" SN_TRANS_HIST.HEAT_CODE, ");
+        sql.append(" SN_TRANS_HIST.SITE_CODE, ");
+        sql.append(" SN_TRANS_HIST.FROM_HOST, ");
+        sql.append(" SN_TRANS_HIST.HOST_MRP_TYPE, ");
+        sql.append(" SN_TRANS_HIST.HOST_ORGANIZATION, ");
+        sql.append(" SN_TRANS_HIST.HOST_LAST_IMPORT_DATE, ");
+        sql.append(" SN_TRANS_HIST.TRACE_CODE, ");
+        sql.append(" SN_TRANS_HIST.NEXT_OPERATION_STEP_ORDER, ");
+        sql.append(" SN_TRANS_HIST.LOCATE_CODE, ");
+        sql.append(" SN_TRANS_HIST.FACTORY_CODE, ");
+        sql.append(" SN_TRANS_HIST.NEXT_OPERATION, ");
+        sql.append(" SN_TRANS_HIST.INSPECT_PART_REVISION, ");
+        sql.append(" SN_TRANS_HIST.STEP_ORDER_SUB, ");
+        sql.append(" SN_TRANS_HIST.NEXT_OPERATION_STEP_ORDER_SUB, ");
+        sql.append(" SN_TRANS_HIST.REWORK_STEP, ");
+        sql.append(" SN_TRANS_HIST.UID_CONFIRMED, ");
+        sql.append(" SN_TRANS_HIST.DATE_UID_CONFIRMED, ");
+        sql.append(" SN_TRANS_HIST.WHO_UID_CONFIRMED, ");
+        sql.append(" SN_TRANS_HIST.OP_CONTROL_INSPECTION, ");
+        sql.append(" SN_TRANS_HIST.OP_CONTROL_MANUFACTURING, ");
+        sql.append(" SN_TRANS_HIST.OP_CONTROL_OSP, ");
+        sql.append(" SN_TRANS_HIST.SN_TRANS_HIST_PK, ");
+        sql.append(" SN_TRANS_HIST.OPCODE_REVISION, ");
+        sql.append(" SN_TRANS_HIST.OVERRIDE_BY, ");
+        sql.append(" SN_TRANS_HIST.OVERRIDE_MTSN, ");
+        sql.append(" SN_TRANS_HIST.OVERRIDE_ATTACHMENT_GRP, ");
+        sql.append(" SN_TRANS_HIST.WORK_SHIFT ");
+        
+        return sql;
+    }
+    
     public TraceElemTransactionsQueryResponseDTO getTraceElemTransactionsQueryResult(String businessUnit, List<String> businessUnitList, String serialnum, String dateCode, String lotCode, String heatCode, String traceCode, String partNumber, String operator, String operation, Long stepOrder, Long subStepOrder,
                                     String opControlInsp, String opControlManuf, String opControlOsp, String nextOperationCode, Long nextOpStepOrder, Long nextOpSubStepOrder, Long snsn, Date opDatetimeFrom, Date opDatetimeTo, Long defectQty, String designate, String component, String supplier, String siteCode,
                                     String workOrder, String prevWorkOrder, String partRev, String inspectPartRev, String workCenter, String factoryCode, String locateCode, String priority, String workOrderStatus, String project, String routeTempUsed, Long routeTempRev, String planner, Date dateReleasedFrom, Date dateReleasedTo,
@@ -773,8 +858,10 @@ public class GSerialAssignDAO {
         
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder( 2048 );
-        sql.append( "SELECT SN_TRANS_HIST.*,\n" +
-                    "         G_WORK_ORDERS.PROJECT,\n" +
+        sql.append("SELECT \n");
+        getSnTransHistFields(sql);
+        sql.append(",\n");
+        sql.append( "         G_WORK_ORDERS.PROJECT,\n" +
                     "         G_WORK_ORDERS.TEMPLATE_ROUTE_CODE_USED,\n" +
                     "         G_WORK_ORDERS.TEMPLATE_ROUTE_REV_USED,\n" +
                     "         G_WORK_ORDERS.PLANNER,\n" +

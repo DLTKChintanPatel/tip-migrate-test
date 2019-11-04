@@ -8,6 +8,33 @@
        desc: Add primary key to CA_6M_POPUP_CODES_REL
 */
 
-ALTER TABLE CA_6M_POPUP_CODES_REL ADD CONSTRAINT CA_6M_POPUP_CODES_REL_PK PRIMARY KEY (CA_6M_POPUP_PK, G_DLL_CODES_PK);
-
-Insert Into SQL_UPDATE values ('o190814a', '7.10.11', SYSDATE, SYSDATE);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190814a';
+  res := update_begin_step(filename, '7.10.11');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  Execute Immediate
+	  'ALTER TABLE CA_6M_POPUP_CODES_REL ADD CONSTRAINT CA_6M_POPUP_CODES_REL_PK PRIMARY KEY (CA_6M_POPUP_PK, G_DLL_CODES_PK)';
+	
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
-<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncProcessReport" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+<!-- Created with Jaspersoft Studio version 6.3.1.final using JasperReports Library version 6.3.1  -->
+<!-- 2019-10-28T21:51:36 -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncProcessReport" pageWidth="595" pageHeight="1000" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
 	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
-	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.zoom" value="1.1000000000000005"/>
 	<property name="ireport.x" value="0"/>
 	<property name="ireport.y" value="0"/>
 	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -15,6 +16,7 @@
 	<parameter name="ncApprovalAttachments" class="java.util.List"/>
 	<parameter name="headerDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="ncIdentificationDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="ncProcessingDatesDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="ncCreatePredispDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="ncDispositionDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="ncApprovalsDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
@@ -25,238 +27,385 @@
 	<parameter name="blendedRatingDataSubreport1" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="deliveryPerformanceDataSubreport2" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
 	<parameter name="qualityPerformanceDataSubreport3" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="supplierAddressDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<parameter name="headerText" class="java.lang.String"/>
+	<parameter name="footerText" class="java.lang.String"/>
+	<parameter name="introText" class="java.lang.String"/>
+	<parameter name="closingText" class="java.lang.String"/>
+	<parameter name="sqlQuery" class="java.lang.String"/>
+	<parameter name="showGraphicHeader" class="java.lang.String">
+		<defaultValueExpression><![CDATA["F"]]></defaultValueExpression>
+	</parameter>
+	<parameter name="supplierName" class="java.lang.String"/>
+	<parameter name="supplierAddress" class="java.lang.String"/>
+	<parameter name="supplierState" class="java.lang.String"/>
 	<queryString>
 		<![CDATA[]]>
 	</queryString>
-	<group name="ReportContents" isReprintHeaderOnEachPage="true">
-		<groupHeader>
-			<band height="310">
-				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="10" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315"/>
-					<textElement textAlignment="Center">
-						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
-					</textElement>
-					<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
-				</textField>
-				<subreport>
-					<reportElement positionType="Float" x="1" y="25" width="552" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<subreportParameter name="ncIdentificationDataSource">
-						<subreportParameterExpression><![CDATA[$P{ncIdentificationDataSource}]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["labelsAndValueSubreport2.jasper"]]></subreportExpression>
-				</subreport>
-				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="1" y="50" width="555" height="15" backcolor="#A1A1A1" uuid="13ddce11-4549-4654-90a7-2e11d451d8ad">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-						<printWhenExpression><![CDATA[new Boolean($P{ncCreatePredispDataSource} != null)]]></printWhenExpression>
-					</reportElement>
-					<textElement textAlignment="Center">
-						<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
-					</textElement>
-					<textFieldExpression><![CDATA["Create / Predisposition"]]></textFieldExpression>
-				</textField>
-				<subreport overflowType="Stretch">
-					<reportElement positionType="Float" x="1" y="65" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<subreportParameter name="descriptionLabel1">
-						<subreportParameterExpression><![CDATA["Nonconformance Description"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="descriptionLabel2">
-						<subreportParameterExpression><![CDATA["Investigation"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="attachmentLabel1">
-						<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="attachmentLabel2">
-						<subreportParameterExpression><![CDATA["Investigation Attachment"]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{ncCreatePredispDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
-				</subreport>
-				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="88" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-						<printWhenExpression><![CDATA[new Boolean($P{ncDispositionDataSource} != null)]]></printWhenExpression>
-					</reportElement>
-					<textElement textAlignment="Center">
-						<font isBold="true" pdfFontName="Helvetica-Bold"/>
-					</textElement>
-					<textFieldExpression><![CDATA["Disposition"]]></textFieldExpression>
-				</textField>
-				<subreport>
-					<reportElement positionType="Float" x="0" y="103" width="555" height="20" uuid="07b0e8d3-455a-4b3d-9c20-fc416c95f56f">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<subreportParameter name="descriptionLabel1">
-						<subreportParameterExpression><![CDATA["Disposition Instructions"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="descriptionLabel2">
-						<subreportParameterExpression><![CDATA["Investigation"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="attachmentLabel1">
-						<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="attachmentLabel2">
-						<subreportParameterExpression><![CDATA["Investigation Attachment"]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{ncDispositionDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
-				</subreport>
-				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="123" width="555" height="15" backcolor="#A1A1A1" uuid="0c4f12ee-a186-4548-8437-b833aa6eb79d">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Center">
-						<font isBold="true" pdfFontName="Helvetica-Bold"/>
-					</textElement>
-					<textFieldExpression><![CDATA["Approvals"]]></textFieldExpression>
-				</textField>
-				<subreport>
-					<reportElement positionType="Float" x="0" y="138" width="556" height="22" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4"/>
-					<subreportParameter name="ncApprovalComments">
-						<subreportParameterExpression><![CDATA[$P{ncApprovalComments}]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="ncApprovalAttachments">
-						<subreportParameterExpression><![CDATA[$P{ncApprovalAttachments}]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{ncApprovalsDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["ncApprovalsSubreport.jasper"]]></subreportExpression>
-				</subreport>
-				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="160" width="555" height="15" backcolor="#A1A1A1" uuid="b3555626-a97d-4f3e-b5b7-04f6b292fbd0">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Center">
-						<font isBold="true" pdfFontName="Helvetica-Bold"/>
-					</textElement>
-					<textFieldExpression><![CDATA["Cause / Corrective Action"]]></textFieldExpression>
-				</textField>
-				<subreport>
-					<reportElement positionType="Float" x="0" y="175" width="555" height="20" uuid="e6d67448-e412-4f4e-8b36-ebfd6c24eb4e">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<subreportParameter name="descriptionLabel1">
-						<subreportParameterExpression><![CDATA["Cause Comments"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="descriptionLabel2">
-						<subreportParameterExpression><![CDATA["Corrective Action Comments"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="attachmentLabel1">
-						<subreportParameterExpression><![CDATA["Cause Attachments"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="attachmentLabel2">
-						<subreportParameterExpression><![CDATA["Corrective Action Attachments"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="hideTraceableItems">
-						<subreportParameterExpression><![CDATA[new Boolean(true)]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{ncCauseCaDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
-				</subreport>
-				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="195" width="555" height="15" backcolor="#A1A1A1" uuid="7e09c448-81d3-40d9-9b6d-51033cc6e59a">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Center">
-						<font isBold="true" pdfFontName="Helvetica-Bold"/>
-					</textElement>
-					<textFieldExpression><![CDATA["Closure"]]></textFieldExpression>
-				</textField>
-				<subreport>
-					<reportElement positionType="Float" x="0" y="210" width="555" height="20" uuid="c80d5c3a-08c9-4e84-abb1-46fd44c6be4e">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<subreportParameter name="descriptionLabel1">
-						<subreportParameterExpression><![CDATA["Closure Comments"]]></subreportParameterExpression>
-					</subreportParameter>
-					<subreportParameter name="attachmentLabel1">
-						<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{ncClosureDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["ncTabsSubreport.jasper"]]></subreportExpression>
-				</subreport>
-				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="230" width="555" height="15" backcolor="#A1A1A1" uuid="200a48d1-4405-42fd-a0d4-339aa7dfe924">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Center">
-						<font isBold="true" pdfFontName="Helvetica-Bold"/>
-					</textElement>
-					<textFieldExpression><![CDATA["Action History"]]></textFieldExpression>
-				</textField>
-				<subreport>
-					<reportElement positionType="Float" x="0" y="245" width="555" height="20" uuid="235a6e84-254a-4fe0-b794-b4af259b021a">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<dataSourceExpression><![CDATA[$P{ncActionHistoryDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["actionHistorySubreport.jasper"]]></subreportExpression>
-				</subreport>
-				<textField>
-					<reportElement positionType="Float" mode="Opaque" x="0" y="270" width="555" height="15" backcolor="#A1A1A1" uuid="6a721669-6d7c-47e9-8b44-dd6740417230">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<textElement textAlignment="Center">
-						<font isBold="true" pdfFontName="Helvetica-Bold"/>
-					</textElement>
-					<textFieldExpression><![CDATA["Task Plan Details"]]></textFieldExpression>
-				</textField>
-				<subreport>
-					<reportElement positionType="Float" x="0" y="285" width="555" height="20" uuid="63983dfb-a32e-4fee-898b-1fd2ef72f061">
-						<property name="com.jaspersoft.studio.unit.height" value="px"/>
-					</reportElement>
-					<dataSourceExpression><![CDATA[$P{ncTaskPlanDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["ncTaskPlanDetails.jasper"]]></subreportExpression>
-				</subreport>
-			</band>
-		</groupHeader>
-	</group>
-	<title>
-		<band height="30" splitType="Stretch">
+	<field name="showCreatePre" class="java.lang.String"/>
+	<field name="showCauseCa" class="java.lang.String"/>
+	<field name="showDisposition" class="java.lang.String"/>
+	<field name="showApprovals" class="java.lang.String"/>
+	<field name="showClosure" class="java.lang.String"/>
+	<field name="showActionHist" class="java.lang.String"/>
+	<field name="showPartCost" class="java.lang.String"/>
+	<field name="addPageHeader" class="java.lang.String"/>
+	<field name="addPageFooter" class="java.lang.String"/>
+	<field name="reportTitle" class="java.lang.String"/>
+	<field name="showReportTitle" class="java.lang.String"/>
+	<field name="showIntroMtsn" class="java.lang.String"/>
+	<field name="showCloseMtsn" class="java.lang.String"/>
+	<field name="showAuthor" class="java.lang.String"/>
+	<field name="author" class="java.lang.String"/>
+	<field name="authTitle" class="java.lang.String"/>
+	<field name="showAuthTile" class="java.lang.String"/>
+	<field name="showIdentification" class="java.lang.String"/>
+	<field name="excludeProcessingDates" class="java.lang.String"/>
+	<field name="printTaskPlanEnd" class="java.lang.String"/>
+	<field name="reportIdType" class="java.lang.String"/>
+	<columnHeader>
+		<band height="130" splitType="Stretch">
 			<image>
-				<reportElement x="0" y="0" width="180" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
+				<reportElement positionType="Float" x="0" y="20" width="130" height="30" uuid="09bb24c7-f437-4b2f-90e1-e2792374d726">
 					<property name="com.jaspersoft.studio.unit.width" value="px"/>
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($P{showGraphicHeader}))]]></printWhenExpression>
 				</reportElement>
 				<imageExpression><![CDATA[$P{companyLogo}]]></imageExpression>
 			</image>
+			<subreport>
+				<reportElement positionType="Float" mode="Transparent" x="1" y="107" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				</reportElement>
+				<subreportParameter name="headerDataSource">
+					<subreportParameterExpression><![CDATA[$P{headerDataSource}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{headerDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncProcessReportHeaderSubreport1.jasper"]]></subreportExpression>
+			</subreport>
 			<textField>
-				<reportElement positionType="Float" mode="Transparent" x="180" y="0" width="327" height="20" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
-				<textElement>
-					<font size="12" isBold="true"/>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="90" width="555" height="17" backcolor="#A1A1A1" uuid="407cfbe5-6bb6-4f7f-9abc-9bdc7fb2256a">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showReportTitle}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{reportTitle}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="0" y="70" width="554" height="20" uuid="1e24b48b-84c1-49e1-ad95-7fdf0d14e7bb">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageHeader}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center" markup="html"/>
+				<textFieldExpression><![CDATA[$P{headerText}]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" mode="Transparent" x="0" y="50" width="555" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="f2ecfacd-4151-4235-b86c-2261b597c2ee">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($P{supplierAddressDataSource} != null)]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="headerDataSource">
+					<subreportParameterExpression><![CDATA[$P{headerDataSource}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{supplierAddressDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncSupplierAddress.jasper"]]></subreportExpression>
+			</subreport>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="4" width="374" height="2" isRemoveLineWhenBlank="true" uuid="293124b8-d5ba-42f4-9c0a-c34e64dd8d5b">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{supplierName}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="8" width="374" height="2" isRemoveLineWhenBlank="true" uuid="25847403-3189-47fe-9d6f-ddfe5f7e5e7f">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{supplierAddress}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement positionType="Float" mode="Transparent" x="1" y="12" width="374" height="2" isRemoveLineWhenBlank="true" uuid="db473952-77dd-45a4-9e29-244b0424e29a">
+					<printWhenExpression><![CDATA[new Boolean($V{PAGE_NUMBER} == 1L)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html">
+					<font size="10" isBold="false"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{supplierState}]]></textFieldExpression>
 			</textField>
 		</band>
-	</title>
-	<pageHeader>
-		<band height="23" splitType="Immediate">
-			<frame>
-				<reportElement positionType="Float" mode="Transparent" x="0" y="0" width="555" height="21" isPrintWhenDetailOverflows="true" uuid="aa9b7b94-ae73-425c-8ea3-036c522f2f4e"/>
-				<subreport>
-					<reportElement positionType="Float" mode="Transparent" x="1" y="1" width="554" height="20" isPrintInFirstWholeBand="true" backcolor="#FFFFFF" uuid="5fc2885f-760b-448b-967d-91ddc2853d56">
-						<property name="com.jaspersoft.studio.unit.width" value="px"/>
-					</reportElement>
-					<subreportParameter name="headerDataSource">
-						<subreportParameterExpression><![CDATA[$P{headerDataSource}]]></subreportParameterExpression>
-					</subreportParameter>
-					<dataSourceExpression><![CDATA[$P{headerDataSource}]]></dataSourceExpression>
-					<subreportExpression><![CDATA["ncProcessReportHeaderSubreport1.jasper"]]></subreportExpression>
-				</subreport>
-			</frame>
+	</columnHeader>
+	<detail>
+		<band height="346" splitType="Stretch">
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="24" width="556" height="15" backcolor="#A1A1A1" uuid="976b4df6-cb55-4713-af68-69f112596315">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Identification"]]></textFieldExpression>
+			</textField>
+			<subreport isUsingCache="true">
+				<reportElement positionType="Float" x="0" y="39" width="555" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}) && "A".equals($F{reportIdType}))]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncIdentificationAbbrev1Subreport.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport isUsingCache="true">
+				<reportElement positionType="Float" x="0" y="39" width="555" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}) && "B".equals($F{reportIdType}))]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncIdentificationAbbrev2Subreport.jasper"]]></subreportExpression>
+			</subreport>
+			<subreport isUsingCache="true">
+				<reportElement positionType="Float" x="0" y="39" width="555" height="19" uuid="24e94e24-5676-4aac-93a0-ef7bb12dc18e">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showIdentification}) && "F".equals($F{reportIdType}))]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$P{ncIdentificationDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncIdentificationFullSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="95" width="556" height="15" backcolor="#A1A1A1" uuid="13ddce11-4549-4654-90a7-2e11d451d8ad">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCreatePre}) && $P{ncCreatePredispDataSource} != null)]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Create / Predisposition"]]></textFieldExpression>
+			</textField>
+			<subreport overflowType="Stretch">
+				<reportElement positionType="Float" x="1" y="110" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCreatePre}))]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="descriptionLabel1">
+					<subreportParameterExpression><![CDATA["Nonconformance Description"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel2">
+					<subreportParameterExpression><![CDATA["Investigation"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel1">
+					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel2">
+					<subreportParameterExpression><![CDATA["Investigation Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{ncCreatePredispDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncCreatePredispSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="130" width="555" height="15" backcolor="#A1A1A1" uuid="b5d9c911-edb5-4e8c-8a97-a8caa13877ef">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Disposition"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="145" width="555" height="20" uuid="07b0e8d3-455a-4b3d-9c20-fc416c95f56f">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showDisposition}) && $P{ncDispositionDataSource} != null)]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="descriptionLabel1">
+					<subreportParameterExpression><![CDATA["Disposition Instructions"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="descriptionLabel2">
+					<subreportParameterExpression><![CDATA["Investigation"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel1">
+					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel2">
+					<subreportParameterExpression><![CDATA["Investigation Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{ncDispositionDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncDispositionSubReport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="165" width="555" height="15" backcolor="#A1A1A1" uuid="0c4f12ee-a186-4548-8437-b833aa6eb79d">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Approvals"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="180" width="556" height="22" uuid="9c6975a4-b216-47aa-99a2-30034a4c25a4">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showApprovals}))]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="ncApprovalComments">
+					<subreportParameterExpression><![CDATA[$P{ncApprovalComments}]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="ncApprovalAttachments">
+					<subreportParameterExpression><![CDATA[$P{ncApprovalAttachments}]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{ncApprovalsDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncApprovalsSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="202" width="555" height="15" backcolor="#A1A1A1" uuid="b3555626-a97d-4f3e-b5b7-04f6b292fbd0">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCauseCa}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Cause / Corrective Action"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="217" width="555" height="20" uuid="e6d67448-e412-4f4e-8b36-ebfd6c24eb4e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCauseCa}))]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$P{ncCauseCaDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncCauseAndCaSubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="237" width="555" height="15" backcolor="#A1A1A1" uuid="7e09c448-81d3-40d9-9b6d-51033cc6e59a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Closure"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="252" width="555" height="20" uuid="c80d5c3a-08c9-4e84-abb1-46fd44c6be4e">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showClosure}))]]></printWhenExpression>
+				</reportElement>
+				<subreportParameter name="descriptionLabel1">
+					<subreportParameterExpression><![CDATA["Closure Comments"]]></subreportParameterExpression>
+				</subreportParameter>
+				<subreportParameter name="attachmentLabel1">
+					<subreportParameterExpression><![CDATA["Attachment"]]></subreportParameterExpression>
+				</subreportParameter>
+				<dataSourceExpression><![CDATA[$P{ncClosureDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncClosureSubReport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="272" width="555" height="15" backcolor="#A1A1A1" uuid="200a48d1-4405-42fd-a0d4-339aa7dfe924">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showActionHist}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Action History"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="287" width="555" height="20" uuid="235a6e84-254a-4fe0-b794-b4af259b021a">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showActionHist}))]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$P{ncActionHistoryDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["actionHistorySubreport.jasper"]]></subreportExpression>
+			</subreport>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="0" y="307" width="555" height="15" backcolor="#A1A1A1" uuid="6a721669-6d7c-47e9-8b44-dd6740417230">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{printTaskPlanEnd}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Task Plan Details"]]></textFieldExpression>
+			</textField>
+			<subreport>
+				<reportElement positionType="Float" x="0" y="322" width="555" height="20" uuid="63983dfb-a32e-4fee-898b-1fd2ef72f061">
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{printTaskPlanEnd}))]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$P{ncTaskPlanDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncTaskPlanDetails.jasper"]]></subreportExpression>
+			</subreport>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="4" y="4" width="296" height="20" uuid="c1b96400-ec83-444d-944c-bf2cb5ffb4ea">
+					<printWhenExpression><![CDATA[new Boolean($F{showIntroMtsn} == "T")]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA[$P{introText}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="187" y="58" width="175" height="15" backcolor="#A1A1A1" uuid="65d5a575-899c-4d10-803b-97e031cc676c">
+					<printWhenExpression><![CDATA[new Boolean("F".equals($F{excludeProcessingDates}))]]></printWhenExpression>
+				</reportElement>
+				<textElement textAlignment="Center">
+					<font size="10" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA["Processing Dates"]]></textFieldExpression>
+			</textField>
+			<subreport isUsingCache="true">
+				<reportElement positionType="Float" x="0" y="73" width="555" height="19" uuid="b52fc52c-6f3e-4aac-bca9-00d6a07d0e02">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean("F".equals($F{excludeProcessingDates}))]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[$P{ncProcessingDatesDataSource}]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncProcessingDates.jasper"]]></subreportExpression>
+			</subreport>
 		</band>
-	</pageHeader>
+		<band height="45" splitType="Stretch">
+			<printWhenExpression><![CDATA[new Boolean($P{sqlQuery} != null)]]></printWhenExpression>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="1" y="0" width="553" height="38" uuid="b6d783f4-85e9-44f3-8a76-1c17b0eb2eb4"/>
+				<box>
+					<pen lineWidth="1.0"/>
+					<topPen lineWidth="1.0"/>
+					<leftPen lineWidth="1.0"/>
+					<bottomPen lineWidth="1.0"/>
+					<rightPen lineWidth="1.0"/>
+				</box>
+				<textFieldExpression><![CDATA[$P{sqlQuery}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="78">
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="4" y="7" width="296" height="17" uuid="e1f5a12e-f41b-4f1b-abf6-58f07dad3f28">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showCloseMtsn}))]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA[$P{closingText}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="4" y="33" width="296" height="17" uuid="4bde9d72-d90a-4ea6-b41a-0af3462f8f51">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthor}))]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{author}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="4" y="50" width="296" height="17" uuid="35639135-effe-44b5-8db0-8b9000cec95d">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{showAuthTile}))]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="none"/>
+				<textFieldExpression><![CDATA[$F{authTitle}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
 	<pageFooter>
-		<band height="32">
+		<band height="45" splitType="Stretch">
 			<textField>
 				<reportElement x="450" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
 				<textElement textAlignment="Right"/>
@@ -268,8 +417,15 @@
 				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
 			</textField>
 			<textField pattern="MMMMM dd, yyyy HH:mm">
-				<reportElement x="0" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<reportElement x="0" y="9" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
+				<reportElement x="2" y="27" width="296" height="15" uuid="76659cad-67e5-4356-b823-9a44fe2a8e4d">
+					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageFooter}))]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA[$P{footerText}]]></textFieldExpression>
 			</textField>
 		</band>
 	</pageFooter>

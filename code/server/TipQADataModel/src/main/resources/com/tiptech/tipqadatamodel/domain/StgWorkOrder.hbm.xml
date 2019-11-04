@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgWorkOrder" optimistic-lock="version" table="STG_WORK_ORDER">
         <comment></comment>
         <id name="workOrderId" type="long">
-            <column name="WORK_ORDER_ID" precision="10" scale="0"/>
+            <column name="WORK_ORDER_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_WORK_ORDER_SEQ</param>
             </generator>
@@ -19,7 +19,7 @@
         <property name="partNumber" type="string">
             <column name="PART_NUMBER" length="50"/>
         </property>
-        <property name="orderQty" type="java.lang.Long">
+        <property name="orderQty" type="big_decimal">
             <column name="ORDER_QTY" precision="14" scale="4"/>
         </property>
         <property name="project" type="string">
@@ -96,13 +96,13 @@
             <column name="ERROR_MSG"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
         </property>
         <property name="hostLastModifiedDate" type="timestamp">
             <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column name="HOST_MRP_TYPE" length="20"/>
+            <column name="HOST_MRP_TYPE" length="20" not-null="true"/>
         </property>
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>

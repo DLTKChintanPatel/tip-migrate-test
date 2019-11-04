@@ -1,5 +1,7 @@
-// LINT_TAG DD79A013BECB8EEB5F1F15F88473E73A090D3D5B58EFB9CD2CB0CEBDCBFD84F6
+// LINT_TAG 17ECB05B679F9B0D5350EA29F6031A5D93C36343FF153F8525BB94DB15C36E4B
 package com.tiptech.tipqadatamodel.domain;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import java.util.Date;
 
@@ -11,6 +13,7 @@ public class SnLowerLevelExt extends DomainBase {
     private String traceByInventoryItemNumber;
     private Date shelfLifeExpiration;
     private Date shelfLifeWipExpiration;
+    @JsonIgnore
     private SnLowerLevel snLowerLevel;
 
     public void setSnLowerLevelPk(long snLowerLevelPk) {

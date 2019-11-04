@@ -245,7 +245,9 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GGrpToAttach.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostInfo.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostPurchaseUpdates.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostReceiverStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTrans.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTransactStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTransDisp.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorCommodityStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorPartStatus.hbm.xml"/>
@@ -344,8 +346,10 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkCenter.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkDays.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderOperationSteps.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderPriority.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrderType.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrders.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrdersAudit.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GWorkOrdersPickList.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalCriteria.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalCriteriahst.hbm.xml"/>
@@ -477,7 +481,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/Nonconform.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/NonconformHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/PoDelivery.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/PsPwadmin.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/QChoice.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/QField.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/QJoin.hbm.xml"/>
@@ -648,7 +651,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDllForms.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcDisPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/PopupMigrationStatus.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/RiRecordExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiTransactExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalResult.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalStdUsed.hbm.xml"/>
@@ -745,6 +747,9 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GSnTransactions.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GLotTransactions.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GEmailMsgWeb.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/IpSampLevelHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderPriority.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeRptTypeRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmTypeExt.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>

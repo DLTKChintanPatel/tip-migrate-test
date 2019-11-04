@@ -1,4 +1,4 @@
-// LINT_TAG 74A0CAF3E9704EBB1980AB939C9E6E9F22DFE3A0EF290716DE4992BBF0221D0A
+// LINT_TAG DA7326B78A07F5AB415E2CBE488A994D5917C96AD84FE27D429567CAF38185E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,7 +8,6 @@ package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
 import com.tiptech.tipqadatamodel.dao.CountryCodeDAO;
-import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
 import com.tiptech.tipqadatamodel.dao.ExportLicenseDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
@@ -16,10 +15,12 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcExportClassification;
 import com.tiptech.tipqadatamodel.domain.AcExportLicense;
 import com.tiptech.tipqadatamodel.domain.AcExportLicenseAudit;
+import com.tiptech.tipqadatamodel.domain.AcExportLicenseDetail;
+import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.GCountryCode;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
-import com.tiptech.tipqadatamodel.dto.AcExportLicenseDetailDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.ExportLicenseAuditTrailListResponseDTO;
@@ -39,7 +40,7 @@ import static java.util.Objects.isNull;
 import java.util.WeakHashMap;
 import java.util.function.Function;
 import java.util.stream.Collectors;
-import org.apache.commons.lang.StringUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
@@ -104,6 +105,9 @@ public class ExportLicenseService {
     public boolean exportRestricted(String partNumber, String countryCode, Boolean checkRestriction) {
         String loginId = userInfo.getLoginId();
         String businessUnit = userInfo.getBusinessUnit();
+        
+        if(!isNull(countryCode)) {}
+        if(!isNull(checkRestriction)) {}
         
         boolean result = false;
         
@@ -192,6 +196,114 @@ public class ExportLicenseService {
             result = (Boolean) hm.get(partNumber);
         }
         return result;
+    }
+    
+    public <T> List<T> filterExportUnrestricted(List<ExportItemDTO<T>> exportItems) {
+        String loginId = userInfo.getLoginId();
+        String businessUnit = userInfo.getBusinessUnit();
+        List<String> countryCodesAssociatedWithLoginID = exportLicenseDAO.getLoginCountryCodes(loginId);
+        boolean securityGroupProprietary = securityDAO.checkSecurityGroupProprietary(userInfo.getSecurityGroups(), "T", businessUnit);
+        List<String> businessUnits = businessUnitMap.get(businessUnit);
+        if (businessUnits == null) {
+            businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            businessUnitMap.put(businessUnit, businessUnits);
+        }
+
+        List<String> exportLicenseNameList = exportLicenseDAO.doesExportLicenseRelationExist(loginId, businessUnits);
+        List<AcExportLicenseDetail> exportLicenseList = exportLicenseDAO.getExportLicenses(exportLicenseNameList, businessUnits);
+
+        Map hm = exportLicense.getPartNumberMap();
+
+        List<T> data = new ArrayList<>();
+
+        for (ExportItemDTO<T> exportItem : exportItems) {
+            String partNumber = exportItem.getPartNumber();
+            if ((partNumber == null) || (partNumber.isEmpty())) {
+                data.add(exportItem.getData());
+                continue;
+            }
+            if (hm != null && hm.containsKey(partNumber)) {
+                Object valueInMap = hm.get(partNumber);
+                if (valueInMap != null) {
+                    if (!((Boolean) valueInMap)) {
+                        data.add(exportItem.getData());
+                    }
+                    continue;
+                }
+            }
+            boolean isItemMasterProprietaryOrRestricted = "T".equals(exportItem.getProprietary());
+
+            // Activate AC > Global > Export Control 
+            if (exportLicense.getActivateExportControl()) {
+                boolean isExportLicenseRelationValidAndExists = false;
+                if (exportLicenseList != null && exportLicenseList.size() > 0) {
+                    isExportLicenseRelationValidAndExists = checkForExportLicense(exportLicenseList, exportItem);
+                }
+
+                //Item Master Has Country Code
+                if (isNullorEmpty(exportItem.getCountryCode())) {
+                    //Item Master Proprietary / Restricted
+                    if (!isItemMasterProprietaryOrRestricted) {
+                        hm.put(partNumber, Boolean.FALSE);
+                    } else {
+                        //Export License Relation
+                        if (isExportLicenseRelationValidAndExists) {
+                            hm.put(partNumber, Boolean.FALSE);
+                        } else {
+                            hm.put(partNumber, Boolean.TRUE);
+                        }
+                    }
+                } else {
+                    //Login ID / Country Relation 
+                    if (countryCodesAssociatedWithLoginID != null && countryCodesAssociatedWithLoginID.contains(exportItem.getCountryCode())) {
+                        //Item Master Proprietary / Restricted
+                        if (isItemMasterProprietaryOrRestricted) {
+                            //Export License Relation Relation
+                            if (isExportLicenseRelationValidAndExists) {
+                                hm.put(partNumber, Boolean.FALSE);
+                            } else {
+                                hm.put(partNumber, Boolean.TRUE);
+                            }
+                        } else {
+                            hm.put(partNumber, Boolean.FALSE);
+                        }
+                    } else {
+                        //Export License Relation Relation
+                        if (isExportLicenseRelationValidAndExists) {
+                            hm.put(partNumber, Boolean.FALSE);
+                        } else {
+                            hm.put(partNumber, Boolean.TRUE);
+                        }
+                    }
+                }
+            } else { // No Export License
+                //Item Master Proprietary / Restricted
+                if (isItemMasterProprietaryOrRestricted) {
+                    // Security Group - Proprietary On
+                    if (securityGroupProprietary) {
+                        hm.put(partNumber, Boolean.FALSE);
+                    } else {
+                        hm.put(partNumber, Boolean.TRUE);
+                    }
+                } else {
+                    hm.put(partNumber, Boolean.FALSE);
+                }
+            }
+            if (!((Boolean) hm.get(exportItem.getPartNumber()))) {
+                data.add(exportItem.getData());
+            }
+        }
+        return data;
+    }
+    
+    public <T> boolean checkForExportLicense(List<AcExportLicenseDetail> exportLicenseList, ExportItemDTO<T> item) {
+        for(AcExportLicenseDetail exportLicense : exportLicenseList) {
+            if(("C".equals(exportLicense.getRecordType()) && item.getCountryCode().equals(exportLicense.getCountryCode()) ||
+                    (!"C".equals(exportLicense.getRecordType()) && !"L".equals(exportLicense.getRecordType()) && item.getPartNumber().equals(exportLicense.getPartNumber())))) {
+                return true;
+            }
+        }
+        return false;
     }
     
 //    public Boolean exportRestricted(String partNumber, String countryCode, Boolean checkRestriction) {

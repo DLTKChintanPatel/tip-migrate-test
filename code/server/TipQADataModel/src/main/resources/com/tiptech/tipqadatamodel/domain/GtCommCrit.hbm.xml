@@ -216,5 +216,10 @@
     <property name="appliesToPmIntervals" type="string">
       <column length="1" name="APPLIES_TO_PM_INTERVALS" not-null="true"/>
     </property>
+    <property name="minimumDecimalPrecision" type="java.lang.Long">
+      <column name="MIN_DECIMAL_PRECISION" precision="1" scale="0">
+        <comment>Minimum Decimal Precision to Follow</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

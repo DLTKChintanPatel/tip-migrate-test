@@ -1,4 +1,4 @@
-// LINT_TAG F389915D02C131300EF23676AECF350E80BFCAB74E533EB57D40F045445453AE
+// LINT_TAG 3EEEFEC43F0832D171CD6127163E57D161ECA4D8A7FAF2BBE7771831BCFFFCE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,7 +10,12 @@ import com.tiptech.tipqadatamodel.domain.StgWorkOrderRouteHeader;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
+import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+
+import java.io.IOException;
+import java.sql.SQLException;
+import java.util.Date;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -34,6 +39,9 @@ public class StgWorkOrderRouteHeaderDAO {
     
     @Autowired
     private AgentLog agentLog;
+
+    @Autowired
+    private DateUtils dateUtils;
     
     public List<StgWorkOrderRouteHeader> getWorkOrderRouteHeader(String businessUnit){
         Session session = sessionFactory.getCurrentSession();
@@ -52,7 +60,7 @@ public class StgWorkOrderRouteHeaderDAO {
         
         Session session = sessionFactory.openSession();
         try {
-            //validateWoPickList(stgWorkOrderRouteHeader, logId, agentInfo);
+            validateWoRouteHeader(stgWorkOrderRouteHeader, logId, agentInfo, logs);
             if (stgWorkOrderRouteHeader.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
                 tx.setTimeout(1000);
@@ -66,7 +74,7 @@ public class StgWorkOrderRouteHeaderDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved work order: " + stgWorkOrderRouteHeader.getWorkOrder(), logs);
+                        "Saved work order Route Header: " + stgWorkOrderRouteHeader.getWorkOrder(), logs);
             }
             response = true;
         } 
@@ -77,7 +85,6 @@ public class StgWorkOrderRouteHeaderDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         } finally {
             session.close();
@@ -99,4 +106,19 @@ public class StgWorkOrderRouteHeaderDAO {
         StgWorkOrderRouteHeader response = (StgWorkOrderRouteHeader) cr.uniqueResult();
         return response;
     }
+
+    private void validateWoRouteHeader(StgWorkOrderRouteHeader stgWorkOrderRouteHeader, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs)
+            throws SQLException, IOException {
+        Date currentTime = dateUtils.getCurrentDBDate();
+        stgWorkOrderRouteHeader.setWorkOrder(stgWorkOrderRouteHeader.validate("WORK_ORDER", stgWorkOrderRouteHeader.getWorkOrder(), 50, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setBusinessUnit(stgWorkOrderRouteHeader.validate("BUSINESS_UNIT", stgWorkOrderRouteHeader.getBusinessUnit(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setrStatus(stgWorkOrderRouteHeader.validate("R_STATUS", stgWorkOrderRouteHeader.getrStatus(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setTransType(stgWorkOrderRouteHeader.validate("TRANS_TYPE", stgWorkOrderRouteHeader.getTransType(), 1, true, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setMrpRouteRev(stgWorkOrderRouteHeader.validate("MRP_ROUTE_REV", stgWorkOrderRouteHeader.getMrpRouteRev(), 6, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setHostMrpType(stgWorkOrderRouteHeader.validate("HOST_MRP_TYPE", stgWorkOrderRouteHeader.getHostMrpType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setHostOrganization(stgWorkOrderRouteHeader.validate("HOST_ORGANIZATION", stgWorkOrderRouteHeader.getHostOrganization(), 12, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.validate("TEMPLATE_ROUTE_CODE_USED", stgWorkOrderRouteHeader.getTemplateRouteCodeUsed(), 3, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWorkOrderRouteHeader.setWorkOrderStatus(stgWorkOrderRouteHeader.validate("WORK_ORDER_STATUS", stgWorkOrderRouteHeader.getWorkOrderStatus(), 3, true, logId, agentInfo, agentLog, currentTime, logs));
+    }
+
 }

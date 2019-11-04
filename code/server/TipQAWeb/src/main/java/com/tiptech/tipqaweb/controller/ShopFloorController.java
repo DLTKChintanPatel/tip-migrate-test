@@ -1,4 +1,4 @@
-// LINT_TAG 5971038E5C160F3E3AEB881965E93D0D453101B610D1C45B1001F6D5C1724E9F
+// LINT_TAG BFB75ADB549A8B085B82109DBA4D9A91EB3BBFAC7456CB5CC99F3D60F9F8B51
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaweb.controller;
 
+import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -79,6 +80,7 @@ import com.tiptech.tipqaservices.dto.MassUpdateRoutingWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionRouteCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.MassUpdateWorkInstructionWorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
+import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationRequestDTO;
 import com.tiptech.tipqaservices.dto.SFETraceabilityValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.TimeLapseOperationDataRequestDTO;
@@ -100,6 +102,7 @@ import com.tiptech.tipqaweb.service.PushNotificationService;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.stream.Collectors;
+import javax.servlet.http.HttpServletRequest;
 
 /**
  *
@@ -152,6 +155,20 @@ public class ShopFloorController {
         SupervisorAuthenticateResponseDTO response = null;
         try {
             response = shopFloorService.validateSupervisor(req);
+        } catch (Exception e) {
+            System.out.println(req.toString());
+            logger.error(e.getMessage(), e);
+            response = new SupervisorAuthenticateResponseDTO();
+            response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sfe/loginValidate", method = RequestMethod.PUT)
+    public SupervisorAuthenticateResponseDTO loginValidation(@RequestBody SupervisorAuthenticateRequestDTO req) {
+        SupervisorAuthenticateResponseDTO response = null;
+        try {
+            response = shopFloorService.loginValidate(req);
         } catch (Exception e) {
             System.out.println(req.toString());
             logger.error(e.getMessage(), e);
@@ -315,10 +332,12 @@ public class ShopFloorController {
 
     @RequestMapping(value = "sf/saveClockOnClockOffRecord", method = RequestMethod.PUT)
     public @ResponseBody
-    SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req) {
+    SfeClockOnOffResponseDTO saveClockOnClockOffRecord(@RequestBody SaveDataClockOnClockOffRequestDTO req, HttpServletRequest request) {
         SfeClockOnOffResponseDTO response = null;
+        String machineName = request.getRemoteHost();
         try {
             if (req.validate()) {
+                req.getSfeClock().setClockFromMachine(machineName);
                 response = shopFloorService.saveDataWhenClockOnClockOffRecord(req);
             }
         } catch (Exception e) {
@@ -432,6 +451,20 @@ public class ShopFloorController {
             logger.error(e.getMessage(), e);
             response = new MinStepSnResponseDTO();
             response.setMessage("Service failed due to unexpected exception." + e.getMessage());
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sf/getWorkOrderOperationStep", method = RequestMethod.PUT)
+    public GWorkOrderOperationSteps getWorkOrderOperationStep(@RequestBody MinStepSnRequestDTO req) {
+        GWorkOrderOperationSteps response = new GWorkOrderOperationSteps();
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getWorkOrderOperationStep(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new GWorkOrderOperationSteps();
         }
         return response;
     }
@@ -1037,6 +1070,28 @@ public class ShopFloorController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new WorkInstructionListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "sfe/getClockedInForWOStep", method = RequestMethod.PUT)
+    public SFEClockResponseDTO getClockedInForWOStep(@RequestBody SFEClockedInForWOStepRequestDTO req, HttpServletRequest request) {
+        SFEClockResponseDTO response = null;
+        String machineName = request.getRemoteHost();
+        try {
+            if (req != null && req.validate()) {
+                response = shopFloorService.getClockedInForWOStep(machineName, req);
+            }
+        } catch(NullPointerException f) {
+            logger.error(f.getMessage(), f);
+            response = new SFEClockResponseDTO();
+            response.setMessage("NULL_POINTER_EXCEPTION");
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SFEClockResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 845F78E9164C7543E1AFE5AD024396C97278AC1CBF63B0C59697C112BCA009A
+// LINT_TAG 5530562F799B219FEE12C505E8A163E0AF5E789BA54EA6AA6931181BBDF5CCAA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -713,7 +713,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         stgWorkOrder.setWorkOrder((String) queryResult[0]);
                         stgWorkOrder.setPartNumber((String) queryResult[1]);
-                        stgWorkOrder.setOrderQty((queryResult[2] != null)? ((BigDecimal) queryResult[2]).longValue(): null);
+                        stgWorkOrder.setOrderQty((BigDecimal) queryResult[2]);
                         stgWorkOrder.setJobDate((Date) queryResult[4]);
                         stgWorkOrder.setSchCompleteDate((Date) queryResult[5]);
                         stgWorkOrder.setPlanner((String) queryResult[6]);
@@ -742,6 +742,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                     }
                 } catch (Exception ex) {
+                    ex.printStackTrace();
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceOracleToTipQaDAO.processAgentWorkOrder Exception: " + ex.getMessage(), logs);
                 }  finally {
@@ -1106,7 +1107,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
             if ("T".equals(buObject.getAutoCreateConfiguration())
                     && "T".equals(itemMaster.getConfigurationRequired())
                     && workOrder.getOrderQty() != null
-                    && workOrder.getOrderQty() > 0
+                    && workOrder.getOrderQty().compareTo(BigDecimal.ZERO) > 0
                     && workOrderType != null
                     && "F".equals(workOrderType.getSuppressAutoCreateTc())) {
                 autoCreateConfig = "T";
@@ -1380,8 +1381,8 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgWoPickList.setOperation(StringHelper.getStringValueFromQueryResult(queryResult[6]));
                         stgWoPickList.setFloorStockCode((queryResult[7] != null) ? queryResult[7].toString() : null);
                         stgWoPickList.setStockLocation(StringHelper.getStringValueFromQueryResult(queryResult[8]));
-                        stgWoPickList.setQtyRequired((queryResult[9] != null) ? ((BigDecimal) queryResult[9]).longValue() : 0L);
-                        stgWoPickList.setQtyIssued((queryResult[10] != null) ? ((BigDecimal) queryResult[10]).longValue() : 0L);
+                        stgWoPickList.setQtyRequired((BigDecimal) queryResult[9]);
+                        stgWoPickList.setQtyIssued((BigDecimal) queryResult[10]);
                         stgWoPickList.setBatchLotCode(StringHelper.getStringValueFromQueryResult(queryResult[11]));
                         stgWoPickList.setDateCode((queryResult[12] != null) ? queryResult[12].toString() : null);
                         stgWoPickList.setReceiverNumber(StringHelper.getStringValueFromQueryResult(queryResult[13]));
@@ -1685,6 +1686,10 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         // set the header id
                         stgWorkOrderOperationSteps.setWorkOrderRouteHeaderId(routeHeaderId);
+
+                        if (null != stgWorkOrderOperationSteps.getAltOperation()) {
+                            stgWorkOrderOperationSteps.setOperationStatus(("Y".equals(stgWorkOrderOperationSteps.getAltOperation())) ? "A" : "W");
+                        }
 
                         response = stgWorkOrderOperationStepsDAO.saveWorkOrderOperationSteps(stgWorkOrderOperationSteps, true, logId, agentInfo, logs);
 

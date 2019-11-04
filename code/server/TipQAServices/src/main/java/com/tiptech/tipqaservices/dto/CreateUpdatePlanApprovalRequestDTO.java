@@ -1,4 +1,4 @@
-// LINT_TAG F4058ED630EEC17BC562346D4E284F81A509C3E62560722C7032EAA1836F4A10
+// LINT_TAG 6F4671D5235013638A182BE86D3D24FDFFF84624A68AC92FD4B6F3F8A228D3AF
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
@@ -11,6 +11,7 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
     private Long planNumber;
     private Long planRevision;
     private String planApprovalStatus;
+    private String workOrder;
     
     public List<GPlanAppr> getApprovalList() {
         return approvalList;
@@ -21,19 +22,19 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
     public Long getPlanRevision() {
-        return planRevision;
+        return (planRevision != null ? planRevision : 0L);
     }
 
     public void setPlanRevision(Long planRevision) {
-        this.planRevision = planRevision;
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
     public String getPlanApprovalStatus() {
@@ -50,6 +51,14 @@ public class CreateUpdatePlanApprovalRequestDTO extends BaseRequestDTO {
 
     public void setWorkOrderList(List<String> workOrderList) {
         this.workOrderList = workOrderList;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
     }
     
 }

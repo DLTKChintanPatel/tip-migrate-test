@@ -1,4 +1,4 @@
-// LINT_TAG FDDFE348455500F668A43C21BC7B6BF33484A1D662CE315AA3FA8E7A8E3772B5
+// LINT_TAG 425FE9B50CFAF5B27BF8107CDCE6EEDF2206CC697E19E1C41F981D1865530D1C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,12 +79,10 @@ public class StgWoCustomerDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         } finally {
             session.close();
         }
-        
         return response;
     }
     

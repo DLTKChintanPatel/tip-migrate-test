@@ -13,7 +13,7 @@
             </generator>
         </id>
         <property name="hostOrganization" type="string">
-            <column name="HOST_ORGANIZATION" length="40"/>
+            <column name="HOST_ORGANIZATION" length="20"/>
         </property>
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>

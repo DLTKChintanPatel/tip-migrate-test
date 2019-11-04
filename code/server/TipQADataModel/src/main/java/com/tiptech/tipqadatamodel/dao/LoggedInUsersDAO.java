@@ -1,4 +1,4 @@
-// LINT_TAG 1C19F89B1A79684548A2267133965B5EBEA3AF26DF47D1877BB3A1DE989AE215
+// LINT_TAG 4EF4AD290F1641061839DA33D505486E859A9D50B635EB9B86EBE4C0014B4A89
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLoggedInUsers;
@@ -8,13 +8,13 @@ import org.hibernate.Session;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
-import org.springframework.web.context.request.RequestContextHolder;
 
 import java.net.InetAddress;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "LoggedInUsersDAO")
 public class LoggedInUsersDAO extends BaseDAO {
@@ -22,42 +22,46 @@ public class LoggedInUsersDAO extends BaseDAO {
     @Autowired
     private GSetupDAO gSetupDAO;
 
+    @Transactional
     public List<LoggedInUsersList> getLoggedInUsers() {
         List<LoggedInUsersList> response = new ArrayList<>();
-        Session session = sessionFactory.openSession();
-
+        
+        Session session = sessionFactory.getCurrentSession();
+        
         final long ONE_MINUTE_IN_MILLIS = 60000;
-        short minute = gSetupDAO.getGSetup().getInactiveUserTime();
+        short minute = gSetupDAO.getGSetup(session).getInactiveUserTime();
+        if (minute < 1) {
+            minute = 60;
+        }
         List<GLoggedInUsers> toDelete = new ArrayList<>();
 
-        try {
-            Criteria cr = session.createCriteria(GLoggedInUsers.class);
-            List<GLoggedInUsers> gLoggedInUsers = cr.list();
-            Calendar date = Calendar.getInstance();
-            long t = date.getTimeInMillis();
-            for (GLoggedInUsers items: gLoggedInUsers) {
-                LoggedInUsersList cur = new LoggedInUsersList();
-                cur.setLoginId(items.getLoginid());
-                cur.setBusinessUnit(items.getBusinessUnit());
-                cur.setMachine(items.getMachine());
-                cur.setConnectTime(items.getConnectTime());
-                cur.setLastActive(items.getLastActive());
+        Calendar date = Calendar.getInstance();
+        long t = date.getTimeInMillis();
+        Date cutoff = new Date(t - (minute * ONE_MINUTE_IN_MILLIS));
+        
+        Criteria cr = session.createCriteria(GLoggedInUsers.class);
+        List<GLoggedInUsers> gLoggedInUsers = cr.list();
 
-                Date afterSubtract = new Date(t - (minute * ONE_MINUTE_IN_MILLIS));
-                if (afterSubtract.after(items.getLastActive())) {
-                    toDelete.add(items);
-                } else {
-                    response.add(cur);
-                }
+        for (GLoggedInUsers items: gLoggedInUsers) {
+            LoggedInUsersList cur = new LoggedInUsersList();
+            cur.setLoginId(items.getLoginid());
+            cur.setBusinessUnit(items.getBusinessUnit());
+            cur.setMachine(items.getMachine());
+            cur.setConnectTime(items.getConnectTime());
+            cur.setLastActive(items.getLastActive());
+
+            if (cutoff.after(items.getLastActive())) {
+                toDelete.add(items);
+            } else {
+                response.add(cur);
             }
-            if (toDelete.size() > 0) {
-                deleteObjects(toDelete);
-            }
-        } catch (Exception e) {
-            throw e;
-        } finally {
-            session.close();
         }
+        if (toDelete.size() > 0) {
+            for(GLoggedInUsers item : toDelete) {
+                session.delete(item);
+            }
+        }
+        
         return response;
     }
 
@@ -97,39 +101,28 @@ public class LoggedInUsersDAO extends BaseDAO {
             }
             saveOrUpdate(request);
         } catch (Exception e) {
-
+            e.printStackTrace();
         } finally {
             session.close();
         }
     }
 
-    public boolean deleteLoggedInUsers(String loginId, String businessUnit) {
-        Session session = sessionFactory.openSession();
+    public boolean deleteLoggedInUsers(String loginId, String businessUnit, String sessionId) {
+        Session session = sessionFactory.getCurrentSession();
         boolean success = false;
-        try {
-            Criteria cr = session.createCriteria(GLoggedInUsers.class);
-            String sessionId = RequestContextHolder.currentRequestAttributes().getSessionId();
-            cr.add(Restrictions.eq("loginid", loginId));
-            cr.add(Restrictions.eq("businessUnit", businessUnit));
-            cr.add(Restrictions.eq("sessionId", sessionId));
-            List<GLoggedInUsers> response = (List<GLoggedInUsers>) cr.list();
+        
+        Criteria cr = session.createCriteria(GLoggedInUsers.class);
+        cr.add(Restrictions.eq("loginid", loginId));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("sessionId", sessionId));
+        List<GLoggedInUsers> response = (List<GLoggedInUsers>) cr.list();
 
-            GLoggedInUsers userDetails = new GLoggedInUsers();
-            userDetails.setgLoggedInUsersPk(response.get(0).getgLoggedInUsersPk());
-            userDetails.setLoginid(loginId);
-            userDetails.setBusinessUnit(businessUnit);
-            userDetails.setSessionId(sessionId);
-            userDetails.setConnectTime(response.get(0).getConnectTime());
-            userDetails.setMachine(response.get(0).getMachine());
-            userDetails.setLastActive(response.get(0).getLastActive());
-
-            deleteObject(userDetails);
+        if (response != null && !response.isEmpty()) {
+            GLoggedInUsers userDetails = response.get(0);
+            session.delete(userDetails);
             success = true;
-        } catch (Exception e) {
-            throw e;
-        } finally {
-            session.close();
         }
+        
         return success;
     }
 }

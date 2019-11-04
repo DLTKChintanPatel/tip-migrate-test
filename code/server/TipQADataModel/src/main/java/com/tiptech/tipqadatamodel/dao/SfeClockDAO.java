@@ -1,4 +1,4 @@
-// LINT_TAG 60B82608AFE32A24C271477ED5C6BE1DA49D14EE1BD78245D7BD24EEABD4E462
+// LINT_TAG 67E304E8D0EB3F20331FF9663AA7CF77F0993842AD3AC9A620B3F4A4C16D5BA4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,8 +8,10 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SfeClock;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -35,6 +37,9 @@ public class SfeClockDAO extends BaseDAO {
 
     @Autowired
     private SessionFactory sessionFactory;
+    
+    @Autowired
+    private UtilDAO utilDAO;
 
     public List<SfeClock> getSfeClock ( String loginid, String workOrder, String businessUnit, String allTimeCharges ) {
         Session session = sessionFactory.getCurrentSession();
@@ -55,7 +60,7 @@ public class SfeClockDAO extends BaseDAO {
             zNextIdSfeClock = getNext( "SFE_CLOCK", sfeClockRecord.getBusinessUnit(), "CLOCK_SN" );
             sfeClockRecord.setClockSn( zNextIdSfeClock.getNextId() );
         }
-        sfeClockRecord.setClockInOutTime( dateUtils.getCurrentDBDate() );
+        sfeClockRecord.setClockInOutTime( utilDAO.getDBCurrentDate(session));
         session.save( sfeClockRecord );
         return true;
     }
@@ -156,6 +161,56 @@ public class SfeClockDAO extends BaseDAO {
             clockOn = clockOnCount > clockOffCount;
         }
         return clockOn;
+    }
+    
+    public List<SfeClock> getClockedInForWOStep(String busUnit, String wo, String opCode, long step, Long stepSub, String machine) {
+        List<SfeClock> result = null;
+        
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT * \n");
+        sql.append("FROM SFE_CLOCK \n");
+        sql.append("WHERE CLOCK_SN IN \n");
+        sql.append("   (SELECT MAX(CLOCK_SN) \n");
+        sql.append("    FROM SFE_CLOCK \n");
+        sql.append("    WHERE BUSINESS_UNIT = :busUnit \n");
+        sql.append("    AND WORK_ORDER = :workOrder \n");
+        sql.append("    AND OPERATION_CODE = :operationCode \n");
+        sql.append("    AND STEP_ORDER = :step \n");
+        if (stepSub != null) {
+            sql.append("    AND STEP_ORDER_SUB = :stepSub \n");
+        }
+        sql.append("    GROUP BY LOGINID, WORK_ORDER, OPERATION_CODE, STEP_ORDER");
+        if (stepSub != null) {
+            sql.append(", STEP_ORDER_SUB");
+        }
+        sql.append(") \n");
+        sql.append("AND BUSINESS_UNIT = :busUnit \n");
+        sql.append("AND TRANSACT_TYPE = 'I' \n");
+        if (StringUtils.isNotEmpty(machine)) {
+            sql.append("AND CLOCK_FROM_MACHINE = :machine \n");
+        }
+        
+        logger.debug(sql.toString());
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery( sql.toString() );
+        query.addEntity(SfeClock.class);
+        
+        query.setParameter("busUnit", busUnit);
+        query.setParameter("workOrder", wo);
+        query.setParameter("operationCode", opCode);
+        query.setParameter("step", step);
+        if (stepSub != null) {
+            query.setParameter("stepSub", stepSub);
+        }
+        if (StringUtils.isNotEmpty(machine)) {
+            query.setParameter("machine", machine);
+        }
+        result = query.list();
+        if (result == null) {
+            result = new ArrayList<>();
+        }
+        return result;
     }
 
 }

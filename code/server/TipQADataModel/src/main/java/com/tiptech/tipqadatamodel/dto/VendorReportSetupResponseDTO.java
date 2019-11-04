@@ -1,9 +1,10 @@
+// LINT_TAG 58516D8ED84A16072C0BEAE88C1F2D36D6F2A1653F0014F9FB996D65C65DE0C2
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.GVendorReportSetup;
 import java.math.BigDecimal;
 
-public class VendorReportSetupResponseDTO {
+public class VendorReportSetupResponseDTO extends BaseDTO {
 
     private long GVendorReportSetupPk;
     private String supplier;
@@ -23,7 +24,6 @@ public class VendorReportSetupResponseDTO {
     private String ratingAlertUser;
     private BigDecimal alertRatingPercnt;
     private String alertUseRate;
-    private String message;
 
     public VendorReportSetupResponseDTO() {
     }
@@ -174,12 +174,5 @@ public class VendorReportSetupResponseDTO {
     
     public void setAlertUseRate(String alertUseRate) {
         this.alertUseRate = alertUseRate;
-    }
-    public String getMessage() {
-        return this.message;
-    }
-    
-    public void setMessage(String message) {
-        this.message = message;
     }
 }

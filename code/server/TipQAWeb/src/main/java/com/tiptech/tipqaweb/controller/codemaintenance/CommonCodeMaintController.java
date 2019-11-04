@@ -1,4 +1,4 @@
-// LINT_TAG F989DCDF2F811E4606832D0208412D8AA73849DE0508E439AD69D2E111D1EBF3
+// LINT_TAG BA404CF2AE71B679886842AA214CCC5102054801ED3ABDB4821505A4513DF235
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,15 +7,15 @@
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
 
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
+import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceDepartmentListResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceSubscriptionIdentifierResponseDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftRequestDTO;
 import com.tiptech.tipqadatamodel.domain.CodeMaintenanceWorkShiftResponseDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationRequestDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationResponseDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveRequestDTO;
-import com.tiptech.tipqadatamodel.domain.AcExportClassificationSaveResponeDTO;
 import com.tiptech.tipqadatamodel.domain.GtInventoryRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListRequestDTO;
 import com.tiptech.tipqadatamodel.domain.SaveCodeMaintenanceDepartmentListResponseDTO;
@@ -57,6 +57,7 @@ import com.tiptech.tipqadatamodel.dto.ComplaintCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ComplaintCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CorrectiveActionCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusHistResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CriteriaStatusListRequestDTO;
@@ -83,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanApprTypeApprGrpListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GPlanningApprovalTypeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GTransactLogRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetInspToLotQtyListResponseDTO;
@@ -92,6 +94,8 @@ import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseItemRelationListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GetWarehouseListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriaSpecificCalibrationRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCalCriteriahstRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtCategoryRequestDTO;
@@ -112,6 +116,8 @@ import com.tiptech.tipqadatamodel.dto.GtMasterPropertyRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtMasterUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtPreventMaintenanceRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtProgramToLoginRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtRepairCdRequestDTO;
@@ -119,6 +125,7 @@ import com.tiptech.tipqadatamodel.dto.GtRepairRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtStdUsedRequestListDTO;
 import com.tiptech.tipqadatamodel.dto.GtStockRoomRequestDTO;
+import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolClassRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolCriticalityRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GtToolFamilyRequestDTO;
@@ -134,14 +141,6 @@ import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.InspectionLevelUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ListCommCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ListFactoryCodeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PartGroupUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.LocCodeBinRelSaveRequestDTO;
@@ -153,26 +152,32 @@ import com.tiptech.tipqadatamodel.dto.ManufacturerUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartCriticalityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupClauseCodeRelationUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PartGroupUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.PopupSetupDataSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.PopupSetupResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProgramCodeUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ProcessCodeListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanApprTypeApprGrpRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeResponseDTO;
-import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ProcessCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ProjectUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderCloseCheckRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RepairOrderCloseCheckResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RepairOrderUpdateResponseDTO;
-import com.tiptech.tipqadatamodel.dto.RepairOrderCloseCheckRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RepairOrderCloseCheckResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodToSampleSizeSaveOrUpdateRequestDTO;
@@ -180,8 +185,15 @@ import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SampleMethodUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveLocationCodeResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanApprTypeApprGrpRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveUpdateGPlanningApprovalTypeResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SaveWarehouseRecordResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityUpdateRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SfeWorkOrderPriorityUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.StandardClosureUpdateRequestDTO;
@@ -201,6 +213,8 @@ import com.tiptech.tipqadatamodel.dto.TaskCodeUpdateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWarehouseItemRelationListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkCenterUpdateResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderTypeUpdateRequestDTO;
@@ -217,6 +231,7 @@ import com.tiptech.tipqaservices.dto.BinLocationListRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationListResponseDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.BinLocationUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.CauseCodeUpdateResponseDTO;
@@ -295,6 +310,7 @@ import com.tiptech.tipqaservices.dto.GtRepairResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStdUsedResponeListDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseDTO;
 import com.tiptech.tipqaservices.dto.GtStockRoomResponseListDTO;
+import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseDTO;
 import com.tiptech.tipqaservices.dto.GtToolClassResponseListDTO;
 import com.tiptech.tipqaservices.dto.GtToolCriticalityResponseDTO;
@@ -312,39 +328,27 @@ import com.tiptech.tipqaservices.dto.ManufacturerSiteListRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteListResponseDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ManufacturerSiteUpdateResponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
+import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListRequestDTO;
 import com.tiptech.tipqaservices.dto.OperationStatusListResponseDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.PartCriticalityUpdateResponseDTO;
-import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
-import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
-import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.ProcessCodeListResponseDTO;
+import com.tiptech.tipqaservices.dto.ResultDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveCountryCodeResponseDTO;
+import com.tiptech.tipqaservices.dto.SaveOrUpdateTitleOccupationRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeListResponseDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.SourceCodeUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryRequestDTO;
+import com.tiptech.tipqaservices.dto.TitleOccupationQueryResponseDTO;
 import com.tiptech.tipqaservices.dto.ValudateIpTypeResponseDTO;
 import com.tiptech.tipqaservices.service.CommonCodeMaintService;
 import com.tiptech.tipqaservices.service.FactoryService;
-import com.tiptech.tipqadatamodel.dto.CriteriaStatusDeleteOrReactivateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GTMasterMassUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtAssetInventoryUpdateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtAssetinventoryResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessRequestDTO;
-import com.tiptech.tipqadatamodel.dto.GtProcessResponseDTO;
-import com.tiptech.tipqadatamodel.dto.GtTestStaionAuditTrailResponseDTO;
-import com.tiptech.tipqadatamodel.dto.PopupSetupDataSaveRequestDTO;
-import com.tiptech.tipqadatamodel.dto.PopupSetupResponseDTO;
-import com.tiptech.tipqaservices.dto.GtTestStationAuditRequestDTO;
-import com.tiptech.tipqaservices.dto.ResultDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRepairNumListResponseDTO;
-import com.tiptech.tipqaservices.dto.CapabilityCodesListResponseDTO;
-import com.tiptech.tipqaservices.dto.MassReassCommNcCaReesponseDTO;
-import com.tiptech.tipqaservices.dto.MassReassignCommNcCaRequestDTO;
 import java.util.ArrayList;
 import java.util.List;
 import org.apache.logging.log4j.LogManager;
@@ -3632,14 +3636,15 @@ public class CommonCodeMaintController {
     }
 
     @RequestMapping(value = "cm/saveUpdateGPlanApprovalGroup", method = RequestMethod.PUT)
-    public BaseDTO saveUpdateGPlanApprTypeApprGrp(@RequestBody SaveUpdateGPlanApprTypeApprGrpRequestDTO request) {
-        BaseDTO response = null;
+    public SaveUpdateGPlanningApprovalTypeRequestDTO saveUpdateGPlanApprTypeApprGrp(
+            @RequestBody SaveUpdateGPlanApprTypeApprGrpRequestDTO request) {
+        SaveUpdateGPlanningApprovalTypeRequestDTO response = null;
         try {
             if(request != null && request.validate()) {
                 response = commonCodeMaintService.saveUpdateGPlanApprTypeApprGrp(request);
             }
         } catch (Exception e) {
-            response = new BaseDTO();
+            response = new SaveUpdateGPlanningApprovalTypeRequestDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
         }
@@ -3718,4 +3723,31 @@ public class CommonCodeMaintController {
         return response;
     }
     
+    @RequestMapping(value = "/cm/getSfeWorkOrderPriorityList", method = RequestMethod.PUT)
+    public SfeWorkOrderPriorityListResponseDTO getSfeWorkOrderPriorityList(@RequestBody SfeWorkOrderPriorityListRequestDTO request) {
+        SfeWorkOrderPriorityListResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.getSfeWorkOrderPriorityList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new SfeWorkOrderPriorityListResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/cm/saveOrUpdateSfeWorkOrderPriority", method = RequestMethod.PUT) 
+    public SfeWorkOrderPriorityUpdateResponseDTO saveOrUpdateSfeWorkOrderPriority(@RequestBody SfeWorkOrderPriorityUpdateRequestDTO request) {
+        SfeWorkOrderPriorityUpdateResponseDTO response = null;
+        try {
+            response = commonCodeMaintService.saveOrUpdateSfeWorkOrderPriority(request);
+        } catch (Throwable e) {
+            logger.error(e.getMessage(), e);
+            response = new SfeWorkOrderPriorityUpdateResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG B4F0864494112A7BFD3E0044C3855F08BA04FFD4620928D11414F5FF302849D7
+// LINT_TAG 4F7BAAA6F6FF294CD8511B25180288A1B3494A19D6C75E9647FB8030D9B81351
 
 /*
  * To change this license header, choose License Headers in Project Properties.
@@ -112,6 +112,11 @@ public class GWorkDaysDAO extends BaseDAO{
      * @return total hours on a work day or 0 if the day is not a work day.
      */
     public int checkWorkDayAndGetGAgeHoursForDate(Date dateWithoutTime, int dayOfWeek, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return checkWorkDayAndGetGAgeHoursForDate(session, dateWithoutTime, dayOfWeek, businessUnit);
+    }
+    
+    public int checkWorkDayAndGetGAgeHoursForDate(Session session, Date dateWithoutTime, int dayOfWeek, String businessUnit) {
         StringBuilder sb = new StringBuilder(1024);
         sb.append(" SELECT HRS ");
         sb.append(" FROM G_AGE_HOURS GAH, G_WORK_DAYS GWD ");
@@ -122,8 +127,7 @@ public class GWorkDaysDAO extends BaseDAO{
         sb.append(" AND GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT ");
         sb.append(" AND GAH.DOW = :DAYOFWEEK ");
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameter("BUSINESS_UNIT", businessUnit);
         query.setParameter("DATEVALUE", dateWithoutTime);
         query.setParameter("DAYOFWEEK", dayOfWeek);
@@ -152,6 +156,16 @@ public class GWorkDaysDAO extends BaseDAO{
             int dayofWeek,
             String businessUnit,
             Object[] workHoursToCheck) {
+        Session session = sessionFactory.getCurrentSession();
+        return getNumberOfWorkHoursInAWorkDay(session, dateWithoutTime, dayofWeek, businessUnit, workHoursToCheck);
+    }
+    
+    public int getNumberOfWorkHoursInAWorkDay(
+            Session session,
+            Date dateWithoutTime,
+            int dayofWeek,
+            String businessUnit,
+            Object[] workHoursToCheck) {
 
         int workingHours = 0;
         if(workHoursToCheck != null && workHoursToCheck.length > 0) {
@@ -175,8 +189,7 @@ public class GWorkDaysDAO extends BaseDAO{
             sb.append(" AND GWD.BUSINESS_UNIT = GAH.BUSINESS_UNIT ");
             sb.append(" AND GAH.DOW = :DAYOFWEEK ");
 
-            Session session = sessionFactory.getCurrentSession();
-            SQLQuery query = session.createSQLQuery(sb.toString());
+            NativeQuery query = session.createNativeQuery(sb.toString());
             query.setParameter("BUSINESS_UNIT", businessUnit);
             query.setParameter("DATEVALUE", dateWithoutTime);
             query.setParameter("DAYOFWEEK", dayofWeek);

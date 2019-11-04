@@ -1,4 +1,4 @@
-// LINT_TAG 3E389F6F18A44B07CBD9AC5FD7C5C2DCC7E225BEB48B68E8AF85CFD2AB23AEB5
+// LINT_TAG 708174DF5C6469B7AC7DD19F8FA27D42AC80C50FCE9259C5FD1D184769C120D0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ public class SaveWorkOrderDataRequestDTO {
     private boolean specificRoutingInit;
     private GWorkOrders workOrderRecord;
     private List<WoOpStepResultTextDTO> woOperationStepsList;
+    private String priority;
 
     public String getBusinessUnit() {
         return businessUnit;
@@ -78,7 +79,14 @@ public class SaveWorkOrderDataRequestDTO {
     public void setWoOperationStepsList(List<WoOpStepResultTextDTO> woOperationStepsList) {
         this.woOperationStepsList = woOperationStepsList;
     }
-    
+
+    public String getPriority() {
+        return priority;
+    }
+
+    public void setPriority(String priority) {
+        this.priority = priority;
+    }
     
     public boolean validate() {
         StringBuffer message = new StringBuffer(500);

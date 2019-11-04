@@ -32,6 +32,7 @@ import com.tiptech.tipqadatamodel.dto.CustomerSitesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.CustomerSitesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.InactiveOrActiveCustomerResponseDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.CustomerRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomerResponseDTO;
 import com.tiptech.tipqaservices.dto.DefaultCustomerSiteResponseDTO;
@@ -72,6 +73,9 @@ public class CustomerService {
     
     @Autowired
     private SessionFactory sessionFactory;
+            
+    @Autowired
+    private UserInfo userInfo;
     
    public CustomerResponseDTO getCustomer(CustomerRequestDTO req) {
        CustomerResponseDTO response = new CustomerResponseDTO();
@@ -119,14 +123,14 @@ public class CustomerService {
                 }
                 session.save(gCustomer);
                 response.setgCustomer(gCustomer);
-                
-                GCustomerSites site = new GCustomerSites();
-                site.setCustomerNumber(gCustomer.getCustomerNumber());
-                site.setBusinessUnit(gCustomer.getBusinessUnit());
-                site.setSiteId(1);
-                site.setRStatus("A");
-                site.setUseForComplaintReport("F");
-                session.save(site);
+                //saving blank site is not consitant
+//                GCustomerSites site = new GCustomerSites();
+//                site.setCustomerNumber(gCustomer.getCustomerNumber());
+//                site.setBusinessUnit(gCustomer.getBusinessUnit());
+//                site.setSiteId(1);
+//                site.setRStatus("A");
+//                site.setUseForComplaintReport("F");
+//                session.save(site);
             } else {
                 response.setMessage("WARRING_DUPLICATE_CUSTOMER_RECORD");
             }
@@ -147,11 +151,15 @@ public class CustomerService {
         CustomerMasterSaveAddressResponseDTO response = new CustomerMasterSaveAddressResponseDTO();
 
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getgCustomerSites().getBusinessUnit());
-
-        List<GCustomerSites> customerSites = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
-        long numberOfCustomers = ((customerSites != null && !customerSites.isEmpty()) ? customerSites.size() : 0L);
-
+        long numberOfCustomers = 0L;
+        if(!StringHelper.isNullorEmpty(request.getgCustomerSites().getCustomerNumber())){
+            List<GCustomerSites> customerSites = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
+            numberOfCustomers = ((customerSites != null && !customerSites.isEmpty()) ? customerSites.size() : 0L);
+        }
         request.getgCustomerSites().setSiteId(numberOfCustomers + 1);
+        if(StringHelper.isNullorEmpty(request.getgCustomerSites().getBusinessUnit())){
+            request.getgCustomerSites().setBusinessUnit(userInfo.getBusinessUnit());
+        }
         customerDAO.saveAddressCustomerData(request.getgCustomerSites());
         List<GCustomerSites> customerSitesList = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
         response.setgCustomerSites(customerSitesList);

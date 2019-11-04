@@ -19,7 +19,7 @@
             </column>
         </property>
         <property name="siteCode" type="string">
-            <column length="15" name="SITE_CODE" not-null="false" >
+            <column length="15" name="SITE_CODE" >
             </column>
         </property>
         <property name="businessUnit" type="string">
@@ -35,7 +35,7 @@
             </column>
         </property>
         <property name="recordStatus" type="string">
-            <column length="10" name="RECORD_STATUS" not-null="false" >
+            <column length="10" name="RECORD_STATUS" >
             </column>
         </property>
         <property name="isDefault" type="string">

@@ -1,4 +1,4 @@
-// LINT_TAG DDBB0BBD1A6CF846FA4FB85B0CFB8402A229BA48D7253C03DB82EE11D195D1A9
+// LINT_TAG E1565C06243FA21383E036475CE8C5B0C5B07F6FA4BAB172645868264FB59B86
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -14,6 +14,7 @@ import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
@@ -124,6 +125,14 @@ public final class TipUtils {
                 br.close();
             }
             result = sb.toString();
+        }
+        return result;
+    }
+    
+    public static boolean isApprovalGroup(String cand) {
+        boolean result = false;
+        if (StringUtils.isNotEmpty(cand) && cand.equals(cand.toUpperCase()) && !StringUtils.isNumeric(cand)) {
+            result = true;
         }
         return result;
     }

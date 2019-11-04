@@ -168,7 +168,7 @@
       </column>
     </property>
     <property name="wdsProject" type="string">
-      <column length="30" name="WDS_PROJECT">
+      <column length="50" name="WDS_PROJECT">
         <comment>Project Number: Project that the product is ordered for (from host system).</comment>
       </column>
     </property>
@@ -561,7 +561,7 @@
       <column length="5" name="MFG_CAGE_CODE"/>
     </property>
     <property name="usedIn1916Samp" type="string">
-      <column length="1" name="USED_IN_1916_SAMP"/>
+      <column length="1" name="USED_IN_1916_SAMP" not-null="true"/>
     </property>
     <property name="traceFromHost" type="string">
       <column length="40" name="TRACE_FROM_HOST"/>

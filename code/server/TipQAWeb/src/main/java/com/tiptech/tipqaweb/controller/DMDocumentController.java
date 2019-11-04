@@ -1,4 +1,4 @@
-// LINT_TAG 891A11AADC27FDEC83F5CD21BBEEE1307997A76F85B9F59AD377A772FD2C6E84
+// LINT_TAG 8CE6A96ABBFBA4E0FC3FF543FFA58ADA34C2BFBA2752C2F4D76906E357F0C351
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,9 +81,12 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentReverseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmDocumentSecondaryDocRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmGetDocumentSubscriptionRelResponseDTO;
+import com.tiptech.tipqadatamodel.dto.DmReportHeaderPrintRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DmUpdateSubscriptionRelRequestDTO;
+import com.tiptech.tipqaservices.dto.DmNotificationsResponseDTO;
 import com.tiptech.tipqaservices.dto.DmTypeDeleteRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
+import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
 import com.tiptech.tipqaservices.service.UserService;
@@ -94,6 +97,11 @@ import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ContentDisposition;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
@@ -644,15 +652,15 @@ public class DMDocumentController {
     }
     
     @RequestMapping(value = "/dm/saveOrUpdateDmNotifications", method = RequestMethod.PUT)
-    public ResultDTO saveOrUpdateDmNotifications(@RequestBody DmNotificationsRequestDTO request) throws Throwable {
-        ResultDTO response = new ResultDTO();
+    public DmNotificationsResponseDTO saveOrUpdateDmNotifications(@RequestBody DmNotificationsRequestDTO request) throws Throwable {
+        DmNotificationsResponseDTO response = new DmNotificationsResponseDTO();
         try {
              if (request != null) {
             response = dmDocumentService.saveOrUpdateDmNotifications(request);
              }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
-            response = new ResultDTO();
+            response = new DmNotificationsResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
@@ -1064,5 +1072,34 @@ public class DMDocumentController {
         }
 
         return response;   
+    }
+    
+    @RequestMapping(value = "dm/printReportHeader", method = RequestMethod.PUT)
+    public ResponseEntity<byte[]> dmReportHeaderPrintFunction (@RequestBody DmReportHeaderPrintRequestDTO request) {
+        ResponseEntity<byte[]> response = null;
+        try {
+            if(request != null && request.validate()) {
+                ReportResponseDTO attachment = dmDocumentService.generateDmHeaderReport(request);
+                byte[] contents = attachment.getAttachment();
+
+                HttpHeaders headers = new HttpHeaders();
+                headers.setContentType(MediaType.APPLICATION_OCTET_STREAM);
+                String filename = attachment.getFilename();
+                ContentDisposition contentDisposition = ContentDisposition.builder("inline")
+                .filename(filename)
+                .build();
+                headers.setContentDisposition(contentDisposition);
+                headers.add("Access-Control-Expose-Headers", "Content-Disposition");
+                headers.setCacheControl("must-revalidate, post-check=0, pre-check=0");
+                response = new ResponseEntity<>(contents, headers, HttpStatus.OK);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            HttpHeaders headers = new HttpHeaders();
+            headers.setContentDispositionFormData("", "");
+            byte[] contents = new byte[0];
+            response = new ResponseEntity<>(contents, headers, HttpStatus.INTERNAL_SERVER_ERROR);
+        }
+        return response;
     }
 }

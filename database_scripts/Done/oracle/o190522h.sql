@@ -9,11 +9,31 @@
  New Fields: 
 */
 
-Insert Into SQL_UPDATE values ('o190522a', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190522b', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190522c', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190522d', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190522e', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190522f', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190522g', '7.10.9', SYSDATE, SYSDATE);
-Insert Into SQL_UPDATE values ('o190522h', '7.10.9', SYSDATE, SYSDATE);
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+BEGIN
+  filename := 'o190522h';
+  res := update_begin_step(filename, '7.10.9');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
+END;
+/

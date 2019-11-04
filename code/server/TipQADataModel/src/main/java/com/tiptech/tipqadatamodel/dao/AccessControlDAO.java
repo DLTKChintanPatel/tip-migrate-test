@@ -1,4 +1,4 @@
-// LINT_TAG E7F5A45A904069F23669A04952954CBEA6189E3D029D84B94132DAA68A1AF1C1
+// LINT_TAG DC0B4457734FBB2964ECAD599F34F0BEB16106C33074587E991A9AF20F7228A3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcGtAccess;
@@ -106,7 +106,7 @@ public class AccessControlDAO extends BaseDAO {
                 .append(" LEFT OUTER JOIN G_CUSTOMER ON AC_IDS_BUM.RESTRICT_CUSTOMER = G_CUSTOMER.CUSTOMER_NUMBER ")
                 .append(" AND AC_IDS_BUM.BUSINESS_UNIT = G_CUSTOMER.BUSINESS_UNIT")
                 .append(" WHERE ")
-                .append(" (AC_IDS_BUM.ALLOW_BU_ACCESS = 'T')");
+                .append(" (1 = 1) ");
 
         if(!isNullorEmpty(request.getSecurityGroupId())) {
             sql.append(" AND (AC_IDS.LOGINID IN (SELECT LOGINID FROM AC_ID_SECGRP_REL WHERE (SECURITY_GROUP like :securityGroupId)");
@@ -1811,7 +1811,7 @@ public class AccessControlDAO extends BaseDAO {
         cr.add(Restrictions.eq("businessUnit", businessUnit));
 
         if (!isNullorEmpty(motdTitle)) {
-            cr.add(Restrictions.eq("motdTitle", motdTitle));
+            cr.add(Restrictions.like("motdTitle", motdTitle));
         }
 
         if (expireDateFrom != null) {

@@ -10,43 +10,79 @@
 
 */
 
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190529a'
 
-create table G_AGENT_LOG_HEADER (
-  LOG_ID numeric(10,0) identity(1,1) not null,
-  SERVICE_TYPE nvarchar(20) not null,
-  PROCESS_TYPE nvarchar(20) not null,
-  AGENT_TYPE nvarchar(20) not null,
-  BUSINESS_UNIT nvarchar(3)
-);
-alter table G_AGENT_LOG_HEADER add constraint G_AGENT_LOG_HEADER_PK primary key (LOG_ID);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	create table G_AGENT_LOG_HEADER (
+	  LOG_ID numeric(10,0) identity(1,1) not null,
+	  SERVICE_TYPE nvarchar(20) not null,
+	  PROCESS_TYPE nvarchar(20) not null,
+	  AGENT_TYPE nvarchar(20) not null,
+	  BUSINESS_UNIT nvarchar(3)
+	);
+	
+	create table G_AGENT_LOG_DETAIL (
+	  LOG_ID numeric(10,0) not null,
+	  LOG_DATE datetime not null,
+	  LOG_LEVEL numeric(1) not null,
+	  LOG_TRACE nvarchar(255) not null
+	);
+	
+	create table STG_COMM_CODE (
+	  COMM_CODE_ID NUMERIC(10,0) identity(1,1) not null,
+	  BUSINESS_UNIT NVARCHAR(3) not null,
+	  COMM_REF_NUM NVARCHAR(81) not null,
+	  COMM_DESC NVARCHAR(120),
+	  R_STATUS NVARCHAR(1) default 'A' not null,
+	  TRANS_TYPE NVARCHAR(1) not null,
+	  HOST_LAST_MODIFIED_DATE DATETIME,
+	  HOST_LAST_IMPORT_DATE DATE default getdate() not null,
+	  HOST_MRP_TYPE NVARCHAR(20) default 'TIPQA' not null,
+	  HOST_ORGANIZATION NVARCHAR(10),
+	  ERROR_CODE NUMERIC(1,0),
+	  ERROR_MSG NVARCHAR(MAX)
+	);
+	
+end
+go
 
-create table G_AGENT_LOG_DETAIL (
-  LOG_ID numeric(10,0) not null,
-  LOG_DATE datetime not null,
-  LOG_LEVEL numeric(1) not null,
-  LOG_TRACE nvarchar(255) not null
-);
-create index G_AGENT_LOG_DETAIL001 on G_AGENT_LOG_DETAIL (LOG_ID, LOG_DATE);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190529a'
 
-create table STG_COMM_CODE (
-  COMM_CODE_ID NUMERIC(10,0) identity(1,1) not null,
-  BUSINESS_UNIT NVARCHAR(3) not null,
-  COMM_REF_NUM NVARCHAR(81) not null,
-  COMM_DESC NVARCHAR(120),
-  R_STATUS NVARCHAR(1) default 'A' not null,
-  TRANS_TYPE NVARCHAR(1) not null,
-  HOST_LAST_MODIFIED_DATE DATETIME,
-  HOST_LAST_IMPORT_DATE DATE default getdate() not null,
-  HOST_MRP_TYPE NVARCHAR(20) default 'TIPQA' not null,
-  HOST_ORGANIZATION NVARCHAR(10),
-  ERROR_CODE NUMERIC(1,0),
-  ERROR_MSG NVARCHAR(MAX)
-);
-alter table STG_COMM_CODE add constraint STG_COMM_CODE_PK primary key (COMM_CODE_ID);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	alter table G_AGENT_LOG_HEADER add constraint G_AGENT_LOG_HEADER_PK primary key (LOG_ID);
 
+	create index G_AGENT_LOG_DETAIL001 on G_AGENT_LOG_DETAIL (LOG_ID, LOG_DATE);
 
-alter table G_COMM_CODE add HOST_LAST_IMPORT_DATE datetime;
-alter table G_COMM_CODE add HOST_MRP_TYPE nvarchar(20);
-alter table G_COMM_CODE add HOST_ORGANIZATION nvarchar(10);
+	alter table STG_COMM_CODE add constraint STG_COMM_CODE_PK primary key (COMM_CODE_ID);
 
+	alter table G_COMM_CODE add HOST_LAST_IMPORT_DATE datetime;
+	alter table G_COMM_CODE add HOST_MRP_TYPE nvarchar(20);
+	alter table G_COMM_CODE add HOST_ORGANIZATION nvarchar(10);
 
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

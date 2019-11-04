@@ -1,4 +1,4 @@
-// LINT_TAG 280CFC3592D198C394516C3714AEE866E97E92EC10186C1180C6E2E4392717E6
+// LINT_TAG 3EDA5D27A4313B600767DE0CF433C86444B31DA0E332002236193EFEC7345A5C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GtCalResult;
 import com.tiptech.tipqadatamodel.domain.GtCalResultHist;
 import com.tiptech.tipqadatamodel.domain.GtCommToCrit;
@@ -408,4 +409,8 @@ public class GtProcessDAO extends BaseDAO {
         return critList;
     }
     
+    public void saveGtCalResultSkillOverride(GSkillLevelOverride skillOverride) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        session.save(skillOverride);
+    }
 }

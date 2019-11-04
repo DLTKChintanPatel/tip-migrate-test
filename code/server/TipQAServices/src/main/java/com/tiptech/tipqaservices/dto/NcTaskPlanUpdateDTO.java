@@ -1,4 +1,4 @@
-// LINT_TAG B4855504E6A6BD2DD7A44A52998162D3BCB26780603408AD4FD4BE53D470823B
+// LINT_TAG DA16898E6F9EB1714A8568464D2C1A8714E345C6AD42A28C95860F9B148ED05A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,28 @@ import java.util.List;
     private List<NcTaskPlanDTO> ncTaskPlans;
     private List<String> letters;
     private long[] lineNumbers;
+
+    public NcTaskPlanUpdateDTO(String businessUnit, long ncsn, String loginId, List<String> letters, long[] lineNumbers) {
+        this.businessUnit = businessUnit;
+        this.ncsn = ncsn;
+        this.loginId = loginId;
+        this.letters = letters;
+        this.lineNumbers = lineNumbers;
+    }
+
+    public NcTaskPlanUpdateDTO(String businessUnit, long ncsn, String loginId, String restrictTaskCompletion, List<NcTaskPlanDTO> ncTaskPlans, List<String> letters, long[] lineNumbers) {
+        this.businessUnit = businessUnit;
+        this.ncsn = ncsn;
+        this.loginId = loginId;
+        this.restrictTaskCompletion = restrictTaskCompletion;
+        this.ncTaskPlans = ncTaskPlans;
+        this.letters = letters;
+        this.lineNumbers = lineNumbers;
+    }
+
+    public NcTaskPlanUpdateDTO() {
+    }
+    
 
     public String getBusinessUnit() {
         return businessUnit;

@@ -14,7 +14,7 @@ and open the template in the editor.
             </generator>
         </id>
         <property name="inventoryItemNumber" type="string">
-            <column name="INVENTORY_ITEM_NUMBER" length="100" not-null="true"/>
+            <column name="INVENTORY_ITEM_NUMBER" length="60" not-null="true"/>
         </property>
         <property name="lotCode" type="string">
             <column name="LOT_CODE" length="50" not-null="true"/>
@@ -86,7 +86,7 @@ and open the template in the editor.
             <column name="REMAINING_ROOM_MINUTES" precision="18" scale="0"/>
         </property>
         <property name="rStatus" type="string">
-            <column name="R_STATUS" length="1" not-null="true"/>
+            <column name="R_STATUS" length="2" not-null="true"/>
         </property>
         <property name="businessUnit" type="string">
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
@@ -107,7 +107,7 @@ and open the template in the editor.
             <column name="SHELF_LIFE_WIP_EXPIRATION_DATE" length="8"/>
         </property>
         <property name="partNumber" type="string">
-            <column length="50" name="PART_NUMBER" not-null="true"/>
+            <column length="50" name="PART_NUMBER"/>
         </property>
         <property name="partBuyer" type="string">
             <column length="12" name="PART_BUYER">

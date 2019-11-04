@@ -1,4 +1,4 @@
-// LINT_TAG A45007A5E5ED15FEACFB3115D5A04A2971ECAB0CCE2BCF572A688C66EA21E623
+// LINT_TAG E750783FC5D461FEDEECC6E0D7449237D8FBEDC893E32F51BF2F2BD4B0714D68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -291,6 +291,7 @@ public class AuditDAO extends BaseDAO{
             cr.add(Restrictions.eq("RStatus", "A"));
             cr.add(Restrictions.in("businessUnit", buList));
             cr.add(Restrictions.in("auditTypeCode", auditTypesToView));
+            cr.addOrder(Order.asc("auditTypeCode"));
             if(!StringHelper.isNullorEmpty(auditTypeCode)){
                 if(auditTypeCode.contains("%") || auditTypeCode.contains("_")){
                     cr.add(Restrictions.like("auditTypeCode", auditTypeCode));   
@@ -299,7 +300,12 @@ public class AuditDAO extends BaseDAO{
                 }
             }
             if(!StringHelper.isNullorEmpty(typeDesc)){
-                cr.add(Restrictions.in("typeDesc", typeDesc));
+                if(typeDesc.contains("%") || typeDesc.contains("_")){
+                    cr.add(Restrictions.like("typeDesc", typeDesc));   
+                } else {
+                    cr.add(Restrictions.eq("typeDesc", typeDesc));   
+                }
+//                cr.add(Restrictions.in("typeDesc", typeDesc));
             }
 
             amTypeRecord = cr.list();
@@ -632,7 +638,7 @@ public class AuditDAO extends BaseDAO{
         return response;
     }
     
-    public List<AuditListResultDTO> getAuditList(List<String> suppliers, List<String> businessUnitList, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus) {
+    public List<AuditListResultDTO> getAuditList(List<String> suppliers, List<String> businessUnitList, List<String> auditTypes, QueryOptionsDTO qOptions, String rStatus, String customer) {
         
         List<AuditListResultDTO> response = new ArrayList<>();
         List<SelectDTO> selects = qOptions.getSelects();
@@ -685,6 +691,9 @@ public class AuditDAO extends BaseDAO{
         if ((suppliers != null) && !suppliers.isEmpty()){
             sql.append("AND AM_RECORD.SUPPLIER IN (:supplier) \n");
         }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            sql.append("AND AM_RECORD.CUSTOMER_NUMBER = :customer \n");
+        }
         sql.append("AND AUDIT_TYPE IN (:auditTypes)\n");
         
         if(!StringHelper.isNullorEmpty(rStatus)){
@@ -707,6 +716,9 @@ public class AuditDAO extends BaseDAO{
         
         if ((suppliers != null) && !suppliers.isEmpty()){
           query.setParameterList("supplier", suppliers);
+        }
+        if (!isNull(customer) && !customer.isEmpty()) {
+            query.setParameter("customer", customer);
         }
         query.setParameter("buList", businessUnitList);
         if(auditTypes.isEmpty()){
@@ -2516,12 +2528,12 @@ public class AuditDAO extends BaseDAO{
             temp.setPfCode((String)item[15]);
             temp.setPfCodeStatus((String)item[16]);
             temp.setrStatus((String)item[17]);
-            temp.setTotalPosWeighted(((Number) item[18]).longValue());
-            temp.setTotalWeighted(((Number) item[19]).longValue());
+            temp.setTotalPosWeighted(item[18] != null ? ((Number) item[18]).longValue() : 0L);
+            temp.setTotalWeighted(item[19] != null ? ((Number) item[19]).longValue() : 0L);
             temp.setPcntMaxWeighted((BigDecimal) item[20]);
-            temp.setCritCodeOrder(((Number) item[21]).longValue());
-            temp.setCritSn(((Number) item[22]).longValue());
-            temp.setCritGroupOrder(((Number) item[23]).longValue());  
+            temp.setCritCodeOrder(item[21] != null ? ((Number) item[21]).longValue() : 0L);
+            temp.setCritSn(item[22] != null ? ((Number) item[22]).longValue() : 0L);
+            temp.setCritGroupOrder(item[23] != null ? ((Number) item[23]).longValue() : 0L);  
             temp.setCaNumber((String)item[24]);
             response.add(temp);
         }
@@ -2795,10 +2807,10 @@ public class AuditDAO extends BaseDAO{
         }
         
         if(req.getToDate() != null){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE < :dateTo \n");
+            sql.append(" and AM_RECORD.DATE_COMPLETED < :dateTo \n");
         }
         if(req.getFromDate() != null){
-            sql.append(" and AM_RECORD.SCHEDULED_DATE > :dateFrom \n");
+            sql.append(" and AM_RECORD.DATE_COMPLETED > :dateFrom \n");
         }
         
         return sql.toString();
@@ -3581,7 +3593,7 @@ public class AuditDAO extends BaseDAO{
         StringBuilder sql = new StringBuilder(4096);
         sql.append("SELECT AM_RECORD.AM_RECORD_PK, AM_RECORD.AMSN, AM_RECORD.AUDIT_TYPE, AM_RECORD.SUPPLIER, AM_RECORD.FACTORY_CODE,\n");
         sql.append(" AM_RECORD.LOCATION, AM_RECORD.DATE_STARTED, AM_RECORD.DATE_COMPLETED, AM_RECORD.DATE_MODIFIED, AM_RECORD.CUSTOMER_NUMBER,\n");
-        sql.append(" AM_RECORD.PROGRAM_CODE, AM_RECORD.PROJECT FROM AM_RECORD AM_RECORD\n");
+        sql.append(" AM_RECORD.PROGRAM_CODE, AM_RECORD.PROJECT, AM_RECORD.SITE_CODE FROM AM_RECORD AM_RECORD\n");
         
         if(!StringHelper.isNullorEmpty(request.getPartNumber())){
             sql.append(" LEFT JOIN AM_AUDIT_TO_PN AM_AUDIT_TO_PN ON (AM_RECORD.AMSN=AM_AUDIT_TO_PN.AMSN)\n");

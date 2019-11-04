@@ -1,4 +1,4 @@
-// LINT_TAG DDF345F0C059358D88B261929E4BB60AD98FC14650BDD987DB550A6FEDABC631
+// LINT_TAG ADF1D662A3FC34104DD6B7CE8A2B1CB8DFA1E98DB3C166D2E958672DC853280F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -581,7 +581,7 @@ public class SpcDAO extends BaseDAO {
         sb.append("       CC.CRIT_CODE AS CRIT_CODE2\n");
         sb.append("FROM SPC_NUM_RESULT N LEFT JOIN SPC_SESSION S ON N.SESSION_SN = S.SESSION_SN AND N.BUSINESS_UNIT = S.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN SPC_CRITERIA C ON N.CRIT_SN = C.CRIT_SN AND N.BUSINESS_UNIT = C.BUSINESS_UNIT\n");
-        sb.append("     LEFT JOIN SPC_CRITERIA CC ON N.CRIT_SN = CC.CRIT_SN AND N.BUSINESS_UNIT = CC.BUSINESS_UNIT\n");
+        sb.append("     LEFT JOIN SPC_COMM_CRIT CC ON N.CRIT_SN = CC.CRIT_SN AND N.BUSINESS_UNIT = CC.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN SPC_CRITERIA_EXT X ON N.CRIT_SN = X.CRIT_SN AND S.BUSINESS_UNIT = X.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN RI_RECORD RI ON S.MOD_LINK_SN = RI.RISN AND S.MOD_LINK_FROM = 'RI' AND S.BUSINESS_UNIT = RI.BUSINESS_UNIT\n");
         sb.append("     LEFT JOIN G_ITEM_MASTER I ON S.PART_NUMBER = I.PART_NUMBER AND S.BUSINESS_UNIT = I.BUSINESS_UNIT\n");
@@ -914,7 +914,8 @@ public class SpcDAO extends BaseDAO {
             }
         }
         if (!isNull(request.getSessionDate())) {
-            sb.append("      AND S.SESSION_DATE = :sessionDate\n");
+            sb.append("      AND S.SESSION_DATE >= :sessionDateFrom\n");
+            sb.append("      AND S.SESSION_DATE < :sessionDateTo\n");
         }
         if (!isNullorEmpty(request.getEmployee())) {
             if (request.getEmployee().contains("%") || request.getEmployee().contains("_")) {
@@ -928,13 +929,6 @@ public class SpcDAO extends BaseDAO {
         }
         if (!isNull(request.getStepOrderSub())) {
             sb.append("      AND X.STEP_ORDER_SUB = :stepOrderSub\n");
-        }
-        if (!isNullorEmpty(request.getCritCode())) {
-            if (request.getCritCode().contains("%") || request.getCritCode().contains("_")) {
-                sb.append("      AND C.CRIT_CODE LIKE :critCode OR CC.CRIT_CODE LIKE :critCode\n");
-            } else {
-                sb.append("      AND C.CRIT_CODE = :critCode OR CC.CRIT_CODE = :critCode\n");
-            }
         }
         sb.append("ORDER BY R.RESULT_ID\n");
         NativeQuery query = session.createNativeQuery(sb.toString());
@@ -964,7 +958,8 @@ public class SpcDAO extends BaseDAO {
             query.setParameter("machine", request.getMachine());
         }
         if (!isNull(request.getSessionDate())) {
-            query.setParameter("sessionDate", request.getSessionDate());
+            query.setParameter("sessionDateFrom", request.getSessionDate());
+            query.setParameter("sessionDateTo", dateUtils.addDay(request.getSessionDate(), 1));
         }
         if (!isNullorEmpty(request.getEmployee())) {
             query.setParameter("employee", request.getEmployee());
@@ -975,9 +970,7 @@ public class SpcDAO extends BaseDAO {
         if (!isNull(request.getStepOrderSub())) {
             query.setParameter("stepOrderSub", request.getStepOrderSub());
         }
-        if (!isNullorEmpty(request.getCritCode())) {
-            query.setParameter("critCode", request.getCritCode());
-        }
+        
         List<Object[]> results = query.list();
         List<SpcSubgroupDTO> response = new ArrayList<>();
         if (!isNull(results) && !results.isEmpty()) {

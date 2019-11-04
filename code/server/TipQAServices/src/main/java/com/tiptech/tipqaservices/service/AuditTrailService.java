@@ -1,4 +1,4 @@
-// LINT_TAG E9DBFA4E464992AB5EA65D31665BABFE1DBEC2C7E509BD90A7406D53F6EE9859
+// LINT_TAG F902C3C8CD73A246156565F0EE3260DE171D0BE9233CBE4926675781C55FFE25
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -28,6 +28,7 @@ import com.tiptech.tipqadatamodel.domain.GtTstStationHst;
 import com.tiptech.tipqadatamodel.domain.IpFirstReceiptAudit;
 import com.tiptech.tipqadatamodel.domain.IpRecordAudit;
 import com.tiptech.tipqadatamodel.domain.IpResultAudit;
+import com.tiptech.tipqadatamodel.domain.NcAppr;
 import com.tiptech.tipqadatamodel.domain.NcHoldRelHist;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanHist;
 import com.tiptech.tipqadatamodel.domain.NclineCHist;
@@ -41,6 +42,7 @@ import com.tiptech.tipqadatamodel.domain.RiResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiSrcResultAudit;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
+import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import com.tiptech.tipqaservices.dto.AuditTrailColumnDTO;
@@ -112,6 +114,7 @@ public class AuditTrailService {
         ncHistTables.put(NcTaskPlanHist.class, "ncsn");
         addMemoAttach(NcTaskPlanHist.class.getSimpleName(), "DISPOSITION_TASK_INSTRUCTIONS", "taskPlanMtsn", "attachGrpTaskPlan");
         addMemoAttach(NcTaskPlanHist.class.getSimpleName(), "RESULTS", "resultMtsn", "attachGrpResult");
+        ncHistTables.put(NcAppr.class, "ncsn");
         ncHistTables.put(NclineClsHist.class, "ncsn");
         addMemoAttach(NclineClsHist.class.getSimpleName(), "CLOSURE_COMMENTS", "closeMtsn", "attachmentGrp");
         ncHistTables.put(NcHoldRelHist.class, "ncsn");
@@ -184,11 +187,15 @@ public class AuditTrailService {
         // GT Audit Trail
         Map gtToolCritHistTables = new LinkedHashMap();
         gtToolCritHistTables.put( GtCalResultHist.class, "gtCalResultPk" );
+        addMemoAttach(GtCalResultHist.class.getSimpleName(), "RESULTS", "calResultMtsn", "resultAttachmentGrp");
         auditTrailTableByModule.put("GT_CAL_RESULT", gtToolCritHistTables);
         
         //TCM audit trail config
         Map tcmInventoryHistTables = new LinkedHashMap();
         tcmInventoryHistTables.put(TcmInventoryHist.class, "tcmInventoryPk");
+        addMemoAttach(TcmInventoryHist.class.getSimpleName(), "COMMENTS", "commentMtsn", "attachmentGrp");
+        tcmInventoryHistTables.put(TcmInventoryRequalification.class, "tcmInventoryPk");
+        addMemoAttach(TcmInventoryRequalification.class.getSimpleName(), "REQUALIFICATION_COMMENTS", "commentMtsn", "attachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.TCM.toString(), tcmInventoryHistTables);
     }
 

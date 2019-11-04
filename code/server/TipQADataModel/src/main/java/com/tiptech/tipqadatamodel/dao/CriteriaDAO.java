@@ -1,4 +1,4 @@
-// LINT_TAG 7B3AA0EFF39CFFAF8EE3FC81ED0BF60551ACCAD46638EA8F58A98571EA1C0799
+// LINT_TAG 2A36BA7CC5F61ED59EA808373477F23E12943F49E4755A8B374F25A1CD0DFC3A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -57,6 +57,7 @@ import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projection;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
@@ -462,6 +463,8 @@ public class CriteriaDAO extends BaseDAO{
        Criteria cr = session.createCriteria(AmCommToCrit.class);
        cr.add(Restrictions.in("businessUnit", businessUnits));
        cr.add(Restrictions.eq("commRefNum", commRef));
+       cr.addOrder(Order.asc("critCodeOrder"));
+       cr.addOrder(Order.asc("critCode"));
        List<AmCommToCrit> response = cr.list();
        return response;
     }
@@ -476,7 +479,8 @@ public class CriteriaDAO extends BaseDAO{
                         " AND AM_COMM_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT\n" +
                         " WHERE AM_COMM_CRIT.R_STATUS = 'A' \n" +
                         " AND AM_COMM_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
-                        " AND AM_COMM_TO_CRIT.COMM_REF_NUM = :commRef");
+                        " AND AM_COMM_TO_CRIT.COMM_REF_NUM = :commRef" +
+                        " ORDER BY CRIT_CODE_ORDER,CRIT_CODE ");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -579,6 +583,8 @@ public class CriteriaDAO extends BaseDAO{
        Criteria cr = session.createCriteria(AmProcessToCrit.class);
        cr.add(Restrictions.in("businessUnit", businessUnits));
        cr.add(Restrictions.eq("processCode", processCode));
+       cr.addOrder(Order.asc("critCodeOrder"));
+       cr.addOrder(Order.asc("critCode"));
        List<AmProcessToCrit> response = cr.list();
        return response;
     }
@@ -659,7 +665,8 @@ public class CriteriaDAO extends BaseDAO{
                         // taken out because legacy does not take rStatus so old records would not appear
                        // " AND AM_PROCESS_TO_CRIT.R_STATUS = :rStatus \n" +
                         " AND AM_PROCESS_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
-                        " AND AM_PROCESS_TO_CRIT.PROCESS_CODE = :processCode");
+                        " AND AM_PROCESS_TO_CRIT.PROCESS_CODE = :processCode" +
+                        " ORDER BY CRIT_CODE_ORDER,CRIT_CODE ");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -747,7 +754,8 @@ public class CriteriaDAO extends BaseDAO{
                     " AND AM_AUDIT_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
                     " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
                     " AND AM_AUDIT_TO_CRIT.BUSINESS_UNIT IN (:businessUnits) \n" +
-                    " AND AM_AUDIT_TO_CRIT.AUDIT_TYPE_CODE = :auditTypeCode");
+                    " AND AM_AUDIT_TO_CRIT.AUDIT_TYPE_CODE = :auditTypeCode" +
+                    " ORDER BY CRIT_CODE_ORDER,CRIT_CODE ");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -786,6 +794,8 @@ public class CriteriaDAO extends BaseDAO{
        Criteria cr = session.createCriteria(AmAuditToCrit.class);
        cr.add(Restrictions.in("businessUnit", businessUnits));
        cr.add(Restrictions.eq("auditTypeCode", auditTypeCode));
+       cr.addOrder(Order.asc("critCodeOrder"));
+       cr.addOrder(Order.asc("critCode"));
        List<AmAuditToCrit> response = cr.list();
        return response;
     }
@@ -823,6 +833,8 @@ public class CriteriaDAO extends BaseDAO{
        Criteria cr = session.createCriteria(AmPgrpToCrit.class);
        cr.add(Restrictions.in("businessUnit", businessUnits));
        cr.add(Restrictions.eq("partGroup", partGroup));
+       cr.addOrder(Order.asc("critCodeOrder"));
+       cr.addOrder(Order.asc("critCode"));
        List<AmPgrpToCrit> response = cr.list();
        return response;
     }
@@ -837,7 +849,9 @@ public class CriteriaDAO extends BaseDAO{
                         " AND AM_PGRP_TO_CRIT.ORIG_BUSINESS_UNIT = AM_COMM_CRIT.BUSINESS_UNIT \n" +
                         " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
                         " AND AM_PGRP_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
-                        " AND AM_PGRP_TO_CRIT.PART_GROUP = :partGroup");
+                        " AND AM_PGRP_TO_CRIT.PART_GROUP = :partGroup"  +
+                        " ORDER BY CRIT_CODE_ORDER,CRIT_CODE "
+                        );
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -865,7 +879,7 @@ public class CriteriaDAO extends BaseDAO{
             record.setWhoModified((String)element[7]);
             record.setDateModified(element[8] != null ? (Date)element[8] : null);
 //            record.setrStatus((String)element[8]);
-//            record.setCritDesc((String)element[9]);
+            record.setCritDesc((String)element[9]);
             response.add(record);
         }
         return response;
@@ -882,7 +896,7 @@ public class CriteriaDAO extends BaseDAO{
             if (isNewRecord) {
                 session.save(amPartGroupToCrit);
             } else {
-                if(amPartGroupToCrit.getrStatus().equals("I")){
+                if(("I").equals(amPartGroupToCrit.getrStatus())){
                     session.delete(amPartGroupToCrit);
                 } else {
                     session.update(amPartGroupToCrit);
@@ -2077,6 +2091,8 @@ public class CriteriaDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GProcessCodes.class);
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("appliesToAm", "T"));
+        cr.addOrder(Order.asc("processCode"));
         if(!isNullorEmpty(processCode)){
             cr.add(Restrictions.like("processCode", processCode));
         }

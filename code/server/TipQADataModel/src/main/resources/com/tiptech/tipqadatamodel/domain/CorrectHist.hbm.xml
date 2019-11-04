@@ -46,7 +46,7 @@
       </column>
     </property>
     <property name="caSummary" type="string">
-      <column name="CA_SUMMARY">
+      <column length="255" name="CA_SUMMARY">
         <comment>Summary: Description of the CA or NC Document. Used extensively for reports and query screens to save space.</comment>
       </column>
     </property>
@@ -164,7 +164,7 @@
       </column>
     </property>
     <property name="caProject" type="string">
-      <column length="30" name="CA_PROJECT">
+      <column length="50" name="CA_PROJECT">
         <comment>Project Number: Project that the product is ordered for (from host system).</comment>
       </column>
     </property>

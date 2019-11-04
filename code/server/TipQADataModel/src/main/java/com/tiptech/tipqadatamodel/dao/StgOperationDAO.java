@@ -1,4 +1,4 @@
-// LINT_TAG 9CDFF65EEE21D83969DFDED420E2C90B64F060BE9283DFC048198AD18623F4B8
+// LINT_TAG D71B37A1B51B4BF08A027E9E1758307748F5F923CEBA69B36AF894A0A8C8946F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -59,8 +59,8 @@ public class StgOperationDAO {
         cr.add(Restrictions.eq("RStatus", "A"));
         cr.add(Restrictions.eq("operationCode", operationCode));
         // plan details do not exist in bg process yet
-        cr.add(Restrictions.isNull("planNumber"));
-        cr.add(Restrictions.isNull("planRevision"));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
 //        cr.add(Property.forName("routeRev").eq(maxRev));
 //        cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
 //        cr.add(Restrictions.eq("routeNumber", routeNumber)); 
@@ -81,9 +81,8 @@ public class StgOperationDAO {
     public Boolean saveOperation(StgOperation stgOperation, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws IOException, SQLException {
         Boolean response = false;
         Transaction tx = null;
-        Session session = null;
+        Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession();
             validateOperation(stgOperation, logId, agentInfo);
             if (stgOperation.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
@@ -109,7 +108,6 @@ public class StgOperationDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            session.close();
             throw e;
         } finally {
             session.close();

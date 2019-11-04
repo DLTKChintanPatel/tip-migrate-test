@@ -1,0 +1,161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="575" leftMargin="0" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="2.000000000000002"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<parameter name="componentPartSubReports" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="dateRev" class="java.util.Date"/>
+	<field name="phyQuantity" class="java.math.BigDecimal"/>
+	<field name="revisedBy" class="java.lang.String"/>
+	<field name="letter" class="java.lang.String"/>
+	<field name="revision" class="java.lang.Long"/>
+	<field name="quantity" class="java.math.BigDecimal"/>
+	<field name="closCom" class="java.lang.String"/>
+	<field name="attachment" class="java.lang.String"/>
+	<field name="traceableItemsAlloc" class="java.lang.String"/>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<detail>
+		<band height="100" splitType="Stretch">
+			<staticText>
+				<reportElement x="57" y="24" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
+				<text><![CDATA[Date Revised]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="37" y="49" width="99" height="14" uuid="5d9bc3e1-5add-492b-80b2-bfa92d640482"/>
+				<text><![CDATA[Physical Quantity]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="73" width="56" height="14" uuid="fab9a4db-a33b-4a15-866b-948413b25227"/>
+				<text><![CDATA[Revised By]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="344" y="24" width="56" height="14" uuid="20e734a4-45fe-4faa-8392-bfa7ad52ef20"/>
+				<text><![CDATA[Revision]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="344" y="49" width="56" height="14" uuid="a90f22c5-b118-4bcc-9d50-3f27477bea23"/>
+				<text><![CDATA[Quantity]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="149" y="24" width="176" height="14" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
+					<printWhenExpression><![CDATA[new Boolean($F{dateRev}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{dateRev}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="150" y="49" width="153" height="14" uuid="6753edcf-c39e-4680-8e5b-b7767611920d">
+					<printWhenExpression><![CDATA[new Boolean($F{phyQuantity}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{phyQuantity}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="150" y="73" width="406" height="14" uuid="291703f1-648c-445b-9481-aca43fe8844f">
+					<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{revisedBy}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="420" y="24" width="145" height="14" uuid="7fdd677a-7675-4e1d-87db-768bde66592d">
+					<printWhenExpression><![CDATA[new Boolean($F{revision}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="411" y="49" width="145" height="14" uuid="00551305-4a21-4289-a759-04ebdab34bd3">
+					<printWhenExpression><![CDATA[new Boolean($F{quantity}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="2" y="0" width="45" height="20" backcolor="#A1A1A1" uuid="ce77e51e-b537-47ac-8a66-fa38740902c6"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Letter]]></text>
+			</staticText>
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="47" y="0" width="509" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="64" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="93a17253-ed94-4afe-adbf-7021d94f1159">
+					<printWhenExpression><![CDATA[new Boolean($F{closCom}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Closure Comments]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="2" y="18" width="554" height="46" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<printWhenExpression><![CDATA[new Boolean($F{closCom}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA[$F{closCom}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="104a2e65-4e4a-4d8d-a4c8-1022d09c4dc8">
+					<printWhenExpression><![CDATA[new Boolean($F{attachment}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Attachments]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="1" y="18" width="554" height="22" uuid="b26d1f1e-7b36-4918-b866-03b8283ca28a">
+					<printWhenExpression><![CDATA[new Boolean($F{attachment}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{attachment}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="41" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="0" width="148" height="18" backcolor="#A1A1A1" uuid="b4b7f14f-8e30-42e5-846c-62ad692dbab4">
+					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Traceable Items Allocated]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement mode="Opaque" x="149" y="0" width="406" height="18" backcolor="#A1A1A1" uuid="a7f48301-d729-41fb-b105-7ab8ecb64cca">
+					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="1" y="19" width="553" height="22" uuid="7165d825-672e-4609-80be-a6bb631b63ef">
+					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{traceableItemsAlloc}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

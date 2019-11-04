@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.StgWorkCenter" optimistic-lock="version" table="STG_WORK_CENTER">
         <id name="workCenterId" type="long">
-            <column name="WORK_CENTER_ID" precision="10" scale="0"/>
+            <column name="WORK_CENTER_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
             <param name="sequence">STG_WORK_CENTER_SEQ</param>
         </generator>

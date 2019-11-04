@@ -1,4 +1,4 @@
-// LINT_TAG 326C372350F646ED35ACCE6EB83288D5FBF55AFDAC961BFA4F9169761DAD61B8
+// LINT_TAG 18FE63F3F025F64C0DB6AB30CBDA4C28271EEFEF19A12A248CF27D575CAEEF27
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingListRequestDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
@@ -120,6 +121,22 @@ public class RoutingCodeController {
         return response;
     }
     
+    @RequestMapping(value = "/getAllRoutingOpCodes", method = RequestMethod.PUT)
+    public RoutingOpResponseDTO getAllRoutingOpCodes(@RequestBody BaseRequestDTO req){
+        RoutingOpResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = routingCodeService.getAllRoutingOpCodes(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RoutingOpResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
     @RequestMapping(value = "/reactivateRouting", method = RequestMethod.PUT)
     public RoutingUpdateResponseDTO reactivateRouting(@RequestBody RoutingUpdateRequestDTO req){
         RoutingUpdateResponseDTO response = null;
@@ -141,7 +158,7 @@ public class RoutingCodeController {
         RoutingStepRelationResponseDTO response = null;
         try {
             if (req != null && req.validate()) {
-                response = routingCodeService.getRoutingStepRelation(req);
+                response = routingCodeService.getRoutingStepRelation(req, false);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

@@ -1,4 +1,4 @@
-// LINT_TAG 4E15D9B70D2B88CD8130505CEB62491D59C5F978796BD2947D5EF65D980C7BA5
+// LINT_TAG 3F7CADBCE07C025EEEE1EEED6E27041CB2B20BE51035A06DF74AC1FEEE8ECC1F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -177,6 +177,8 @@ public class BusinessUnitDTO{
      private String workOrderAsLotCode;
      private String useCauseCodePaymentDisp;
      private String materialTransaction;
+     private String allowMultiTime;
+     
      // Non db field for tree list AC
      private String parentId;
 
@@ -1446,6 +1448,14 @@ public class BusinessUnitDTO{
 
     public void setMaterialTransaction(String materialTransaction) {
         this.materialTransaction = materialTransaction;
+    }
+
+    public String getAllowMultiTime() {
+        return allowMultiTime;
+    }
+
+    public void setAllowMultiTime(String allowMultiTime) {
+        this.allowMultiTime = allowMultiTime;
     }
 
     @Override

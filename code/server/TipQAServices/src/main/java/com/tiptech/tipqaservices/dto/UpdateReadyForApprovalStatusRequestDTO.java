@@ -1,4 +1,4 @@
-// LINT_TAG BF822E8381BAB004DD05D291616D8D25362A372A8981E6F7562A02ECA8341E75
+// LINT_TAG 933189746D9EF3C11E81D9DCBD77F6F0B4AC0782854C16490CC9F8CF38A47A50
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -11,11 +11,10 @@ public class UpdateReadyForApprovalStatusRequestDTO extends BaseDTO{
     public long specInstSn;
     public String planItem;
     public Long planNumber;
-    public Long planRivision;
     public String businessUnit;
     public String itemValue;
     public String gPlanningApprovalType;
-    public long planRevision;
+    public Long planRevision;
 
     public long getSpecInstSn() {
         return specInstSn;
@@ -34,19 +33,19 @@ public class UpdateReadyForApprovalStatusRequestDTO extends BaseDTO{
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
     }
 
-    public Long getPlanRivision() {
-        return planRivision;
+    public Long getPlanRevision() {
+        return (planRevision != null ? planRevision : 0L);
     }
 
-    public void setPlanRivision(Long planRivision) {
-        this.planRivision = planRivision;
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
     public String getBusinessUnit() {
@@ -73,14 +72,7 @@ public class UpdateReadyForApprovalStatusRequestDTO extends BaseDTO{
         this.gPlanningApprovalType = gPlanningApprovalType;
     }
 
-    public long getPlanRevision() {
-        return planRevision;
-    }
-
     public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
     }
-
-   
-
 }

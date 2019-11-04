@@ -17,7 +17,7 @@
       </column>
     </property>
     <property name="businessUnit" type="string">
-      <column length="3" name="BUSINESS_UNIT">
+      <column length="3" name="BUSINESS_UNIT" not-null="true">
       </column>
     </property>
     <property name="specInstSn" type="java.lang.Long">

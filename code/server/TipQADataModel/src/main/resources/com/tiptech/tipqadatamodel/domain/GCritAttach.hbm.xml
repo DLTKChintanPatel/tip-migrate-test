@@ -21,7 +21,7 @@
             </column>
         </property>
         <property name="filename" type="string">
-            <column name="FILENAME">
+            <column length="255" name="FILENAME">
                 <comment>Path and Filename of the linked attachment file.</comment>
             </column>
         </property>

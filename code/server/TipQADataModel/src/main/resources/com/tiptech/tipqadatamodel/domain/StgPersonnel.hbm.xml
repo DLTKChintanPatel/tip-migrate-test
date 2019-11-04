@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgPersonnel" optimistic-lock="version" table="STG_PERSONNEL">
         <comment>Interface Loginid and Personnel Table.</comment>
         <id name="stgPersonnelId" type="long">
-            <column name="STG_PERSONNEL_ID" precision="10" scale="0"/>
+            <column name="STG_PERSONNEL_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_PERSONNEL_SEQ</param>
             </generator>

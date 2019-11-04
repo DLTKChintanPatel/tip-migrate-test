@@ -14,21 +14,21 @@
             <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="parentName" type="string">
-            <column name="P_NAME" not-null="true">
+            <column length="50" name="P_NAME" not-null="true">
             </column>
         </property>
         <property name="childName" type="string">
-            <column name="C_NAME" not-null="true">
+            <column length="50" name="C_NAME" not-null="true">
             </column>
         </property>
         <property name="partNumber" type="string">
             <column length="50" name="PART_NUMBER"/>
         </property>
         <property name="description" type="string">
-            <column length="20" name="DESCRIPTION" not-null="true"/>
+            <column length="240" name="DESCRIPTION"/>
         </property>
-        <property name="quantity" type="long">
-            <column name="QTY">
+        <property name="quantity" type="long" not-null="true">
+            <column name="QTY" not-null="true">
             </column>
         </property>
         <property name="scheduledDate" type="timestamp">

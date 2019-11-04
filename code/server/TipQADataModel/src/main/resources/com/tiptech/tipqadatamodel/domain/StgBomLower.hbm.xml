@@ -5,7 +5,7 @@
   <class name="com.tiptech.tipqadatamodel.domain.StgBomLower" optimistic-lock="version" table="STG_BOM_LOWER">
     <comment></comment>
     <id name="bomLowerId" type="long">
-      <column name="BOM_LOWER_ID" precision="10" scale="0"/>
+      <column name="BOM_LOWER_ID" precision="10" scale="0" not-null="true"/>
       <generator class="native">
         <param name="sequence">STG_BOM_LOWER_SEQ</param>
       </generator>
@@ -120,6 +120,9 @@
     </property>
     <property name="attachmentGrp" type="long">
       <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="stepOrder" type="java.lang.Long">
+      <column name="STEP_ORDER" precision="10" scale="0"/>
     </property>
 
   </class>

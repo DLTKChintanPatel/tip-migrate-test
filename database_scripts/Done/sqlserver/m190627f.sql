@@ -9,13 +9,50 @@
  New Fields: 
 */
 
-CREATE TABLE OP_CRIT_REQ_TOOLS (
-  OP_CRIT_REQ_TOOLS_Pk numeric(10,0) IDENTITY(1,1) NOT NULL,
-  OPERATION_CODE nvarchar(15) NOT NULL,
-  REVISION numeric(10,0) NOT NULL,
-  BUSINESS_UNIT nvarchar(3) NOT NULL,
-  ASSET_NAME nvarchar(32) NOT NULL,
-  ASSET_TYPE nvarchar(1) NOT NULL
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190627f'
 
-Alter Table OP_CRIT_REQ_TOOLS Add Constraint OP_CRIT_REQ_TOOLS_PK Primary Key (OP_CRIT_REQ_TOOLS_PK);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE OP_CRIT_REQ_TOOLS (
+	  OP_CRIT_REQ_TOOLS_Pk numeric(10,0) IDENTITY(1,1) NOT NULL,
+	  OPERATION_CODE nvarchar(15) NOT NULL,
+	  REVISION numeric(10,0) NOT NULL,
+	  BUSINESS_UNIT nvarchar(3) NOT NULL,
+	  ASSET_NAME nvarchar(32) NOT NULL,
+	  ASSET_TYPE nvarchar(1) NOT NULL
+	);
+	
+end
+go
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190627f'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	Alter Table OP_CRIT_REQ_TOOLS Add Constraint OP_CRIT_REQ_TOOLS_PK Primary Key (OP_CRIT_REQ_TOOLS_PK);
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

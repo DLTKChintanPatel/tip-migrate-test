@@ -9,16 +9,51 @@
  New Fields: 
 */
 
-CREATE TABLE RI_SUB_TIER_ASSOCIATION (
-  RI_SUB_TIER_ASSOCIATION_PK numeric(10,0) NOT NULL IDENTITY(1,1),
-  RI_RECORD_PK numeric(10,0) NOT NULL,
-  BUSINESS_UNIT nvarchar(3) NOT NULL,
-  SUB_TIER_SUPPLIER_NAME nvarchar(80),
-  SUB_TIER_SUPPLIER_NUMBER nvarchar(30),
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190627h'
 
-Alter Table RI_SUB_TIER_ASSOCIATION Add Constraint RI_SUB_TIER_ASSOCIATION_PK Primary Key (RI_SUB_TIER_ASSOCIATION_PK);
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE RI_SUB_TIER_ASSOCIATION (
+	  RI_SUB_TIER_ASSOCIATION_PK numeric(10,0) NOT NULL IDENTITY(1,1),
+	  RI_RECORD_PK numeric(10,0) NOT NULL,
+	  BUSINESS_UNIT nvarchar(3) NOT NULL,
+	  SUB_TIER_SUPPLIER_NAME nvarchar(80),
+	  SUB_TIER_SUPPLIER_NUMBER nvarchar(30),
+	);
+	
+end
+go
 
-CREATE UNIQUE INDEX RI_SUB_TIER_ASSOCIATION ON RI_SUB_TIER_ASSOCIATION (RI_RECORD_PK, BUSINESS_UNIT, SUB_TIER_SUPPLIER_NAME, SUB_TIER_SUPPLIER_NUMBER);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190627h'
 
-Insert Into SQL_UPDATE values ('m190627h', '7.10.11', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	Alter Table RI_SUB_TIER_ASSOCIATION Add Constraint RI_SUB_TIER_ASSOCIATION_PK Primary Key (RI_SUB_TIER_ASSOCIATION_PK);
+
+    CREATE UNIQUE INDEX RI_SUB_TIER_ASSOCIATION ON RI_SUB_TIER_ASSOCIATION (RI_RECORD_PK, BUSINESS_UNIT, SUB_TIER_SUPPLIER_NAME, SUB_TIER_SUPPLIER_NUMBER);
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

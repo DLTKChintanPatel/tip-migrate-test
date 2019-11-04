@@ -1,4 +1,4 @@
-// LINT_TAG A99BBFC48FB13F04EC97A889D26917E0430ACFC0A3628CC059616B08468534FF
+// LINT_TAG BC08B6F5B75E61D7F11A475B032D4DB273CF2326DC0506703C878BF99DF60575
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -380,6 +380,7 @@ public class NcTypeHistDTO {
     private String validateOnSubassyAppliesTo;
     // from ext
     private String lockCommodity;
+    private String lockPnRevFldGen;
     private String commodityValidate;
     private String endusePartModelValidate;
     private String lockPartFam;
@@ -393,7 +394,6 @@ public class NcTypeHistDTO {
     private String lockSubstepOrder;
     private String lockNcEndItemSn;
     private String forceDefectLoc;
-    //Non DB Field
     private String notiTempltWarnUser;
     private String notiTempltEscalation;
     private String notiTempltAssigned;
@@ -3422,46 +3422,6 @@ public class NcTypeHistDTO {
         this.forceDefectLoc = forceDefectLoc;
     }
 
-    public String getNotiTempltWarnUser() {
-        return notiTempltWarnUser;
-    }
-
-    public void setNotiTempltWarnUser(String notiTempltWarnUser) {
-        this.notiTempltWarnUser = notiTempltWarnUser;
-    }
-
-    public String getNotiTempltEscalation() {
-        return notiTempltEscalation;
-    }
-
-    public void setNotiTempltEscalation(String notiTempltEscalation) {
-        this.notiTempltEscalation = notiTempltEscalation;
-    }
-
-    public String getNotiTempltAssigned() {
-        return notiTempltAssigned;
-    }
-
-    public void setNotiTempltAssigned(String notiTempltAssigned) {
-        this.notiTempltAssigned = notiTempltAssigned;
-    }
-
-    public String getNotiTempltApproved() {
-        return notiTempltApproved;
-    }
-
-    public void setNotiTempltApproved(String notiTempltApproved) {
-        this.notiTempltApproved = notiTempltApproved;
-    }
-
-    public String getNotiTempltTaskCompleted() {
-        return notiTempltTaskCompleted;
-    }
-
-    public void setNotiTempltTaskCompleted(String notiTempltTaskCompleted) {
-        this.notiTempltTaskCompleted = notiTempltTaskCompleted;
-    }
-
     public String getUseEmailForNc() {
         return useEmailForNc;
     }
@@ -3486,12 +3446,60 @@ public class NcTypeHistDTO {
         this.useEmailForTaskCompleted = useEmailForTaskCompleted;
     }
 
+    public String getLockPnRevFldGen() {
+        return lockPnRevFldGen;
+    }
+
+    public void setLockPnRevFldGen(String lockPnRevFldGen) {
+        this.lockPnRevFldGen = lockPnRevFldGen;
+    }
+
+    public String getNotiTempltWarnUser() {
+        return notiTempltWarnUser;
+    }
+
+    public void setNotiTempltWarnUser(String notiTmpltWarnUser) {
+        this.notiTempltWarnUser = notiTmpltWarnUser;
+    }
+
+    public String getNotiTempltEscalation() {
+        return notiTempltEscalation;
+    }
+
+    public void setNotiTempltEscalation(String notiTmpltEscalation) {
+        this.notiTempltEscalation = notiTmpltEscalation;
+    }
+
+    public String getNotiTempltAssigned() {
+        return notiTempltAssigned;
+    }
+
+    public void setNotiTempltAssigned(String notiTmpltAssigned) {
+        this.notiTempltAssigned = notiTmpltAssigned;
+    }
+
+    public String getNotiTempltApproved() {
+        return notiTempltApproved;
+    }
+
+    public void setNotiTempltApproved(String notiTmpltApproved) {
+        this.notiTempltApproved = notiTmpltApproved;
+    }
+
+    public String getNotiTempltTaskCompleted() {
+        return notiTempltTaskCompleted;
+    }
+
+    public void setNotiTempltTaskCompleted(String notiTmpltTaskCompleted) {
+        this.notiTempltTaskCompleted = notiTmpltTaskCompleted;
+    }
+
     public String getNotiTempltReassigned() {
         return notiTempltReassigned;
     }
 
-    public void setNotiTempltReassigned(String notiTempltReassigned) {
-        this.notiTempltReassigned = notiTempltReassigned;
+    public void setNotiTempltReassigned(String notiTmpltReassigned) {
+        this.notiTempltReassigned = notiTmpltReassigned;
     }
     
 }

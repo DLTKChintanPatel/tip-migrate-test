@@ -55,86 +55,9 @@ public class GtCommCrit  extends DomainBase {
      private String allowAttributeSpecs;
      private String appliesToPmUses;
      private String appliesToPmIntervals;
+     private Long minimumDecimalPrecision;
 
-    public GtCommCrit() {
-    }
-
-	
-    public GtCommCrit(long gtCommCritPk, long critSn, String critCode, long critRev, String measurementReq, String alwNumValues, String newArticle, String calArticle, long attachmentGrp, String businessUnit, String passFailRequired, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals) {
-        this.gtCommCritPk = gtCommCritPk;
-        this.critSn = critSn;
-        this.critCode = critCode;
-        this.critRev = critRev;
-        this.measurementReq = measurementReq;
-        this.alwNumValues = alwNumValues;
-        this.newArticle = newArticle;
-        this.calArticle = calArticle;
-        this.attachmentGrp = attachmentGrp;
-        this.businessUnit = businessUnit;
-        this.passFailRequired = passFailRequired;
-        this.appliesToPmNewArticle = appliesToPmNewArticle;
-        this.appliesToPmMonthly = appliesToPmMonthly;
-        this.appliesToPmQuarterly = appliesToPmQuarterly;
-        this.appliesToPmSemiAnnual = appliesToPmSemiAnnual;
-        this.appliesToPmAnnual = appliesToPmAnnual;
-        this.attachmentGrpTemplate = attachmentGrpTemplate;
-        this.appliesToPmWeekly = appliesToPmWeekly;
-        this.measurementType = measurementType;
-        this.toleranceType = toleranceType;
-        this.preloadQtyType = preloadQtyType;
-        this.attachmentGrpViewable = attachmentGrpViewable;
-        this.toolNumbersRequired = toolNumbersRequired;
-        this.allowAttributeSpecs = allowAttributeSpecs;
-        this.appliesToPmUses = appliesToPmUses;
-        this.appliesToPmIntervals = appliesToPmIntervals;
-    }
-    public GtCommCrit(long gtCommCritPk, long critSn, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String newArticle, String calArticle, Long instMtsn, String skillLevel, String classification, long attachmentGrp, String businessUnit, String passFailRequired, String units2, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals) {
-       this.gtCommCritPk = gtCommCritPk;
-       this.critSn = critSn;
-       this.critCode = critCode;
-       this.critRev = critRev;
-       this.critDesc = critDesc;
-       this.measurementReq = measurementReq;
-       this.alwNumValues = alwNumValues;
-       this.critDate = critDate;
-       this.whoModified = whoModified;
-       this.specMin = specMin;
-       this.specMax = specMax;
-       this.target = target;
-       this.newArticle = newArticle;
-       this.calArticle = calArticle;
-       this.instMtsn = instMtsn;
-       this.skillLevel = skillLevel;
-       this.classification = classification;
-       this.attachmentGrp = attachmentGrp;
-       this.businessUnit = businessUnit;
-       this.passFailRequired = passFailRequired;
-       this.units2 = units2;
-       this.appliesToPmNewArticle = appliesToPmNewArticle;
-       this.appliesToPmMonthly = appliesToPmMonthly;
-       this.appliesToPmQuarterly = appliesToPmQuarterly;
-       this.appliesToPmSemiAnnual = appliesToPmSemiAnnual;
-       this.appliesToPmAnnual = appliesToPmAnnual;
-       this.attachmentGrpTemplate = attachmentGrpTemplate;
-       this.appliesToPmWeekly = appliesToPmWeekly;
-       this.negativeTolerance = negativeTolerance;
-       this.bilateralTolerance = bilateralTolerance;
-       this.positiveTolerance = positiveTolerance;
-       this.measurementType = measurementType;
-       this.toleranceType = toleranceType;
-       this.preloadQtyType = preloadQtyType;
-       this.numberRowsPerPiece = numberRowsPerPiece;
-       this.attachmentGrpViewable = attachmentGrpViewable;
-       this.gdtPrimary = gdtPrimary;
-       this.gdtDescription = gdtDescription;
-       this.toolNumbersRequired = toolNumbersRequired;
-       this.minimumNumberToolsRequired = minimumNumberToolsRequired;
-       this.allowAttributeSpecs = allowAttributeSpecs;
-       this.appliesToPmUses = appliesToPmUses;
-       this.appliesToPmIntervals = appliesToPmIntervals;
-    }
-   
-    public long getGtCommCritPk() {
+     public long getGtCommCritPk() {
         return this.gtCommCritPk;
     }
     
@@ -435,6 +358,17 @@ public class GtCommCrit  extends DomainBase {
     public void setAppliesToPmIntervals(String appliesToPmIntervals) {
         this.appliesToPmIntervals = appliesToPmIntervals;
     }
+
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
+
+    
+    
 }
 
 

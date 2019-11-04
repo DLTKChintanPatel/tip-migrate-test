@@ -27,11 +27,11 @@ cd DbUpdater\DBUpdaterApplication
 call mvn clean && call mvn compile && call mvn install -DserverHash=%serverHash% -DclientHash=%clientHash%
 cd ..
 copy /B DBUpdaterApplication\target\DB-Updater.jar ..\product\DB-Updater.jar
-copy /B DBUpdaterApplication\target\DB-Updater.jar ..\sqm_installer\sm_installation_root\TipQAWeb.war
+copy /B DBUpdaterApplication\target\DB-Updater.jar ..\sqm_installer\sm_installation_root\DB-Updater.jar
 
 
 cd ..
 cd sqm_installer
-call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.05"
+call builder-cli build TIPQA.xml --setvars project.outputDirectory=../product/ project.version="10.0.0-TIPWEB.07Test.01"
 cd ..
 cd TipQABase

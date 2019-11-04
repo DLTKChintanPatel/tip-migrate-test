@@ -1,4 +1,4 @@
-// LINT_TAG 5E05F1BC32C9E57C3500A9406C5E02FB53634BABD4F455D357439A7E71D21426
+// LINT_TAG 9AB3A98BA1ED95A9FF781AD180ADDB8FE06690B75AE1E70371FD050EA72371D4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -145,7 +145,6 @@ public class NonconformanceTaskService {
         List<NcTaskPlanDTO> responseList = new ArrayList<>();
         List<NcTaskPlanDTO> ncTaskPlans = request.getNcTaskPlans();
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
-        NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
         NcTypeHistDTO ncTypeHistObj = ncTypeDAO.getNcTypeHistForBu(ncRecord.getNcType(), ncRecord.getNcTypeRev(), ncRecord.getBusinessUnit());
         List<NcTaskPlan> ncTaskPlansFromDb = nonconformanceTaskDAO.getNcTaskPlansFromDb(request.getBusinessUnit(), request.getNcsn(), request.getLetters(), request.getLineNumbers());
         boolean haveWhoResp = false;
@@ -180,7 +179,7 @@ public class NonconformanceTaskService {
             if(isNew){
                 canSave = true;
                 ncTaskPlanDTO.setRevision(1);
-                updateTaskPlan(ncTaskPlanDTO, ncTaskPlan, request, ncTypeHist, isNew, ncRecord);
+                updateTaskPlan(ncTaskPlanDTO, ncTaskPlan, request, ncTypeHistObj, isNew, ncRecord);
                 this.updateNcTaskPlanMemoText(ncTaskPlanDTO);
                 BeanUtils.copyProperties(ncTaskPlanDTO, ncTaskPlan);
                 if(!isNullorEmpty(ncTaskPlanDTO.getAssignTo())) {
@@ -193,7 +192,7 @@ public class NonconformanceTaskService {
                 NcTaskPlan ncTaskPlanOrig = ncTaskPlansFromDb.get(ncTaskPlanDTO.getIndex());
                 BeanUtils.copyProperties(ncTaskPlanOrig, ncTaskPlan);
                 String[] excludedProperties = {"ncTaskPlanPk", "nextEscDate", "dateModified", "dateCompleted", "dateInspected", "isResultTextRevised", "isTaskPlanTextRevised", "revision"};
-                updateTaskPlan(ncTaskPlanDTO, ncTaskPlanOrig, request, ncTypeHist, isNew, ncRecord);
+                updateTaskPlan(ncTaskPlanDTO, ncTaskPlanOrig, request, ncTypeHistObj, isNew, ncRecord);
                 updateNcTaskPlanMemoText(ncTaskPlanDTO);
                 BeanUtils.copyProperties(ncTaskPlanDTO, ncTaskPlan);
                 ncTaskPlan.setNcTaskPlanPk(ncTaskPlanOrig.getNcTaskPlanPk());
@@ -217,10 +216,10 @@ public class NonconformanceTaskService {
                 ncTaskPlan.setDateModified(dateUtils.getCurrentDBDate());
                 nonconformanceTaskDAO.saveNcTaskPlan(ncTaskPlan);
                 if(assignedToNewUser && "T".equals(ncTypeHistObj.getSendTaskEmailAssigned())) {
-                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, true);
+                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltAssigned(), null, true, "", null);
                 }
                 if(taskPlanCompleted && "T".equals(ncTypeHistObj.getSendTaskEmailPrior())) {
-                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, true);
+                    notificationTemplateService.writeEmailRecordForNc(ncRecord, ncTypeHistObj.getNotiTempltTaskCompleted(), null, true, "", null);
                 }
                 // send email
             }
@@ -242,12 +241,12 @@ public class NonconformanceTaskService {
         }
         
         response.setNcTaskPlans(responseList);
-        Nonconform updatedNcRecord = performActionBasedOnSetup(ncRecord, ncTypeHist, newWhoResp);
+        Nonconform updatedNcRecord = performActionBasedOnSetup(ncRecord, ncTypeHistObj, newWhoResp);
         response.setNcRecord(updatedNcRecord);
         return response;
     }
     
-    private void setNextEscalationDate(NcTaskPlanDTO ncTaskPlan, NcTypeHist ncTypeHist, String businessUnit) throws SQLException{
+    private void setNextEscalationDate(NcTaskPlanDTO ncTaskPlan, NcTypeHistDTO ncTypeHist, String businessUnit) throws SQLException{
         if(ncTypeHist.getTaskEscNotify()!= null && ncTypeHist.getTaskEscNotify() > 0){
             Date baseDate = null;
             if(!isNull(ncTaskPlan.getDateExtended())){
@@ -269,7 +268,7 @@ public class NonconformanceTaskService {
         }
     }
     
-    private Nonconform performActionBasedOnSetup(Nonconform ncRecord, NcTypeHist ncTypeHist, String whoResp) throws Exception{
+    private Nonconform performActionBasedOnSetup(Nonconform ncRecord, NcTypeHistDTO ncTypeHist, String whoResp) throws Exception{
         // rjw 5/2/18: Changes here need to be reviewed for changes also in
         //  nonconformanceService.processNcToCLS
         Nonconform ncResponse = null;
@@ -284,7 +283,7 @@ public class NonconformanceTaskService {
                             nonconformanceService.insertDataInIntermediateStatses(ncRecord, true);
                         ncRecord.setNcStatus("CLS");
                         ncRecord.setNcDateCls(dateUtils.getCurrentDBDate());
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS");                        
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "PROCESS", "", true);                        
                         // TODO: send email for NC Approved
                     }
 // rjw 5/22/2018: This makes no sense, believe it was an issue when we merged all servers
@@ -297,12 +296,12 @@ public class NonconformanceTaskService {
 //                    }
                 }else{
                     if(ncTypeHist.getAssignAuthorAfterTaskplan().equals("T")){
-                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "REASSIGN");
+                        ncResponse = nonconformanceService.updateNc(ncRecord, null, false, "REASSIGN", "", true);
                     }
                 }
             } else if (!isNullorEmpty(whoResp)) {
                 ncRecord.setNcWhoResp(whoResp);
-                ncResponse = nonconformanceService.updateNc(ncRecord, null, true, "REASSIGN");                
+                ncResponse = nonconformanceService.updateNc(ncRecord, null, true, "REASSIGN", "", true);                
             }
         }
         
@@ -322,7 +321,7 @@ public class NonconformanceTaskService {
         }
     }
     
-    private void updateTaskPlan(NcTaskPlanDTO ncTaskPlanDTO, NcTaskPlan ncTaskPlanOrig, NcTaskPlanUpdateDTO request, NcTypeHist ncTypeHist, boolean isNew, Nonconform ncRecord) throws SQLException, Exception {
+    private void updateTaskPlan(NcTaskPlanDTO ncTaskPlanDTO, NcTaskPlan ncTaskPlanOrig, NcTaskPlanUpdateDTO request, NcTypeHistDTO ncTypeHist, boolean isNew, Nonconform ncRecord) throws SQLException, Exception {
         
         //Change in date extended
         if((!isNull(ncTaskPlanDTO.getDateExtended()) && isNull(ncTaskPlanOrig.getDateExtended())) || (( !isNull(ncTaskPlanDTO.getDateExtended()) && !ncTaskPlanDTO.getDateExtended().equals(ncTaskPlanOrig.getDateExtended())))){

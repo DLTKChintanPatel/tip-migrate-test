@@ -9,14 +9,34 @@
  New Fields: 
 */
 
+DECLARE 
+  filename varchar(10);
+  res NUMBER;
+  seqval NUMBER;
 BEGIN
-  DECLARE
-    seqval NUMBER;
-  BEGIN
-    SELECT (NVL(MAX(G_DASHBOARD_CHART_PK),0) + 1) INTO seqval FROM G_DASHBOARD_CHART;
-    EXECUTE immediate('CREATE SEQUENCE G_DASHBOARD_CHART_SEQ MINVALUE 0 START WITH '||seqval||'INCREMENT BY 1 CACHE 20');
-  END;
+  filename := 'o190909a';
+  res := update_begin_step(filename, '7.10.11');
+  if res = 1 then
+    Begin
+      dbms_output.put_line(concat('skipped ', filename));
+      RETURN;
+    End;
+  Else
+    Begin
+	  dbms_output.put_line(concat('execute ', filename));
+	  -- ----------------------------------------------------------------------
+	  --			Put all SQL statements here
+	  -- ----------------------------------------------------------------------
+	  SELECT (NVL(MAX(G_DASHBOARD_CHART_PK),0) + 1) INTO seqval FROM G_DASHBOARD_CHART;
+      EXECUTE immediate('CREATE SEQUENCE G_DASHBOARD_CHART_SEQ MINVALUE 0 START WITH '||seqval||'INCREMENT BY 1 CACHE 20');
+	  
+	  -- ----------------------------------------------------------------------
+	  -- This EXECUTE MUST be here to prevent this batch from running again
+	  -- ----------------------------------------------------------------------
+	  update_end_step(filename);
+	  commit;
+	  
+    end;
+  End If;	 
 END;
 /
-
-Insert Into SQL_UPDATE values ('o190909a', '7.10.11', SYSDATE, SYSDATE);

@@ -1,4 +1,4 @@
-// LINT_TAG 5D05C3E3DE4142D3DB7FD333C5433A079B3820E62578B53247EDB3BF2BCD5034
+// LINT_TAG E5E2EAB53676EC425AA140284618DFC75FCBB4B17D49EB7310180569DB02315F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmNotifications;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DmChildDocsResponseDTO;
 import java.util.List;
@@ -21,6 +22,7 @@ public class DmDocumentNextStatusResponseDTO extends BaseDTO{
     private DmDocument dmDocument;
     private Boolean isCreateApprovalGroup;
     private List<DmAppr> dmApprGroup;
+    private List<DmNotifications> dmNotifications;
     
     //used for WR-REL Validation and processing DM's in same state
     List<DmChildDocsResponseDTO> childDocsFailures;
@@ -55,6 +57,14 @@ public class DmDocumentNextStatusResponseDTO extends BaseDTO{
 
     public void setDmApprGroup(List<DmAppr> dmApprGroup) {
         this.dmApprGroup = dmApprGroup;
+    }
+
+    public List<DmNotifications> getDmNotifications() {
+        return dmNotifications;
+    }
+
+    public void setDmNotifications(List<DmNotifications> dmNotifications) {
+        this.dmNotifications = dmNotifications;
     }
     
     

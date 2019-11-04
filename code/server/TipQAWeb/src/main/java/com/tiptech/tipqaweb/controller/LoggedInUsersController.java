@@ -1,10 +1,11 @@
-// LINT_TAG 2A96A87749F601B2E6AEC413D0A4077852EDEDD8A8F800EDADC185F7D6EA62B8
+// LINT_TAG 5BD17B0A1B81E7732885C265B77858F82D64F52EC430D35DB3BFC1909EFB8165
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.LoggedInUsersRequestDTO;
 import com.tiptech.tipqaservices.dto.LoggedInUsersResponseDTO;
 import com.tiptech.tipqaservices.service.LoggedInUsersService;
+import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -35,23 +36,26 @@ public class LoggedInUsersController {
     }
 
     @RequestMapping(value = "/deleteLoggedInUsers", method = RequestMethod.PUT)
-    public void deleteLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request) {
+    public void deleteLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request, HttpServletRequest req) {
+        String sessionId = req.getSession().getId();
         try {
-            loggedInUsersService.deleteLoggedInUsers(request);
+            loggedInUsersService.deleteLoggedInUsers(request, sessionId);
         } catch (Throwable e) {
             logger.error(e.getMessage(), e);
         }
     }
 
     @RequestMapping(value = "/saveOrUpdateLoggedInUsers", method = RequestMethod.PUT)
-    public void saveOrUpdateLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request) {
+    public void saveOrUpdateLoggedInUsers(@RequestBody LoggedInUsersRequestDTO request, HttpServletRequest req) {
+        String sessionId = req.getSession().getId();
         try {
             if (request.getApi().toLowerCase().contains("logout")) {
-                loggedInUsersService.deleteLoggedInUsers(request);
+                loggedInUsersService.deleteLoggedInUsers(request, sessionId);
             } else {
-                loggedInUsersService.saveOrUpdateLoggedInUsers(request);
+                loggedInUsersService.saveOrUpdateLoggedInUsers(request, sessionId);
             }
         } catch (Throwable e) {
+            e.printStackTrace();
             logger.error(e.getMessage(), e);
         }
     }

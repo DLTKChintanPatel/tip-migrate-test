@@ -1,4 +1,4 @@
-// LINT_TAG B985D14D914FF3CF82DE1AF01C88CD2448F98E36C79B3CEA32EE3D72BFBBBBB9
+// LINT_TAG 3BBE7A14653D4BEC07F9E60ABB181C334350B06631697EB46028D055B979D763
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +86,6 @@ import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GProgramCode;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
-import com.tiptech.tipqadatamodel.domain.GRouteCode;
 import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GStandardText;
@@ -101,6 +100,7 @@ import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiSerial;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnPwadmin;
+import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AuditFindFormResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BinLocationDTO;
@@ -109,6 +109,7 @@ import com.tiptech.tipqadatamodel.dto.ClauseCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.DMDocumentDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeFindFormRequestDTO;
 import com.tiptech.tipqadatamodel.dto.DefectCodeListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindAssigneeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAltItemRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormAmCommonCriteriaResponseDTO;
@@ -117,7 +118,6 @@ import com.tiptech.tipqadatamodel.dto.FindFormCauseCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionRequestDTO;
-import com.tiptech.tipqadatamodel.dto.FindFormCorrectiveActionResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormCustomerRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormDefectLocationRequestDTO;
@@ -167,6 +167,7 @@ import com.tiptech.tipqadatamodel.dto.ProgramCodeListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryIpCommonCriteriaRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RiPoLineItemDTO;
 import com.tiptech.tipqadatamodel.dto.ReceiverTracebilityDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeDTO;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import static com.tiptech.tipqadatamodel.util.StringHelper.simpleStringToBoolean;
 import com.tiptech.tipqaservices.dto.AssigneeRecordDataDTO;
@@ -233,7 +234,9 @@ import com.tiptech.tipqaservices.dto.TmCourseTemplateListResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkShiftFindFormResponseDTO;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import org.apache.logging.log4j.LogManager;
@@ -472,26 +475,30 @@ public class LookupService {
         List<GItemMaster> gItemMasterList = itemDao.findPartNumberList(buList, request, gSetup.getMaxRecordCount());
         List<GItemMasterExt> itemMasterExt = itemDao.getItemMasterExtList(request.getPartNumber(), buList);
         List<GItemMaster> filteredItemMaster = new ArrayList<>();
+        List<ExportItemDTO<GItemMaster>> expitems = new ArrayList<>();
         for (GItemMaster item : gItemMasterList) {
-            if (!exportLicenseSvc.exportRestricted(item, "", true)) {
-                System.out.println("part number: " + item.getPartNumber());
-                item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
-                item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
-                item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
-                item.setRiPlanningRequiredBoolean(simpleStringToBoolean(item.getRiPlanningRequired()));
-                //Item Type besides "E" needs to display
-                if (item.getItemType().equals("E")) {
-                    item.setItemTypeFullName("Engineering");
-                }
-                
-                for(GItemMasterExt itemExt : itemMasterExt) {
-                    if(item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
-                        item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
-                        break;
-                    }
-                }
-                filteredItemMaster.add(item);
+            expitems.add(new ExportItemDTO<>(item.getPartNumber(), item.getProprietary(), item.getCountryCode(), item));
+        }
+        gItemMasterList = exportLicenseSvc.filterExportUnrestricted(expitems);
+        for (GItemMaster item : gItemMasterList) {
+            System.out.println("part number: " + item.getPartNumber());
+            item.setItemBuyBoolean(simpleStringToBoolean(item.getItemBuy()));
+            item.setItemMakeBoolean(simpleStringToBoolean(item.getItemMake()));
+            item.setInspRequiredBoolean(simpleStringToBoolean(item.getInspRequired()));
+            item.setRiPlanningRequiredBoolean(simpleStringToBoolean(item.getRiPlanningRequired()));
+            //Item Type besides "E" needs to display
+            if (item.getItemType().equals("E")) {
+                item.setItemTypeFullName("Engineering");
             }
+
+            for (GItemMasterExt itemExt : itemMasterExt) {
+                if (item.getPartNumber().equals(itemExt.getPartNumber()) && item.getBusinessUnit().equals(itemExt.getBusinessUnit())) {
+                    item.setPlanningApprovalType(itemExt.getPlanningApprovalType());
+                    item.setTraceByInventoryItemNumber(itemExt.getTraceByInventoryItemNumber());
+		    break;
+                }
+            }
+            filteredItemMaster.add(item);
         }
         logger.debug("findPartNumberList count=" + filteredItemMaster.size());
 
@@ -632,6 +639,9 @@ public class LookupService {
     public FindFormCustomerListResponseDTO getCustomerList(FindFormCustomerRequestDTO req) {
         FindFormCustomerListResponseDTO response = new FindFormCustomerListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            req.setCustomer(userInfo.getRestrictCustomer());
+        }
         response.setCustomerList(customerDAO.getCustomerList(req, businessUnitList));
         return response;
     }
@@ -697,15 +707,15 @@ public class LookupService {
         return response;
     }
 
-    public FindFormRouteCodeResponseDTO getRouteCodeList(FindFormRouteCodeRequestDTO req) {
+    public FindFormRouteCodeResponseDTO getRouteCodeFindFormList(FindFormRouteCodeRequestDTO req) {
         FindFormRouteCodeResponseDTO response = new FindFormRouteCodeResponseDTO();
         List<String> businessUnits = new ArrayList<>();
-        if(req.isCurrentBusinessUnitOnly() == true) {            
+        if(req.isCurrentBusinessUnitOnly() == true) {
             businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         } else {
             businessUnits.add(req.getBusinessUnit());
         }
-        List<GRouteCode> routeCodeList = routeCodeDAO.getRouteCodeFindForm(req, businessUnits);
+        List<RouteCodeDTO> routeCodeList = routeCodeDAO.getRouteCodeFindFormList(req, businessUnits);
         response.setRouteCodeList(routeCodeList);
         return response;
     }
@@ -827,7 +837,7 @@ public class LookupService {
             String str = "G_REPAIR_ORDERS.QTY_IN_WIP = '" + req.getQtyInWip() + "'";
             criteria.add(str);
         }
-        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList(bu, criteria);
+        List<GRepairOrders> repairOrderList = gRepairOrdersDAO.findRepairOrderList(bu, userInfo.getRestrictCustomer(), criteria);
 
         response.setRepairOrderList(repairOrderList);
 
@@ -837,7 +847,7 @@ public class LookupService {
     public FindFormNCResponseDTO getNonconformanceList(FindFormNCRequestDTO req) {
         FindFormNCResponseDTO response = new FindFormNCResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-        List<Nonconform> ncList = nonconformanceDAO.lookUpNonconform(req, businessUnits);
+        List<Nonconform> ncList = nonconformanceDAO.lookUpNonconform(req, businessUnits, userInfo.getRestrictCustomer());
         response.setNonconformanceList(ncList);
         return response;
 
@@ -991,25 +1001,8 @@ public class LookupService {
         OperationCodeQueryRequestDTO opRequest = new OperationCodeQueryRequestDTO();
 //        BeanUtils.copyProperties(opRequest, req);
         PropertyHelper.copyProperties(req, opRequest, PropertyHelper.getNullPropertyNames(req));
-        req.getAppliesTo().stream().forEach((appliesTo) -> {
-            switch (appliesTo) {
-                case "APPLIES_TO_NC":
-                    opRequest.setAppliesToNc("T");
-                    break;
-                case "APPLIES_TO_IP":
-                    opRequest.setAppliesToIp("T");
-                    break;
-                case "APPLIES_TO_ROUTING":
-                    opRequest.setAppliesToRouting("T");
-                    break;
-                case "APPLIES_TO_SPC":
-                    opRequest.setAppliesToSpc("T");
-                    break;
-                default:
-                    break;
-            };
-        });
         
+        opRequest.setrStatus("A");
         
         List<String> businessUnits = new ArrayList<>();
         if(!isNull(req.getOnlyLBURecord()) && req.getOnlyLBURecord() == true){
@@ -1027,8 +1020,17 @@ public class LookupService {
             }
         }
         
-        List<GOperation> operations = operationDAO.getOperationCodes(opRequest, businessUnits);
-        if(req.getAppliesTo() != null && !req.getAppliesTo().isEmpty() && req.getAppliesTo().get(0).equals("APPLIES_TO_SN")){
+        List<GOperation> operations = operationDAO.getOperationCodeQueryResult(opRequest, businessUnits).getOperationCodeList();
+        
+        if(isNull(req.getNonUniqueOpcode()) || !req.getNonUniqueOpcode()) {
+            Map<String, GOperation> map = new HashMap<>();
+            for(GOperation opRecord : operations) {
+                map.put(opRecord.getOperationCode(), opRecord);
+            }
+            operations = new ArrayList<>(map.values());
+        }
+        
+        if(req.getAppliesToRouting() != null && "T".equals(req.getAppliesToRouting())){
             SnPwadmin snPwadmin = securityDAO.getPwadmin(userInfo.getSecurityGroups(), userInfo.getBusinessUnit(), SnPwadmin.class);
             if (snPwadmin.getAllowLimitOpcodeConfigs().equals("F")) {
                 List<GOperation> filteredList = new ArrayList<>();
@@ -1108,7 +1110,10 @@ public class LookupService {
 
     public FindFormCorrectiveActionListResponseDTO getCorrectiveActionList(FindFormCorrectiveActionRequestDTO req) {
         FindFormCorrectiveActionListResponseDTO response = new FindFormCorrectiveActionListResponseDTO();
-        List<FindFormCorrectiveActionResponseDTO> correctiveActionList = correctiveActionDAO.getCorrectiveActionList(req);
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            req.setCustomer(userInfo.getRestrictCustomer());
+        }
+        List<Correct> correctiveActionList = correctiveActionDAO.getCorrectiveActionList(req);
         response.setCorrectiveActionList(correctiveActionList);
         return response;
     }
@@ -1205,6 +1210,9 @@ public class LookupService {
         ComplaintFindFormResponseDTO response = new ComplaintFindFormResponseDTO();
         List<String> businessUnitList = new ArrayList<String>();
         businessUnitList.add(request.getBusinessUnit());
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
         List<String> chTypeList = chTypeDAO.getChTypeList(null, "A", businessUnitList).stream().map(ChType::getChType).collect(Collectors.toList());;
         response.setComplaintList(complaintHandlingDAO.getComplaintsForFindForm(chTypeList, request.getChnumber(), request.getChSummary(),
                 request.getCustomerNumber(), request.getChDateCreatFrom(), request.getChDateCreatTo(), request.getDateModifiedFrom(),
@@ -1246,6 +1254,9 @@ public class LookupService {
     public AuditFindFormResponseDTO getAuditListForFindForm(AuditFindFormRequestDTO request) {
         AuditFindFormResponseDTO response = new AuditFindFormResponseDTO();
         List<String> businessUnitList = businessUnitService.getChildBusinessUnits(request.getBusinessUnit());
+        if(!isNull(userInfo.getRestrictCustomer())) {
+            request.setCustomerNumber(userInfo.getRestrictCustomer());
+        }
         response.setAuditList(auditDAO.getAuditListForFindForm(request, businessUnitList));
         return response;
     }

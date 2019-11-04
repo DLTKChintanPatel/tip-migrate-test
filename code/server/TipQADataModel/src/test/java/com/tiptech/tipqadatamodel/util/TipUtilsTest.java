@@ -1,9 +1,11 @@
-// LINT_TAG 6B783D67A6D2BFD09EDC4CBDD1F0D337CB9D61A8C8E56DD28BEE68BDEEAE11BA
+// LINT_TAG 94528E1EEBE65576643E4A1F63B1FF1DADB196A8DC19BE0D8B0882F9A3C32321
 package com.tiptech.tipqadatamodel.util;
 
 //import java.math.BigDecimal;
 import org.junit.After;
 import org.junit.AfterClass;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Test;
@@ -61,6 +63,20 @@ public class TipUtilsTest {
 //        assertTrue(TipUtils.longEqual(one, two));
 //        two = new Long("5");
 //        assertFalse(TipUtils.longEqual(one, two));
+    }
+    
+    @Test
+    public void testIsApprovalGroup() {
+        System.out.println("isApprovalGroup");
+        String up = "ABC";
+        String mix = "ABc";
+        String low = "abc";
+        String num = "123";
+        
+       assertTrue("upper", TipUtils.isApprovalGroup(up));
+       assertFalse("mixed case", TipUtils.isApprovalGroup(mix));
+       assertFalse("lower case", TipUtils.isApprovalGroup(low));
+       assertFalse("numeric", TipUtils.isApprovalGroup(num));
     }
     
 }

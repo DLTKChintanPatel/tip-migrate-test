@@ -186,7 +186,7 @@
       <column length="100" name="REPORTED_BY_EMAIL"/>
     </property>
     <property name="chSummary" type="string">
-      <column name="CH_SUMMARY"/>
+      <column length="255" name="CH_SUMMARY"/>
     </property>
     <property name="customerName" type="string">
       <column length="80" name="CUSTOMER_NAME">

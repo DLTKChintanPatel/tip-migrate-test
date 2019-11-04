@@ -5,9 +5,9 @@
   <class name="com.tiptech.tipqadatamodel.domain.SrPoScale" optimistic-lock="version" table="SR_PO_SCALE">
     <comment>Supplier Rating Delivery Scale Table for PO Delivery Rating Calculations</comment>
     <composite-id>
-        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
-        <key-property name="srCategory" column="SR_CATEGORY" type="string" length="30"/>
-        <key-property name="daysEarlyLate" column="DAYS_EARLY_LATE" type="long" length="10" />
+        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
+        <key-property name="srCategory" column="SR_CATEGORY" type="string" length="30" />
+        <key-property name="daysEarlyLate" column="DAYS_EARLY_LATE" type="long" />
     </composite-id>
     <property name="scaleFactor" type="big_decimal">
       <column name="SCALE_FACTOR" not-null="true" precision="6" scale="2"/>             

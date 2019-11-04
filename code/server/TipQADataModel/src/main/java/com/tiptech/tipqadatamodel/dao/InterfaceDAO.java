@@ -1,4 +1,4 @@
-// LINT_TAG 3E70B37448CD783D0354EEAB3EC12CCFEB1687B0D5E40AED28D238076EBAF050
+// LINT_TAG EEF866B419B1C74AE4673C24DA5B4BF4DF27688526D16052FCB96E1AACC13ABD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -34,6 +34,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.AgentUtil;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
+import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Date;
@@ -481,10 +482,13 @@ public class InterfaceDAO {
             try {
                 AgentInfoDTO dto = new AgentInfoDTO(queryResult);
                 response.add(dto);
+            } catch (IOException ioe) {
+                //ioe.printStackTrace();
+                //Ignore unrecognized property exception.
             } catch (Exception ex) {
                 logger.error(ex);
             }
-        }    
+        }
 
         return response;
     }
@@ -510,7 +514,12 @@ public class InterfaceDAO {
         return response == null || response.isEmpty() ? null : response.get(0);
     }
     
-    public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws SQLException, IOException {
+    public AgentInfoDTO getAgentInfo(String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws Exception {
+        Session session = sessionFactory.getCurrentSession();
+        return getAgentInfo(session, businessUnit, serviceType, interfaceAgent, interfaceType);
+    }
+    
+    public AgentInfoDTO getAgentInfo(Session session, String businessUnit, String serviceType, String interfaceAgent, String interfaceType) throws Exception {
         StringBuilder sql = new StringBuilder(1024);
 
         if (interfaceType.equals(EnumTypes.INTERFACE_TYPE.CRONS.getValue()) || interfaceType.equals(EnumTypes.INTERFACE_TYPE.REPORTS.getValue())) {
@@ -530,8 +539,7 @@ public class InterfaceDAO {
             sql.append("  and AGENT_TYPE = :agentType ");
         }
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("serviceType", serviceType);
         query.setParameter("agentType", interfaceAgent);
@@ -640,7 +648,35 @@ public class InterfaceDAO {
         query.executeUpdate();
         return true;
     }
-    
+
+    public boolean updateAgentServerForAgent(long agentStatusPk, String agentServer) {
+        long agentServerPk = getAgentServerPkByAgentServer(agentServer);
+        StringBuilder sb = new StringBuilder(200);
+        sb.append(" UPDATE G_AGENT_STATUS "
+                + " SET AGENT_SERVERS_PK = :agentServerPk ");
+        sb.append("	WHERE (AGENT_STATUS_PK = :agentStatusPk)  ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sb.toString());
+        query.setParameter("agentStatusPk", agentStatusPk);
+        query.setParameter("agentServerPk", agentServerPk);
+        query.executeUpdate();
+        return true;
+    }
+
+    public long getAgentServerPkByAgentServer(String agentServer) {
+        long response = 0L;
+        StringBuilder sql = new StringBuilder(200);
+        sql.append(" SELECT * FROM G_AGENT_SERVERS WHERE AGENT_SERVER = ");
+        sql.append(" '" + agentServer + "'");
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        List<Object[]> queryResult = sqlQuery.list();
+        if (queryResult.size() > 0) {
+            response = ((BigDecimal) queryResult.get(0)[0]).longValue();
+        }
+        return response;
+    }
+
     public List<GAgentOverwriteSettings> getAgentOverwriteSettings(String interfaceType, String agentType, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         CriteriaBuilder builder = session.getCriteriaBuilder();

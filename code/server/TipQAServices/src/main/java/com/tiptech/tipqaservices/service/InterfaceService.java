@@ -1,4 +1,4 @@
-// LINT_TAG 10D12D2D0D540BB8270D99E4E36EA3837D17AB152C0E2672FDFED373618AEB1D
+// LINT_TAG C501B08353A8DB8CBC5B680E14006C20DE5CB88BA302915E9E7962B583838E4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -265,7 +265,7 @@ public class InterfaceService {
     public BaseDTO changeAgentStatus(ChangeAgentStatusRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();
         GAgentStatus status = agentStatusDAO.getStatusByPK(request.getAgentStatusPk());
-
+        boolean isChangeStatus = true;
         
         boolean missingScheduleInformation = (Strings.isBlank(request.getScheduleType()) || Strings.isBlank(request.getScheduleInterval()));
         boolean agentIsRunning = EnumTypes.BACKGROUND_AGENT_STATUS.RUNNING.getValue().equals(status.getAgentStatus());
@@ -281,9 +281,19 @@ public class InterfaceService {
         } else {
             Date nextStartTime = null;
             if (EnumTypes.BACKGROUND_AGENT_STATUS.ACTIVE.getValue().equals(request.getStatus())) {
-                nextStartTime = AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval());
+                try{
+                      nextStartTime = AgentUtil.calculateNextRunTime(null, request.getScheduleType(), request.getScheduleInterval());
+                      
+                }catch(Exception ex){
+                    isChangeStatus = false;
+                    response.setMessage("NEXT_RUN_TIME_CALCULATION_FAILED");
+                    response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+                }              
             }
-            interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime);
+            
+            if(isChangeStatus){
+                interfaceDAO.updateAgentStatusForAgent(request.getAgentStatusPk(), request.getStatus(), nextStartTime);
+            }          
         }
 
         return response;
@@ -363,6 +373,7 @@ public class InterfaceService {
                     userInfo.getLoginId()
             );
             interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), request.getAgentOptions());
+            interfaceDAO.updateAgentServerForAgent(request.getAgentStatusPk(), request.getAgentServer());
         }
         if(request.isUpdateOptions()== true && request.getInterfaceOptions()!= null && !request.getInterfaceOptions().isEmpty() && agentStatus.getInterfaceOptionsPk()!= 0) {
             interfaceDAO.updateAgentOptions(

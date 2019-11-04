@@ -1,4 +1,4 @@
-// LINT_TAG 45155727E7D22CD6BAA820E615E1EBC1ECAD2931ED6D8009FAD19DD1943ED1CB
+// LINT_TAG 41B9829D8B99D797A6CCD38BC75F1D83CEAC169AEB356AEACA93B15D816AA2F5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,13 +7,12 @@
 package com.tiptech.tipqaservices.dto;
 
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import java.util.List;
 
 /**
  *
  * @author Paul
  */
-public class FindOperationRequestDTO extends BaseRequestDTO{
+public class FindOperationRequestDTO extends BaseRequestDTO {
 
     private String operationCode;
     private String operationDesc;
@@ -22,78 +21,109 @@ public class FindOperationRequestDTO extends BaseRequestDTO{
     private String opControlInspection;
     private String opControlManufacturing;
     private String opControlOsp;
-    private List<String> appliesTo;
+    private String appliesToIp;
+    private String appliesToRouting;
+    private String appliesToNc;
+    private String appliesToSpc;
     private String useFactoryToOperation;
     private String factory;
     private String filterOpcodeFindForm;
     private String workOrder;
     private Boolean onlyLBURecord;
+    private Long planNumber;
+    private String commonOperation;
+    private Boolean nonUniqueOpcode;
+    
 
-    public FindOperationRequestDTO () {
+    public FindOperationRequestDTO() {
     }
 
-    public String getOperationCode () {
+    public String getOperationCode() {
         return operationCode;
     }
 
-    public void setOperationCode ( String operationCode ) {
+    public void setOperationCode(String operationCode) {
         this.operationCode = operationCode;
     }
 
-    public String getOperationDesc () {
+    public String getOperationDesc() {
         return operationDesc;
     }
 
-    public void setOperationDesc ( String operationDesc ) {
+    public void setOperationDesc(String operationDesc) {
         this.operationDesc = operationDesc;
     }
 
-    public String getLaunchExternalType () {
+    public String getLaunchExternalType() {
         return launchExternalType;
     }
 
-    public void setLaunchExternalType ( String launchExternalType ) {
+    public void setLaunchExternalType(String launchExternalType) {
         this.launchExternalType = launchExternalType;
     }
 
-    public String getReworkStep () {
+    public String getReworkStep() {
         return reworkStep;
     }
 
-    public void setReworkStep ( String reworkStep ) {
+    public void setReworkStep(String reworkStep) {
         this.reworkStep = reworkStep;
     }
 
-    public String getOpControlInspection () {
+    public String getOpControlInspection() {
         return opControlInspection;
     }
 
-    public void setOpControlInspection ( String opControlInspection ) {
+    public void setOpControlInspection(String opControlInspection) {
         this.opControlInspection = opControlInspection;
     }
 
-    public String getOpControlManufacturing () {
+    public String getOpControlManufacturing() {
         return opControlManufacturing;
     }
 
-    public void setOpControlManufacturing ( String opControlManufacturing ) {
+    public void setOpControlManufacturing(String opControlManufacturing) {
         this.opControlManufacturing = opControlManufacturing;
     }
 
-    public String getOpControlOsp () {
+    public String getOpControlOsp() {
         return opControlOsp;
     }
 
-    public void setOpControlOsp ( String opControlOsp ) {
+    public void setOpControlOsp(String opControlOsp) {
         this.opControlOsp = opControlOsp;
     }
 
-    public List<String> getAppliesTo () {
-        return appliesTo;
+    public String getAppliesToIp() {
+        return appliesToIp;
     }
 
-    public void setAppliesTo ( List<String> appliesTo ) {
-        this.appliesTo = appliesTo;
+    public void setAppliesToIp(String appliesToIp) {
+        this.appliesToIp = appliesToIp;
+    }
+
+    public String getAppliesToRouting() {
+        return appliesToRouting;
+    }
+
+    public void setAppliesToRouting(String appliesToRouting) {
+        this.appliesToRouting = appliesToRouting;
+    }
+
+    public String getAppliesToNc() {
+        return appliesToNc;
+    }
+
+    public void setAppliesToNc(String appliesToNc) {
+        this.appliesToNc = appliesToNc;
+    }
+
+    public String getAppliesToSpc() {
+        return appliesToSpc;
+    }
+
+    public void setAppliesToSpc(String appliesToSpc) {
+        this.appliesToSpc = appliesToSpc;
     }
 
     public String getUseFactoryToOperation() {
@@ -110,7 +140,7 @@ public class FindOperationRequestDTO extends BaseRequestDTO{
 
     public void setFactory(String factory) {
         this.factory = factory;
-    }    
+    }
 
     public String getFilterOpcodeFindForm() {
         return filterOpcodeFindForm;
@@ -135,7 +165,29 @@ public class FindOperationRequestDTO extends BaseRequestDTO{
     public void setOnlyLBURecord(Boolean onlyLBURecord) {
         this.onlyLBURecord = onlyLBURecord;
     }
-    
-    
+
+    public Long getPlanNumber() {
+        return this.planNumber;
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public String getCommonOperation() {
+        return commonOperation;
+    }
+
+    public void setCommonOperation(String commonOperation) {
+        this.commonOperation = commonOperation;
+    }
+
+    public Boolean getNonUniqueOpcode() {
+        return nonUniqueOpcode;
+    }
+
+    public void setNonUniqueOpcode(Boolean nonUniqueOpcode) {
+        this.nonUniqueOpcode = nonUniqueOpcode;
+    }
 
 }

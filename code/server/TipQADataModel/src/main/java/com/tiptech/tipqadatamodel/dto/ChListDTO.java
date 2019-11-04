@@ -1,4 +1,4 @@
-// LINT_TAG 2A3AA7FDCC60AA7F54C9C741E2F383C2C08E810B71A63B28E5C9E11CABE991F1
+// LINT_TAG 160AE8BCB0906D1E601A081D83381779F905CFA87B081934389D36D3EA62356F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,6 +16,8 @@ public class ChListDTO extends ChIdentification {
     private String authorName;
     private String assignedToName;
     private String partNumber;
+    private String proprietary;
+    private String countryCode;
 
     public List<CustomDataDTO> getAdditionalFields() {
         return additionalFields;
@@ -55,6 +57,22 @@ public class ChListDTO extends ChIdentification {
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public String getProprietary() {
+        return proprietary;
+    }
+
+    public void setProprietary(String proprietary) {
+        this.proprietary = proprietary;
+    }
+
+    public String getCountryCode() {
+        return countryCode;
+    }
+
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
     }
 
 }

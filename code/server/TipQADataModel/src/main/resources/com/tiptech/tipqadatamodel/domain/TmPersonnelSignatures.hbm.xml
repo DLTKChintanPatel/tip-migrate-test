@@ -15,7 +15,7 @@
       </column>
     </property>
     <property name="signatureImageFilename" type="string">
-      <column name="SIGNATURE_IMAGE_FILENAME"/>
+      <column length="255" name="SIGNATURE_IMAGE_FILENAME"/>
     </property>
     <property name="attachment" type="blob">
       <column name="ATTACHMENT">

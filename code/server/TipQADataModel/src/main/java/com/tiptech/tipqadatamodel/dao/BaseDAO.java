@@ -1,4 +1,4 @@
-// LINT_TAG F3670C7DF0A2B9E8FC90CF08BB42291475BFB574CADFC30C757F9925FA14761C
+// LINT_TAG 68228037DDA977625431DCEFC74803D7A3C1086AC2A0735B9F473B9BB2A9B107
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.util.NextIdGenerator;
@@ -11,6 +11,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.StatelessSession;
 import org.hibernate.Transaction;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.transaction.annotation.Transactional;
 
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
@@ -230,14 +231,20 @@ public class BaseDAO {
     }
 */
 
-    public Boolean saveOrUpdateWithoutTransaction(Object object){
+    @Transactional
+    public Boolean updateOrSaveObject(Object object) {
         Boolean isSuccess = false;
+        Transaction tx = null;
         Session session = sessionFactory.openSession();
-        try  {
+        try {
+            tx = session.beginTransaction();
             session.saveOrUpdate(object);
+            tx.commit();
             isSuccess = true;
-        } catch (Exception e) {
-
+        }catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
         } finally {
             session.close();

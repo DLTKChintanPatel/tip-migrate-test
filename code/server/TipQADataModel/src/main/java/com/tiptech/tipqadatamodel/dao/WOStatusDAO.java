@@ -1,4 +1,4 @@
-// LINT_TAG 255F76F0F50EC6B2C0167CAF6A2E44F3E974E023CF0C9A6D27086C356E7900FE
+// LINT_TAG DBB8731C834E5B4D5A916512C978488B8F1A99821D5BE35F020CBE9CF234E0C3
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -57,8 +57,8 @@ public class WOStatusDAO extends BaseDAO {
             sql.append("    SELECT LAUNCH_EXTERNAL_TYPE \n");
             sql.append("    FROM G_OPERATION \n");
             sql.append("    WHERE OPERATION_CODE = IP.OPERATION_CODE \n");
-            sql.append("    AND PLAN_NUMBER IS NULL \n");
-            sql.append("    AND PLAN_REVISION IS NULL \n");
+            sql.append("    AND PLAN_NUMBER = 0 \n");
+            sql.append("    AND PLAN_REVISION = 0 \n");
             sql.append("    AND BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit)) AS OPERATION_METHOD, \n");
             sql.append("    IP.WORK_ORDER \n");
             sql.append("FROM IP_RECORD IP \n");
@@ -325,8 +325,8 @@ public class WOStatusDAO extends BaseDAO {
             sql.append(" \n");
         }
         sql.append("AND (G.OPERATION_CODE = S.OPERATION) \n");
-        sql.append("AND (G.PLAN_NUMBER IS NULL) \n");
-        sql.append("AND (G.PLAN_REVISION IS NULL) \n");
+        sql.append("AND (G.PLAN_NUMBER = 0) \n");
+        sql.append("AND (G.PLAN_REVISION = 0) \n");
         sql.append("AND G.BUSINESS_UNIT IN (:businessUnit,:masterBusinessUnit) \n");
         sql.append("AND G.LAUNCH_EXTERNAL_TYPE = 'S' \n"); //Only view Operation Method "S" records in WO Status Test / Inspection grid view.
         if (operation != null) {

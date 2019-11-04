@@ -9,5 +9,43 @@
  New Fields: 
 */
 
-sp_rename 'G_PROJECT.PROJECT_ID', 'HOST_PROJECT_ID', 'COLUMN';
-ALTER TABLE G_PROJECT ALTER COLUMN HOST_PROJECT_ID numeric(10, 0) NULL; 
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190619b'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	EXEC sp_rename 'G_PROJECT.PROJECT_ID', 'HOST_PROJECT_ID', 'COLUMN';
+	
+end
+go
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190619b'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	ALTER TABLE G_PROJECT ALTER COLUMN HOST_PROJECT_ID numeric(10, 0) NULL; 
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

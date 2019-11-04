@@ -146,7 +146,7 @@
             </column>
         </property>
         <property name="businessHelpFile" type="string">
-            <column name="BUSINESS_HELP_FILE"/>
+            <column length="255" name="BUSINESS_HELP_FILE"/>
         </property>
         <property name="RStatus" type="string">
             <column length="1" name="R_STATUS" not-null="true"/>
@@ -393,7 +393,7 @@
             </column>
         </property>
         <property name="reportImageFilename" type="string">
-            <column name="REPORT_IMAGE_FILENAME">
+            <column length="255" name="REPORT_IMAGE_FILENAME">
                 <comment>Name of file that REPORT_HEADER_IMAGE was imported from.</comment>
             </column>
         </property>
@@ -641,7 +641,7 @@
         <property name="sendOnlyCompletedReceiver" type="string">
             <column length="1" name="SEND_ONLY_COMPLETED_RECEIVER" not-null="true"/>
         </property>
-        
+
         <property name="autoCreateLotConfiguration" type="string">
             <column length="1" name="AUTO_CREATE_LOT_CONFIGURATION" not-null="true"/>
         </property>
@@ -656,6 +656,9 @@
         </property>
         <property name="materialTransaction" type="string">
             <column length="1" name="MATERIAL_TRANSACTION"/>
+        </property>
+        <property name="allowMultiTime" type="string">
+            <column length="1" name="ALLOW_MULTI_TIME"/>
         </property>
     </class>
 </hibernate-mapping>

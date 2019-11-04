@@ -1,4 +1,4 @@
-// LINT_TAG 33819F896E66F3040B012F5D2FFD488C1D63ADCB9C22A26FB15A777391F4C0E7
+// LINT_TAG BB81E2DF5193F6ED4A3D56D10CE44E19077A29FE1EAF134DC25BAD52D4254740
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -8,6 +8,7 @@ public class SFELowerLevelTransactMaterialGridDataRequestDTO extends BaseRequest
     private Long taskId;
     private String planningGroup;
     private String warehouse;
+    private String partNumber;
 
     public void setProjectId(Long projectId) {
         this.projectId = projectId;
@@ -40,4 +41,19 @@ public class SFELowerLevelTransactMaterialGridDataRequestDTO extends BaseRequest
     public String getWarehouse() {
         return warehouse;
     }
+
+    public String getPartNumber() {
+        return partNumber;
+    }
+
+    public void setPartNumber(String partNumber) {
+        this.partNumber = partNumber;
+    }
+
+    @Override
+    public String toString() {
+        return "SFELowerLevelTransactMaterialGridDataRequestDTO{" + "projectId=" + projectId + ", taskId=" + taskId + ", planningGroup=" + planningGroup + ", warehouse=" + warehouse + ", partNumber=" + partNumber + '}';
+    }
+    
+    
 }

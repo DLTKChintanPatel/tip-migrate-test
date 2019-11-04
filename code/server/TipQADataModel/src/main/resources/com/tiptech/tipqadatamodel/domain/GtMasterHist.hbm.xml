@@ -490,7 +490,7 @@
       <column length="8" name="TECHNICIAN"/>
     </property>
     <property name="transOutDisplayMessage" type="string">
-      <column name="TRANS_OUT_DISPLAY_MESSAGE"/>
+      <column length="255" name="TRANS_OUT_DISPLAY_MESSAGE"/>
     </property>
     <property name="dueDate" type="timestamp">
       <column length="7" name="DUE_DATE">

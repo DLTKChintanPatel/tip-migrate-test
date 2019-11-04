@@ -1,7 +1,8 @@
-// LINT_TAG A1337EE4B5659EE6BB0E0C4205B85EA72DDB162FC1653D2864A6026FAE56B777
+// LINT_TAG 4F3CD0C916CE9303B9D0D5838F75A73AD5F4F48EDD7845FCE0D0F3A859A7DD37
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
@@ -14,7 +15,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "gHostTransDispDAO")
 @Transactional
-public class GHostTransDispDAO {
+public class GHostTransDispDAO extends BaseDAO{
     @Autowired
     private SessionFactory sessionFactory;
 
@@ -22,6 +23,10 @@ public class GHostTransDispDAO {
         Session session = sessionFactory.getCurrentSession();
         try {
             if(isNew) {
+                if (gHostTransDisp.getTransId() == 0) {
+                    ZNextId nextId = getNext("G_HOST_TRANS_DISP", gHostTransDisp.getBusinessUnit(), "TRANS_ID");
+                    gHostTransDisp.setTransId(nextId.getNextId());
+                }
                 session.save(gHostTransDisp);
             } else {
                 session.update(gHostTransDisp);
@@ -47,11 +52,11 @@ public class GHostTransDispDAO {
             session.close();
         }
     }
-    GHostTransDisp getGHostTransDisp (Session session,long transId, AgentInfoDTO agentInfo) {
+    GHostTransDisp getGHostTransDisp (Session session,long gHostTransPk, AgentInfoDTO agentInfo) {
         Criteria cr = session.createCriteria (GHostTransDisp.class);
         cr.add(Restrictions.eq("moduleCode","TCM"));
         cr.add(Restrictions.eq("transtat","R"));
-        cr.add(Restrictions.eq("transId",transId));
+        cr.add(Restrictions.eq("gHostTransPk",gHostTransPk));
         cr.add(Restrictions.eq("businessUnit",agentInfo.getBusinessUnit()));
         GHostTransDisp gHostTransDisp = (GHostTransDisp) cr.uniqueResult();
         return gHostTransDisp ;

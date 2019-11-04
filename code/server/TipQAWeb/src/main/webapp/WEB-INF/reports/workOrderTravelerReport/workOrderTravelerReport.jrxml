@@ -285,7 +285,9 @@
 				<text><![CDATA[Project:]]></text>
 			</staticText>
 			<componentElement>
-				<reportElement x="328" y="33" width="138" height="18" uuid="3c5a70f7-7a3d-4b2e-ba76-19939a0944bf"/>
+				<reportElement x="328" y="33" width="138" height="18" uuid="3c5a70f7-7a3d-4b2e-ba76-19939a0944bf">
+					<printWhenExpression><![CDATA[Boolean.valueOf($P{partRevision}.length()>0)]]></printWhenExpression>
+				</reportElement>
 				<jr:barbecue xmlns:jr="http://jasperreports.sourceforge.net/jasperreports/components" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports/components http://jasperreports.sourceforge.net/xsd/components.xsd" type="Code39 (Extended)" drawText="false" checksumRequired="false">
 					<jr:codeExpression><![CDATA[$P{partRevision}]]></jr:codeExpression>
 				</jr:barbecue>

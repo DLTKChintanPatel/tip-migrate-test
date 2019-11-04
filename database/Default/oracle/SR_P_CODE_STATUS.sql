@@ -1,0 +1,14 @@
+SET DEFINE OFF;
+set serveroutput on;
+whenever sqlerror exit sql.sqlcode;
+begin
+  dbms_output.put_line('SR_P_CODE_STATUS');
+end;
+/
+ALTER TABLE SR_P_CODE_STATUS DISABLE ALL TRIGGERS;
+
+Insert into SR_P_CODE_STATUS (STATUS_CODE,STATUS_DESC,BUSINESS_UNIT,R_STATUS,SR_P_CODE_STATUS_PK,REVISED_BY,DATE_REVISED) values ('APPR','Approved Process for ASL','PRD','A',1,null,null);
+Insert into SR_P_CODE_STATUS (STATUS_CODE,STATUS_DESC,BUSINESS_UNIT,R_STATUS,SR_P_CODE_STATUS_PK,REVISED_BY,DATE_REVISED) values ('UNAPP','Unapproved for ASL','PRD','A',2,null,null);
+ALTER TABLE SR_P_CODE_STATUS ENABLE ALL TRIGGERS;
+Commit;
+Exit;

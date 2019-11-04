@@ -50,7 +50,7 @@
             <column length="5" name="DOC_REV" not-null="true"/>
         </property>
 		<property name="status" type="string">
-            <column length="3" name="STATUS"/>
+            <column length="6" name="STATUS"/>
         </property>
 		<property name="isVerified" type="string">
             <column length="1" name="DOC_VIEWED" not-null="true"/>

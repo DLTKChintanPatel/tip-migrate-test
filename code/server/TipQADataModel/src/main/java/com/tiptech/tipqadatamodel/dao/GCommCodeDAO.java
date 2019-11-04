@@ -1,4 +1,4 @@
-// LINT_TAG C6F7418CCAB508670913188ABFC6448258843E2860CB6AEA27424166D2A6D1AA
+// LINT_TAG B02E2218ADB827FD69B6B61DACFD09448449B63349A61307236C1F9A5099A3CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.query.NativeQuery;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -81,6 +82,7 @@ public class GCommCodeDAO {
 
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         cr.add(Restrictions.eq("RStatus", "A"));
+        cr.addOrder(Order.asc("commRefNum"));
         List<GCommCode> commCodes = cr.list();   
         return commCodes;
     }
@@ -499,20 +501,6 @@ public class GCommCodeDAO {
         return response;
     }
 
-    public Boolean saveOrUpdateWithoutTransaction(Object object){
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try  {
-            session.saveOrUpdate(object);
-            isSuccess = true;
-        } catch (Exception e) {
-
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
-    }
     
     public List<GCommCodeToClauseRel> getGCommCodeToClauseRelList(
             String commRefNum, List<String> businessUnitList) {

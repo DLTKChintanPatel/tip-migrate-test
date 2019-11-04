@@ -1,4 +1,4 @@
-// LINT_TAG DD84EC734C9C66B8F821957A184F8F9AB0FD9F315F85D7B7FDD7640A94BBC60D
+// LINT_TAG D0D46CAA3AD403933311C031961CBB341F34828080E1D3919DE221C06C021B6B
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -91,6 +91,7 @@ import com.tiptech.tipqaservices.dto.RiCritReqToolsValidationResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRiNumCustomDataCalcHistRequestDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
 import com.tiptech.tipqaservices.dto.RITransactInventoryRequestDTO;
+import com.tiptech.tipqaservices.dto.SaveRiSubtierSuppliersRequestDTO;
 import com.tiptech.tipqaservices.dto.TcmInventoryListResponseDTO;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -111,7 +112,7 @@ public class ReceivingInspectionController {
     public RIListResponseDTO queryRiList(@RequestBody QueryRequestDTO req) {
         RIListResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.queryRiList(req);
             }
         } catch (Throwable e) {
@@ -126,7 +127,7 @@ public class ReceivingInspectionController {
     public RiRecordAuditListResponseDTO getRiRecordAuditList(@RequestBody RiRecordAuditListRequestDTO req) {
         RiRecordAuditListResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.getRiRecordAuditList(req);
             }
         } catch (Throwable e) {
@@ -141,7 +142,7 @@ public class ReceivingInspectionController {
     public RiTransactHistListResponseDTO getRiTransactHistList(@RequestBody RiTransactHistListRequestDTO req) {
         RiTransactHistListResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.getRiTransactHistList(req);
             }
         } catch (Throwable e) {
@@ -156,7 +157,7 @@ public class ReceivingInspectionController {
     public BaseDTO deleteRiRecord(@RequestBody RiRecordDeleteRequestDTO req) {
         BaseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.deleteRiRecord(req);
             }
         } catch (Throwable e) {
@@ -171,7 +172,7 @@ public class ReceivingInspectionController {
     public RIIdentificationRecordDTO getRiIdentificationRecord(@RequestBody RIIdentificationRequestDTO req) {
         RIIdentificationRecordDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.getRiIdentificationRecord(req);
             }
         } catch (Throwable e) {
@@ -251,7 +252,7 @@ public class ReceivingInspectionController {
     public RICriteriaListResponseDTO saveRiCriteriaList(@RequestBody RIInspectSaveRequestDTO req) {
         RICriteriaListResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.saveRiCriteriaList(req);
             }
         } catch (Throwable e) {
@@ -296,7 +297,7 @@ public class ReceivingInspectionController {
     public RITraceableResultsResponseDTO getRiTraceableResult(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
         RITraceableResultsResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = null;
             }
         } catch (Exception e) {
@@ -311,7 +312,7 @@ public class ReceivingInspectionController {
     public RINonTraceableResultsResponseDTO getRiNonTraceableResult(@RequestBody QueryRequestDTO req) { // QueryRequestDTO should be replaced with original request dto !!!!
         RINonTraceableResultsResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = null;
             }
         } catch (Exception e) {
@@ -808,7 +809,7 @@ public class ReceivingInspectionController {
     public RIIdentificationRecordDTO reverseRiRecord(@RequestBody RIIdentificationRequestDTO req) {
         RIIdentificationRecordDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.reverseRiRecord(req);
             } else if(req == null) {
                 response = new RIIdentificationRecordDTO();
@@ -826,7 +827,7 @@ public class ReceivingInspectionController {
     public RiMasterResponseDTO getRiMaster(@RequestBody RiMasterRequestDTO req) {
         RiMasterResponseDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.getRiMaster(req);
             } else if(req == null) {
                 response = new RiMasterResponseDTO();
@@ -844,7 +845,7 @@ public class ReceivingInspectionController {
     public SuccessDTO saveRiMaster(@RequestBody RiMasterSaveRequestDTO req) {
         SuccessDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.saveRiMaster(req);
             } else if(req == null) {
                 response = new SuccessDTO();
@@ -862,7 +863,7 @@ public class ReceivingInspectionController {
     public RIIdentificationRecordDTO skipRiInspect(@RequestBody RiSkipLotRequestDTO req) {
         RIIdentificationRecordDTO response = null;
         try {
-            if(true || (req != null && req.validate())) {
+            if(req != null && req.validate()) {
                 response = receivingInspectionService.skipRiInspect(req);
             } else if(req == null) {
                 response = new RIIdentificationRecordDTO();
@@ -1118,6 +1119,21 @@ public class ReceivingInspectionController {
                 response = receivingInspectionService.getAssociatedSupplierSubtiersList(request);
             }
         } catch(Throwable e) {
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "ri/saveRiSubtierSuppliers", method = RequestMethod.PUT)
+    public BaseDTO SaveRiSubtierSuppliers(@RequestBody SaveRiSubtierSuppliersRequestDTO request){
+        BaseDTO response = new BaseDTO();
+        try {
+            if (request != null) {
+                response = receivingInspectionService.SaveRiSubtierSuppliers(request);
+            }
+        } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);

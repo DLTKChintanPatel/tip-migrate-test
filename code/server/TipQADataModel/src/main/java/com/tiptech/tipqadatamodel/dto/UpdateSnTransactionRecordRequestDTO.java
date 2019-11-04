@@ -1,4 +1,4 @@
-// LINT_TAG 129F2D209A2A1E80A77616013836B13377C92493322093A341FB5FE39F2BCD86
+// LINT_TAG CD8361B7D917354D62C280C1511BF6951ED743CE5FB2DABE81F21BE841DD2B12
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -12,6 +12,7 @@ public class UpdateSnTransactionRecordRequestDTO extends BaseRequestDTO{
     private Long issuedQuantity;
     private String workOrder;
     private String project;
+    private String lowerLevelPartNumber;
 
     public String getProject() {
         return project;
@@ -68,5 +69,13 @@ public class UpdateSnTransactionRecordRequestDTO extends BaseRequestDTO{
     public void setTransactionRecord(GSnTransactions transactionRecord) {
         this.transactionRecord = transactionRecord;
     }
-    
+
+
+    public String getLowerLevelPartNumber() {
+        return lowerLevelPartNumber;
+    }
+
+    public void setLowerLevelPartNumber(String lowerLevelPartNumber) {
+        this.lowerLevelPartNumber = lowerLevelPartNumber;
+    }
 }

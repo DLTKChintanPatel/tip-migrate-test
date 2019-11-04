@@ -1,4 +1,4 @@
-// LINT_TAG 2610823C033BCD737A87A2E3C1DDD6D79116E5A52692F2CE02E4D6F77686CA89
+// LINT_TAG 94B7DE0D60D3285821C06490E1A881B3B68BDA6E1942C2F876497FE6A1E187EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,7 @@ import java.util.List;
 import static java.util.Objects.isNull;
 import javax.persistence.criteria.CriteriaBuilder;
 import javax.persistence.criteria.CriteriaQuery;
+import javax.persistence.criteria.Predicate;
 import javax.persistence.criteria.Root;
 import org.codehaus.plexus.util.StringUtils;
 import org.hibernate.Criteria;
@@ -53,15 +54,40 @@ public class RiMasterDAO extends BaseDAO {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<RiMaster> criteria = builder.createQuery(RiMaster.class);
         Root<RiMaster> root = criteria.from(RiMaster.class);
-        criteria.select(root).where(
-                builder.equal(root.get("businessUnit"), req.getBusinessUnit()),
-                builder.equal(root.get("partNumber"), req.getPartNumber()),
-                builder.equal(root.get("partRevision"), req.getPartRevision()),
-                builder.equal(root.get("supplier"), req.getSupplier()),
-                builder.equal(root.get("siteCode"), req.getSiteCode()),
-                builder.equal(root.get("manufacturer"), req.getManufacturer()),
-                builder.equal(root.get("partFamily"), req.getPartFamily())
-        );
+        List<Predicate> predicates = new ArrayList<>();
+        if(!isNull(req.getBusinessUnit())) {
+            predicates.add(builder.equal(root.get("businessUnit"), req.getBusinessUnit()));
+        }
+        if(!isNull(req.getPartNumber())) {
+            predicates.add(builder.equal(root.get("partNumber"), req.getPartNumber()));
+        }
+        if(!isNull(req.getPartRevision())) {
+            predicates.add(builder.equal(root.get("partRevision"), req.getPartRevision()));
+        }
+        if(!isNull(req.getSupplier())) {
+            predicates.add(builder.equal(root.get("supplier"), req.getSupplier()));
+        }
+        if(!isNull(req.getSiteCode())) {
+            predicates.add(builder.equal(root.get("siteCode"), req.getSiteCode()));
+        }
+        if(!isNull(req.getManufacturer())) {
+            predicates.add(builder.equal(root.get("manufacturer"), req.getManufacturer()));
+        }
+        if(!isNull(req.getPartFamily())) {
+            predicates.add(builder.equal(root.get("partFamily"), req.getPartFamily()));
+        }
+        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
+
+        
+//        criteria.select(root).where(
+//                builder.equal(root.get("businessUnit"), req.getBusinessUnit()),
+//                builder.equal(root.get("partNumber"), req.getPartNumber()),
+//                builder.equal(root.get("partRevision"), req.getPartRevision()),
+//                builder.equal(root.get("supplier"), req.getSupplier()),
+//                builder.equal(root.get("siteCode"), req.getSiteCode()),
+//                builder.equal(root.get("manufacturer"), req.getManufacturer()),
+//                builder.equal(root.get("partFamily"), req.getPartFamily())
+//        );
         List<RiMaster> list = session.createQuery(criteria).getResultList();
         
         if(list.isEmpty()) {

@@ -52,25 +52,25 @@ Contributor(s):
             </key-property>
         </composite-id>
         <property name="groupingKey" type="string">
-            <column length="50" name="GROUPING_KEY" not-null="false">
+            <column length="50" name="GROUPING_KEY">
                 <comment>This will key into the language property file for correct display</comment>
             </column>
         </property>
         <property name="qOpGroupName" type="string">
-            <column length="20" name="Q_OP_GROUP_NAME" not-null="false">
+            <column length="20" name="Q_OP_GROUP_NAME">
                 <comment>This will control which operations are accessible</comment>
             </column>
         </property>
         <property name="qOrder" type="integer">
-            <column name="Q_ORDER" not-null="true" precision="3" scale="0"/>
+            <column name="Q_ORDER" precision="3" scale="0"/>
         </property>
         <property name="mruName" type="string">
-            <column length="30" name="MRU_NAME" not-null="false">
+            <column length="30" name="MRU_NAME">
                 <comment>This will control which operations are accessible</comment>
             </column>
         </property>
         <property name="modalName" type="string">
-            <column length="120" name="MODAL_NAME" not-null="true">
+            <column length="120" name="MODAL_NAME">
                 <comment>This will control which operations are accessible</comment>
             </column>
         </property>

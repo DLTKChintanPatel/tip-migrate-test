@@ -4,8 +4,8 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.GInterfaceProfileBu" optimistic-lock="version" table="G_INTERFACE_PROFILE_BU">
         <composite-id>
-            <key-property name="profileName" column="PROFILE_NAME" type="string" length="20"/>
-            <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
+            <key-property name="profileName" column="PROFILE_NAME" type="string" length="20" />
+            <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
         </composite-id>
         <property name="revisedBy" type="string">
             <column length="8" name="REVISED_BY" not-null="true">

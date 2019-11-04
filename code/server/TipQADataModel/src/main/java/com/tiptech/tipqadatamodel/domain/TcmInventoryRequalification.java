@@ -1,4 +1,4 @@
-// LINT_TAG 1C5C462FE972286AF4E5B6CA7E6E5868CB092990490BB09E46E8F4D0BD36290D
+// LINT_TAG BF3410EA21C7E87B4B889260BBB380B3ECA815F96EA088CDDE72402149C8164A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,7 +19,6 @@ import java.util.Date;
  * @author rafiul
  */
 public class TcmInventoryRequalification extends DomainBase {
-    private String inventoryItemNumber;
     private String requalifiedBy;
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
@@ -39,19 +38,12 @@ public class TcmInventoryRequalification extends DomainBase {
     private String rStatus;
     private String businessUnit;
     private long tcmInventoryRequalificationPk;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date currentShelfLifeWipExpirationDate;
-    @JsonSerialize(using=JsonDateSerializer.class)
-    @JsonDeserialize(using=JsonDateDeserializer.class)
-    private Date newShelfLifeWipExpirationDate;
-    private String partNumber;
+    private long tcmInventoryPk;
 
     public TcmInventoryRequalification() {
     }
 
-    public TcmInventoryRequalification(String inventoryItemNumber, String requalifiedBy, Date dateOfRequalification, String authorizingDocument, Date currentShelfLifeExpirationDate, Long currentRemainingRoomMinutes, Date newShelfLifeExpirationDate, Long newRemainingRoomMinutes, long commentMtsn, String rStatus, String businessUnit, long tcmInventoryRequalificationPk) {
-        this.inventoryItemNumber = inventoryItemNumber;
+    public TcmInventoryRequalification(String requalifiedBy, Date dateOfRequalification, String authorizingDocument, Date currentShelfLifeExpirationDate, Long currentRemainingRoomMinutes, Date newShelfLifeExpirationDate, Long newRemainingRoomMinutes, long commentMtsn, String rStatus, String businessUnit, long tcmInventoryRequalificationPk) {
         this.requalifiedBy = requalifiedBy;
         this.dateOfRequalification = dateOfRequalification;
         this.authorizingDocument = authorizingDocument;
@@ -65,12 +57,12 @@ public class TcmInventoryRequalification extends DomainBase {
         this.tcmInventoryRequalificationPk = tcmInventoryRequalificationPk;
     }
 
-    public String getInventoryItemNumber() {
-        return inventoryItemNumber;
+    public long getTcmInventoryPk() {
+        return tcmInventoryPk;
     }
 
-    public void setInventoryItemNumber(String inventoryItemNumber) {
-        this.inventoryItemNumber = inventoryItemNumber;
+    public void setTcmInventoryPk(long tcmInventoryPk) {
+        this.tcmInventoryPk = tcmInventoryPk;
     }
 
     public String getRequalifiedBy() {
@@ -169,27 +161,4 @@ public class TcmInventoryRequalification extends DomainBase {
         this.attachmentGrp = attachmentGrp;
     }
 
-    public Date getCurrentShelfLifeWipExpirationDate() {
-        return currentShelfLifeWipExpirationDate;
-    }
-
-    public void setCurrentShelfLifeWipExpirationDate(Date currentShelfLifeWipExpirationDate) {
-        this.currentShelfLifeWipExpirationDate = currentShelfLifeWipExpirationDate;
-    }
-
-    public Date getNewShelfLifeWipExpirationDate() {
-        return newShelfLifeWipExpirationDate;
-    }
-
-    public void setNewShelfLifeWipExpirationDate(Date newShelfLifeWipExpirationDate) {
-        this.newShelfLifeWipExpirationDate = newShelfLifeWipExpirationDate;
-    }
-
-    public String getPartNumber() {
-        return partNumber;
-    }
-
-    public void setPartNumber(String partNumber) {
-        this.partNumber = partNumber;
-    }
 }

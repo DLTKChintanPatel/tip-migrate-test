@@ -1,4 +1,4 @@
-// LINT_TAG FD7A06FB20496F974650E7C037EA0880447E6C3A98AFEE7630122964EA6EDF8D
+// LINT_TAG 13177EA6018092C95600D93DB595A5D055051D3AF1F39187445695BE5F93E448
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceListDAO;
 import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.domain.NcPwadmin;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.NcSQMListDTO;
 import com.tiptech.tipqadatamodel.dto.NcVoidDTO;
 import com.tiptech.tipqadatamodel.dto.NonconformanceListDTO;
@@ -17,6 +18,7 @@ import com.tiptech.tipqaservices.dto.NonconformanceListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.QuerySpecificDTO;
 import com.tiptech.tipqadatamodel.dto.SelectDTO;
+import com.tiptech.tipqadatamodel.util.ProjectAccess;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
 import com.tiptech.tipqaservices.dto.NcVoidDataRequestDTO;
 import com.tiptech.tipqaservices.dto.NcVoidDataResponseDTO;
@@ -64,6 +66,9 @@ public class NonconformanceListService {
     
     @Autowired
     private UtilService utilService;
+    
+    @Autowired
+    private ProjectAccess projectAccess;
     
     public NonconformanceListResponseDTO getNonconformanceList(NonconformanceListRequestDTO request) throws Exception{      
         if(isNull(request)){
@@ -871,6 +876,8 @@ public class NonconformanceListService {
     private NcSQMListResponseDTO queryList(QueryOptionsDTO qOptions, Boolean ignoreSupplierRestriction, Boolean showLine, Boolean showTrace, Boolean limitToLevelOne) throws Throwable {
         logger.debug("queryList start: " + Long.toString(System.currentTimeMillis()));
         
+        if(!isNull(ignoreSupplierRestriction)) {}
+        
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
@@ -899,19 +906,33 @@ public class NonconformanceListService {
         if(!qOptions.getSpecialRequests().isEmpty()) {
             specialHandling(qOptions);
         }
+        
+        //Project Access
+        String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", userInfo.getLoginId(), userInfo.getBusinessUnit(), true);
+        qOptions.getCriteria().add(cond);
 
-        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);        
-        List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
+        List<NcSQMListDTO> tempNcRecords = nonconformanceListDAO.getListNc(userInfo.getSuppliers(), userInfo.getRestrictCustomer(), userInfo.getBusinessUnit(), businessUnitList, ncTypesToView, qOptions);        
         List<NcSQMListDTO> ncRecords = new ArrayList<>();
 
         //Filtering with export license
         logger.debug("queryList exportLicense: " + Long.toString(System.currentTimeMillis()));
-        for(NcSQMListDTO ncRecord : tempNcRecords){
-            if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", Boolean.TRUE)){
-                ncRecordsWithCauseCode.add(ncRecord);
-            }
+        
+        List<ExportItemDTO<NcSQMListDTO>> expitems = new ArrayList<>();
+        
+        for(NcSQMListDTO ncRecord : tempNcRecords) {
+            expitems.add(new ExportItemDTO<>(ncRecord.getNcPartNumber(), ncRecord.getProprietary(), ncRecord.getCountryCode(), ncRecord));
         }
+        
+        List<NcSQMListDTO> ncRecordsWithCauseCode = exportLicenseSvc.filterExportUnrestricted(expitems);
        
+//        List<NcSQMListDTO> ncRecordsWithCauseCode = new ArrayList<>();
+//
+//        for(NcSQMListDTO ncRecord : tempNcRecords) {
+//            if(!exportLicenseSvc.exportRestricted(ncRecord.getNcPartNumber(), "", true)) {
+//                ncRecordsWithCauseCode.add(ncRecord);
+//            }
+//        }
+
         //Filter those which doesn't have cause code
         logger.debug("queryList causeCode: " + Long.toString(System.currentTimeMillis()));
         if(isNullorEmpty(userInfo.getRestrictSupplier())){

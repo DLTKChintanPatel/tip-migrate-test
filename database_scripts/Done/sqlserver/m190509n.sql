@@ -9,18 +9,26 @@
  New Fields: 
 */
 
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190509n'
 
-Insert Into SQL_UPDATE values ('m190509a', '7.10.9', GETDATE(), GETDATE());
-Insert Into SQL_UPDATE values ('m190509b', '7.10.9', GETDATE(), GETDATE()); 
-Insert Into SQL_UPDATE values ('m190509c', '7.10.9', GETDATE(), GETDATE()); 
-Insert Into SQL_UPDATE values ('m190509d', '7.10.9', GETDATE(), GETDATE()); 
-Insert Into SQL_UPDATE values ('m190509e', '7.10.9', GETDATE(), GETDATE());  
-Insert Into SQL_UPDATE values ('m190509f', '7.10.9', GETDATE(), GETDATE());
-Insert Into SQL_UPDATE values ('m190509g', '7.10.9', GETDATE(), GETDATE());
-Insert Into SQL_UPDATE values ('m190509h', '7.10.9', GETDATE(), GETDATE());
-Insert Into SQL_UPDATE values ('m190509i', '7.10.9', GETDATE(), GETDATE());
-Insert Into SQL_UPDATE values ('m190509j', '7.10.9', GETDATE(), GETDATE());
-Insert Into SQL_UPDATE values ('m190509k', '7.10.9', GETDATE(), GETDATE());
-Insert Into SQL_UPDATE values ('m190509l', '7.10.9', GETDATE(), GETDATE());
-Insert Into SQL_UPDATE values ('m190509m', '7.10.9', GETDATE(), GETDATE());
-Insert Into SQL_UPDATE values ('m190509n', '7.10.9', GETDATE(), GETDATE());
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

@@ -1,4 +1,4 @@
-// LINT_TAG 87A6A25F99A80808A0C9A486C8A79A10263E2FA1FBE961D047B01E154AE59249
+// LINT_TAG E27D4789B4655FF71F9FC26C0E536AC39C88505496AD1EDC089F4ACC8B82D008
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -93,6 +93,7 @@ public class IpRecord  extends DomainBase {
      private String hostOrganization;
      private Long stepOrderSub;
      private String contract;
+     private String usedIn1916Samp;
 
     public IpRecord() {
     }
@@ -768,6 +769,14 @@ public class IpRecord  extends DomainBase {
     
     public void setContract(String contract) {
         this.contract = contract;
+    }
+
+    public String getUsedIn1916Samp() {
+        return usedIn1916Samp;
+    }
+
+    public void setUsedIn1916Samp(String usedIn1916Samp) {
+        this.usedIn1916Samp = usedIn1916Samp;
     }
 
 

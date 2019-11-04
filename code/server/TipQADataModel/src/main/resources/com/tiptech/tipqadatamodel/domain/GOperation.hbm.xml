@@ -169,13 +169,13 @@
       <column length="1" name="REWORK_STEP" not-null="true"/>
     </property>
     <property name="useForFaiProcessing" type="string">
-      <column length="1" name="USE_FOR_FAI_PROCESSING" not-null="true" default="T"/>
+      <column length="1" name="USE_FOR_FAI_PROCESSING" default="T"/>
     </property>
-    <property name="planNumber" type="java.lang.Long">
-      <column name="PLAN_NUMBER" precision="10" scale="0"/>
+    <property name="planNumber" type="long">
+      <column name="PLAN_NUMBER" precision="10" scale="0" not-null="true"/>
     </property>
-    <property name="planRevision" type="java.lang.Long">
-      <column name="PLAN_REVISION" precision="10" scale="0"/>
+    <property name="planRevision" type="long">
+      <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
   </class>
 </hibernate-mapping>

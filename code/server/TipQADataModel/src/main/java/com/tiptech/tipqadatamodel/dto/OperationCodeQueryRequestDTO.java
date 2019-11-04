@@ -1,4 +1,4 @@
-// LINT_TAG 3508F84AAA9506EBFDEFCA2F87E9C4FAAF6CE1286898A7094666062BF30EB605
+// LINT_TAG 62E7842E7962425DA9A27CD03E55DA296542BA569CDBCD5ACC1A9A56212BEC75
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -301,4 +301,5 @@ public class OperationCodeQueryRequestDTO {
     public Long getPlanRevision() {
         return planRevision;
     }
+
 }

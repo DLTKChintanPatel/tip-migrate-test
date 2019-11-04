@@ -1,4 +1,4 @@
-// LINT_TAG 5C6FB83D33A6885BF8ACE47748D2754DE059CC579A092FCB8B9EA790C5E7AE22
+// LINT_TAG DE0394768A4A4FD2B48D7A7D1FEDC3B0B6B392080C35148888D55E16DCFABFF1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,11 +48,18 @@ public class AgentLog {
     private ServletContext context;
 
     public AgentLogListResponseDTO getAgentLog(String businessUnit, String serviceType, String processType, String agentType) throws SQLException, IOException {
+        return getAgentLog(businessUnit, serviceType, processType, agentType, null, null, true);
+    }
+    
+    public AgentLogListResponseDTO getAgentLog(String businessUnit, String serviceType, String processType, String agentType,
+            Long skipRows, Long takeRows, Boolean requireTotalCount) throws SQLException, IOException {
         AgentLogListResponseDTO response = new AgentLogListResponseDTO();
         
-        List<AgentLogDTO> agentLogs = agentLogDAO.getAgentLog(businessUnit, serviceType, processType, agentType);
+        List<AgentLogDTO> agentLogs = agentLogDAO.getAgentLog(businessUnit, serviceType, processType, agentType, skipRows, takeRows);
         response.setAgentLogList(agentLogs);
-        
+        if(requireTotalCount != null && requireTotalCount) {
+            response.setTotalCount(agentLogDAO.getAgentLogCount(businessUnit, serviceType, processType, agentType));
+        }
         return response;
     }
     
@@ -157,6 +164,9 @@ public class AgentLog {
                     break;
                 case DPM_RESULTS:
                     logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().getDpmResultOptions().errorLoggingName);
+                    break;
+                case AUTOSAMP:
+                    logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().autoSampOptions.errorLoggingName);
                     break;
                 default: break;
             }

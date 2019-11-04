@@ -1,4 +1,4 @@
-// LINT_TAG 2CBABCD933DA04D44C2CC35E9E0AF75E848C4C3946BE15E38E75103FB0D16D01
+// LINT_TAG A78718FAC50A9F20E81D845BBCE28D5AA6EFDF80A1359210FB0CA32A3D7D25D7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -300,7 +300,7 @@ public class NcTypeDAO extends BaseDAO {
         return ncTypeHist;
     }
     
-    public NcTypeHist getNcTypeHistRecord(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
+    public NcTypeHistDTO getNcTypeHistRecord(String aTypeCode, long aTypeRev, List<String> aBusinessUnitList) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(NcTypeHist.class);
         
@@ -309,7 +309,16 @@ public class NcTypeDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", aBusinessUnitList));
         NcTypeHist ncTypeHist = (NcTypeHist) cr.uniqueResult(); 
         
-        return ncTypeHist;
+        NcTypeHistDTO dto = new NcTypeHistDTO();
+        PropertyHelper.copyProperties(ncTypeHist, dto);
+        NcTypeExtHist ext = ncTypeHist.getNcTypeExtHist();
+        if ( ext == null) {
+            ext = new NcTypeExtHist();
+        }
+        String[] exclude = {"ncTypeHistPk", "ncTypePk", "typeRev", "businessUnit", "typeCode" };
+        PropertyHelper.copyProperties(ext, dto, exclude);
+        
+        return dto;
     }
     
     public List<NcTypeHist> getNcTypeHistoryList(String typeCode, List<String> businessUnitList){
@@ -320,6 +329,16 @@ public class NcTypeDAO extends BaseDAO {
         cr.add(Restrictions.in("businessUnit", businessUnitList));
         List<NcTypeHist> ncTypeHistList = cr.list(); 
         
+        return ncTypeHistList;
+    }
+
+    public List<NcTypeHist> getNcTypeHistoryList(List<String> businessUnitList){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(NcTypeHist.class);
+
+        cr.add(Restrictions.in("businessUnit", businessUnitList));
+        List<NcTypeHist> ncTypeHistList = cr.list();
+
         return ncTypeHistList;
     }
     

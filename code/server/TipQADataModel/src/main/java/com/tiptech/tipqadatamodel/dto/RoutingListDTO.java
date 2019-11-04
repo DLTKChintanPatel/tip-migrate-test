@@ -1,4 +1,4 @@
-// LINT_TAG C17E8CFEBC14E73ED42DA9CC42AE6BBC999C40931CEC89AC80F240BF2659E763
+// LINT_TAG 88612699C645DEBEA009E711DCB370F00956840466DDA24729460C36679CEAB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -50,6 +50,7 @@ public class RoutingListDTO {
      private long routingSequenceId;
      private String alternate;
      private Long planNumber;
+     private Long planRevision;
      private String workCenter;
      private String workCenterDesc;
     
@@ -62,7 +63,7 @@ public class RoutingListDTO {
         if(queryResult[4] != null){
             this.routeRev = ((BigDecimal)queryResult[4]).longValue();
         }
-        this.RStatus = (String)queryResult[5];
+        this.RStatus = queryResult[5] instanceof String? (String)queryResult[5] : queryResult[5].toString();
         this.whoModified = (String)queryResult[6];
         this.dateModified = (Date)queryResult[7];
         this.businessUnit = (String)queryResult[8];
@@ -93,7 +94,8 @@ public class RoutingListDTO {
         if(queryResult[25] != null){
             this.GRouteCodePk = ((BigDecimal)queryResult[25]).longValue();
         }
-        this.planNumber = queryResult[26] == null ? null : ((Number) queryResult[26]).longValue();
+        this.planNumber = queryResult[26] == null ? 0L : ((Number) queryResult[26]).longValue();
+        this.planRevision = queryResult[27] == null ? 0L : ((Number) queryResult[27]).longValue();
         
      }
 
@@ -306,11 +308,19 @@ public class RoutingListDTO {
     }
 
     public Long getPlanNumber() {
-        return planNumber;
+        return (planNumber != null ? planNumber : 0L);
     }
 
     public void setPlanNumber(Long planNumber) {
-        this.planNumber = planNumber;
+        this.planNumber = (planNumber != null ? planNumber : 0L);
+    }
+
+    public Long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = planRevision;
     }
     
      

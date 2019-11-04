@@ -7,10 +7,10 @@
             <column name="ID" length="50" not-null="true"/>
         </id>
         <property name="createdAt" type="timestamp">
-            <column name="CREATED"/>
+            <column name="CREATED" not-null="true"/>
         </property>
         <property name="updatedAt" type="timestamp">
-            <column name="UPDATED"/>
+            <column name="UPDATED" not-null="true"/>
         </property>
     </class>
 </hibernate-mapping>

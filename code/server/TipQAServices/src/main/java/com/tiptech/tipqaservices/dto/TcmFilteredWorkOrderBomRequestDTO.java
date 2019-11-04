@@ -1,4 +1,4 @@
-// LINT_TAG 12735E6545C940AFC949568F0CEDCEF3D3C7F0B8B47B0441B4729CC947D00E56
+// LINT_TAG 16CFD22455984F064F8906289547C3B32923F9CFFDF6F6213E866EB3AE434049
 package com.tiptech.tipqaservices.dto;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 
@@ -7,6 +7,15 @@ public class TcmFilteredWorkOrderBomRequestDTO extends BaseRequestDTO {
     Long taskId;
     String wareHouse;
     String planningGroup;
+    String workOrder;
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
 
     public Long getProjectId() {
         return projectId;

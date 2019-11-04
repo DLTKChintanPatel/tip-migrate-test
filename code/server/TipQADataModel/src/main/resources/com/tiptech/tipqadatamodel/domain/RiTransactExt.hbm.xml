@@ -8,7 +8,7 @@
         <column name="RI_TRANSACT_PK" precision="10" scale="0"/>
     </id>
     <property name="inventoryItemNumber" type="string">
-      <column name="INVENTORY_ITEM_NUMBER" length="100"/>
+      <column name="INVENTORY_ITEM_NUMBER" length="60"/>
     </property>
     <property name="businessUnit" type="string">
       <column name="BUSINESS_UNIT" length="3" not-null="true"/>

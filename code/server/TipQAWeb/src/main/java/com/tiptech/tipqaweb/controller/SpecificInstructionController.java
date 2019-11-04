@@ -1,4 +1,4 @@
-// LINT_TAG EB52CF5AB4C09008C0C1A871F8772E4F98473DDC7BD7B1CC94119353875F2C71
+// LINT_TAG FCF91DB33C715E761055BD55AA7F989CFE161C86BF996592590B0C29256566ED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +64,10 @@ public class SpecificInstructionController {
                     && request.getSnSpecificInstruction().getWorkOrder() != null 
                     && !"N/A".equals(request.getSnSpecificInstruction().getWorkOrder())){
                 
-                String step = request.getSnSpecificInstruction().getStepOrder().toString();
+                String step = null;
+                if (request.getSnSpecificInstruction().getStepOrder() != null) {
+                    step = request.getSnSpecificInstruction().getStepOrder().toString();
+                }
                 final String businessUnit = request.getSnSpecificInstruction().getBusinessUnit();
                 WorkOrderUpdateNotificationDTO payload = 
                         new WorkOrderUpdateNotificationDTO();

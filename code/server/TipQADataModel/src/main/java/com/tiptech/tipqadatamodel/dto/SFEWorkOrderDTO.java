@@ -1,4 +1,4 @@
-// LINT_TAG FCD0D128CE4D784A825A7E8872732933FE415A19D3468FACB8F5C20BA3042AB9
+// LINT_TAG CAC304AB8AF140F52058EA599ABB1FF03EF8BF222C428A2B4C091617E762B633
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
 import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
-import lombok.Getter;
-import lombok.Setter;
 
 import java.math.BigDecimal;
 import java.util.Date;
@@ -93,11 +91,7 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
     private String partBuyer;
     private String partFamily;
     private String priorityRating;
-    @Getter
-    @Setter
     private Long planNumber;
-    @Getter
-    @Setter
     private Long planRevision;
     private long attachmentGrp;
     
@@ -666,4 +660,19 @@ public class SFEWorkOrderDTO extends WorkOrderOperationsResponseDTO{
         this.planningGroup = planningGroup;
     }
     
+    public long getPlanNumber() {
+        return (planNumber != null ? planNumber : 0L);
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = (planNumber != null ? planNumber : 0L);
+    }
+
+    public long getPlanRevision() {
+        return (planRevision != null ? planRevision : 0L);
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = (planRevision != null ? planRevision : 0L);
+    }
 }

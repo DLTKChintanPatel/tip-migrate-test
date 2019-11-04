@@ -1,4 +1,4 @@
-// LINT_TAG D6CA42F73B33A4879AB0ED9265A6C59B20AE4D1C615360608BCA8251C3151235
+// LINT_TAG 577C893713252E0D105ED88A3DCE5AD246906524B915E087B4D2CAC9ACF490B5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,6 +68,8 @@ public class StgRoutingDAO {
 //        cr.add(Property.forName("routeRev").eq(maxRev));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId)); 
         cr.add(Restrictions.eq("routeNumber", routeNumber));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
         cr.addOrder(Order.desc("routeRev"));
         cr.setMaxResults(1);
         GRouteCode routing = (GRouteCode) cr.uniqueResult();
@@ -80,6 +82,8 @@ public class StgRoutingDAO {
             routing.setRouteRev(1);  // new route
             routing.setBusinessUnit(businessUnit);
             routing.setRStatus("A");
+            routing.setPlanNumber(0L);
+            routing.setPlanRevision(0L);
         }
         return routing;
     }
@@ -133,8 +137,25 @@ public class StgRoutingDAO {
         cr.add(Restrictions.eq("stepOrderSub", stepOrderSub));
         cr.add(Restrictions.eq("hostItemid", hostItemId));
         cr.add(Restrictions.eq("routingSequenceId", routingSequenceId));
+        cr.add(Restrictions.eq("planNumber", 0L));
+        cr.add(Restrictions.eq("planRevision", 0L));
 //        cr.add(Restrictions.eq("routeRev", routeRev));
-        List<GRouteOperationSteps> RouteStepList = cr.list();   
+        List<GRouteOperationSteps> RouteStepList = cr.list();
+
+        if (RouteStepList.size() == 0 ) {
+            GRouteOperationSteps routeOperationSteps = new GRouteOperationSteps();
+            routeOperationSteps.setBusinessUnit(businessUnit);
+            routeOperationSteps.setRouteCode(routeCode);
+            routeOperationSteps.setRouteNumber(routeNumber);
+            routeOperationSteps.setStepOrder(stepOrder);
+            routeOperationSteps.setStepOrderSub(stepOrderSub);
+            routeOperationSteps.setHostItemid(hostItemId);
+            routeOperationSteps.setRoutingSequenceId(routingSequenceId);
+            routeOperationSteps.setPlanNumber(0L);
+            routeOperationSteps.setPlanRevision(0L);
+            RouteStepList.add(routeOperationSteps);
+
+        }
         return RouteStepList;
     }
     
@@ -172,6 +193,28 @@ public class StgRoutingDAO {
         stgRouting.setAlternate(stgRouting.validate("ALTERNATE", stgRouting.getAlternate(), 10, false, logId, agentInfo, agentLog, currentTime, list));
         stgRouting.setHostMrpType(stgRouting.validate("HOST_MRP_TYPE", stgRouting.getHostMrpType(), 20, true, logId, agentInfo, agentLog, currentTime, list));
         stgRouting.setHostOrganization(stgRouting.validate("HOST_ORGANIZATION", stgRouting.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, list));
+    }
+
+
+    @Transactional
+    public Boolean saveOrUpdateObject(Object object) {
+        Boolean isSuccess = false;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        try {
+            tx = session.beginTransaction();
+            session.saveOrUpdate(object);
+            tx.commit();
+            isSuccess = true;
+        }catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            session.close();
+        }
+        return isSuccess;
     }
 
     

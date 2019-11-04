@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.dto.NcSubscriptionListRequestDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.util.TipUtils;
 import java.math.BigDecimal;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -67,7 +68,9 @@ public class EmailService {
                                   String loginId, String businessUnit, String memoText, List<String> ccUsers, 
                                   String value, long docSn, long mtsn, BigDecimal qtyNc, Date dateResponseDue,
                                   Date dateExtended, Date dateActionDue, boolean canActivateParallelEmails,
-                                  boolean canActivateReleaseNotification, String emailFor, String taskPlan, String taskPlanDesc, String docSummary, String previousStatus ,String notificationType) throws Exception {
+                                  boolean canActivateReleaseNotification, String emailFor, String taskPlan, 
+                                  String taskPlanDesc, String docSummary, String previousStatus,
+                                  String notificationType) throws Exception {
 
         String messageText = "";
         boolean canSendPrimaryEmail = false;
@@ -82,7 +85,7 @@ public class EmailService {
         List<ApprovalGroupToLoginDTO> approvalGroupToLogins;
         // key functionality from TSharedData.RecordEmailInfo that was missed.. 
                   
-        if (!isApprovalGroup(whoResp)) {
+        if (!TipUtils.isApprovalGroup(whoResp)) {
             loginRecord = getLoginInfo(whoResp, module);
             
             if (Objects.nonNull(loginRecord)) {
@@ -143,7 +146,7 @@ public class EmailService {
 
             for (String ccUser : ccUsers) {
                 if (!tempCCList.contains(ccUser)) {
-                    if (!isApprovalGroup(ccUser)) {
+                    if (!TipUtils.isApprovalGroup(ccUser)) {
                         loginRecord = getLoginInfo(whoResp, module);
 
                         if (Objects.nonNull(loginRecord)) {
@@ -212,9 +215,14 @@ public class EmailService {
             for(CaSubscriptionInfoDTO subscription : subscriptions) {
                 extraRecipients.add(subscription.getLoginId());
             }
-            messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
+            if("TASK_PLAN".equals(emailFor)){
+                messageText = generateCaTaskPlanEmailText(documentNumber, whoResp, dateActionDue, dateUtils.getCurrentDBDate(), taskPlan, taskPlanDesc);
+            }
+            else{
+                messageText = generateCaEmailText(documentNumber, status, businessUnit, whoResp, whoRespFormattedName,
                                                 whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue,
                                    dateExtended, dateActionDue);
+            }
         } else if ( "RI".equalsIgnoreCase(module) ) {
            messageText = generateSiEmailText(documentNumber, memoText, whoResp, whoRespFormattedName, whoRespEmail, loginId, whoByFormattedName, whoByEmail, dateResponseDue); 
         } else if ( "AM".equalsIgnoreCase(module) ) {
@@ -344,49 +352,59 @@ public class EmailService {
         return record;
     }
     
-    private boolean isApprovalGroup(String aValue) {
-        return (aValue.equals(aValue.toUpperCase()) && (!StringUtils.isNumeric(aValue)));
-    }
-    
     private String generateCaEmailText(String documentNumber, String status, String businessUnit, 
                                         String whoResp, String whoRespFormattedName, String whoRespEmail, String loginId, String whoByFormattedName,
                                         String whoByEmail, Date dateResponseDue,
                                     Date dateExtended, Date dateActionDue ) throws SQLException{
-        String emailText = "CA document" + " " + documentNumber;
+        StringBuilder emailText = new StringBuilder(512);
+        emailText.append("CA document ").append(documentNumber);
 
-        emailText = emailText + " is at Status " + status +
-          " in Business Unit " +  businessUnit +
-          " was assigned to " +  whoResp +
-          " ( " + whoRespFormattedName;
+        emailText.append(" is at Status ").append(status)
+          .append(" in Business Unit ").append(businessUnit)
+          .append(" was assigned to ").append(whoResp)
+          .append(" ( ").append(whoRespFormattedName);
         
         if (!StringHelper.isNullorEmpty(whoRespEmail)) {
-            emailText = emailText + " - " + whoRespEmail;
+            emailText.append(" - ").append(whoRespEmail);
         }
         
-        emailText = emailText + " ) ";
+        emailText.append(" ) ");
         
-        emailText = emailText + " by " + loginId + " ( " + whoByFormattedName;
+        emailText.append(" by ").append(loginId).append(" ( ").append(whoByFormattedName);
         
         if (!StringHelper.isNullorEmpty(whoByEmail)) {
-            emailText = emailText + " - " + whoByEmail;
+            emailText.append(" - ").append(whoByEmail);
         }        
         
-        emailText = emailText + " ) ";
+        emailText.append(" ) ");
         
-        emailText = emailText + " on " + dateUtils.getCurrentDBDate().toString();
+        emailText.append(" on ").append(dateUtils.getCurrentDBDate().toString());
         
-        emailText = emailText + " with Date Response Due = " + dateResponseDue;
+        emailText.append(" with Date Response Due = ").append(dateResponseDue);
         
-        emailText = emailText + " and Date Extended = " + dateExtended;
+        emailText.append(" and Date Extended = ").append(dateExtended);
 
-        emailText = emailText + " and Date Action Due = " + dateActionDue;
+        emailText.append(" and Date Action Due = ").append(dateActionDue);
         
-        return emailText;
+        return emailText.toString();
     }
     
 
     private String generateNcTaskPlanEmailText(String documentNumber, String whoResp, Date dateActionDue, Date dateToday, String taskPlan, String taskPlanDesc){
-        String emailText = "NC document" + " " + documentNumber;
+        StringBuilder emailText = new StringBuilder(512);
+        emailText.append("NC document ").append(documentNumber);
+        
+        emailText.append(" Task Plan task ").append(taskPlan).append(" (").append(taskPlanDesc)
+                .append(") was assigned to ").append(whoResp).append(" on ").append(dateToday.toString());
+        
+        if(!isNull(dateActionDue)){
+            emailText.append(" with Date Action Due = ").append(dateActionDue);
+        }
+        return emailText.toString();    
+    }
+    
+    private String generateCaTaskPlanEmailText(String documentNumber, String whoResp, Date dateActionDue, Date dateToday, String taskPlan, String taskPlanDesc){
+        String emailText = "CA document" + " " + documentNumber;
         
         emailText = emailText + " Task Plan task " + taskPlan + " (" + taskPlanDesc + ") was assigned to " + whoResp + " on " + dateToday.toString();
         
@@ -399,42 +417,42 @@ public class EmailService {
     private String generateNcEmailText(String documentNumber, String value, BigDecimal qtyNc, String status, String businessUnit, 
                                         String whoResp, String whoRespFormattedName, String whoRespEmail, String loginId, String whoByFormattedName,
                                         String whoByEmail, String memoText, long mtsn) throws Exception {
-        String emailText = "NC document" + " " + documentNumber;
+        StringBuilder emailText = new StringBuilder(512);
+        emailText.append("NC document ").append(documentNumber);
         
         if (!StringHelper.isNullorEmpty(value)) {
-            emailText = emailText + value;
+            emailText.append(value);
         }
         
-        emailText = emailText + " Quantity NC " + qtyNc.toString();
+        emailText.append(" Quantity NC ").append(qtyNc.toString());
         
-        emailText = emailText + " at Status " + status +
-          " in Business Unit " +  businessUnit +
-          " was assigned to " +  whoResp +
-          " ( " + whoRespFormattedName;
+        emailText.append(" at Status ").append(status)
+          .append(" in Business Unit ").append(businessUnit)
+          .append(" was assigned to ").append(whoResp).append(" ( ").append(whoRespFormattedName);
         
         if (!StringHelper.isNullorEmpty(whoRespEmail)) {
-            emailText = emailText + " - " + whoRespEmail;
+            emailText.append(" - ").append(whoRespEmail);
         }
         
-        emailText = emailText + " ) ";
+        emailText.append(" ) ");
         
-        emailText = emailText + " by " + loginId + " ( " + whoByFormattedName;
+        emailText.append(" by ").append(loginId).append(" ( ").append(whoByFormattedName);
         
         if (!StringHelper.isNullorEmpty(whoByEmail)) {
-            emailText = emailText + " - " + whoByEmail;
+            emailText.append(" - ").append(whoByEmail);
         }        
         
-        emailText = emailText + " ) ";
+        emailText.append(" ) ");
         
-        emailText = emailText + " on " + dateUtils.getCurrentDBDate().toString();
+        emailText.append(" on ").append(dateUtils.getCurrentDBDate().toString());
         
         if ((StringHelper.isNullorEmpty(memoText)) && mtsn == 0) {
-            emailText = emailText + " without comment.";
+            emailText.append(" without comment.");
         } else {
-            emailText = emailText + " with the following comments: " + memoText;    
+            emailText.append(" with the following comments: ").append(memoText);    
         }
         
-        return emailText;
+        return emailText.toString();
     }
     
     private String generateChEmailText(String documentNumber, String value, BigDecimal qtyCh, String status, String businessUnit, 

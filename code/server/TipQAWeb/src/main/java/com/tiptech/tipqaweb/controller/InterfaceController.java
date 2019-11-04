@@ -1,4 +1,4 @@
-// LINT_TAG 2B779B9A3AF4225D75B8D27CFED1A5F6FB8BC04022F9978B5192BE0F684D2A36
+// LINT_TAG 3859D83A0F899F2456F3F2BCAC13290B790C75A52EEF7B726F40EDA9335CA6CD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -375,7 +375,7 @@ public class InterfaceController {
         AgentLogListResponseDTO response = null;
         try {
             if (request != null && request.validate()) {
-                response = agentLog.getAgentLog(request.getBusinessUnit(), request.getServiceType(), request.getProcessType(), request.getAgentType());
+                response = agentLog.getAgentLog(request.getBusinessUnit(), request.getServiceType(), request.getProcessType(), request.getAgentType(), request.getSkipRows(), request.getTakeRows(), request.getRequireTotalCount());
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
@@ -469,7 +469,7 @@ public class InterfaceController {
         try {
             if (request != null && request.validate()) {
                 if (interfaceToTipQaService.processAgent(request)) {
-                    response.setMessage("processed Agent successfully!");
+                    response.setMessage("The process has started. Please Click refresh button to see the updates.");
                     response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
                 }
                 else {

@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgWoPickList" optimistic-lock="version" table="STG_WO_PICK_LIST">
         <comment></comment>
         <id name="woPickListId" type="long">
-            <column name="WO_PICK_LIST_ID" precision="10" scale="0"/>
+            <column name="WO_PICK_LIST_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_WO_PICK_LIST_SEQ</param>
             </generator>
@@ -46,10 +46,10 @@
         <property name="stockLocation" type="string">
             <column name="STOCK_LOCATION" length="7"/>
         </property>
-        <property name="qtyRequired" type="java.lang.Long">
+        <property name="qtyRequired" type="big_decimal">
             <column name="QTY_REQUIRED" precision="14" scale="4"/>
         </property>
-        <property name="qtyIssued" type="java.lang.Long">
+        <property name="qtyIssued" type="big_decimal">
             <column name="QTY_ISSUED" precision="14" scale="4"/>
         </property>
         <property name="batchLotCode" type="string">
@@ -81,13 +81,13 @@
         </property>
         
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
         </property>
         <property name="hostLastModifiedDate" type="timestamp">
             <column length="7" name="HOST_LAST_MODIFIED_DATE"/>
         </property>
         <property name="hostMrpType" type="string">
-            <column name="HOST_MRP_TYPE" length="20"/>
+            <column name="HOST_MRP_TYPE" length="20" not-null="true"/>
         </property>
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>

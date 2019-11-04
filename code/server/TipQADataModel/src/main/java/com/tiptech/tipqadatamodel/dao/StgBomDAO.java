@@ -1,4 +1,4 @@
-// LINT_TAG 382E95F4974833E3CF71537E05A7EED6DC996B01BAA3510D1DF4996A71D4EC4
+// LINT_TAG 6143A4D4444D5366F94FC69268355940AAD3CBE51B395891A0099D17A13A8BCF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,11 +6,12 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
-import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.StgBomLower;
+import com.tiptech.tipqadatamodel.domain.StgBomUpper;
+import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -21,9 +22,11 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.io.IOException;
 import java.math.BigDecimal;
@@ -32,8 +35,6 @@ import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
-import org.hibernate.Transaction;
-import org.springframework.transaction.annotation.Transactional;
 
 /**
  *
@@ -66,7 +67,6 @@ public class StgBomDAO {
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
         List<StgBomUpper> response = (List<StgBomUpper>) cr.list();
-//        session.close();
         return response;
     }
 
@@ -74,9 +74,8 @@ public class StgBomDAO {
         Boolean response = false;
         Transaction tx = null;
 
-        Session session = null;
+        Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.openSession()  ;
             validateBomUpper(bomUpper, logId, agentInfo, logs);
             if (bomUpper.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 tx = session.beginTransaction();
@@ -100,7 +99,6 @@ public class StgBomDAO {
             if (tx != null) {
                 tx.rollback();
             }
-//            session.close();
             throw e;
         } finally {
             session.close();
@@ -145,17 +143,16 @@ public class StgBomDAO {
             tx.setTimeout(1000);
             validateBomLower(bomLower, logId, agentInfo, logs);
             if (bomLower.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-
                 if (isNewRecord) {
                     session.save(bomLower);
                 }
                 else{
                     session.update(bomLower);
                 }
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved bomLower: " + bomLower.getLlPartNumber(), logs);
             }
-            tx.commit();
             response = true;
         }
         catch (Exception e) {
@@ -299,6 +296,12 @@ public class StgBomDAO {
         stgBomLower.setTraceByShelfLife("F");
         stgBomLower.setTraceByUid("F");
         stgBomLower.setTraceByWorkOrder("F");
+        
+        if(queryResult[10]!= null){
+            Long value = ((BigDecimal)queryResult[10]).longValue();
+            value = value == 1? 10:value;
+            stgBomLower.setStepOrder(value);
+        }
 
 
         if (llComments != null) {
@@ -355,7 +358,12 @@ public class StgBomDAO {
         stgBomLower.setTraceByUid("F");
         stgBomLower.setTraceByWorkOrder("F");
 
-
+        if(queryResult[17]!= null){
+            Long value = ((BigDecimal)queryResult[17]).longValue();
+            value = value == 1? 10:value;
+            stgBomLower.setStepOrder(value);
+        }
+        
         if (llComments != null) {
             ZNextId zNextIdForMemoText = memosDAO.getNext("SN_MEMO_TEXT", agentInfo.getBusinessUnit(), "MTSN");
             long mtsn = zNextIdForMemoText.getNextId();
@@ -401,5 +409,30 @@ public class StgBomDAO {
             session.close();
         }
         return isSuccess;
+    }
+
+    public String getKeyForLowerBomMap(SnBomUpper snBomUpper, BigDecimal previousUlRev, Long hostItemId, StgBomLower stgBomLower, SnBomLower snBomLower) {
+
+        String llPartNumber = null;
+        String llOrder = null;
+        String llRefDesignator = null;
+        String llPartRev = null;
+
+        if (stgBomLower != null) {
+            llPartNumber = stgBomLower.getLlPartNumber();
+            llOrder = stgBomLower.getLlOrder() == null ? null: stgBomLower.getLlOrder().toString();
+            llRefDesignator = stgBomLower.getLlRefDesignator();
+            llPartRev = stgBomLower.getLlPartRev();
+        } else {
+            llPartNumber = snBomLower.getLlPartNumber();
+            llOrder = snBomLower.getLlOrder() == null ? null: snBomLower.getLlOrder().toString();
+            llRefDesignator = snBomLower.getLlRefDesignator();
+            llPartRev = snBomLower.getLlPnRev();
+        }
+
+
+        String key = snBomUpper.getBusinessUnit() + Long.toString(snBomUpper.getUlsn()) + previousUlRev +
+                llPartNumber + llOrder + llRefDesignator + hostItemId + llPartRev;
+        return key;
     }
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 28BF996C40A70281AF17F2AD112FAC4EA3EC829CAFED607F2BCA360D152D2244
+// LINT_TAG 4350105FB65AFFA5FDFBB3F94C7211478623BA685C0BE831816DED4B4BE6680D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -211,7 +211,8 @@ public class ItemMasterService {
                         
                         GItemMasterPkTemp = itemMasterRecord.getGItemMasterPk();
                         request.setGItemMasterPk(GItemMasterPkTemp);
-                        
+                        request.setDateModified(itemMasterRecord.getDateModified());
+                        request.setWhoModified(itemMasterRecord.getWhoModified());
                         GItemMasterExt itemMasterExt = new GItemMasterExt();
                         PropertyHelper.copyProperties(request, itemMasterExt);
                         
@@ -228,7 +229,8 @@ public class ItemMasterService {
                         itemMasterRecord.setDateModified(dateUtils.getCurrentDBDate());
                         itemMasterRecord.setWhoModified(userInfo.getLoginId());
                         itemDAO.saveOrUpdateItemMaster(itemMasterRecord, false);
-                        
+                        request.setDateModified(itemMasterRecord.getDateModified());
+                        request.setWhoModified(itemMasterRecord.getWhoModified());
                         //GItemMasterExt itemMasterExt = req.getgItemMasterExt();
                         GItemMasterExt itemMasterExt = new GItemMasterExt();
                         PropertyHelper.copyProperties(request, itemMasterExt);
@@ -278,7 +280,7 @@ public class ItemMasterService {
         
         List<String> businessUnitList = businessUnitService.getBusinessUnitList(session, request.getBusinessUnit());
         
-        GItemMaster im = itemDAO.getItemMaster(request.getPartNumber(), businessUnitList, session);
+        GItemMaster im = itemDAO.getItemMasterActiveInactive(request.getPartNumber(), businessUnitList, session);
         
         im.setDateModified(dateUtils.getCurrentDBDate());
         im.setWhoModified(userInfo.getLoginId());

@@ -1,4 +1,4 @@
-// LINT_TAG EBD253A64FAB0E8144F877D7EA2D909308B6E572FB9D98DEB9F1EED171E8F957
+// LINT_TAG CE13FDE887A72D743BA3341111F5CD326124A4642324BBFBDAFB54190E5D534D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,8 +18,6 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.ProcessAgentEscalationChDTO;
-import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
-import com.tiptech.tipqadatamodel.domain.CaTypeHist;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.ChIdentification;
 import com.tiptech.tipqadatamodel.domain.ChType;
@@ -36,6 +34,7 @@ import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
+import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
@@ -186,7 +185,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         return response;
     }
     
-    private int getEscOverdueByCaStatus(CaTypeHist caTypeHist, String caStatus){
+    private int getEscOverdueByCaStatus(CaTypeHistDTO caTypeHist, String caStatus){
         int response = 0;
         switch (caStatus) {
             case "NEW":
@@ -231,7 +230,7 @@ public class InterfaceCronsService extends InterfaceERPService {
         return response;
     }
     
-    private int getEscNotifyByCaStatus(CaTypeHist caTypeHist, String caStatus){
+    private int getEscNotifyByCaStatus(CaTypeHistDTO caTypeHist, String caStatus){
         int response = 0;
         switch(caStatus){
             case "NEW":
@@ -409,12 +408,9 @@ public class InterfaceCronsService extends InterfaceERPService {
             if(correctiveList != null && correctiveList.size() > 0){
                   for(ProcessAgentEscalationCaDTO record : correctiveList){
                     Correct correctRecord = correctiveActionDAO.getCaRecords(record.getBusinessUnit(), record.getCasn());
-                    CaTypeHist caTypeHist = caTypeDAO.getCaTypeHist(correctRecord.getCaType(), correctRecord.getTypeRev(), buList);
+                    CaTypeHistDTO caTypeHist = caTypeDAO.getCaTypeHistDTO(correctRecord.getCaType(), correctRecord.getTypeRev(), buList);
                     if(caTypeHist == null){
-                       caTypeHist = new CaTypeHist(); 
-                    }
-                    if(caTypeHist.getCaTypeExt()== null) {
-                        caTypeHist.setCaTypeExt(new CaTypeExtHist());
+                       caTypeHist = new CaTypeHistDTO(); 
                     }
                     EmailResponseDTO emailResponse = null;
                     Date compareDateWarnUser = dateUtils.addDay(currentDate, getEscNotifyByCaStatus(caTypeHist, caStatus));
@@ -423,7 +419,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                         Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByCaStatus(caTypeHist, caStatus));
                         if(caEscalationRecord != null){
                             if (caEscalationRecord.getNextEscDate() != null && caEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
-                                String templateDescription = caTypeHist.getCaTypeExt().getNotiTempltEscalation();
+                                String templateDescription = caTypeHist.getNotiTempltEscalation();
                                 try {
                                     emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -437,7 +433,7 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 }
                             }
                         } else{
-                            String templateDescription = caTypeHist.getCaTypeExt().getNotiTempltWarnUser();
+                            String templateDescription = caTypeHist.getNotiTempltWarnUser();
                             try {
                                 emailResponse = notificationTemplateService.writeEmailRecordForCa(correctRecord, templateDescription, false, false); 
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
@@ -756,6 +752,28 @@ public class InterfaceCronsService extends InterfaceERPService {
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PO Detail");
+        }
+
+        return response;
+    } 
+
+    @Override
+    Boolean processAgentAutoSamp(AgentInfoDTO agentInfo, long logId) throws Exception {
+
+        List<AgentLogDTO> logs = new ArrayList<>();
+        Boolean response = false;
+        String agentName = "AUTOSAMP";
+
+        try {
+            interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+
+            response = interfaceCronsDAO.processAgentAutoSamp(agentInfo, logId, logs, agentName);
+
+        } catch (Exception e) {
+            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+        } finally {
+            agentLog.pushAgentLog(logs, true);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Auto Sampling");
         }
 
         return response;

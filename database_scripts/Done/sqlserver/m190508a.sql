@@ -9,6 +9,43 @@
  New Fields: DATA_CAPTURE_LEVEL	
 */
 
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190508b'
 
-alter table G_UI_ELEMENTS add DATA_CAPTURE_LEVEL nvarchar(1);
-UPDATE G_UI_ELEMENTS SET DATA_CAPTURE_LEVEL = 'O';
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	alter table G_UI_ELEMENTS add DATA_CAPTURE_LEVEL nvarchar(1);
+	
+end
+go
+
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190508b'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	UPDATE G_UI_ELEMENTS SET DATA_CAPTURE_LEVEL = 'O';
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

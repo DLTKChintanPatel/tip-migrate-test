@@ -9,17 +9,54 @@
  New Fields: 	
 */
 
-CREATE TABLE G_PLANNING_TYPE(
-  G_PLANNING_TYPE_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
-  PLANNING_TYPE nvarchar(50) NOT NULL,
-  PLANNING_DESC nvarchar(240),
-  IS_DEFAULT nvarchar(1) NOT NULL,
-  R_STATUS nvarchar(1) NOT NULL,
-  BUSINESS_UNIT nvarchar(3) NOT NULL,
-  WHO_MODIFIED nvarchar(8),
-  DATE_MODIFIED datetime
-);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190509b'
 
-Alter Table G_PLANNING_TYPE Add Constraint G_PLANNING_TYPE_PK Primary Key (G_PLANNING_TYPE_PK); 
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 1
+Begin
+  PRINT 'skipped ' + @filename 
+  RETURN
+End
+Else
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	CREATE TABLE G_PLANNING_TYPE(
+	  G_PLANNING_TYPE_PK numeric(10, 0) IDENTITY(1,1) NOT NULL,
+	  PLANNING_TYPE nvarchar(50) NOT NULL,
+	  PLANNING_DESC nvarchar(240),
+	  IS_DEFAULT nvarchar(1) NOT NULL,
+	  R_STATUS nvarchar(1) NOT NULL,
+	  BUSINESS_UNIT nvarchar(3) NOT NULL,
+	  WHO_MODIFIED nvarchar(8),
+	  DATE_MODIFIED datetime
+	);
+	
+end
+go
 
-CREATE UNIQUE INDEX G_PLANNING_TYPE001 ON G_PLANNING_TYPE (PLANNING_TYPE, BUSINESS_UNIT);
+DECLARE @filename varchar(10)
+DECLARE @res int
+select @filename = 'm190509b'
+
+execute @res = update_begin_step @p_update_filename = @filename, @p_version = '7.10.9';
+if @res = 0
+Begin
+	PRINT 'execute ' + @filename
+	-- ----------------------------------------------------------------------
+	--			Put all SQL statements here
+	-- ----------------------------------------------------------------------
+	Alter Table G_PLANNING_TYPE Add Constraint G_PLANNING_TYPE_PK Primary Key (G_PLANNING_TYPE_PK); 
+
+    CREATE UNIQUE INDEX G_PLANNING_TYPE001 ON G_PLANNING_TYPE (PLANNING_TYPE, BUSINESS_UNIT);
+
+	-- ----------------------------------------------------------------------
+	-- This EXECUTE MUST be here to prevent this batch from running again
+	-- ----------------------------------------------------------------------
+  execute update_end_step @p_update_filename = @filename;
+end
+go

@@ -5,11 +5,11 @@
   <class name="com.tiptech.tipqadatamodel.domain.RiPoLineShipment" optimistic-lock="version" table="RI_PO_LINE_SHIPMENT">
     <comment>PO Shipment Table for PO Delivery Rating Calculations</comment>
     <composite-id>
-        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
-        <key-property name="poNumber" column="PO_NUMBER" type="string" length="20"/>
-        <key-property name="releaseNum" column="RELEASE_NUM" type="long" length="10" />
-        <key-property name="poLine" column="PO_LINE" type="long" length="10" />
-        <key-property name="shipmentNum" column="SHIPMENT_NUM" type="long" length="10" />
+        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
+        <key-property name="poNumber" column="PO_NUMBER" type="string" length="20" />
+        <key-property name="releaseNum" column="RELEASE_NUM" type="long" />
+        <key-property name="poLine" column="PO_LINE" type="long" />
+        <key-property name="shipmentNum" column="SHIPMENT_NUM" type="long" />
     </composite-id>
     <property name="shipmentQty" type="big_decimal">
       <column name="SHIPMENT_QTY" precision="14" scale="4">

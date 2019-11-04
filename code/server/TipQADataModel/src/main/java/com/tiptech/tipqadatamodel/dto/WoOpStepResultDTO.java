@@ -1,4 +1,4 @@
-// LINT_TAG F29D7351FD1FB22A4AB9AE5DD321C9FD1804FDE6477DF27B4927B5C7372A3A29
+// LINT_TAG ED220649F569766969A73A5B6E114140C1EAB713B18365D747EEF51B72307F59
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -69,6 +69,10 @@ public class WoOpStepResultDTO {
     private String preventIfPriorIncomplete;
     //GOperationHist
     private String operationDesc;
+    private long planNumber;
+    private long planRevision;
+    
+    private String planApprovalStatus;
     
     public WoOpStepResultDTO () {
         super();
@@ -116,8 +120,11 @@ public class WoOpStepResultDTO {
         this.qtyMfg = ( element[37] != null ) ? (BigDecimal) element[37] : BigDecimal.ZERO;
         this.GWorkOrderOperStepsPk = ( element[38] != null ) ? ( (BigDecimal) element[38] ).longValue() : 0;
         this.opcodeRevision = ( element[39] != null ) ? ( (BigDecimal) element[39] ).longValue() : 0;
-        this.operationDesc = (String) element[40];
-        this.preventIfPriorIncomplete = ((element[41] != null) ? ((String)element[41]) : "F");
+        this.planNumber = element[40] == null ? 0L : ((BigDecimal) element[40]).longValue();
+        this.planRevision = element[41] == null ? 0L : ((BigDecimal) element[41]).longValue();
+        this.planApprovalStatus = (String) element[42];
+        this.operationDesc = (String) element[43];
+        this.preventIfPriorIncomplete = ((element[44] != null) ? ((String)element[44]) : "F");
     }
 
     public long getGWorkOrderOperStepsPk() {
@@ -456,5 +463,27 @@ public class WoOpStepResultDTO {
         this.preventIfPriorIncomplete = preventIfPriorIncomplete;
     }
 
-      
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
+    }
+
+    public String getPlanApprovalStatus() {
+        return planApprovalStatus;
+    }
+
+    public void setPlanApprovalStatus(String planApprovalStatus) {
+        this.planApprovalStatus = planApprovalStatus;
+    }
 }

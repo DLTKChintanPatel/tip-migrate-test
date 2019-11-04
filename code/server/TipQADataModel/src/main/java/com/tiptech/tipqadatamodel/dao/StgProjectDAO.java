@@ -1,4 +1,4 @@
-// LINT_TAG 2FDBBEA959EC1BF184D9CF11D986CE03AD9004836F1D1D95DAA543B5B6A83E42
+// LINT_TAG 844F0CC4C16DE0769E6103C510D9575C14CFDABF49536178A23508C08D9B6F6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -24,6 +24,7 @@ import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -58,8 +59,6 @@ public class StgProjectDAO {
             project = new GProject();
             project.setProject(projectName);
             project.setBusinessUnit(businessUnit);
-            
-            //defaults for new record
             project.setrStatus("A");
         }
         return project;
@@ -71,7 +70,8 @@ public class StgProjectDAO {
         Criteria cr = session.createCriteria(StgProject.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("rStatus", "A"));
-        cr.add(Restrictions.eq("transType", "A"));
+        String transType[] = {"A", "U", "D"};
+        cr.add(Restrictions.in("transType", transType));
         List<StgProject> response = (List<StgProject>) cr.list();
         return response;
     }
@@ -112,9 +112,12 @@ public class StgProjectDAO {
 
     public Boolean saveProject(StgProject project, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-        
-        Session session = sessionFactory.openSession();
+        Transaction tx = null;
+        Session session = null; 
         try {
+            session =sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
             validateProject(project, logId, agentInfo, logs);
             if (project.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
                 if (isNewRecord) {
@@ -123,6 +126,7 @@ public class StgProjectDAO {
                 else{
                     session.update(project);
                 }
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved project: " + project.getProject() + " ID: " + project.getProjectId(), logs);
             }
@@ -132,13 +136,42 @@ public class StgProjectDAO {
             project.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved project: " + project.getProject() + " ID: " + project.getProjectId() + "; Exception: " + e.getMessage(), logs);
-            session.close();
+            if(tx != null) {
+                tx.rollback();
+            }
             throw e;
         } finally {
+            if(session != null) {
             session.close();
+            }
         }
         
         return response;
+    }
+    
+    public Boolean saveOrUpdateProject(Object object) {
+        Boolean isSuccess = false;
+        Transaction tx = null ;
+        Session session = null;
+        try{
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            session.saveOrUpdate(object);
+            tx.commit();
+            isSuccess = true;
+            
+        } catch (Exception e) {
+            if(tx != null) {
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return isSuccess ;
     }
     
 }

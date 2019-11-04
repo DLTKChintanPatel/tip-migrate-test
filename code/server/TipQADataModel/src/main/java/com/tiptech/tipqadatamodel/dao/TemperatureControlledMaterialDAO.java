@@ -1,4 +1,4 @@
-// LINT_TAG 8CB9A0156DBC4EF49CCA754BA80B6BA27F9645B1971D77C1FB890CC290D31B56
+// LINT_TAG F530368984C9EDC9EBCB79F2F2124C9F4217ACA98DAE8A64475A1BC99B13E9C3
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -159,7 +159,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         return result;
     }
     
-    public List<TcmFilteredWorkOrderBomDTO> getTcmFilteredWorkOrderBomList(List<String> businessUnitList) {
+    public List<TcmFilteredWorkOrderBomDTO> getTcmFilteredWorkOrderBomList(List<String> businessUnitList, String workOrder) {
         StringBuilder sql = new StringBuilder();
 
         sql.append("SELECT          SN_BOM_LOWER.TRACE_BY_LOT_CODE, ");
@@ -178,26 +178,35 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                SN_BOM_LOWER.LLSN, ");
         sql.append("                G_WORK_ORDERS.TASK_ID, ");
         sql.append("                G_WORK_ORDERS.PROJECT_ID, ");
-        sql.append("                G_WORK_ORDERS.WAREHOUSE ");
+        sql.append("                G_WORK_ORDERS.WAREHOUSE, ");
+        sql.append("                SN_BOM_LOWER.SN_BOM_LOWER_PK ");
         sql.append("FROM            SN_BOM_LOWER ");
         sql.append("                LEFT JOIN G_ITEM_MASTER ");
         sql.append("	   		ON (SN_BOM_LOWER.LL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
-        sql.append("	   			 AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("	   			 AND G_ITEM_MASTER.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append("                LEFT JOIN G_ITEM_MASTER_EXT ");
         sql.append("	   		ON (SN_BOM_LOWER.LL_PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
-        sql.append("	   			 AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("	   			 AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append("                LEFT JOIN G_WORK_ORDERS ");
         sql.append("	   		ON (SN_BOM_LOWER.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
-        sql.append("	   			 AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("	   			 AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append("                LEFT JOIN G_PROJECT_TASK ");
         sql.append("	   		ON (G_WORK_ORDERS.TASK_ID = G_PROJECT_TASK.TASK_ID ");
-        sql.append("	   			 AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("	   			 AND G_PROJECT_TASK.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append("WHERE          G_ITEM_MASTER_EXT.TEMPERATURE_CONTROLLED_ITEM = 'T' ");
         sql.append("               AND SN_BOM_LOWER.BUSINESS_UNIT IN (:businessUnitList)");
+        if (workOrder != null && !workOrder.equals("")) {
+            sql.append("               AND SN_BOM_LOWER.WORK_ORDER LIKE :workOrder");
+        }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameterList("businessUnitList", businessUnitList);
+        if (workOrder != null && !workOrder.equals("")) {
+            String tmp = "%";
+            workOrder = tmp + workOrder + tmp;
+            query.setParameter("workOrder", workOrder);
+        }
         List<Object[]> records = query.list();
         
         List<TcmFilteredWorkOrderBomDTO> response = new ArrayList<>();
@@ -228,7 +237,7 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("FROM            G_SN_TRANSACTIONS ");
         sql.append("                LEFT JOIN G_PROJECT_TASK ");
         sql.append("	   		ON (G_PROJECT_TASK.TASK_ID = :taskId ");
-        sql.append("	   			 AND G_SN_TRANSACTIONS.BUSINESS_UNIT IN (:businessUnitList)) ");
+        sql.append("	   			 AND G_PROJECT_TASK.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append("                LEFT JOIN G_WORK_ORDERS ");
         sql.append("	   		ON (G_WORK_ORDERS.PROJECT_ID = :projectId ");
         sql.append("	   			 AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) ");

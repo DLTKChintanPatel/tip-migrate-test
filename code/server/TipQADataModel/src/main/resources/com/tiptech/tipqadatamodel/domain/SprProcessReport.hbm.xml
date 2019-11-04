@@ -153,19 +153,19 @@
       <column length="1" name="SHOW_BLANK_WR" not-null="true"/>
     </property>
     <property name="sprHeaderFrom" type="string">
-      <column name="SPR_HEADER_FROM"/>
+      <column length="255" name="SPR_HEADER_FROM"/>
     </property>
     <property name="sprHeaderSubject" type="string">
-      <column name="SPR_HEADER_SUBJECT"/>
+      <column length="255" name="SPR_HEADER_SUBJECT"/>
     </property>
     <property name="sprHeaderCc" type="string">
-      <column name="SPR_HEADER_CC"/>
+      <column length="255" name="SPR_HEADER_CC"/>
     </property>
     <property name="sprHeaderMessage" type="string">
-      <column name="SPR_HEADER_MESSAGE"/>
+      <column length="255" name="SPR_HEADER_MESSAGE"/>
     </property>
     <property name="sprFooterMessage" type="string">
-      <column name="SPR_FOOTER_MESSAGE"/>
+      <column length="255" name="SPR_FOOTER_MESSAGE"/>
     </property>
     <property name="massEmailSelection" type="string">
       <column length="1" name="MASS_EMAIL_SELECTION">
@@ -176,7 +176,7 @@
       <column length="1" name="SPR_ENABLE_SUP_EMAIL_DEST" not-null="true"/>
     </property>
     <property name="sprHeaderReplyTo" type="string">
-      <column name="SPR_HEADER_REPLY_TO"/>
+      <column length="255" name="SPR_HEADER_REPLY_TO"/>
     </property>
     <property name="addPageHeader" type="string">
       <column length="1" name="ADD_PAGE_HEADER" not-null="true">

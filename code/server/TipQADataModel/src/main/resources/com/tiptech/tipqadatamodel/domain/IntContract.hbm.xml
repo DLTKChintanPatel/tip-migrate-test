@@ -15,7 +15,7 @@
       </column>
     </property>
     <property name="project" type="string">
-      <column length="30" name="PROJECT" not-null="true">
+      <column length="50" name="PROJECT" not-null="true">
         <comment>Project: Project that the product is ordered for (from host system).</comment>
       </column>
     </property>
@@ -31,7 +31,7 @@
       </column>
     </property>
     <property name="priorityRating" type="string">
-      <column length="10" name="PRIORITY_RATING">
+      <column length="30" name="PRIORITY_RATING">
         <comment>Priority: A Predefined Priority Rating Number Assigned to the Contract and Project Number (from host system).</comment>
       </column>
     </property>

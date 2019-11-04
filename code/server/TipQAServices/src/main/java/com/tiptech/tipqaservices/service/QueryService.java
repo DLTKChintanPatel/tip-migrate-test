@@ -1,4 +1,4 @@
-// LINT_TAG 7B87B28B57CE220F8F56388D5FA3975D19181BFA4FD8530919A221592BBEC772
+// LINT_TAG 3CE2CE82A852527E47E0E53AD9C3765075BFD0EE3AA613DE8EFDC47D84BF3B8B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -87,6 +87,9 @@ public class QueryService {
     private ZGlobalIdDAO zGlobalIdDAO;
 
     public QuerySetupDTO getQuerySetup(String qType) throws Exception {
+        if ("RI_M".equals(qType)) {
+            qType = "RI";
+        }
         QuerySetupDTO response = new QuerySetupDTO();
         Set<String> opNeeded = new HashSet<>();
         List<QFieldDTO> temp = queryDAO.getQueryFields(qType);

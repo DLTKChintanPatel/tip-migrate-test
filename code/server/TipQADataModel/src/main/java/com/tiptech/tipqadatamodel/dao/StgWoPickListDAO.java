@@ -1,4 +1,4 @@
-// LINT_TAG 1063A8E5446CF5C9F4E5C8C41073553F6E25052967A3AE892B4A723E9E6DFC69
+// LINT_TAG 6F9C5D8A93D5306A1E7A05487371FB3700349B3D1547ADC8287F72299C9C621F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.StgWoPickList;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -25,6 +26,7 @@ import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -49,7 +51,7 @@ public class StgWoPickListDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgWoPickList.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
-        String statusValues[] = {"A", "P", "I"};
+        String statusValues[] = {"P", "I"};
         cr.add(Restrictions.in("rStatus", statusValues));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
@@ -59,14 +61,15 @@ public class StgWoPickListDAO {
     
     public Boolean saveWoPickList(StgWoPickList stgWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-//        Transaction tx = null;
-        Session session = null;
+        Transaction tx = null;
+        Session session = sessionFactory.openSession();
+        stgWoPickList.setQtyRequired(trimValue(stgWoPickList.getQtyRequired()));
+
         try {
-            session = sessionFactory.getCurrentSession();
             validateWoPickList(stgWoPickList, logId, agentInfo, logs);
             if (stgWoPickList.getAgentStat().getValue() <= EnumTypes.AGENT_STAT.WARNING.getValue()) {
-//                tx = session.beginTransaction();
-//                tx.setTimeout(1000);
+                tx = session.beginTransaction();
+                tx.setTimeout(1000);
 
                 if (isNewRecord) {
                     session.save(stgWoPickList);
@@ -75,24 +78,22 @@ public class StgWoPickListDAO {
                     session.update(stgWoPickList);
                 }
 
-//                tx.commit();
+                tx.commit();
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved work order: " + stgWoPickList.getWorkOrder(), logs);
+                        "Saved work order Pick List : " + stgWoPickList.getWorkOrder(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "Saved work order: " + stgWoPickList.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            session.close();
+                    "Saved work order Pick List : " + stgWoPickList.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
+            if (tx != null) {
+                tx.rollback();
+            }
         } finally {
-//            session.close();
+            session.close();
         }
-        
         return response;
     }
     
@@ -195,13 +196,13 @@ public class StgWoPickListDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select DISTINCT T.HEAT_CODE, T.DATE_TRANSACT ");
         sql.append("from RI_TRANSACT T ");
- 	sql.append("where T.BUSINESS_UNIT = :businessUnit ");
-	sql.append("    and T.PART_NUMBER = :partNumber ");
+ 	    sql.append("where T.BUSINESS_UNIT = :businessUnit ");
+	    sql.append("    and T.PART_NUMBER = :partNumber ");
         sql.append("    and T.BEGINNING_SN = :serialNumber ");
-	sql.append("    and (T.HEAT_CODE IS NOT NULL) ");
-	sql.append("    and T.DATE_TRANSACT = ");
+	    sql.append("    and (T.HEAT_CODE IS NOT NULL) ");
+	    sql.append("    and T.DATE_TRANSACT = ");
         sql.append("        (select MAX(A.DATE_TRANSACT) from RI_TRANSACT A ");
-	sql.append("        where A.BUSINESS_UNIT = T.BUSINESS_UNIT ");
+	    sql.append("        where A.BUSINESS_UNIT = T.BUSINESS_UNIT ");
         sql.append("        and A.PART_NUMBER = T.PART_NUMBER and A.BEGINNING_SN = T.BEGINNING_SN) ");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
@@ -219,10 +220,10 @@ public class StgWoPickListDAO {
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select DISTINCT T.HEAT_CODE ");
         sql.append("from RI_TRANSACT T ");
- 	sql.append("where T.BUSINESS_UNIT = :businessUnit ");
-	sql.append("    and T.PART_NUMBER = :partNumber ");
-	sql.append("    and (T.HEAT_CODE IS NOT NULL) ");
-	sql.append("    and T.RECEIVER_NUM = :batchLotCode ");
+ 	    sql.append("where T.BUSINESS_UNIT = :businessUnit ");
+	    sql.append("    and T.PART_NUMBER = :partNumber ");
+	    sql.append("    and (T.HEAT_CODE IS NOT NULL) ");
+	    sql.append("    and T.RECEIVER_NUM = :batchLotCode ");
         
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
@@ -235,14 +236,12 @@ public class StgWoPickListDAO {
     
     public Boolean saveGWoPickList(GWorkOrdersPickList gWoPickList, Boolean isNewRecord, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws Exception{
         Boolean response = false;
-//        Transaction tx = null;
+        Transaction tx = null;
         
-        Session session = null;
+        Session session = sessionFactory.openSession();
         try {
-            session = sessionFactory.getCurrentSession();
-//            validateWoPickList(stgWoPickList, logId, agentInfo);
-//            tx = session.beginTransaction();
-//            tx.setTimeout(1000);
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
 
             if (isNewRecord) {
                 session.save(gWoPickList);
@@ -251,29 +250,179 @@ public class StgWoPickListDAO {
                 session.update(gWoPickList);
             }
 
-//            tx.commit();
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                    "Saved work order: " + gWoPickList.getWorkOrder()));
+            tx.commit();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                    "Saved work order: " + gWoPickList.getWorkOrder(), logs);
             
             response = true;
         } 
         catch (Exception e) {
-//            stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage()));
-//            if (tx != null) {
-//                tx.rollback();
-//            }
-//            session.close();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage(), logs);
+            if (tx != null) {
+                tx.rollback();
+            }
+            throw  e;
         } finally {
-//            session.close();
+            session.close();
         }
-        
         return response;
     }
-    
-    
-    
+
+    public List<GWorkOrdersPickList> getGWoPickLists(String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+//        cr.add(Restrictions.eq("RStatus","A"));
+        return cr.list();
+    }
+
+    private BigDecimal trimValue(BigDecimal bigDecimalvalue) {
+        Long value = bigDecimalvalue.longValue();
+        String stringValue = String.valueOf(value);
+        if(stringValue.length() <= 9) {
+            return bigDecimalvalue;
+        }
+        return  BigDecimal.valueOf(Long.parseLong(stringValue.substring(0,8)));
+    }
+
+    public BigDecimal getPickListSequenceNo(String workOrder, String hostOrganization, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        cr.addOrder(Order.desc("picklistSeqNo"));
+        cr.setMaxResults(1);
+        List<GWorkOrdersPickList> queryList = cr.list();
+        if(queryList == null || queryList.size() == 0) {
+            return BigDecimal.ONE;
+        } else {
+            return queryList.get(0).getPicklistSeqNo().add(BigDecimal.ONE);
+        }
+    }
+
+    public BigDecimal getTotalQty(String serialNum, String workOrder, String component, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        if(serialNum == null || serialNum.isEmpty()) {
+            sql.append("SELECT SUM(QTY_ISSUED) ");
+        } else {
+            sql.append("SELECT QTY_ISSUED ");
+        }
+        sql.append(" FROM G_WORK_ORDERS_PICK_LIST  ");
+        sql.append(" WHERE WORK_ORDER = :workOrder AND COMPONENT = :component and  R_STATUS = :rStatus ");
+        if(serialNum == null || serialNum.isEmpty()) {
+            sql.append(" GROUP BY WORK_ORDER, COMPONENT, R_STATUS ");
+        }
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("component", component);
+        query.setParameter("rStatus", rStatus);
+        List<BigDecimal> resultSet =  query.list();
+        if(resultSet == null || resultSet.isEmpty()) {
+            return null;
+        }
+        return  resultSet.get(0);
+    }
+
+    public BigDecimal getQtyPerLine(String workOrder, String businessUnit, String serialNum) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT QTY_ISSUED  ");
+        sql.append("AS QTY_PER_LINE FROM G_WORK_ORDERS_PICK_LIST ");
+        sql.append(" where WORK_ORDER = :workOrder and BUSINESS_UNIT = :businessUnit");
+        sql.append(" order by WORK_ORDER, COMPONENT, DATE_MODIFIED");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        List<BigDecimal>  resultSet = query.list();
+        if(resultSet == null || resultSet.isEmpty()){
+            return null;
+        }
+        if(serialNum == null || serialNum.isEmpty()) {
+            return  resultSet.get(0);
+        }
+        if(BigDecimal.ZERO.compareTo(resultSet.get(0)) == 0) {
+            return  BigDecimal.ZERO;
+        } else {
+            return BigDecimal.ONE;
+        }
+    }
+
+    public BigDecimal getRowCount(String tableName, String workOrder, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        String sql = "SELECT COUNT(*) FROM "+ tableName+ " WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :businessUnit";
+        SQLQuery query = session.createSQLQuery(sql);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        Integer totalRow =  (Integer) query.uniqueResult();
+        return  BigDecimal.valueOf(totalRow);
+    }
+
+    /*
+            FOR LOWER LL_COMPONENT_BOM_CONFIG_ID, LL_QUANTITY, LL_REF_DESIGNATOR , LL_ULSN, TOTAL_QUANTITY
+            FOR UPPER  lower + ULSN, UL_SERIAL_NUMBER, UC_UL_PART_NUMBER
+     */
+
+    public List<Object []> getConfigurations(String workOrder, String businessUnit, boolean isLower) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT ");
+        if(isLower) {
+            sql.append(" LL_COMPONENT_BOM_CONFIG_ID, " +
+                    "LL_QUANTITY, " +
+                    "LL_REF_DESIGNATOR , " +
+                    "LL_ULSN, " +
+                    "SN_LOWER_LEVEL.TOTAL_QUANTITY , " +
+                    "SN_LOWER_LEVEL.LL_PART_NUMBER, " +
+                    "SN_LOWER_LEVEL.LL_SERIAL_NUMBER, " +
+                    "SN_LOWER_LEVEL.LOT_CODE , " +
+                    "SN_LOWER_LEVEL.HEAT_CODE , " +
+                    "SN_LOWER_LEVEL.WHO_MODIFIED , " +
+                    "SN_LOWER_LEVEL.DATE_MODIFIED," +
+                    "SN_LOWER_LEVEL.LLSN, " +
+                    "SN_LOWER_LEVEL.UL_REV");
+        }
+        sql.append(" ULSN, UL_SERIAL_NUMBER, UL_PART_NUMBER, SN_UPPER_LEVEL.UL_REV, UL_QUANTITY ");
+        sql.append(" FROM SN_UPPER_LEVEL, G_ITEM_MASTER, G_OPERATION ");
+        if(isLower) {
+            sql.append(" , SN_LOWER_LEVEL ");
+        }
+        sql.append("WHERE SN_UPPER_LEVEL.UL_PART_NUMBER = G_ITEM_MASTER.PART_NUMBER and G_ITEM_MASTER.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT ");
+        sql.append("AND SN_UPPER_LEVEL.UL_OPERATION = G_OPERATION.OPERATION_CODE and G_OPERATION.BUSINESS_UNIT = SN_UPPER_LEVEL.BUSINESS_UNIT ");
+
+        if(isLower) {
+            sql.append(" AND SN_LOWER_LEVEL.LL_ULSN = SN_UPPER_LEVEL.ULSN AND SN_LOWER_LEVEL.UL_REV = SN_UPPER_LEVEL.UL_REV ");
+        }
+        sql.append(" AND SN_UPPER_LEVEL.BUSINESS_UNIT = :businessUnit AND  SN_UPPER_LEVEL.WORK_ORDER = :workOrder AND SN_UPPER_LEVEL.R_STATUS = 'A' AND IS_CONFIG_COMPLETE = 'F'");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnit", businessUnit);
+        return query.list();
+    }
+
+    public SnLowerLevel getSnLowerLevel(long llsn, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(SnLowerLevel.class);
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("llsn", llsn));
+        return (SnLowerLevel) cr.uniqueResult();
+    }
+
+    public void updateRStatus(String workOrder, String businessUnit) throws Exception{
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("UPDATE G_WORK_ORDERS_PICK_LIST SET R_STATUS='A' ");
+        sql.append(" WHERE WORK_ORDER = :workOrder AND BUSINESS_UNIT = :bu and R_STATUS = 'P'");
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("bu", businessUnit);
+        query.executeUpdate();
+    }
+
+
     private void validateWoPickList(StgWoPickList stgWoPickList, long logId, AgentInfoDTO agentInfo, List<AgentLogDTO> logs) throws SQLException, IOException {
         Date currentTime = dateUtils.getCurrentDBDate();
         stgWoPickList.setWorkOrder(stgWoPickList.validate("WORK_ORDER", stgWoPickList.getWorkOrder(), 50, true, logId, agentInfo, agentLog, currentTime, logs));

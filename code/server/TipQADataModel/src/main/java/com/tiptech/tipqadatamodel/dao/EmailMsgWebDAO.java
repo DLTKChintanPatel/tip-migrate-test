@@ -93,91 +93,96 @@ public class EmailMsgWebDAO extends BaseDAO {
         }
         return isSuccess;
     }
-
+    
     public boolean insertEmailMsgWebRecord(GEmailMsgWeb emailMsg) {
+        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        return insertEmailMsgWebRecord(session, emailMsg);
+    }
+
+    public boolean insertEmailMsgWebRecord(org.hibernate.Session session, GEmailMsgWeb emailMsg) {
         boolean isSuccess = false;
         try {
             ZNextId msgId = getNext("G_EMAIL_MSG_WEB", emailMsg.getBusinessUnit(), "MSG_ID");
             emailMsg.setMsgId(msgId.getNextId());
-            
-            StringBuilder sb = new StringBuilder();
-            sb.append("INSERT INTO G_EMAIL_MSG_WEB \n"
-                    + "            (MSG_ID, \n"
-                    + "             RECIPIENT_CODE, \n"
-                    + "             RECIPIENT_TYPE, \n"
-                    + "             RECIPNT_EMAIL_ADDR, \n"
-                    + "             MESSAGE_TYPE, \n"
-                    + "             MESSAGE_TEXT, \n"
-                    + "             COMMENTS, \n"
-                    + "             ENTERED_DATE, \n"
-                    + "             SENT_DATE, \n"
-                    + "             R_STATUS, \n"
-                    + "             BUSINESS_UNIT, \n"
-                    + "             MESSAGE_TEXT_2, \n"
-                    + "             REPORT_TYPE, \n"
-                    + "             PRIMARY_LOGINS, \n"
-                    + "             CC_LOGINS, \n"
-                    + "             CC_EMAIL_ADDR, \n"
-                    + "             MESSAGE_MTSN, \n"
-                    + "             RECIPNT_EMAIL_ADDR2, \n"
-                    + "             CC_EMAIL_ADDR2, \n"
-                    + "             DOCUMENT_SN, \n"
-                    + "             SITE_CODE, \n"
-                    + "             CONTENT, \n"
-                    + "             SUBJECT, \n"
-                    + "             FROM_EMAIL) \n"
-                    + "VALUES     ( :msgId, \n"
-                    + "             :recipientCode, \n"
-                    + "             :recipientType, \n"
-                    + "             :recipntEmailAddr, \n"
-                    + "             :messageType, \n"
-                    + "             :messageText, \n"
-                    + "             :comments, \n"
-                    + "             :enteredDate, \n"
-                    + "             :sentDate, \n"
-                    + "             :rStatus, \n"
-                    + "             :businessUnit, \n"
-                    + "             :messageText2, \n"
-                    + "             :reportType, \n"
-                    + "             :primaryLogins, \n"
-                    + "             :ccLogins, \n"
-                    + "             :ccEmailAddr, \n"
-                    + "             :messageMtsn, \n"
-                    + "             :recipntEmailAddr2, \n"
-                    + "             :ccEmailAddr2, \n"
-                    + "             :documentSn, \n"
-                    + "             :siteCode, \n"
-                    + "             :content, \n"
-                    + "             :subject, \n"
-                    + "             :fromEmail) ");
-
-            Session session = sessionFactory.getCurrentSession();
-            NativeQuery query = session.createNativeQuery(sb.toString());
-            query.setParameter("msgId", emailMsg.getMsgId());
-            query.setParameter("recipientCode", emailMsg.getRecipientCode());
-            query.setParameter("recipientType", emailMsg.getRecipientType());
-            query.setParameter("recipntEmailAddr", emailMsg.getRecipntEmailAddr());
-            query.setParameter("messageType", emailMsg.getMessageType());
-            query.setParameter("messageText", emailMsg.getMessageText());
-            query.setParameter("comments", emailMsg.getComments());
-            query.setParameter("enteredDate", emailMsg.getEnteredDate());
-            query.setParameter("sentDate", emailMsg.getSentDate());
-            query.setParameter("rStatus", emailMsg.getrStatus());
-            query.setParameter("businessUnit", emailMsg.getBusinessUnit());
-            query.setParameter("messageText2", emailMsg.getMessageText2());
-            query.setParameter("reportType", emailMsg.getReportType());
-            query.setParameter("primaryLogins", emailMsg.getPrimaryLogins());
-            query.setParameter("ccLogins", emailMsg.getCcLogins());
-            query.setParameter("ccEmailAddr", emailMsg.getCcEmailAddr());
-            query.setParameter("messageMtsn", emailMsg.getMessageMtsn());
-            query.setParameter("recipntEmailAddr2", emailMsg.getRecipntEmailAddr2());
-            query.setParameter("ccEmailAddr2", emailMsg.getCcEmailAddr2());
-            query.setParameter("documentSn", emailMsg.getDocumentSn());
-            query.setParameter("siteCode", emailMsg.getSiteCode());
-            query.setParameter("content", emailMsg.getContentText());
-            query.setParameter("subject", emailMsg.getSubject());
-            query.setParameter("fromEmail", emailMsg.getFromEmail());
-            query.executeUpdate();
+            session.save(emailMsg);
+            //DDD : Following code throws exception for some reason. Just use session.save per above 
+//            StringBuilder sb = new StringBuilder();
+//            sb.append("INSERT INTO G_EMAIL_MSG_WEB \n"
+//                    + "            (MSG_ID, \n"
+//                    + "             RECIPIENT_CODE, \n"
+//                    + "             RECIPIENT_TYPE, \n"
+//                    + "             RECIPNT_EMAIL_ADDR, \n"
+//                    + "             MESSAGE_TYPE, \n"
+//                    + "             MESSAGE_TEXT, \n"
+//                    + "             COMMENTS, \n"
+//                    + "             ENTERED_DATE, \n"
+//                    + "             SENT_DATE, \n"
+//                    + "             R_STATUS, \n"
+//                    + "             BUSINESS_UNIT, \n"
+//                    + "             MESSAGE_TEXT_2, \n"
+//                    + "             REPORT_TYPE, \n"
+//                    + "             PRIMARY_LOGINS, \n"
+//                    + "             CC_LOGINS, \n"
+//                    + "             CC_EMAIL_ADDR, \n"
+//                    + "             MESSAGE_MTSN, \n"
+//                    + "             RECIPNT_EMAIL_ADDR2, \n"
+//                    + "             CC_EMAIL_ADDR2, \n"
+//                    + "             DOCUMENT_SN, \n"
+//                    + "             SITE_CODE, \n"
+////                    + "             CONTENT, \n"
+//                    + "             SUBJECT, \n"
+//                    + "             FROM_EMAIL) \n"
+//                    + "VALUES     ( :msgId, \n"
+//                    + "             :recipientCode, \n"
+//                    + "             :recipientType, \n"
+//                    + "             :recipntEmailAddr, \n"
+//                    + "             :messageType, \n"
+//                    + "             :messageText, \n"
+//                    + "             :comments, \n"
+//                    + "             :enteredDate, \n"
+//                    + "             :sentDate, \n"
+//                    + "             :rStatus, \n"
+//                    + "             :businessUnit, \n"
+//                    + "             :messageText2, \n"
+//                    + "             :reportType, \n"
+//                    + "             :primaryLogins, \n"
+//                    + "             :ccLogins, \n"
+//                    + "             :ccEmailAddr, \n"
+//                    + "             :messageMtsn, \n"
+//                    + "             :recipntEmailAddr2, \n"
+//                    + "             :ccEmailAddr2, \n"
+//                    + "             :documentSn, \n"
+//                    + "             :siteCode, \n"
+////                    + "             :content, \n"
+//                    + "             :subject, \n"
+//                    + "             :fromEmail) ");
+//
+//            NativeQuery query = session.createNativeQuery(sb.toString());
+//            query.setParameter("msgId", emailMsg.getMsgId());
+//            query.setParameter("recipientCode", emailMsg.getRecipientCode());
+//            query.setParameter("recipientType", emailMsg.getRecipientType());
+//            query.setParameter("recipntEmailAddr", emailMsg.getRecipntEmailAddr());
+//            query.setParameter("messageType", emailMsg.getMessageType());
+//            query.setParameter("messageText", emailMsg.getMessageText());
+//            query.setParameter("comments", emailMsg.getComments());
+//            query.setParameter("enteredDate", emailMsg.getEnteredDate());
+//            query.setParameter("sentDate", emailMsg.getSentDate());
+//            query.setParameter("rStatus", emailMsg.getrStatus());
+//            query.setParameter("businessUnit", emailMsg.getBusinessUnit());
+//            query.setParameter("messageText2", emailMsg.getMessageText2());
+//            query.setParameter("reportType", emailMsg.getReportType());
+//            query.setParameter("primaryLogins", emailMsg.getPrimaryLogins());
+//            query.setParameter("ccLogins", emailMsg.getCcLogins());
+//            query.setParameter("ccEmailAddr", emailMsg.getCcEmailAddr());
+//            query.setParameter("messageMtsn", emailMsg.getMessageMtsn());
+//            query.setParameter("recipntEmailAddr2", emailMsg.getRecipntEmailAddr2());
+//            query.setParameter("ccEmailAddr2", emailMsg.getCcEmailAddr2());
+//            query.setParameter("documentSn", emailMsg.getDocumentSn());
+//            query.setParameter("siteCode", emailMsg.getSiteCode());
+////            query.setParameter("content", emailMsg.getContentText());
+//            query.setParameter("subject", emailMsg.getSubject());
+//            query.setParameter("fromEmail", emailMsg.getFromEmail());
+//            query.executeUpdate();
             isSuccess = true;
         } catch (HibernateException e) {
             throw e;

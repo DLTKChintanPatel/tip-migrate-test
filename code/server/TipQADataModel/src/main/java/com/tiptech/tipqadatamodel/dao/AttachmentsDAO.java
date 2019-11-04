@@ -1,4 +1,4 @@
-// LINT_TAG 12305287F65235CBAE0EEC5D8881E92B3639024E09101D7AD8A78CBC47955F20
+// LINT_TAG 77ACC3B59BE95898E3A7DEAA3986A917EDFB18B1464089A34C3D774E03EDE3CA
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -268,29 +268,27 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("SELECT d.DMSN, ");
         sql.append("d.DOC_TITLE, ");
         sql.append("d.DOC_REV, ");
-        sql.append("r.FILENAME, ");
+        sql.append("d.FILENAME, ");
         sql.append("d.DM_CATEGORY, ");
         sql.append("d.DM_TYPE_CODE, ");
-        sql.append("r.DM_REFERENCE_DOC, ");
-        sql.append("r.FACTORY_CODE, ");
-        sql.append("r.LOCATION, ");
+        sql.append("d.DM_REFERENCE_DOC, ");
+        sql.append("d.FACTORY_CODE, ");
+        sql.append("d.LOCATION, ");
         sql.append("d.DMRSN, ");
         sql.append("d.BUSINESS_UNIT, ");
         sql.append("d.DM_STATUS ");
-        sql.append("FROM DM_RELEASED r, DM_DOCUMENT_HIST d, DM_TYPE t ");
-        sql.append("WHERE r.DMSN = d.DMSN ");
-        sql.append("  AND r.BUSINESS_UNIT = d.BUSINESS_UNIT ");
-        sql.append("  AND r.DOC_REV = d.DOC_REV ");
-        sql.append("  AND d.REVISION = ");
-        sql.append("      (SELECT MAX (REVISION) ");
-        sql.append("       FROM DM_DOCUMENT_HIST x ");
-        sql.append("       WHERE x.DOC_REV = r.DOC_REV ");
-        sql.append("         AND x.DMSN = d.DMSN ");
-        sql.append("         AND x.BUSINESS_UNIT = d.BUSINESS_UNIT) ");
-        sql.append("  AND r.DOC_REV_INDEX = ");
-        sql.append("      (SELECT MAX (DOC_REV_INDEX) ");
-        sql.append("       FROM DM_RELEASED x ");
-        sql.append("       WHERE x.DMSN = r.DMSN AND x.BUSINESS_UNIT = r.BUSINESS_UNIT) ");
+        sql.append("FROM DM_DOCUMENT d, DM_TYPE t ");
+        sql.append("WHERE d.DM_STATUS = 'REL' ");
+//        sql.append("  AND d.REVISION = ");
+//        sql.append("      (SELECT MAX (REVISION) ");
+//        sql.append("       FROM DM_DOCUMENT_HIST x ");
+//        sql.append("       WHERE x.DOC_REV = r.DOC_REV ");
+//        sql.append("         AND x.DMSN = d.DMSN ");
+//        sql.append("         AND x.BUSINESS_UNIT = d.BUSINESS_UNIT) ");
+//        sql.append("  AND r.DOC_REV_INDEX = ");
+//        sql.append("      (SELECT MAX (DOC_REV_INDEX) ");
+//        sql.append("       FROM DM_RELEASED x ");
+//        sql.append("       WHERE x.DMSN = r.DMSN AND x.BUSINESS_UNIT = r.BUSINESS_UNIT) ");
         sql.append("  AND t.DM_TYPE_CODE = d.DM_TYPE_CODE ");
         sql.append("  AND t.BUSINESS_UNIT IN :businessUnits ");
         sql.append("  AND d.DM_TYPE_CODE NOT IN ");
@@ -308,9 +306,9 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("  AND ((t.ALW_VIEW_EXP_REVIEW_DATE_DOC <> 'P') ");
         sql.append("        OR (d.DOC_REVIEW_DATE < CURRENT_TIMESTAMP)) ");
         sql.append("  AND ((t.ALW_VIEW_SUPERSEDED_DOC <> 'P') OR (d.DOC_SUPERSEDED = 'F')) ");
-        sql.append("  AND (r.BUSINESS_UNIT IN :businessUnits) ");
+        sql.append("  AND (d.BUSINESS_UNIT IN :businessUnits) ");
         if(req.getDmsn() != null) {
-            sql.append("  AND (R.DMSN = :dmsn) ");
+            sql.append("  AND (D.DMSN = :dmsn) ");
         }
         if(!StringHelper.isNullorEmpty(req.getTitle())) {
             sql.append("  AND (D.DOC_TITLE LIKE :title) ");
@@ -322,16 +320,16 @@ public class AttachmentsDAO extends BaseDAO {
             sql.append("  AND (D.DM_CATEGORY LIKE :dmCategoryCode) ");
         }
         if(!StringHelper.isNullorEmpty(req.getReferenceDocument())) {
-            sql.append("  AND (R.DM_REFERENCE_DOC LIKE :referenceDocument) ");
+            sql.append("  AND (D.DM_REFERENCE_DOC LIKE :referenceDocument) ");
         }
         if(!StringHelper.isNullorEmpty(req.getFactoryCode())) {
-            sql.append("  AND (R.FACTORY_CODE LIKE :factoryCode) ");
+            sql.append("  AND (D.FACTORY_CODE LIKE :factoryCode) ");
         }
         if(!StringHelper.isNullorEmpty(req.getLocationCode())) {
-            sql.append("  AND (R.LOCATION LIKE :locationCode) ");
+            sql.append("  AND (D.LOCATION LIKE :locationCode) ");
         }
         if(!StringHelper.isNullorEmpty(req.getKeyword())) {
-            sql.append("  AND r.DMSN IN ");
+            sql.append("  AND d.DMSN IN ");
             sql.append("      (SELECT DMSN ");
             sql.append("       FROM DM_DOCUMENT_TO_KEYWORD ");
             sql.append("       WHERE (KEYWORD LIKE :keyword) ");

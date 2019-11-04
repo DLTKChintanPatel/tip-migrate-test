@@ -1,4 +1,4 @@
-// LINT_TAG 4A799B1DE2B0EFE2BD8D703A9D8EAA597C77C7EE3B15497409758A8BCC12FA9
+// LINT_TAG E911B5E7725A879FC652B18AE02D6653AF09139E11B02F470A36C9CA57AC8BC9
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -56,6 +56,9 @@ public class TRIRoutingsOptions {
      */
     public String encryptPassword(String password) {
         String encryptedText = "";
+        if (password == null){
+            return encryptedText;
+        }
         for(int i=0; i<password.length(); i++) {
             encryptedText = encryptedText + ((char)(password.charAt(i)<<1));
         }

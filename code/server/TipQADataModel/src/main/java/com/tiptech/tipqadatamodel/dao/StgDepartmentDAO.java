@@ -19,8 +19,10 @@ import org.springframework.stereotype.Repository;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgDepartmentDAO")
+@Transactional
 public class StgDepartmentDAO {
     final static Logger logger = LogManager.getLogger(StgWorkOrderDAO.class);
 

@@ -1,10 +1,12 @@
-// LINT_TAG 2DF3890F42E06E230472EC59324FDD2E933438CBAD293FDA419449E6FDD2BEF8
+// LINT_TAG C57224D6CEC69E0B50140BBAAE2701E8B8DF98EADA70D00482E97EC9D7FEBA9B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqaservices.dto;
+
+import java.math.BigDecimal;
 
 /**
  *
@@ -13,7 +15,7 @@ package com.tiptech.tipqaservices.dto;
 public class SnBomLowerRequestDTO {
     private long ulsn; 
     private String workOrder;
-    private String partRev;
+    private BigDecimal ulRev;
     private String ulPartNumber;
     private String businessUnit;
 
@@ -33,12 +35,12 @@ public class SnBomLowerRequestDTO {
         this.workOrder = workOrder;
     }
 
-    public String getPartRev() {
-        return partRev;
+    public BigDecimal getUlRev() {
+        return ulRev;
     }
 
-    public void setPartRev(String partRev) {
-        this.partRev = partRev;
+    public void setUlRev(BigDecimal ulRev) {
+        this.ulRev = ulRev;
     }
 
     public String getUlPartNumber() {

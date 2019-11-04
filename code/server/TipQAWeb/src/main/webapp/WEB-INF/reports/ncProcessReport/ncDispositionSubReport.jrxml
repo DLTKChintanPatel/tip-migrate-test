@@ -1,0 +1,269 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncDailyActivityLog" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.6528925619834725"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="488"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<style name="table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TH" mode="Opaque" backcolor="#F0F8FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_CH" mode="Opaque" backcolor="#BFE1FF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<parameter name="componentPartSubReports" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<field name="dateRev" class="java.util.Date"/>
+	<field name="quantity" class="java.math.BigDecimal"/>
+	<field name="dispositionCode" class="java.lang.String"/>
+	<field name="causeCode" class="java.lang.String"/>
+	<field name="revisedBy" class="java.lang.String"/>
+	<field name="routeCode" class="java.lang.String"/>
+	<field name="detailTaskPlan" class="java.lang.String"/>
+	<field name="subTierSupplier" class="java.lang.String"/>
+	<field name="letter" class="java.lang.String"/>
+	<field name="revision" class="java.lang.Long"/>
+	<field name="costOfQuality" class="java.math.BigDecimal"/>
+	<field name="dispInst" class="java.lang.String"/>
+	<field name="attachment" class="java.lang.String"/>
+	<field name="traceableItemsAlloc" class="java.lang.String"/>
+	<field name="ncSubAssayList" class="java.util.ArrayList"/>
+	<field name="investigation" class="java.lang.String"/>
+	<field name="investigationAttachment" class="java.lang.String"/>
+	<title>
+		<band splitType="Stretch"/>
+	</title>
+	<pageHeader>
+		<band height="20">
+			<textField>
+				<reportElement positionType="Float" mode="Opaque" x="47" y="0" width="509" height="20" backcolor="#A1A1A1" uuid="dd719878-7425-4329-a8e9-d76c09f2c6e6"/>
+				<textElement verticalAlignment="Middle">
+					<font size="12" isBold="true" pdfFontName="Helvetica-Bold"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
+			</textField>
+			<staticText>
+				<reportElement mode="Opaque" x="2" y="0" width="45" height="20" backcolor="#A1A1A1" uuid="ce77e51e-b537-47ac-8a66-fa38740902c6"/>
+				<textElement verticalAlignment="Middle"/>
+				<text><![CDATA[Letter]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<detail>
+		<band height="206" splitType="Stretch">
+			<staticText>
+				<reportElement x="57" y="0" width="79" height="14" uuid="cff976c8-7cb3-4b48-83cd-4a4b1f7cb6cf"/>
+				<text><![CDATA[Date Revised]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="24" width="56" height="14" uuid="5d9bc3e1-5add-492b-80b2-bfa92d640482"/>
+				<text><![CDATA[Quantity]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="57" y="48" width="79" height="14" uuid="737b09ba-21e7-4794-b883-a9610ff7ff71"/>
+				<text><![CDATA[Disposition Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="72" width="56" height="14" uuid="51fdccae-7492-45d4-b1bc-d0dde473c00e"/>
+				<text><![CDATA[Cause Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="96" width="56" height="14" uuid="fab9a4db-a33b-4a15-866b-948413b25227"/>
+				<text><![CDATA[Revised By]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="80" y="123" width="56" height="14" uuid="a84f70e4-7ea3-44dc-a574-eee1b269fc42"/>
+				<text><![CDATA[Route Code]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="1" y="150" width="238" height="14" uuid="86429bca-d3d2-42fe-bc3e-6ffbfe1d6147"/>
+				<text><![CDATA[Detail Task Planning Requiered for this Line Item?]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="149" y="179" width="90" height="14" uuid="4287d13c-84af-4b76-882d-33771c6b1d34"/>
+				<text><![CDATA[Sub Tier Supplier]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="344" y="0" width="56" height="14" uuid="20e734a4-45fe-4faa-8392-bfa7ad52ef20"/>
+				<text><![CDATA[Revision]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="325" y="24" width="75" height="14" uuid="a90f22c5-b118-4bcc-9d50-3f27477bea23"/>
+				<text><![CDATA[Cost of Quality]]></text>
+			</staticText>
+			<textField>
+				<reportElement x="149" y="0" width="176" height="14" uuid="397d5b9d-77a2-47c4-9734-0a434b676d49">
+					<printWhenExpression><![CDATA[new Boolean($F{dateRev}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{dateRev}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="24" width="153" height="14" uuid="6753edcf-c39e-4680-8e5b-b7767611920d">
+					<printWhenExpression><![CDATA[new Boolean($F{quantity}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="48" width="406" height="14" uuid="e477c391-235b-4035-bf23-a0c01800f50d">
+					<printWhenExpression><![CDATA[new Boolean($F{dispositionCode}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{dispositionCode}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="72" width="406" height="14" uuid="c73648bc-9c97-4405-8d3c-23e338f56a52">
+					<printWhenExpression><![CDATA[new Boolean($F{causeCode}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{causeCode}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="96" width="406" height="14" uuid="291703f1-648c-445b-9481-aca43fe8844f">
+					<printWhenExpression><![CDATA[new Boolean($F{revisedBy}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{revisedBy}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="149" y="123" width="406" height="14" uuid="8ff7e8fe-7caa-4b00-8092-b3225e331d2f">
+					<printWhenExpression><![CDATA[new Boolean($F{routeCode}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{routeCode}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="250" y="150" width="305" height="14" uuid="b015cfcf-8eff-497d-a89f-07ef3a709a2e">
+					<printWhenExpression><![CDATA[new Boolean($F{detailTaskPlan}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{detailTaskPlan}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="250" y="179" width="305" height="14" uuid="cf9f3d78-37e5-482b-9843-98e8173bc748">
+					<printWhenExpression><![CDATA[new Boolean($F{subTierSupplier}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{subTierSupplier}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="410" y="0" width="145" height="14" uuid="7fdd677a-7675-4e1d-87db-768bde66592d">
+					<printWhenExpression><![CDATA[new Boolean($F{revision}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{revision}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="410" y="24" width="145" height="14" uuid="00551305-4a21-4289-a759-04ebdab34bd3">
+					<printWhenExpression><![CDATA[new Boolean($F{costOfQuality}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{costOfQuality}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="64" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="0" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="23a69a25-a7fa-4016-8876-ab0cd04ae6ee">
+					<printWhenExpression><![CDATA[new Boolean($F{ncSubAssayList}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Subassembly/Component Part Information]]></text>
+			</staticText>
+			<subreport>
+				<reportElement x="0" y="18" width="555" height="46" isRemoveLineWhenBlank="true" uuid="4f20e1d7-32a2-4c14-a26b-db6c4db294d2">
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					<printWhenExpression><![CDATA[new Boolean($F{ncSubAssayList}!= null)]]></printWhenExpression>
+				</reportElement>
+				<dataSourceExpression><![CDATA[new net.sf.jasperreports.engine.data.JRBeanCollectionDataSource($F{ncSubAssayList})]]></dataSourceExpression>
+				<subreportExpression><![CDATA["ncSubassyComponentInfo.jasper"]]></subreportExpression>
+			</subreport>
+		</band>
+		<band height="64" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="93a17253-ed94-4afe-adbf-7021d94f1159">
+					<printWhenExpression><![CDATA[new Boolean($F{dispInst}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Disposition Instructions]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="1" y="18" width="554" height="46" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<printWhenExpression><![CDATA[new Boolean($F{dispInst}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA[$F{dispInst}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="104a2e65-4e4a-4d8d-a4c8-1022d09c4dc8">
+					<printWhenExpression><![CDATA[new Boolean($F{attachment}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Attachments]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="1" y="18" width="554" height="22" uuid="b26d1f1e-7b36-4918-b866-03b8283ca28a">
+					<printWhenExpression><![CDATA[new Boolean($F{attachment}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{attachment}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="64" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="93a17253-ed94-4afe-adbf-7021d94f1159">
+					<printWhenExpression><![CDATA[new Boolean($F{investigation}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Investigation]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="1" y="18" width="554" height="46" uuid="b62bb78d-3faa-41db-b321-f8879b5fd674">
+					<printWhenExpression><![CDATA[new Boolean($F{investigation}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textElement markup="html"/>
+				<textFieldExpression><![CDATA[$F{investigation}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="40" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="0" width="555" height="18" backcolor="#A1A1A1" uuid="104a2e65-4e4a-4d8d-a4c8-1022d09c4dc8">
+					<printWhenExpression><![CDATA[new Boolean($F{investigationAttachment}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Investigation Attachments]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement positionType="Float" stretchType="RelativeToTallestObject" x="1" y="18" width="554" height="22" uuid="b26d1f1e-7b36-4918-b866-03b8283ca28a">
+					<printWhenExpression><![CDATA[new Boolean($F{investigationAttachment}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{investigationAttachment}]]></textFieldExpression>
+			</textField>
+		</band>
+		<band height="41" splitType="Stretch">
+			<staticText>
+				<reportElement mode="Opaque" x="1" y="0" width="148" height="18" backcolor="#A1A1A1" uuid="b4b7f14f-8e30-42e5-846c-62ad692dbab4">
+					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
+				</reportElement>
+				<text><![CDATA[Traceable Items Allocated]]></text>
+			</staticText>
+			<textField isStretchWithOverflow="true">
+				<reportElement mode="Opaque" x="149" y="0" width="406" height="18" backcolor="#A1A1A1" uuid="a7f48301-d729-41fb-b105-7ab8ecb64cca">
+					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{letter}]]></textFieldExpression>
+			</textField>
+			<textField isStretchWithOverflow="true">
+				<reportElement x="1" y="19" width="553" height="22" uuid="7165d825-672e-4609-80be-a6bb631b63ef">
+					<printWhenExpression><![CDATA[new Boolean($F{traceableItemsAlloc}!= null)]]></printWhenExpression>
+				</reportElement>
+				<textFieldExpression><![CDATA[$F{traceableItemsAlloc}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+</jasperReport>

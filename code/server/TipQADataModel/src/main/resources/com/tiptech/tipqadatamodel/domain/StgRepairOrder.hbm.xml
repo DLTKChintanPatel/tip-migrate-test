@@ -5,13 +5,13 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgRepairOrder" optimistic-lock="version" table="STG_REPAIR_ORDER">
         <comment>Staging table for TIPQA Repair Order Interface</comment>
         <id name="repairOrderId" type="long">
-            <column name="REPAIR_ORDER_ID" precision="10" scale="0"/>
+            <column name="REPAIR_ORDER_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_REPAIR_ORDER_SEQ</param>
             </generator>
         </id>
         <property name="repairNumber" type="string">
-            <column name="REPAIR_NUMBER" length="30"/>
+            <column name="REPAIR_NUMBER" length="30" not-null="true"/>
         </property>
         <property name="workOrder" type="string">
             <column name="WORK_ORDER" length="80"/>
@@ -65,7 +65,7 @@
             <column name="QUANTITY_IN_WIP" precision="14" scale="4"/>
         </property>
         <property name="businessUnit" type="string">
-            <column name="BUSINESS_UNIT" length="3"/>
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="rStatus" type="string">
             <column name="R_STATUS" length="1" not-null="true"/>
@@ -80,10 +80,10 @@
             <column name="ERROR_MSG"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
-            <column name="HOST_LAST_IMPORT_DATE" length="8"/>
+            <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>
         </property>
         <property name="hostMrpType" type="string" not-null="true">
-            <column name="HOST_MRP_TYPE" length="12"/>
+            <column name="HOST_MRP_TYPE" length="12" not-null="true"/>
         </property>
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>

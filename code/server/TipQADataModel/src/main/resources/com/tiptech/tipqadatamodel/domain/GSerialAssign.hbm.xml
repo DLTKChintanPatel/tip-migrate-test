@@ -128,7 +128,7 @@
       <column length="1" name="IS_CUST_SN_TEXT_REVISED" not-null="true"/>
     </property>
     <property name="project" type="string">
-      <column length="30" name="PROJECT"/>
+      <column length="50" name="PROJECT"/>
     </property>
     <property name="fromHost" type="string">
       <column length="1" name="FROM_HOST">

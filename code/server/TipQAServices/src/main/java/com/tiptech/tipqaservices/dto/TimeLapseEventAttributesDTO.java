@@ -1,3 +1,4 @@
+// LINT_TAG 324C8910105583DD0BD66894205CF5876221D6AE2CE3C30A2C46AD5A7A1B2A31
 package com.tiptech.tipqaservices.dto;
 
 public class TimeLapseEventAttributesDTO {
@@ -6,6 +7,24 @@ public class TimeLapseEventAttributesDTO {
     private long elementId;
     private Long warnMinutes;
     private boolean warnPriorToFailure;
+    private Long minDuration;
+    private Long maxDuration;
+
+    public Long getMinDuration() {
+        return minDuration;
+    }
+
+    public void setMinDuration(Long minDuration) {
+        this.minDuration = minDuration;
+    }
+
+    public Long getMaxDuration() {
+        return maxDuration;
+    }
+
+    public void setMaxDuration(Long maxDuration) {
+        this.maxDuration = maxDuration;
+    }
 
     public long getRowId() {
         return rowId;

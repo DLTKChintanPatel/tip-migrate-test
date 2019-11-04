@@ -103,7 +103,7 @@
       <column name="MTSN" precision="10" scale="0"/>
     </property>
     <property name="attachmentPath" type="string">
-      <column name="ATTACHMENT_PATH">
+      <column length="255" name="ATTACHMENT_PATH">
         <comment>Attachment: The attachment option within the criteria screens allows an attachment to be associated with a certain criteria. To add an attachment simply
                 click the paper clip icon (you must be in edit mode) and locate the file you wish to attach. Once you save your changes the associated icon for the attachment file
                 type will display on the form (try the above steps to see this). Click this associated icon to launch your attachment. Some notes on attachments: 1) In order for

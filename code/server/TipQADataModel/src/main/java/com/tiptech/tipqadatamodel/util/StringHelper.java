@@ -1,4 +1,4 @@
-// LINT_TAG 23FECF70C897FE9EDB9291E850BAEA0E614D75EAA59295FF46A4A4F59EBC29D9
+// LINT_TAG CC566FE7F374681A2EB69A0D506033A56F853092DAF0C7770A3D335A4E4E6A7B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -128,11 +128,11 @@ public final class StringHelper {
     public static String getConcatenatedString(String string1, String string2) {
         StringBuilder resultString = new StringBuilder(25);
         if(string1 != null) {
-            resultString.append(string1);
+            resultString.append(string1.trim());
             resultString.append(" ");
         }
         if(string2 != null) {
-            resultString.append(string2);
+            resultString.append(string2.trim());
         }
         return (resultString.toString().trim());
     }
@@ -248,6 +248,13 @@ public final class StringHelper {
 
     public static String getStringValueFromQueryResult(Object queryResult, String replacedStr) {
         return queryResult == null ? replacedStr : (String) queryResult;
+    }
+    
+    public static String filterMemoTextForPdf(String memoHtml) {
+        if(memoHtml == null) {
+            return null;
+        }
+        return memoHtml.replaceAll("&quot;", "&quot#&").replaceAll("font-family\\s*:.*?;","").replaceAll("&quot#&", "&quot;");
     }
 
 }

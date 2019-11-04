@@ -1,4 +1,4 @@
-// LINT_TAG EAD09CF8DDD823C857BF0D38E46188F1116D157E44103E794B0337A6E9D9B5A2
+// LINT_TAG 1545E4E7F33AC52ECDB84E115FCB7142DF8E18CF5CBC37F2E47C2140CCB351F6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -179,6 +179,8 @@ public class GBusinessUnit  extends DomainBase {
      private String sendOnlyCompletedReceiver;
      private String autoCreateLotConfiguration;
      private String materialTransaction;
+     private String allowMultiTime;
+     
      //Non DB
      private String isCommentRevised;
      private String commentText;
@@ -1582,5 +1584,13 @@ public class GBusinessUnit  extends DomainBase {
 
     public void setMaterialTransaction(String materialTransaction) {
         this.materialTransaction = materialTransaction;
+    }
+
+    public String getAllowMultiTime() {
+        return allowMultiTime;
+    }
+
+    public void setAllowMultiTime(String allowMultiTime) {
+        this.allowMultiTime = allowMultiTime;
     }
 }

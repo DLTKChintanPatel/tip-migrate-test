@@ -20,10 +20,10 @@
   <column name="TASK_ID" precision="10" scale="0" not-null="true"/>
 </property>
 <property name="taskNumber" type="string">
-  <column name="TASK_NUMBER" length="30"/>
+  <column name="TASK_NUMBER" length="30" not-null="true"/>
 </property>
 <property name="taskName" type="string">
-  <column name="TASK_NAME" length="60" not-null="true"/>
+  <column name="TASK_NAME" length="60"/>
 </property>
 <property name="rStatus" type="string">
   <column name="R_STATUS" length="1" not-null="true"/>

@@ -1,4 +1,4 @@
-// LINT_TAG C70D17D1797A0A098A238B78FB0AC31B081717105618069272432CBCD5E875E1
+// LINT_TAG 30143AE5FBAD08EFB571FEC78C88A5DF4ED73385329CA7CBBA8487B483DCD07C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,8 +16,8 @@ public class GOperationExt extends DomainBase{
     private String businessUnit;
     private long revision; //links to gOperation or gOperationHist
     private String reqSfeWitness;
-    private Long planNumber;
-    private Long planRevision;
+    private long planNumber;
+    private long planRevision;
     private String planApprovalStatus;
     private String commonOperation;
     private Long GOperationPk;
@@ -67,11 +67,11 @@ public class GOperationExt extends DomainBase{
         this.reqSfeWitness = reqSfeWitness;
     }
 
-    public Long getPlanNumber() {
+    public long getPlanNumber() {
         return planNumber;
     }
 
-    public void setPlanNumber(Long planNumber) {
+    public void setPlanNumber(long planNumber) {
         this.planNumber = planNumber;
     }
 
@@ -91,11 +91,11 @@ public class GOperationExt extends DomainBase{
         this.commonOperation = commonOperation;
     }
 
-    public Long getPlanRevision() {
+    public long getPlanRevision() {
         return planRevision;
     }
 
-    public void setPlanRevision(Long planRevision) {
+    public void setPlanRevision(long planRevision) {
         this.planRevision = planRevision;
     }
 

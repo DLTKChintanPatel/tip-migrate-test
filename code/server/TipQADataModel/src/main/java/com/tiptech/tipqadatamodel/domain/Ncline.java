@@ -1,4 +1,4 @@
-// LINT_TAG 8FBA3126DD5E17D583C769F5E85A5165F245AFEA526A812C304967815B358BB2
+// LINT_TAG C548D0AC846C5CAD0D8A86C7348D4AC0A721325D5B694B8D657CC45D703C0894
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -58,11 +58,63 @@ public class Ncline  extends DomainBase {
      private String ncDesc;
      private String ncInvestigation;
      private List<NcSerialCreateDTO> ncSerialCreateFromNcline;
+     
+     //Non DB fields
+     private boolean deleteTaskPlans;
+     private String causeCommentText;
+     private String caCommentText;
+     private Boolean wcaCommentsEdited;
+     private long attachGrpCause;
+     private long attachGrpCa;
 
     public Ncline() {
     }
 
-	
+    public String getCauseCommentText() {
+        return causeCommentText;
+    }
+
+    public void setCauseCommentText(String causeCommentText) {
+        this.causeCommentText = causeCommentText;
+    }
+
+    public String getCaCommentText() {
+        return caCommentText;
+    }
+
+    public void setCaCommentText(String caCommentText) {
+        this.caCommentText = caCommentText;
+    }
+
+    
+   
+
+    public long getAttachGrpCause() {
+        return attachGrpCause;
+    }
+
+    public void setAttachGrpCause(long attachGrpCause) {
+        this.attachGrpCause = attachGrpCause;
+    }
+
+    public long getAttachGrpCa() {
+        return attachGrpCa;
+    }
+
+    public void setAttachGrpCa(long attachGrpCa) {
+        this.attachGrpCa = attachGrpCa;
+    }
+
+    
+    public Boolean getWcaCommentsEdited() {
+        return wcaCommentsEdited;
+    }
+
+    public void setWcaCommentsEdited(Boolean wcaCommentsEdited) {
+        this.wcaCommentsEdited = wcaCommentsEdited;
+    }
+
+
     public Ncline(long nclinePk, long ncsn, String ncLetter, String popupComplete, long attachmentGrp, String businessUnit, long revision, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised) {
         this.nclinePk = nclinePk;
         this.ncsn = ncsn;
@@ -387,7 +439,14 @@ public class Ncline  extends DomainBase {
         this.ncSerialCreateFromNcline = ncSerialCreateFromNcline;
     }
 
-        
+    public boolean isDeleteTaskPlans() {
+        return deleteTaskPlans;
+    }
+
+    public void setDeleteTaskPlans(boolean deleteTaskPlans) {
+        this.deleteTaskPlans = deleteTaskPlans;
+    }
+
 }
 
 

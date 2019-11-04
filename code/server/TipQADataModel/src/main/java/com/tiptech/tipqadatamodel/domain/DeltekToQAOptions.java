@@ -1,4 +1,4 @@
-// LINT_TAG 535C1B60DA8A05360DB07ED26267158B591D8537D8E424A2A0F2F40A29D22813
+// LINT_TAG 8CE14B1B690D4F92EBF76A2065EB770077CEEC42C0B2A2F701F1D30A93CBDBA7
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -68,6 +68,18 @@ public class DeltekToQAOptions {
     
     @JsonProperty("NLCharsForOrgFilter")
     public Integer NLCharsForOrgFilter;
+    
+    @JsonProperty("LoginIDLength")
+    public Integer loginIDLength;
+    
+    @JsonProperty("ActivateSecurityGroup")
+    public Boolean activateSecurityGroup;
+    
+    @JsonProperty("ActivateLoginCP")
+    public Boolean activateLoginCP;
+    
+    @JsonProperty("ActivateCPADMIN")
+    public Boolean activateCPADMIN;
 
     @Override
     public String toString() {

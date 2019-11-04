@@ -1,4 +1,4 @@
-// LINT_TAG 63F424D576D5165F55A4E733A3BD537343F2712E1A896B39B5EDF8A2BBF50088
+// LINT_TAG E5E84C7F7325A1C8E49968CDD6E6A0F4C084B136DFFE15F14EFD75B3FB67F7E8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,6 +23,8 @@ public class WorkInstructionListRequestDTO extends BaseRequestDTO{
     private Long stepOrderSub;
     private String routeCode;
     private Long routeNumber;
+    private Long planNumber;
+    private Long planRevision;
 
     public String getOperationCode() {
         return operationCode;
@@ -94,6 +96,22 @@ public class WorkInstructionListRequestDTO extends BaseRequestDTO{
 
     public void setRouteNumber(Long routeNumber) {
         this.routeNumber = routeNumber;
+    }
+
+    public Long getPlanNumber() {
+        return (planNumber != null ? planNumber : 0L);
+    }
+
+    public void setPlanNumber(Long planNumber) {
+        this.planNumber = (planNumber != null ? planNumber : 0L);
+    }
+
+    public Long getPlanRevision() {
+        return (planRevision != null ? planRevision : 0L);
+    }
+
+    public void setPlanRevision(Long planRevision) {
+        this.planRevision = (planRevision != null ? planRevision : 0L);
     }
     
 }

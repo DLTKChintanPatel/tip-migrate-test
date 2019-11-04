@@ -1,4 +1,4 @@
-// LINT_TAG B5203A948C6A7A59C1BF800B5F214CB2B4B87F6E33572BA87A6D9A3590F66DB9
+// LINT_TAG CF6DD75A34CBE3C344225035DE038F30DEC7F6B5534C7E9EE38FC7C8A3643B91
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -12,6 +12,7 @@ import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
@@ -49,8 +50,7 @@ public class StgLocationCodesDAO {
                     session.update(locationCodes);
                 }
                 tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                        "Saved Location Code: " +  locationCodes.getLocationCode()));
+                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Location Code: " +  locationCodes.getLocationCode(), logs);
             }
             response = true;
         }
@@ -101,15 +101,20 @@ public class StgLocationCodesDAO {
     StgLocationCodes getLocationById(long locationId) throws Exception {
         Transaction tx = null;
         Session session = null;
-        StgLocationCodes stgLocationCode;
+        StgLocationCodes stgLocationCode = null;
         try{
             session = sessionFactory.openSession();
             tx = session.beginTransaction();
             tx.setTimeout(1000);
             Criteria cr = session.createCriteria(StgLocationCodes.class);
             cr.add(Restrictions.eq("locationId",locationId));
-            stgLocationCode =  (StgLocationCodes) cr.uniqueResult();
-            tx.commit(); 
+            //cr.add(Restrictions.eq("rStatus","A"));
+            cr.addOrder(Order.desc("hostLastImportDate"));
+            List<StgLocationCodes> locationCodes = cr.list();
+            if(!locationCodes.isEmpty()) {
+                stgLocationCode = locationCodes.get(0);
+            }
+            tx.commit();
         }catch(Exception e){
             if (tx != null) {
                 tx.rollback();
@@ -117,7 +122,7 @@ public class StgLocationCodesDAO {
             throw e;
         }finally{
             if(session!=null){
-               session.close(); 
+               session.close();
             }
         }
         return stgLocationCode;

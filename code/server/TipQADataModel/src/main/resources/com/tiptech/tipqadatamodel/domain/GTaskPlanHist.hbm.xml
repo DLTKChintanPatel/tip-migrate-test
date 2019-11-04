@@ -8,7 +8,7 @@ and open the template in the editor.
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GTaskPlan" optimistic-lock="version" table="G_TASK_PLAN">
     <composite-id>
-        <key-property name="ipsn" column="TPSN" type="long" precision="10" scale="0"/>
+        <key-property name="ipsn" column="TPSN" type="long" />
         <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
     </composite-id>
     <property name="parentTpsn" type="long">
@@ -65,7 +65,7 @@ and open the template in the editor.
       <column length="8" name="LAST_ESC_LOGINID"/>
     </property>
     <property name="revision" type="long">
-      <column name="REVISION" not-null="true" precision="10" scale="0">
+      <column name="REVISION" not-null="true" precision="10" scale="0"/>
     </property>
     <property name="whoModified" type="string">
       <column length="8" name="WHO_MODIFIED">
@@ -78,13 +78,13 @@ and open the template in the editor.
       </column>
     </property>
     <property name="taskId" type="java.lang.Long">
-      <column name="TASK_ID" precision="10" scale="0">
+      <column name="TASK_ID" precision="10" scale="0"/>
     </property>
     <property name="predecessorId" type="java.lang.Long">
-      <column name="PREDECESSOR_ID" precision="10" scale="0">
+      <column name="PREDECESSOR_ID" precision="10" scale="0"/>
     </property>
     <property name="escsn" type="java.lang.Long">
-      <column name="ESCSN" precision="10" scale="0">
+      <column name="ESCSN" precision="10" scale="0"/>
     </property>
     <property name="taskSequence" type="java.lang.Long">
       <column name="TASK_SEQUENCE" precision="10" scale="0">

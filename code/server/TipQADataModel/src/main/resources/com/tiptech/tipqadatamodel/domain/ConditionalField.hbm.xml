@@ -43,7 +43,7 @@ Contributor(s):
     <class dynamic-insert="false" dynamic-update="false" mutable="true" name="com.tiptech.tipqadatamodel.domain.ConditionalField" optimistic-lock="version" table="CONDITIONAL_FIELD">
         <composite-id>
             <key-property name="id" type="string">
-                <column length="20" name="ID" not-null="true">
+                <column length="30" name="ID" not-null="true">
                     <comment>This is the id</comment>
                 </column>
             </key-property>
@@ -54,13 +54,13 @@ Contributor(s):
             </key-property>
         </composite-id>
         <property name="displayKey" type="string">
-            <column name="DISPLAY_KEY" length="50" />
+            <column name="DISPLAY_KEY" length="50" not-null="true" />
         </property>
         <property name="displayOrder" type="int">
-            <column name="DISPLAY_ORDER" not-null="true" precision="2" scale="0"/>
+            <column name="DISPLAY_ORDER" precision="2" scale="0" not-null="true"/>
         </property>
         <property name="opGroupName" type="string">
-            <column name="OP_GROUP_NAME" length="20" />
+            <column name="OP_GROUP_NAME" length="20" not-null="true" />
         </property>
     </class>
 </hibernate-mapping>

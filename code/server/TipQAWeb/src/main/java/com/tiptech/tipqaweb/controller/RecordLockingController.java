@@ -1,4 +1,4 @@
-// LINT_TAG AA41BA3FD51B86486B60811F34E1F5AE57F0D86DBD7AD8AAB6B404CB3B573B25
+// LINT_TAG 79A9DE93FC093310882927D746219029473DC1F250BC95B3EBBE884D04D85A57
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -6,6 +6,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.MassRecordLockRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockQueryResponseDTO;
+import com.tiptech.tipqaservices.dto.RecordLockStatusDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingRequestDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveRecordLockRequestDTO;
@@ -19,6 +20,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.ResponseBody;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController(value = "RecordLockingController")
@@ -67,6 +69,23 @@ public class RecordLockingController {
         }
         return response;
     }
+    
+    @RequestMapping(value = "/recordLockStatus", method = RequestMethod.PUT)
+    public @ResponseBody RecordLockStatusDTO getNcLockStatus(@RequestBody RecordLockingRequestDTO aRequest) {
+        RecordLockStatusDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = recordLockingService.getRecordLockStatus(aRequest.getLockSN(), aRequest.getModuleCode(), aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new RecordLockStatusDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
     
     @RequestMapping(value = "/getRecordLockQueryResult", method = RequestMethod.PUT)
     public RecordLockQueryResponseDTO getRecordLockQueryResult(@RequestBody RecordLockQueryRequestDTO request) {

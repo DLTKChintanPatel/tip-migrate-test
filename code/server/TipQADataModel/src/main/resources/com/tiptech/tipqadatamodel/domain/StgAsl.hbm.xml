@@ -4,7 +4,7 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.StgAsl" optimistic-lock="version" table="STG_ASL">
         <id name="id" type="long">
-            <column name="ASL_ID" precision="10" scale="0"/>
+            <column name="ASL_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_ASL_SEQ</param>
             </generator>
@@ -17,17 +17,17 @@
         </property>
         <!--siteCode-->
         <property name="siteCode" type="string">
-            <column length="15" name="SITE_CODE"/>
+            <column length="15" name="SITE_CODE" not-null="true"/>
         </property>
         <!--partNumber-->
         <property name="partNumber" type="string">
             <column length="50" name="PART_NUMBER" not-null="true"/>
         </property>
         <property name="status" type="string">
-            <column length="20" name="SUPPLIER_STATUS"/>
+            <column length="20" name="SUPPLIER_STATUS" not-null="true"/>
         </property>
         <property name="commodityCode" type="string">
-            <column length="81" name="COMMODITY_CODE" not-null="true">
+            <column length="81" name="COMMODITY_CODE">
                 <comment>Commodity Code: A user-defined unique code to denote or group similar parts into a broader classification of inspection requirements. Usually, this code
                     is passed over to TIPQA(TM) as part of the Item Master from the interface with the host MRP/ERP system.</comment>
             </column>
@@ -35,7 +35,7 @@
         <!--common-->
         <!--transactionType-->
         <property name="transType" type="string">
-            <column length="1" name="TRANS_TYPE">
+            <column length="1" name="TRANS_TYPE" not-null="true">
                 <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
             </column>
         </property>
@@ -67,7 +67,7 @@
         </property>
         <!--hostMrpType-->
         <property name="hostMrpType" type="string">
-            <column length="20" name="HOST_MRP_TYPE"/>
+            <column length="20" name="HOST_MRP_TYPE" not-null="true"/>
         </property>
         <!--hostOrganization-->
         <property name="hostOrganization" type="string">

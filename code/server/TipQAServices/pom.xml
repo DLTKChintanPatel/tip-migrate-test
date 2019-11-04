@@ -57,6 +57,11 @@
             <artifactId>barbecue</artifactId>
             <version>1.5-beta1</version>
         </dependency>
+        <dependency>
+            <groupId>org.apache.poi</groupId>
+            <artifactId>poi</artifactId>
+            <version>3.15</version>
+        </dependency>
         <dependency>    
             <groupId>com.habarisoft</groupId>    
             <artifactId>ScroogeXHTML</artifactId>    

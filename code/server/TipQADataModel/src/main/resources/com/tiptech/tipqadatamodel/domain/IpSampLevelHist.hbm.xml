@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.IpSampLevelHist" optimistic-lock="version" table="IP_SAMP_LEVEL_HIST">
+        <composite-id>
+            <key-property name="planCode" type="string">
+                <column length="20" name="PLAN_CODE">
+                    <comment>Plan code one of %, F, AUTO, F14, 1916</comment>
+                </column>
+            </key-property>
+            <key-property name="businessUnit" type="string">
+                <column length="3" name="BUSINESS_UNIT" not-null="true">
+                    <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                        system.</comment>
+                </column>
+            </key-property>
+            <key-property name="ipMasterPk" type="long">
+                <column name="IP_MASTER_PK" not-null="true" precision="10" scale="0">
+                    <comment>PK from IP_MASTER table</comment>
+                </column>
+            </key-property>
+            <key-property name="currLvlRev" type="long">
+                <column name="CURR_LVL_REV" precision="10" scale="0"/>
+            </key-property>
+        </composite-id>
+        <property name="changeDate" type="timestamp">
+            <column length="7" name="CHANGE_DATE" />
+        </property>
+        <property name="changeDirection" type="string">
+            <column name="CHANGE_DIRECTION" length="1" />
+        </property>
+        <property name="changeEvent" type="timestamp">
+            <column length="7" name="CHANGE_EVENT" />
+        </property>
+        <property name="changeId" type="string">
+            <column name="CHANGE_ID" length="8" />
+        </property>
+        <property name="changeReason" type="string">
+            <column name="CHANGE_REASON" length="21" />
+        </property>
+        <property name="changeSource" type="string">
+            <column name="CHANGE_SOURCE" length="1" />
+        </property>
+        <property name="currLevel" type="string">
+            <column name="CURR_LEVEL" length="8" />
+        </property>
+        <property name="discontinue" type="string">
+            <column name="DISCONTINUE" not-null="true" length="1" />
+        </property>
+        <property name="prevLevel" type="string">
+            <column name="PREV_LEVEL" length="8" />
+        </property>
+        <property name="rStatus" type="string">
+            <column name="R_STATUS" not-null="true" length="1" />
+        </property>
+        <property name="useAsSamp" type="string">
+            <column name="USE_AS_SAMP" not-null="true" length="1" />
+        </property>
+        <property name="ncStartDate" type="timestamp">
+            <column length="7" name="NC_START_DATE" not-null="true"/>
+        </property>
+        <property name="ipStartDate" type="timestamp">
+            <column length="7" name="IP_START_DATE" not-null="true"/>
+        </property>
+        <property name="scrStartDate" type="timestamp">
+            <column length="7" name="SCR_START_DATE" not-null="true"/>
+        </property>
+        <property name="ipsn" type="java.lang.Long">
+            <column name="IPSN" precision="10" scale="0"/>
+        </property>
+    </class>
+</hibernate-mapping>

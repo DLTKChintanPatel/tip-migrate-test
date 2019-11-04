@@ -153,6 +153,12 @@ public class DefectCodesDAO {
     
     @Transactional
     public List<GDefectCodes> getDefectCodesSN(SnSetupDTO snSetup, String operationCode, Long planNumber, Long planRevision, String masterBusinessUnit){
+        if (planNumber == null) {
+            planNumber = 0L;
+        }
+        if (planRevision == null) {
+            planRevision = 0L;
+        }
         StringBuilder sql = new StringBuilder(512);
         sql.append(" SELECT * FROM G_DEFECT_CODES \n");
         sql.append(" WHERE BUSINESS_UNIT IN (:businessUnitList) and APPLIES_TO_SN = 'T' \n");
@@ -161,16 +167,8 @@ public class DefectCodesDAO {
                 sql.append("     SELECT DEFECTCODE   \n");
                 sql.append("     FROM G_OPERATION_TO_SN_DEFECT   \n");
                 sql.append("     WHERE OPERATION_CODE = :operationCode\n");
-                if(planNumber == null) {
-                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER IS NULL ");
-                } else {
-                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER = :planNumber ");
-                }
-                if(planRevision == null) {
-                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION IS NULL ");
-                } else {
-                    sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION = :planRevision ");
-                }
+                sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_NUMBER = :planNumber ");
+                sql.append(" AND G_OPERATION_TO_SN_DEFECT.PLAN_REVISION = :planRevision ");
                 sql.append("       AND BUSINESS_UNIT IN (:businessUnitList))  \n");            
         }
         //sql.append(" ORDER BY DEFECT_CODE \n");   
@@ -186,12 +184,8 @@ public class DefectCodesDAO {
         
         if("T".equals(snSetup.getUseOperationToDefectRel())){
             query.setParameter("operationCode", operationCode);
-            if(planNumber != null) {
-                query.setParameter("planNumber", planNumber);
-            }
-            if(planRevision != null) {
-                query.setParameter("planRevision", planRevision);
-            }
+            query.setParameter("planNumber", planNumber);
+            query.setParameter("planRevision", planRevision);
         } 
         List<Object[]> queryResponse = query.list();
         List<GDefectCodes> response = new ArrayList();

@@ -59,7 +59,7 @@
             </column>
         </property>
         <property name="llRefDesignator" type="string">
-            <column name="LL_REF_DESIGNATOR">
+            <column length="255" name="LL_REF_DESIGNATOR">
                 <comment>Lower Level Reference Designator</comment>
             </column>
         </property>

@@ -1,4 +1,4 @@
-// LINT_TAG 7DC6DEA01498FB1D950D9EA6211947E0B1C5A57574FADE34B9AC8697A4D87A86
+// LINT_TAG 87FBA282EB20593618B080478E383E6352F80FBB4C03602E6C1C68B8E6455E81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -173,10 +173,6 @@ public class NcTypeService {
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
                 if(!StringHelper.isNullorEmpty(element.getDisposition())){
                     element.setDisposition(element.getDisposition().toUpperCase());
-                    if(element.getDisposition().contains("%") || element.getDisposition().contains("_")){
-                        response.setMessage("INVALID_DISPOSITION");
-                        return response;
-                    }
                     GDispCodes gDispCodes = dispositionCodesDAO.getDisposition(element.getDisposition(), businessUnitList);
                     boolean dispCodeExist = !isNull(gDispCodes) && gDispCodes.getRStatus().equals("A");
                     if(!dispCodeExist){
@@ -186,10 +182,6 @@ public class NcTypeService {
                 }
                 if(!StringHelper.isNullorEmpty(element.getApprovalGroup())){
                     element.setApprovalGroup(element.getApprovalGroup().toUpperCase());
-                    if(element.getApprovalGroup().contains("%") || element.getApprovalGroup().contains("_")){
-                        response.setMessage("INVALID_APPROVAL_GROUP");
-                        return response;
-                    }
                     GApprGroups apprRecord = gApprovalGroupsDAO.getGApprovalGroups(businessUnitList, element.getApprovalGroup());
                     boolean apprExist = !isNull(apprRecord);
                     if(!apprExist){
@@ -200,10 +192,6 @@ public class NcTypeService {
                 
                 if(!StringHelper.isNullorEmpty(element.getLocateCode())){
                     element.setLocateCode(element.getLocateCode().toUpperCase());
-                    if(element.getLocateCode().contains("%") || element.getLocateCode().contains("_")){
-                        response.setMessage("INVALID_LOCATION_CODE");
-                        return response;
-                    }
                     GLocationCodes locationRecord = locationDAO.getLocationCodeByModule(businessUnitList, "NC", element.getLocateCode());
                     boolean locationExist = !isNull(locationRecord);
                     if(!locationExist){

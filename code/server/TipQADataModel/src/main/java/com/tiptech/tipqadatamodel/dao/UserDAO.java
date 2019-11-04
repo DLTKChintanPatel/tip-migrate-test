@@ -1,4 +1,4 @@
-// LINT_TAG F05A7651BA53BE9B4440A2DE088BB2748ED99B118FC0CEB411E3EC8E219F64ED
+// LINT_TAG EB0EC861087DDA69A23E97AC971A25212C47B22E8123010340CF91A95783B940
 package com.tiptech.tipqadatamodel.dao;
 
 import com.chilkatsoft.CkGlobal;
@@ -374,6 +374,12 @@ public class UserDAO extends BaseDAO {
     }
     
     public List<UserSkillLevelAccessInfo> getRequiredSkillLevelList(String operationCode, String businessUnit, String loginId, Long planNumber, Long planRevision) throws SQLException {
+        if (planNumber == null) {
+            planNumber = 0L;
+        }
+        if (planRevision == null) {
+            planRevision = 0L;
+        }
         StringBuilder sql = new StringBuilder(2048);
         sql.append(" SELECT G_OPERATION_TO_SKILL.SKILL_LEVEL,\n" +
                         "  G_INSP_SKILL_LEVEL.SKILL_DESC,\n" +
@@ -391,27 +397,18 @@ public class UserDAO extends BaseDAO {
             "AND G_OPERATION_TO_SKILL.BUSINESS_UNIT   = G_INSP_SKILL_LEVEL.BUSINESS_UNIT\n" +
             "WHERE G_OPERATION_TO_SKILL.BUSINESS_UNIT = :businessUnit \n" +
             "AND G_OPERATION_TO_SKILL.OPERATION_CODE  = :operationCode ");
-        if(planNumber == null) {
-            sql.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER IS NULL ");
-        } else {
-            sql.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
-        }
-        if(planRevision == null) {
-            sql.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION IS NULL ");
-        } else {
-            sql.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = :planRevision ");
-        }
+        
+        sql.append(" AND G_OPERATION_TO_SKILL.PLAN_NUMBER = :planNumber ");
+        sql.append(" AND G_OPERATION_TO_SKILL.PLAN_REVISION = :planRevision ");
+        
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("operationCode", operationCode);
         query.setParameter("loginId", loginId);
-        if(planNumber != null) {
-            query.setParameter("planNumber", planNumber);
-        }
-        if(planRevision != null) {
-            query.setParameter("planRevision", planRevision);
-        }
+        query.setParameter("planNumber", planNumber);
+        query.setParameter("planRevision", planRevision);
+        
         List<Object[]> queryResult = query.list(); 
         Date today =  dateUtils.getCurrentDBDate();
         List<UserSkillLevelAccessInfo> response = new ArrayList<>();
@@ -464,9 +461,13 @@ public class UserDAO extends BaseDAO {
                    " AC.PART_BUYER,"+
                    " AC.PART_PLANNER,"+
                    " AB.BUSINESS_UNIT, "+
-                   " AB.WORK_SHIFT" +
+                   " AB.WORK_SHIFT, " +
+                   " AB.PERSONNEL_TITLE, " +
+                   " DEPT.DEPT_NAME, " +
+                   " AC.RECEIVE_RI_EMAIL" +
                    " FROM AC_IDS AC LEFT JOIN AC_IDS_BUM AB ON (AB.LOGINID = AC.LOGINID)\n" +
                    " LEFT JOIN AC_ID_COUNTRY_CODE_REL CC ON (CC.LOGINID = AC.LOGINID)\n" +
+                   " LEFT JOIN G_DEPARTMENTS DEPT ON (AB.DEPT_NUM  = DEPT.DEPT_NUMBER)\n" +
                    " LEFT JOIN AC_ID_SECGRP_REL SG ON (SG.BUSINESS_UNIT = AB.BUSINESS_UNIT)"+
                    " WHERE (AB.LOGINID = AC.LOGINID) "+
                    " AND (AC.LOGINID IS NOT NULL)"+
@@ -582,6 +583,9 @@ public class UserDAO extends BaseDAO {
              temp.setPartPlanner((String) element[9]);
              temp.setBusinessUnit((String) element[10]);
              temp.setWorkShift((String) element[11]);
+             temp.setPersonnelTitle((String) element[12]);
+             temp.setDepartmentName((String) element[13]);
+             temp.setReceiveRiEmail((String) element[14]);
              response.add(temp);
          }
         

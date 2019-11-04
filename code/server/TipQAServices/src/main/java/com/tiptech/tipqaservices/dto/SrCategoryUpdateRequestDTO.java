@@ -1,4 +1,4 @@
-// LINT_TAG 2B7C880C58A48A629E9E5A69212136D7D49BB9EBEA58431841AD58BBA34B4DD5
+// LINT_TAG DB6FA0F4CA5255E1CBD8A05C3797F51698D1FF52ACAAEB3159190B55A97A2A77
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -57,6 +57,7 @@ public class SrCategoryUpdateRequestDTO {
     private BigDecimal caLatePoints;
     private BigDecimal caLateFlwPnts;   //late action point
     private String includeLateTasks;
+     private String caStatusRate;
 
     //Receiving
     private String winOrScaleDel;
@@ -119,8 +120,6 @@ public class SrCategoryUpdateRequestDTO {
     private String usePoDatePromised;
     private String usePoDateMRP;
     private String poNullDateOntime;
-    private Long poDelivPieces;
-    private Long poDelivLots;
     private List<SrPoScale> poDelScale;
 
     //Qualitative
@@ -341,6 +340,14 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setIncludeLateTasks(String includeLateTasks) {
         this.includeLateTasks = includeLateTasks;
+    }
+
+    public String getCaStatusRate() {
+        return caStatusRate;
+    }
+
+    public void setCaStatusRate(String caStatusRate) {
+        this.caStatusRate = caStatusRate;
     }
 
     public String getWinOrScaleDel() {
@@ -741,22 +748,6 @@ public class SrCategoryUpdateRequestDTO {
 
     public void setPoNullDateOntime(String poNullDateOntime) {
         this.poNullDateOntime = poNullDateOntime;
-    }
-
-    public Long getPoDelivPieces() {
-        return poDelivPieces == null ? 0 : poDelivPieces;
-    }
-
-    public void setPoDelivPieces(Long poDelivPieces) {
-        this.poDelivPieces = poDelivPieces;
-    }
-
-    public Long getPoDelivLots() {
-        return poDelivLots == null ? 0 : poDelivLots;
-    }
-
-    public void setPoDelivLots(Long poDelivLots) {
-        this.poDelivLots = poDelivLots;
     }
 
     public List<SrPoScale> getPoDelScale() {

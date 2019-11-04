@@ -1,4 +1,4 @@
-// LINT_TAG 1FEABCE676CD7F42574ECE4817FE92C6E645D936E0BBC8C271DEA27849FDABC0
+// LINT_TAG 17F327B0D8F3B00AA88F86B7D533BADEEA31C51822B8B9D28EF1DEA344A9245
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -54,6 +54,12 @@ public class NclineD  extends DomainBase {
      private String letterAndLine;
      private String dispDescription;
      private String ncInvestigation;
+  
+     //Non DB fields
+     private boolean deleteTaskPlans;
+     private String closureComments;
+     private Boolean closureCommentsEdited;
+     private long clsAttachmentGrp; 
 
     public NclineD() {
     }
@@ -380,6 +386,38 @@ public class NclineD  extends DomainBase {
 
     public void setNcInvestigation(String ncInvestigation) {
         this.ncInvestigation = ncInvestigation;
+    }
+
+    public boolean isDeleteTaskPlans() {
+        return deleteTaskPlans;
+    }
+
+    public void setDeleteTaskPlans(boolean deleteTaskPlans) {
+        this.deleteTaskPlans = deleteTaskPlans;
+    }
+    
+     public long getClsAttachmentGrp() {
+        return clsAttachmentGrp;
+    }
+
+    public void setClsAttachmentGrp(long clsAttachmentGrp) {
+        this.clsAttachmentGrp = clsAttachmentGrp;
+    }
+
+    public String getClosureComments() {
+        return closureComments;
+    }
+
+    public void setClosureComments(String closureComments) {
+        this.closureComments = closureComments;
+    }
+
+    public Boolean getClosureCommentsEdited() {
+        return closureCommentsEdited;
+    }
+
+    public void setClosureCommentsEdited(Boolean closureCommentsEdited) {
+        this.closureCommentsEdited = closureCommentsEdited;
     }
 
     @Override

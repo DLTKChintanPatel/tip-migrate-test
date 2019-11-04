@@ -1,4 +1,4 @@
-// LINT_TAG 3BB15C78C2DDEBCE6067F20B5E2750E176C591076DC823B9F3CD37FEA7003F9A
+// LINT_TAG BFBECA73C2CA42D10ABC9B88F932C75D052E4F821F1E6DBCF554ABE3157A8DEE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -904,13 +904,13 @@ public class PurchasingDetailDAO extends BaseDAO {
     
     @Transactional
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(List<String> businessUnits,  
-            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request) { 
+            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer) { 
         Session session = sessionFactory.getCurrentSession();
-        return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, reqCritApproval, request);
+        return getInspectionPlanForSpecificCriteria(session,businessUnits, ignorePartRev, reqCritApproval, request, customer);
     }
     
     public List<InspectionPlanDTO> getInspectionPlanForSpecificCriteria(Session session, List<String> businessUnits,  
-            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request) { 
+            String ignorePartRev, String reqCritApproval, InspectionPlanRequestDTO request, String customer) { 
 
         List<InspectionPlanDTO> response = new ArrayList<>();
 
@@ -954,6 +954,7 @@ public class PurchasingDetailDAO extends BaseDAO {
 
             if (("F".equals(ignorePartRev)) && !StringHelper.isNullorEmpty(request.getPartRev())) {
                 sql.append(" AND ((RIC.PART_REVISION = :partRevision) ");
+                sql.append(" OR (RIC.PART_REVISION = 'N/A') ");
                 sql.append(" OR (RIC.PART_REVISION IS NULL)) \n");
             }
             
@@ -984,6 +985,10 @@ public class PurchasingDetailDAO extends BaseDAO {
             
             if (StringUtils.isNotEmpty(request.getCustomer())) {
                 sql.append(" AND (RIC.CUSTOMER_NUMBER = :customer OR RIC.CUSTOMER_NUMBER IS NULL) \n");
+            }
+            
+            if (StringUtils.isNotEmpty(customer)) {
+                sql.append(" AND (RIC.CUSTOMER_NUMBER = :restrictCustomer \n");
             }
             
             if (StringUtils.isNotEmpty(request.getFirstarticle())) {
@@ -1052,6 +1057,9 @@ public class PurchasingDetailDAO extends BaseDAO {
             }
             if (StringUtils.isNotEmpty(request.getCustomer())) {
                 query.setParameter("customer", request.getCustomer());
+            }
+            if (StringUtils.isNotEmpty(customer)) {
+                query.setParameter("restrictCustomer", customer);
             }
 
             List<Object[]> qryResponse = query.list();

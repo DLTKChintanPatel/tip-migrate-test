@@ -1,0 +1,260 @@
+// LINT_TAG 4AFB3B9BDAFC647FF6252DE9E3A32F0C859E8AAF181598848D2D8C2D8FA1733B
+
+package com.tiptech.tipqadatamodel.dto;
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
+import java.util.Date;
+import java.util.List;
+
+public class NcHistoryReportRequestDTO {
+    private String businessUnit;
+    private String ncNumber;
+    private String ncPn;
+    private String ncCommodity;
+    private String ncLocation;
+    private String ncWhoResp;
+    private String ncDeptResp;
+    private String ncPo;
+    private Long ncLn;
+    private String ncRecNum;
+    private String ncSupplier;
+    private String ncFactoryCode;
+    private String customerNumber;
+    private String ncContract;
+    private String ncProject;
+    private String ncPriority;
+    private String ncProgramcode;
+    private String workOrder;
+    private String workCenter;
+    private String groupBy;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date dateCreatedFrom;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)     
+    private Date dateCreatedTo;
+    private List<String> ncStatus;
+    private List<String> ncTypes;
+    private boolean showSqlQuery;
+    private boolean isReportTypePDF;
+    private boolean includeInactiveTypes;
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getNcNumber() {
+        return ncNumber;
+    }
+
+    public void setNcNumber(String ncNumber) {
+        this.ncNumber = ncNumber;
+    }
+
+    public String getNcPn() {
+        return ncPn;
+    }
+
+    public void setNcPn(String ncPn) {
+        this.ncPn = ncPn;
+    }
+
+    public String getNcCommodity() {
+        return ncCommodity;
+    }
+
+    public void setNcCommodity(String ncCommodity) {
+        this.ncCommodity = ncCommodity;
+    }
+
+    public String getNcLocation() {
+        return ncLocation;
+    }
+
+    public void setNcLocation(String ncLocation) {
+        this.ncLocation = ncLocation;
+    }
+
+    public String getNcWhoResp() {
+        return ncWhoResp;
+    }
+
+    public void setNcWhoResp(String ncWhoResp) {
+        this.ncWhoResp = ncWhoResp;
+    }
+
+    public String getNcDeptResp() {
+        return ncDeptResp;
+    }
+
+    public void setNcDeptResp(String ncDeptResp) {
+        this.ncDeptResp = ncDeptResp;
+    }
+
+    public String getNcPo() {
+        return ncPo;
+    }
+
+    public void setNcPo(String ncPo) {
+        this.ncPo = ncPo;
+    }
+
+    public Long getNcLn() {
+        return ncLn;
+    }
+
+    public void setNcLn(Long ncLn) {
+        this.ncLn = ncLn;
+    }
+
+    public String getNcRecNum() {
+        return ncRecNum;
+    }
+
+    public void setNcRecNum(String ncRecNum) {
+        this.ncRecNum = ncRecNum;
+    }
+
+    public String getNcSupplier() {
+        return ncSupplier;
+    }
+
+    public void setNcSupplier(String ncSupplier) {
+        this.ncSupplier = ncSupplier;
+    }
+
+    public String getNcFactoryCode() {
+        return ncFactoryCode;
+    }
+
+    public void setNcFactoryCode(String ncFactoryCode) {
+        this.ncFactoryCode = ncFactoryCode;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public String getNcContract() {
+        return ncContract;
+    }
+
+    public void setNcContract(String ncContract) {
+        this.ncContract = ncContract;
+    }
+
+    public String getNcProject() {
+        return ncProject;
+    }
+
+    public void setNcProject(String ncProject) {
+        this.ncProject = ncProject;
+    }
+
+    public String getNcPriority() {
+        return ncPriority;
+    }
+
+    public void setNcPriority(String ncPriority) {
+        this.ncPriority = ncPriority;
+    }
+
+    public String getNcProgramcode() {
+        return ncProgramcode;
+    }
+
+    public void setNcProgramcode(String ncProgramcode) {
+        this.ncProgramcode = ncProgramcode;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public String getWorkCenter() {
+        return workCenter;
+    }
+
+    public void setWorkCenter(String workCenter) {
+        this.workCenter = workCenter;
+    }
+
+    public String getGroupBy() {
+        return groupBy;
+    }
+
+    public void setGroupBy(String groupBy) {
+        this.groupBy = groupBy;
+    }
+
+    public Date getDateCreatedFrom() {
+        return dateCreatedFrom;
+    }
+
+    public void setDateCreatedFrom(Date dateCreatedFrom) {
+        this.dateCreatedFrom = dateCreatedFrom;
+    }
+
+    public Date getDateCreatedTo() {
+        return dateCreatedTo;
+    }
+
+    public void setDateCreatedTo(Date dateCreatedTo) {
+        this.dateCreatedTo = dateCreatedTo;
+    }
+
+    public List<String> getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(List<String> ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+
+    public List<String> getNcTypes() {
+        return ncTypes;
+    }
+
+    public void setNcTypes(List<String> ncTypes) {
+        this.ncTypes = ncTypes;
+    }
+
+    public boolean isShowSqlQuery() {
+        return showSqlQuery;
+    }
+
+    public void setShowSqlQuery(boolean showSqlQuery) {
+        this.showSqlQuery = showSqlQuery;
+    }
+
+    public boolean isIsReportTypePDF() {
+        return isReportTypePDF;
+    }
+
+    public void setIsReportTypePDF(boolean isReportTypePDF) {
+        this.isReportTypePDF = isReportTypePDF;
+    }
+
+    public boolean isIncludeInactiveTypes() {
+        return includeInactiveTypes;
+    }
+
+    public void setIncludeInactiveTypes(boolean includeInactiveTypes) {
+        this.includeInactiveTypes = includeInactiveTypes;
+    } 
+}

@@ -1,4 +1,4 @@
-// LINT_TAG 325BEC8F233FC6DFCDBB7C6536695D32E5A23B1F4E914A1946F737F2E8F4D312
+// LINT_TAG F0930838812508409334AE17ABB62E82766E643A7EC3CF630B5DBCA911A04D51
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -89,12 +89,8 @@ public class GWorkOrders  extends DomainBase {
     private Long projectId;
     private Long taskId;
     private String planningGroup;
-    @Getter
-    @Setter
-    private Long planNumber;
-    @Getter
-    @Setter
-    private Long planRevision;
+    private long planNumber;
+    private long planRevision;
     @Getter
     @Setter
     private String alternate;
@@ -102,6 +98,10 @@ public class GWorkOrders  extends DomainBase {
     @Getter
     @Setter
     private String planApprovalStatus;
+    
+    @Getter
+    @Setter
+    private String planningApprovalType;
 
     public GWorkOrders() {
         super();
@@ -564,5 +564,21 @@ public class GWorkOrders  extends DomainBase {
 
     public void setPlanningGroup(String planningGroup) {
         this.planningGroup = planningGroup;
+    }
+    
+    public long getPlanNumber() {
+        return planNumber;
+    }
+
+    public void setPlanNumber(long planNumber) {
+        this.planNumber = planNumber;
+    }
+
+    public long getPlanRevision() {
+        return planRevision;
+    }
+
+    public void setPlanRevision(long planRevision) {
+        this.planRevision = planRevision;
     }
 }

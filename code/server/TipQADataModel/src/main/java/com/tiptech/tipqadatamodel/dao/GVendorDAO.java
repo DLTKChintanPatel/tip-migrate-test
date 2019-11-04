@@ -1,4 +1,4 @@
-// LINT_TAG ADC241190BD09CE769F7DF703B3BDA5E4CCE4E3B42766477B4E5F0662CF7CB69
+// LINT_TAG 98D5ED360E74C6E35DC14F05D7001D949785CE81E13786E1AA38607476A3653D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,6 +10,7 @@ import com.tiptech.tipqadatamodel.domain.GVendor;
 import com.tiptech.tipqadatamodel.dto.FindSupplierRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListResponseDTO;
+import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.List;
@@ -82,6 +83,10 @@ public class GVendorDAO {
     @Transactional
     public GVendor getGVendor(String supplier, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getGVendor(session, supplier, businessUnit);
+    }
+    
+    public GVendor getGVendor(Session session, String supplier, String businessUnit) {
         Criteria cr = session.createCriteria(GVendor.class);
         cr.add(Restrictions.eq("VNumber", supplier));
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -247,7 +252,7 @@ public class GVendorDAO {
                         " G_VENDOR.ENTERPRISE_IDENTIFIER, \n" +
                         " G_VENDOR.ISSUING_AGENCY_CODE, \n" +
                         " G_VENDOR.V_NAME, \n" +
-                        " SSC.NEW_STATUS, \n" +
+                        getVendorSiteStatusSelectStatement() +
                         " G_VENDOR.V_TYPE, \n" +
                         " G_VENDOR.PARENT_V_NUMBER, \n" +
                         " G_VENDOR.SR_CATEGORY, \n" +
@@ -255,15 +260,15 @@ public class GVendorDAO {
                         " G_VENDOR.SUBTIER_TYPE, \n" +
                         " G_VENDOR.SUPPLIER_STATUS, \n" +
                         " G_VENDOR.G_VENDOR_PK, \n" +
-                        " SSC.SITE_CODE \n" +
+                        " G_VENDOR_SITES.SITE_CODE \n" +
                         " FROM G_VENDOR G_VENDOR \n" +
                         "   LEFT JOIN G_VENDOR_SITES \n" +
                         "     ON (G_VENDOR.V_NUMBER = G_VENDOR_SITES.V_NUMBER) \n" +
                         "         AND (G_VENDOR.BUSINESS_UNIT = G_VENDOR_SITES.BUSINESS_UNIT) \n" +
-                        "   INNER JOIN SR_STAT_CHANGE SSC \n" +
+                        "   FULL OUTER JOIN SR_STAT_CHANGE SSC \n" +
                         "     ON (G_VENDOR.V_NUMBER = SSC.V_NUMBER) \n" +
                         "         AND (G_VENDOR.BUSINESS_UNIT = SSC.BUSINESS_UNIT) \n" +
-                        "INNER JOIN ( \n" +
+                        " FULL OUTER JOIN ( \n" +
                             "SELECT \n" +
                                 "MAX(sr_stat_change_pk) AS sscp, \n" +
                                 "v_number, \n" +
@@ -751,21 +756,6 @@ public class GVendorDAO {
         List<GVendor> vendorList = (List<GVendor>) cr.list();
         return vendorList;
     }
-
-    public Boolean saveOrUpdateWithoutTransaction(Object object){
-        Boolean isSuccess = false;
-        Session session = sessionFactory.openSession();
-        try  {
-            session.saveOrUpdate(object);
-            isSuccess = true;
-        } catch (Exception e) {
-
-            throw e;
-        } finally {
-            session.close();
-        }
-        return isSuccess;
-    }
     
     public Boolean saveOrUpdateGVendor(GVendor gVendor)  {
         Session session = sessionFactory.openSession();
@@ -786,5 +776,31 @@ public class GVendorDAO {
             session.close();
         }
         return isSuccess;
+    }
+    
+    /**
+     * SR_STAT_CHANGE need not have a record for site managed suppliers when they come in.
+     * //38130
+     * @return 
+     */
+    private String getVendorSiteStatusSelectStatement() {
+        String siteStatusSelect = null;
+        if(ConnectionStats.USED_DATABASE.equals(ConnectionStats.SUPPORTED_DATABASES.ORACLE)){
+            siteStatusSelect = "NVL(SSC.NEW_STATUS, 'U') AS NEW_STATUS, \n";
+        } else {
+            siteStatusSelect = "ISNULL(SSC.NEW_STATUS, 'U') AS NEW_STATUS, \n";
+        }
+        return siteStatusSelect;
+    }
+    
+    @Transactional
+    public GVendor getGVendorRecord(String supplier, String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GVendor.class);
+        cr.add(Restrictions.eq("VNumber", supplier));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        GVendor vendor = (GVendor) cr.uniqueResult();
+        return vendor;
     }
 }

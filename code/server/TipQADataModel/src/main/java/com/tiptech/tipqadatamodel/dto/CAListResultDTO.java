@@ -1,4 +1,4 @@
-// LINT_TAG 3F0A5ED788088BD30A5780150403DACA4752C2061D2B1A407FE0A96809DC1AC7
+// LINT_TAG 14EDD8270B09272793D9FD79F47BA3C6ABCA8FD3903E7337CC18549DF2EBA9CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -90,6 +90,9 @@ public class CAListResultDTO extends Correct{
     private BigDecimal recoveryPct;
     
     private String workCenterDesc;
+    
+    private String proprietary;
+    private String countryCode;
 
     public String getWorkCenterDesc() {
         return workCenterDesc;
@@ -540,7 +543,22 @@ public class CAListResultDTO extends Correct{
     public void setRecoveryPct(BigDecimal recoveryPct) {
         this.recoveryPct = recoveryPct;
     }
-    
+
+    public String getProprietary() {
+        return proprietary;
+    }
+
+    public void setProprietary(String proprietary) {
+        this.proprietary = proprietary;
+    }
+
+    public String getCountryCode() {
+        return countryCode;
+    }
+
+    public void setCountryCode(String countryCode) {
+        this.countryCode = countryCode;
+    }
     
 //
 //    public String getCaDeptResp() {

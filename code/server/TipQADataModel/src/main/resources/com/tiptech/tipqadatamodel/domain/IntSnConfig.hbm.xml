@@ -31,7 +31,7 @@
       <column length="40" name="UPPER_SN"/>
     </property>
     <property name="upperRevision" type="string">
-      <column length="6" name="UPPER_REVISION"/>
+      <column length="10" name="UPPER_REVISION"/>
     </property>
     <property name="lowerPn" type="string">
       <column length="50" name="LOWER_PN" not-null="true"/>
@@ -40,7 +40,7 @@
       <column length="40" name="LOWER_SN"/>
     </property>
     <property name="lowerRevision" type="string">
-      <column length="6" name="LOWER_REVISION"/>
+      <column length="10" name="LOWER_REVISION"/>
     </property>
     <property name="programCode" type="string">
       <column length="10" name="PROGRAM_CODE">
@@ -157,7 +157,7 @@
       <column name="LOWER_CUST_MTSN" precision="10" scale="0"/>
     </property>
     <property name="lowerRefDesignator" type="string">
-      <column name="LOWER_REF_DESIGNATOR"/>
+      <column length="255" name="LOWER_REF_DESIGNATOR"/>
     </property>
     <property name="lowerOrder" type="java.lang.Long">
       <column name="LOWER_ORDER" precision="10" scale="0"/>

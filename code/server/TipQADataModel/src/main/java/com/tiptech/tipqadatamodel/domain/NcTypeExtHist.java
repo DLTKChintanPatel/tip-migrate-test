@@ -1,4 +1,4 @@
-// LINT_TAG 1163A20C141020E0EDEF7979F883D1B38AB4FE5E55A2C0E5E4B5E18E76FEE01F
+// LINT_TAG 42371D7854C8EA2C228F9EB0B3D08798922FC18AC402D77EAA7383C7867AEFD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -42,12 +42,14 @@ public class NcTypeExtHist {
     private String useEmailForApproved;
     private String useEmailForTaskCompleted;
     private String notiTempltReassigned;
+    private String lockPnRevFldGen;
     // one-to-one
     @JsonIgnore
     private NcTypeHist ncTypeHist;
 
     public NcTypeExtHist() {
         this.lockCommodity = "F";
+        this.lockPnRevFldGen = "F";
         this.commodityValidate = "O";
         this.endusePartModelValidate = "O";
         this.lockPartFam = "F";
@@ -295,4 +297,12 @@ public class NcTypeExtHist {
         this.notiTempltReassigned = notiTempltReassigned;
     }
 
+    public String getLockPnRevFldGen() {
+        return lockPnRevFldGen;
+    }
+
+    public void setLockPnRevFldGen(String lockPnRevFldGen) {
+        this.lockPnRevFldGen = lockPnRevFldGen;
+    }
+    
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 11162EE0F519820C4CC8AABC964F3452831C56058A6EE47FB05DD20D7734A8DC
+// LINT_TAG E6B9D44A43BCA27764A9FE667AA3847FFA97DC21096E092FF65C0773AAF982C4
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -16,6 +16,7 @@ import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Map;
+import static java.util.Objects.isNull;
 import org.apache.logging.log4j.Level;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
@@ -149,7 +150,8 @@ public class NonconformanceListDAO extends BaseDAO {
         sql.append("REWORK_STEP_ORDER, \n" );
         sql.append("REWORK_STEP_ORDER_SUB, \n" );
         sql.append("BIN_LOCATION_CODE, \n" );
-        sql.append("HOST_ORGANIZATION \n" );
+        sql.append("HOST_ORGANIZATION, \n" );
+        sql.append("SPLIT_FROM_NC \n" );
         sql.append("FROM NONCONFORM \n" );
         sql.append("WHERE WORK_ORDER = :wo \n" );
         sql.append("AND BUSINESS_UNIT = :bu \n" );
@@ -402,7 +404,7 @@ public class NonconformanceListDAO extends BaseDAO {
 
             logger.log(Level.DEBUG, "The query information is: " + sql.toString());
             logger.log(Level.DEBUG,
-                    " BUSINESS_UNITS = " + businessUnits.toString() + " orderNum=" + orderNum + "operation=" + operation + " stepOrder=" + stepOrder + " subStepOrder=" + subStepOrder);
+                    " BUSINESS_UNITS = " + businessUnits.toString() + ", orderNum=" + orderNum + ", operation=" + operation + ", stepOrder=" + stepOrder + ", subStepOrder=" + subStepOrder);
 
             List<Object[]> queryResponse = query.list();
             for (Object[] record : queryResponse) {
@@ -476,7 +478,7 @@ public class NonconformanceListDAO extends BaseDAO {
     }
     
 
-    public List<NcSQMListDTO> getListNc(List<String> suppliers, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions) {
+    public List<NcSQMListDTO> getListNc(List<String> suppliers, String customer, String businessUnit, List<String> businessUnitList, List<String> ncTypes, QueryOptionsDTO qOptions) {
 
         logger.debug("getListNc dao start: " + Long.toString(System.currentTimeMillis()));
 
@@ -563,7 +565,9 @@ public class NonconformanceListDAO extends BaseDAO {
             sql.append("NONCONFORM.STEP_ORDER, \n");
             sql.append("NONCONFORM.STEP_ORDER_SUB, \n");
             sql.append("G_WORK_CENTER.WC_DESC, \n");
-            sql.append("NONCONFORM.BUSINESS_UNIT \n");
+            sql.append("NONCONFORM.BUSINESS_UNIT, \n");
+            sql.append("G_ITEM_MASTER.PROPRIETARY, \n");
+            sql.append("G_ITEM_MASTER.COUNTRY_CODE \n");
             // handle selection additions here
             for ( SelectDTO s : selects ) {
                 sql.append(", \n");
@@ -594,6 +598,9 @@ public class NonconformanceListDAO extends BaseDAO {
             if (suppliers != null && !suppliers.isEmpty()){
                 sql.append("AND (NONCONFORM.NC_SUPPLIER IN (:supplier )) \n");
             }
+            if (!isNull(customer) && !customer.isEmpty()) {
+                sql.append("AND (NONCONFORM.CUSTOMER_NUMBER = :customer) \n");
+            }
             if ( !StringHelper.stringListHasSubstring(qOptions.getCriteria(),"NONCONFORM.NC_STATUS")) {
                 sql.append("AND NONCONFORM.NC_STATUS IN ( 'NEW', 'SPR', 'WPD', 'WCA', 'WD', 'WA', 'WCL', 'CLS', 'DAM' ) \n");
             }
@@ -609,6 +616,9 @@ public class NonconformanceListDAO extends BaseDAO {
             NativeQuery query = session.createNativeQuery(sql.toString());
             if (suppliers != null && !suppliers.isEmpty()) {
                 query.setParameterList("supplier", suppliers);
+            }
+            if (!isNull(customer) && !customer.isEmpty()) {
+                query.setParameter("customer", customer);
             }
             if(ncTypes.isEmpty()) {
                 ncTypes.add("");
@@ -717,11 +727,13 @@ public class NonconformanceListDAO extends BaseDAO {
                 ncRecord.setStepOrderSub(item[69] != null ? ((BigDecimal) item[69]).longValue() : null);
                 ncRecord.setWorkCenterDesc((String) item[70]);
                 ncRecord.setBusinessUnit((String) item[71]);
+                ncRecord.setProprietary((String) item[72]);
+                ncRecord.setCountryCode((String) item[73]);
                 
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 71;
+                    int i = 73;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

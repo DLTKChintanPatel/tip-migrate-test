@@ -1,5 +1,6 @@
-// LINT_TAG E268A8ACF90630060294FDE5E0CFB610B036C07F4134FDFEABEB55B963B8EF15
+// LINT_TAG CFD9E943FF3AF80A5D6B748D97F6FB9E480DFCF0608D0E8A4ECC2EAF4FE56EBC
 package com.tiptech.tipqadatamodel.domain;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 //@JsonIgnoreType
@@ -96,6 +97,9 @@ public class TEmailOptions {
     
     @JsonProperty("ErrorLoggingName")
     public String errorLoggingName;
+    
+    @JsonIgnore
+    public String DASHBOARD;
 
     public TEmailOptions() {
     }
@@ -112,6 +116,9 @@ public class TEmailOptions {
      */
     public String encryptPassword(String password) {
         String encryptedText = "";
+        if (password == null){
+            return encryptedText;
+        }
         for(int i=0; i<password.length(); i++) {
             encryptedText = encryptedText + ((char)(password.charAt(i)<<1));
         }

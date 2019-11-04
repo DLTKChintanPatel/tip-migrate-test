@@ -24,7 +24,7 @@
       </column>
     </property>
     <property name="settingType" type="string">
-      <column length="1" name="SETTING_TYPE"/>
+      <column length="4" name="SETTING_TYPE"/>
     </property>
     <property name="genericName" type="string">
       <column length="50" name="GENERIC_NAME"/>

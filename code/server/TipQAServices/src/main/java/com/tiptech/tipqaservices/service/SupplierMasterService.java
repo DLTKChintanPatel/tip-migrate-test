@@ -1,4 +1,4 @@
-// LINT_TAG CA74DD9A5BA8BADB29499D766BCB04126796D3943C22C2FA8B54C83CF12DADC8
+// LINT_TAG C1B9F1E2C8B52E0EF60270AD1CAC568A51ACC1549F8745341EEFE1EF7EFA8E79
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -84,6 +84,7 @@ import com.tiptech.tipqadatamodel.dto.DmDocumentSaveRequestDTO;
 import com.tiptech.tipqadatamodel.dto.EffectiveDateFlagsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormPoListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GBusinessUnitResponseDTO;
+import com.tiptech.tipqadatamodel.dto.GVendorResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.PartStatusMassUpdateResponseDTO;
@@ -562,8 +563,18 @@ public class SupplierMasterService {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
-            //get all vendor sites
-            List<GVendorSites> siteList = supplierMasterDAO.getSiteDetailsList(smRecord.getBusinessUnit(), smRecord.getVNumber(), "A");
+            GBusinessUnit businessUnit = businessUnitDao.getGBusinessUnit(smRecord.getBusinessUnit());
+            List<GVendorSites> siteList;
+            if (businessUnit.getActivateSupplierBySiteCode().equals("F")) {
+                GVendorSites site = new GVendorSites();
+                site.setSiteCode("N/A");
+                siteList = new ArrayList();
+                siteList.add(site);
+            } else {
+                //get all vendor sites
+                siteList = supplierMasterDAO.getSiteDetailsList(smRecord.getBusinessUnit(), smRecord.getVNumber(), "A");
+            }
+            
             for(GVendorSites site : siteList){
                 //get current list
                 List<SrQicRanks> srQicRanksFromDb = qicRanksDAO.getSrQICRankList( originalSmRecord.getSrCategory(), smRecord.getBusinessUnit(), site.getSiteCode(), smRecord.getVNumber() );
@@ -586,7 +597,7 @@ public class SupplierMasterService {
                         tmpRank = new SrQicRanks(smRecord.getVNumber(), weights.getQicCode(), weights.getQicWeight(), 100L, weights.getBusinessUnit(), weights.getSrCategory(), site.getSiteCode(), BigDecimal.valueOf(weights.getQicWeight()));
                     }
                     //save rank
-                    qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(), tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank());
+                    qicRanksDAO.addQicOnCategoryUpdate(session, tmpRank.getSupplierNumber(), tmpRank.getSrCategory(), tmpRank.getQicCode(), tmpRank.getBusinessUnit(), tmpRank.getQicWeight(), tmpRank.getSiteCode(), tmpRank.getRank(), tmpRank.getAttachmentGrp());
                 }
             }
             //delete old ranks
@@ -892,7 +903,8 @@ public class SupplierMasterService {
                 if ( isSuccess ) {
                     response.setSmRecord( smRecord );
                     //Create supplier master data for Qalitative Tab
-                    if ( "T".equals( request.getIsSmCreating() ) ) {
+                    GBusinessUnit buObj = businessUnitDao.getGBusinessUnit(request.getBusinessUnit());
+                    if ( "T".equals( request.getIsSmCreating()) && buObj.getActivateSupplierBySiteCode().equals("T") ) {
                         supplierCategoryService.addQicInSupplierMaster( smRecord.getVNumber(), smRecord.getSiteCode(), request.getSrCategory(), smRecord.getBusinessUnit() );
                     }
                     //Update "Use for reports" flag for other sites
@@ -932,9 +944,17 @@ public class SupplierMasterService {
 
     public VendorSurveyResponseDTO getSurveyRecord ( VendorSurveyRequestDTO req ) {
         GVendorSurvey vendorSurvey = null;
+        VendorSurveyResponseDTO vendorSurveyDTO;
+        logger.debug( "getSurveyRecord: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            vendorSurveyDTO = new VendorSurveyResponseDTO();
+            vendorSurveyDTO.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            vendorSurveyDTO.setMessage( "MANAGE_BY_SITE_ERR" );
+            return vendorSurveyDTO;
+        }
 
         vendorSurvey = gVendorSurveyDAO.getSurveyRecord( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode() );
-        VendorSurveyResponseDTO vendorSurveyDTO = new VendorSurveyResponseDTO( vendorSurvey );
+        vendorSurveyDTO = new VendorSurveyResponseDTO( vendorSurvey );
 
         return vendorSurveyDTO;
 
@@ -988,6 +1008,13 @@ public class SupplierMasterService {
 
     public SupplierProcessCapabilityListResponseDTO getSupplierProcessCapabilityList ( BaseSupplierRequestDTO req ) {
         SupplierProcessCapabilityListResponseDTO response = new SupplierProcessCapabilityListResponseDTO();
+        logger.debug( "getSupplierProcessCapabilityList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            return response;
+        }
+
         List<String> businessUnitList = businessUnitService.getBusinessUnitList( req.getBusinessUnit() );
         List<ProcessCapabilityDTO> capabilities = supplierProcessCapabilityDAO.getCapabilitiesBySupplier( req.getSupplierNumber(), req.getSiteCode(), req.getBusinessUnit(), businessUnitList );
         response.setSupplierProcessCapability( capabilities );
@@ -1100,6 +1127,13 @@ public class SupplierMasterService {
     public VendorReportSetupResponseDTO getReportSetupRecord ( VendorReportSetupRequestDTO req ) {
         GVendorReportSetup vendorReportSetup = null;
         VendorReportSetupResponseDTO vendorReportSetupDTO = null;
+        logger.debug( "getReportSetupRecord: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            vendorReportSetupDTO = new VendorReportSetupResponseDTO();
+            vendorReportSetupDTO.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            vendorReportSetupDTO.setMessage( "MANAGE_BY_SITE_ERR" );
+            return vendorReportSetupDTO;
+        }
         boolean manageBySiteCode = userInfo.isActivateSupplierBySiteCode();
         vendorReportSetup = gVendorReportSetupDAO.getReportSetupRecord( req.getBusinessUnit(), req.getSupplierNumber(), req.getSiteCode(), req.getrStatus(), manageBySiteCode );
         if ( vendorReportSetup != null ) {
@@ -1136,6 +1170,14 @@ public class SupplierMasterService {
         if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) || "T".equalsIgnoreCase( request.getIsSmCreating() ) && isNullorEmpty( response.getMessage() ) ) {
             String[] excludedProperties = { "GVendorReportSetupPk" };
             BeanUtils.copyProperties( request, smRecord, excludedProperties );
+            
+            if (isNullorEmpty(smRecord.getDestByFax())) {
+                smRecord.setDestByFax("F");
+            }
+            if (isNullorEmpty(smRecord.getUseAlertRating())) {
+                smRecord.setUseAlertRating("F");
+            }
+            
             if ( "T".equalsIgnoreCase( request.getIsSmUpdating() ) ) {
                 canSave = ( PropertyHelper.isModified( originalSmRecord, smRecord, false ) );
             }
@@ -1229,7 +1271,7 @@ public class SupplierMasterService {
         SupplierStatusListResponseDTO response = new SupplierStatusListResponseDTO();
         logger.debug( "getSupplierStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
         if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
-            response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
             response.setMessage( "MANAGE_BY_SITE_ERR" );
             return response;
         }
@@ -1358,6 +1400,12 @@ public class SupplierMasterService {
 
     public PartStatusListResponseDTO getPartStatusList ( PartStatusRequestDTO req ) {
         PartStatusListResponseDTO response = new PartStatusListResponseDTO();
+        logger.debug( "getPartStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            return response;
+        }
         List<PartStatusResponseDTO> responseList = null;
         responseList = supplierMasterDAO.getPartStatusList( req.getBusinessUnit(),
                 req.getSupplierNumber(),
@@ -1459,6 +1507,12 @@ public class SupplierMasterService {
     public SrCommodityStatusListResponseDTO getCommodityStatusList ( SrCommodityStatusRequestDTO req ) {
         SrCommodityStatusListResponseDTO response = new SrCommodityStatusListResponseDTO();
         List<SrCommodityStatusResponseDTO> responseList = null;
+        logger.debug( "getCommodityStatusList: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            return response;
+        }
         responseList = srCommodityStatusDAO.getCommodityStatusList( req.getBusinessUnit(),
                 req.getSupplierNumber(),
                 req.getSiteCode() );
@@ -1493,8 +1547,14 @@ public class SupplierMasterService {
         return response;
     }
 
-    public SrQICRanksResponseDTO getQADataFromDB ( SrQICRanksRequestDTO req ) {
+    public SrQICRanksResponseDTO getQualitativeAnalysisData ( SrQICRanksRequestDTO req ) {
         SrQICRanksResponseDTO response = new SrQICRanksResponseDTO();
+        logger.debug( "getQualitativeAnalysisData: " + req.isManageSupplierBySiteCode() + ":" + req.getSiteCode() );
+        if ( req.isManageSupplierBySiteCode() && StringUtils.isEmpty( req.getSiteCode() ) ) {
+            response.setMessageType( EnumTypes.MESSAGE_TYPE.WARNING );
+            response.setMessage( "MANAGE_BY_SITE_ERR" );
+            return response;
+        }
         List<SrQicRanks> qicRanksList = qicRanksDAO.getSrQICRankList( req.getSrCategory(), req.getBusinessUnit(), req.getSiteCode(), req.getSupplierNumber() );
         response.setSrQICRanksList( qicRanksList );
         return response;
@@ -2241,6 +2301,16 @@ public class SupplierMasterService {
          long start = System.currentTimeMillis();
         System.out.println("Report filling time : "+ (System.currentTimeMillis() - start));
         reportService.exportToPdf(reportList, response, "Supplier_Master_Report.pdf");
+        }
+        return response;
+    }
+   
+   public GVendorResponseDTO getGVendorRecord ( GVendorRequestDTO req ) {
+        GVendorResponseDTO response = new GVendorResponseDTO();
+        if ( req.getVnumber() != null && req.getBusinessUnit() != null ) {
+            GVendor gVendor = null;
+            gVendor = gVendorDAO.getGVendorRecord( req.getVnumber(), req.getBusinessUnit() );
+            response.setGvendor(gVendor);
         }
         return response;
     }

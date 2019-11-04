@@ -387,8 +387,7 @@ public class ApprovalGroupService {
         ResultDTO response = new ResultDTO();
 
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-
-        boolean isNew = false;
+        boolean isNew = false; 
         GApprGroups group = gApprovalGroupsDAO.getGApprovalGroups(buList, req.getApprovalGroup(), null);
         if (group == null) {
             group = new GApprGroups();
@@ -403,17 +402,37 @@ public class ApprovalGroupService {
                 group.setSendReminderEmail(req.getSendReminderEmail());
             }
         }
-
         if(req.getRStatus() == null || isNew) {
             group.setRStatus("A");
         } else if(req.getRStatus() != null) {
             group.setRStatus(req.getRStatus());
         }
-
-        boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
-
-        response.setSuccess(res);
+        if(req.getForceLoginidUse().equalsIgnoreCase("T")) {
+            if (!hasLoginIdInApproval(req.getApprovalGroup(),req.getBusinessUnit())) {
+                response.setMessage("CANNOT_FORCE_LOGINID_TO_BE_USED");
+                response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            } else {
+                boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
+                response.setSuccess(res);
+            }  
+        } else {
+            boolean res = gApprovalGroupsDAO.saveGAppGroups(group, isNew);
+            response.setSuccess(res); 
+        }
         return response;
+    }
+    
+    public boolean hasLoginIdInApproval (String approvalGroup, String businessUnit ) {
+        boolean hasLoginId = false;
+        List<GSecToApprGrp> gSecToApprList = securityDao.getSecGrpAssociatedToApprovalGrp(approvalGroup, businessUnit);
+        for (GSecToApprGrp rel : gSecToApprList) {
+            List<SecGroupLoginRelDTO> loginIdList = securityDao.getSecGrpToLoginIdList(rel.getSecurityGroup(), businessUnit);
+            if(!isNull(loginIdList) && !loginIdList.isEmpty()){
+                hasLoginId = true;
+                break;
+            }
+        }
+        return hasLoginId;
     }
 
     public ResultDTO removeGApprGroupsToLoginRel(removeApprGroupRelRequestDTO req) throws Throwable {
@@ -508,9 +527,13 @@ public class ApprovalGroupService {
             }
         }
         if(isNullorEmpty(response.getMessage())) {
-            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
-            List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
-            response.setRelations(result);
+//            List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
+            ApprGroupsRequestDTO req2 = new ApprGroupsRequestDTO();
+            req2.setBusinessUnit(req.getBusinessUnit());
+            req2.setApprovalGroup(req.getApprovalGroup());
+            response.setRelations(getApprovalGroupsToLoginRelList(req2).getRelations());
+//            List<GApprGroupsToLoginRel> result = gApprGroupsToLoginRelDAO.getGApprGroupsToLoginRelRecords(req.getApprovalGroup(), buList);
+//            response.setRelations(result);
         } else {
             response.setInvalidLoginIds(invalidLoginIds);
         }
