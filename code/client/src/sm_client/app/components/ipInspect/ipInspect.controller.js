@@ -13,6 +13,7 @@ import { openProgramFindForm } from '../common/programFindForm/programFindForm.c
 import { openContractFindForm } from '../common/contractFindForm/contractFindForm.controller';
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 import { openProcessCodeFindForm } from '../common/processCodeFindForm/processCodeFindForm.controller';
+import { openStepOrderFindForm } from '../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
@@ -41,6 +42,7 @@ class IpInspectController extends ComponentController {
         this.disableProcessCodeDelete = true;
         this.domain.showIpInspectHeader = true;
         this.savingNewIpRecord = false;
+        this.findFormLoaded = {};
         this.scope = $scope;
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         $log.info( "IPAccess: ", this.domain.IPAccess );
@@ -706,28 +708,30 @@ class IpInspectController extends ComponentController {
                 "maxlength":        "15"
             },
             {
-                "id":             "stepOrder",
-                "elementType":    "number",
-                "displayLabelID": "STEP_ORDER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "newRec",
-                "bindValue":      "stepOrder",
-                "maxlength":      "10"
+                "id":               "stepOrder",
+                "elementType":      "searchablenumber",
+                "displayLabelID":   "STEP_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "stepOrder",
+                "ngClickEventName": "openStepOrderFindForm",
+                "maxlength":        "10"
             },
             {
-                "id":             "stepOrderSub",
-                "elementType":    "number",
-                "displayLabelID": "SUB_STEP_ORDER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "newRec",
-                "bindValue":      "stepOrderSub",
-                "maxlength":      "10"
+                "id":               "stepOrderSub",
+                "elementType":      "searchablenumber",
+                "displayLabelID":   "SUB_STEP_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "stepOrderSub",
+                "ngClickEventName": "openStepOrderFindForm",
+                "maxlength":        "10"
             },
             {
                 "id":               "project",
@@ -3401,6 +3405,21 @@ class IpInspectController extends ComponentController {
             }
         }
         return customElementDataDTO;
+    }
+
+    openStepOrderFindForm() {
+        this.findFormLoaded.stepOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, this.newRec.workOrder, this.newRec.operationCode);
+        }, 0);
+    }
+
+    stepOrderFindFormGridClickOK(selectedRow) {
+        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+            this.newRec.stepOrder = selectedRow[0].stepOrder;
+            this.newRec.operationCode = selectedRow[0].operationCode;
+            this.newRec.stepOrderSub = selectedRow[0].stepOrderSub;
+        }
     }
 }
 

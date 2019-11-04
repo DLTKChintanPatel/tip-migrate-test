@@ -137,7 +137,7 @@ class StepOrderFindFormController {
 
 export function openStepOrderFindForm(pageScope, workOrder, operationCode) {
     parentScope = pageScope;
-    if (workOrder != null && workOrder != undefined) {
+    if (workOrder) {
         self.findStepOrder(workOrder, operationCode);
     } else {
         self.warningMessage = self.vari[0].PLEASE_ENTER_VALID_WORK_ORDER_BEFORE_CONTINUING;
