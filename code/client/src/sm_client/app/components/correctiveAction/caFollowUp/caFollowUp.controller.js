@@ -1,4 +1,4 @@
-// LINT_TAG A788E5889B8F7980AC303E3F124C57057183A061AEBB6200FABE42EBD5B49E68
+// LINT_TAG 746604D72EFCA773F2C8084F3DB85B753C0A05DF02E28BA19380CE9B231457AD
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -8,8 +8,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openCa6mPopUp } from '../ca6mPopUp/ca6mPopUp.controller';
 
 class CaFollowUpController extends CorrectiveActionController {
-    constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
-        super( 'caFollowUp', dataService, correctiveactiondomain, caFollowUpService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
+    constructor ( caFollowUpService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
+        super( 'caFollowUp', dataService, correctiveactiondomain, caFollowUpService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService );
         this.stateName = $state.current.name;
         this.stateParams = $stateParams;
         this.location = $location;
@@ -63,7 +63,7 @@ class CaFollowUpController extends CorrectiveActionController {
         this.initUISortingOptions();
         this.bindDataToScreen();
         if ( this.caRecord && this.caRecord.casn > 0 ) {
-            super.lockCa( this.caRecord.casn );
+            // super.lockCa( this.caRecord.casn );
             super.setHeaderInfo(this.caRecord, this.parentScope);
         }
 
@@ -619,6 +619,10 @@ class CaFollowUpController extends CorrectiveActionController {
     dataModified () {
         this.userAcceptedClientWarnings = false;
         this.domain.setIsCaUpdating( true );
+        //Lock the record
+        if (this.domain.lockedSn != this.caRecord.casn) {
+            super.lockCa(this.caRecord.casn);
+        }
     }
 
     /**This function will update the properties in UI layout based on setup*/
@@ -808,6 +812,9 @@ class CaFollowUpController extends CorrectiveActionController {
                             this.domain.setIsCaUpdating( false );
                             this.caRecord = this.caData.caResults = angular.copy( data.caRecord );
                             this.domain.setCaRecord( this.caRecord );
+                            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                                this.unlockCa(this.domain.getCaRecord().casn);
+                            }
                             super.setHeaderInfo( this.caRecord, this.parentScope );
                             this.updateViews();
                         }
@@ -945,6 +952,25 @@ class CaFollowUpController extends CorrectiveActionController {
                 // this.showHideFieldsBasedOnCaType();
                 // this.drawAsterisks();
                 this.enableDisableFields();
+                if (this.caRecord && this.caRecord.casn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.caRecord.casn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessCaFlw').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessCaFlw').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
+                    }
+                }
                 this.showHideTaskPlanningButton();
                 this.updateViews();
             });
@@ -1433,6 +1459,8 @@ class CaFollowUpController extends CorrectiveActionController {
                 } else {
                     this.updateMemosTextForLetter();
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -1448,6 +1476,7 @@ class CaFollowUpController extends CorrectiveActionController {
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
                     this.saveData( true );
                     super.unlockCa( this.caRecord.casn );
+                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;

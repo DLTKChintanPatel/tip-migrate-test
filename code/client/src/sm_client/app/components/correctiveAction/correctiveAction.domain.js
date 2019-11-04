@@ -1,4 +1,4 @@
-// LINT_TAG 2A600781D8A25D79FAD25A5184E2033863629B94FDC88EB630574FFE77BB56BB
+// LINT_TAG 566EAB96A8A8D717AD301F240AC3E4FD26C3722D0D364ED9DB2D158521ED2A63
 'use strict';
 import $log from 'hlog';
 
@@ -20,6 +20,7 @@ class CorrectiveActionDomain {
         this.processEnabled = false;
         this.reassignEnabled = false;
         this.readyToUpdateHeader = false;
+        this.lockedSn = 0;
         this.caReturnState = null;
         this.showDetailed = false;
         this.amIdentificationParams = {};

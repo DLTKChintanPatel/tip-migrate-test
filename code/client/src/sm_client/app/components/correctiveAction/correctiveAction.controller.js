@@ -1,16 +1,15 @@
-// LINT_TAG 6B36D04FFB52D458608E4A888D1687BE582310CF30912B37935CF057EBA632A3
+// LINT_TAG BF42752C42756E65B2F6BFE51641285BE291297BB1E19DB2F8885F243AAFCB8B
 'use strict';
-import $log from 'hlog';
-import ComponentController from '../components.controller';
-import GridController from '../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
-import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
-import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 import * as dx from 'DevExpress';
+import $log from 'hlog';
+import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
+import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import ComponentController from '../components.controller';
+import GridController, { getGridInstance, getToolBarConfig, gridDoubleClick, initGridStateStoring } from '../grid/grid.controller';
+import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class CorrectiveActionController extends ComponentController {
-    constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile) {
+    constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService) {
         super( name, dataService, $state, $q, $scope, correctiveactiondomain);
         this.domain = correctiveactiondomain;
         if (!this.domain.startMs) {
@@ -28,6 +27,7 @@ class CorrectiveActionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.notificationService = notificationService;
         this.caSubscriptionGridContainer = 'caSubscriptionGridContainer';
         this.caSubscriptionGridGenericName = 'caSubscriptionGridGenericName';
         this.caSubscriptionGridData = [];
@@ -355,16 +355,18 @@ class CorrectiveActionController extends ComponentController {
     }
 
     unlockCa ( casn, cleanup, hideLoadPanel ) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       casn,
-            "moduleCode":   "CA"
-        };
-
-        this.dataService.unlockCa( params, cleanup, hideLoadPanel );
-        this.domain.setSelectedViewOnlyStatus( true );
-        this.setReassignButton();
+        if (casn != 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       casn,
+                "moduleCode":   "CA"
+            };
+            this.dataService.unlockCa( params, cleanup, hideLoadPanel );
+            this.domain.setSelectedViewOnlyStatus( true );
+            this.setReassignButton();
+            this.domain.lockedSn = 0;
+        }
     }
 
     lockCa ( casn ) {
@@ -374,10 +376,48 @@ class CorrectiveActionController extends ComponentController {
             "lockSN":       casn,
         };
 
-        this.dataService.lockCa( params ).then ( () => {
+        this.dataService.lockCa(params).then( result => {
+            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = true;
+            }
             this.domain.setSelectedViewOnlyStatus( false );
             this.setReassignButton();
-        } );
+        });
+
+        this.domain.lockedSn = casn;
+    }
+
+    checkRecordLockStatus(lockSn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "CA"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
     }
 
     printCa () {
@@ -689,6 +729,9 @@ class CorrectiveActionController extends ComponentController {
             this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
             this.domain.setIsCaCreating( false );
             this.domain.setIsCaUpdating( false );
+            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                this.unlockCa(this.domain.getCaRecord().casn);
+            }
             this.scope.$broadcast('CA_RECORD_CHANGED');
         } else {
             this.domain.clear();

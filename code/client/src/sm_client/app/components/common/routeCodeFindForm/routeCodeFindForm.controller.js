@@ -152,7 +152,7 @@ class RouteCodeFindFormController {
         let dataGrid = getGridInstance(this.routeCodeListGridContainer);
         if ( dataGrid ) {
             dataGrid.selectRows(this.routeCodeRowData, false);
-            this.scrollToSelectedListRow(dataGrid, this.routeCodeListGridData.indexOf(this.routeCodeRowData));
+            // this.scrollToSelectedListRow(dataGrid, this.routeCodeListGridData.indexOf(this.routeCodeRowData));  //38107
         }
     }
 
