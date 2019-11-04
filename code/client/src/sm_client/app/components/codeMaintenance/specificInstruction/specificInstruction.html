@@ -76,6 +76,13 @@
             <div ng-hide="vm.domain.hideField.approvalType" class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].APPROVAL_TYPE}}</label>
                 <input type="text" class="form-control" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.planningApprovalType" readonly>
+            </div> 
+            <div ng-hide = "vm.hideCurrentOpFilter">
+                <label>{{vm.vari[0].CURRENT_OPERATION}}</label>
+                <label class="switch">
+                    <input id="showCurrentOp" type="checkbox" ng-click="vm.toggleShowCurrentOperation()" ng-checked="vm.domain.showCurrentOperationSelected" />
+                    <span class="slider round"></span>
+                </label>
             </div>
         </div>
 
@@ -104,36 +111,57 @@
     
 </div>
 
+<tip-splitter orientation="horizontal" pagescope="vm" id="specificInstructionSplitter" after-drag="vm.afterSplitterDrag()">
+    <tip-pane min-size="0">
+        <div id="operationStepsView" style="height:100%;z-index: 1;overflow-x: hidden;transition: 0.5s;">
+            <div class="col-sm-12" style="padding-right: 0px; padding-left: 0px">
+                <tipgrid
+                    gridcontainer="vm.operationStepsGridContainer"
+                    gridconfig="vm.operationStepsGridConfig"
+                    results="vm.domain.operationStepsGridData"
+                    stategenericname="vm.operationStepsGridGenericName"
+                    selectedgridlayoutconfig="vm.selectedGridLayoutConfig[vm.operationStepsGridContainer]"
+                    lang="vm.vari[0]"
+                    securitygroups= "vm.securityGroups"
+                    pagescope="vm">
+                </tipgrid>
+            </div>
+        </div>
+    </tip-pane>
+    <tip-pane min-size="10">
+        <div class="Header-drawable-wrapper">
+            <ul class="nav nav-tabs" role="tablist">
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:6em">
+                    <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="{{vm.urlNavigateToQuery}}" 
+                        aria-controls="" role="tab">
+                            {{vm.vari[0].QUERY}}
+                        </a>
+                </li>
+                <li id="list" role="presentation" ui-sref-active="active" style="max-width:6em">
+                    <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="{{vm.urlNavigateToList}}" 
+                        aria-controls="" role="tab">
+                            {{vm.vari[0].LIST}}
+                        </a>
+                </li>
+                <li id="specificinstruction" role="presentation" ui-sref-active="active" style="max-width:12em">
+                    <a id="tab_2" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="{{vm.urlNavigateToDetails}}" 
+                        aria-controls="" role="tab">
+                            {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
+                        </a>
+                </li>
+                <li id="approval" role="presentation" ui-sref-active="active"  style="max-width:19em">
+                    <a id="tab_5" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="{{vm.approvalStateUrl}}"
+                        aria-controls="" ng-hide="!vm.isFromMfgPlan" role="tab">
+                            {{vm.vari[0].APPROVALS}}
+                        </a>
+                </li>
+            </ul>
+            <ui-view></ui-view>
+        </div>
+    </tip-pane>
+</tip-splitter>
+
 <!-- Tabs -->
-<div class="Header-drawable-wrapper">
-    <ul class="nav nav-tabs" role="tablist">
-        <li id="query" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_0" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel" ui-sref="{{vm.urlNavigateToQuery}}" 
-                aria-controls="" role="tab">
-                    {{vm.vari[0].QUERY}}
-                </a>
-        </li>
-        <li id="list" role="presentation" ui-sref-active="active" style="max-width:6em">
-            <a id="tab_1" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel" ui-sref="{{vm.urlNavigateToList}}" 
-                aria-controls="" role="tab">
-                    {{vm.vari[0].LIST}}
-                </a>
-        </li>
-        <li id="specificinstruction" role="presentation" ui-sref-active="active" style="max-width:12em">
-            <a id="tab_2" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}" class="inner_tab wrap-lablel" ui-sref="{{vm.urlNavigateToDetails}}" 
-                aria-controls="" role="tab">
-                    {{vm.vari[0].SPECIFIC_INSTRUCTIONS}}
-                </a>
-        </li>
-        <li id="approval" role="presentation" ui-sref-active="active"  style="max-width:19em">
-            <a id="tab_5" ng-attr-title="{{vm.vari[0].APPROVALS}}" class="inner_tab wrap-lablel" ui-sref="{{vm.approvalStateUrl}}"
-                aria-controls="" ng-hide="!vm.isFromMfgPlan" role="tab">
-                    {{vm.vari[0].APPROVALS}}
-                </a>
-        </li>
-    </ul>
-    <ui-view></ui-view>
-</div>
 
 <!-- Part Number -->
 <tippartnumberfindform lang='vm.vari[0]' pagescope='vm'></tippartnumberfindform>

@@ -1,4 +1,4 @@
-// LINT_TAG BF7E62A5F0B5C5151B93A5DE77597BC58458C2989084652345B73321DEA71524
+// LINT_TAG 34D1CE3599DCB4BA232BB74675A1984364B4F5C918A309692B8E4E49DA3E6025
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -53,6 +53,23 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
             this.specificInstructionQuery.operationCode = $stateParams.operationCode;
             this.performQuery(true);
         }
+
+        this.setCurrentOpFilter(false);
+
+        $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', function ( event, args ) {
+            self.domain.clearDomain();
+            self.getOperationStepsOfRoutingUnderMFGPlan();
+        });
+
+        $scope.$on( 'OPERATION_STEP_SELECTION_CHANGED', function ( event, args ) {
+            self.broadCastToRefreshSpecList();
+        });
+
+        $scope.$on( 'CURRENT_OPERATION_SWITCH_TOGGLED', function ( event, args ) {
+            if (self.domain.showCurrentOperationSelected == false) {
+                self.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+            }
+        });
     }
 
     initializeVariables() {

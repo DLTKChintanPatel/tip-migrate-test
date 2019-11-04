@@ -1,4 +1,4 @@
-// LINT_TAG 41E17B20F067F29AB300FD38515016E67161F18A3833A21631DB502DD07A6E56
+// LINT_TAG 1F97B6F5347BBD439269EA8B863348E03A5B1CA40660FAEF1CEDB910DEE6BBB3
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -188,6 +188,17 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             self.domain.lookUpUIElementById.mfgProcessRef.validationType = self.domain.riSetup.manProcessRefValidate;
             self.domain.lookUpUIElementById.mfgPartNumber.validationType = self.domain.riSetup.manPartNumValidate;
             self.domain.lookUpUIElementById.partFamily.validationType = self.domain.riSetup.partFamilyValidate;
+
+            // applies to SI
+            self.domain.lookUpUIElementById.location.appliesToSi = self.domain.riSetup.appliesToSiLoc == 'T' ? true : false;
+            self.domain.lookUpUIElementById.manufacturer.appliesToSi = self.domain.riSetup.appliesToSiMan == 'T' ? true : false;
+            self.domain.lookUpUIElementById.factoryCode.appliesToSi = self.domain.riSetup.appliesToSiFac == 'T' ? true : false;
+            self.domain.lookUpUIElementById.wdsProject.appliesToSi = self.domain.riSetup.appliesToSiProj == 'T' ? true : false;
+            self.domain.lookUpUIElementById.supplier.appliesToSi = self.domain.riSetup.appliesToSiSup == 'T' ? true : false;
+            self.domain.lookUpUIElementById.poNumber.appliesToSi = self.domain.riSetup.appliesToSiPoNumber == 'T' ? true : false;
+            self.domain.lookUpUIElementById.programCode.appliesToSi = self.domain.riSetup.appliesToSiProgram == 'T' ? true : false;
+            self.domain.lookUpUIElementById.partFamily.appliesToSi = self.domain.riSetup.appliesToSiPartFamily == 'T' ? true : false;
+            self.domain.lookUpUIElementById.contract.appliesToSi = self.domain.riSetup.appliesToSiContract == 'T' ? true : false;
         }
     }
 
@@ -222,6 +233,17 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         self.domain.riSetup.manProcessRefValidate = self.domain.lookUpUIElementById.mfgProcessRef.validationType;
         self.domain.riSetup.manPartNumValidate = self.domain.lookUpUIElementById.mfgPartNumber.validationType;
         self.domain.riSetup.partFamilyValidate = self.domain.lookUpUIElementById.partFamily.validationType;
+
+        // applies to SI
+        self.domain.riSetup.appliesToSiLoc = self.domain.lookUpUIElementById.location.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiMan = self.domain.lookUpUIElementById.manufacturer.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiFac = self.domain.lookUpUIElementById.factoryCode.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiProj = self.domain.lookUpUIElementById.wdsProject.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiSup = self.domain.lookUpUIElementById.supplier.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiPoNumber = self.domain.lookUpUIElementById.poNumber.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiProgram = self.domain.lookUpUIElementById.programCode.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiPartFamily = self.domain.lookUpUIElementById.partFamily.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiContract = self.domain.lookUpUIElementById.contract.appliesToSi ? 'T' : 'F';
     }
 
     loadUILayout() {
@@ -562,24 +584,25 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "supplier",
-                "elementType":             "input",
-                "displayLabelID":          "SUPPLIER",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              this.domain.riSetup.supplierValidate == 'V',
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['supplier'],
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
-                "bindValue":               "supplier",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
-                "isDrilldown":             true,
-                "drilldownClickEventName": "supplierDrillDownOpen"
+                "id":                       "supplier",
+                "elementType":              "input",
+                "displayLabelID":           "SUPPLIER",
+                "isVisible":                true,
+                "isReadOnly":               true,
+                "isRequired":               this.domain.riSetup.supplierValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['supplier'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "supplier",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+                "isDrilldown":              true,
+                "drilldownClickEventName":  "supplierDrillDownOpen"
             },
             {
                 "id":                      "vname",
@@ -656,22 +679,23 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "ngClickEventName":        "openPartCriticalityFindForm"
             },
             {
-                "id":                      "poNumber",
-                "elementType":             "input",
-                "displayLabelID":          "PO_NUMBER",
-                "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockPoFld == 'T',
-                "isRequired":              this.domain.riSetup.poNumberValidate == 'V',
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['poNumber'],
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
-                "bindValue":               "poNumber",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "id":                       "poNumber",
+                "elementType":              "input",
+                "displayLabelID":           "PO_NUMBER",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockPoFld == 'T',
+                "isRequired":               this.domain.riSetup.poNumberValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['poNumber'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "poNumber",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
             },
             {
                 "id":                      "releaseNum",
@@ -910,23 +934,24 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "drilldownClickEventName": "commRefNumDrillDownOpen"
             },
             {
-                "id":                      "wdsProject",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROJECT",
-                "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockProjectFld == 'T',
-                "isRequired":              this.domain.riSetup.projectValidate == 'V',
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['wdsProject'],
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
-                "bindValue":               "wdsProject",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
-                "ngClickEventName":        "openProjectFindForm"
+                "id":                       "wdsProject",
+                "elementType":              "searchableinput",
+                "displayLabelID":           "PROJECT",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockProjectFld == 'T',
+                "isRequired":               this.domain.riSetup.projectValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['wdsProject'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "wdsProject",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+                "ngClickEventName":         "openProjectFindForm"
             },
             {
                 "id":                      "autoReceiver",
@@ -965,23 +990,24 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "contract",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "CONTRACT",
-                "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly || this.domain.riSetup.lockContractFld == 'T',
-                "isRequired":              this.domain.riSetup.contractValidate == 'V',
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['contract'],
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
-                "bindValue":               "contract",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       true,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
-                "ngClickEventName":        "openContractFindForm"
+                "id":                       "contract",
+                "elementType":              "searchableinput",
+                "displayLabelID":           "CONTRACT",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly || this.domain.riSetup.lockContractFld == 'T',
+                "isRequired":               this.domain.riSetup.contractValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['contract'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "contract",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        true,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+                "ngClickEventName":         "openContractFindForm"
             },
             {
                 "id":                      "dateRec",
@@ -1256,61 +1282,64 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "factoryCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "FACTORY_CODE",
-                "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              this.domain.riSetup.factoryValidate == 'V',
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['factoryCode'],
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
-                "bindValue":               "factoryCode",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
-                "ngClickEventName":        "openFactoryFindForm"
+                "id":                       "factoryCode",
+                "elementType":              "searchableinput",
+                "displayLabelID":           "FACTORY_CODE",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly,
+                "isRequired":               this.domain.riSetup.factoryValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['factoryCode'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "factoryCode",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+                "ngClickEventName":         "openFactoryFindForm"
             },
             {
-                "id":                      "programCode",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "PROGRAM_CODE",
-                "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              this.domain.riSetup.programValidate == 'V',
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['programCode'],
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
-                "bindValue":               "programCode",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
-                "ngClickEventName":        "openProgramFindForm"
+                "id":                       "programCode",
+                "elementType":              "searchableinput",
+                "displayLabelID":           "PROGRAM_CODE",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly,
+                "isRequired":               this.domain.riSetup.programValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['programCode'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "programCode",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+                "ngClickEventName":         "openProgramFindForm"
             },
             {
-                "id":                      "location",
-                "elementType":             "searchableinput",
-                "displayLabelID":          "LOCATION_CODE",
-                "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              this.domain.riSetup.locationValidate == 'V',
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['location'],
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
-                "bindValue":               "location",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
-                "ngClickEventName":        "openLocationFindForm"
+                "id":                       "location",
+                "elementType":              "searchableinput",
+                "displayLabelID":           "LOCATION_CODE",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly,
+                "isRequired":               this.domain.riSetup.locationValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['location'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "location",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+                "ngClickEventName":         "openLocationFindForm"
             },
             {
                 "id":                      "partBuyer",
@@ -1496,24 +1525,25 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isValidationIconVisible": false
             },
             {
-                "id":                      "manufacturer",
-                "elementType":             "input",
-                "displayLabelID":          "MANUFACTURER",
-                "isVisible":               true,
-                "isReadOnly":              this.isFieldsReadOnly,
-                "isRequired":              this.domain.riSetup.manufactrValidate == 'V',
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['manufacturer'],
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
-                "bindValue":               "manufacturer",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true,
-                "isDrilldown":             true,
-                "drilldownClickEventName": "manufacturerDrillDownOpen"
+                "id":                       "manufacturer",
+                "elementType":              "input",
+                "displayLabelID":           "MANUFACTURER",
+                "isVisible":                true,
+                "isReadOnly":               this.isFieldsReadOnly,
+                "isRequired":               this.domain.riSetup.manufactrValidate == 'V',
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['manufacturer'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "manufacturer",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isDrilldown":              true,
+                "isAppliesToSiIconVisible": true,
+                "drilldownClickEventName":  "manufacturerDrillDownOpen"
             },
             {
                 "id":                      "salesOrderNumber",
@@ -1608,22 +1638,23 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "drilldownClickEventName": "customerNumberDrillDownOpen"
             },
             {
-                "id":                      "partFamily",
-                "elementType":             "input",
-                "displayLabelID":          "PART_FAMILY",
-                "isVisible":               true,
-                "isReadOnly":              true,
-                "isRequired":              false,
-                "drawRedBorder":           this.domain.drawRedBorderRiIdent['partFamily'],
-                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
-                "maxlength":               255,
-                "bindValue":               "partFamily",
-                "ngChangeEventName":       "valueChanged",
-                "isLockIconVisible":       false,
-                "isRequiredIconVisible":   false,
-                "isLookupIconVisible":     true,
-                "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "id":                       "partFamily",
+                "elementType":              "input",
+                "displayLabelID":           "PART_FAMILY",
+                "isVisible":                true,
+                "isReadOnly":               true,
+                "isRequired":               false,
+                "drawRedBorder":            this.domain.drawRedBorderRiIdent['partFamily'],
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "partFamily",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
             },
         ];
     }

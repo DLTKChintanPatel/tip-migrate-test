@@ -1,4 +1,4 @@
-// LINT_TAG 6D661CEFC0B850AB6E38656745D97A66E72564682D065E3EF7AFBC5D94CA06BC
+// LINT_TAG DA7C806306DBAD3470301F3F8464A75F2B2A71218756AED593E012C1FA55BF91
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -186,7 +186,17 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
         this.setTypeCodes();
     }
 
+    setElementState(element, isLocked) {
+        this.lookUpUIElementById[element].isReadOnly = isLocked == 'T' ? true : false;
+    }
+
     enableDisableFields() {
+        console.log(this.domain.riSetup);
+        this.setElementState('siteCode', this.domain.riSetup.lockSiteCode);
+        this.setElementState('poNumber', this.domain.riSetup.lockPoFld);
+        this.setElementState('lineNumber', this.domain.riSetup.lockPoLineFld);
+        this.setElementState('wdsProject', this.domain.riSetup.lockProjectFld);
+        this.setElementState('contract', this.domain.riSetup.lockContractFld);
     }
 
     activateTypeCodeSetup() {

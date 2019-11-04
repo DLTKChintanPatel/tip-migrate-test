@@ -4,6 +4,8 @@
     <i class="fa fa-check-circle-o"></i>&nbsp;<label>{{vm.vari[0].V_TYPE_ALLOW_NULL}}</label><br/>
     <i class="fa fa-registered"></i>&nbsp;<label>{{vm.vari[0].V_TYPE_REQUIRED}}</label><br/>
     <i class="fa fa-shield"></i>&nbsp;<label>{{vm.vari[0].V_TYPE_VALIDATE}}</label><br/>
+    <i class="fa fa-truck" ng-if="vm.isFromRiUIConfig"></i>&nbsp;<label
+        ng-if="vm.isFromRiUIConfig">{{vm.vari[0].V_TYPE_APPLIES_TO_SI}}</label><br />
     &nbsp;&nbsp;&nbsp;<label>{{vm.vari[0].V_TYPE_OFF}}</label><br/>
     &nbsp;&nbsp;&nbsp;<label>{{vm.vari[0].V_TYPE_DISABLED}}</label><br/>
 </div>

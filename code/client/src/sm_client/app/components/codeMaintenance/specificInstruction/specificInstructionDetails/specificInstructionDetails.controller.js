@@ -1,4 +1,4 @@
-// LINT_TAG 11351026FB37C2C984318BEB26659C9DB3B548ABF93E879333F3615CDC0D00F8
+// LINT_TAG 2A4976CEAE375BD43902F7BA8D2F4DF0D5FE815AEB32C7D03574B084AFEA2C14
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -75,6 +75,20 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else {
             this.initializeVariables();
         }
+        $scope.$on( 'OPERATION_STEP_SELECTION_CHANGED', function ( event, args ) {
+            self.broadCastToRefreshSpecList();
+        });
+
+        $scope.$on( 'CURRENT_OPERATION_SWITCH_TOGGLED', function ( event, args ) {
+            if (self.domain.showCurrentOperationSelected == false) {
+                self.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+            }
+        });
+
+        $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', function ( event, args ) {
+            self.domain.clearDomain();
+            self.getOperationStepsOfRoutingUnderMFGPlan();
+        });
     }
 
     getEditorConfig() {
@@ -143,6 +157,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.specificInstructionRecord.routeCode = null;
         this.specificInstructionRecord.routeNumber = null;
+        this.domain.isDataModified = false;
         if (this.isFromMfgPlan
             && !this.isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
@@ -166,6 +181,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (!this.specificInstructionRecord.routeCode) {
                 this.specificInstructionRecord.routeNumber = "";
             }
+            if (!this.objectIsEmpty(this.domain.selectedStep)) {
+                this.specificInstructionRecord.operationCode = this.domain.selectedStep.operationCode;
+                this.specificInstructionRecord.stepOrder = this.domain.selectedStep.stepOrder;
+                this.specificInstructionRecord.stepOrderSub = this.domain.selectedStep.stepOrderSub;
+                this.domain.isDataModified = true;
+            }
         }
         this.dateModified = "";
         if ( isForCopyHeader ) {
@@ -186,7 +207,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrderSub = null;
         }
         this.initAttachmentBars();
-        this.domain.isDataModified = false;
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;

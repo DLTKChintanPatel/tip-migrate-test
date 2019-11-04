@@ -1,4 +1,4 @@
-// LINT_TAG C87076D922AF47760DEEDB0732071A94102AAE44637ACBCB27751472795C056B
+// LINT_TAG 30AD36300011B3EF3591916601F039D1E62C1FA7EDDDA3F38AFF64E1246DF9BB
 import $log from 'hlog';
 
 const OC = new WeakMap();
@@ -24,6 +24,9 @@ class SpecificInstructionDomain {
         this.auditTrailDisable = true;
         this.isCreatingNewSpecificInstruction = false;
         this.snSetupObj = {};
+        this.selectedStep = {};
+        this.showCurrentOperationSelected = true;
+        this.reloadOpSteps = true;
 
         this.hideField = {
             "routeCode":      true,
