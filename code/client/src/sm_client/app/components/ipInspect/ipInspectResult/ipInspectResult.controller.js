@@ -2367,10 +2367,10 @@ class IpInspectResultController extends IpInspectController {
                 nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
             } else { //For lot qty > 1, if any failed criteria has failed the entire lot, then the NC's qty NC will be the lot qty.
                 let failedFullQty = nonconformanceListDto.defects.some( defect =>{
-                    return defect.failQty == this.ipRecordData.lotQty;
+                    return defect.failQty == this.inspectionData.ipRec.lotQty;
                 } );
                 if ( failedFullQty ) {
-                    nonconformanceListDto.ncQty = this.ipRecordData.lotQty;
+                    nonconformanceListDto.ncQty = this.inspectionData.ipRec.lotQty;
                 }
             }
 
