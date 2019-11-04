@@ -1,4 +1,4 @@
-// LINT_TAG 18751D8AF757870A8362008797B2487BF4F1A2D5EA3E7FCC1DCA11A982FBD854
+// LINT_TAG C2B65FF8137A2D7DD1B677C145CD797C29ACB127966813490C783DA93D351B6D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -284,34 +284,38 @@ class SpecificInstructionController extends ComponentController {
     }
 
     getOperationStepsOfRoutingUnderMFGPlan() {
-        if (this.isInMfgPlanSpecificInstruction() && this.mdManufacturingPlanDomain
-        && !this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions") && this.domain.reloadOpSteps) {
+        if (this.isInMfgPlanSpecificInstruction()
+         && this.domain.reloadOpSteps) {
             this.domain.reloadOpSteps = false;
-            if (this.mdManufacturingPlanDomain.routingData && this.mdManufacturingPlanDomain.routingData.operationSteps) {
-                this.domain.operationStepsGridData = this.mdManufacturingPlanDomain.routingData.operationSteps;
-            } else {
-                let params = {
-                    "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
-                    "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
-                    "businessUnit": this.userData.businessUnit
-                };
-                if (params.planNumber && params.planRevision && params.businessUnit) {
-                    this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
-                        console.log(data);
-                        if (data.data.message) {
-                            this.warningMessage = data.data.message;
-                            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                        } else {
-                            if (!data.data) {
-                                data.data = {};
+            if (this.mdManufacturingPlanDomain) {
+                if (this.mdManufacturingPlanDomain.routingData && this.mdManufacturingPlanDomain.routingData.operationSteps) {
+                    this.domain.operationStepsGridData = this.mdManufacturingPlanDomain.routingData.operationSteps;
+                } else {
+                    let params = {
+                        "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+                        "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+                        "businessUnit": this.userData.businessUnit
+                    };
+                    if (params.planNumber && params.planRevision && params.businessUnit) {
+                        this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
+                            console.log(data);
+                            if (data.data.message) {
+                                this.warningMessage = data.data.message;
+                                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                if (!data.data) {
+                                    data.data = {};
+                                }
+                                this.domain.operationStepsGridData = data.data.operationSteps ? data.data.operationSteps : [];
+                                if (this.domain.operationStepsGridData.length > 0) {
+                                    this.domain.selectedStep = this.domain.operationStepsGridData[0];
+                                }
                             }
-                            this.domain.operationStepsGridData = data.data.operationSteps ? data.data.operationSteps : [];
-                            if (this.domain.operationStepsGridData.length > 0) {
-                                this.domain.selectedStep = this.domain.operationStepsGridData[0];
-                            }
-                        }
-                    });
+                        });
+                    }
                 }
+            } else {
+                this.domain.operationStepsGridData = [];
             }
         }
     }
