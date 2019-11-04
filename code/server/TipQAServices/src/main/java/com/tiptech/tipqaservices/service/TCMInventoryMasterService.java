@@ -1,4 +1,4 @@
-// LINT_TAG 5BA46122BF389AAFC54ABA4B7954F7F23D13D278BE42816E66183AB03766AEDC
+// LINT_TAG DF5DCE1056AF2947938BBD48CC8379FB00797EA500BB1E978230B51ACEA77D41
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -507,7 +507,7 @@ public class TCMInventoryMasterService {
 
         /*Inventory Item Part Number doesn't exist on the Work Order Bill of Materials*/
         if (snBomLower == null) {
-            throw new Exception("PART_NUMBER_NOT_FOUND_IN_WO_BOM");
+            throw new Exception("LOW_LEVEL_PART_NUM_DOES_NOT_EXIST");
         }
 
         response.setSnBomLower(snBomLower);

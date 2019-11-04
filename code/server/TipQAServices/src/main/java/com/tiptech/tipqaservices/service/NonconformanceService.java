@@ -1,4 +1,4 @@
-// LINT_TAG 553DA8EA87841959274E739210DF4BDC9DAF102AA3B60098D88A190762B493CA
+// LINT_TAG 41408F5FE404F017111E80DD37575AED378BE38D62A48FE4BF37D6684E1BB014
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -3761,7 +3761,7 @@ public class NonconformanceService {
         boolean doSave= true;
         switch (finalStatus) {
             case SPR:
-                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req);
+                nonconformObj = processNcToSPR(nonconformObj, acIdsBumObj, response, ncTypeHistObj, req, ncPwadmin);
                 break;
             case WCA:
                 nonconformObj = processNcToWCA(nonconformObj, acIdsBumObj, response, ncTypeHistObj);
@@ -3964,11 +3964,11 @@ public class NonconformanceService {
         return fetched;
     }
 
-    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusRequestDTO request) throws Exception {
+    private Nonconform processNcToSPR(Nonconform aNonconformance, AcIdsBum acIdsBumObj, NcProcessToNextStatusResponseDTO response, NcTypeHistDTO ncTypeHistObj, NcProcessToNextStatusRequestDTO request, NcPwadmin ncPwadmin) throws Exception {
         //TODO all other tasks to get to SPR
         if(hastaskPlan(aNonconformance, ncTypeHistObj)){
             aNonconformance.setNcStatus("SPR");
-            if(!isNullorEmpty(request.getNcWhoResp())){
+            if(!isNullorEmpty(request.getNcWhoResp()) && "F".equals(ncPwadmin.getSprvsrApprReq())){
                 aNonconformance.setNcWhoResp(request.getNcWhoResp());
             }
             else {

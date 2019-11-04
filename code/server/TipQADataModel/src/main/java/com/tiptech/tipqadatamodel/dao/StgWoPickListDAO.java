@@ -1,4 +1,4 @@
-// LINT_TAG 6F9C5D8A93D5306A1E7A05487371FB3700349B3D1547ADC8287F72299C9C621F
+// LINT_TAG F68F31A2414B7C1973365B86EB9AFA72AD37BBEE97B6053A7C992392AAD327DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -420,6 +420,23 @@ public class StgWoPickListDAO {
         query.setParameter("workOrder", workOrder);
         query.setParameter("bu", businessUnit);
         query.executeUpdate();
+    }
+
+    public Integer referentialTraceabilityCount(String businessUnit, String partNumber, String batchLotCode) {
+        Session session = sessionFactory.getCurrentSession();
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("select count(RECEIVER_NUM) as lotQty from RI_TRANSACT T " +
+                "where T.BUSINESS_UNIT = :BU " +
+                " and T.PART_NUMBER = :PN " +
+                " and (T.HEAT_CODE is not null) " +
+                " and T.RECEIVER_NUM = :BATCH_LOT_CODE ");
+
+        SQLQuery query = session.createSQLQuery(sql.toString());
+        query.setParameter("BU", businessUnit);
+        query.setParameter("PN", partNumber);
+        query.setParameter("BATCH_LOT_CODE", batchLotCode);
+        return (Integer) query.uniqueResult();
+
     }
 
 

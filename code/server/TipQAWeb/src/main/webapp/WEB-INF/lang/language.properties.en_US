@@ -9367,3 +9367,7 @@ GTCALRESULTHIST = Gt Calibration Criteria Result History
 PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Order Number
 RIFIRSTARTICLEAUDIT = RI First Article Audit
 TASK_PLAN_TEMPLATE = Task Plan Template
+SKIP_PARAMETERS = Skip Parameters
+LOW_LEVEL_PART_NUM_DOES_NOT_EXIST=No Lower Level Component Part Number exists on the Traceable Configuration for this Inventory Item Number's Part Number. Unable to Continue
+SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED = There are %1% Serial Numbers available. %2% of them  are not allocated.
+V_TYPE_APPLIES_TO_SI = Applies to Source Inspection
