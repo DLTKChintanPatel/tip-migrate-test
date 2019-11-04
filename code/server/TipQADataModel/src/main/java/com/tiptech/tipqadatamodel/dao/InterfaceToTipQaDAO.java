@@ -1,4 +1,4 @@
-// LINT_TAG 5817CD1B2FF3959345C7AB197FFFB604E660E5A6C3D73E05402DE39F9A130F9
+// LINT_TAG ACAF971B14DF537348254C93C99241D1F19020E3A17342C6DC69270FF65C12BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1947,55 +1947,64 @@ public class InterfaceToTipQaDAO {
                             stgWoPickListDAO.saveGWoPickList(gWoPickList, false, logId, agentInfo, logs);
                         }
                     }
-                    continue;
                 }
-                if("P".equals(stgWoPickList.getrStatus())) {
-                    String[] nullPropertyNames = getNullPropertyNames(stgWoPickList);
-                    copyProperties(stgWoPickList, gWoPickList, nullPropertyNames);
-                    BigDecimal sequenceNo = stgWoPickListDAO.getPickListSequenceNo(gWoPickList.getWorkOrder(), gWoPickList.getHostOrganization(), businessUnit);
-                    if (newRecord) {
-                        gWoPickList.setPicklistSeqNo(sequenceNo);
+                String[] nullPropertyNames = getNullPropertyNames(stgWoPickList);
+                copyProperties(stgWoPickList, gWoPickList, nullPropertyNames);
+                BigDecimal sequenceNo = stgWoPickListDAO.getPickListSequenceNo(gWoPickList.getWorkOrder(), gWoPickList.getHostOrganization(), businessUnit);
+                if (newRecord) {
+                    gWoPickList.setPicklistSeqNo(sequenceNo);
+                }
+                Integer countReceiverRecord = 0;
+                List<String> heatCodes = new ArrayList<>();
+                if (referentialTraceability) {
+                    if (!Objects.isNull(stgWoPickList.getSerialNumber()) && !Objects.isNull(stgWoPickList.getComponent())) {
+                        Object[] serializedResult = stgWoPickListDAO.getSerializedHeatCode(stgWoPickList.getComponent(), stgWoPickList.getSerialNumber(), businessUnit);
+                        if (!Objects.isNull(serializedResult)) {
+                            //gWoPickList.setHeatCode((String) serializedResult[0]);
+                            heatCodes.add((String) serializedResult[0]);
+                        }
                     }
-                    if (referentialTraceability) {
-                        if (!Objects.isNull(stgWoPickList.getSerialNumber()) && !Objects.isNull(stgWoPickList.getComponent())) {
-                            Object[] serializedResult = stgWoPickListDAO.getSerializedHeatCode(stgWoPickList.getComponent(), stgWoPickList.getSerialNumber(), businessUnit);
-                            if (!Objects.isNull(serializedResult)) {
-                                gWoPickList.setHeatCode((String) serializedResult[0]);
-                            }
-                        } else if (!Objects.isNull(stgWoPickList.getBatchLotCode())) {
-                            List<Object[]> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode(), businessUnit);
-                            BigDecimal seqNo = gWoPickList.getPicklistSeqNo();
-                            BigDecimal increment = new BigDecimal("0.001");
-                            for (Object[] heatCode : lotControlledHeatCodes) {
-                                seqNo = seqNo.add(increment);
-                                GWorkOrdersPickList newPickList = (GWorkOrdersPickList) SerializationUtils.clone(gWoPickList); // make a new copy
-                                newPickList.setHeatCode((String) heatCode[0]);
-                                newPickList.setPicklistSeqNo(seqNo);
-                                newPickList.setGWorkOrdersPickListPk(0L);  // save it as new record;
-                                saveResult = stgWoPickListDAO.saveGWoPickList(newPickList, true, logId, agentInfo, logs);
-                            }
+                    if (!Objects.isNull(stgWoPickList.getBatchLotCode())) {
+                        countReceiverRecord = stgWoPickListDAO.referentialTraceabilityCount(stgWoPickList.getBusinessUnit(), stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode());
+                        List<Object[]> lotControlledHeatCodes = stgWoPickListDAO.getLotControlledHeatCode(stgWoPickList.getComponent(), stgWoPickList.getBatchLotCode(), businessUnit);
+                        for (Object[] heatCode : lotControlledHeatCodes) {
+                            heatCodes.add((String) heatCode[0]);
                         }
-                        if (createConfig) {
-                            updateTraceableConfiguration(gWoPickList, businessUnit, logId, logs);
-                        }
-                        try {
-                            saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
-                        }catch (Exception ex) {
-                            saveResult = false;
-                            errorMessage = ex.getMessage();
-                        }
-
-                        if ("P".equals(stgWoPickList.getrStatus()) && saveResult) {
-                            stgWoPickList.setrStatus("A");
-                        }
-                        ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWoPickList);
-                        stgWoPickListDAO.saveWoPickList(stgWoPickList, false, logId, agentInfo, logs);
-
-                        stgWoPickListDAO.updateRStatus(stgWoPickList.getWorkOrder(), businessUnit);
-
-                        response = true;
                     }
                 }
+                if (createConfig) {
+                    updateTraceableConfiguration(gWoPickList, businessUnit, logId, logs);
+                }
+                try {
+                    if(countReceiverRecord == 1  && !heatCodes.isEmpty()) {
+                        gWoPickList.setHeatCode(heatCodes.get(0));
+                    }
+                    saveResult = stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
+                    BigDecimal pickLostSequenceNo = gWoPickList.getPicklistSeqNo();
+                    BigDecimal increment = new BigDecimal("0.001");
+                    if(countReceiverRecord > 1) {
+                        for(String heatCode : heatCodes) {
+                            GWorkOrdersPickList newPickList =  (GWorkOrdersPickList) SerializationUtils.clone(gWoPickList);
+                            newPickList.setHeatCode(heatCode);
+                            pickLostSequenceNo = pickLostSequenceNo.add(increment);
+                            newPickList.setPicklistSeqNo(pickLostSequenceNo);
+                            newPickList.setGWorkOrdersPickListPk(0L);
+                            stgWoPickListDAO.saveGWoPickList(gWoPickList, newRecord, logId, agentInfo, logs);
+                        }
+                    }
+                }catch (Exception ex) {
+                    saveResult = false;
+                    errorMessage = ex.getMessage();
+                }
+
+                stgWoPickList.setrStatus(saveResult ? "C" : "E" );
+                ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWoPickList);
+                stgWoPickListDAO.saveWoPickList(stgWoPickList, false, logId, agentInfo, logs);
+
+                stgWoPickListDAO.updateRStatus(stgWoPickList.getWorkOrder(), businessUnit);
+
+                response = true;
+
             }
         } catch (Exception e) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
