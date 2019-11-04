@@ -1,4 +1,4 @@
-// LINT_TAG 6B36D04FFB52D458608E4A888D1687BE582310CF30912B37935CF057EBA632A3
+// LINT_TAG F04445F4E34A3B2CF27305852E77306E7CFD64A5D23ABAA059F91F850983671B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1257,6 +1257,7 @@ class CorrectiveActionController extends ComponentController {
 
     getCaSubscriptionGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let self = this;
         gridConfig.columns = this.correctiveactionservice.getCaSubscriptionGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -1297,7 +1298,7 @@ class CorrectiveActionController extends ComponentController {
                                                      e.row.data.caSubscriptionRelationPk != this.caSubscriptionModifiedRow.caSubscriptionRelationPk) ) {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
-                    e.editorElement.addClass( "lowercase" );
+                    // e.editorElement.addClass( "lowercase" );
                     if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' &&
                         'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                         e.editorOptions.disabled = true;
@@ -1337,9 +1338,17 @@ class CorrectiveActionController extends ComponentController {
                             $('<div>')
                                 .appendTo(cellElement)
                                 .dxTextBox({
-                                    "value":          options.data.loginId,
+                                    "value":     options.data.loginId,
+                                    "inputAttr": {
+                                        'style': "text-transform: lowercase"
+                                    },
                                     "onValueChanged": (e) => {
-                                        options.setValue(e.value);
+                                        options.setValue(e.value ? e.value.toLowerCase() : '');
+                                        if (!self.caSubscriptionModified && !self.caSubscriptionSavedRow) {
+                                            self.caSubscriptionSavedRow = angular.copy(e.row.data);
+                                        }
+                                        self.caSubscriptionModified = true;
+                                        self.caSubscriptionModifiedRow = e.row.data;
                                     }
                                 });
                             let template = "";

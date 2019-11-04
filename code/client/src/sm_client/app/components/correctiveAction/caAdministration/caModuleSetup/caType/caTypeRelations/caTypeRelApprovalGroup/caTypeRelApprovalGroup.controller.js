@@ -1,4 +1,4 @@
-// LINT_TAG 6F54F1739ABA9F6E7C2815F81D8E25EF0B7210A1FBD3DFDEB16E59E286D9FEBE
+// LINT_TAG 86992B3F44399B72780B25349EBF2B6690A59EFA0F3E492EEFBFA330784A1A91
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -175,6 +175,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
@@ -212,6 +213,7 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
@@ -235,25 +237,26 @@ class CaTypeRelApprovalGroupController extends CaTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "groupId") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.groupId = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            } else if (e.dataField == 'asmntOrder') {
+            // if (e.dataField == "groupId") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.groupId = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            if (e.dataField == 'asmntOrder') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value;
                     self.domain.relationDataEdited = true;
                 };
-            } else if (e.dataField == 'locateCode') {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.locateCode = args.value;
-                    self.domain.relationDataEdited = true;
-                };
             }
+            // } else if (e.dataField == 'locateCode') {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.locateCode = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

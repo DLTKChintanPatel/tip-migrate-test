@@ -1,4 +1,4 @@
-// LINT_TAG FBC854DC4EC66F7ECF08D5DD4303F57670378D516DE2AED98CEEDCD58F15CD7
+// LINT_TAG A2C68E7611E8C563D2BAE7F4A1CC726B23D677332E44CB5E3EB7F0B3B8093C3E
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -166,6 +166,8 @@ class dmTypeApprovalGroupController extends dmTypeController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    options.data.isEdited = "T";
+                                    self.dataChangedInGrid();
                                 }
                             });
                         if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
@@ -187,11 +189,11 @@ class dmTypeApprovalGroupController extends dmTypeController {
             //     e.editorOptions.maxLength = 3;
             //     self.columnValueChanged(e, "disposition");
             // }
-            if ( e.dataField == 'approvalGroup' ) {
-                // e.editorElement.addClass( "uppercase" );
-                // e.editorOptions.maxLength = 8;
-                self.columnValueChanged(e, "approvalGroup");
-            }
+            // if ( e.dataField == 'approvalGroup' ) {
+            //     // e.editorElement.addClass( "uppercase" );
+            //     // e.editorOptions.maxLength = 8;
+            //     self.columnValueChanged(e, "approvalGroup");
+            // }
             if ( e.dataField == 'asmntOrder' ) {
                 self.columnValueChanged(e, "asmntOrder");
             }

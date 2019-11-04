@@ -1,4 +1,4 @@
-// LINT_TAG 2BF09853F569947CCB8D931F2B10EF1EB02DE071563A89CCCCC8315A63E6BDF1
+// LINT_TAG 32C46C8A48A5611157AEC459FC90C831234DAA86ED03C2CDB83ADCD978256E19
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -164,7 +164,8 @@ class ChTypeRelProgramCodeController extends ChTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
@@ -188,13 +189,13 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "programCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.programCode = args.value.toUpperCase();
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "programCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.programCode = args.value.toUpperCase();
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);

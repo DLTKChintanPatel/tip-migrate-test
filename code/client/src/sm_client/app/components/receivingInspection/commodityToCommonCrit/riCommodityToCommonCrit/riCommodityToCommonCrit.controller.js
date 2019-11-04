@@ -1,4 +1,4 @@
-// LINT_TAG 7C459219AD36C3FD4460CED4ECD153ACA506FC8A86483AE46A0F12199D318FBB
+// LINT_TAG C74082EFF2D950F8DD172B75B2780CB3EFB83FB06DB70E327E237380B53B18FE
 'use strict';
 import $log from 'hlog';
 import CommodityToCommonRelation from '../riCommodityToCommonRelation.controller';
@@ -165,8 +165,19 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                // "onValueChanged": (e) => {
+                                //     options.setValue(e.value);
+                                // }
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value').toUpperCase();
+                                    const currentCritCodes = this.riCommodityToCommonCritListGridData.map(crit => crit.critCode);
+                                    if (currentCritCodes.includes(value)) {
+                                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                                        angular.element('#commodityCritWarningModal').modal('show');
+                                    } else {
+                                        options.data.critCode = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
@@ -194,19 +205,19 @@ class RiCommodityToCommonCritController extends CommodityToCommonRelation {
         };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (e.dataField == "critCode") {
-                e.editorOptions.onValueChanged = (args) => {
-                    $log.info('onValueChanged', args);
-                    const currentCritCodes = this.riCommodityToCommonCritListGridData.map(crit => crit.critCode);
-                    if (currentCritCodes.includes(args.value)) {
-                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                        angular.element('#commodityCritWarningModal').modal('show');
-                    } else {
-                        e.row.data.critCode = args.value;
-                        self.relationDataEdited = true;
-                    }
-                };
-            }
+            // if (e.dataField == "critCode") {
+            //     e.editorOptions.onValueChanged = (args) => {
+            //         $log.info('onValueChanged', args);
+            //         const currentCritCodes = this.riCommodityToCommonCritListGridData.map(crit => crit.critCode);
+            //         if (currentCritCodes.includes(args.value)) {
+            //             this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            //             angular.element('#commodityCritWarningModal').modal('show');
+            //         } else {
+            //             e.row.data.critCode = args.value;
+            //             self.relationDataEdited = true;
+            //         }
+            //     };
+            // }
         };
         return gridConfig;
     }

@@ -1,4 +1,4 @@
-// LINT_TAG B9FD557FDA54C39D9884869E9C30629CD3D7103ACD404323CDED143E4CD76B5F
+// LINT_TAG DB7E1C514B0A4F157EE2891E9A6ACDD5FBE50B85C8D91A13A6F15AD3AF11A321
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -167,7 +167,8 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
@@ -205,7 +206,8 @@ class DmAssociatedCustomersController extends dmEvaluationController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.isScreenReadOnlyGrid && options.data.businessUnit == self.userData.businessUnit && !self.userData.restrictCustomer) {
@@ -223,13 +225,13 @@ class DmAssociatedCustomersController extends dmEvaluationController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "templateName") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.templateName = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "templateName") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.templateName = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

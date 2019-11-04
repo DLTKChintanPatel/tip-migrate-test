@@ -1,4 +1,4 @@
-// LINT_TAG B9FE13C163C38C40DBB5BE0B25CF493BFD8649B4F1AAEE5D2C218401AE956164
+// LINT_TAG E12693A19E2DC9D3B440A861344730D9DCA95FF5F56B58A2940FD92F9ED9CE
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -387,11 +387,13 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.prereqSkill,
+                                "maxLength": 40,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.dataChangedInPrereqSkillGrid();
                                 }
                             });
                         if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
@@ -583,11 +585,13 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.courseId,
+                                "maxLength": 40,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.dataChangedInCourseTemplateGrid();
                                 }
                             });
                         if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
@@ -604,11 +608,11 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'courseId' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 40;
-                self.columnValueChangedForCourseTemp(e, "courseId");
-            }
+            // if ( e.dataField == 'courseId' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 40;
+            //     self.columnValueChangedForCourseTemp(e, "courseId");
+            // }
             // }
         };
         gridConfig.onEditingStart = (e) => {

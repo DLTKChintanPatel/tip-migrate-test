@@ -1,4 +1,4 @@
-// LINT_TAG 7C9C82AF2ED592D1D2A7A8C20B944C6D9F73E51380588D8DE003C9FE93A1B797
+// LINT_TAG 8D99C9943EE474631A7083B78A6C43743EEF0C73D1434B08128CDC5FDA663A00
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -318,7 +318,7 @@ class AuditResultController extends AuditProcessController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":     options.data.llPartNumber,
+                                "value":     options.data.amResult.caNumber,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },

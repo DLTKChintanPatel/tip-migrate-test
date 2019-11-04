@@ -1,4 +1,4 @@
-// LINT_TAG 1FEC6BF4040D893A069164E149B82EFEA32001D8A1105E81F7DF0C0E4548E51
+// LINT_TAG B217A31D825A971B4E015F92094C459E64C77754E49B4C1FEE115489CE9AD486
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -118,9 +118,12 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.loginid,
+                                "value":     options.data.loginid,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
                                 }
                             });
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);

@@ -1,4 +1,4 @@
-// LINT_TAG 81A8AF223E98AB64324C9385AD3B58E5E79F998369BB7EAB4E25B9BDA830704F
+// LINT_TAG 37FA35AB7E0F3591B6D3F7EECB7DFE58D6932E25CD06C5C1D76C5DB407B85B95
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -114,12 +114,13 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "supplierNumber") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.supplierNumber = args.value.toUpperCase();
-                };
-            } else if (e.dataField == 'supplierName') {
+            // if (e.dataField == "supplierNumber") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.supplierNumber = args.value.toUpperCase();
+            //     };
+            // }
+            if (e.dataField == 'supplierName') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.supplierName = args.value;
@@ -174,7 +175,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         let template = "";

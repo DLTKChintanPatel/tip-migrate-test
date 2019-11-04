@@ -1,4 +1,4 @@
-// LINT_TAG 5CC6674C223EA349C6679E8C76497304418F5405248D754EB9C8BD9CDF74DDB
+// LINT_TAG 8FA8B5C58D3F19DDB803449E9E8BD96481BF0E1BBDADAC611E75AA0CA10D2F94
 'use strict';
 
 import $log from 'hlog';
@@ -155,9 +155,13 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.loginid,
+                                "value":     options.data.loginid,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -181,13 +185,13 @@ class ProjectToPlanApprovalRelationFormViewController extends ProjectToPlanAppro
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "loginid") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.loginid = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "loginid") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.loginid = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 9AE5240AB2DA87E624B3F74E42198EBAEF3D4E8164A35624D137A88A52435F91
+// LINT_TAG 1AF6EDE37A222E2E92874518F4D01FBC9F225DB38910216A16CB427E5E5FCF73
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -199,11 +199,14 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.templateName,
+                                "maxLength": 30,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.isEdited = "T";
+                                    self.dataChangedInGrid();
                                 }
                             });
                         if (self.domain.ncType.businessUnit == self.userData.businessUnit && !self.isScreenReadOnlyGrid) {
@@ -225,11 +228,11 @@ class ncTypeSetupTaskPlanTemplateController extends ncTypeSetupController {
                 e.editorOptions.maxLength = 3;
                 self.columnValueChanged(e, "disposition");
             }
-            if ( e.dataField == 'templateName' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 30;
-                self.columnValueChanged(e, "templateName");
-            }
+            // if ( e.dataField == 'templateName' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 30;
+            //     self.columnValueChanged(e, "templateName");
+            // }
             // }
         };
         gridConfig.onEditingStart = (e) => {

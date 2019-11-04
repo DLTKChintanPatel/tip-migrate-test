@@ -1,4 +1,4 @@
-// LINT_TAG 66F8DBBBF6FA68DD6666E9269989E49F5E100795D0B33F052F503ACC174AEA3E
+// LINT_TAG D77060949D953EFE248AB37170C3CE5E694A291B27B94EDA11037A10406227B3
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../amPartGroupToCommonRelation.controller';
@@ -178,8 +178,20 @@ class AmPartGroupToCommonCritController extends PartGroupToCommonRelationControl
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                // "onValueChanged": (e) => {
+                                //     options.setValue(e.value);
+                                //     self.relationDataEdited = true;
+                                // },
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value').toUpperCase();
+                                    const currentCritCodes = this.amPartGroupToCommonCritListGridData.map(crit => crit.critCode);
+                                    if (currentCritCodes.includes(value)) {
+                                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                                        angular.element('#partGroupCritWarningModal').modal('show');
+                                    } else {
+                                        options.data.critCode = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {

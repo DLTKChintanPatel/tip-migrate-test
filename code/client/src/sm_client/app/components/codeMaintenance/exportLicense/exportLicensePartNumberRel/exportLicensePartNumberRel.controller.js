@@ -1,4 +1,4 @@
-// LINT_TAG FC4F07E3CEAA07B8FA60F780AB4C632FA8DCCD2773FA6AECA8BB7FB26CC0DA1
+// LINT_TAG 6F37E1A775980A0358F4E43542ED36D12A8E8AAE1C5B2BCB6A3CF65607AF8ED3
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -187,7 +187,13 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.isUpdated = "T";
+                                    let params = {
+                                        "partNumber":   options.data.partNumber,
+                                        "businessUnit": options.data.businessUnit
+                                    };
+                                    self.getUpperLevelPartRevListInfo(params, false);
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
@@ -204,10 +210,10 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'partNumber' ) {
-                e.editorElement.addClass( "uppercase" );
-                self.columnValueChanged(e, "partNumber");
-            }
+            // if ( e.dataField == 'partNumber' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     self.columnValueChanged(e, "partNumber");
+            // }
             // }
         };
         gridConfig.onEditingStart = (e) => {
@@ -693,7 +699,13 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.isUpdated = "T";
+                                    let params = {
+                                        "partNumber":   options.data.partNumber,
+                                        "businessUnit": options.data.businessUnit
+                                    };
+                                    self.getUpperLevelPartRevListInfo(params, false);
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {

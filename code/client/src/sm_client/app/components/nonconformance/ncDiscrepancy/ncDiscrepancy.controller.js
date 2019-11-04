@@ -1,4 +1,4 @@
-// LINT_TAG C901951183C966A671B8144ED51B7BB51D8BC94604CF65CAF770453C91DA3754
+// LINT_TAG 75EB4CCF88253A1836861DE3B1255E47D6838AFB44259F707F981F1A2668B2D6
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -3399,7 +3399,8 @@ class ncDiscrepancyController extends NonconformanceController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.sPopup75ModalReadOnly) {
@@ -3423,13 +3424,14 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "partNumber") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.partNumber = args.value ? args.value.toUpperCase() : "";
-                    self.relationDataEdited = true;
-                };
-            } else if (e.dataField == "serialNumber") {
+            // if (e.dataField == "partNumber") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.partNumber = args.value ? args.value.toUpperCase() : "";
+            //         self.relationDataEdited = true;
+            //     };
+            // }
+            if (e.dataField == "serialNumber") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.serialNumber = args.value ? args.value.toUpperCase() : "";

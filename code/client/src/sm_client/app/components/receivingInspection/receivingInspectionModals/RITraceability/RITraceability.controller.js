@@ -1,4 +1,4 @@
-// LINT_TAG CCC7A1AD162787C6F7EAFF4AACBF16B817027AA0D62629A8187C1BF748DA250C
+// LINT_TAG B04DDFDC376F0E187131147838396FD8E0A2F445C699296A778CDDE12DE0C99B
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -136,7 +136,7 @@ class RITraceabilityController extends ReceivingInspectionController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         let template = "";

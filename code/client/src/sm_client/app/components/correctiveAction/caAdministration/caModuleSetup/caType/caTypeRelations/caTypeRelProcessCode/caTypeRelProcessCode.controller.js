@@ -1,4 +1,4 @@
-// LINT_TAG 9674799DBECC93F421BFC3ABDF3DF567651974CB0ABCFDA57D52D18B241A3A17
+// LINT_TAG 753598DA654C3E573D61002A192526592C0316EB7357946E75052EDE9147AC1A
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -163,7 +163,8 @@ class CaTypeRelProcessCodeController extends CaTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
@@ -187,13 +188,13 @@ class CaTypeRelProcessCodeController extends CaTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "processCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.processCode = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "processCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.processCode = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG A987C0C911BACF56F2A2B55DCD066BF05F411EC79FB5C8763727F54DEA94F252
+// LINT_TAG 7FA36E8047A52FC11AC299712E1CCA74BA4FD6F0729C4C8D8FFB5319D03E9DF6
 'use strict';
 import $log from 'hlog';
 import SpecificCalibrationController from '../specificCalibration.controller';
@@ -116,10 +116,10 @@ class SpecificCalibrationCriteriaController extends SpecificCalibrationControlle
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType == 'dataRow') {
-                if (e.dataField == 'critCode') {
-                    e.editorElement.addClass("uppercase");
-                    e.editorOptions.maxLength = 20;
-                }
+                // if (e.dataField == 'critCode') {
+                //     e.editorElement.addClass("uppercase");
+                //     e.editorOptions.maxLength = 20;
+                // }
                 if (e.dataField == 'critCodeOrder') {
                     e.editorOptions.maxLength = 10;
                 }
@@ -223,11 +223,12 @@ class SpecificCalibrationCriteriaController extends SpecificCalibrationControlle
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.critCode,
+                                "maxLength": 20,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         let template = "";

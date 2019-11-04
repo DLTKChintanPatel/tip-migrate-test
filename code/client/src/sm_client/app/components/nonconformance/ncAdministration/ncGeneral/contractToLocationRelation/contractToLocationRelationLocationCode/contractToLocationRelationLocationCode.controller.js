@@ -1,4 +1,4 @@
-// LINT_TAG 2C37772B7E1A8195329EB00C9B1EF8D3DCABB179AE2FE13A292D772C3299F65B
+// LINT_TAG B1DF81EA9A7FB618D1394C9CA76FFE9DB6DC2ADFB6755EA62C914DD04C646FAC
 'use strict';
 import $log from 'hlog';
 import contractToLocationRelationController from '../contractToLocationRelation.controller';
@@ -262,7 +262,8 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -286,13 +287,13 @@ class contractToLocationRelationLocationCodeController extends contractToLocatio
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "locateCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.locateCode = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "locateCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.locateCode = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

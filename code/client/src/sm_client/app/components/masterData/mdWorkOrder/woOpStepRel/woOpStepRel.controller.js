@@ -1,4 +1,4 @@
-// LINT_TAG 5A162A8670D0D3C6EF768BEC82185C631BC48926B04DE3692B7796DDEA1D2496
+// LINT_TAG DF9FE0E5E59EAFF686FEB543D0F49F8885F55EE741BD8FE39400A2D2EA39F20D
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -487,7 +487,14 @@ class WOOpStepRelController extends MasterDataController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.operationCode = e.value ? e.value.toUpperCase() : '';
+                                    self.fillRowOpCodeDesc(options.data);
+                                    self.domain.recordEdited = true;
+                                    self.opRecordedEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
@@ -519,7 +526,12 @@ class WOOpStepRelController extends MasterDataController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.recordEdited = true;
+                                    self.opRecordedEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
@@ -551,7 +563,12 @@ class WOOpStepRelController extends MasterDataController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.recordEdited = true;
+                                    self.opRecordedEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
@@ -583,7 +600,12 @@ class WOOpStepRelController extends MasterDataController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.recordEdited = true;
+                                    self.opRecordedEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
@@ -615,7 +637,12 @@ class WOOpStepRelController extends MasterDataController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.recordEdited = true;
+                                    self.opRecordedEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
@@ -647,7 +674,12 @@ class WOOpStepRelController extends MasterDataController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.recordEdited = true;
+                                    self.opRecordedEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
@@ -665,52 +697,52 @@ class WOOpStepRelController extends MasterDataController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "operationCode") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.operationCode = args.value.toUpperCase();
-                    self.fillRowOpCodeDesc(e.row.data);
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "skillLevel") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.skillLevel = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "toolNum") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.toolNum = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "processCode") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.processCode = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "priorityOverrideType") {
+            // if (e.dataField == "operationCode") {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         if (!self.opRecordedEdited) {
+            //             self.selectedStepCopy = angular.copy(self.selectedStep);
+            //         }
+            //         e.row.data.operationCode = args.value.toUpperCase();
+            //         self.fillRowOpCodeDesc(e.row.data);
+            //         self.domain.recordEdited = true;
+            //         self.opRecordedEdited = true;
+            //     };
+            // } else if (e.dataField == "skillLevel") {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         if (!self.opRecordedEdited) {
+            //             self.selectedStepCopy = angular.copy(self.selectedStep);
+            //         }
+            //         e.row.data.skillLevel = args.value.toUpperCase();
+            //         self.domain.recordEdited = true;
+            //         self.opRecordedEdited = true;
+            //     };
+            // } else if (e.dataField == "toolNum") {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         if (!self.opRecordedEdited) {
+            //             self.selectedStepCopy = angular.copy(self.selectedStep);
+            //         }
+            //         e.row.data.toolNum = args.value.toUpperCase();
+            //         self.domain.recordEdited = true;
+            //         self.opRecordedEdited = true;
+            //     };
+            // } else if (e.dataField == "processCode") {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         if (!self.opRecordedEdited) {
+            //             self.selectedStepCopy = angular.copy(self.selectedStep);
+            //         }
+            //         e.row.data.processCode = args.value.toUpperCase();
+            //         self.domain.recordEdited = true;
+            //         self.opRecordedEdited = true;
+            //     };
+            if (e.dataField == "priorityOverrideType") {
                 e.editorElement.addClass( "uppercase" );
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
@@ -765,28 +797,28 @@ class WOOpStepRelController extends MasterDataController {
                     self.domain.recordEdited = true;
                     self.opRecordedEdited = true;
                 };
-            } else if (e.dataField == "workCenter") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.workCenter = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
-            } else if (e.dataField == "deptCode") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.deptCode = args.value.toUpperCase();
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                };
+            // } else if (e.dataField == "workCenter") {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         if (!self.opRecordedEdited) {
+            //             self.selectedStepCopy = angular.copy(self.selectedStep);
+            //         }
+            //         e.row.data.workCenter = args.value.toUpperCase();
+            //         self.domain.recordEdited = true;
+            //         self.opRecordedEdited = true;
+            //     };
+            // } else if (e.dataField == "deptCode") {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         if (!self.opRecordedEdited) {
+            //             self.selectedStepCopy = angular.copy(self.selectedStep);
+            //         }
+            //         e.row.data.deptCode = args.value.toUpperCase();
+            //         self.domain.recordEdited = true;
+            //         self.opRecordedEdited = true;
+            //     };
             } else if (e.dataField == "opControlOsp") {
                 e.editorElement.addClass( "uppercase" );
                 e.editorOptions.onValueChanged = function (args) {
