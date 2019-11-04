@@ -188,6 +188,17 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             self.domain.lookUpUIElementById.mfgProcessRef.validationType = self.domain.riSetup.manProcessRefValidate;
             self.domain.lookUpUIElementById.mfgPartNumber.validationType = self.domain.riSetup.manPartNumValidate;
             self.domain.lookUpUIElementById.partFamily.validationType = self.domain.riSetup.partFamilyValidate;
+
+            // applies to SI
+            self.domain.lookUpUIElementById.location.appliesToSi = self.domain.riSetup.appliesToSiLoc == 'T' ? true : false;
+            self.domain.lookUpUIElementById.manufacturer.appliesToSi = self.domain.riSetup.appliesToSiMan == 'T' ? true : false;
+            self.domain.lookUpUIElementById.factoryCode.appliesToSi = self.domain.riSetup.appliesToSiFac == 'T' ? true : false;
+            self.domain.lookUpUIElementById.wdsProject.appliesToSi = self.domain.riSetup.appliesToSiProj == 'T' ? true : false;
+            self.domain.lookUpUIElementById.supplier.appliesToSi = self.domain.riSetup.appliesToSiSup == 'T' ? true : false;
+            self.domain.lookUpUIElementById.poNumber.appliesToSi = self.domain.riSetup.appliesToSiPoNumber == 'T' ? true : false;
+            self.domain.lookUpUIElementById.programCode.appliesToSi = self.domain.riSetup.appliesToSiProgram == 'T' ? true : false;
+            self.domain.lookUpUIElementById.partFamily.appliesToSi = self.domain.riSetup.appliesToSiPartFamily == 'T' ? true : false;
+            self.domain.lookUpUIElementById.contract.appliesToSi = self.domain.riSetup.appliesToSiContract == 'T' ? true : false;
         }
     }
 
@@ -222,6 +233,17 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
         self.domain.riSetup.manProcessRefValidate = self.domain.lookUpUIElementById.mfgProcessRef.validationType;
         self.domain.riSetup.manPartNumValidate = self.domain.lookUpUIElementById.mfgPartNumber.validationType;
         self.domain.riSetup.partFamilyValidate = self.domain.lookUpUIElementById.partFamily.validationType;
+
+        // applies to SI
+        self.domain.riSetup.appliesToSiLoc = self.domain.lookUpUIElementById.location.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiMan = self.domain.lookUpUIElementById.manufacturer.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiFac = self.domain.lookUpUIElementById.factoryCode.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiProj = self.domain.lookUpUIElementById.wdsProject.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiSup = self.domain.lookUpUIElementById.supplier.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiPoNumber = self.domain.lookUpUIElementById.poNumber.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiProgram = self.domain.lookUpUIElementById.programCode.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiPartFamily = self.domain.lookUpUIElementById.partFamily.appliesToSi ? 'T' : 'F';
+        self.domain.riSetup.appliesToSiContract = self.domain.lookUpUIElementById.contract.appliesToSi ? 'T' : 'F';
     }
 
     loadUILayout() {
@@ -578,6 +600,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isAppliesToSiIconVisible": true,
                 "isDrilldown":             true,
                 "drilldownClickEventName": "supplierDrillDownOpen"
             },
@@ -671,7 +694,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "isAppliesToSiIconVisible": true,
             },
             {
                 "id":                      "releaseNum",
@@ -926,6 +950,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isAppliesToSiIconVisible": true,
                 "ngClickEventName":        "openProjectFindForm"
             },
             {
@@ -981,6 +1006,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isAppliesToSiIconVisible": true,
                 "ngClickEventName":        "openContractFindForm"
             },
             {
@@ -1272,6 +1298,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isAppliesToSiIconVisible": true,
                 "ngClickEventName":        "openFactoryFindForm"
             },
             {
@@ -1291,6 +1318,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isAppliesToSiIconVisible": true,
                 "ngClickEventName":        "openProgramFindForm"
             },
             {
@@ -1310,6 +1338,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
+                "isAppliesToSiIconVisible": true,
                 "ngClickEventName":        "openLocationFindForm"
             },
             {
@@ -1513,6 +1542,7 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isNullIconVisible":       true,
                 "isValidationIconVisible": true,
                 "isDrilldown":             true,
+                "isAppliesToSiIconVisible": true,
                 "drilldownClickEventName": "manufacturerDrillDownOpen"
             },
             {
@@ -1623,7 +1653,8 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     true,
                 "isNullIconVisible":       true,
-                "isValidationIconVisible": true
+                "isValidationIconVisible": true,
+                "isAppliesToSiIconVisible": true,
             },
         ];
     }
