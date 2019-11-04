@@ -259,6 +259,7 @@ class TraceableBOMController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.currentSelectedUpperHistoryRecord = e.selectedRowsData[0];
+            this.loadUlHistoryMemoText();
             this.loadLowerHistoryData();
         };
 
