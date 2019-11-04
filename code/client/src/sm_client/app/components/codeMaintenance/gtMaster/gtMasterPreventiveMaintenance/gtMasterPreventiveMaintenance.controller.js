@@ -1,4 +1,4 @@
-// LINT_TAG 4F3A28825E546F8989BB6EE545BDF96AC2F61C85931BFB2D5D1319C0BCC534F2
+// LINT_TAG 220C932BD19533266E7BDF7AA57A736DD1F8D3A8D82BB95388A0B3593EFED715
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -195,6 +195,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    self.preventiveMaintenanceDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
@@ -233,6 +234,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    self.preventiveMaintenanceDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
@@ -282,16 +284,16 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     e.row.data.pmType = args.value;
                     self.preventiveMaintenanceDataEdited = true;
                 };
-            } else if (e.dataField == "VNumber") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.VNumber = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
-                };
-            } else if (e.dataField == "commRefNum") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.commRefNum = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
-                };
+            // } else if (e.dataField == "VNumber") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         e.row.data.VNumber = args.value;
+            //         self.preventiveMaintenanceDataEdited = true;
+            //     };
+            // } else if (e.dataField == "commRefNum") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         e.row.data.commRefNum = args.value;
+            //         self.preventiveMaintenanceDataEdited = true;
+            //     };
             } else if (e.dataField == "maintainedIntOrExt") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.maintainedIntOrExt = args.value;
