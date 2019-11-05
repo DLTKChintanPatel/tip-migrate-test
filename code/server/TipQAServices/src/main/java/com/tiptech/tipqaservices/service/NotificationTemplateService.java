@@ -1,5 +1,5 @@
 
-// LINT_TAG B0A11205FBEFE38B83E6F125B8C3A0065BC66DB8A08972047F6B34E5D89AE222
+// LINT_TAG EF58B59241FA0D0A2F1B8A0F1DF465C7E86754714D64D36E25F088520BA58971
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -412,6 +412,9 @@ public class NotificationTemplateService {
     private boolean buildEmailStrings(List<String> emails, StringBuilder sb1, StringBuilder sb2, int limit) {
         boolean result = true;
         for (String email : emails) {
+            if(email == null) {
+                continue;
+            }
             if (sb1.length() + email.length() + MAILSEP.length() > limit) {
                 if (sb2.length() + email.length() + MAILSEP.length() > limit) {
                     logger.error("email address doesn't fit: " + email);
