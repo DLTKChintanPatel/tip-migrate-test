@@ -91,19 +91,19 @@
         <property name="hostOrganization" type="string">
             <column name="HOST_ORGANIZATION" length="10"/>
         </property>
-        <property name="locatorId" type="long">
+        <property name="locatorId" type="java.lang.Long">
             <column name="LOCATOR_ID" precision="10" scale="0"/>
         </property>
-        <property name="projectId" type="long">
+        <property name="projectId" type="java.lang.Long">
             <column name="PROJECT_ID" precision="10" scale="0"/>
         </property>
-        <property name="taskId" type="long">
+        <property name="taskId" type="java.lang.Long">
             <column name="TASK_ID" precision="10" scale="0"/>
         </property>
         <property name="planningGroup" type="string">
             <column name="PLANNING_GROUP" length="30"/>
         </property>
-        <property name="transactionId" type="long">
+        <property name="transactionId" type="java.lang.Long">
             <column name="TRANSACTION_ID" precision="10" scale="0"/>
         </property>
     </class>
