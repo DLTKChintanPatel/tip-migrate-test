@@ -85,7 +85,7 @@ class workOrderTravellerController extends ComponentController {
     routeCodeFindFormGridClickOK(selectedRow) {
         angular.element('#routeCodeQuery').modal('hide');
         if (selectedRow) {
-            this.record.woRoutingTemplate = selectedRow.routeCode;
+            this.record.templateRouteCodeUsed = selectedRow.routeCode;
         }
     }
 
@@ -164,7 +164,7 @@ class workOrderTravellerController extends ComponentController {
         params.printOneReportForEachSerial = this.record.printOneReportForEachSerial ? this.record.printOneReportForEachSerial : false;
         params.workCenter = this.record.workCenter ? this.record.workCenter : "";
         params.serialNmber = this.record.serialNmber ? this.record.serialNmber : "";
-        params.woRoutingTemplate = this.record.woRoutingTemplate ? this.record.woRoutingTemplate : "";
+        params.templateRouteCodeUsed = this.record.templateRouteCodeUsed ? this.record.templateRouteCodeUsed : "";
         return params;
     }
 }
