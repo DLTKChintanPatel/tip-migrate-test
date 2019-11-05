@@ -1,4 +1,4 @@
-// LINT_TAG 31953DB3781FD3C4CF95079B5203F50A8580AF4966798F6AFF88526D25734535
+// LINT_TAG 638A2D7114227A8DDFBCB3D764F3FFF6957E23230E18AA2EEE3EE689C15F72DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
@@ -3844,7 +3845,11 @@ public class InterfaceToTipQaDAO {
 
                         Boolean saveResult = true;
                         try {
-                            gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, null);
+                            gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, null);                                                        
+                            if(newRecord){
+                                GOperationExt routingExt = gOperationDAO.getGRoutingExt(gOperation);
+                                gOperationDAO.UpdateOperationCodePlanApprovalStatus(routingExt);
+                            }                                                       
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();

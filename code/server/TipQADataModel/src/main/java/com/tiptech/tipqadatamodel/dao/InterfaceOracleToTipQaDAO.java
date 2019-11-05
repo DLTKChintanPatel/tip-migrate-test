@@ -1,4 +1,4 @@
-// LINT_TAG 325DDA4B62D5571B398CDE1EB1FFB9155EEAF0A9CE50ABDA063723357FEA64CF
+// LINT_TAG 307528CC7FE6F3A077F326A3EC0D7FCFB67542F71CC1296CBC72C2157D6BD5D2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3661,7 +3661,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setDepartmentCode((String) queryResult[4]);
                         stgOperation.setDepartmentId((queryResult[5] != null) ? ((BigDecimal) queryResult[5]).longValue() : 0L);  // default not given
                         stgOperation.setStandardOperationId((queryResult[6] != null) ? ((BigDecimal) queryResult[6]).longValue() : 0L);
-
+                        stgOperation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        Date currentDateTime = dateUtils.getDateTime();
+                        stgOperation.setDateModified(currentDateTime);
+                        
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;
