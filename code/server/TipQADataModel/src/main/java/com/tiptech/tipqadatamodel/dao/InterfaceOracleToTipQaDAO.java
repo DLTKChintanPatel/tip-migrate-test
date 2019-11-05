@@ -1,4 +1,4 @@
-// LINT_TAG 307528CC7FE6F3A077F326A3EC0D7FCFB67542F71CC1296CBC72C2157D6BD5D2
+// LINT_TAG 734BF0074C4D97F04A2FF7C80AC064AB47433DAAF815953B59A4774C51DED90A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3303,6 +3303,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItem.setSupplierPartNumber((String) queryResult[16]);
                         stgPoLineItem.setPoLineStatus(poLineStatus);
                         stgPoLineItem.setInspRequired((String) queryResult[19]);
+                        stgPoLineItem.setProcessDate((Date) queryResult[20]);
                         stgPoLineItem.setPurchaseType((String) queryResult[21]);
                         stgPoLineItem.setTransType("A");
 
