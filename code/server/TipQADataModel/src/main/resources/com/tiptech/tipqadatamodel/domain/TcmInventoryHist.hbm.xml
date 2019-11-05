@@ -100,6 +100,9 @@
         <property name="workOrder" type="string">
             <column name="WORK_ORDER" length="50"/>
         </property>
+        <property name="shelfLifeWipExpirationDate" type="timestamp">
+            <column name="SHELF_LIFE_WIP_EXPIRATION_DATE" length="8"/>
+        </property>
         <property name="partNumber" type="string">
             <column length="50" name="PART_NUMBER"/>
         </property>

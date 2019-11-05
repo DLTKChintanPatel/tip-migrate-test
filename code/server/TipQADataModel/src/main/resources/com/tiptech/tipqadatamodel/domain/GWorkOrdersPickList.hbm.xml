@@ -130,6 +130,20 @@
         <property name="llComponentBomConfigId" type="string">
             <column length="20" name="LL_COMPONENT_BOM_CONFIG_ID"/>
         </property>
-
+        <property name="locatorId" type="long">
+            <column name="LOCATOR_ID" precision="10" scale="0"/>
+        </property>
+        <property name="projectId" type="long">
+            <column name="PROJECT_ID" precision="10" scale="0"/>
+        </property>
+        <property name="taskId" type="long">
+            <column name="TASK_ID" precision="10" scale="0"/>
+        </property>
+        <property name="planningGroup" type="string">
+            <column name="PLANNING_GROUP" length="30"/>
+        </property>
+        <property name="transactionId" type="long">
+            <column name="TRANSACTION_ID" precision="10" scale="0"/>
+        </property>
     </class>
 </hibernate-mapping>

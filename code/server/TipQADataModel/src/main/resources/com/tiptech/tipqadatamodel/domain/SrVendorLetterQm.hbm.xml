@@ -4,8 +4,12 @@
     <class name="com.tiptech.tipqadatamodel.domain.SrVendorLetterQm" optimistic-lock="version" table="SR_VENDOR_LETTER_QM">
         <comment>Supplier Rating Monthly Letter Setup Table.</comment>
         <composite-id>
-            <key-property name="configName" column="CONFIG_NAME" type="string" length="10" />
-            <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
+            <key-property name="configName" type="string">
+                <column name="CONFIG_NAME" length="10" not-null="true"/>
+            </key-property>
+            <key-property name="businessUnit" type="string">
+                <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+            </key-property>
         </composite-id>
         <property name="showPoDelivery" type="string">
             <column length="1" name="SHOW_PO_DELIVERY" not-null="true"/>

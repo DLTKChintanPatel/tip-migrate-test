@@ -298,5 +298,8 @@
       <column name="LOCATOR_ID" precision="10" scale="0">
       </column>
     </property>
+    <property name="paymentDispDit" type="string">
+      <column length="1" name="PAYMENT_DISP_DIT"/>
+    </property>
   </class>
 </hibernate-mapping>

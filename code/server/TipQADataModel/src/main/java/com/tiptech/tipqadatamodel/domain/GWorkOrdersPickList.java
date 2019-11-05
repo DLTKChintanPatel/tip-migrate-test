@@ -1,4 +1,4 @@
-// LINT_TAG 7E900099B9DBBF2FA7D358EF0AED7E4600CCB07EE5D86A7F841C26EBC683F279
+// LINT_TAG 988E3EBE7C6DAE015FF6E3869A5195AF4E21E36485387FFA4B29A8BC78521685
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -40,6 +40,11 @@ public class GWorkOrdersPickList  extends DomainBase {
      @JsonDeserialize(using=JsonDateDeserializer.class)
      private Date hostLastImportDate;
      private String llComponentBomConfigId;
+     private long locatorId;
+     private long projectId;
+     private long taskId;
+     private String planningGroup;
+     private long transactionId;
 
     public GWorkOrdersPickList() {
     }
@@ -53,7 +58,11 @@ public class GWorkOrdersPickList  extends DomainBase {
         this.RStatus = RStatus;
         this.component = component;
     }
-    public GWorkOrdersPickList(long GWorkOrdersPickListPk, String workOrder, BigDecimal picklistSeqNo, String businessUnit, String RStatus, String component, String componentDesc, String componentRev, String warehouse, String operation, String floorStockCode, String stockLocation, BigDecimal qtyRequired, BigDecimal qtyIssued, String batchLotCode, String dateCode, String receiverNumber, String serialNumber, String whoModified, Date dateModified, String heatCode, String lowerWorkOrder, String hostMrpType, String hostOrganization, Date hostLastImportDate, String llComponentBomConfigId) {
+    public GWorkOrdersPickList(long GWorkOrdersPickListPk, String workOrder, BigDecimal picklistSeqNo, String businessUnit, String RStatus, String component, 
+            String componentDesc, String componentRev, String warehouse, String operation, String floorStockCode, String stockLocation, BigDecimal qtyRequired, 
+            BigDecimal qtyIssued, String batchLotCode, String dateCode, String receiverNumber, String serialNumber, String whoModified, Date dateModified, 
+            String heatCode, String lowerWorkOrder, String hostMrpType, String hostOrganization, Date hostLastImportDate, String llComponentBomConfigId,
+            long locatorId, long projectId, long taskId, String planningGroup, long transactionId) {
        this.GWorkOrdersPickListPk = GWorkOrdersPickListPk;
        this.workOrder = workOrder;
        this.picklistSeqNo = picklistSeqNo;
@@ -80,6 +89,11 @@ public class GWorkOrdersPickList  extends DomainBase {
        this.hostOrganization = hostOrganization;
        this.hostLastImportDate = hostLastImportDate;
        this.llComponentBomConfigId = llComponentBomConfigId;
+       this.locatorId = locatorId;
+       this.projectId = projectId;
+       this.taskId = taskId;
+       this.planningGroup = planningGroup;
+       this.transactionId = transactionId;
     }
    
     public long getGWorkOrdersPickListPk() {
@@ -265,7 +279,45 @@ public class GWorkOrdersPickList  extends DomainBase {
     public void setLlComponentBomConfigId(String llComponentBomConfigId) {
         this.llComponentBomConfigId = llComponentBomConfigId;
     }
+
+    public long getLocatorId() {
+        return locatorId;
+    }
+
+    public void setLocatorId(long locatorId) {
+        this.locatorId = locatorId;
+    }
+
+    public long getProjectId() {
+        return projectId;
+    }
+
+    public void setProjectId(long projectId) {
+        this.projectId = projectId;
+    }
+
+    public long getTaskId() {
+        return taskId;
+    }
+
+    public void setTaskId(long taskId) {
+        this.taskId = taskId;
+    }
+
+    public String getPlanningGroup() {
+        return planningGroup;
+    }
+
+    public void setPlanningGroup(String planningGroup) {
+        this.planningGroup = planningGroup;
+    }
+
+    public long getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(long transactionId) {
+        this.transactionId = transactionId;
+    }
     
 }
-
-

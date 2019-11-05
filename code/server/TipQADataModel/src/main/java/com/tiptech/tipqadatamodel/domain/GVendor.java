@@ -1,4 +1,4 @@
-// LINT_TAG 3C2509E57DE6893DABF36A402AEC917F5CF33F4F13F7210F88139ECD3B28DE97
+// LINT_TAG 6CF3B07D272E3A3BC9D2989AC21387EA4E785B8424A5C75C811EFC834281B710
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -59,6 +59,9 @@ public class GVendor  extends DomainBase {
      private Date dateLastLogin;
      private String toolMfgOnly;
      private String subtierType;
+     private String riActivity;
+     private String poActivity;
+     private String ncActivity;
  
     public GVendor() {
     }
@@ -77,7 +80,13 @@ public class GVendor  extends DomainBase {
         this.fromHost = fromHost;
         this.toolMfgOnly = toolMfgOnly;
     }
-    public GVendor(long GVendorPk, String VNumber, String VName, String VStatus, Date VLastRec, String VBussCode, String VLaborType, String VQualityRate, String VDeliverRate, String VPriceRate, String VOtherRate, BigDecimal VOverall, BigDecimal VOverall3, BigDecimal VOverall12, BigDecimal VQuality, BigDecimal VQuality3, BigDecimal VQuality12, BigDecimal VPercentGoal, BigDecimal VNumberGoal, String VType, Long supplierMtsn, Date dockDate, String RStatus, Long ratemonth, Long rateyear, String VBussType, String activity, BigDecimal VOverall6, BigDecimal VQuality6, String businessUnit, long attachmentGrp, String srCategory, BigDecimal poYrToDateAmt, BigDecimal pymntYrToDateAmt, BigDecimal prevsYrPoTotalAmt, String supplierStatus, String appliesToFracas, String parentVNumber, String issuingAgencyCode, String enterpriseIdentifier, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, Date dateLastLogin, String toolMfgOnly, String subtierType) {
+    public GVendor(long GVendorPk, String VNumber, String VName, String VStatus, Date VLastRec, String VBussCode, String VLaborType, String VQualityRate, 
+            String VDeliverRate, String VPriceRate, String VOtherRate, BigDecimal VOverall, BigDecimal VOverall3, BigDecimal VOverall12, BigDecimal VQuality, 
+            BigDecimal VQuality3, BigDecimal VQuality12, BigDecimal VPercentGoal, BigDecimal VNumberGoal, String VType, Long supplierMtsn, Date dockDate, String RStatus, 
+            Long ratemonth, Long rateyear, String VBussType, String activity, BigDecimal VOverall6, BigDecimal VQuality6, String businessUnit, long attachmentGrp, 
+            String srCategory, BigDecimal poYrToDateAmt, BigDecimal pymntYrToDateAmt, BigDecimal prevsYrPoTotalAmt, String supplierStatus, String appliesToFracas, 
+            String parentVNumber, String issuingAgencyCode, String enterpriseIdentifier, String fromHost, String hostMrpType, String hostOrganization, 
+            Date hostLastImportDate, Date dateLastLogin, String toolMfgOnly, String subtierType, String riActivity, String poActivity, String ncActivity) {
        this.GVendorPk = GVendorPk;
        this.VNumber = VNumber;
        this.VName = VName;
@@ -125,6 +134,9 @@ public class GVendor  extends DomainBase {
        this.dateLastLogin = dateLastLogin;
        this.toolMfgOnly = toolMfgOnly;
        this.subtierType = subtierType;
+       this.riActivity = riActivity;
+       this.poActivity = poActivity;
+       this.ncActivity = ncActivity;
     }
    
     public long getGVendorPk() {
@@ -456,9 +468,28 @@ public class GVendor  extends DomainBase {
     public void setSubtierType(String subtierType) {
         this.subtierType = subtierType;
     }
-  
-    
-    
+
+    public String getRiActivity() {
+        return riActivity;
+    }
+
+    public void setRiActivity(String riActivity) {
+        this.riActivity = riActivity;
+    }
+
+    public String getPoActivity() {
+        return poActivity;
+    }
+
+    public void setPoActivity(String poActivity) {
+        this.poActivity = poActivity;
+    }
+
+    public String getNcActivity() {
+        return ncActivity;
+    }
+
+    public void setNcActivity(String ncActivity) {
+        this.ncActivity = ncActivity;
+    }
 }
-
-

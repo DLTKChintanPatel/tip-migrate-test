@@ -131,6 +131,15 @@
                 available.</comment>
       </column>
     </property>
+    <property name="inPrimaryLocContact" type="string">
+      <column length="8" name="IN_PRIMARY_LOC_CONTACT"/>
+    </property>
+    <property name="inSecondaryLocContact" type="string">
+      <column length="8" name="IN_SECONDARY_LOC_CONTACT"/>
+    </property>
+    <property name="inAlternateLocContact" type="string">
+      <column length="8" name="IN_ALTERNATE_LOC_CONTACT"/>
+    </property>
     <property name="inPrimaryGtLocContact" type="string">
       <column length="8" name="IN_PRIMARY_GT_LOC_CONTACT">
         <comment>In Primary Stock Room Contact</comment>
@@ -145,6 +154,33 @@
       <column length="8" name="IN_ALTERNATE_GT_LOC_CONTACT">
         <comment>In Alternate Stock Room Contact</comment>
       </column>
+    </property>
+    <property name="outPrimaryLocContact" type="string">
+      <column length="8" name="OUT_PRIMARY_LOC_CONTACT"/>
+    </property>
+    <property name="outSecondaryLocContact" type="string">
+      <column length="8" name="OUT_SECONDARY_LOC_CONTACT"/>
+    </property>
+    <property name="outAlternateLocContact" type="string">
+      <column length="8" name="OUT_ALTERNATE_LOC_CONTACT"/>
+    </property>
+    <property name="outPrimaryGtLocContact" type="string">
+      <column length="8" name="OUT_PRIMARY_GT_LOC_CONTACT">
+        <comment>Out Primary Stock Room Contact</comment>
+      </column>
+    </property>
+    <property name="outSecondaryGtLocContact" type="string">
+      <column length="8" name="OUT_SECONDARY_GT_LOC_CONTACT">
+        <comment>Out Secondary Stock Room Contact</comment>
+      </column>
+    </property>
+    <property name="outAlternateGtLocContact" type="string">
+      <column length="8" name="OUT_ALTERNATE_GT_LOC_CONTACT">
+        <comment>Out Alternate Stock Room Contact</comment>
+      </column>
+    </property>
+    <property name="vendUseOutMtsn" type="java.lang.Long">
+      <column name="VEND_USE_OUT_MTSN" precision="10" scale="0"/>
     </property>
   </class>
 </hibernate-mapping>

@@ -80,5 +80,32 @@
     <property name="query" type="clob">
       <column name="QUERY"/>
     </property>
+    <property name="whoModified" type="string">
+      <column length="8" name="WHO_MODIFIED"/>
+    </property>
+    <property name="dateModified" type="timestamp">
+      <column length="7" name="DATE_MODIFIED"/>
+    </property>
+    <property name="scheduleType" type="string">
+      <column length="10" name="SCHEDULE_TYPE"/>
+    </property>
+    <property name="scheduleInterval" type="string">
+      <column length="20" name="SCHEDULE_INTERVAL"/>
+    </property>
+    <property name="pointsToPlot" type="java.lang.Long">
+      <column name="POINTS_TO_PLOT" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="pointsToSave" type="java.lang.Long">
+      <column name="POINTS_TO_SAVE" precision="10" scale="0" not-null="true"/>
+    </property>
+    <property name="lastRunTime" type="timestamp">
+      <column length="7" name="LAST_RUN_TIME"/>
+    </property>
+    <property name="nextStartTime" type="timestamp">
+      <column length="7" name="NEXT_START_TIME"/>
+    </property>
+    <property name="executeBusinessUnit" type="string">
+      <column length="3" name="EXECUTE_BUSINESS_UNIT"/>
+    </property>
   </class>
 </hibernate-mapping>

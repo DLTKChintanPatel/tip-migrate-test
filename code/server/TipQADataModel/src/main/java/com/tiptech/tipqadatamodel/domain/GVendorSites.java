@@ -1,4 +1,4 @@
-// LINT_TAG F4DDB557F50EF37531A56F12E65A1086649EE23FDE6F069B48714BE26A027BA9
+// LINT_TAG E8450CF713B9BEF54BC79B829BB5D3A88787CF1FDD2386703F57FC349807EFF3
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -72,6 +72,9 @@ public class GVendorSites  extends DomainBase {
      private String codeUsedForUid;
      private String defaultInternalContact1;
      private String defaultInternalContact2;
+     private String bypassFaiEngineering;
+     private String bypassFaiManufacturing;
+     private String bypassFaiRepair;
 
      
     public GVendorSites() {
@@ -604,6 +607,29 @@ public class GVendorSites  extends DomainBase {
         this.defaultInternalContact2 = defaultInternalContact2;
     }
 
+    public String getBypassFaiEngineering() {
+        return bypassFaiEngineering;
+    }
+
+    public void setBypassFaiEngineering(String bypassFaiEngineering) {
+        this.bypassFaiEngineering = bypassFaiEngineering;
+    }
+
+    public String getBypassFaiManufacturing() {
+        return bypassFaiManufacturing;
+    }
+
+    public void setBypassFaiManufacturing(String bypassFaiManufacturing) {
+        this.bypassFaiManufacturing = bypassFaiManufacturing;
+    }
+
+    public String getBypassFaiRepair() {
+        return bypassFaiRepair;
+    }
+
+    public void setBypassFaiRepair(String bypassFaiRepair) {
+        this.bypassFaiRepair = bypassFaiRepair;
+    }
 
     @Override
     public String toString() {

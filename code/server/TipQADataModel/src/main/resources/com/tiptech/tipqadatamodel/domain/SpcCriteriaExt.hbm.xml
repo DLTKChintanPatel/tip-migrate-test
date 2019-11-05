@@ -35,5 +35,8 @@
         <comment>Sub step order of SPC_CRITERIA_EXT row</comment>
       </column>
     </property>
+    <property name="method" type="string">
+      <column length="5" name="METHOD"/>
+    </property>
   </class>
 </hibernate-mapping>

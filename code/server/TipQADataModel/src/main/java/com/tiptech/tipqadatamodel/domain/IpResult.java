@@ -1,4 +1,4 @@
-// LINT_TAG FD0E743A8BF1FC04E8EDF59D96FE0EC17BED952A62F07D00536294BDF1F913E2
+// LINT_TAG DF3EC88A6540E24831D7D09398ADFA6079BDA9222C3AA8AE30BA575A9CCC8226
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -60,7 +60,13 @@ public class IpResult  extends DomainBase {
      private Long blankInstMtsn;
      private long instAttachmentGrp;
      private String sampDiscontinue;
-    
+     private BigDecimal kCriterion;
+     private String critIs100PctRequired;
+     private String currentLevel;
+     private BigDecimal fValue;
+     private BigDecimal kQualityIndex;
+     private BigDecimal fCriterion;
+     
     public IpResult() {
         super();
     }
@@ -410,6 +416,51 @@ public class IpResult  extends DomainBase {
         this.sampDiscontinue = sampDiscontinue;
     }
 
+    public BigDecimal getkCriterion() {
+        return kCriterion;
+    }
+
+    public void setkCriterion(BigDecimal kCriterion) {
+        this.kCriterion = kCriterion;
+    }
+
+    public String getCritIs100PctRequired() {
+        return critIs100PctRequired;
+    }
+
+    public void setCritIs100PctRequired(String critIs100PctRequired) {
+        this.critIs100PctRequired = critIs100PctRequired;
+    }
+
+    public String getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public void setCurrentLevel(String currentLevel) {
+        this.currentLevel = currentLevel;
+    }
+
+    public BigDecimal getfValue() {
+        return fValue;
+    }
+
+    public void setfValue(BigDecimal fValue) {
+        this.fValue = fValue;
+    }
+
+    public BigDecimal getkQualityIndex() {
+        return kQualityIndex;
+    }
+
+    public void setkQualityIndex(BigDecimal kQualityIndex) {
+        this.kQualityIndex = kQualityIndex;
+    }
+
+    public BigDecimal getfCriterion() {
+        return fCriterion;
+    }
+
+    public void setfCriterion(BigDecimal fCriterion) {
+        this.fCriterion = fCriterion;
+    }
 }
-
-

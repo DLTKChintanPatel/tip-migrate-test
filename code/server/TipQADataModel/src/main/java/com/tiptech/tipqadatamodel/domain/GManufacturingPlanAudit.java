@@ -1,4 +1,4 @@
-// LINT_TAG 32D8C288DA51B9A957C7A71C6947D1EDC811E34616C4C33470849EA543F564BA
+// LINT_TAG 13D7CEBA0429B4705A0D9D8600618C00A103B84E5526C1FB490AD597DCD72332
 
 package com.tiptech.tipqadatamodel.domain;
 
@@ -35,6 +35,8 @@ public class GManufacturingPlanAudit extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateModified;
+    private Long approvalMtsn;
+    private Long attachGrpAppr;
 
     public void setgManufacturingPlanAuditPk(long gManufacturingPlanAuditPk) {
         this.gManufacturingPlanAuditPk = gManufacturingPlanAuditPk;
@@ -194,5 +196,21 @@ public class GManufacturingPlanAudit extends DomainBase {
 
     public void setAlternate(String alternate) {
         this.alternate = alternate;
+    }
+
+    public Long getApprovalMtsn() {
+        return approvalMtsn;
+    }
+
+    public void setApprovalMtsn(Long approvalMtsn) {
+        this.approvalMtsn = approvalMtsn;
+    }
+
+    public Long getAttachGrpAppr() {
+        return attachGrpAppr;
+    }
+
+    public void setAttachGrpAppr(Long attachGrpAppr) {
+        this.attachGrpAppr = attachGrpAppr;
     }
 }

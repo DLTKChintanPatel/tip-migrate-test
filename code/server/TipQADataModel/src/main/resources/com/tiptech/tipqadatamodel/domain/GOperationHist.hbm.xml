@@ -126,5 +126,8 @@
     <property name="planRevision" type="java.lang.Long">
       <column name="PLAN_REVISION" precision="10" scale="0" not-null="true"/>
     </property>
+    <property name="useForFaiProcessing" type="string">
+      <column length="1" name="USE_FOR_FAI_PROCESSING" default="T"/>
+    </property>
   </class>
 </hibernate-mapping>

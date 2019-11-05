@@ -224,5 +224,14 @@
     <property name="opcodeRevision" type="long">
       <column name="OPCODE_REVISION" not-null="true" precision="10" scale="0"/>
     </property>
+    <property name="supervisor" type="string">
+      <column length="8" name="SUPERVISOR"/>
+    </property>
+    <property name="commentsMtsn" type="long">
+      <column name="COMMENTS_MTSN" precision="10" scale="0"/>
+    </property>
+    <property name="attachmentGrp" type="long">
+      <column name="ATTACHMENT_GRP" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

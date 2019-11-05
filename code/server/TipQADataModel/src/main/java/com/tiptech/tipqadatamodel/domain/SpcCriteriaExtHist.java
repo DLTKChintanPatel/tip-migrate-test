@@ -1,4 +1,4 @@
-// LINT_TAG 2A4352417952019A956AB42B16EEF823862E4E7116E6643D8D18B161520748E1
+// LINT_TAG 31EC0D4AF0D8F815147FF87AD4B580B6B1EEFCC3B6CA7FF34F8903727DF84BE0
 package com.tiptech.tipqadatamodel.domain;
 
 public class SpcCriteriaExtHist extends DomainBase {
@@ -10,11 +10,12 @@ public class SpcCriteriaExtHist extends DomainBase {
     private String businessUnit;
     private Long stepOrder;
     private Long stepOrderSub;
+    private String method;
 
     public SpcCriteriaExtHist() {
     }
 
-    public SpcCriteriaExtHist(long spcCriteriaExtHistPk, long spcCriteriaExtPk, long critSn, long critRev, String businessUnit, Long stepOrder, Long stepOrderSub) {
+    public SpcCriteriaExtHist(long spcCriteriaExtHistPk, long spcCriteriaExtPk, long critSn, long critRev, String businessUnit, Long stepOrder, Long stepOrderSub, String method) {
         this.spcCriteriaExtHistPk = spcCriteriaExtHistPk;
         this.spcCriteriaExtPk = spcCriteriaExtPk;
         this.critSn = critSn;
@@ -22,6 +23,7 @@ public class SpcCriteriaExtHist extends DomainBase {
         this.businessUnit = businessUnit;
         this.stepOrder = stepOrder;
         this.stepOrderSub = stepOrderSub;
+        this.method = method;
     }
 
     public long getSpcCriteriaExtHistPk() {
@@ -79,6 +81,13 @@ public class SpcCriteriaExtHist extends DomainBase {
     public void setStepOrderSub(Long stepOrderSub) {
         this.stepOrderSub = stepOrderSub;
     }
-}
 
+    public String getMethod() {
+        return method;
+    }
+
+    public void setMethod(String method) {
+        this.method = method;
+    }
+}
 

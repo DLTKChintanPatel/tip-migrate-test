@@ -48,5 +48,8 @@
     <property name="hostOrganization" type="string">
       <column length="10" name="HOST_ORGANIZATION"/>
     </property>
+    <property name="releaseNum" type="long">
+      <column name="RELEASE_NUM" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

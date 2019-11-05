@@ -1,4 +1,4 @@
-// LINT_TAG FE821E2F1489706E59BA39AE9B58A4AB518DB2509FDC05EDC99FF6AA62471166
+// LINT_TAG 563B889330D361A6F85B25CC1942955A2DD872891FF93ADB223274D230C7815E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -39,6 +39,7 @@ public class NclineCHist  extends DomainBase {
      private String isCaAttachmentRevised;
      private String isLetterDeleted;
      private Long nclineCPk;
+     private String subtierSupplier;
 
     public NclineCHist() {
     }
@@ -53,7 +54,10 @@ public class NclineCHist  extends DomainBase {
         this.isCaAttachmentRevised = isCaAttachmentRevised;
         this.isLetterDeleted = isLetterDeleted;
     }
-    public NclineCHist(long nclineCHistPk, Long ncsn, String ncLetter, String corrCode, String caCode, Long correctMtsn, Long causeMtsn, String loginid, Date ndate, Long ncLetterOrd, String popupComplete, Long attachGrpCause, Long attachGrpCa, String businessUnit, long revision, String isCauseTextRevised, String isCaTextRevised, String isPopupRevised, String isCauseAttachmentRevised, String isCaAttachmentRevised, String isLetterDeleted, Long nclineCPk) {
+    public NclineCHist(long nclineCHistPk, Long ncsn, String ncLetter, String corrCode, String caCode, Long correctMtsn, Long causeMtsn, String loginid, Date ndate, 
+            Long ncLetterOrd, String popupComplete, Long attachGrpCause, Long attachGrpCa, String businessUnit, long revision, String isCauseTextRevised, 
+            String isCaTextRevised, String isPopupRevised, String isCauseAttachmentRevised, String isCaAttachmentRevised, String isLetterDeleted, Long nclineCPk, 
+            String subtierSupplier) {
        this.nclineCHistPk = nclineCHistPk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -76,6 +80,7 @@ public class NclineCHist  extends DomainBase {
        this.isCaAttachmentRevised = isCaAttachmentRevised;
        this.isLetterDeleted = isLetterDeleted;
        this.nclineCPk = nclineCPk;
+       this.subtierSupplier = subtierSupplier;
     }
    
     public long getNclineCHistPk() {
@@ -233,8 +238,13 @@ public class NclineCHist  extends DomainBase {
         this.nclineCPk = nclineCPk;
     }
 
+    public String getSubtierSupplier() {
+        return subtierSupplier;
+    }
 
-
+    public void setSubtierSupplier(String subtierSupplier) {
+        this.subtierSupplier = subtierSupplier;
+    }
 
 }
 

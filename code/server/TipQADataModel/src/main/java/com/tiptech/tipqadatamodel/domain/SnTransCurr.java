@@ -1,4 +1,4 @@
-// LINT_TAG E5413CF2BD3652856D7592CF0119A23BC943BD4FB7FB79C49BDB2D29249021F6
+// LINT_TAG 5ED42ABFE5B2DA5C9D0421F0CB05144FF67F0A848182BD7941ECAA425B3E620B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -74,6 +74,9 @@ public class SnTransCurr  extends DomainBase {
      protected String opControlManufacturing;
      protected String opControlOsp;
      protected long opcodeRevision;
+     protected String supervisor;
+     protected Long commentsMtsn;
+     protected Long attachmentGrp;
 
     public SnTransCurr() {
     }
@@ -94,7 +97,14 @@ public class SnTransCurr  extends DomainBase {
         this.opControlOsp = opControlOsp;
         this.opcodeRevision = opcodeRevision;
     }
-    public SnTransCurr(long snTransCurrPk, long snsn, String serialnum, String operator, Date opdatetime, String partNumber, String partRevision, String workOrder, String lastOperation, String passFail, String nextOperation, String RStatus, Long ncsn, String businessUnit, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
+    
+    public SnTransCurr(long snTransCurrPk, long snsn, String serialnum, String operator, Date opdatetime, String partNumber, String partRevision, String workOrder, 
+            String lastOperation, String passFail, String nextOperation, String RStatus, Long ncsn, String businessUnit, String prevWorkOrder, String ncnumber, 
+            String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, 
+            Date dateModified, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String fromHost, String hostMrpType, 
+            String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, Long stepOrderSub, 
+            Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, 
+            String opControlManufacturing, String opControlOsp, long opcodeRevision, String supervisor, Long commentsMtsn, Long attachmentGrp) {
        this.snTransCurrPk = snTransCurrPk;
        this.snsn = snsn;
        this.serialnum = serialnum;
@@ -144,6 +154,9 @@ public class SnTransCurr  extends DomainBase {
        this.opControlManufacturing = opControlManufacturing;
        this.opControlOsp = opControlOsp;
        this.opcodeRevision = opcodeRevision;
+       this.supervisor = supervisor;
+       this.commentsMtsn = commentsMtsn;
+       this.attachmentGrp = attachmentGrp;
     }
    
     public long getSnTransCurrPk() {
@@ -494,6 +507,30 @@ public class SnTransCurr  extends DomainBase {
     
     public void setOpcodeRevision(long opcodeRevision) {
         this.opcodeRevision = opcodeRevision;
+    }
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
+
+    public Long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(Long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
     }
 
     @Override
