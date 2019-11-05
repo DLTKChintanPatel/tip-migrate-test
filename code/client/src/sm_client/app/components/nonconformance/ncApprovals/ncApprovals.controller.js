@@ -1,4 +1,4 @@
-// LINT_TAG E93910702D59219796E554CF400C744E2E074382880B732DBF2E7125A75E34D2
+// LINT_TAG 361011E5EC7793028C16DD4F6FD4E1CEC2CD37E6DA0A5649BCB4076641D7E221
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -247,8 +247,20 @@ class NcApprovalsController extends NonconformanceController {
                 } else {
                     this.ncApprovalsGridData = data.approvalsResponseDTO;
                     this.getCurruntRevision( this.ncApprovalsGridData );
+                    this.changeSelection(this.ncApprovalsGridData);
                 }
             } );
+    }
+
+    changeSelection(ncApprovalsGridData) {
+        for (let record of ncApprovalsGridData) {
+            if (record.approvalStatus == null || record.approvalStatus != 'ACC') {
+                let dataGrid = getGridInstance(this.ncApprovalsGridContainer);
+                dataGrid.selectRows(record, false);
+                dataGrid.refresh();
+                break;
+            }
+        }
     }
 
     getCurruntRevision ( data ) {
