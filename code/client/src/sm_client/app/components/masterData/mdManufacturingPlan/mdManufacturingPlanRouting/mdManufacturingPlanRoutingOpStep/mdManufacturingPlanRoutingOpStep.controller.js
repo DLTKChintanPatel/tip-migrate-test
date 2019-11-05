@@ -1,4 +1,4 @@
-// LINT_TAG F24ACB00A1DD11AFA80C2EB489D9A9812B7554DAE8AE005003F27B4F596D4D5D
+// LINT_TAG 1CE023C657A567A0809536F75E80F7B2CA6C8AE8028C928255FDC81568831C67
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -517,7 +517,13 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    if (self.opRecordedEdited == false) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.operationCode = e.value ? e.value.toUpperCase() : '';
+                                    self.fillRowOpCodeDesc(options.data);
+                                    self.opRecordedEdited = true;
                                 }
                             });
                         let template = "";
@@ -549,17 +555,18 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             // }
 
             if ( e.parentType == 'dataRow' ) {
-                if (e.dataField == 'operationCode') {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.onValueChanged = (args) => {
-                        if (self.opRecordedEdited == false)  {
-                            self.selectedStepCopy = angular.copy(self.selectedStep);
-                        }
-                        e.row.data.operationCode = args.value.toUpperCase();
-                        self.fillRowOpCodeDesc(e.row.data);
-                        self.opRecordedEdited = true;
-                    };
-                } else if ( e.dataField == 'launchExternalType' ) {
+                // if (e.dataField == 'operationCode') {
+                //     e.editorElement.addClass( "uppercase" );
+                //     e.editorOptions.onValueChanged = (args) => {
+                //         if (self.opRecordedEdited == false)  {
+                //             self.selectedStepCopy = angular.copy(self.selectedStep);
+                //         }
+                //         e.row.data.operationCode = args.value.toUpperCase();
+                //         self.fillRowOpCodeDesc(e.row.data);
+                //         self.opRecordedEdited = true;
+                //     };
+                // }
+                if ( e.dataField == 'launchExternalType' ) {
                     e.editorElement.addClass( "uppercase" );
                     e.editorOptions.onValueChanged = (args) => {
                         if (self.opRecordedEdited == false)  {

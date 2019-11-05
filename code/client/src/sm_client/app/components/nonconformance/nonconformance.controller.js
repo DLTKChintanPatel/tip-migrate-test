@@ -1,4 +1,4 @@
-// LINT_TAG B3C17F6ADE529D0AC46C8AD126A286D703293CC16A11DF41097DF6C13EA19D78
+// LINT_TAG 468825719645DC9DC562889647C2C226759E68BD61E17609E8612AA256A02554
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1570,7 +1570,7 @@ class NonconformanceController extends ComponentController {
                     e.row.data.ncSubscriptionRelationPk != this.ncSubscriptionModifiedRow.ncSubscriptionRelationPk)) {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
-                    e.editorElement.addClass("lowercase");
+                    // e.editorElement.addClass("lowercase");
                     if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' &&
                         'T' != this.domain.getPwadmin().allowSubscribeAllLogin) {
                         e.editorOptions.disabled = true;
@@ -1611,11 +1611,12 @@ class NonconformanceController extends ComponentController {
                                 .appendTo(cellElement)
                                 .dxTextBox({
                                     "value":     options.data.loginId,
+                                    "maxLength": 8,
                                     "inputAttr": {
-                                        'style': "text-transform: uppercase"
+                                        'style': "text-transform: lowercase"
                                     },
                                     "onValueChanged": (e) => {
-                                        options.setValue(e.value);
+                                        options.setValue(e.value ? e.value.toLowerCase() : '');
                                     }
                                 });
                             let template = "";

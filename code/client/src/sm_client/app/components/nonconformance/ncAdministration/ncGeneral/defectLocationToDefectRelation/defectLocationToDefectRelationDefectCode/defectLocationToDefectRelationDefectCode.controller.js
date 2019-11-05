@@ -1,4 +1,4 @@
-// LINT_TAG E22C727F625DFAE22391499C00D7C5CDD22FA2DA0C87FF0E929235E279FE2B4B
+// LINT_TAG 1FB88DD06C08DFA4DEA5FCB811F3465211D016985CFD60906BDFA26F3D06C2FF
 'use strict';
 import $log from 'hlog';
 import defectLocationToDefectRelationController from '../defectLocationToDefectRelation.controller';
@@ -268,7 +268,8 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -292,13 +293,13 @@ class defectLocationToDefectRelationDefectCodeController extends defectLocationT
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "defectCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.defectCode = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "defectCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.defectCode = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

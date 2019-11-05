@@ -1,4 +1,4 @@
-// LINT_TAG 74B64A9863B5DDC6CB3BCCC0399BFDB225B9BE99EA8D99A4554231F377A02A67
+// LINT_TAG 75ADD574DD8A48CF8C9DEF5CFD58B7CA3297D6AE9018056DF9698F13AC6687FC
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -197,7 +197,7 @@ class ReceivingInspectionTraceableCodesController extends RiMaintenanceControlle
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         if ((!this.editedTraceableCode || options.data == this.editedTraceableCode) && !this.domain.isScreenReadOnly && options.data.businessUnit == this.userData.businessUnit) {

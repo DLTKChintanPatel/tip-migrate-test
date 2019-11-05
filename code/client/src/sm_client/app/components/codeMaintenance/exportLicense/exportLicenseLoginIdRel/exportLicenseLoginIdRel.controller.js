@@ -1,4 +1,4 @@
-// LINT_TAG B03B2DD4F0D3C037A1A96ABBF335F41CABCA17AA5BE95AFC96A42F3C9D74CDD5
+// LINT_TAG A02D210602D1313FE140E4C8F6F334BEB076B9AF7482EC1F2F0A28E302142AB0
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -163,9 +163,16 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
                     col.editCellTemplate = (cellElement, cellInfo) => {
                         $("<div class='cell-findform-editbox'>")
                             .dxTextBox({
-                                "value":          cellInfo.data.loginid,
+                                "value":     cellInfo.data.loginid,
+                                "maxLength": 8,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
                                 "onValueChanged": function(e) {
-                                    cellInfo.setValue(e.value);
+                                    cellInfo.setValue(e.value.toLowerCase());
+                                    e.row.data.isUpdated = "T";
+                                    self.dataChangedInGrid();
+                                    self.updateDomainRelationRecords();
                                 },
                             })
                             .appendTo(cellElement);
@@ -177,11 +184,11 @@ class ExportLicenseLoginIdRelController extends ExportLicenseController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'loginid' ) {
-                e.editorElement.addClass( "lowercase" );
-                e.editorOptions.maxLength = 8;
-                self.columnValueChanged(e, "loginid");
-            }
+            // if ( e.dataField == 'loginid' ) {
+            //     e.editorElement.addClass( "lowercase" );
+            //     e.editorOptions.maxLength = 8;
+            //     self.columnValueChanged(e, "loginid");
+            // }
             // }
         };
         gridConfig.onEditingStart = (e) => {

@@ -2769,6 +2769,7 @@ class CaIdentificationController extends CorrectiveActionController {
 
     getCaLinkedDocumentGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let self = this;
         gridConfig.columns = this.caIdentificationService.getCaLinkedDocumentGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -2852,13 +2853,21 @@ class CaIdentificationController extends CorrectiveActionController {
                         col.editCellTemplate = (cellElement, cellInfo) => {
                             $("<div class='cell-findform-editbox'>")
                                 .dxTextBox({
-                                    "value":          cellInfo.data.modLinkNum,
+                                    "value":     cellInfo.data.modLinkNum,
+                                    "inputAttr": {
+                                        'style': "text-transform: uppercase"
+                                    },
                                     "onValueChanged": function(e) {
-                                        cellInfo.setValue(e.value);
+                                        cellInfo.setValue(e.value.toUpperCase());
+                                        if (!self.caLinkedDocumentModified && !self.caLinkedDocumentSavedRow) {
+                                            self.caLinkedDocumentSavedRow = angular.copy(e.row.data);
+                                        }
+                                        self.caLinkedDocumentModified = true;
+                                        self.caLinkedDocumentModifiedRow = e.row.data;
                                     },
                                 })
                                 .appendTo(cellElement);
-                            cellElement.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openLinkedDocumentFindForm(${cellInfo.rowIndex})"></i>`)(this.identScope));
+                            cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openLinkedDocumentFindForm(${cellInfo.rowIndex})"></i>`)(self.identScope));
                         };
                     }
                 } else if (col.dataField === 'modLinkFrom') {

@@ -1,4 +1,4 @@
-// LINT_TAG D242670D748B1AE9901B66A1E52263AD73F4429A2B16C328C4D284FB3B3491D1
+// LINT_TAG F6B69044938C74468BFD25B346EEEDB900DBF8FD79DE759742693435B4AB2E11
 'use strict';
 import $log from 'hlog';
 import IpMaintenanceController from '../ipMaintenance.controller';
@@ -1444,7 +1444,7 @@ class IpMaintenanceIdentController extends IpMaintenanceController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {

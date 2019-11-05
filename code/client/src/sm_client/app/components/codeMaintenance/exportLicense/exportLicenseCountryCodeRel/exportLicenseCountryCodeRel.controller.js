@@ -1,4 +1,4 @@
-// LINT_TAG A42B19653F499BDACFC42F04D520D162682AD2CDBBF74015240D5224C326A9DC
+// LINT_TAG E46D3BF705F8398F20F5E6946D3A1B6DA125CCBD89F404C05C79DA030F141130
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -178,12 +178,15 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":     options.data.llPartNumber,
+                                "value":     options.data.countryCode,
+                                "maxLength": 3,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    options.data.isUpdated = "T";
+                                    self.dataChangedInGrid();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
@@ -200,12 +203,12 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'countryCode' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 3;
-                self.columnValueChanged(e, "countryCode");
-            }
+            // if ( e.dataField == 'countryCode' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 3;
+            //     self.columnValueChanged(e, "countryCode");
             // }
+            // // }
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);

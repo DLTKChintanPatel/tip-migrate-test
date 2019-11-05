@@ -1,4 +1,4 @@
-// LINT_TAG D381331F45CC37B6D258636D6458929871367CC90C3FA62FB652997C51C235AF
+// LINT_TAG E2C493D5203A1468CAD9571425939C7D5C70AA179B5C20D9ED819FFA48660357
 'use strict';
 import $log from 'hlog';
 import projectToNcrApprovalRelationController from '../projectToNcrApprovalRelation.controller';
@@ -276,9 +276,13 @@ class projectToNcrApprovalRelationResultController extends projectToNcrApprovalR
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.loginid,
+                                "value":     options.data.loginid,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {

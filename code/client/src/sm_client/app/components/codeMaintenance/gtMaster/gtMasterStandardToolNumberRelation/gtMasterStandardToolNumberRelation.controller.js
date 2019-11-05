@@ -1,4 +1,4 @@
-// LINT_TAG 1072783D97E729F608F044F47AEE5339752E925D931CCDA55D334DDAD9352CBE
+// LINT_TAG 4E575F68127A33A0A7A706B1347E62A82CA2CCDB1AB0E26CD1F4A8170CA74E3D
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -217,6 +217,8 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    self.relationDataEdited = true;
+                                    options.data.isToolNumberUpdated = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
@@ -258,14 +260,14 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "stdToolNum") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.stdToolNum = args.value;
-                    self.relationDataEdited = true;
-                    e.row.data.isToolNumberUpdated = true;
-                };
-            }
+            // if (e.dataField == "stdToolNum") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.stdToolNum = args.value;
+            //         self.relationDataEdited = true;
+            //         e.row.data.isToolNumberUpdated = true;
+            //     };
+            // }
             if (e.dataField == "appliesToCalibration") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);

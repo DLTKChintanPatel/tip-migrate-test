@@ -1,4 +1,4 @@
-// LINT_TAG 817AC871B779C00A3CACE65EEB5FB26D7EDB885C5BF17063DF76BF6155C4F9DA
+// LINT_TAG 7D0EE8C80F3B8D0DF415A85FFC28F6CD4D4D07A5C75AAED73D2C7DD6453D470F
 'use strict';
 import $log from 'hlog';
 import TmJobToSkillController from '../tmJobToSkill.controller';
@@ -207,7 +207,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {

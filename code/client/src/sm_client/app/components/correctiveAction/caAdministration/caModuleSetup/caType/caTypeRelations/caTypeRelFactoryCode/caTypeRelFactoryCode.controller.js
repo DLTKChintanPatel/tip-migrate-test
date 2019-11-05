@@ -1,4 +1,4 @@
-// LINT_TAG 4048FFD37920085BDFDEE38C549010C0D9C9D43263DA0734A57544291794CCA9
+// LINT_TAG D682293F66B81A5CA3BF033599444063D662B8922D9739A6C5AB5F020433CD0E
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -163,7 +163,8 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
@@ -187,13 +188,13 @@ class CaTypeRelFactoryCodeController extends CaTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "factoryCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.factoryCode = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "factoryCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.factoryCode = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

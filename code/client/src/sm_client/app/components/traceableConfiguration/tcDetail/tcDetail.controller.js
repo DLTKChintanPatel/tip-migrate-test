@@ -1,4 +1,4 @@
-// LINT_TAG 22EBA64F6604C8A1172569069680077258635F26F445E5E9F2E208FAD3DB089E
+// LINT_TAG 9E9DF18219E8F94C0C8BC8A92BC722BAD185A47D185D8535A91CBC5AADC098E5
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -878,7 +878,7 @@ class TcDetailController extends TraceableConfigurationController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         if (self.gridCanEdit) {
@@ -904,7 +904,7 @@ class TcDetailController extends TraceableConfigurationController {
                             "inputAttr":      { 'style': 'text-transform: uppercase' },
                             "value":          options.value,
                             "onValueChanged": (e) => {
-                                options.setValue(e.value.toUpperCase());
+                                options.setValue(e.value ? e.value.toUpperCase() : '');
                             }
                         }).appendTo(container);
                     };

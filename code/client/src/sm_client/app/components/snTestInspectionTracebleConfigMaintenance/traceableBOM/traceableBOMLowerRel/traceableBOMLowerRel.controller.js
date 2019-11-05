@@ -1,4 +1,4 @@
-// LINT_TAG C7451DA78DF2F111AD147DAE233BDA201779162546DE62BE5693D36AAEA5B8AA
+// LINT_TAG B0192E52A6E5A74F8AF1041F781EB7D8464108D5E63C91FC819B704D657FE71
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -207,7 +207,7 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         let template = "";

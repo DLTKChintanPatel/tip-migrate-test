@@ -1,4 +1,4 @@
-// LINT_TAG 5710F6B400C90272BA461D86E809B82B3A17FD480BE40FFB7635447EBFCFA396
+// LINT_TAG 2ED533E9BBE5ABFF352D7E2839768BE82AFEEE0DB1622BB560BB6E58727FE0E0
 'use strict';
 import TmPersonnelMasterController from '../tmPersonnelMaster.controller';
 import GridController from './../../../../grid/grid.controller';
@@ -158,7 +158,7 @@ class TmBusinessUnitController extends TmPersonnelMasterController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {

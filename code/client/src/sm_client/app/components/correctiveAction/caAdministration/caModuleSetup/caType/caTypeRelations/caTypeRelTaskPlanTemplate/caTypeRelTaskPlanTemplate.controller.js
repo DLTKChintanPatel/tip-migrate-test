@@ -1,4 +1,4 @@
-// LINT_TAG B83AC0F0F02C9A3DC112EA514DFCC9550FE37B7BA4CF932609FBF8DD05612B94
+// LINT_TAG 3D808D1C47BED6A533BD19C873D4C17091B3DF787189A21BB96D85ABF5C9439
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -163,7 +163,8 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
@@ -187,13 +188,13 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "templateName") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.templateName = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "templateName") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.templateName = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

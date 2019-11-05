@@ -1,4 +1,4 @@
-// LINT_TAG 3C919B5A21B1D43C4B876B55D12C537C784FDC7C24B2F0AF4C57191D100DAA80
+// LINT_TAG 585AC567EF2B960D738D173C8F313F5B4583026FCAFD624CFE592E2A2E0B5375
 'use strict';
 import $log from 'hlog';
 import LocationCodeController from '../locationCode.controller';
@@ -124,6 +124,8 @@ class LocationCodeBinLocationController extends LocationCodeController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    self.domain.recordEdited = true;
+                                    self.domain.saveDataDisable = false;
                                 }
                             });
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
@@ -165,19 +167,19 @@ class LocationCodeBinLocationController extends LocationCodeController {
 
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            if ( e.dataField == "binLocationCode" ) {
-                e.editorOptions.onValueChanged = function ( args ) {
-                    e.row.data.binLocationCode = args.value;
-                    self.domain.recordEdited = true;
-                    self.domain.saveDataDisable = false;
-                };
-            }
+            // if ( e.dataField == "binLocationCode" ) {
+            //     e.editorOptions.onValueChanged = function ( args ) {
+            //         e.row.data.binLocationCode = args.value;
+            //         self.domain.recordEdited = true;
+            //         self.domain.saveDataDisable = false;
+            //     };
+            // }
 
-            if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'binLocationCode' ) {
-                    e.editorElement.addClass( "uppercase" );
-                }
-            }
+            // if ( e.parentType == 'dataRow' ) {
+            //     if ( e.dataField == 'binLocationCode' ) {
+            //         e.editorElement.addClass( "uppercase" );
+            //     }
+            // }
         };
 
         gridConfig.onSelectionChanged = ( e ) => {

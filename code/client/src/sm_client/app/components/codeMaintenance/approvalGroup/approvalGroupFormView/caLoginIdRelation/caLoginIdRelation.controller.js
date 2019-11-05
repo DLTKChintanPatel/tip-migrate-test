@@ -1,4 +1,4 @@
-// LINT_TAG C77D085706C79BFC168ABAF0A1ABD9316A13A7ED26BC138AFFD3B541F7607EFA
+// LINT_TAG 7133D99B603B0B429994287E857895AF728033E3831C0EC00F24A8C6EA690F92
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -342,9 +342,13 @@ class CaLoginIdRelationController extends ApprovalGroupController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.loginid,
+                                "value":     options.data.loginid,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    self.dataModified(true, true);
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -365,16 +369,16 @@ class CaLoginIdRelationController extends ApprovalGroupController {
             // self.selectedRow = self.caLoginIdRelationGridData[self.selectedRelationIndex];
             // e.component.selectRowsByIndexes( this.selectedRelationIndex );
 
-            if ( e.dataField == "loginid" ) {
-                e.editorElement.addClass( "lowercase" );
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    if ( args.value ) {
-                        e.row.data.loginid = args.value.toLowerCase();
-                    }
-                    self.dataModified(true, true);
-                };
-            }
+            // if ( e.dataField == "loginid" ) {
+            //     e.editorElement.addClass( "lowercase" );
+            //     e.editorOptions.onValueChanged = function ( args ) {
+            //         $log.info( 'onValueChanged', args );
+            //         if ( args.value ) {
+            //             e.row.data.loginid = args.value.toLowerCase();
+            //         }
+            //         self.dataModified(true, true);
+            //     };
+            // }
             if ( e.dataField == "useAsPrimary" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );

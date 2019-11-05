@@ -1,4 +1,4 @@
-// LINT_TAG 4AB26BF80D0933E6CB64EB934A13AB656989AA33C0A1DBC18584397036F7D573
+// LINT_TAG A250CD3CD5D05AF9037580852A96220FBF120DAB0719037DC2E81832C8E016F4
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -150,9 +150,14 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.loginid,
+                                "value":     options.data.loginid,
+                                "maxLength": 8,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value.toLowerCase);
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -176,13 +181,13 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "loginid") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.loginid = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "loginid") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.loginid = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

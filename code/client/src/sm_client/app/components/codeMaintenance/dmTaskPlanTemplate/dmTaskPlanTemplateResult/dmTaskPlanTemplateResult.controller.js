@@ -1,4 +1,4 @@
-// LINT_TAG D4D21054B367488AC6598DC45182D23F0AB2F226977AF24FF25C6C3A24F9E1DC
+// LINT_TAG EDC55B239C9DC723F00AC45CF2F2E63530D1921FCE7E8EB8E97EF57B1076E5DB
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -314,25 +314,27 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == "taskCode") {
-                e.editorOptions.onValueChanged = (args) => {
-                    e.row.data.taskCode = args.value;
-                    this.domain.relationRecordEdited = true;
-                    this.refreshDataGrid();
-                };
-            } else if (e.dataField == "taskSequence") {
+            // if (e.dataField == "taskCode") {
+            //     e.editorOptions.onValueChanged = (args) => {
+            //         e.row.data.taskCode = args.value;
+            //         this.domain.relationRecordEdited = true;
+            //         this.refreshDataGrid();
+            //     };
+            // }
+            if (e.dataField == "taskSequence") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.taskSequence = args.value;
                     this.domain.relationRecordEdited = true;
                     this.refreshDataGrid();
                 };
-            } else if (e.dataField == "assignTo") {
-                e.editorOptions.onValueChanged = (args) => {
-                    e.row.data.assignTo = args.value;
-                    this.domain.relationRecordEdited = true;
-                    this.refreshDataGrid();
-                };
             }
+            // if (e.dataField == "assignTo") {
+            //     e.editorOptions.onValueChanged = (args) => {
+            //         e.row.data.assignTo = args.value;
+            //         this.domain.relationRecordEdited = true;
+            //         this.refreshDataGrid();
+            //     };
+            // }
         };
 
         gridConfig.onRowUpdated = (e) => {
@@ -367,6 +369,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    this.domain.relationRecordEdited = true;
+                                    this.refreshDataGrid();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
@@ -399,6 +403,8 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    this.domain.relationRecordEdited = true;
+                                    this.refreshDataGrid();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {

@@ -1,4 +1,4 @@
-// LINT_TAG 3C6B92AAD309238051A3BADE422B0C8B9730722129AAB1AA892A244E53ABA5D4
+// LINT_TAG 9386A45B653F9785640A495BD565BD7364978279EF50BC1CBED0357C611C5A91
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -171,9 +171,13 @@ class RiWarningRecipientController extends RiWarningController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.loginId,
+                                "value":     options.data.loginId,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    self.isDataModified = true;
                                 }
                             });
                         let template = "";
@@ -193,12 +197,12 @@ class RiWarningRecipientController extends RiWarningController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == "loginId") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.loginId = args.value;
-                    self.isDataModified = true;
-                };
-            }
+            // if (e.dataField == "loginId") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         e.row.data.loginId = args.value;
+            //         self.isDataModified = true;
+            //     };
+            // }
         };
 
         return gridConfig;
