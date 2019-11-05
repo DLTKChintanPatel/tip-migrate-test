@@ -1,4 +1,4 @@
-// LINT_TAG 75EB4CCF88253A1836861DE3B1255E47D6838AFB44259F707F981F1A2668B2D6
+// LINT_TAG 35C97FA6DB4FC702C744E99A9B4C698AFE08A9E646111E0EDF580636F6DAC711
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1335,7 +1335,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 return;
             }
 
-            if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DESC_REQUIRED ) ) {
+            if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DISC_DESC_NOT_ENTERED ) ) {
                 deferred.reject( "nclines validation failed" );
                 return;
             } else if ( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.ncLineItem.ncDesc ) ) {
