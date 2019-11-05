@@ -1,4 +1,4 @@
-// LINT_TAG 75EB4CCF88253A1836861DE3B1255E47D6838AFB44259F707F981F1A2668B2D6
+// LINT_TAG 7EA661F1EE13257D16D96223B133D20A6F26CF90F01FA5D5F6655FEE0F3BCE61
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1335,7 +1335,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 return;
             }
 
-            if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DESC_REQUIRED ) ) {
+            if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DISC_DESC_NOT_ENTERED ) ) {
                 deferred.reject( "nclines validation failed" );
                 return;
             } else if ( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.ncLineItem.ncDesc ) ) {
@@ -2572,10 +2572,10 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
                             if (data.message) {
                                 this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessNcIdent').modal('show');
+                                angular.element('#warningMessNcDiscrep').modal('show');
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessNcIdent').modal('show');
+                                angular.element('#warningMessNcDiscrep').modal('show');
                                 this.setScreenViewOnly(true);
                             } else {
                                 if (this.notificationService) {

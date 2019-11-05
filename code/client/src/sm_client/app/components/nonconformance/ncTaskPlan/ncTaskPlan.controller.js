@@ -1,4 +1,4 @@
-// LINT_TAG 1D096553EE10D7BB3BCA2353E26C64BE7F6F3F9D6C36C6D7E63C8CD8ECB56B94
+// LINT_TAG E12B932947E08559B313F8D91B68E3D0754AAA43EF26FDBAF282E7EF4757717D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -106,6 +106,12 @@ class NcTaskPlanController extends NonconformanceController {
         this.initAttachmentBars();
         this.loadTaskPlanGrid();
         this.applyEditCapabilities();
+        if (this.gridCanEdit) {
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockCa(this.ncRecord.ncsn);
+            }
+        }
     }
 
     initAttachmentBars () {

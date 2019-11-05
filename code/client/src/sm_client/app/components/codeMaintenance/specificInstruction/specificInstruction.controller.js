@@ -1,4 +1,4 @@
-// LINT_TAG C2B65FF8137A2D7DD1B677C145CD797C29ACB127966813490C783DA93D351B6D
+// LINT_TAG 2121D26CFB48E356872839B94086AA68D9F0D8B8D3CE20E079D56A01384AA84A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,9 +47,7 @@ class SpecificInstructionController extends ComponentController {
             this.mdManufacturingPlanDomain = {};
             this.hideCurrentOpFilter = true;
             hideFirstPane('specificInstructionSplitter');
-        } else {
-            this.getOperationStepsOfRoutingUnderMFGPlan();
-        }
+        } 
 
         this.initStateForManufacturingPlan();
     }
@@ -394,6 +392,7 @@ class SpecificInstructionController extends ComponentController {
     }
 
     broadCastToRefreshSpecList() {
+        this.domain.goToFormViewWithSingleInst = true;
         this.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
     }
 

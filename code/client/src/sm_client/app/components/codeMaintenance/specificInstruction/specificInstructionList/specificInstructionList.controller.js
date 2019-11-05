@@ -1,4 +1,4 @@
-// LINT_TAG 1C09D623E3F7CEA65F8F6F9046AFEF8D27335459802DE4756AB8FF85086B3A8E
+// LINT_TAG F938CC8347F0B2AEC527E4B752F856B20B3BE76E038226DD56333AC41460B9A7
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -42,6 +42,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
             }
+            this.getOperationStepsOfRoutingUnderMFGPlan();
         } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
         }
@@ -63,14 +64,17 @@ class SpecificInstructionListController extends SpecificInstructionController {
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', function(event, arg) {
             self1.domain.clearDomain();
             self1.getOperationStepsOfRoutingUnderMFGPlan();
+            self1.domain.goToFormViewWithSingleInst = true;
             self1.loadData();
         });
 
         $scope.$on('CURRENT_OPERATION_SWITCH_TOGGLED', function(event, arg) {
+            self1.domain.goToFormViewWithSingleInst = true;
             self1.filterSpecInstGrid();
         });
 
         $scope.$on( 'OPERATION_STEP_SELECTION_CHANGED', function ( event, args ) {
+            self1.domain.goToFormViewWithSingleInst = true;
             self1.filterSpecInstGrid();
         });
 
@@ -286,7 +290,9 @@ class SpecificInstructionListController extends SpecificInstructionController {
             }
             if (this.specificInstructionGridData.length == 1) {
                 this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionGridData[0];
-                this.state.go('app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructiondetails');
+                if (this.domain.goToFormViewWithSingleInst) {
+                    document.getElementById("tab_2_spec").click();
+                }
             }
         } else {
             this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);
