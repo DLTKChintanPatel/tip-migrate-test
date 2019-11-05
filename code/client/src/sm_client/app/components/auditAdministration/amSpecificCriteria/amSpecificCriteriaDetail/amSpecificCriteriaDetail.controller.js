@@ -401,11 +401,6 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
         return doLogout;
     }
 
-    updateTextFlags() {
-        this.domain.memoTextEdited = true;
-        this.isDataModified = true;
-    }
-
     getEditorConfig() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
@@ -418,8 +413,8 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             let quillInstance = instance.getQuillInstance();
             quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
-                    self.dataChanged();
                     self.updateTextFlags();
+                    self.dataChanged();
                 }
             });
         };
@@ -430,6 +425,11 @@ class AmSpecificCriteriaListController extends AmSpecificCriteriaController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    updateTextFlags() {
+        this.domain.memoTextEdited = true;
+        this.isDataModified = true;
     }
 
     changeExpand() {
