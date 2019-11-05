@@ -378,7 +378,7 @@ public class MainMenuActionListeners implements ActionListener {
             StringJoiner mismatch  = new StringJoiner("");
             for(String tableName : sourceDatabase.keySet()) {
                 char c = tableName.charAt(0);
-                if( Character.isUpperCase(c) && !tableName.toLowerCase().startsWith("old_") &&  !"sql_update".equalsIgnoreCase("SQL_UPDATE")) {
+                if( Character.isUpperCase(c) && !tableName.toLowerCase().startsWith("old_") &&  !"sql_update".equalsIgnoreCase(tableName)) {
                     mismatch.add("\n\t"+ tableName);
                 }
             }
