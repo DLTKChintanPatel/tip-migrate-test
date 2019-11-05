@@ -1,4 +1,4 @@
-// LINT_TAG 7EA661F1EE13257D16D96223B133D20A6F26CF90F01FA5D5F6655FEE0F3BCE61
+// LINT_TAG 3E0C2B0B99B21CF34BEE817AD9AEEEDED1BD9FBBBB1671025A7878BF15DE0D7E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1787,7 +1787,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if ( this.domain.isShopFloorNc ) {
-                if ( ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
+                if ( ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
                     pass = false;
                     this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
                     angular.element ( '#warningMessNc' ).modal ( 'show' );

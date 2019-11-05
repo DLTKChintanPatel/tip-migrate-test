@@ -1,4 +1,4 @@
-// LINT_TAG 468825719645DC9DC562889647C2C226759E68BD61E17609E8612AA256A02554
+// LINT_TAG B9CBE4FF5CDDE43631F657C7DA02B7C174877C27D8C2319EECB135BD0D6EF537
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1011,7 +1011,7 @@ class NonconformanceController extends ComponentController {
             angular.element('#NcTypeSelect').modal('hide');
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if (this.domain.isShopFloorNc) {
-                if (ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
+                if (ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
                     pass = false;
                     this.domain.isNcCreating = false;
                     this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
