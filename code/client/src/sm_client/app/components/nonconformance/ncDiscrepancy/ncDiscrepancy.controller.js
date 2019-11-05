@@ -1,4 +1,4 @@
-// LINT_TAG C901951183C966A671B8144ED51B7BB51D8BC94604CF65CAF770453C91DA3754
+// LINT_TAG 7EA661F1EE13257D16D96223B133D20A6F26CF90F01FA5D5F6655FEE0F3BCE61
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -2572,10 +2572,10 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
                             if (data.message) {
                                 this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessNcIdent').modal('show');
+                                angular.element('#warningMessNcDiscrep').modal('show');
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessNcIdent').modal('show');
+                                angular.element('#warningMessNcDiscrep').modal('show');
                                 this.setScreenViewOnly(true);
                             } else {
                                 if (this.notificationService) {
