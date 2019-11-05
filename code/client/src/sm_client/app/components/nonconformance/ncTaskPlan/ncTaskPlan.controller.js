@@ -238,6 +238,7 @@ class NcTaskPlanController extends NonconformanceController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":          options.data.assignTo,
+                                "maxLength":      8,
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
                                 }
@@ -359,9 +360,9 @@ class NcTaskPlanController extends NonconformanceController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
-                e.editorOptions.maxLength = 8;
-            }
+            // if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
+            //     e.editorOptions.maxLength = 8;
+            // }
         };
         gridConfig.onEditingStart = ( e ) =>{
             $log.info( 'onEditingStart', e );

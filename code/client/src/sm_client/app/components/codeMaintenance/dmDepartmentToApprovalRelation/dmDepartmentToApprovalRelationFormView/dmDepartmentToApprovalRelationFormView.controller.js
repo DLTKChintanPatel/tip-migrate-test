@@ -1,4 +1,4 @@
-// LINT_TAG 5C67F0026F0CB9AE787B02B01E994D89A3B4965026E1D5F7D618C90B2B6D0BB2
+// LINT_TAG 47B0D8C28F9DE2878F06C53E9C9CB466281F146419E12AC8B69AE291AE13B141
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -181,13 +181,14 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == "approvalGroup") {
-                e.editorOptions.onValueChanged = (args) => {
-                    e.row.data.approvalGroup = args.value;
-                    this.domain.recordEdited = true;
-                    this.refreshDataGrid();
-                };
-            } else if (e.dataField == "asmntOrder") {
+            // if (e.dataField == "approvalGroup") {
+            //     e.editorOptions.onValueChanged = (args) => {
+            //         e.row.data.approvalGroup = args.value;
+            //         this.domain.recordEdited = true;
+            //         this.refreshDataGrid();
+            //     };
+            // }
+            if (e.dataField == "asmntOrder") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.asmntOrder = args.value;
                     this.domain.recordEdited = true;
@@ -278,6 +279,8 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    this.domain.recordEdited = true;
+                                    this.refreshDataGrid();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {

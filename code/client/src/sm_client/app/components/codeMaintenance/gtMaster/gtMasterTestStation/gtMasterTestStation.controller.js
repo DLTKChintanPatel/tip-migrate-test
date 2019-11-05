@@ -1,4 +1,4 @@
-// LINT_TAG 35AD0683B95BB0526BFB7EF5DF3ED624F2623B5CAEC6BB46CA0325944D6481B
+// LINT_TAG 7E906A71091736D77A4B8F039625F2F3CE805D29A6AE15A414C98A963635D92B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -402,7 +402,8 @@ class GTMasterTestStationController extends GTMasterController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
@@ -427,11 +428,11 @@ class GTMasterTestStationController extends GTMasterController {
             $log.info('onEditorPreparing', e);
 
             if (e.dataField == "subToolNum") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.subToolNum = args.value;
-                    self.relationDataEdited = true;
-                };
+                // e.editorOptions.onValueChanged = function (args) {
+                //     $log.info('onValueChanged', args);
+                //     e.row.data.subToolNum = args.value;
+                //     self.relationDataEdited = true;
+                // };
             }
         };
 

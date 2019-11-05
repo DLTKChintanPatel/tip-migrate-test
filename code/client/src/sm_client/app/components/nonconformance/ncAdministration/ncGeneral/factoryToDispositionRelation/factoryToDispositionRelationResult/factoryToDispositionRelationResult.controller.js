@@ -1,4 +1,4 @@
-// LINT_TAG 11DAAB1A8FB89B321080DCE7BD49100EBFBE7AAD49823444DDF94BDD3BEA7B58
+// LINT_TAG 6FD43A51A73D97752E24432D8FD73FD74A8B8E61BFE1FA51A3FFD4F16AAC89FE
 'use strict';
 import $log from 'hlog';
 import factoryToDispositionRelationController from '../factoryToDispositionRelation.controller';
@@ -297,6 +297,7 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
                                 "value":          options.data.shortDesc,
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenIsViewOnly) {
@@ -320,13 +321,13 @@ class factoryToDispositionRelationResultController extends factoryToDispositionR
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "shortDesc") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.shortDesc = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "shortDesc") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.shortDesc = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

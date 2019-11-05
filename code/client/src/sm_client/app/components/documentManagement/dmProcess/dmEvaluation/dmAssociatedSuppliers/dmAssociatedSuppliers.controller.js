@@ -1,4 +1,4 @@
-// LINT_TAG 70EEFCCD8F57C9D89B1896B6205148F0032BEDABEB4652AB00860EC979E1810A
+// LINT_TAG 64307164835BBA4E80E4E0BC31E81DAE866D722AC348C61210B9B05F8CF8A5D
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -168,7 +168,8 @@ class DmAssociatedSuppliersController extends dmEvaluationController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {

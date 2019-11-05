@@ -1,4 +1,4 @@
-// LINT_TAG 39F3EC9C5727D4C37E9E2016BCADA800F915831140FC0546DE97ECAF3B18F5C9
+// LINT_TAG 88F408D6C155B3B48153347464EC5B07F9B1E135D886E440894042F0E9789347
 'use strict';
 import $log from 'hlog';
 import programToNotificationRelationController from '../programToNotificationRelation.controller';
@@ -342,9 +342,13 @@ class programToNotificationRelationFormViewController extends programToNotificat
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.loginid,
+                                "value":     options.data.loginid,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -368,13 +372,13 @@ class programToNotificationRelationFormViewController extends programToNotificat
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "loginid") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.loginid = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "loginid") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.loginid = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

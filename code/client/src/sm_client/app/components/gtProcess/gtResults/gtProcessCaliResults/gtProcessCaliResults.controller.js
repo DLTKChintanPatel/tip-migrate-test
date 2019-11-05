@@ -1,4 +1,4 @@
-// LINT_TAG 9D5DD08E804BBD1643C60A06D14D33C0E9CD82AC8D768EE9941AE251AF3BDFB1
+// LINT_TAG EA4621E19D222C8925D5FCA78A1E125348EED1985824177D23C3413420B7298D
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -332,7 +332,8 @@ class GtProcessCaliResultsController extends GtResultController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.gridDataModified = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -370,13 +371,13 @@ class GtProcessCaliResultsController extends GtResultController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "toolNum") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.toolNum = args.value;
-                    self.gridDataModified = true;
-                };
-            }
+            // if (e.dataField == "toolNum") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.toolNum = args.value;
+            //         self.gridDataModified = true;
+            //     };
+            // }
         };
 
         return gridConfig;

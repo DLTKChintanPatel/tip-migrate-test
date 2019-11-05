@@ -1,4 +1,4 @@
-// LINT_TAG 89B9364AEDE22BCA281FC329C6466EBFB369ACE65BAD4BCCAA42CEF8F029F1F9
+// LINT_TAG 28FD96F89557F7CDEA4CA9AAE0074B94C412CE2761627C0068456F3062AE6159
 'use strict';
 import $log from 'hlog';
 import contractToProgramRelationController from '../contractToProgramRelation.controller';
@@ -270,7 +270,8 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -294,13 +295,13 @@ class contractToProgramRelationProgramCodeController extends contractToProgramRe
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "programCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.programCode = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "programCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.programCode = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

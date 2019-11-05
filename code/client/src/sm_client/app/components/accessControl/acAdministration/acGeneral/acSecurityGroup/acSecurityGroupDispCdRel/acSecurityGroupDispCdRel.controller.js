@@ -1,4 +1,4 @@
-// LINT_TAG 50578A14E47C565A89AA5589ABB3ABF05EC61EE2914CA96FFC972CF4A8506245
+// LINT_TAG A8AC28A2AD9614EC263E96D937190D179271967CB71BCC986611DFB24ABBA8A0
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -273,6 +273,7 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -296,13 +297,13 @@ class acSecurityGroupDispCdRelController extends acSecurityGroupController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "disCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.disCode = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "disCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.disCode = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

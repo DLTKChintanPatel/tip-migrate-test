@@ -1,4 +1,4 @@
-// LINT_TAG 4BD22E4957DA0D100C07E1ADC740FECD71DA3A0BE82E83081902113F834A1E4A
+// LINT_TAG 37E0A5F32BBA5329C375781B082A256D4094CFE7F3452BB3EB8B47C3AE821D48
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -281,7 +281,8 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -305,13 +306,13 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "operationCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.operationCode = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "operationCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.operationCode = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

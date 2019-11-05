@@ -1,4 +1,4 @@
-// LINT_TAG 67F4EECCB821E39030C05903EC3B0AFE8822BA46ED95BC495E704BEFD0C353D0
+// LINT_TAG 8BD9347C64BE1CB7AD848618CE3D0451BCB676513C097D47D4C9E774EF1FC977
 'use strict';
 import $log from 'hlog';
 import acSecurityGroupController from '../acSecurityGroup.controller';
@@ -273,6 +273,7 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -296,13 +297,13 @@ class acSecurityGroupApprovalRelController extends acSecurityGroupController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "approvalGroup") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.approvalGroup = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "approvalGroup") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.approvalGroup = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

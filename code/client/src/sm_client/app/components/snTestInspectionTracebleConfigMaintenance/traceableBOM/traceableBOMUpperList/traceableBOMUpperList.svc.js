@@ -1,4 +1,4 @@
-// LINT_TAG 5587BF54EC5C8C74071D3342987A1B79935B60B50169FD44AE50E1CAF534BE21
+// LINT_TAG F36A44881D95EF8199170FEA4DB5397C5458B233C4EBD9A6105EE9088CF0486C
 'use strict';
 
 class TraceableBOMUpperListService {
@@ -46,7 +46,7 @@ class TraceableBOMUpperListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'hostOrg',
+                "dataField": 'hostOrganization',
                 "caption":   lang.HOST_ORGANIZATION
             },
             {
