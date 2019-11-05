@@ -2224,21 +2224,28 @@ class ncDispositionController extends NonconformanceController {
             this.displayErrorMessage(this.warningMessage);
             return;
         }
-        let causeCode = this.getCauseCodeForInsertingLine(this.selectedLetter);
+        let causeCodeToFill = this.getCauseCodeForInsertingLine(this.selectedLetter);
+        let ncLineForInsertingLetter = this.getNcLineForInsertingLine(this.selectedLetter);
+        let disposition = ncLineForInsertingLetter.disposition;
+        let dispPn = ncLineForInsertingLetter.dispPn;
+        let dispPnSn = ncLineForInsertingLetter.dispPnSn;
+        let referenceDesignator = ncLineForInsertingLetter.referenceDesignator;
+        let subtierSupplier = ncLineForInsertingLetter.subtierSupplier;
+
         this.ncLineItem =
             {
                 "attachmentGrp":              0,
                 "attachmentGrpInvestigation": 0,
                 "businessUnit":               this.userData.businessUnit,
-                "causeCode":                  causeCode,
+                "causeCode":                  causeCodeToFill,
                 "childDocNcsn":               0,
                 "costOfQuality":              0,
                 "detailTaskPlanReq":          this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
                 //this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
-                "disposition":                this.getNcLineForInsertingLine(this.selectedLetter).disposition,
+                "disposition":                disposition,
                 "dispMtsn":                   0,
-                "dispPn":                     this.getNcLineForInsertingLine(this.selectedLetter).dispPn,
-                "dispPnSn":                   this.getNcLineForInsertingLine(this.selectedLetter).dispPnSn,
+                "dispPn":                     dispPn,
+                "dispPnSn":                   dispPnSn,
                 "dresp":                      null,
                 "investigationMtsn":          0,
                 "isAttachmentRevised":        'F',
@@ -2255,16 +2262,17 @@ class ncDispositionController extends NonconformanceController {
                 "ncLetterOrd":                0,
                 "ndate":                      null,
                 "popupComplete":              'F',
-                "referenceDesignator":        this.getNcLineForInsertingLine(this.selectedLetter).referenceDesignator,
+                "referenceDesignator":        referenceDesignator,
                 "revision":                   1,
                 "routeCode":                  null,
                 "splitToNumber":              null,
-                "subtierSupplier":            this.getNcLineCaCoForInsertingLine(this.selectedLetter).subtierSupplier,
+                "subtierSupplier":            subtierSupplier,
                 "letterAndLine":              this.selectedLetter + lineNum.toString(),
                 "dispDescription":            '',
                 "ncInvestigation":            ''
             };
         this.getAllocatedBasedOnLetter().then(() => {
+            this.setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, subtierSupplier);
             this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
             this.sortLines();
             this.customElementData = {};
@@ -2287,6 +2295,15 @@ class ncDispositionController extends NonconformanceController {
                 this.isFirstLoad = false;
             }
         });
+    }
+
+    setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, subtierSupplier) {
+        this.ncLineItem.causeCode = causeCodeToFill;
+        this.ncLineItem.disposition = disposition;
+        this.ncLineItem.dispPn = dispPn;
+        this.ncLineItem.dispPnSn = dispPnSn;
+        this.ncLineItem.referenceDesignator = referenceDesignator;
+        this.ncLineItem.subtierSupplier = subtierSupplier;
     }
 
     getDispCodeDesc() {
@@ -3842,10 +3859,11 @@ class ncDispositionController extends NonconformanceController {
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
                             }
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && self.ncSerialMasterListBasedOnLetterForAssign == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews ) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
+                                self.ncRecord.notUpdateViews = false;
                                 this.insertNcSerialDisp( this.moveData );
                                 self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
                                 self.ncSerialMasterListBasedOnLetterForTrace = [];
@@ -3895,7 +3913,7 @@ class ncDispositionController extends NonconformanceController {
                     //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                     this.displayErrorMessage(this.warningMessage);
                 } else {
-                    self.getAllocatedBasedOnLetter( true );
+                    self.getAllocatedBasedOnLetter(  );
                     self.moveData = [];
                     // if (this.autoAssignSerial) {
                     //     this.closeAllocateDeallocate ();
