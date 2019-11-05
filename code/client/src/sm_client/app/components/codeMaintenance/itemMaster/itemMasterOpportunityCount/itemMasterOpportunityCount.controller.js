@@ -1,4 +1,4 @@
-// LINT_TAG 827C42B49EB9C9D9090F1700AB6F2F3F4BF9A8FFC8415DBB0B37905DC0228519
+// LINT_TAG 52C9523ED5013691800A44603ED16E192417D6A29BEEEB253149E2DDB2C2FBDD
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -194,11 +194,14 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.processCode,
+                                "maxLength": 20,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    e.row.data.isModified = true;
+                                    self.dataChanged();
                                 }
                             });
                         if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
@@ -226,11 +229,14 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.operationCode,
+                                "maxLength": 15,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    e.row.data.isModified = true;
+                                    self.dataChanged();
                                 }
                             });
                         if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
@@ -258,8 +264,11 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":          options.data.emailTo,
+                                "maxLength":      8,
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    e.row.data.isModified = true;
+                                    self.dataChanged();
                                 }
                             });
                         if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
@@ -296,16 +305,16 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'operationCode' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 15;
-                self.columnValueChanged(e, "operationCode");
-            }
-            if ( e.dataField == 'processCode' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 20;
-                self.columnValueChanged(e, "processCode");
-            }
+            // if ( e.dataField == 'operationCode' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 15;
+            //     self.columnValueChanged(e, "operationCode");
+            // }
+            // if ( e.dataField == 'processCode' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 20;
+            //     self.columnValueChanged(e, "processCode");
+            // }
             if ( e.dataField == 'opportunityCount' ) {
                 self.columnValueChanged(e, "opportunityCount");
             }
@@ -324,9 +333,9 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             if ( e.dataField == 'cpv' ) {
                 self.columnValueChanged(e, "cpv");
             }
-            if ( e.dataField == 'emailTo' ) {
-                self.columnValueChanged(e, "emailTo");
-            }
+            // if ( e.dataField == 'emailTo' ) {
+            //     self.columnValueChanged(e, "emailTo");
+            // }
             // }
         };
         gridConfig.onEditingStart = (e) => {

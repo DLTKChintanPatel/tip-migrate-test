@@ -1,4 +1,4 @@
-// LINT_TAG BE4AC9A809A489F2D63971673B90FB8F5E597E380DE3666567674DFEEC2D34DC
+// LINT_TAG EAF04100C06D11FD64439DAFDCF81AD9AAB0758BF7802FC5BC9560CF2D80EEFF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -259,8 +259,10 @@ class TraceableBOMController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.currentSelectedUpperHistoryRecord = e.selectedRowsData[0];
-            this.loadUlHistoryMemoText();
-            this.loadLowerHistoryData();
+            if (this.currentSelectedUpperHistoryRecord) {
+                this.loadUlHistoryMemoText();
+                this.loadLowerHistoryData();
+            }
         };
 
         return gridConfig;
@@ -530,6 +532,7 @@ class TraceableBOMController extends ComponentController {
                     deferred.resolve();
                 } );
         } else {
+            this.ulHistoryMemoText = '';
             deferred.resolve();
         }
 

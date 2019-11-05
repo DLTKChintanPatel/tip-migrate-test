@@ -1,4 +1,4 @@
-// LINT_TAG D89465EC0B3D0C21A250F9C261818D11988F88701FD8FCFA7737E1FA451DA08A
+// LINT_TAG F8BA864D9952518C756A1F6BDD05FCF6930AEBF77ED125D5D80E02E6E14763EB
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from './riMaintenance.controller';
@@ -615,7 +615,7 @@ class RiMaintenanceStateController extends RiMaintenanceController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         let template = "";

@@ -1,4 +1,4 @@
-// LINT_TAG DB4BFF125EC6167475503B3D8D0AFB229F5FDDC291F63B8E9CD4FF60023B5EA9
+// LINT_TAG A111D844C89DEE09DC53C675EDD213537BEB88BD8CCDEDD14C26E58FEE9B26D7
 'use strict';
 import $log from 'hlog';
 import caTaskPlanTemplateController from '../caTaskPlanTemplate.controller';
@@ -532,7 +532,9 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.codeEdited = true;
+                                    self.domain.caCodeDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.screenisViewOnly) {
@@ -563,15 +565,15 @@ class caTaskPlanTemplateResultController extends caTaskPlanTemplateController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "correctCode") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.correctCode = args.value ? args.value.toUpperCase() : null;
-                    e.row.data.codeEdited = true;
-                    self.domain.caCodeDataEdited = true;
-                };
-            }
+            // if (e.dataField == "correctCode") {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.correctCode = args.value ? args.value.toUpperCase() : null;
+            //         e.row.data.codeEdited = true;
+            //         self.domain.caCodeDataEdited = true;
+            //     };
+            // }
 
             if (e.dataField == "taskSequence") {
                 e.editorOptions.onValueChanged = function (args) {

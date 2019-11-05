@@ -1,4 +1,4 @@
-// LINT_TAG 1948B89C401D0AA54F63D943343A0E69929BFCBE9368E9377CE7DF8347E93469
+// LINT_TAG F2293AE24A00E1DEEF860FCA73267E1C7B49F297027030033CDD08AFCAFA9611
 'use strict';
 import $log from 'hlog';
 import PartGroupToCommonRelationController from '../partGroupToCommonRelation.controller';
@@ -165,7 +165,8 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (self.relationNewRecord && options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord) {
@@ -190,11 +191,13 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.operationCode,
+                                "maxLength": 15,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         let template = "";
@@ -212,23 +215,24 @@ class PartGroupToCommonCriteriaController extends PartGroupToCommonRelationContr
                 return;
             }
 
-            if ( e.dataField == "criteriaCode" ) {
-                e.editorElement.addClass('uppercase');
-                e.editorOptions.maxLength = 20;
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.criteriaCode = args.value.toUpperCase();
-                    self.relationDataEdited = true;
-                };
-            } else if (e.dataField == 'operationCode') {
-                e.editorElement.addClass('uppercase');
-                e.editorElement.maxLength = 15;
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.operationCode = args.value.toUpperCase();
-                    self.relationDataEdited = true;
-                };
-            } else if (e.dataField == 'critCodeOrder') {
+            // if ( e.dataField == "criteriaCode" ) {
+            //     e.editorElement.addClass('uppercase');
+            //     e.editorOptions.maxLength = 20;
+            //     e.editorOptions.onValueChanged = function ( args ) {
+            //         $log.info( 'onValueChanged', args );
+            //         e.row.data.criteriaCode = args.value.toUpperCase();
+            //         self.relationDataEdited = true;
+            //     };
+            // } else if (e.dataField == 'operationCode') {
+            //     e.editorElement.addClass('uppercase');
+            //     e.editorElement.maxLength = 15;
+            //     e.editorOptions.onValueChanged = function ( args ) {
+            //         $log.info( 'onValueChanged', args );
+            //         e.row.data.operationCode = args.value.toUpperCase();
+            //         self.relationDataEdited = true;
+            //     };
+            // }
+            if (e.dataField == 'critCodeOrder') {
                 e.editorOptions.maxLength = 10;
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.critCodeOrder = args.value;

@@ -1,4 +1,4 @@
-// LINT_TAG C901951183C966A671B8144ED51B7BB51D8BC94604CF65CAF770453C91DA3754
+// LINT_TAG 7EA661F1EE13257D16D96223B133D20A6F26CF90F01FA5D5F6655FEE0F3BCE61
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1335,7 +1335,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 return;
             }
 
-            if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DESC_REQUIRED ) ) {
+            if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DISC_DESC_NOT_ENTERED ) ) {
                 deferred.reject( "nclines validation failed" );
                 return;
             } else if ( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.ncLineItem.ncDesc ) ) {
@@ -2572,10 +2572,10 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
                             if (data.message) {
                                 this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessNcIdent').modal('show');
+                                angular.element('#warningMessNcDiscrep').modal('show');
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessNcIdent').modal('show');
+                                angular.element('#warningMessNcDiscrep').modal('show');
                                 this.setScreenViewOnly(true);
                             } else {
                                 if (this.notificationService) {
@@ -3399,7 +3399,8 @@ class ncDiscrepancyController extends NonconformanceController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.sPopup75ModalReadOnly) {
@@ -3423,13 +3424,14 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "partNumber") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.partNumber = args.value ? args.value.toUpperCase() : "";
-                    self.relationDataEdited = true;
-                };
-            } else if (e.dataField == "serialNumber") {
+            // if (e.dataField == "partNumber") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.partNumber = args.value ? args.value.toUpperCase() : "";
+            //         self.relationDataEdited = true;
+            //     };
+            // }
+            if (e.dataField == "serialNumber") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.serialNumber = args.value ? args.value.toUpperCase() : "";

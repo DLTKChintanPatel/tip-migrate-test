@@ -1,4 +1,4 @@
-// LINT_TAG CF9BDC04F48437479AD1096363E4CC285C8BE87B7598083980660526521BB028
+// LINT_TAG ECDE8F3A899D5B6B77438851343F512764909D0784CBC8507984614B51216DEE
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1363,9 +1363,13 @@ class dmProcessController extends ComponentController {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":          options.data.loginId,
+                                "value":     options.data.loginId,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    self.subEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -1393,13 +1397,13 @@ class dmProcessController extends ComponentController {
         };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (e.dataField == "loginId") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.loginId = args.value;
-                    self.subEdited = true;
-                };
-            }
+            // if (e.dataField == "loginId") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.loginId = args.value;
+            //         self.subEdited = true;
+            //     };
+            // }
             if (e.dataField == "subscriptionIdent") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);

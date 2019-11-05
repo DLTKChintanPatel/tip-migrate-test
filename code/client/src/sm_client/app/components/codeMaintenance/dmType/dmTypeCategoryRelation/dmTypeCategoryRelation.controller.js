@@ -1,4 +1,4 @@
-// LINT_TAG B9060442A15320ED8F381ACB19118A024C80790AB765A243C53A188D434F2992
+// LINT_TAG 66E44AA186188D42E2A1484669A8A73E7676D78D4138068E5BF3DA5EFD9DE01
 'use strict';
 import $log from 'hlog';
 import dmTypeController from '../dmType.controller';
@@ -194,6 +194,8 @@ class dmCategoryController extends dmTypeController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
+                                    e.row.data.isEdited = "T";
+                                    this.dataChangedInGrid();
                                 }
                             });
                         if (self.domain.dmType.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
@@ -210,11 +212,11 @@ class dmCategoryController extends dmTypeController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'dmCategory' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    // e.editorOptions.maxLength = 3;
-                    self.columnValueChanged(e, "dmCategory");
-                }
+                // if ( e.dataField == 'dmCategory' ) {
+                //     e.editorElement.addClass( "uppercase" );
+                //     // e.editorOptions.maxLength = 3;
+                //     self.columnValueChanged(e, "dmCategory");
+                // }
                 // if ( e.dataField == 'templateName' ) {
                 //     e.editorElement.addClass( "uppercase" );
                 //     e.editorOptions.maxLength = 30;

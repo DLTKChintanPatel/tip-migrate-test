@@ -1,4 +1,4 @@
-// LINT_TAG 2A4976CEAE375BD43902F7BA8D2F4DF0D5FE815AEB32C7D03574B084AFEA2C14
+// LINT_TAG 336E83C4CA62BC587A98FB5B845FE9FAA77B84971D8BE0E745CAAFBE20E5DBE9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -37,6 +37,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
+            } else {
+                this.domain.goToFormViewWithSingleInst = false;
             }
         } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
@@ -203,8 +205,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrderSub = this.domain.operationStepFromRouting.stepOrderSub;
             this.domain.operationStepFromRouting = null;
         } else if (this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) || this.domain.isSpecficInstructionAddToPlan == false) {
-            this.specificInstructionRecord.stepOrder = null;
-            this.specificInstructionRecord.stepOrderSub = null;
+            this.specificInstructionRecord.stepOrder = this.specificInstructionRecord.stepOrder ? this.specificInstructionRecord.stepOrder : null;
+            this.specificInstructionRecord.stepOrderSub = this.specificInstructionRecord.stepOrderSub ?
+                this.specificInstructionRecord.stepOrderSub : null;
         }
         this.initAttachmentBars();
         this.domain.saveDataDisable = false;
