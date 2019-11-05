@@ -1,4 +1,4 @@
-// LINT_TAG 1CE023C657A567A0809536F75E80F7B2CA6C8AE8028C928255FDC81568831C67
+// LINT_TAG 373AA4931F3113CC5F2B2C093E9920CF0C837F24436B074FA29C547D650302B3
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -530,7 +530,7 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
                         template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
+                        cellElement.append(self.$compile(template)(self.Scope));
                     };
                 }
             });
