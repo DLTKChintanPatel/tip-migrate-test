@@ -1,4 +1,4 @@
-// LINT_TAG ACAF971B14DF537348254C93C99241D1F19020E3A17342C6DC69270FF65C12BC
+// LINT_TAG 31953DB3781FD3C4CF95079B5203F50A8580AF4966798F6AFF88526D25734535
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -697,22 +697,11 @@ public class InterfaceToTipQaDAO {
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
-                        stgBomUpper.setrStatus("E");
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomUpper);
-                        try {
-                            stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
-                        } catch (Exception ex) {
-                            response = false;
-                            errorMessage = ex.getMessage();
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
-                        }
+                        errorMessage = setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo);
 
                         continue;
                     }
-
-                    snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
-                    snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
 
                     BigDecimal previousUlRev = BigDecimal.ONE;
 
@@ -725,11 +714,30 @@ public class InterfaceToTipQaDAO {
 
                     } else {
                         previousUlRev = snBomUpper.getUlRev();
+                        // deactivate the existing revision
+                        if("A".equals(stgBomUpper.getTransType())) {
+                            SnBomUpper snBomUpperOld = new SnBomUpper();
+                            copyProperties(snBomUpper, snBomUpperOld);
+                            snBomUpper.setSnBomUpperPk(0L);
+                            snBomUpperOld.setRStatus("I");
+                            try {
+                                response = stgBomDAO.saveOrUpdate(snBomUpperOld);
+                            } catch (Exception ex) {
+                                response = false;
+                                errorMessage = ex.getMessage();
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                                setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo);
+                                continue;
+                            }
+                        }
                         snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
                         Long rev = snBomUpper.getBomRevision() != null ? snBomUpper.getBomRevision() : 0L;
                         snBomUpper.setBomRevision(rev + 1);
                     }
-
+                    
+                    snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
+                    snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
                     snBomUpper.setDateModified(stgBomUpper.getHostLastModifiedDate());
                     snBomUpper.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
@@ -742,6 +750,7 @@ public class InterfaceToTipQaDAO {
                         errorMessage = ex.getMessage();
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                        setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo);
                         continue;
                     }
 
@@ -914,6 +923,19 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed BOM");
         }
         return response;
+    }
+
+    private String setErrorStatusInStgBomUpper(long logId, List<AgentLogDTO> logs, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo) {
+        String errorMessage = null;
+        stgBomUpper.setrStatus("E");
+        try {
+            stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
+        } catch (Exception ex) {
+            errorMessage = ex.getMessage();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+        }
+        return errorMessage;
     }
 
     public Boolean processAgentBomForDeltek(String businessUnit, AgentInfoDTO agentInfo, long logId)
