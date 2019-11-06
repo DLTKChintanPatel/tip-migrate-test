@@ -1,4 +1,4 @@
-// LINT_TAG 67CCEBF92F844789C653E6111555751715CA32AC8C8B1AE5361E1A620EB86FF7
+// LINT_TAG 776A3B279EBD3FE4203D99696C928A31727B4199008E16845CD7E5E2F871EF9D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -217,8 +217,6 @@ import org.apache.maven.shared.utils.StringUtils;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
-import org.springframework.beans.BeanWrapper;
-import org.springframework.beans.BeanWrapperImpl;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -1412,7 +1410,7 @@ public class AuditService {
                 amTypeExObj = new AmTypeExt();
             }       
 
-            notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "",false);           
+            notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false);           
         }
         
         //
@@ -3211,23 +3209,6 @@ public class AuditService {
         return response;
     }
     
-    private String[] getNullPropertyNames (Object source) {
-        final BeanWrapper src = new BeanWrapperImpl(source);
-        java.beans.PropertyDescriptor[] pds = src.getPropertyDescriptors();
-
-        Set emptyNames = new HashSet();
-        for(java.beans.PropertyDescriptor pd : pds) {
-            //check if value of this property is null then add it to the collection
-            Object srcValue = src.getPropertyValue(pd.getName());
-            if (srcValue == null || srcValue.toString().trim().isEmpty())
-            {
-                emptyNames.add(pd.getName());
-            }
-        }
-        String[] result = new String[emptyNames.size()];
-        return (String[]) emptyNames.toArray(result);
-    }
-    
     public AmTypeUpdateSaveResponseDTO updateSaveAmTypeRecord(AmTypeUpdateSaveRequestDTO request) throws Exception{
         AmTypeUpdateSaveResponseDTO response = new AmTypeUpdateSaveResponseDTO();
         List<String> businessUnitList = businessUnitService.getAmListOfCBUAndMBU();
@@ -3241,7 +3222,7 @@ public class AuditService {
                 AmTypeExt amTypeExt = new AmTypeExt();
                  
                 BeanUtils.copyProperties(request.getAmType(), saveType);
-                BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt, getNullPropertyNames(request.getAmType().getAmTypeExt()));
+                BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt,  PropertyHelper.getNullPropertyNames(request.getAmType().getAmTypeExt()));
                 
                 saveType.setTypeRev(1);
                 saveType.setRStatus("A");
@@ -3297,7 +3278,7 @@ public class AuditService {
                         AmTypeExt amTypeExt = new AmTypeExt();
                         
                         BeanUtils.copyProperties(request.getAmType(), saveType);
-                        BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt, getNullPropertyNames(request.getAmType().getAmTypeExt()));
+                        BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt,  PropertyHelper.getNullPropertyNames(request.getAmType().getAmTypeExt()));
                         
                         saveType.setTypeRev(amType.getTypeRev()+ 1);
                         saveType.setRStatus("A");
@@ -3337,7 +3318,7 @@ public class AuditService {
             AmTypeExt amTypeExt = new AmTypeExt();
                                  
             BeanUtils.copyProperties(request.getAmType(), saveType);
-            BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt, getNullPropertyNames(request.getAmType().getAmTypeExt()));
+            BeanUtils.copyProperties(request.getAmType().getAmTypeExt(), amTypeExt,  PropertyHelper.getNullPropertyNames(request.getAmType().getAmTypeExt()));
             
             saveType.setRStatus("A");
             saveType.setWhoModified(userInfo.getLoginId());

@@ -1,5 +1,5 @@
 
-// LINT_TAG D97CA986D45912C30074824E4BA49F945AC6CB84FC0FA2FE3C3C0DE235AB7634
+// LINT_TAG EF347ACE13607FDF0A793F7B058C2C051238F35DFA30BB0E217602EBF9223DF0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1411,19 +1411,26 @@ public class NotificationTemplateService {
         return message;  
     }
     
-     public void writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments, boolean escalation) throws Exception {
+    @Transactional
+    public void writeEmailRecordForAm(AmRecord amRecord, String templateDescription, String comments, boolean escalation) throws Exception {
+        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        writeEmailRecordForAm(session, amRecord, templateDescription, comments, escalation);
+    }
+    
+     public void writeEmailRecordForAm( org.hibernate.Session session, AmRecord amRecord, String templateDescription, String comments, boolean escalation) throws Exception {
         if (amRecord != null) {
             if (templateDescription == null || templateDescription.isEmpty()) {
                 templateDescription = "Default AM Notification Template";
             }
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(amRecord.getBusinessUnit());
-            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(amRecord.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, amRecord.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
             TEmailOptions emailOptions = new TEmailOptions();
             if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
                 emailOptions = agentInfo.getAgentOptions().tEmailOptions;
             }
-            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(templateDescription, "AM", businessUnitList);
+            
+            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "AM", businessUnitList);
             populateTemplateFieldsForAM(notificationTemplate, amRecord, comments, emailOptions);
 
             AcIds acIds = businessUnitDAO.getAcIds(amRecord.getWhoModified());
@@ -1433,7 +1440,7 @@ public class NotificationTemplateService {
                 toEmails.add(acIds.getEmail());
                 GEmailMsgWeb emailMsg = createEmailMsgWeb(notificationTemplate, acIds, toEmails, today, escalation);
 
-                sendEmailAndInsertLogEmail(emailMsg,
+                sendEmailAndInsertLogEmail(session, emailMsg,
                         today,
                         getEmailErrorTextHeader(templateDescription, "Audit Management", Long.toString(amRecord.getAmsn()), amRecord.getWhoModified()),
                         getEmailSuccessfulMessage(templateDescription, "Audit Management", Long.toString(amRecord.getAmsn()), amRecord.getWhoModified()),

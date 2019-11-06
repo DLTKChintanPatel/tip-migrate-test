@@ -1,4 +1,4 @@
-// LINT_TAG D837F17FD701366944FDD15A761DE64DA1EF1C30A5729BDD2BA00170B24F580E
+// LINT_TAG 803E6EF8E1EBD952E796878F9337B251161F6084106815C90D63B57271C6A636
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,10 +8,6 @@ package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 
-/**
- *
- * @author sanjatul
- */
 public class AmTypeExt extends DomainBase {
     
     private long amTypePk;
