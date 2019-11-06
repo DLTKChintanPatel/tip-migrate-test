@@ -1,4 +1,4 @@
-// LINT_TAG D8D2CAC407BA7651249D5059E5AA4116B248CBD8FF89386318FF8C17731ABB
+// LINT_TAG FA98DD3D20FB514886C7E0A23D6775261A516B3E24B52CD19FA47C64043E44FD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -382,7 +382,7 @@ public class NotificationService {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
 //            msg.addHeader("Content-Transfer-Encoding", "8bit");
-            msg.setFrom(new InternetAddress(userName, fromEmail));
+            msg.setFrom(new InternetAddress(fromEmail));
             msg.setSubject(subject, "UTF-8");
             msg.setContent(
                   htmlBody,
@@ -391,6 +391,7 @@ public class NotificationService {
             msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
             Transport.send(msg);
         } catch (SendFailedException ex) {
+            ex.printStackTrace();
             if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
                 throw new Exception("INVALID_EMAIL_ADDRESS");
             }
