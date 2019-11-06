@@ -1,4 +1,4 @@
-// LINT_TAG BE313BDE712A2E0D446E52464CF98F93AFF353DF8C61022E17158C1804C35EAD
+// LINT_TAG B93C1F9191A391A82D56F0DAAF47F9C59A8A477DD25D91F67D0E069A5A1F691F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -182,6 +182,7 @@ class AppController extends ComponentController {
             if (isEscape) {
                 console.log('Escape Pressed');
                 self.dataService.forceHideLoadingModal();
+                self.$scope.$parent.$broadcast('ESCAPE_PRESSED_MODAL_CLOSED');
                 console.log('Modal closing success');
             } else {
                 console.log('KeyCode : ' + e.keyCode);

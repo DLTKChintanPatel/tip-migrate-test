@@ -1,3 +1,4 @@
+// LINT_TAG 366106F4942047B755EA88F3140549BA14B3419AE43A8431471C207F24D44B48
 System.config({
   baseURL: "./",
   defaultJSExtensions: true,
@@ -29,6 +30,7 @@ System.config({
     "angular-animate": "github:angular/bower-angular-animate@1.6.4",
     "angular-mocks": "npm:angular-mocks@1.6.4",
     "angular-sanitize": "github:angular/bower-angular-sanitize@1.6.4",
+    "angular-summernote": "github:summernote/angular-summernote@0.8.1",
     "angular-ui": "github:angular-ui/bootstrap-bower@0.14.3",
     "angular-ui-router": "github:angular-ui/ui-router@0.4.2",
     "angular-ui-sortable": "npm:angular-ui-sortable@0.17.1",
@@ -57,6 +59,7 @@ System.config({
     "orgchart": "npm:orgchart@2.1.1",
     "qrcode": "npm:qrcode@1.3.3",
     "stompjs": "npm:stompjs@2.3.3",
+    "summernote": "github:summernote/summernote@0.8.12",
     "text": "github:systemjs/plugin-text@0.0.3",
     "toastr": "github:CodeSeven/toastr@2.1.2",
     "github:CodeSeven/toastr@2.1.2": {

@@ -33,24 +33,23 @@
             </div>
         </div>
     </div>
-    <div class="row">
+    <!-- <div class="row">
         <div class="col-md-12 col-sm-12">
             <div class="equal-margin">
-                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label>
-                <span class="pull-right">
-                    <button class="btn btn-md btn-sm btn-default" title="" ng-click="vm.changeExpand()">
-                        <span ng-if="!vm.expanded"><i class="fa fa-expand noMargin"></i></span>
-                        <span ng-if="vm.expanded"><i class="fa fa-compress noMargin"></i></span>
-                    </button>
-                </span>
-                <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
+                <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}">{{vm.vari[0].SPECIFIC_INSTRUCTIONS}}</label> -->
+                <!-- <div id="htmlEditorContainer" dx-html-editor="vm.getEditorConfig()"></div>
             </div>
         </div>
-    </div>
+    </div> -->
     <div class="row">
-        <div class="col-sm-12" style="height:24px;">
-            <attachmentbar class="dropdown" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)" ></attachmentbar>
+        <div class="col-md-12 col-sm-12">
+            <button class="btn btn-md btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_SEGMENT}}</button>
+            <summernote class="form-control input-md" id="summernote" min-height="500" style="margin-bottom: 0px;" config="vm.summerNoteConfig" ng-model="vm.specificInstructionRecord.specificInstruction"></summernote>
+            <attachmentbar class="dropup" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)"></attachmentbar>
         </div>
+    <!-- <div class="row">
+        <div class="col-sm-12" style="height:24px;">
+            <attachmentbar class="dropdown" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)" ></attachmentbar> -->
     </div>
 </div>
 
@@ -117,3 +116,6 @@
         </div>
     </div>
 </div>
+
+<!-- Data segment find form -->
+<tipdatasegmentfindform lang='vm.vari[0]' pagescope='vm'></tipdatasegmentfindform>

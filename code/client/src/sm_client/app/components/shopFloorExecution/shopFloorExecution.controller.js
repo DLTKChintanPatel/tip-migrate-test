@@ -1,4 +1,4 @@
-// LINT_TAG D2235ACC8D48C26FC050476130D4228C1729FF58A061307D8C6468C982C66D84
+// LINT_TAG 3D2C35F9313791CC69EBEB052E52C7ECDD277631742208F7EE8DFD471E085A5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -50,6 +50,11 @@ class ShopFloorExecutionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.shopFloorExecutionService = shopfloorexecutionservice;
         this.tcDetailService = tcDetailService;
+        this.softwareTypes = [
+            { "ID": 'N', "Name": "N/A", "SOFTREQ": 'F' },
+            { "ID": 'C', "Name": "CSC", "SOFTREQ": 'T' },
+            { "ID": 'I', "Name": "CSCI", "SOFTREQ": 'T' }
+        ];
         this.getClockState();
         let promisePwadmin = this.getPwadmin();
         this.getSnSetup();
@@ -3071,7 +3076,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.checkForTimeLapseWarning(true).then(() => {
             let promise1 = this.loadCustomElements();
             Promise.all([ promise1 ]).then(() => {
-                let promise2 = this.getSavedElementsData();
+                let promise2 = this.getSavedElementsDataAll();
                 Promise.all([ promise2 ]).then(() => {
                     if (!this.validateCustomDataCalculationSegment()) {
                         this.$state.go('sfeoperations');
@@ -4038,6 +4043,7 @@ class ShopFloorExecutionController extends ComponentController {
             "moduleFk":   this.domain.currentOperationInfo.operation.goperationPk,
             "moduleRev":  this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
             "moduleName": "SN",
+            "screenName": "shopData"
         };
         this.customDataCaptureView = [];
         this.pieceLevelDataCaptureView = [];
@@ -4369,6 +4375,49 @@ class ShopFloorExecutionController extends ComponentController {
                         self.incompleteSerialNumbers = data.data.gSerialUnassigned;
                     }
                     self.updatePieceLevelElementsData(dataFromDb);
+                }
+            });
+        }
+    }
+
+    getSavedElementsDataAll(snTransHistSn) {
+        if (this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+            };
+            return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    this.elementIdSn = data.stepSn;
+                    return this.getSavedElementsDataAllByMinStepSn(data.stepSn, snTransHistSn); // ModuleSn
+                }
+            });
+        }
+    }
+
+    getSavedElementsDataAllByMinStepSn(minStepSn, snTransHistSn) {
+        if (minStepSn) {
+            let params = {
+                "moduleSn":      minStepSn,
+                "snTransHistSn": snTransHistSn,
+                "businessUnit":  this.userData.businessUnit
+            };
+            return this.shopFloorExecutionService.getSavedCustomElementDataForSnAll(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    $log.info('customElementsData', data.customElementsData);
+                    if (data.customElementsData) {
+                        this.customElementsDataFromDb = data.customElementsData;
+                        this.updateView(data.customElementsData);
+                        return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
+                    }
                 }
             });
         }
@@ -4738,6 +4787,7 @@ class ShopFloorExecutionController extends ComponentController {
                         break;
                     }
                 }
+                data.screenName = "shopData";
                 customElementDataDTO.push(data);
             });
         }
@@ -4831,6 +4881,7 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                     if (data) {
+                        data.screenName = "shopData";
                         customElementDataDTO.push(data);
                     }
                 }
@@ -5778,8 +5829,9 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     getLowerLevelGridConfig(userCanEdit, isSerialized) {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(this.vari[0], userCanEdit, isSerialized);
+        gridConfig.columns = this.shopFloorExecutionService.getLowerLevelGridColumns(self, userCanEdit, isSerialized);
         gridConfig.columnAutoWidth = true;
         gridConfig.keyExpr = "id";
         gridConfig.editing = {
@@ -5810,6 +5862,47 @@ class ShopFloorExecutionController extends ComponentController {
             if (e.data.isConfigComplete === 'T') {
                 e.cancel = true;
             }
+        };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
+            superCustomizeColumns(columns);
+            if (refreshColumnOnly) {
+                return;
+            }
+            $.each(columns, function (index, col) {
+                if (col.dataField === 'inventoryItemNumber') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.inventoryItemNumber) {
+                            container.append(`${options.data.inventoryItemNumber} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openItemNumberFindForm('${options.rowIndex}')"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.inventoryItemNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openItemNumberFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
+                }
+            });
         };
         gridConfig.onEditorPreparing = (e) => {
             this.tcDetailService.onEditorPreparing(e);
@@ -5900,7 +5993,7 @@ class ShopFloorExecutionController extends ComponentController {
                 this.newData.data = angular.copy(e.newData);
                 this.newData.rowId = angular.copy(e.oldData.id);
                 this.tcDetailService.rowUpdating(e, this);
-                //     this.traceabilityEdited = true;
+                this.traceabilityEdited = true;
                 // } else {
                 //     if ( !e.oldData.isInserted ) {
                 //         e.oldData.isModified = true;
@@ -5990,10 +6083,16 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     refreshTcGrid() {
-        let tcllGrid = getGridInstance(this.tcLowerLevelGridContainer);
-        tcllGrid.columnOption("ulSerialNumber", "visible", this.isSerialized);
-        tcllGrid.columnOption("ulLotCode", "visible", !this.isSerialized);
-        tcllGrid.refresh();
+        this.timeout( () => {
+            let tcllGrid = getGridInstance(this.tcLowerLevelGridContainer);
+            tcllGrid.columnOption("ulSerialNumber", "visible", this.isSerialized);
+            tcllGrid.columnOption("ulLotCode", "visible", !this.isSerialized);
+            if (this.abortRefresh) {
+                this.abortRefresh = false;
+            } else {
+                tcllGrid.refresh();
+            }
+        }, 0);
     }
 
     clickApplyChanges() {
@@ -7747,8 +7846,15 @@ class ShopFloorExecutionController extends ComponentController {
         this.submitData.invItemNumber = '';
     }
 
+    openItemNumberFindForm(idx) {
+        this.selectedTab = 'mtffrtraceability';
+        this.itemRowIdx = idx;
+        openInventoryItemNumberFindForm(this);
+    }
+
     openInventoryItemNumberFindForm(selectedTab) {
         this.selectedTab = selectedTab;
+        this.itemRowIdx = -1;
 
         openInventoryItemNumberFindForm(this);
 
@@ -7760,8 +7866,26 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     selectInventoryItemNumberFind(data) {
-        this.submitData.invItemNumber = data.inventoryItemNumber;
-        angular.element('#' + this.selectedTab).trigger('click');
+        $log.info("selectInventoryItemNumberFind data: ", data);
+        if (this.itemRowIdx >= 0) {
+            let datagrid = getGridInstance(this.tcLowerLevelGridContainer);
+            datagrid.selectRowsByIndexes( [ this.itemRowIdx ]);
+            let selectedRowsData = datagrid.getSelectedRowsData();
+            let old = selectedRowsData[0].inventoryItemNumber;
+            if ( old != data.inventoryItemNumber ) {
+                selectedRowsData[0].inventoryItemNumber = data.inventoryItemNumber;
+                selectedRowsData[0].isModified = true;
+                // this.tcLowerLevelList[this.itemRowIdx].inventoryItemNumber = data.inventoryItemNumber;
+                // this.tcLowerLevelList[this.itemRowIdx].isModified = true;
+                this.traceabilityEdited = true;
+                this.abortRefresh = true;
+            }
+        } else {
+            this.submitData.invItemNumber = data.inventoryItemNumber;
+        }
+        this.timeout( () => {
+            angular.element('#' + this.selectedTab).trigger('click');
+        }, 0);
     }
 
     keypressOnInvItemNumber(keyEvent, element) {
