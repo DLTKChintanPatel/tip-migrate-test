@@ -1,4 +1,4 @@
-// LINT_TAG 7935DC86DA5B5820FCCC08381BADA3513202E9317E14B14D13C00FDE557FE82
+// LINT_TAG D4B6CC4D391BC0DDA4085D9BC99B014CEE3347F0A6AE637EB70B7F34BE036157
 'use strict';
 import $log from 'hlog';
 
@@ -29,6 +29,15 @@ class sfeInstructionsService {
 
     startWorkOrderOperation(request) {
         return this.dataService.startWorkOrderOperation(request).then(result => result.data);
+    }
+
+    getSavedCustomElementDataForSnAll(request) {
+        return this.dataService.getSavedCustomElementDataForSnAll(request).then(result => result.data);
+    }
+
+    getAllCustomElements(params) {
+        $log.info("getAllCustomElements");
+        return this.dataService.getAllCustomElements(params).then(result => result.data);
     }
 
     static factory(dataService) {

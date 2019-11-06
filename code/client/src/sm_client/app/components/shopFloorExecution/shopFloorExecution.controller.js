@@ -1,4 +1,4 @@
-// LINT_TAG D2235ACC8D48C26FC050476130D4228C1729FF58A061307D8C6468C982C66D84
+// LINT_TAG 69F3B3001BE971259E2E3D2F991DDDEA43529F544F28192365A2E7CB35205106
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3071,7 +3071,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.checkForTimeLapseWarning(true).then(() => {
             let promise1 = this.loadCustomElements();
             Promise.all([ promise1 ]).then(() => {
-                let promise2 = this.getSavedElementsData();
+                let promise2 = this.getSavedElementsDataAll();
                 Promise.all([ promise2 ]).then(() => {
                     if (!this.validateCustomDataCalculationSegment()) {
                         this.$state.go('sfeoperations');
@@ -4370,6 +4370,49 @@ class ShopFloorExecutionController extends ComponentController {
                         self.incompleteSerialNumbers = data.data.gSerialUnassigned;
                     }
                     self.updatePieceLevelElementsData(dataFromDb);
+                }
+            });
+        }
+    }
+
+    getSavedElementsDataAll(snTransHistSn) {
+        if (this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+            };
+            return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    this.elementIdSn = data.stepSn;
+                    return this.getSavedElementsDataAllByMinStepSn(data.stepSn, snTransHistSn); // ModuleSn
+                }
+            });
+        }
+    }
+
+    getSavedElementsDataAllByMinStepSn(minStepSn, snTransHistSn) {
+        if (minStepSn) {
+            let params = {
+                "moduleSn":      minStepSn,
+                "snTransHistSn": snTransHistSn,
+                "businessUnit":  this.userData.businessUnit
+            };
+            return this.shopFloorExecutionService.getSavedCustomElementDataForSnAll(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    $log.info('customElementsData', data.customElementsData);
+                    if (data.customElementsData) {
+                        this.customElementsDataFromDb = data.customElementsData;
+                        this.updateView(data.customElementsData);
+                        return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
+                    }
                 }
             });
         }

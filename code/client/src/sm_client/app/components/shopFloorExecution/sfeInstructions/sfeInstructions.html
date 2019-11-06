@@ -47,15 +47,15 @@
                 <!-- <div id="instructionsMemoContainer" dx-html-editor="vm.getEditorConfigInsMemo()"></div> -->
                 <div>
                     <div style="display:inline-block; margin-bottom:2px">
-                        <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Beginning" ng-disabled="!vm.allowPrevInstDataCapture()" ng-click="vm.firstRecordDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
-                        <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Back" ng-disabled="!vm.allowPrevInstDataCapture()" ng-click="vm.prevRecordDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
-                        <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Forward" ng-disabled="!vm.allowNextInstDataCapture()" ng-click="vm.nextRecordDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
-                        <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="End" ng-disabled="!vm.allowNextInstDataCapture()" ng-click="vm.lastRecordDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Beginning" ng-disabled="!vm.allowPrevInstDataCapture()" ng-click="vm.firstRecordInstDataCapture()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Back" ng-disabled="!vm.allowPrevInstDataCapture()" ng-click="vm.prevRecordInstDataCapture()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="Forward" ng-disabled="!vm.allowNextInstDataCapture()" ng-click="vm.nextRecordInstDataCapture()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
+                        <button class="btn btn-md btn-sm btn-default" ng-hide="!vm.snTransHistSnList" title="End" ng-disabled="!vm.allowNextInstDataCapture()" ng-click="vm.lastRecordInstDataCapture()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                         <button class="btn btn-md btn-sm btn-default" title="save" ng-click="vm.saveInstCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.customElementsUpdated"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                         <button class="btn btn-md btn-sm btn-default" title="cancel" ng-click="vm.cancelInstCustomElementsData()" ng-disabled="vm.domain.sfeViewOnly || !vm.customElementsUpdated"><i class="glyphicon glyphicon-remove noMargin"></i></button>            
                     </div>
                 </div>
-                <div id="memoDiv" class="row"></div>
+                <div id="opInstDiv" class="row"></div>
                 <attachmentbar class="dropup" settings="vm.instructionAttachSettings"></attachmentbar>
             </div>
             <!--image-->

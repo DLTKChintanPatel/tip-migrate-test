@@ -1,4 +1,4 @@
-// LINT_TAG 1A43EF4AC6F3ADD7899892743F0B0293D913F2002D6E902D5D5AAACB1AF5A9D6
+// LINT_TAG 81F379A6813897B6E2F012977684B747FAF1ECDBC0F5654C802DEC69D1A45FF7
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -780,7 +780,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
         elementToView.isReadOnly = true;
-        elementToView.isVisible = elementToView.dataCaptureLevel == "O" ? true : false; //Hide piece level elements from screen. we need to display it in grid instead
+        elementToView.isVisible = true; //Hide piece level elements from screen. we need to display it in grid instead
         elementToView.canDelete = false;
         elementToView.isDataModified = false;
         elementToView.embeddedHtml = true;

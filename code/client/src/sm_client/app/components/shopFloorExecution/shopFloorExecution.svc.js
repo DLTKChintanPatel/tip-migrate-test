@@ -1,4 +1,4 @@
-// LINT_TAG 208979C4AAEA5FF8FCD40DA11809AFDAB05B9473E41C69F1AAE6612E7D14B53B
+// LINT_TAG D35F7E9C7A0C7632E2FB9B751AB43BC30AA23CB34D6C955F3B6341AFEDE48439
 'use strict';
 import $log from 'hlog';
 
@@ -65,6 +65,10 @@ class ShopFloorExecutionService {
 
     saveCustomElementDataForSn(request) {
         return this.dataService.saveCustomElementDataForSn(request).then(result => result.data);
+    }
+
+    getSavedCustomElementDataForSnAll(request) {
+        return this.dataService.getSavedCustomElementDataForSnAll(request).then(result => result.data);
     }
 
     getMinStepSn(request) {
