@@ -1,4 +1,4 @@
-// LINT_TAG A4E2EF5B676FF8F38B877FE9DFDE6A8DAB2121622C27DC32C48C8A58B47A1BC3
+// LINT_TAG 6651A9768E56DD24742C86E66C0EF78C032BE2F7993BB4309E6BF7A681AB784F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -56,7 +56,7 @@ class LinkedNcCreationPromptController {
                     }
                 }
             }
-            if (this.lettersForCreateNCListData.length > 0) {
+            if (this.lettersForCreateNCListData.length > 1) {
                 //view Multi select letter modal
                 angular.element('#letterSelectForNc').modal('show');
                 let gridInstance = getGridInstance(this.letterDataGridContainer);
@@ -70,6 +70,9 @@ class LinkedNcCreationPromptController {
                     columns.push(newColumn);
                     gridInstance.refresh();
                 }
+            } else if (this.lettersForCreateNCListData.length == 1) {
+                this.selectedLetters = this.lettersForCreateNCListData;
+                this.initNC();
             } else {
                 this.warningMessage = this.vari[0].LINKED_NC_ALREADY_EXIST;
                 angular.element('#warningMessLinedNcCreate').modal('show');
@@ -82,7 +85,7 @@ class LinkedNcCreationPromptController {
                     return;
                 }
             }
-            let selectedLetters = this.selectLinesNotSerialNumbers ? this.parentLines : this.serialList;
+            this.selectedLetters = this.selectLinesNotSerialNumbers ? this.parentLines : this.serialList;
             this.initNC();
         } else {
             if (this.defaultLine[this.ncDataField]) {
