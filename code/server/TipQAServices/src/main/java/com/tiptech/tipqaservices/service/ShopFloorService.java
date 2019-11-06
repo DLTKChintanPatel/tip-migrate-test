@@ -1,4 +1,4 @@
-// LINT_TAG 72DCA4E2AF309D650C8503C236F9E5A996A4C7EEF1DD909F36F31360B1637C0A
+// LINT_TAG D80E0575B9B7F585742B4BB829D1D490C5C12CCF6E0B68E2CD8DB2F6047261DD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,7 +32,6 @@ import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderOperationStepsDAO;
-import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
@@ -52,20 +51,19 @@ import com.tiptech.tipqadatamodel.domain.GSerialAssign;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
 import com.tiptech.tipqadatamodel.domain.GUiElements;
-import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderType;
+import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.GtMaster;
 import com.tiptech.tipqadatamodel.domain.GtMasterUsage;
 import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.OperationTimeLapseData;
-import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.domain.SfeClock;
+import com.tiptech.tipqadatamodel.domain.SfePwadmin;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnCustomData;
 import com.tiptech.tipqadatamodel.domain.SnSetup;
-import com.tiptech.tipqadatamodel.dto.BaseDTO;
-import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
 import com.tiptech.tipqadatamodel.domain.SnTransCurr;
@@ -74,7 +72,9 @@ import com.tiptech.tipqadatamodel.domain.SnTransHist;
 import com.tiptech.tipqadatamodel.domain.SnTransSpecInstRel;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.AssignedSerialNumberForWorkOrderResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
+import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.FindFormRouteCodeRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GSerialAssignDTO;
@@ -84,50 +84,53 @@ import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRout
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordResponseDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.OperationCustomElement;
-import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
-import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
-import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
-import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
-import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
-import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
-import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.RoutingDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionConcatenatedDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDTO;
+import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SFETraceableItemDTO;
+import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWorkOrderDTO;
+import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnSetupDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransSnDTO;
-import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsDTO;
 import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.SpecificInstructionQueryResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.UidDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
 import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderOperationsResponseDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
+import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
+import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
@@ -175,7 +178,6 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
@@ -3554,6 +3556,7 @@ public class ShopFloorService {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
         response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request));
         response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request));
+//        response.setgWorkOrdersPickLists(shopFloorDAO.);
         return response;
     } 
     
@@ -3568,7 +3571,21 @@ public class ShopFloorService {
             }
         }
         return response;
-    } 
+    }
+
+    public BaseDTO createOrUpdateGWorkOrdersPickList(UpdateGWorkOrdersPickListRequestDTO req) {
+        BaseDTO response = new BaseDTO();
+        GWorkOrdersPickList gWorkOrdersPickList = new GWorkOrdersPickList();
+        BeanUtils.copyProperties(req, gWorkOrdersPickList);
+        gWorkOrdersPickList.setComponent(req.getPartNumber());
+        gWorkOrdersPickList.setComponentDesc(req.getPartDesc());
+        gWorkOrdersPickList.setBatchLotCode(req.getLotNumber());
+
+        //@TODO
+        //if new record we need to set sequence no. If not we need to fetch gwork orders record. then update.
+        shopFloorDAO.saveOrUpdate(gWorkOrdersPickList);
+        return response;
+    }
     
     public BaseDTO updateSnTransactionRecord(UpdateSnTransactionRecordRequestDTO request) throws Exception {
         BaseDTO response = new BaseDTO();

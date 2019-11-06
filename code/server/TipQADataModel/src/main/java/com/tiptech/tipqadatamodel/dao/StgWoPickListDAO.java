@@ -1,4 +1,4 @@
-// LINT_TAG F68F31A2414B7C1973365B86EB9AFA72AD37BBEE97B6053A7C992392AAD327DB
+// LINT_TAG 55ED9A9A466F9FE6071EF51B59675DC846DCBF736E9321D7B403153612B15DD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -462,5 +462,6 @@ public class StgWoPickListDAO {
         stgWoPickList.setLlComponentBomConfigId(stgWoPickList.validate("LL_COMPONENT_BOM_CONFIG_ID", stgWoPickList.getLlComponentBomConfigId(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setHostMrpType(stgWoPickList.validate("HOST_MRP_TYPE", stgWoPickList.getHostMrpType(), 20, false, logId, agentInfo, agentLog, currentTime, logs));
         stgWoPickList.setHostOrganization(stgWoPickList.validate("HOST_ORGANIZATION", stgWoPickList.getHostOrganization(), 10, false, logId, agentInfo, agentLog, currentTime, logs));
+        stgWoPickList.setPlanningGroup(stgWoPickList.validate("PLANNING_GROUP", stgWoPickList.getPlanningGroup(), 30, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 }

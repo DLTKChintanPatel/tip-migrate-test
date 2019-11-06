@@ -1,4 +1,4 @@
-// LINT_TAG BFB75ADB549A8B085B82109DBA4D9A91EB3BBFAC7456CB5CC99F3D60F9F8B51
+// LINT_TAG E759076BF4B1CC80422CDF7A4B046A3CED496DBD369495B221C26F77A35C40E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,12 +13,14 @@ import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWaitingOperationRoutingRecordAndRouteCodeTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.OpenWOWithWaitingOperationRoutingRecordsUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
+import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
+import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEClockResponseDTO;
-import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
-import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEInstructionDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEOperationNotesResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageDTO;
@@ -26,19 +28,24 @@ import com.tiptech.tipqadatamodel.dto.SFEToolUsageRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEToolUsageSaveResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SFEUpdateOperationNotesRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SaveDataClockOnClockOffRequestDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateGWorkOrdersPickListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
+import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
+import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
+import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
+import com.tiptech.tipqadatamodel.dto.pwAdminRequestDTO;
+import com.tiptech.tipqadatamodel.dto.sfePwAdminResponseDTO;
 import com.tiptech.tipqadatamodel.dto.snSetupResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
-import com.tiptech.tipqadatamodel.dto.RouteCodeTemplateListUpdateDTO;
 import com.tiptech.tipqaservices.dto.RouteCodeTemplateAndOpenWOWaitingOperationRoutingRecordListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEClockOnValidationsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataRequestDTO;
-import com.tiptech.tipqadatamodel.dto.SFELowerLevelTransactMaterialGridDataResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SFEWitnessTransSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.SfeClockOnOffResponseDTO;
-import com.tiptech.tipqadatamodel.dto.SnTransactionsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateWorkOrderOperationStepsRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WorkInstructionListRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnRequestDTO;
 import com.tiptech.tipqaservices.dto.MinStepSnResponseDTO;
 import com.tiptech.tipqaservices.dto.SFEClockDTO;
@@ -61,15 +68,9 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListRequestDTO;
 import com.tiptech.tipqaservices.dto.WorkOrderSnOperationsListResponseDTO;
 import com.tiptech.tipqaservices.service.ShopFloorService;
-import com.tiptech.tipqadatamodel.dto.SnTransHistReponseDTO;
-import com.tiptech.tipqadatamodel.dto.TCMAllocationStatusListResponseDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateLotTransactionRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.UpdateSnTransactionRecordRequestDTO;
-import com.tiptech.tipqadatamodel.dto.WoOpStepResultDTO;
 import com.tiptech.tipqaservices.dto.GetGSerialAssignRecordsRequestDTO;
 import com.tiptech.tipqaservices.dto.GetOpenWorkOrdersResponseDTO;
 import com.tiptech.tipqaservices.dto.GetRouteOperationStepsForMassUpdateRequestDTO;
@@ -1050,6 +1051,22 @@ public class ShopFloorController {
         try {
             if (req != null && req.validate()) {
                 response = shopFloorService.updateLotTransactionRecord(req);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+
+    @RequestMapping(value = "sf/updateGWorkOrdersPickList", method = RequestMethod.PUT)
+    public BaseDTO createOrUpdateGWorkOrdersPickList(@RequestBody UpdateGWorkOrdersPickListRequestDTO req) {
+        BaseDTO response = null;
+        try {
+            if(req != null && req.validate()) {
+                response = shopFloorService.createOrUpdateGWorkOrdersPickList(req);
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

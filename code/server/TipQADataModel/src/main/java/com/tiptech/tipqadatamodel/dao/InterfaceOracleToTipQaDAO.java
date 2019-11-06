@@ -1,4 +1,4 @@
-// LINT_TAG 325DDA4B62D5571B398CDE1EB1FFB9155EEAF0A9CE50ABDA063723357FEA64CF
+// LINT_TAG DE296773751D9781942B6122F0BE1D567BAB5143FF2CB68492B6491FF8A4AA45
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1872,7 +1872,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "LOT_NUMBER ," +
                 "SERIAL_NUMBER ," +
                 "LL_BOM_CONFIG_ID,   " +
-                "TRANSACTION_QUANTITY " +
+                "TRANSACTION_QUANTITY, " +
+                "LOCATOR_ID, " +
+                "PROJECT_ID, " +
+                "TASK_ID, " +
+                "PLANNING_GROUP, " +
+                "TRANSACTION_ID " +
                 "from TIPQA_WO_PICK_LIST_V ");
         woPicklistSql.append("WHERE 1=1 ");
 
@@ -1960,12 +1965,22 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setWarehouse(stgWoPickList.getHostOrganization());
 
                     Long transQty = (queryResult[index] != null )? ((BigDecimal) queryResult[index]).longValue() : null;
-
+                    index++;
                     if (transQty != null && transQty < 0 ) {
                         stgWoPickList.setrStatus("P");
                     } else {
-                        stgWoPickList.setrStatus(("I"));
+                        stgWoPickList.setrStatus("I");
                     }
+                    BigDecimal locatorId  = (BigDecimal) queryResult[index++];
+                    BigDecimal projectId  = (BigDecimal) queryResult[index++];
+                    BigDecimal taskId  = (BigDecimal) queryResult[index++];
+                    stgWoPickList.setPlanningGroup((String) queryResult[index++]);
+                    BigDecimal transactionId = (BigDecimal) queryResult[index];
+
+                    stgWoPickList.setLocatorId(locatorId == null ? null : locatorId.longValue());
+                    stgWoPickList.setProjectId(projectId == null ? null : projectId.longValue());
+                    stgWoPickList.setTaskId(taskId == null ? null : taskId.longValue());
+                    stgWoPickList.setTransactionId(transactionId == null ? null : transactionId.longValue());
 
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
                     if (hostRecordDate.after(currentDate)) {

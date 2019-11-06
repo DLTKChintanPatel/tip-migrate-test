@@ -1,4 +1,4 @@
-// LINT_TAG 2762B336A982D1F6D440814CD473B9455FFF46E19EE6BE36DD595DA0B3AC7EEC
+// LINT_TAG BE30A8A72622C584E6880857E9E8C3A50FCE794B9C258DBCE112D0B0968D23E1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
@@ -1882,4 +1883,13 @@ public class ShopFloorDAO extends BaseDAO {
         List<SnSpecInstructions> RouteCodeList = cr.list();
         return RouteCodeList;
     }
+
+    public List<GWorkOrdersPickList> getGWorkOrdersPickListRecords(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
+       //@TODO
+        //what is the key to fecth data?
+        //awaiting feedback
+
+        return  new ArrayList<>();
+    }
+
 }
