@@ -1,4 +1,4 @@
-// LINT_TAG EB55488A79F6526C2C545657B34890F5C886F58D3182C015DE91271BB4E8F53D
+// LINT_TAG 48B308A4460C3E46386C10E92EBEA1FF3D670B3626DA64D52D2E3B316A698D73
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -26,7 +26,24 @@ class AuditIdentificationController extends AuditProcessController {
         this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
         this.auditamsn = $stateParams.amsn;
-        console.log('toStateData', this.auditParams);
+        this.showRecordLinkData = false;
+        //if redirected from an am-link
+        let url = new URL(window.location.href);
+        console.log("URLLLLLLLLLLLLLLLLLL: ",url);
+        if (url && url.searchParams && url.searchParams.get("amsn"))  {
+            let amsn = url.searchParams.get("amsn");
+            if (amsn && !this.domain.ignoreUrl) {
+                this.auditamsn = amsn;
+                this.auditParams = [];
+                //need to clear the amsn from URL
+                this.domain.ignoreUrl = true;
+                this.showRecordLinkData = true;
+            }
+        } else {
+            this.auditamsn = $stateParams.amsn;
+        }
+
+        console.log('toStateData--------', this.auditParams);
         this.auditIdentificationData = "";
         this.domain.amRecord = "";
         this.parentScope = $scope.$parent.$parent.vm;
@@ -160,7 +177,7 @@ class AuditIdentificationController extends AuditProcessController {
         this.initAttachmentBars();
         this.initUISortingOptions();
         //Do not load data if fromState is UI config
-        if (this.auditParams) {
+        if (this.auditParams && this.showRecordLinkData == false) {
             this.loadAuditIdentificationData(this.auditParams);
             this.domain.setAuditIdentificationParams(this.auditParams);
         } else if (this.auditamsn) {

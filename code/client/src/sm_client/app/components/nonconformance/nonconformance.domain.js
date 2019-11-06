@@ -25,6 +25,8 @@ class NonconformanceDomain {
         this.lockedNcsn = 0;
         this.modLinkList = [ 'NC', 'CH', 'RI', 'IP' ];
         this.allSelectedListRows = [];
+        this.currentSelectedLetter = "";
+        this.currentSelectedLine = "";
     }
 
     dumpToLog () {
@@ -49,6 +51,8 @@ class NonconformanceDomain {
         this.isNcLotControlled = false;
         this.isNcSerialized = false;
         this.highestLetter = '';
+        this.currentSelectedLetter = "";
+        this.currentSelectedLine = "";
         this.clearMemoText();
     }
 

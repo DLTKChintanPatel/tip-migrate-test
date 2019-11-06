@@ -1,4 +1,4 @@
-// LINT_TAG 4948BAD44C81E0BC7B447325DAFCEE479BC3924EA3F3EB6930D82B0126C6D2BF
+// LINT_TAG 7B64FE235A126D2AFD9D59457189FB19E6DCD5E2494BBB76F496A2010117915F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -164,6 +164,20 @@ class TransferController extends ComponentController {
                         "dmsn": url.searchParams.get("dmsn")
                     };
                     if (state !== "" && params.dmsn !== "") {
+                        this.$state.go(state, params, { "inherit": false });
+                        return;
+                    }
+                }
+            }
+
+            //This is for redirecting to AM identification from other app
+            if (this.userData.menuAccessMap.AMfrmAMAudit384 && url && url.searchParams) {
+                let state = url.searchParams.get("state");
+                if (state && state.includes("app.auditprocess")) {
+                    let params = {
+                        "amsn": url.searchParams.get("amsn")
+                    };
+                    if (state !== "" && params.amsn !== "") {
                         this.$state.go(state, params, { "inherit": false });
                         return;
                     }

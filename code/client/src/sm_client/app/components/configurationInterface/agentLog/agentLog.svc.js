@@ -1,4 +1,4 @@
-// LINT_TAG E8671FC8AE38F668509B4F145C4FE9674A4F961D691E5C6DF15EB0FD53872F83
+// LINT_TAG 30C5BDF45F4173D2F4E2D8A5DF87A1B376A96DE87511DC1984F32ED31DDD371E
 'use strict';
 import $log from 'hlog';
 
@@ -10,13 +10,15 @@ class agentLogService {
     getAgentLogGridColumns(lang) {
         let columns = [
             {
-                "alignment":    'left',
-                "dataField":    'logDate',
-                "caption":      lang.LOG_DATE,
-                "dataType":     'datetime',
-                "format":       "dd/MM/yyyy hh:mm:ss a",
-                "width":        100,
-                "allowSorting": false
+                "alignment":      'left',
+                "dataField":      'logDate',
+                "caption":        lang.LOG_DATE,
+                "dataType":       'datetime',
+                "format":         "dd/MM/yyyy hh:mm:ss a",
+                "width":          100,
+                "allowSorting":   false,
+                "allowFiltering": false,
+                "allowSearching": false
             },
             // {
             //     "alignment": 'center',
@@ -34,9 +36,12 @@ class agentLogService {
             //     "caption":   lang.AGENT_TYPE
             // },
             {
-                "alignment": 'left',
-                "dataField": 'logTrace',
-                "caption":   lang.LOG_TRACE
+                "alignment":      'left',
+                "dataField":      'logTrace',
+                "caption":        lang.LOG_TRACE,
+                "allowSorting":   false,
+                "allowFiltering": false,
+                "allowSearching": false
             },
             // {
             //     "alignment": 'center',

@@ -1,4 +1,4 @@
-// LINT_TAG 6D9152E81D231D0D9DFB9394740F73326177B3A3129FE8CF4FD91C31D2E19C6F
+// LINT_TAG 574862E7C791E4B8F4A933BF2B05D2CA84B3ADEDBB381C14D85958DFEE851DFC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -2363,7 +2363,7 @@ class ComplaintHandlingController extends ComponentController {
                         this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
                         angular.element('#warningMessCh').modal('show');
                     } else {
-                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn });
+                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.$state.current.name });
                     }
                 });
         } else {
@@ -2393,7 +2393,7 @@ class ComplaintHandlingController extends ComponentController {
                         this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
                         angular.element('#warningMessCh').modal('show');
                     } else {
-                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn });
+                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.$state.current.name });
                     }
                 });
         }
