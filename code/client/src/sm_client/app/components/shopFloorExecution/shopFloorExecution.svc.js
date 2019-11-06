@@ -1,4 +1,4 @@
-// LINT_TAG D35F7E9C7A0C7632E2FB9B751AB43BC30AA23CB34D6C955F3B6341AFEDE48439
+// LINT_TAG B42CA8F575A11DD1C0639C06770DA86036B306ADFC8E6404B3B16956296D2003
 'use strict';
 import $log from 'hlog';
 
@@ -274,7 +274,8 @@ class ShopFloorExecutionService {
         return columns;
     }
 
-    getLowerLevelGridColumns(lang, userCanEdit, isSerialized) {
+    getLowerLevelGridColumns(self, userCanEdit, isSerialized) {
+        let lang = self.vari[0];
         $log.info("getLowerLevelGridColumns: ", userCanEdit);
         let businessUnitObj = this.dataService.getUser().getUserData().businessUnitObj;
         let serialNumberLookup = {
@@ -432,6 +433,47 @@ class ShopFloorExecutionService {
                     if (options.data.traceByWorkOrder === 'T') {
                         container.css('background-color', '#3693F8');
                     }
+                }
+            },
+            {
+                "alignment":          'center',
+                "dataField":          'softwareRequired',
+                "allowEditing":       userCanEdit,
+                "caption":            lang.SOFTWARE_REQUIRED,
+                "dataType":           'boolean',
+                "calculateCellValue": function ( data ) {
+                    let cellvalue = ( data.softwareRequired == 'T' || data.softwareRequired == true ) ? true : false;
+                    return cellvalue;
+                },
+                "setCellValue": function ( rowData, value ) {
+                    let old = rowData.softwareRequired;
+                    var newValue = ( value == true ? 'T' : 'F' ) ;
+                    this.defaultSetCellValue( rowData, newValue );
+                    if (newValue !== old) {
+                        self.traceabilityEdited = true;
+                        if (newValue === 'F') {
+                            rowData.softwareType = 'N';
+                        }
+                        if (newValue === 'T') {
+                            rowData.softwareType = 'C';
+                        }
+                    }
+                }
+            },
+            {
+                "alignment":    'center',
+                "dataField":    'softwareType',
+                "allowEditing": userCanEdit,
+                "caption":      lang.SOFTWARE_TYPE,
+                "lookup":       {
+                    "dataSource": function (options) {
+                        return {
+                            "store":  self.softwareTypes,
+                            "filter": options.data ? [ "SOFTREQ", "=", options.data.softwareRequired ] : null
+                        };
+                    },
+                    "valueExpr":   "ID",
+                    "displayExpr": "Name"
                 }
             },
             {

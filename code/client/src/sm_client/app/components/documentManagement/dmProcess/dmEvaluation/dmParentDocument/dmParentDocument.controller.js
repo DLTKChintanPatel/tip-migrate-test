@@ -1,4 +1,4 @@
-// LINT_TAG EB94D4948B9520CF8B2D09D07C227A0DD8DE745AACA01AE2A689B93B71F6B1D7
+// LINT_TAG 17F45735A101D91C9CAF78D39E142251F4EE31FC58472399C2F60B954D629806
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -416,7 +416,7 @@ class DmParentDocumentController extends dmEvaluationController {
         this.domain.findFormLoaded.tipdmcategoryfindform = true;
         this.timeout(() => {
             angular.element('#dmCategoryQuery').modal('show');
-            openDMCategoryFindForm(this);
+            openDMCategoryFindForm(this, this.domain.dmData.dmType.dmTypeCode);
         }, 0);
     }
 
@@ -2325,7 +2325,7 @@ class DmParentDocumentController extends dmEvaluationController {
                 "isValidationIconVisible": false
             },
             {
-                "id":                      23,
+                "id":                      '23b',
                 "elementType":             "searchableinput",
                 "displayLabelID":          "PROGRAM_CODE",
                 "isVisible":               true,
