@@ -1,4 +1,4 @@
-// LINT_TAG B976A6A1F51DF563A79766AD361368FE8CDD625DFAAE5D3713E84FC067E6E6A0
+// LINT_TAG 4FED091A8418F425A7E225B51C004CAE0982BF177B61FE41CF6BC6D1527472D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -17,6 +17,15 @@ public class CustomElementGetSaveDataRequestDTO {
     private long moduleSn;
     private long snTransHistSn;
     private String businessUnit;
+    private String screenName;
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
 
     public List<Long> getElementId() {
         return elementId;

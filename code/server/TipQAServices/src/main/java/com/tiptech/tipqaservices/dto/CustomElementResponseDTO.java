@@ -1,4 +1,4 @@
-// LINT_TAG CEF5B55FDBB9D8675EED297D5218FEC8912D853F64F16A87B70E73238FCCBDBE
+// LINT_TAG 524B99A9EDDCFF2D8DBD030DA7884DC0A96C74E399179286DFA31FF24452D296
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 
 package com.tiptech.tipqaservices.dto;
 
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 

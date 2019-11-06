@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="./../views/styles/dx.common.css">
     <link rel="stylesheet" href="./../views/styles/devExTheme.css">
     <link rel="stylesheet" href="./../views/assets/global/css/jquery.orgchart.min.css">
+    <link rel="stylesheet" href="./../views/assets/global/css/summernote-lite.css">
     <script src="./../views/scripts/jspdf.plugin.autotable.js"></script>
     <script src="./../views/scripts/html2pdf.bundle.js"></script>
 </head>
@@ -43,6 +44,10 @@
                             $.getScript("./../views/scripts/jquery.orgchart.min.js", function(data2, textStatus2, jqxhr2) {
                                 console.log("Orgchart loaded");
                             });
+                            $.getScript("./../views/scripts/summernote.min.js", function(data2, textStatus2, jqxhr2) {
+                                console.log("SummerNote loaded");
+                            });
+
                         }
                     });
                 }
