@@ -1,4 +1,4 @@
-// LINT_TAG C180626DE85F2DB20310520A720723D7C61B004C62DAF7C3927EF5E13A5D329
+// LINT_TAG 9386A45B653F9785640A495BD565BD7364978279EF50BC1CBED0357C611C5A91
 'use strict';
 import $log from 'hlog';
 import RiWarningController from '../riWarning.controller';
@@ -167,6 +167,25 @@ class RiWarningRecipientController extends RiWarningController {
                         }
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.lookupAssignedTo()"></i>`)(self.scope));
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.loginId,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    self.isDataModified = true;
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.lookupAssignedTo(  )">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -178,12 +197,12 @@ class RiWarningRecipientController extends RiWarningController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == "loginId") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.loginId = args.value;
-                    self.isDataModified = true;
-                };
-            }
+            // if (e.dataField == "loginId") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         e.row.data.loginId = args.value;
+            //         self.isDataModified = true;
+            //     };
+            // }
         };
 
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 5C6779AEA8DEEB94FAC5B692E076EF95298B5F1CDEB5E7AEADA5D42EC99155B2
+// LINT_TAG 5539ADFD211E5DB2990A75C4212DF74347002F2E995519C382AAF7B367A3F02D
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -513,15 +513,13 @@ class SmCommodityController extends SupplierMasterController {
                                 this.warningMessage = this.vari[0][message];
                             }
                             angular.element('#warningMess').modal('show');
-                            if (data.data.messageType == 'INFO' && data.data.refreshGrid) {
+                            if (data.data.messageType == 'INFO') {
                                 this.smCommodityGridData = data.data.smRecord;
                                 this.domain.dataEdited = false;
                             }
                         } else {
-                            if (data.data.refreshGrid) {
-                                this.smCommodityGridData = data.data.smRecord;
-                                this.domain.dataEdited = false;
-                            }
+                            this.smCommodityGridData = data.data.smRecord;
+                            this.domain.dataEdited = false;
                         }
                     });
             }

@@ -1,4 +1,4 @@
-// LINT_TAG A487F34858D9031E32DF53FC4ED96ABE755985506345782E477B26A090AD39F3
+// LINT_TAG 7D0EE8C80F3B8D0DF415A85FFC28F6CD4D4D07A5C75AAED73D2C7DD6453D470F
 'use strict';
 import $log from 'hlog';
 import TmJobToSkillController from '../tmJobToSkill.controller';
@@ -17,7 +17,7 @@ import {
 
 class TmJobToSkillRelationController extends TmJobToSkillController {
     constructor(tmJobToSkillRelationService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $location, $timeout, $compile, tmJobToSkillService, messageDialogBoxService) {
-        super("tmJobToSkillRelation", tmJobToSkillService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("tmJobToSkillRelation", tmJobToSkillService, dataService, $state, tmJobToSkillDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -46,8 +46,8 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
 
     loadData() {
         let params = {
-            jobCode: this.domain.currentSelectedRecord.jobCode,
-            businessUnit: this.userData.businessUnit
+            "jobCode":      this.domain.currentSelectedRecord.jobCode,
+            "businessUnit": this.userData.businessUnit
         };
         this.tmJobToSkillRelationService.getTmJobCodeToSkillRelationList(params).then(data => {
             if (data.message) {
@@ -66,8 +66,8 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
             this.tmJobToSkillRelationListData = angular.copy(this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode]);
         }
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.tmJobToSkillRelationListData.slice(),
-            paginate: false
+            "store":    this.tmJobToSkillRelationListData.slice(),
+            "paginate": false
         });
         let index = this.tmJobToSkillRelationListData.findIndex(row => row.skillLevel == this.domain.currentSelectedRelation.skillLevel);
         this.domain.currentSelectedRelation = index > -1 ? this.tmJobToSkillRelationListData[index] : this.tmJobToSkillRelationListData[0];
@@ -86,18 +86,18 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.export = {
-            enabled: true
+            "enabled": true
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
+            "mode": 'infinite'
         };
         gridConfig.height = 500;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": !self.domain.screenReadOnly,
         };
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -116,7 +116,7 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                     e.component.selectRowsByIndexes(0);
                     self.tmJobToSkillRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.tmJobToSkillRowData) {
-                        this.domain.currentSelectedRelation = self.tmJobToSkillRowData
+                        this.domain.currentSelectedRelation = self.tmJobToSkillRowData;
                     }
                 } else if (lastSelectedRow) {
                     this.changeSelectedRow();
@@ -198,6 +198,26 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillLevelFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.skillLevel,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             });
         };
@@ -256,10 +276,10 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
             return row;
         });
         let params = {
-            jobCodeToSkillRelationList: skillLevelList,
-            jobCode: this.domain.currentSelectedRecord.jobCode,
-            isNew: true,
-            businessUnit: this.userData.businessUnit
+            "jobCodeToSkillRelationList": skillLevelList,
+            "jobCode":                    this.domain.currentSelectedRecord.jobCode,
+            "isNew":                      true,
+            "businessUnit":               this.userData.businessUnit
         };
         this.tmJobToSkillRelationService.saveOrUpdateRecord(params).then(data => {
             if (data.message) {
@@ -278,8 +298,8 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                     this.domain.originalRelationData[this.domain.currentSelectedRecord.jobCode] = angular.copy(this.tmJobToSkillRelationListData);
                 }
                 this.mapSource = new DevExpress.data.DataSource({
-                    store: this.tmJobToSkillRelationListData.slice(),
-                    paginate: false
+                    "store":    this.tmJobToSkillRelationListData.slice(),
+                    "paginate": false
                 });
                 this.clearDomainFlags();
                 this.changeSelectedRow();
@@ -289,14 +309,14 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
 
     createNewTmJobToSkillRelation() {
         let newRecord = {
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit,
         };
         this.tmJobToSkillRelationListData.push(newRecord);
         this.domain.currentTmJobToSkillRelationGridResults.push(newRecord);
         this.mapSource = new DevExpress.data.DataSource({
-            store: this.tmJobToSkillRelationListData.slice(),
-            paginate: false
+            "store":    this.tmJobToSkillRelationListData.slice(),
+            "paginate": false
         });
         this.domain.currentSelectedRelation = newRecord;
         this.changeSelectedRow();
@@ -309,15 +329,15 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
             if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
                 this.deleteRelation();
             }
-        })
+        });
     }
 
     deleteRelation() {
         let params = {
-            jobCodeToSkillRelationList: [this.domain.currentSelectedRelation],
-            jobCode: this.domain.currentSelectedRecord.jobCode,
-            isDeleting: true,
-            businessUnit: this.userData.businessUnit
+            "jobCodeToSkillRelationList": [ this.domain.currentSelectedRelation ],
+            "jobCode":                    this.domain.currentSelectedRecord.jobCode,
+            "isDeleting":                 true,
+            "businessUnit":               this.userData.businessUnit
         };
         let tmJobCodeToSkillsPk = this.domain.currentSelectedRelation.tmJobCodeToSkillsPk;
         this.tmJobToSkillRelationService.saveOrUpdateRecord(params).then(data => {
@@ -379,11 +399,11 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
             }
             this.domain.currentSelectedRelation.skillLevel = this.domain.currentSelectedRelation.skillLevel.toUpperCase();
             let params = {
-                jobCodeToSkillRelationList: [this.domain.currentSelectedRelation],
-                jobCode: this.domain.currentSelectedRecord.jobCode,
-                isDeleting: false,
-                isNew: this.domain.newRecord ? true : false,
-                businessUnit: this.userData.businessUnit
+                "jobCodeToSkillRelationList": [ this.domain.currentSelectedRelation ],
+                "jobCode":                    this.domain.currentSelectedRecord.jobCode,
+                "isDeleting":                 false,
+                "isNew":                      this.domain.newRecord ? true : false,
+                "businessUnit":               this.userData.businessUnit
             };
 
             this.tmJobToSkillRelationService.saveOrUpdateRecord(params).then(data => {
@@ -394,7 +414,6 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                     if (data.duplicateEntry) {
                         this.showWarningMessage('A_DUPLICATE_SKILL_LEVEL_RECORD_EXIST');
                     } else if (data.jobCodeToSkillRelationList && data.jobCodeToSkillRelationList.length) {
-
                         this.domain.currentSelectedRelation = data.jobCodeToSkillRelationList[0];
                         this.domain.currentTmJobToSkillRelationGridResults.forEach((row, i) => {
                             if (row.skillLevel == this.domain.currentSelectedRelation.skillLevel) {
@@ -417,8 +436,8 @@ class TmJobToSkillRelationController extends TmJobToSkillController {
                             });
                         }
                         this.mapSource = new DevExpress.data.DataSource({
-                            store: this.tmJobToSkillRelationListData.slice(),
-                            paginate: false
+                            "store":    this.tmJobToSkillRelationListData.slice(),
+                            "paginate": false
                         });
                         this.clearDomainFlags();
                         this.changeSelectedRow();

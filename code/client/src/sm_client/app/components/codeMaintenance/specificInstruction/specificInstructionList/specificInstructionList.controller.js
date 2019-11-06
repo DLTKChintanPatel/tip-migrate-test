@@ -1,4 +1,4 @@
-// LINT_TAG C1862A1B103BDEA2059CCB24EEC6FB69D9F3702C57892D8E25022E005EAB1564
+// LINT_TAG F938CC8347F0B2AEC527E4B752F856B20B3BE76E038226DD56333AC41460B9A7
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -42,6 +42,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
             }
+            this.getOperationStepsOfRoutingUnderMFGPlan();
         } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
         }
@@ -62,7 +63,19 @@ class SpecificInstructionListController extends SpecificInstructionController {
         });
         $scope.$on('MANUFACTURING_PLAN_RECORD_CHANGED', function(event, arg) {
             self1.domain.clearDomain();
+            self1.getOperationStepsOfRoutingUnderMFGPlan();
+            self1.domain.goToFormViewWithSingleInst = true;
             self1.loadData();
+        });
+
+        $scope.$on('CURRENT_OPERATION_SWITCH_TOGGLED', function(event, arg) {
+            self1.domain.goToFormViewWithSingleInst = true;
+            self1.filterSpecInstGrid();
+        });
+
+        $scope.$on( 'OPERATION_STEP_SELECTION_CHANGED', function ( event, args ) {
+            self1.domain.goToFormViewWithSingleInst = true;
+            self1.filterSpecInstGrid();
         });
 
         this.mapSource = new DevExpress.data.DataSource({
@@ -97,10 +110,10 @@ class SpecificInstructionListController extends SpecificInstructionController {
             if (this.domain.specificInstructionGridData && this.domain.specificInstructionGridData.length < 1) {
                 this.getSpecificInstructionForPlan();
             } else {
-                this.specificInstructionGridData = this.domain.specificInstructionGridData;
+                this.filterSpecInstGrid();
             }
         } else if (this.domain.specificInstructionGridData) {
-            this.specificInstructionGridData = this.domain.specificInstructionGridData;
+            this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);
         } else {
             this.specificInstructionGridData = [];
         }
@@ -130,9 +143,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
                     "store":    this.domain.specificInstructionGridData.slice(),
                     "paginate": false
                 });
-                this.specificInstructionGridData = this.domain.specificInstructionGridData;
-                this.domain.firstLoad = true;
-                this.domain.currentSelectedSpecificInstructionRecord = {};
+                this.filterSpecInstGrid(true);
             }
         });
     }
@@ -265,6 +276,27 @@ class SpecificInstructionListController extends SpecificInstructionController {
         let dataGrid = getGridInstance(this.specificInstructionListGridContainer);
         var keys = dataGrid.getSelectedRowKeys();
         dataGrid.deselectRows(keys);
+    }
+
+    filterSpecInstGrid(firstLoad) {
+        if (this.domain.showCurrentOperationSelected && !this.objectIsEmpty(this.domain.selectedStep)) {
+            this.specificInstructionGridData = this.domain.specificInstructionGridData.filter(record =>
+                record.operationCode == this.domain.selectedStep.operationCode
+                && record.stepOrder == this.domain.selectedStep.stepOrder
+                && record.stepOrderSub == this.domain.selectedStep.stepOrderSub);
+            this.domain.currentSelectedSpecificInstructionRecord = {};
+            if (firstLoad) {
+                this.domain.firstLoad = true;
+            }
+            if (this.specificInstructionGridData.length == 1) {
+                this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionGridData[0];
+                if (this.domain.goToFormViewWithSingleInst) {
+                    document.getElementById("tab_2_spec").click();
+                }
+            }
+        } else {
+            this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);
+        }
     }
 }
 

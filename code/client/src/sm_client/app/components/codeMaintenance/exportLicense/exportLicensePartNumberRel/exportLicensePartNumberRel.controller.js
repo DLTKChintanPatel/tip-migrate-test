@@ -1,4 +1,4 @@
-// LINT_TAG 22A06CDB87B83C06886D5C14113AC3A804DDBD7A9C959BAB582BA9FD7F244BAC
+// LINT_TAG 6F37E1A775980A0358F4E43542ED36D12A8E8AAE1C5B2BCB6A3CF65607AF8ED3
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from '../exportLicense.controller';
@@ -174,8 +174,34 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridUpperPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridUpperPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.partNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.isUpdated = "T";
+                                    let params = {
+                                        "partNumber":   options.data.partNumber,
+                                        "businessUnit": options.data.businessUnit
+                                    };
+                                    self.getUpperLevelPartRevListInfo(params, false);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridUpperPartFieldModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -184,10 +210,10 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'partNumber' ) {
-                e.editorElement.addClass( "uppercase" );
-                self.columnValueChanged(e, "partNumber");
-            }
+            // if ( e.dataField == 'partNumber' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     self.columnValueChanged(e, "partNumber");
+            // }
             // }
         };
         gridConfig.onEditingStart = (e) => {
@@ -660,8 +686,34 @@ class ExportLicensePartNumberRelController extends ExportLicenseController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridLowerPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridLowerPartFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.partNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.isUpdated = "T";
+                                    let params = {
+                                        "partNumber":   options.data.partNumber,
+                                        "businessUnit": options.data.businessUnit
+                                    };
+                                    self.getUpperLevelPartRevListInfo(params, false);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridLowerPartFieldModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }

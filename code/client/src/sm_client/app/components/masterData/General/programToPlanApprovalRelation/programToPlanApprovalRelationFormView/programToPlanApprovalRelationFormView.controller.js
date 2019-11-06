@@ -1,4 +1,4 @@
-// LINT_TAG A460B749C1308178B4C0ADE1AC36B80FA8EBDFF70C575EFAC568AB59D87953AD
+// LINT_TAG A250CD3CD5D05AF9037580852A96220FBF120DAB0719037DC2E81832C8E016F4
 'use strict';
 import $log from 'hlog';
 import ProgramToPlanApprovalRelationController from '../programToPlanApprovalRelation.controller';
@@ -146,6 +146,28 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.loginid,
+                                "maxLength": 8,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value.toLowerCase);
+                                    self.domain.relationDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridLoginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -159,13 +181,13 @@ class ProgramToPlanApprovalRelationFormViewController extends ProgramToPlanAppro
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "loginid") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.loginid = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "loginid") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.loginid = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

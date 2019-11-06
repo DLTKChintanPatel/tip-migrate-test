@@ -101,6 +101,7 @@ class FaiInspectController extends FaiController {
 
     newRecord ( self ) {
         self.domain.setCurrentRecordToNew();
+        self.domain.currentRecord.businessUnit = self.userData.businessUnit;
         self.setSelections();
         this.noReview = this.domain.currentRecord.faiComplete == 'T' ? false : true;
         self.initAttachmentBars();

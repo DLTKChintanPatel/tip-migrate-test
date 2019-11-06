@@ -1,4 +1,4 @@
-// LINT_TAG 5D325B3E6CCCFA6C2DB69B38DD936DC2D61A3643A789B61A6B6FEB969466F3BD
+// LINT_TAG BC6CCCE654A032822367C5D810B5A90F70F9C10F227C3514D3BD75C4FFF1DB17
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -154,6 +154,27 @@ class CaTypeRelStandardTextController extends CaTypeController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridStandardTextFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.messagenum,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridStandardTextFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -167,13 +188,13 @@ class CaTypeRelStandardTextController extends CaTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "messagenum") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.messagenum = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "messagenum") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.messagenum = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 9A863522CA721FFD235B3AC68FAC0B2EE2340BF547DA6AB1D5C59B5898EC5EB2
+// LINT_TAG 47B0D8C28F9DE2878F06C53E9C9CB466281F146419E12AC8B69AE291AE13B141
 'use strict';
 import $log from 'hlog';
 import dmDepartmentToApprovalRelationController from '../dmDepartmentToApprovalRelation.controller';
@@ -181,13 +181,14 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == "approvalGroup") {
-                e.editorOptions.onValueChanged = (args) => {
-                    e.row.data.approvalGroup = args.value;
-                    this.domain.recordEdited = true;
-                    this.refreshDataGrid();
-                };
-            } else if (e.dataField == "asmntOrder") {
+            // if (e.dataField == "approvalGroup") {
+            //     e.editorOptions.onValueChanged = (args) => {
+            //         e.row.data.approvalGroup = args.value;
+            //         this.domain.recordEdited = true;
+            //         this.refreshDataGrid();
+            //     };
+            // }
+            if (e.dataField == "asmntOrder") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.asmntOrder = args.value;
                     this.domain.recordEdited = true;
@@ -266,6 +267,28 @@ class dmDepartmentToApprovalRelationFormViewController extends dmDepartmentToApp
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.approvalGroup,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    this.domain.recordEdited = true;
+                                    this.refreshDataGrid();
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }

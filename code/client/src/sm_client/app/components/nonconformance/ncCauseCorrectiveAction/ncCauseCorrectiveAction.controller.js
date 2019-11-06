@@ -357,9 +357,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     bindDataToScreen () {
         this.ncDomainData = this.domain.getNcData();
         // this.caLineItem = this.caDomainData.calineCaCo[0];
-        this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, 'A' );
+        let currentLetter = 'A';
+        if (this.domain.currentSelectedLetter) {
+            currentLetter = this.domain.currentSelectedLetter;
+        }
+        this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, currentLetter );
         if ( !this.objectIsEmpty( this.ncLineItem ) ) {
-            this.scope.currentNumber = 0;
+            this.scope.currentNumber = this.getNumberFromLetter(this.ncLineItem.ncLetter);
             this.scope.letterHighest = this.getHighestNCLine( this.ncDomainData.nclinesCaCo ).ncLetter;
             this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         }
@@ -458,6 +462,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( this.isStatusViewOnly ) {
             this.scope.currentNumber = index;
             this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+            this.domain.currentSelectedLine = "";
             this.loadCustomElementsData( this.ncLineItem.ncLetter );
             this.checkModifyNclineC();
             this.updateViews();
@@ -465,6 +471,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.saveData().then( () => {
                 this.scope.currentNumber = index;
                 this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+                this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                this.domain.currentSelectedLine = "";
                 this.loadCustomElementsData( this.ncLineItem.ncLetter );
                 this.checkModifyNclineC();
                 this.updateViews();
@@ -536,8 +544,10 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.causeAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCause;
         this.correctiveActionAttachSettings.attachmentGrp = this.ncLineItem.attachGrpCa;
         this.resetMemoTextFlags();
-        this.loadMemoTextForLetter();
-        this.assignViewDataSources( this.generalView, this.NCDrawerView );
+        let promise1 = this.loadMemosForLine();
+        promise1.then( () => {
+            this.assignViewDataSources( this.generalView, this.NCDrawerView );
+        } );
     }
 
     updateMemosTextForLetter () {
@@ -568,7 +578,22 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         this.ncLineItem.isTextRevised = 'T';
     }
 
-    loadMemoTextForLetter () {
+    loadMemosForLine (  ) {
+        var deferred = this.$q.defer();
+        // if ( lineIndex > -1 && this.ncData.nclines.length > lineIndex ) {
+        let promise1 = this.loadCauseTextForLetter(  );
+        let promise2 = this.loadCorrActionMemoTextForLetter(  );
+        Promise.all( [ promise1, promise2 ] ).then( function () {
+            deferred.resolve( [] );
+        } );
+        // } else {
+        //     deferred.resolve( [] );
+        // }
+        return deferred.promise;
+    }
+
+    loadCauseTextForLetter() {
+        var deferred1 = this.$q.defer();
         let self = this;
         let causeMemoReqDto = {
             "moduleType":   "NC",
@@ -582,17 +607,27 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
             if ( caMemoText != null ) {
                 this.ncLineItem.causeDescription = caMemoText;
+                deferred1.resolve( [] );
             } else {
-                this.ncCaCoService.getMemoText( causeMemoReqDto )
+                return this.ncCaCoService.getMemoText( causeMemoReqDto )
                     .then( data => {
-                        self.ncLineItem.causeDescription = data.text;
-                        self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        if (causeMemoReqDto.mtsn == this.ncLineItem.causeMtsn) {
+                            self.ncLineItem.causeDescription = data.text;
+                            self.domain.setMemoText( causeMemoReqDto.mtsn, data.text );
+                        }
+                        deferred1.resolve( [] );
                     } );
             }
         } else {
             this.ncLineItem.causeDescription = '';
+            deferred1.resolve( [] );
         }
+        return deferred1.promise;
+    }
 
+    loadCorrActionMemoTextForLetter () {
+        var deferred2 = this.$q.defer();
+        let self = this;
         let correctMemoReqDto = {
             "moduleType":   "NC",
             "rStatus":      "A",
@@ -605,16 +640,23 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
 
             if ( coMemoText != null ) {
                 this.ncLineItem.correctiveActionDescription = coMemoText;
+                deferred2.resolve( [] );
             } else {
-                this.ncCaCoService.getMemoText( correctMemoReqDto )
+                return this.ncCaCoService.getMemoText( correctMemoReqDto )
                     .then( data => {
-                        self.ncLineItem.correctiveActionDescription = data.text;
-                        self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        if (correctMemoReqDto.mtsn == this.ncLineItem.correctMtsn) {
+                            self.ncLineItem.correctiveActionDescription = data.text;
+                            self.domain.setMemoText( correctMemoReqDto.mtsn, data.text );
+                        }
+                        deferred2.resolve( [] );
                     } );
             }
         } else {
             this.ncLineItem.correctiveActionDescription = '';
+            deferred2.resolve( [] );
         }
+
+        return deferred2.promise;
     }
 
     saveCauseAttachments ( attachmentGrp ) {
@@ -947,6 +989,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     changeState () {
+        this.clearSelectedLetterAndLine();
         if ( this.ncRecord.ncStatus == 'WPD' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy');
             let isAutoDisplayPopup75 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 75) : false;

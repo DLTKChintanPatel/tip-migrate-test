@@ -1,4 +1,4 @@
-// LINT_TAG DC967F85276B442C9D3EA38D092C272F0517664D096E091AF09249AD1D6E7F23
+// LINT_TAG B217A31D825A971B4E015F92094C459E64C77754E49B4C1FEE115489CE9AD486
 'use strict';
 import $log from 'hlog';
 import CommodityCodeController from '../commodityCode.controller';
@@ -63,11 +63,6 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
         this.commodityCodeLoginIdRelationListGridConfig = this.commodityCodeLoginIdRelationSetGridConfig( this );
     }
 
-    loginIdFindFormGridClickOK ( data ) {
-        $log.info( 'queryhit: ', data );
-        //TODO: take data from find form query and use create/update function
-    }
-
     commodityCodeLoginIdRelationSetGridConfig ( self ) {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig.columns = this.getCommodityCodeLoginIdRelationGridColumns( this.vari[0] );
@@ -115,7 +110,30 @@ class CommodityCodeLoginIdRelationController extends CommodityCodeController {
                             container.append(` `);
                         }
                         let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
-                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.RStatus == 'I' || vm.currentSelectedRecord.businessUnit !== vm.userData.businessUnit || (vm.domain.recordEdited && ${options.rowIndex} != ${selectedRelationIndex})" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                        if (!(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.$scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.loginid,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                }
+                            });
+                        let selectedRelationIndex = options.component.getRowIndexByKey(this.selectedRelationKey);
+                        if (!(this.domain.viewOnly || this.domain.currentSelectedRecord.RStatus == 'I' || this.currentSelectedRecord.businessUnit !== this.userData.businessUnit || (this.domain.recordEdited && options.rowIndex != selectedRelationIndex))) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
                     };
                 }
             } );

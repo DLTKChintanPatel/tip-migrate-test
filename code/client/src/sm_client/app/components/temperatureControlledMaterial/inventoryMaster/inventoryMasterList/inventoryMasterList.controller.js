@@ -310,11 +310,11 @@ class InventoryMasterListController extends InventoryMasterController {
     massUpdateClickOk() {
         if (this.newInvnStatus) {
             let params = {
-                "newInvnStatus":   this.newInvnStatus,
-                "massComments":    this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
-                "inverntoryList":  this.selectedRowsDataForMassUpdate.map(row=> row.tcmInventoryPk),
-                "businessUnit":    this.userData.businessUnit,
-                "attachmentGroup": this.massAttachmentGrp
+                "newInvnStatus":    this.newInvnStatus,
+                "massComments":     this.massCommentsText ? this.removeHeadAndBodyTagsFromHTML(this.massCommentsText) : "",
+                "inverntoryPkList": this.selectedRowsDataForMassUpdate.map(row=> row.tcmInventoryPk),
+                "businessUnit":     this.userData.businessUnit,
+                "attachmentGroup":  this.massAttachmentGrp
             };
             this.dataService.massUpdateInventoryList(params).then(data =>{
                 if (data.data.message) {

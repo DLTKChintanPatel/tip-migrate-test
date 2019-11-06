@@ -1,4 +1,4 @@
-// LINT_TAG F306A8C9D64A0F58EE29B5514013DFF1D51114267BAA5EDE832A376AF674B974
+// LINT_TAG DDD5E1A0D10213EC65F05948251ABA9682B0121FB570E2AFCC7FF836D26DBEB5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -13,6 +13,7 @@ import { openProgramFindForm } from '../common/programFindForm/programFindForm.c
 import { openContractFindForm } from '../common/contractFindForm/contractFindForm.controller';
 import { openTwoPaneForm } from '../common/twoPaneForm/twoPaneForm.controller';
 import { openProcessCodeFindForm } from '../common/processCodeFindForm/processCodeFindForm.controller';
+import { openStepOrderFindForm } from '../common/stepOrderFindForm/stepOrderFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
 import { checkItemMasterControl } from '../common/itemMasterControlForm/itemMasterControlForm.controller';
 import { openDataSegmentFindForm } from '../common/dataSegmentFindForm/dataSegmentFindForm.controller';
@@ -41,6 +42,7 @@ class IpInspectController extends ComponentController {
         this.disableProcessCodeDelete = true;
         this.domain.showIpInspectHeader = true;
         this.savingNewIpRecord = false;
+        this.findFormLoaded = {};
         this.scope = $scope;
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         $log.info( "IPAccess: ", this.domain.IPAccess );
@@ -706,28 +708,30 @@ class IpInspectController extends ComponentController {
                 "maxlength":        "15"
             },
             {
-                "id":             "stepOrder",
-                "elementType":    "number",
-                "displayLabelID": "STEP_ORDER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "newRec",
-                "bindValue":      "stepOrder",
-                "maxlength":      "10"
+                "id":               "stepOrder",
+                "elementType":      "searchablenumber",
+                "displayLabelID":   "STEP_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "stepOrder",
+                "ngClickEventName": "openStepOrderFindForm",
+                "maxlength":        "10"
             },
             {
-                "id":             "stepOrderSub",
-                "elementType":    "number",
-                "displayLabelID": "SUB_STEP_ORDER",
-                "isVisible":      true,
-                "isReadOnly":     false,
-                "isRequired":     false,
-                "drawRedBorder":  false,
-                "dataSourceName": "newRec",
-                "bindValue":      "stepOrderSub",
-                "maxlength":      "10"
+                "id":               "stepOrderSub",
+                "elementType":      "searchablenumber",
+                "displayLabelID":   "SUB_STEP_ORDER",
+                "isVisible":        true,
+                "isReadOnly":       false,
+                "isRequired":       false,
+                "drawRedBorder":    false,
+                "dataSourceName":   "newRec",
+                "bindValue":        "stepOrderSub",
+                "ngClickEventName": "openStepOrderFindForm",
+                "maxlength":        "10"
             },
             {
                 "id":               "project",
@@ -1054,6 +1058,7 @@ class IpInspectController extends ComponentController {
                             }
                             self.domain.currentIpRecordIndex = idx < 0 ? 0 : idx;
                             self.domain.currentIpGridResults[self.domain.currentIpRecordIndex] = data.ipRec;
+                            self.domain.ipSelectRow =  self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
                             self.scope.$broadcast( 'IP_RECORD_CHANGED' );
                         } else if ( data.ipRec ) {
                             self.domain.ipInspectListGridData.push( data.ipRec );
@@ -1749,6 +1754,7 @@ class IpInspectController extends ComponentController {
         this.newRec.enumTypes = this.enums.iptype;
         if (isInitiating) {
             this.newRec = this.domain.ipSelectRow;
+            this.newRec.enumTypes = this.enums.iptype;
             if (this.domain.ipDtoOrig) {
                 this.domain.ipDto = angular.copy(this.domain.ipDtoOrig);
             }
@@ -2947,6 +2953,7 @@ class IpInspectController extends ComponentController {
                     if (this.$state.current.name.includes("shopfloorexecution.sfeipinspect")) {
                         this.$state.go( "app.shopfloorexecution.sfeipinspect.sfeipinspectident", {},  { "reload": 'app.shopfloorexecution.sfeipinspect.sfeipinspectident' } );
                     } else if (this.$state.current.name.includes("app.ipinspect")) {
+                        this.domain.ipSelectRow.inspStatus = ipStatusChange;
                         this.$state.go( "app.ipinspect.ipinspectident", {},  { "reload": 'app.ipinspect.ipinspectident' } );
                     }
                 }
@@ -3398,6 +3405,21 @@ class IpInspectController extends ComponentController {
             }
         }
         return customElementDataDTO;
+    }
+
+    openStepOrderFindForm() {
+        this.findFormLoaded.stepOrder = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            openStepOrderFindForm(this, this.newRec.workOrder, this.newRec.operationCode);
+        }, 0);
+    }
+
+    stepOrderFindFormGridClickOK(selectedRow) {
+        if (selectedRow.length > 0 && selectedRow[0].workOrder) {
+            this.newRec.stepOrder = selectedRow[0].stepOrder;
+            this.newRec.operationCode = selectedRow[0].operationCode;
+            this.newRec.stepOrderSub = selectedRow[0].stepOrderSub;
+        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 9FE16AAC0E0EC3E5AD1C94295036C35FE16E2D51EE049F48E0D0B2664BB1F47A
+// LINT_TAG E46D3BF705F8398F20F5E6946D3A1B6DA125CCBD89F404C05C79DA030F141130
 'use strict';
 import $log from 'hlog';
 import ExportLicenseController from './../exportLicense.controller';
@@ -170,8 +170,31 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" style="pointer-events: auto;cursor:pointer" ng-disabled="vm.isScreenReadOnlyGrid" ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                        if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" style="pointer-events: auto;cursor:pointer" ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.countryCode,
+                                "maxLength": 3,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    options.data.isUpdated = "T";
+                                    self.dataChangedInGrid();
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit || self.isScreenReadOnlyGrid) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "ng-click="vm.openGridCountryCodeFieldModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -180,12 +203,12 @@ class ExportLicenseCountryCodeRelController extends ExportLicenseController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'countryCode' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 3;
-                self.columnValueChanged(e, "countryCode");
-            }
+            // if ( e.dataField == 'countryCode' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 3;
+            //     self.columnValueChanged(e, "countryCode");
             // }
+            // // }
         };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);

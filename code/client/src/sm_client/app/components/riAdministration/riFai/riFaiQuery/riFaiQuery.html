@@ -1,148 +1,156 @@
 <div role="tabpanel" class="tab-pane active" id="fai_query" style="margin-bottom: 100px">
     <div class="white-bk">
-        <div class="row">
-            <div class="pull-right margin-betn-divs">
-                <div class="div-display-inline">
-                    <button class="btn btn-md btn-primary" ng-click="vm.clearFaiQuery()">{{vm.vari[0].CLEAR}}</button>
-                </div>
-                <div class="div-display-inline">
-                    <button class="btn btn-md btn-primary" ng-click="vm.runFaiQuery()">{{vm.vari[0].OK}}</button>
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-6 col-sm-12">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
-                    <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+        <div class="row margin-btn-rows">
+            <div class="col-sm-4 pull-right">
+                <div class="row">
+                    <div class="div-display-inline">
+                        <button class="btn btn-md btn-primary pull-right" ng-click="vm.clearFaiQuery()">{{vm.vari[0].CLEAR}}</button>
+                    </div>
+                    <div class="div-display-inline">
+                        <button class="btn btn-md btn-primary pull-right" ng-click="vm.runFaiQuery()">{{vm.vari[0].OK}}</button>
+                    </div>
                 </div>
             </div>
         </div>
         <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
-                    <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.partRevision" name="none" autocomplete="off">
+            <div class="col-md-5 col-sm-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_NUMBER}}">{{vm.vari[0].PART_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-5 has-feedback">
+                        <input type="text" maxlength="50" class="form-control uppercase" ng-model="vm.domain.queryData.partNumber" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openPartFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_REVISION}}">{{vm.vari[0].PART_REVISION}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" maxlength="10" class="form-control" ng-model="vm.domain.queryData.partRevision" name="none" autocomplete="off">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{vm.vari[0].MANUFACTURER}}</label>
+                    </div>
+                    <div class="col-md-5 has-feedback">
+                        <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.queryData.manufacturer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
+                    </div>
+                    <div class="col-md-5 has-feedback">
+                        <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.vnumber" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <select ng-model="vm.domain.queryData.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList"></select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_FAI}}">{{vm.vari[0].DATE_FAI}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.firstDate">
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PART_TYPE}}">{{vm.vari[0].PART_TYPE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <select class="form-control" ng-model="vm.domain.queryData.partType" ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline"></select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FAI_TYPE}}">{{vm.vari[0].FAI_TYPE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <select class="form-control" ng-model="vm.domain.queryData.faiType" ng-options=' x for x in ["","P","F"]' style="width:auto; display:inline"></select>
+                    </div>
+                </div>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}">{{vm.vari[0].REVIEWED_BY}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.reviewedBy" tolowercase="true" name="none" autocomplete="off">
+                    </div>
                 </div>
             </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4 col-sm-8">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].MANUFACTURER}}">{{vm.vari[0].MANUFACTURER}}</label>
-                    <input type="text" maxlength="25" class="form-control" ng-model="vm.domain.queryData.manufacturer" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.queryManufacturer()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"/></span>
+            <div class="col-md-5 col-sm-12">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_REVIEWED}}">{{vm.vari[0].DATE_REVIEWED}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.reviewDate">
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4 col-sm-8">
-                <div class="equal-margin has-feedback">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER}}">{{vm.vari[0].SUPPLIER}}</label>
-                    <input type="text" maxlength="30" class="form-control" ng-model="vm.domain.queryData.vnumber" capitalize="true" ng-blur="vm.validateSupplierAndGetSiteCodes()" name="none" autocomplete="off"><span ng-click="vm.openSupplierFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SUPPLIER_CODE}}">{{vm.vari[0].SUPPLIER_CODE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.queryData.faiOrgCode" name="none" autocomplete="off">
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SITE_CODE}}">{{vm.vari[0].SITE_CODE}}</label>
-                    <select ng-model="vm.domain.queryData.siteCode" class="form-control" ng-options="temp for temp in vm.siteCodeList"></select>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off">
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_FAI}}">{{vm.vari[0].DATE_FAI}}</label>
-                    <input type="date" class="form-control" ng-model="vm.domain.queryData.firstDate">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="number" maxlength="10" class="form-control" ng-model="vm.domain.queryData.risn">
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4 col-sm-8">
-                <div class="pull-left">
-                    <label>{{vm.vari[0].PART_TYPE}}</label>
-                    <select class="form-control" ng-model="vm.domain.queryData.partType" ng-options=' x for x in ["","D","A"]' style="width:auto; display:inline"></select>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}">{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.faiComplete"></div>
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4 col-sm-8">
-                <div class="pull-left">
-                    <label>{{vm.vari[0].FAI_TYPE}}</label>
-                    <select class="form-control" ng-model="vm.domain.queryData.faiType" ng-options=' x for x in ["","P","F"]' style="width:auto; display:inline"></select>
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.completedBy" tolowercase="true" name="none" autocomplete="off">
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REVIEWED_BY}}">{{vm.vari[0].REVIEWED_BY}}</label>
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.reviewedBy" tolowercase="true" name="none" autocomplete="off">
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <input type="date" class="form-control" ng-model="vm.domain.queryData.dateCompleted">
+                    </div>
                 </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REVIEWED}}">{{vm.vari[0].DATE_REVIEWED}}</label>
-                    <input type="date" class="form-control" ng-model="vm.domain.queryData.reviewDate">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SUPPLIER_CODE}}">{{vm.vari[0].SUPPLIER_CODE}}</label>
-                    <input type="text" maxlength="15" class="form-control" ng-model="vm.domain.queryData.faiOrgCode" name="none" autocomplete="off">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-5 col-sm-10">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].PO_NUMBER}}">{{vm.vari[0].PO_NUMBER}}</label>
-                    <input type="text" maxlength="20" class="form-control" ng-model="vm.domain.queryData.poNumber" capitalize="true" name="none" autocomplete="off">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-4 col-sm-8">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].SEQUENCE_NUMBER}}">{{vm.vari[0].SEQUENCE_NUMBER}}</label>
-                    <input type="number" maxlength="10" class="form-control" ng-model="vm.domain.queryData.risn">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="pull-left">
-                    <label>{{vm.vari[0].FIRST_ARTICLE_INSPECTION_COMPLETE}}</label>
-                    <div id="chargeVChkBox" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.faiComplete"></div> 
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-3 col-sm-6">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].COMPLETED_BY}}">{{vm.vari[0].COMPLETED_BY}}</label>
-                    <input type="text" maxlength="8" class="form-control" ng-model="vm.domain.queryData.completedBy" tolowercase="true" name="none" autocomplete="off">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-2 col-sm-6">
-                <div class="equal-margin">
-                    <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_COMPLETED}}">{{vm.vari[0].DATE_COMPLETED}}</label>
-                    <input type="date" class="form-control" ng-model="vm.domain.queryData.dateCompleted">
-                </div>
-            </div>
-        </div>
-        <div class="row">
-            <div class="col-md-12">
-                <div class="pull-left">
-                    <label>{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}</label>
-                    <div id="hardCopy" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.hardCopy"></div> 
+                <div class="row margin-btn-rows">
+                    <div class="col-md-5">
+                        <label class="pull-right" ng-attr-title="{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}">{{vm.vari[0].HARD_COPY_PRINTOUT_ON_FILE}}</label>
+                    </div>
+                    <div class="col-md-5">
+                        <div id="hardCopy" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.domain.queryData.hardCopy"></div>
+                    </div> 
                 </div>
             </div>
         </div>

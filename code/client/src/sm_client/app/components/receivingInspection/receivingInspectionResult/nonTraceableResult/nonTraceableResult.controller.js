@@ -1,4 +1,4 @@
-// LINT_TAG CB9C90B2A6F84963564052C2CE1439056EF50C346C56AC6A264EA912B8695E7C
+// LINT_TAG D10CDB066D5E8E131A8DDCBE497C191AF4CF8A8EEAA4F0215C517172A11C1B4C
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -157,6 +157,26 @@ class NonTraceableResultController extends RIResultController {
                             container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})"></i>`)(this.scope));
                         }
                     };
+                    // col.editCellTemplate = (cellElement, options) => {
+                    //     $('<div>')
+                    //         .appendTo(cellElement)
+                    //         .dxTextBox({
+                    //             "value":     options.data.ncnumber,
+                    //             "inputAttr": {
+                    //                 'style': "text-transform: uppercase"
+                    //             },
+                    //             "onValueChanged": (e) => {
+                    //                 options.setValue(e.value ? e.value.toUpperCase() : '');
+                    //             }
+                    //         });
+                    //     if (options.data.ncnumber) {
+                    //         let template = "";
+                    //         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                    //         style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.navigateToLinkedDocument(${options.rowIndex})">`;
+                    //         template += `</i>`;
+                    //         cellElement.append(self.$compile(template)(self.scope));
+                    //     }
+                    // };
                 }
             });
         };

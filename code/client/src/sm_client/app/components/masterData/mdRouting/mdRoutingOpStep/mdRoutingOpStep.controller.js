@@ -1,4 +1,4 @@
-// LINT_TAG F639DBD66903AEF2202D14D0F57D3B27840B704EE1C08166D6034581B1C68EA3
+// LINT_TAG A8BE5B88800147953C7701C49000D8B685FED0B8C3804D3D71BE48B7637C74CF
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -419,6 +419,30 @@ class mdRoutingOpStepController extends mdRoutingController {
                         container.append(`${options.data.operationCode}`);
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.$scope));
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.operationCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.operationCode = e.value ? e.value.toUpperCase() : '';
+                                    self.fillRowOpCodeDesc(options.data);
+                                    self.opRecordedEdited = true;
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.$scope));
+                    };
                 }
             });
         };
@@ -436,18 +460,19 @@ class mdRoutingOpStepController extends mdRoutingController {
             // }
 
             if ( e.parentType == 'dataRow' ) {
-                if ( e.dataField == 'operationCode' ) {
-                    e.editorElement.addClass( "uppercase" );
-                    e.editorOptions.onValueChanged = function ( args ) {
-                        if (!self.opRecordedEdited) {
-                            self.selectedStepCopy = angular.copy(self.selectedStep);
-                        }
-                        e.row.data.operationCode = args.value.toUpperCase();
-                        self.fillRowOpCodeDesc(e.row.data);
-                        self.opRecordedEdited = true;
-                    };
-                    //e.editorOptions.maxLength = 20;
-                } else if ( e.dataField == 'launchExternalType' ) {
+                // if ( e.dataField == 'operationCode' ) {
+                //     e.editorElement.addClass( "uppercase" );
+                //     e.editorOptions.onValueChanged = function ( args ) {
+                //         if (!self.opRecordedEdited) {
+                //             self.selectedStepCopy = angular.copy(self.selectedStep);
+                //         }
+                //         e.row.data.operationCode = args.value.toUpperCase();
+                //         self.fillRowOpCodeDesc(e.row.data);
+                //         self.opRecordedEdited = true;
+                //     };
+                //     //e.editorOptions.maxLength = 20;
+                // }
+                if ( e.dataField == 'launchExternalType' ) {
                     e.editorElement.addClass( "uppercase" );
                     e.editorOptions.onValueChanged = function ( args ) {
                         if (!self.opRecordedEdited) {

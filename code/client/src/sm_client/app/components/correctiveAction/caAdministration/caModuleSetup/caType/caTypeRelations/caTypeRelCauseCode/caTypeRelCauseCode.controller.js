@@ -1,4 +1,4 @@
-// LINT_TAG 6FCE259C1C0DFEB8A157085F61F18DFE6A92CFE918D61053628211A2CBD6C396
+// LINT_TAG 23ED23AB37AB6BD7C866B8360EC81C017F13E77E5AAA7C53EC18E1D625BCC2D8
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -154,6 +154,27 @@ class CaTypeRelCauseCodeController extends CaTypeController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridCauseCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.causeCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridCauseCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -167,13 +188,13 @@ class CaTypeRelCauseCodeController extends CaTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "causeCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.causeCode = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "causeCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.causeCode = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

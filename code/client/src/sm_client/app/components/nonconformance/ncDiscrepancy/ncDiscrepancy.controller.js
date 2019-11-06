@@ -1,4 +1,4 @@
-// LINT_TAG 4FA13A5BBDF91F161DAD8E4E5E81C19D1A7E858D334A38EBA7EE1057B83CC788
+// LINT_TAG 3E0C2B0B99B21CF34BEE817AD9AEEEDED1BD9FBBBB1671025A7878BF15DE0D7E
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -684,8 +684,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 "id":                      "ncInvestigation",
                 "elementType":             "attachmentbarWithTextarea",
                 "displayLabelID":          "INVESTIGATION",
-                "isVisible":               true,
-                "isReadOnly":              false,
+                "isVisible":               false,
+                "isReadOnly":              true,
                 "isRequired":              false,
                 "dataSourceName":          "ncLineItem",
                 "bindValue":               "ncInvestigation",
@@ -820,10 +820,14 @@ class ncDiscrepancyController extends NonconformanceController {
             if ( this.ncRecord.ncSerials == 'T' || this.ncRecord.ncLotControlled == 'T' ) {
                 this.loadSerialAssignGridWithData();
             }
+            let currentNumber = 0;
             if (this.currentNumber && this.currentNumber > -1) {
                 this.ncLineItem = this.getNCLine( this.currentNumber );
             } else {
-                this.ncLineItem = this.getNCLine( 0 );
+                if (this.domain.currentSelectedLetter) {
+                    currentNumber = this.getNumberFromLetter(this.domain.currentSelectedLetter);
+                }
+                this.ncLineItem = this.getNCLine( currentNumber );
             }
             this.checkModifyNcline();
             // this.formatDate();
@@ -831,7 +835,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 if (this.currentNumber && this.currentNumber > -1) {
                     this.scope.currentNumber = this.currentNumber;
                 } else {
-                    this.scope.currentNumber = 0;
+                    this.scope.currentNumber = currentNumber;
                 }
                 this.scope.letterHighest = this.getHighestNCLine().ncLetter;
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
@@ -1335,7 +1339,7 @@ class ncDiscrepancyController extends NonconformanceController {
                 return;
             }
 
-            if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DESC_REQUIRED ) ) {
+            if ( this.isRequired( "ncDesc", this.ncLineItem.ncDesc, this.vari[0].NC_DISC_DESC_NOT_ENTERED ) ) {
                 deferred.reject( "nclines validation failed" );
                 return;
             } else if ( this.ncType.mustEnterNonconformDesc == "M" && this.isNullOrEmpty( this.ncLineItem.ncDesc ) ) {
@@ -1518,7 +1522,10 @@ class ncDiscrepancyController extends NonconformanceController {
             this.ncDiscrepancyService.validateSerialAllotment( params )
                 .then( data =>{
                     if ( data.message ) {
-                        this.warningMessage = data.avaliableSerialNums + " " + this.vari[0].UNASSIGNED_SERIAL_NUMS + " " + data.unassignedSerialNums + " " + this.vari[0].NOT_ALLOCATED;
+                        let message = this.vari[0].SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED;
+                        message = message.replace("%1%", data.avaliableSerialNums);
+                        message = message.replace("%2%", data.unassignedSerialNums);
+                        this.warningMessage = message;
                         angular.element( '#warningMessNcDiscrep' ).modal( 'show' );
                         deferred.reject( "serial allotment not valid" );
                     } else {
@@ -1784,7 +1791,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if ( this.domain.isShopFloorNc ) {
-                if ( ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
+                if ( ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
                     pass = false;
                     this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
                     angular.element ( '#warningMessNc' ).modal ( 'show' );
@@ -1935,6 +1942,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                     // this.eraseRedBorders();
                                     self.domain.setHighestLetter( self.scope.letterHighest );
                                     if ( self.ncRecord.ncStatus == 'SPR' || self.ncRecord.ncStatus == 'WPD' ) {
+                                        this.clearSelectedLetterAndLine();
                                         // this.$state.go('app.nonconformance.ncdiscrepancy', {}, {reload: true});
                                         let isAutoDisplayPopup75 = self.ncType ? (self.ncType.frcDsplyPrePop == 'T' && self.ncRecord.ncStatus == 'WPD' && self.ncType.typePrePopup == 75) : false;
                                         super.navigateToPage( 'ncdiscrepancy', { "autoDisplayPopup75": isAutoDisplayPopup75 }, true );
@@ -1953,6 +1961,7 @@ class ncDiscrepancyController extends NonconformanceController {
 
     changeState () {
         $log.info ( 'changeState from ' + this.ncRecord.ncStatus );
+        this.clearSelectedLetterAndLine();
         if ( this.ncRecord.ncStatus == 'WCA' ) {
             // this.$state.go('app.nonconformance.nccausecorrectiveaction');
             super.navigateToPage( 'nccausecorrectiveaction' );
@@ -1978,6 +1987,8 @@ class ncDiscrepancyController extends NonconformanceController {
         // No need to hit the server if we can't edit the data
         if ( this.isStatusViewOnly ) {
             this.ncLineItem = this.getNCLine( index );
+            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+            this.domain.currentSelectedLine = "";
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.checkModifyNcline();
             this.getAllocatedBasedOnLetter();
@@ -1986,6 +1997,8 @@ class ncDiscrepancyController extends NonconformanceController {
             //this.validateNclinesData( () => {
             this.saveData().then( () => {
                 this.ncLineItem = this.getNCLine( index );
+                this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                this.domain.currentSelectedLine = "";
                 this.loadCustomElementsData(this.ncLineItem.ncLetter);
                 this.checkModifyNcline();
                 this.getAllocatedBasedOnLetter();
@@ -2118,6 +2131,8 @@ class ncDiscrepancyController extends NonconformanceController {
         if ( this.ncType.forceProcessPre ) {
             this.ncLineItem.processCode = this.ncType.forceProcessPre;
         }
+        this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+        this.domain.currentSelectedLine = "";
         this.ncData.nclines.push( this.ncLineItem );
         this.scope.letterHighest = this.ncLineItem.ncLetter;
         this.customElementData = {};
@@ -2176,6 +2191,8 @@ class ncDiscrepancyController extends NonconformanceController {
                 this.scope.currentNumber--;
             }
             this.ncLineItem = this.getNCLine( this.scope.currentNumber );
+            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+            this.domain.currentSelectedLine = "";
             this.loadCustomElementsData(this.ncLineItem.ncLetter);
             this.scope.letterHighest = this.getHighestNCLine().ncLetter ? this.getHighestNCLine().ncLetter : '';
             this.checkModifyNcline();
@@ -2569,10 +2586,10 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.checkRecordLockStatus(this.ncRecord.ncsn).then( data => {
                             if (data.message) {
                                 this.warningMessage = this.getVariMessage(data.message);
-                                angular.element('#warningMessNcIdent').modal('show');
+                                angular.element('#warningMessNcDiscrep').modal('show');
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
-                                angular.element('#warningMessNcIdent').modal('show');
+                                angular.element('#warningMessNcDiscrep').modal('show');
                                 this.setScreenViewOnly(true);
                             } else {
                                 if (this.notificationService) {
@@ -3383,8 +3400,29 @@ class ncDiscrepancyController extends NonconformanceController {
                         } else {
                             container.append(`${""} `);
                         }
-                        if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="!vm.isPopup75ModalReadOnly && vm.openPnFindFormForPopup75(${options.rowIndex})"></i>`)(self.ncScope));
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isPopup75ModalReadOnly) {
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPnFindFormForPopup75(${options.rowIndex})"></i>`)(self.ncScope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.partNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.sPopup75ModalReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openPnFindFormForPopup75(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.ncScope));
                         }
                     };
                     col.validationRules = [
@@ -3400,13 +3438,14 @@ class ncDiscrepancyController extends NonconformanceController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "partNumber") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.partNumber = args.value ? args.value.toUpperCase() : "";
-                    self.relationDataEdited = true;
-                };
-            } else if (e.dataField == "serialNumber") {
+            // if (e.dataField == "partNumber") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.partNumber = args.value ? args.value.toUpperCase() : "";
+            //         self.relationDataEdited = true;
+            //     };
+            // }
+            if (e.dataField == "serialNumber") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.serialNumber = args.value ? args.value.toUpperCase() : "";

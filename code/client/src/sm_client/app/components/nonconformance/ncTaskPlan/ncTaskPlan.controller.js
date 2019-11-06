@@ -1,4 +1,4 @@
-// LINT_TAG B8B7460432A4358355D23BBBD5E5139790E79D58CC84AC00BAFC7E01EA2B1781
+// LINT_TAG E12B932947E08559B313F8D91B68E3D0754AAA43EF26FDBAF282E7EF4757717D
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -106,6 +106,12 @@ class NcTaskPlanController extends NonconformanceController {
         this.initAttachmentBars();
         this.loadTaskPlanGrid();
         this.applyEditCapabilities();
+        if (this.gridCanEdit) {
+            //Lock the record
+            if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
+                super.lockCa(this.ncRecord.ncsn);
+            }
+        }
     }
 
     initAttachmentBars () {
@@ -227,6 +233,22 @@ class NcTaskPlanController extends NonconformanceController {
                         }
                         container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.ncscope));
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.assignTo,
+                                "maxLength":      8,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self1.$compile(template)(self1.ncscope));
+                    };
                 }
             });
         };
@@ -338,9 +360,9 @@ class NcTaskPlanController extends NonconformanceController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
-                e.editorOptions.maxLength = 8;
-            }
+            // if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
+            //     e.editorOptions.maxLength = 8;
+            // }
         };
         gridConfig.onEditingStart = ( e ) =>{
             $log.info( 'onEditingStart', e );

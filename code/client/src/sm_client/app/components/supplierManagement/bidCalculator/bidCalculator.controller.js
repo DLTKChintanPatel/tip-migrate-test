@@ -1,4 +1,4 @@
-// LINT_TAG 938667031BF1442E685778730ABC5A9FA40B38AB204FFC16856EA3D1C09DD259
+// LINT_TAG 71D7C6C89F03F1D6F3DA9D4822A06FD292A8B3B991E8A84350C081340DF54147
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -258,6 +258,24 @@ class BidCalculatorController extends ComponentController {
                             container.append(`${""} `);
                         }
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridSupplierFindForm(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.supplierId,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridSupplierFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
                     };
                 }
                 if ( col.dataField === 'siteCode' ) {

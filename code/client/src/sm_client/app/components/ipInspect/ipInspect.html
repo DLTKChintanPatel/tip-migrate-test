@@ -8,9 +8,9 @@
                 : &nbsp; {{vm.domain.ipSelectRow.ipsn}}</div>
         
             <div class="pull-right">
-                <!-- <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">
+                <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">
                         {{ vm.vari[0].INITIATE }}
-                    </button> -->
+                    </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].BEGINNING}}" ng-disabled="!vm.allowPrevIP()" ng-click="vm.firstIP()">
                     <i class="glyphicon glyphicon-step-backward noMargin"></i>
                 </button>
@@ -321,6 +321,8 @@
 <tipwarehousefindform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tipwarehousefindform>
 
 <tiptwopaneform lang="vm.vari[0]" pagescope="vm" style="z-index: 1090;"></tiptwopaneform>
+
+<tipsteporderfindform lang="vm.vari[0]" pagescope="vm" ng-if="vm.findFormLoaded.stepOrder"></tipsteporderfindform>
 
 <!-- Process Code find Form -->
 <tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>

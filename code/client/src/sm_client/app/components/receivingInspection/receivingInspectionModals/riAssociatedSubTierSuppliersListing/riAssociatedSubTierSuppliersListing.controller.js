@@ -1,4 +1,4 @@
-// LINT_TAG DE5CD1053F2A2357A6921E3641D1DFA43FCB47CC983B3409CE19244CFED4FD6E
+// LINT_TAG 37FA35AB7E0F3591B6D3F7EECB7DFE58D6932E25CD06C5C1D76C5DB407B85B95
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -114,12 +114,13 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "supplierNumber") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.supplierNumber = args.value.toUpperCase();
-                };
-            } else if (e.dataField == 'supplierName') {
+            // if (e.dataField == "supplierNumber") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.supplierNumber = args.value.toUpperCase();
+            //     };
+            // }
+            if (e.dataField == 'supplierName') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.supplierName = args.value;
@@ -164,6 +165,24 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
                             container.append(`${""} `);
                         }
                         container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openSupplierFindForm(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.supplierNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSupplierFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
                     };
                 }
             });

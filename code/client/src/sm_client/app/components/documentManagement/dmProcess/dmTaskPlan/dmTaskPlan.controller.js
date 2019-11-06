@@ -1,4 +1,4 @@
-// LINT_TAG D2C6CAE5F743151FFEEA5607D5DE749EC045D83EB95169A38FECD6FA0E6E6967
+// LINT_TAG 2F5ECABB578F305D499741F9EFA7504F314ECE523AC8D1B4F7B87A14DBCB2DB8
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -218,6 +218,22 @@ class DmTaskPlanController extends dmProcessController {
                         }
                         container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.dmscope));
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.assignTo,
+                                "maxLength":      8,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
+                    };
                 }
             });
         };
@@ -321,9 +337,9 @@ class DmTaskPlanController extends dmProcessController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
-                e.editorOptions.maxLength = 8;
-            }
+            // if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
+            //     e.editorOptions.maxLength = 8;
+            // }
         };
         gridConfig.onEditingStart = ( e ) =>{
             $log.info( 'onEditingStart', e );

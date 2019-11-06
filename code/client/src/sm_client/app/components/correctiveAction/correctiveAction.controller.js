@@ -1,16 +1,14 @@
-// LINT_TAG CA87A680C8396DF55777601ABFBD73E1AB9FE62737CC1319717F6C1C856472F3
-'use strict';
-import $log from 'hlog';
-import ComponentController from '../components.controller';
-import GridController from '../grid/grid.controller';
-import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
-import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
-import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
-import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
+// LINT_TAG BF42752C42756E65B2F6BFE51641285BE291297BB1E19DB2F8885F243AAFCB8B
 import * as dx from 'DevExpress';
+import $log from 'hlog';
+import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
+import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
+import ComponentController from '../components.controller';
+import GridController, { getGridInstance, getToolBarConfig, gridDoubleClick, initGridStateStoring } from '../grid/grid.controller';
+import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class CorrectiveActionController extends ComponentController {
-    constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile) {
+    constructor ( name, dataService, correctiveactiondomain, correctiveactionservice, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService) {
         super( name, dataService, $state, $q, $scope, correctiveactiondomain);
         this.domain = correctiveactiondomain;
         if (!this.domain.startMs) {
@@ -28,6 +26,7 @@ class CorrectiveActionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.correctiveactionservice = correctiveactionservice;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.notificationService = notificationService;
         this.caSubscriptionGridContainer = 'caSubscriptionGridContainer';
         this.caSubscriptionGridGenericName = 'caSubscriptionGridGenericName';
         this.caSubscriptionGridData = [];
@@ -355,16 +354,18 @@ class CorrectiveActionController extends ComponentController {
     }
 
     unlockCa ( casn, cleanup, hideLoadPanel ) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "lockSN":       casn,
-            "moduleCode":   "CA"
-        };
-
-        this.dataService.unlockCa( params, cleanup, hideLoadPanel );
-        this.domain.setSelectedViewOnlyStatus( true );
-        this.setReassignButton();
+        if (casn != 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       casn,
+                "moduleCode":   "CA"
+            };
+            this.dataService.unlockCa( params, cleanup, hideLoadPanel );
+            this.domain.setSelectedViewOnlyStatus( true );
+            this.setReassignButton();
+            this.domain.lockedSn = 0;
+        }
     }
 
     lockCa ( casn ) {
@@ -374,10 +375,48 @@ class CorrectiveActionController extends ComponentController {
             "lockSN":       casn,
         };
 
-        this.dataService.lockCa( params ).then ( () => {
+        this.dataService.lockCa(params).then( result => {
+            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = true;
+            }
             this.domain.setSelectedViewOnlyStatus( false );
             this.setReassignButton();
-        } );
+        });
+
+        this.domain.lockedSn = casn;
+    }
+
+    checkRecordLockStatus(lockSn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "CA"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
     }
 
     printCa () {
@@ -689,6 +728,9 @@ class CorrectiveActionController extends ComponentController {
             this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
             this.domain.setIsCaCreating( false );
             this.domain.setIsCaUpdating( false );
+            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                this.unlockCa(this.domain.getCaRecord().casn);
+            }
             this.scope.$broadcast('CA_RECORD_CHANGED');
         } else {
             this.domain.clear();
@@ -1257,6 +1299,7 @@ class CorrectiveActionController extends ComponentController {
 
     getCaSubscriptionGridConfig () {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        let self = this;
         gridConfig.columns = this.correctiveactionservice.getCaSubscriptionGridColumns( this.vari[0] );
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
@@ -1297,7 +1340,7 @@ class CorrectiveActionController extends ComponentController {
                                                      e.row.data.caSubscriptionRelationPk != this.caSubscriptionModifiedRow.caSubscriptionRelationPk) ) {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
-                    e.editorElement.addClass( "lowercase" );
+                    // e.editorElement.addClass( "lowercase" );
                     if (this.domain.getCaPwadmin().allowSubscribeOwnLogin === 'T' &&
                         'T' != this.domain.getCaPwadmin().allowSubscribeAllLogin) {
                         e.editorOptions.disabled = true;
@@ -1332,6 +1375,29 @@ class CorrectiveActionController extends ComponentController {
                                 container.append(`${""} `);
                             }
                             container.append(this.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(this.cascope));
+                        };
+                        col.editCellTemplate = (cellElement, options) => {
+                            $('<div>')
+                                .appendTo(cellElement)
+                                .dxTextBox({
+                                    "value":     options.data.loginId,
+                                    "inputAttr": {
+                                        'style': "text-transform: lowercase"
+                                    },
+                                    "onValueChanged": (e) => {
+                                        options.setValue(e.value ? e.value.toLowerCase() : '');
+                                        if (!self.caSubscriptionModified && !self.caSubscriptionSavedRow) {
+                                            self.caSubscriptionSavedRow = angular.copy(e.row.data);
+                                        }
+                                        self.caSubscriptionModified = true;
+                                        self.caSubscriptionModifiedRow = e.row.data;
+                                    }
+                                });
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         };
                     }
                 } else if (col.dataField === 'subscriptionIdent') {

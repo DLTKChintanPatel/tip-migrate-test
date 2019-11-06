@@ -92,11 +92,11 @@ class SfeInstructionsController extends ShopFloorExecutionController {
 
     getSpecificInstructions () {
         $log.info( "getSpecificInstructions enter" );
-        if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord ) {
-            // && this.domain.current.gridData[this.domain.current.recordIndex] &&
-            // (this.domain.current.gridData[this.domain.current.recordIndex].manufacturingPlanRequired != "T"
-            // || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
-            //     && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
+        if ( this.domain.currentOperationInfo && this.domain.currentOperationInfo.woOperationStepRecord
+            && this.domain.current.gridData[this.domain.current.recordIndex] &&
+            (this.domain.current.gridData[this.domain.current.recordIndex].manufacturingPlanRequired != "T"
+            || (this.domain.current.gridData[this.domain.current.recordIndex].planNumber
+                && this.domain.current.gridData[this.domain.current.recordIndex].planRevision))) {
             let request = {
                 "operationCode":        this.domain.currentOperationInfo.woOperationStepRecord.operationCode,
                 "partNumber":           this.domain.selectedWorkOrderData.partNumber,

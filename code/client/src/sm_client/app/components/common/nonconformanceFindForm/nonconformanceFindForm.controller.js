@@ -7,6 +7,17 @@ import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumb
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
+import { openCommodityFindForm } from '../commodityFindForm/commodityFindForm.controller';
+import { openFactoryFindForm } from '../factoryFindForm/factoryFindForm.controller';
+import { openCustomerFindForm } from '../customerFindForm/customerFindForm.controller';
+import { openWorkCenterFindForm } from '../workCenterFindForm/workCenterFindForm.controller';
+import { openProcessCodeFindForm } from '../../common/processCodeFindForm/processCodeFindForm.controller';
+import { openLocationFindForm } from '../locationFindForm/locationFindForm.controller';
+import { openProgramFindForm } from '../../common/programFindForm/programFindForm.controller';
+import { openProjectFindForm } from '../projectFindForm/projectFindForm.controller';
+import { openPartCriticalityFindForm }  from '../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
+import { openProductGroupFindForm } from '../../common/productGroupFindForm/productGroupFindForm.controller';
+
 var parentScope = {};
 
 class NonconformanceFindFormController {
@@ -282,6 +293,56 @@ class NonconformanceFindFormController {
         }, 0);
     }
 
+    queryFactoryCode() {
+        this.handleQuery('factoryQuery');
+        openFactoryFindForm(this);
+    }
+
+    queryCommodityCode() {
+        this.handleQuery('commodityQuery');
+        openCommodityFindForm(this);
+    }
+
+    queryLocationCode() {
+        this.handleQuery('locationQuery');
+        openLocationFindForm(this);
+    }
+
+    queryCustomer() {
+        this.handleQuery('customerQuery');
+        openCustomerFindForm(this);
+    }
+    
+    queryProcessCode() {
+        this.handleQuery('processCodeQuery');
+        openProcessCodeFindForm(this);
+    }
+
+    queryWorkCenter() {
+        this.handleQuery('workCenterQuery');
+        openWorkCenterFindForm(this);
+    }
+
+    queryProgramCode() {
+        this.handleQuery('programQuery');
+        openProgramFindForm(this, null);
+    }
+
+    queryProject() {
+        this.handleQuery('projectQuery');
+        openProjectFindForm(this);
+    }
+
+    queryPartCriticalityCode() {
+        this.handleQuery('partCriticalityQuery');
+        openPartCriticalityFindForm(this);
+    }
+
+    queryProductGroup() {
+        this.handleQuery('productGroupQuery');
+        openProductGroupFindForm(this);
+    }
+
     partNumberFindFormGridClickOK (rowsData) {
         angular.element('#partNumberQuery').modal('hide');
         this.findForm.partNumber = rowsData[0].partNumber;
@@ -306,6 +367,67 @@ class NonconformanceFindFormController {
         this.handleOK('receiverQuery');
     }
 
+    commodityFindFormGridClickOK(rowData) {
+        this.findForm.commodityCode = rowData[0].commRefNum;
+        angular.element('#commodityQuery').modal('hide');
+        this.handleOK('commodityQuery');
+    }
+
+    factoryFindFormGridClickOK(rowData) {
+        this.findForm.factoryCode = rowData[0].factoryCode;
+        angular.element('#factoryQuery').modal('hide');
+        this.handleOK('factoryQuery');
+    }
+
+    locationFindFormGridClickOK(rowData) {
+        this.findForm.locationCode = rowData[0].locateCode;
+        angular.element('#locationQuery').modal('hide');
+        this.handleOK('locationQuery');
+    }
+
+    customerFindFormGridClickOK(rowData) {
+        this.findForm.customer = rowData[0].customer;
+        angular.element('#customerQuery').modal('hide');
+        this.handleOK('customerQuery');
+    }
+
+    processCodeFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#processCodeQuery' ).modal( 'hide' );
+        this.findForm.processCode = selectedRow[0].processCode;
+        this.handleOK('customerQuery');
+    }
+
+    workCenterFindFormGridClickOK(rowData) {
+        this.findForm.workCenter = rowData.workCenter;
+        angular.element('#workCenterQuery').modal('hide');
+        this.handleOK('workCenterQuery');
+    }
+
+    programFindFormGridClickOK ( selectedRow ) {
+        angular.element( '#programQuery').modal( 'hide' );
+        this.findForm.programCode = selectedRow[0].programCode;
+        // angular.element('#nonconformanceQueryTab').modal('show');
+        this.handleOK('programQuery');
+    }
+
+    projectFindFormGridClickOK(rowData) {
+        this.findForm.project = rowData[0].project;
+        angular.element('#projectQuery').modal('hide');
+        this.handleOK('projectQuery');
+    }
+
+    partCriticalityFindFormGridClickOK(selectedRow) {
+        angular.element('#partCriticalityQuery').modal('hide');
+        this.findForm.partCriticalityCode = selectedRow.partCriticalityCode;
+        this.handleOK('partCriticalityQuery');
+    }
+
+    productGroupFindFormGridClickOK(selectedRow) {
+        this.findForm.productGroup = selectedRow[0].productGroup;
+        angular.element('#productGroupQuery').modal('hide');
+        this.handleOK('productGroupQuery');
+    }
+
     partNumberFindFormClickCancel() {
         angular.element('#partNumberQuery').modal('hide');
         this.handleCancel('partNumberQuery');
@@ -324,6 +446,61 @@ class NonconformanceFindFormController {
     receiverFindFormClickCancel() {
         angular.element('#receiverQuery').modal('hide');
         this.handleCancel('receiverQuery');
+    }
+
+    processCodeGridClickCancel() {
+        angular.element('#processCodeQuery').modal('hide');
+        this.handleCancel('processCodeQuery');
+    }
+
+    commodityFindFormClickCancel() {
+        angular.element('#commodityQuery').modal('hide');
+        this.handleCancel('commodityQuery');
+    }
+
+    factoryFindFormClickCancel() {
+        angular.element('#factoryQuery').modal('hide');
+        this.handleCancel('factoryQuery');
+    }
+
+    locationFindFormClickCancel() {
+        angular.element('#locationQuery').modal('hide');
+        this.handleCancel('locationQuery');
+    }
+
+    customerFindFormClickCancel() {
+        angular.element('#customerQuery').modal('hide');
+        this.handleCancel('customerQuery');
+    }
+
+    processCodeFindFormClickCancel() {
+        angular.element('#processCodeQuery').modal('hide');
+        this.handleCancel('processCodeQuery');
+    }
+
+    workCenterFindFormClickCancel() {
+        angular.element('#workCenterQuery').modal('hide');
+        this.handleCancel('workCenterQuery');
+    }
+
+    programFindFormClickCancel () {
+        angular.element('#programQuery').modal( 'hide' );
+        this.handleCancel('programQuery');
+    }
+
+    projectFindFormClickCancel() {
+        angular.element('#projectQuery').modal('hide');
+        this.handleCancel('projectQuery');
+    }
+
+    partCriticalityFindFormClickCancel() {
+        angular.element('#partCriticalityQuery').modal('hide');
+        this.handleCancel('partCriticalityQuery');
+    }
+
+    productGroupFindFormClickCancel() {
+        angular.element('#productGroupQuery').modal('hide');
+        this.handleCancel('productGroupQuery');
     }
 
     handleQuery(id) {

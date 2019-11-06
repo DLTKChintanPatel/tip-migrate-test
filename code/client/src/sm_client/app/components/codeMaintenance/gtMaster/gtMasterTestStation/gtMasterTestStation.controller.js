@@ -1,4 +1,4 @@
-// LINT_TAG 5D9DCC72B418CC9141B1E6AB723F2D3127E60F766A9AF6CA25C97F32DAB37D06
+// LINT_TAG 7E906A71091736D77A4B8F039625F2F3CE805D29A6AE15A414C98A963635D92B
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -393,6 +393,27 @@ class GTMasterTestStationController extends GTMasterController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridAssetNumberFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.subToolNum,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridAssetNumberFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -407,11 +428,11 @@ class GTMasterTestStationController extends GTMasterController {
             $log.info('onEditorPreparing', e);
 
             if (e.dataField == "subToolNum") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.subToolNum = args.value;
-                    self.relationDataEdited = true;
-                };
+                // e.editorOptions.onValueChanged = function (args) {
+                //     $log.info('onValueChanged', args);
+                //     e.row.data.subToolNum = args.value;
+                //     self.relationDataEdited = true;
+                // };
             }
         };
 

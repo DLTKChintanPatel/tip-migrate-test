@@ -1,4 +1,4 @@
-// LINT_TAG 4E03F4FCBC76FB708116802FC56081487CB1704005FCA0F462E9092102F2725B
+// LINT_TAG F2FCFC52370CD324360D060EAED364609EC2D8DC3C6EB549CDC1BD4967DD15BD
 'use strict';
 import $log from 'hlog';
 import processToDefectRelationController from '../processToDefectRelation.controller';
@@ -25,8 +25,8 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
 
         if (this.domain.processDefectData && this.domain.processDefectData.length > 0) {
             this.processToDefectRelationGridData = this.domain.processDefectData;
-        }else if (this.domain.selectedProcess) {
-            this.loadProcessToDefectData()
+        } else if (this.domain.selectedProcess) {
+            this.loadProcessToDefectData();
         }
 
         this.relationDataEdited = false;
@@ -39,7 +39,6 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         if (!this.vari) {
             this.initLanguage($timeout);
         }
-
 
         var self = this;
         $scope.$on('PROCESS_CODE_CHANGED', function (event, arg) {
@@ -78,23 +77,22 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
 
     loadProcessToDefectData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            processCode: this.domain.selectedProcess.processCode,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "processCode":  this.domain.selectedProcess.processCode,
+        };
         this.dataService.getProcessDefectData(params)
             .then(data => {
                 $log.info('ProcessDefectData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#processToDefectRelWarningModal').modal('show');
-                }
-                else {
-                    if(data.data.processDefectData){
+                } else {
+                    if (data.data.processDefectData) {
                         this.domain.processDefectData = data.data.processDefectData;
-                    }else{
+                    } else {
                         this.domain.processDefectData = [];
                     }
-                    
+
                     this.processToDefectRelationGridData = this.domain.processDefectData;
                     getGridInstance(this.gridListContainer).refresh();
                 }
@@ -106,10 +104,10 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
-            gprocessToDefectRelPk: 0
-        }
+            "origBusinessUnit":      this.userData.businessUnit,
+            "businessUnit":          this.userData.businessUnit,
+            "gprocessToDefectRelPk": 0
+        };
         this.processToDefectRelationGridData.push(params);
         this.selectedRelationIndex = this.processToDefectRelationGridData.length - 1;
         this.selectedRelation = this.processToDefectRelationGridData[this.selectedRelationIndex];
@@ -130,7 +128,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
     deleteRelation() {
         let params = {
             "gprocessToDefectRelPk": this.selectedRelation.gprocessToDefectRelPk,
-            "processCode": this.domain.selectedProcess.processCode
+            "processCode":           this.domain.selectedProcess.processCode
         };
         this.dataService.deleteProcessToDefectCode(params).then(data => {
             if (data.data.message) {
@@ -159,8 +157,8 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         let data = [];
         let param = {
             "gprocessToDefectRelPk": 0,
-            "defectCode": this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
-            "businessUnit": this.selectedRelation.businessUnit
+            "defectCode":            this.selectedRelation.defectCode ? this.selectedRelation.defectCode.toUpperCase() : null,
+            "businessUnit":          this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectDefectFindForm) {
@@ -198,7 +196,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -225,7 +223,6 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -246,8 +243,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -262,9 +258,9 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
             superCustomizeColumns(columns);
-            if(refreshColumnOnly){
+            if (refreshColumnOnly) {
                 return;
-            } 
+            }
             $.each(columns, function (index, col) {
                 if (col.dataField === 'defectCode') {
                     col.cellTemplate = (container, options) => {
@@ -277,10 +273,31 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.defectCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridDefectCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_DEFECT_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_DEFECT_CODE
                         },
                     ];
                 }
@@ -290,22 +307,20 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "defectCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.defectCode = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "defectCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.defectCode = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
-
 
         return gridConfig;
     }
 
     //Find Form Start
     openGridDefectCodeFindForm(index) {
-
         let datagrid = getGridInstance(this.gridListContainer);
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = angular.copy(this.processToDefectRelationGridData);
@@ -342,7 +357,6 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }
-
     }
     //Find Form End
 
@@ -353,14 +367,17 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
 
         let params = {
             "gProcessToDefectRel": [],
-            "processCode": null
+            "processCode":         null
         };
+
+        let exists = false;
+
         for (var i = 0; i < data.length; i++) {
-            if(data[i].defectCode){
-                var exists = false;
+            if (data[i].defectCode) {
+                exists = false;
                 for (var j = 0; j < this.processToDefectRelationGridData.length; j++) {
                     exists = false;
-    
+
                     if (!this.multiSelectDefectFindForm && this.gridDataCopyBeforeInserting[j].defectCode && (this.gridDataCopyBeforeInserting[j].defectCode == data[i].defectCode)) {
                         exists = true;
                         break;
@@ -368,38 +385,35 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     var ContractLocationRel = {
                         "gprocessToDefectRelPk": 0,
-                        "processCode": this.domain.selectedProcess.processCode,
-                        "defectCode": data[i].defectCode,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate(),
-                        "businessUnit": data[i].businessUnit,
-                        "origBusinessUnit": data[i].businessUnit,
+                        "processCode":           this.domain.selectedProcess.processCode,
+                        "defectCode":            data[i].defectCode,
+                        "whoModified":           this.userData.loginId,
+                        "dateModified":          this.getCurrentDate(),
+                        "businessUnit":          data[i].businessUnit,
+                        "origBusinessUnit":      data[i].businessUnit,
                     };
                     params.gProcessToDefectRel.push(ContractLocationRel);
                     params.oldRecordKey = this.oldRecord.gprocessToDefectRelPk ? this.oldRecord.gprocessToDefectRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_PROCESS_TO_DEFECT_REL_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_PROCESS_TO_DEFECT_REL_EXIST;
                     angular.element('#processToDefectRelWarningModal').modal('show');
                     if (data[i].gprocessToDefectRelPk == 0) {
                         this.setParamOnError();
                     } else {
                         this.multiSelectDefectFindForm = false;
                     }
-    
                 }
                 params.processCode = this.domain.selectedProcess.processCode;
-            }else{
-                var exists = true;
+            } else {
+                exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
                 angular.element('#processToDefectRelWarningModal').modal('show');
                 this.setParamOnError();
             }
-
         }
         if (!exists) {
             this.dataService.saveProcessToDefectCode(params).then(result => {
@@ -407,14 +421,13 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
                     if (result.data.message == "ENTER_VALID_DEFECT_CODE") {
                         this.warningMessage = this.vari[0].ENTER_VALID_DEFECT_CODE;
                         angular.element('#processToDefectRelWarningModal').modal('show');
-                        if(this.oldRecord.gprocessToDefectRelPk != 0){
+                        if (this.oldRecord.gprocessToDefectRelPk != 0) {
                             this.loadProcessToDefectData();
-                        } 
+                        }
                     } else {
                         this.warningMessage = result.data.message;
                         angular.element('#processToDefectRelWarningModal').modal('show');
                     }
-
                 } else {
                     if (this.multiSelectDefectFindForm) {
                         this.relationDataEdited = false;
@@ -428,7 +441,7 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         }
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
@@ -437,7 +450,6 @@ class processToDefectRelationDefectCodeController extends processToDefectRelatio
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
     }
-
 }
 
 export default processToDefectRelationDefectCodeController;

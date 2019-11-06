@@ -69,6 +69,8 @@ class NotificationTemplateFindFormController {
             this.readOnly = !this.userData.menuAccessMap["CHfrmNotificationTemplate506"] || this.userData.menuAccessMap["CHfrmNotificationTemplate506"].accessType !== 'E';
         } else if (this.moduleType == 'TCM') {
             this.readOnly = !this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"] || this.userData.menuAccessMap["TCMfrmNotificationTemplate1010"].accessType !== 'E';
+        } else if (this.moduleType == 'AM') {
+            this.readOnly = !this.userData.menuAccessMap["AMfrmNotificationTemplate472"] || this.userData.menuAccessMap["AMfrmNotificationTemplate472"].accessType !== 'E';
         }
         this.currentSelectedTemplate = {};
         this.recordEdited = false;
@@ -371,6 +373,23 @@ class NotificationTemplateFindFormController {
                 'Total Required Quantity',
                 'Issued Quantity',
                 'Component'
+            ];
+        }
+        if (moduleType == 'AM') {
+            return [
+                'Record Link',
+                'Audit Type',
+                'Date Due',
+                'Assigned To',
+                'To Be Audited',
+                'Project',
+                'Customer',
+                'Supplier Name',
+                'FRACAS Identifier',
+                'Summary',
+                'Sequence Number',
+                'Audit Due Date',
+                'Audit Status'
             ];
         }
 

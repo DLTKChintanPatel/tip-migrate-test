@@ -1,4 +1,4 @@
-// LINT_TAG CD0ED341C7204883926C75BEB6428CB8122A1EA0F822046016F736ABB621E78E
+// LINT_TAG 833A3F1B6786423BC705FDEDA24C56ACED9B4916537A2B81111644747F9B6668
 'use strict';
 import $log from 'hlog';
 import RiCommonCriteriaController from '../riCommonCriteria.controller';
@@ -278,7 +278,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         this.methodList = [];
         this.methodElementArrayList = [];
         this.levelList = [];
-        this.inspectionLevelList = [];
         this.levelElementArrayList = [];
         let deferred = this.$q.defer();
         this.riCommonCriteriaDetailService.getCommCritDescriptionListsData().then( data =>{
@@ -298,22 +297,12 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 this.generateElementArrayFromObjects( this.methodList, this.methodElementArrayList, "planCode", "planName", false );
                 // this.generateElementArrayFromObjects( this.levelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
                 if (this.domain.selectedListRow && this.domain.selectedListRow.planCode) {
-                    this.getInspectionLevelListByPlanCode();
+                    this.dependentListPopulateDefault();
                 }
                 deferred.resolve();
             }
         } );
         return deferred.promise;
-    }
-
-    getInspectionLevelListByPlanCode() {
-        let filteredLevelList = [];
-        for (let level of this.levelList) {
-            if (this.domain.selectedListRow && (level.planCode == this.domain.selectedListRow.planCode || (!this.isPlanCodeSpecial() && !level.planCode))) {
-                filteredLevelList.push(level);
-            }
-        }
-        this.generateElementArrayFromObjects(filteredLevelList, this.levelElementArrayList, "inspectionLevel",  "inspLevelName");
     }
 
     isPlanCodeSpecial () {
@@ -338,7 +327,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         if ( this.domain.selectedListRow.planCode == "1916" ) {
             if ( this.domain.selectedListRow.classification && this.getFieldValue( "classCriticalityCode", this.domain.selectedListRow.classification, "classification", this.classCodeList ) ) {
                 this.getAqlSampleListByPlanCode();
-                this.getInspectionLevelListByPlanCode();
                 this.enableDisableBasedOnPlanCode();
                 this.dependentListPopulateDefault();
                 this.oldClassification = this.domain.selectedListRow.classification;
@@ -373,7 +361,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         }
         // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
         this.getAqlSampleListByPlanCode();
-        this.getInspectionLevelListByPlanCode();
         this.enableDisableBasedOnPlanCode();
         this.dependentListPopulateDefault();
         this.dataChanged();
@@ -390,7 +377,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         // this.domain.selectedListRow.percentQty = null;
         // this.domain.selectedListRow.aql = null;
         this.getAqlSampleListByPlanCode();
-        this.getInspectionLevelListByPlanCode();
         if (this.domain.selectedListRow.planCode != '1916') {
             this.enableDisableBasedOnPlanCode();
         }
@@ -415,22 +401,28 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
                 let tempArray = this.classCodeList.filter( item => item.classCriticalityCode );
                 this.generateElementArrayFromObjects( tempArray, this.classCodeElementArrayList, "classification", "description" );
                 tarr = this.levelList.filter( item => item.planCode == "1916" );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName"  );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName"  );
 
-                switch ( level ) {
-                    case 'Minor':
-                        this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
-                        break;
-                    case 'Major':
-                        this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
-                        break;
-                    case 'Critical':
-                        tarr = this.levelList.filter( item => item.inspectionLevel == "1916-VII" );
-                        this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName"  );
-                        this.domain.selectedListRow.inspectionLevel = "1916-VII";
-                        break;
-                    default:
-                        break;
+                if (!tarr.map(item => item.inspectionLevel).includes(this.domain.selectedListRow.inspectionLevel)) {
+                    switch (level) {
+                        case 'Minor':
+                            this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMinorSampLvl1916;
+                            break;
+                        case 'Major':
+                            this.domain.selectedListRow.inspectionLevel = this.domain.riSetup.initMajorSampLvl1916;
+                            break;
+                        case 'Critical':
+                            tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                            this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
+                            this.domain.selectedListRow.inspectionLevel = "1916-VII";
+                            break;
+                        default:
+                            break;
+                    }
+                } else if (level == 'Critical') {
+                    tarr = this.levelList.filter(item => item.inspectionLevel == "1916-VII");
+                    this.generateElementArrayFromObjects(tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName");
+                    this.domain.selectedListRow.inspectionLevel = "1916-VII";
                 }
 
                 // this.populateDescriptionField( "inspectionLevelDesc", "inspLevelName", "inspectionLevel", this.levelList );
@@ -439,8 +431,8 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             case "Z14":
             default:
                 this.generateElementArrayFromObjects( this.classCodeList, this.classCodeElementArrayList, "classification", "description" );
-                tarr = this.levelList.filter( item => item.planCode == pcode );
-                this.generateElementArrayFromObjects( tarr, this.inspectionLevelList, "inspectionLevel", "inspLevelName" );
+                tarr = this.levelList.filter( item => item.planCode == pcode || (!this.isPlanCodeSpecial() && !item.planCode) );
+                this.generateElementArrayFromObjects( tarr, this.levelElementArrayList, "inspectionLevel", "inspLevelName" );
                 break;
         }
     }
@@ -769,7 +761,6 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
         if ( this.domain.selectedListRow.planCode ) {
             // this.populateDescriptionField( "methodDesc", "planName", "planCode", this.methodList );
             this.getAqlSampleListByPlanCode();
-            this.getInspectionLevelListByPlanCode();
             this.enableDisableBasedOnPlanCode();
             this.dependentListPopulateDefault();
         }

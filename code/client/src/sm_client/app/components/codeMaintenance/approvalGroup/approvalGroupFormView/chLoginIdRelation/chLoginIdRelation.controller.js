@@ -1,4 +1,4 @@
-// LINT_TAG 9BE70D796CC577B5408F7A10C024FEC994D7843FEF4B961CB232DAEE176CC8C4
+// LINT_TAG 27FFBE3676A0FEEB78A5D941E0856873260A8D904B42A26A47A45117C58985A
 'use strict';
 import $log from 'hlog';
 import ApprovalGroupController from './../../approvalGroup.controller';
@@ -342,6 +342,27 @@ class ChLoginIdRelationController extends ApprovalGroupController {
                             container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownLoginId(${options.rowIndex})"></i><i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.loginid,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    self.dataModified(true, true);
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.drilldownLoginId(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             });
         };
@@ -352,16 +373,16 @@ class ChLoginIdRelationController extends ApprovalGroupController {
             // self.selectedRow = self.chLoginIdRelationGridData[self.selectedRelationIndex];
             // e.component.selectRowsByIndexes( this.selectedRelationIndex );
 
-            if ( e.dataField == "loginid" ) {
-                e.editorElement.addClass( "lowercase" );
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    if ( args.value ) {
-                        e.row.data.loginid = args.value.toLowerCase();
-                    }
-                    self.dataModified(true, true);
-                };
-            }
+            // if ( e.dataField == "loginid" ) {
+            //     e.editorElement.addClass( "lowercase" );
+            //     e.editorOptions.onValueChanged = function ( args ) {
+            //         $log.info( 'onValueChanged', args );
+            //         if ( args.value ) {
+            //             e.row.data.loginid = args.value.toLowerCase();
+            //         }
+            //         self.dataModified(true, true);
+            //     };
+            // }
             if ( e.dataField == "useAsPrimary" ) {
                 e.editorOptions.onValueChanged = function ( args ) {
                     $log.info( 'onValueChanged', args );

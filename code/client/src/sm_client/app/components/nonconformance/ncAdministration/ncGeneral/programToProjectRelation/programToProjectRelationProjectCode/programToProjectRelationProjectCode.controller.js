@@ -1,4 +1,4 @@
-// LINT_TAG 61E34C6FC882DE04B178298BAEC38B5A7A83E4FD7B9DA94A4126C7B46B36273A
+// LINT_TAG 6A7BF48ADF31462C168102B7F509FF756F5F1CDF375783A7779B94F49EA60094
 'use strict';
 import $log from 'hlog';
 import programToProjectRelationController from '../programToProjectRelation.controller';
@@ -40,7 +40,6 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             this.initLanguage($timeout);
         }
 
-
         var self = this;
         $scope.$on('PROGRAM_CODE_CHANGED', function (event, arg) {
             self.programToProjectRelationGridData = self.domain.programProjectData;
@@ -78,17 +77,16 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
 
     loadProgramToProjectData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            programCode: this.domain.selectedProgram.programCode,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "programCode":  this.domain.selectedProgram.programCode,
+        };
         this.dataService.getProgramProjectData(params)
             .then(data => {
                 $log.info('programProjectData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#programToProjectRelWarningModal').modal('show');
-                }
-                else {
+                } else {
                     if (data.data.programProjectData) {
                         this.domain.programProjectData = data.data.programProjectData;
                     } else {
@@ -105,10 +103,10 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
-            gprogramProjectRelPk: 0
-        }
+            "origBusinessUnit":     this.userData.businessUnit,
+            "businessUnit":         this.userData.businessUnit,
+            "gprogramProjectRelPk": 0
+        };
         this.programToProjectRelationGridData.push(params);
         this.selectedRelationIndex = this.programToProjectRelationGridData.length - 1;
         this.selectedRelation = this.programToProjectRelationGridData[this.selectedRelationIndex];
@@ -129,7 +127,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
     deleteRelation() {
         let params = {
             "gprogramProjectRelPk": this.selectedRelation.gprogramProjectRelPk,
-            "programCode": this.domain.selectedProgram.programCode
+            "programCode":          this.domain.selectedProgram.programCode
         };
         this.dataService.deleteProgramToProjectCode(params).then(data => {
             if (data.data.message) {
@@ -158,8 +156,8 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         let data = [];
         let param = {
             "gprogramProjectRelPk": 0,
-            "project": this.selectedRelation.project ? this.selectedRelation.project.toUpperCase() : null,
-            "businessUnit": this.selectedRelation.businessUnit
+            "project":              this.selectedRelation.project ? this.selectedRelation.project.toUpperCase() : null,
+            "businessUnit":         this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectLocationFindForm) {
@@ -193,7 +191,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
     disableDelete() {
         return (!this.domain.selectedProgram || this.relationDataEdited == true  || this.domain.screenIsViewOnly || this.disableDeleteButton);
     }
-    
+
     getListGridConfigs() {
         var self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
@@ -201,7 +199,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -228,7 +226,6 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -249,8 +246,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -280,10 +276,31 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProjectFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.project,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridProjectFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_PROJECT_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_PROJECT_CODE
                         },
                     ];
                 }
@@ -293,22 +310,20 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "project") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.project = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "project") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.project = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
-
 
         return gridConfig;
     }
 
     //Find Form Start
     openGridProjectFindForm(index) {
-
         let datagrid = getGridInstance(this.gridListContainer);
         this.LocationGridkey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = angular.copy(this.programToProjectRelationGridData);
@@ -343,7 +358,6 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }
-
     }
     //Find Form End
 
@@ -354,14 +368,17 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
 
         let params = {
             "gProgramProjectRel": [],
-            "programCode": null
+            "programCode":        null
         };
+
+        let exists = false;
+
         for (var i = 0; i < data.length; i++) {
-            if(data[i].project){
-                var exists = false;
+            if (data[i].project) {
+                exists = false;
                 for (var j = 0; j < this.programToProjectRelationGridData.length; j++) {
                     exists = false;
-    
+
                     if (!this.multiSelectLocationFindForm && this.gridDataCopyBeforeInserting[j].project && (this.gridDataCopyBeforeInserting[j].project == data[i].project)) {
                         exists = true;
                         break;
@@ -369,33 +386,31 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     var ContractLocationRel = {
                         "gprogramProjectRelPk": 0,
-                        "programCode": this.domain.selectedProgram.programCode,
-                        "project": data[i].project,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate(),
-                        "businessUnit": data[i].businessUnit,
-                        "origBusinessUnit": data[i].businessUnit,
+                        "programCode":          this.domain.selectedProgram.programCode,
+                        "project":              data[i].project,
+                        "whoModified":          this.userData.loginId,
+                        "dateModified":         this.getCurrentDate(),
+                        "businessUnit":         data[i].businessUnit,
+                        "origBusinessUnit":     data[i].businessUnit,
                     };
                     params.gProgramProjectRel.push(ContractLocationRel);
                     params.oldRecordKey = this.oldRecord.gprogramProjectRelPk ? this.oldRecord.gprogramProjectRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_PROGRAM_TO_PROJECT_REL_EXIST;
                     angular.element('#programToProjectRelWarningModal').modal('show');
                     if (data[i].gprogramProjectRelPk == 0) {
                         this.setParamOnError();
                     } else {
                         this.multiSelectLocationFindForm = false;
                     }
-    
                 }
                 params.programCode = this.domain.selectedProgram.programCode;
-            }else{
-                var exists = true;
+            } else {
+                exists = true;
                 this.warningMessage = this.vari[0].ENTER_VALID_PROJECT_CODE;
                 angular.element('#programToProjectRelWarningModal').modal('show');
                 this.setParamOnError();
@@ -414,7 +429,6 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
                         this.warningMessage = result.data.message;
                         angular.element('#programToProjectRelWarningModal').modal('show');
                     }
-
                 } else {
                     if (this.multiSelectLocationFindForm) {
                         this.relationDataEdited = false;
@@ -428,7 +442,7 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         }
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
@@ -438,7 +452,6 @@ class programToProjectRelationProjectCodeController extends programToProjectRela
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
     }
-
 }
 
 export default programToProjectRelationProjectCodeController;

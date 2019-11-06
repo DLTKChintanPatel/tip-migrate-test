@@ -50,6 +50,7 @@ class assetRepairFormViewController extends AssetRepairController {
             "viewingDoc":          false
         };
         this.setupAttachBars( this.commentAttachmentSetting );
+        this.commentAttachmentSetting.attachmentGrp = this.record.attachmentGrp || 0;
 
         let self = this;
 
@@ -63,7 +64,7 @@ class assetRepairFormViewController extends AssetRepairController {
                 self.saveDataAsset(self.record);
             } else {
                 self.warningMessage = self.vari[0].ENTER_CLASSIFICATION;
-                this.warningMessOkClickAction = () => {
+                self.warningMessOkClickAction = () => {
                     setTimeout(() => {
                         $('#toolClass').focus();
                     }, 500);
@@ -81,9 +82,11 @@ class assetRepairFormViewController extends AssetRepairController {
             self.record = {
                 "businessUnit": self.userData.businessUnit
             };
+            self.commentAttachmentSetting.attachmentGrp = 0;
         } );
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.record = angular.copy(self.domain.currentSelectedRecord);
+            self.commentAttachmentSetting.attachmentGrp = self.record.attachmentGrp;
             self.updateDateFormatsToJSFormat(self);
         } );
 

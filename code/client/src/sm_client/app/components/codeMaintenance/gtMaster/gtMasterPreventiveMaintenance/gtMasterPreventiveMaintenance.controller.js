@@ -1,4 +1,4 @@
-// LINT_TAG 541FA89DD0166F2777088932B35EF9BF1462C9B0B068650D6F2634F7041E4562
+// LINT_TAG 220C932BD19533266E7BDF7AA57A736DD1F8D3A8D82BB95388A0B3593EFED715
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -185,6 +185,27 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSupplierFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.VNumber,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.preventiveMaintenanceDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSupplierFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -201,6 +222,27 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProcedureCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.commRefNum,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    self.preventiveMaintenanceDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.domain.isGtMasterRecReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openProcedureCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                     col.validationRules = [
@@ -242,16 +284,16 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     e.row.data.pmType = args.value;
                     self.preventiveMaintenanceDataEdited = true;
                 };
-            } else if (e.dataField == "VNumber") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.VNumber = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
-                };
-            } else if (e.dataField == "commRefNum") {
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.commRefNum = args.value;
-                    self.preventiveMaintenanceDataEdited = true;
-                };
+            // } else if (e.dataField == "VNumber") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         e.row.data.VNumber = args.value;
+            //         self.preventiveMaintenanceDataEdited = true;
+            //     };
+            // } else if (e.dataField == "commRefNum") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         e.row.data.commRefNum = args.value;
+            //         self.preventiveMaintenanceDataEdited = true;
+            //     };
             } else if (e.dataField == "maintainedIntOrExt") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.maintainedIntOrExt = args.value;

@@ -1,4 +1,4 @@
-// LINT_TAG BE67C472C822643BABA05518DD0A7274A60F11902EA19D5E31AFE61E1F5C39F2
+// LINT_TAG 37E0A5F32BBA5329C375781B082A256D4094CFE7F3452BB3EB8B47C3AE821D48
 'use strict';
 import $log from 'hlog';
 import factoryToOperationRelationController from '../factoryToOperationRelation.controller';
@@ -40,7 +40,6 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
             this.initLanguage($timeout);
         }
 
-
         var self = this;
         $scope.$on('FACTORY_CODE_CHANGED', function (event, arg) {
             self.factoryToOperationRelationGridData = self.domain.factoryOperationData;
@@ -78,17 +77,16 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
 
     loadFactoryToOperationData() {
         let params = {
-            businessUnit: this.userData.businessUnit,
-            factoryCode: this.domain.selectedFactory.factoryCode,
-        }
+            "businessUnit": this.userData.businessUnit,
+            "factoryCode":  this.domain.selectedFactory.factoryCode,
+        };
         this.dataService.getFactoryOperationData(params)
             .then(data => {
                 $log.info('factoryOperationData: ', data);
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element('#factoryToOperationRelWarningModal').modal('show');
-                }
-                else {
+                } else {
                     if (data.data.factoryOperationData.length > 0) {
                         this.domain.factoryOperationData = data.data.factoryOperationData;
                     } else {
@@ -105,10 +103,10 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         this.relationDataEdited = true;
         this.relationNewRecord = true;
         let params = {
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit,
-            gfactoryOperationRelPk: 0
-        }
+            "origBusinessUnit":       this.userData.businessUnit,
+            "businessUnit":           this.userData.businessUnit,
+            "gfactoryOperationRelPk": 0
+        };
         this.factoryToOperationRelationGridData.push(params);
         this.selectedRelationIndex = this.factoryToOperationRelationGridData.length - 1;
         this.selectedRelation = this.factoryToOperationRelationGridData[this.selectedRelationIndex];
@@ -129,7 +127,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
     deleteRelation() {
         let params = {
             "gfactoryOperationRelPk": this.selectedRelation.gfactoryOperationRelPk,
-            "factoryCode": this.domain.selectedFactory.factoryCode
+            "factoryCode":            this.domain.selectedFactory.factoryCode
         };
         this.dataService.deleteFactoryToOperationCode(params).then(data => {
             if (data.data.message) {
@@ -158,8 +156,8 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         let data = [];
         let param = {
             "gfactoryOperationRelPk": 0,
-            "operationCode": this.selectedRelation.operationCode ? this.selectedRelation.operationCode.toUpperCase() : null,
-            "businessUnit": this.selectedRelation.businessUnit
+            "operationCode":          this.selectedRelation.operationCode ? this.selectedRelation.operationCode.toUpperCase() : null,
+            "businessUnit":           this.selectedRelation.businessUnit
         };
         data.push(param);
         if (!this.multiSelectOperationFindForm) {
@@ -197,7 +195,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
         gridConfig.onContentReady = (e) => {
@@ -224,7 +222,6 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
             } else {
                 self.disableDeleteButton = false;
             }
-
         };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
@@ -245,8 +242,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                 e.cancel = true;
             }
             self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -276,10 +272,31 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.operationCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridOperationFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_OPERATION_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_OPERATION_CODE
                         },
                     ];
                 }
@@ -289,22 +306,20 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "operationCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.operationCode = args.value;
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "operationCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.operationCode = args.value;
+            //         self.relationDataEdited = true;
+            //     };
+            // }
         };
-
 
         return gridConfig;
     }
 
     //Find Form Start
     openGridOperationFindForm(index) {
-
         let datagrid = getGridInstance(this.gridListContainer);
         this.OperationGridkey = datagrid.getKeyByRowIndex(index);
         this.gridDataCopyBeforeInserting = angular.copy(this.factoryToOperationRelationGridData);
@@ -343,7 +358,6 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
             this.relationDataEdited = true;
             this.relationNewRecord = true;
         }
-
     }
     //Find Form End
 
@@ -354,14 +368,17 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
 
         let params = {
             "gFactoryOperationRel": [],
-            "factoryCode": null
+            "factoryCode":          null
         };
+
+        let exists = false;
+
         for (var i = 0; i < data.length; i++) {
-            if(data[i].operationCode){
-                var exists = false;
+            if (data[i].operationCode) {
+                exists = false;
                 for (var j = 0; j < this.factoryToOperationRelationGridData.length; j++) {
                     exists = false;
-    
+
                     if (!this.multiSelectOperationFindForm && this.gridDataCopyBeforeInserting[j].operationCode && (this.gridDataCopyBeforeInserting[j].operationCode == data[i].operationCode)) {
                         exists = true;
                         break;
@@ -369,33 +386,31 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
                         exists = true;
                         break;
                     }
-    
                 }
                 if (!exists) {
                     var FactoryOperationRel = {
                         "gfactoryOperationRelPk": 0,
-                        "factoryCode": this.domain.selectedFactory.factoryCode,
-                        "operationCode": data[i].operationCode,
-                        "whoModified": this.userData.loginId,
-                        "dateModified": this.getCurrentDate(),
-                        "businessUnit": data[i].businessUnit,
-                        "origBusinessUnit": data[i].businessUnit,
+                        "factoryCode":            this.domain.selectedFactory.factoryCode,
+                        "operationCode":          data[i].operationCode,
+                        "whoModified":            this.userData.loginId,
+                        "dateModified":           this.getCurrentDate(),
+                        "businessUnit":           data[i].businessUnit,
+                        "origBusinessUnit":       data[i].businessUnit,
                     };
                     params.gFactoryOperationRel.push(FactoryOperationRel);
                     params.oldRecordKey = this.oldRecord.gfactoryOperationRelPk ? this.oldRecord.gfactoryOperationRelPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST
+                    this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST;
                     angular.element('#factoryToOperationRelWarningModal').modal('show');
                     if (data[i].gfactoryOperationRelPk == 0) {
                         this.setParamOnError();
                     } else {
                         this.multiSelectOperationFindForm = false;
                     }
-    
                 }
                 params.factoryCode = this.domain.selectedFactory.factoryCode;
-            }else{
-                var exists = true;
+            } else {
+                exists = true;
                 this.warningMessage = this.vari[0].DUPLICATE_FACTORY_TO_OPERATION_REL_EXIST;
                 angular.element('#factoryToOperationRelWarningModal').modal('show');
                 this.setParamOnError();
@@ -427,7 +442,7 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         }
     }
 
-    setParamOnError(){
+    setParamOnError() {
         this.relationDataEdited = true;
         this.relationNewRecord = true;
     }
@@ -436,7 +451,6 @@ class factoryToOperationRelationOperationCodeController extends factoryToOperati
         currentDate = this.dateToFrmtDate(currentDate);
         return currentDate;
     }
-
 }
 
 export default factoryToOperationRelationOperationCodeController;

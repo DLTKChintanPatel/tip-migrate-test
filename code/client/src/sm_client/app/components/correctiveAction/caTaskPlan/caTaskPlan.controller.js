@@ -1,4 +1,4 @@
-// LINT_TAG DFCC810BAD1432F543B548CE2D157B43CEA827017AC9430E4E738D9480EF0356
+// LINT_TAG CB8B18E6344A9C95AC0A2765CFF6CF92A0D347652C4180231C43BC8181F02860
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -608,6 +608,13 @@ class CaTaskPlanController extends CorrectiveActionController {
         }
         if ( this.caPwadmin.alwEditTaskPlanFlw === "F" && this.caRecord.caStatus === "WFL" ) {
             this.gridCanEdit = false;
+        }
+
+        if (this.gridCanEdit) {
+            //Lock the record
+            if (this.domain.lockedSn != this.caRecord.casn) {
+                super.lockCa(this.caRecord.casn);
+            }
         }
     }
 

@@ -1,4 +1,4 @@
-// LINT_TAG FB5324E18F8E54EB054881E8AC598BB935F251023BBF1831E29AFA72C8ECF9EF
+// LINT_TAG A60F5FD725FCB8BD0EE0F5052F203194DE8BB8D00B2C748A03C7758F1B1E10E9
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -930,10 +930,14 @@ class ncDispositionController extends NonconformanceController {
             if ( this.ncData.nclinesD && this.ncData.nclinesD.length > 0 ) {
                 this.scope.highestLine = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].lineNumber;
+                let currentNumber = 0;
                 if (this.currentNumber && this.currentNumber > -1) {
                     this.ncLineItem = this.getNCLine( this.currentNumber );
                 } else {
-                    this.ncLineItem = this.getNCLine( 0 );
+                    if (this.domain.currentSelectedLetter) {
+                        currentNumber = this.getCurrentSelectedLetterIndex();
+                    }
+                    this.ncLineItem = this.getNCLine( currentNumber );
                 }
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
                 this.checkModifyNclineD();
@@ -947,6 +951,16 @@ class ncDispositionController extends NonconformanceController {
         }
         // this.formatDate();
         this.loadUILayout();
+    }
+
+    getCurrentSelectedLetterIndex() {
+        let index = 0;
+        let letterLineList = this.ncData.nclinesD.map(elem => elem.letterAndLine);
+        if (!this.domain.currentSelectedLine) {
+            this.domain.currentSelectedLine = 1;
+        }
+        index = letterLineList.indexOf(this.domain.currentSelectedLetter + this.domain.currentSelectedLine.toString());
+        return index;
     }
 
     populateCodes () {
@@ -1693,7 +1707,7 @@ class ncDispositionController extends NonconformanceController {
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
             if ( this.domain.isShopFloorNc ) {
-                if ( ncType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
+                if ( ncType.forceSerialUse == 'T' && ncType.invokeTraceControl != 'N' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
                     pass = false;
                     this.warningMessage = this.vari[0].NC_REQUIRES_SERIAL_NUMBERS;
                     angular.element ( '#warningMessNc' ).modal ( 'show' );
@@ -1904,10 +1918,10 @@ class ncDispositionController extends NonconformanceController {
             "ncType":                     this.ncType.typeCode,
             "enableApprovalByLocateCode": this.ncType.enableApprovalRelation == 'T' ? true : false,
             "locateCode":                 this.ncRecord.ncLocation,
-            "isCreateApprovalGroup":      false,
+            // "isCreateApprovalGroup":      false,
             "isInternalUser":             this.internalUser,
             "ncWhoResp":                  this.ncRecord.ncWhoResp,
-            "apprGroup":                  this.nextStatusAssignee ? this.nextStatusAssignee : null
+            // "apprGroup":                  this.nextStatusAssignee ? this.nextStatusAssignee : null
         };
         this.ncDispositionService.processToNextNcStatus( params )
             .then( data => {
@@ -2005,6 +2019,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     changeState () {
+        this.clearSelectedLetterAndLine();
         if ( this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' ) {
             // this.$state.go('app.nonconformance.ncclosure');
             super.navigateToPage( 'ncclosure' );
@@ -2062,7 +2077,7 @@ class ncDispositionController extends NonconformanceController {
                 }
             }
         }
-        if ( causeCode == null && causeCode == "" ) {
+        if ( !causeCode ) {
             for ( let i = 0; i < this.ncData.nclines.length; i++ ) {
                 if ( this.ncData.nclines[i].ncLetter == letter ) {
                     causeCode = this.ncData.nclines[i].causeCode;
@@ -2132,6 +2147,8 @@ class ncDispositionController extends NonconformanceController {
                 this.ncLineItem = this.getNCLine( index );
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.checkModifyNclineD();
+                this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
                 this.getAllocatedBasedOnLetter();
                 this.getChildNc();
                 this.updateViews();
@@ -2140,6 +2157,8 @@ class ncDispositionController extends NonconformanceController {
                     this.ncLineItem = this.getNCLine( index );
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                     this.checkModifyNclineD();
+                    this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                    this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
                     this.getAllocatedBasedOnLetter();
                     this.getChildNc();
                     this.updateViews();
@@ -2224,21 +2243,28 @@ class ncDispositionController extends NonconformanceController {
             this.displayErrorMessage(this.warningMessage);
             return;
         }
-        let causeCode = this.getCauseCodeForInsertingLine(this.selectedLetter);
+        let causeCodeToFill = this.getCauseCodeForInsertingLine(this.selectedLetter);
+        let ncLineForInsertingLetter = this.getNcLineForInsertingLine(this.selectedLetter);
+        let disposition = ncLineForInsertingLetter.disposition;
+        let dispPn = ncLineForInsertingLetter.dispPn;
+        let dispPnSn = ncLineForInsertingLetter.dispPnSn;
+        let referenceDesignator = ncLineForInsertingLetter.referenceDesignator;
+        let subtierSupplier = ncLineForInsertingLetter.subtierSupplier;
+
         this.ncLineItem =
             {
                 "attachmentGrp":              0,
                 "attachmentGrpInvestigation": 0,
                 "businessUnit":               this.userData.businessUnit,
-                "causeCode":                  causeCode,
+                "causeCode":                  causeCodeToFill,
                 "childDocNcsn":               0,
                 "costOfQuality":              0,
                 "detailTaskPlanReq":          this.ncType.activateDispositionManager == 'T' ? "F" : this.ncType.activateTaskPlanningDis,
                 //this.ncType.activateDis == 'T' ? this.ncType.activateTaskPlanningDis : 'F',
-                "disposition":                this.getNcLineForInsertingLine(this.selectedLetter).disposition,
+                "disposition":                disposition,
                 "dispMtsn":                   0,
-                "dispPn":                     this.getNcLineForInsertingLine(this.selectedLetter).dispPn,
-                "dispPnSn":                   this.getNcLineForInsertingLine(this.selectedLetter).dispPnSn,
+                "dispPn":                     dispPn,
+                "dispPnSn":                   dispPnSn,
                 "dresp":                      null,
                 "investigationMtsn":          0,
                 "isAttachmentRevised":        'F',
@@ -2255,16 +2281,17 @@ class ncDispositionController extends NonconformanceController {
                 "ncLetterOrd":                0,
                 "ndate":                      null,
                 "popupComplete":              'F',
-                "referenceDesignator":        this.getNcLineForInsertingLine(this.selectedLetter).referenceDesignator,
+                "referenceDesignator":        referenceDesignator,
                 "revision":                   1,
                 "routeCode":                  null,
                 "splitToNumber":              null,
-                "subtierSupplier":            this.getNcLineCaCoForInsertingLine(this.selectedLetter).subtierSupplier,
+                "subtierSupplier":            subtierSupplier,
                 "letterAndLine":              this.selectedLetter + lineNum.toString(),
                 "dispDescription":            '',
                 "ncInvestigation":            ''
             };
         this.getAllocatedBasedOnLetter().then(() => {
+            this.setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, subtierSupplier);
             this.ncData.nclinesD.splice(this.getInsertIndex(), 0, this.ncLineItem);
             this.sortLines();
             this.customElementData = {};
@@ -2286,7 +2313,18 @@ class ncDispositionController extends NonconformanceController {
                 this.enableDisableFields();
                 this.isFirstLoad = false;
             }
+            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+            this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
         });
+    }
+
+    setNcLineItemFieldsIncaseLost(causeCodeToFill, disposition, dispPn, dispPnSn, referenceDesignator, subtierSupplier) {
+        this.ncLineItem.causeCode = causeCodeToFill;
+        this.ncLineItem.disposition = disposition;
+        this.ncLineItem.dispPn = dispPn;
+        this.ncLineItem.dispPnSn = dispPnSn;
+        this.ncLineItem.referenceDesignator = referenceDesignator;
+        this.ncLineItem.subtierSupplier = subtierSupplier;
     }
 
     getDispCodeDesc() {
@@ -2312,6 +2350,8 @@ class ncDispositionController extends NonconformanceController {
             this.scope.highestLine = this.getHighestLine();
             this.ncLineItem = this.getNCLine( index );
             this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+            this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
             this.checkModifyNclineD();
             this.getAllocatedBasedOnLetter();
             this.getChildNc();
@@ -3842,10 +3882,11 @@ class ncDispositionController extends NonconformanceController {
                             if ( notUpdateViews ) {
                                 self.ncRecord.notUpdateViews = true;    //Prevent auto assign 1 serial to letter if it's deleted previously in current session
                             }
-                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && self.ncSerialMasterListBasedOnLetterForAssign == 0 && !self.ncRecord.notUpdateViews && (this.domain.ncType.allowZeroSplit != 'T' || this.ncLineItem.ncLetter == 'A')) {
+                            if (self.ncSerialMasterListBasedOnLetterForTrace.length == 1 && self.ncSerialMasterListBasedOnLetterForAssign.length == 0 && !self.ncRecord.notUpdateViews ) {
                                 this.moveData = self.ncSerialMasterListBasedOnLetterForTrace;
                                 this.moveData[0].ncLetter = this.ncLineItem.ncLetter;
                                 this.autoAssignSerial = true;
+                                self.ncRecord.notUpdateViews = false;
                                 this.insertNcSerialDisp( this.moveData );
                                 self.ncSerialMasterListBasedOnLetterForAssign = self.ncSerialMasterListBasedOnLetterForTrace;
                                 self.ncSerialMasterListBasedOnLetterForTrace = [];
@@ -3895,7 +3936,7 @@ class ncDispositionController extends NonconformanceController {
                     //angular.element( '#warningMessNcDisp' ).modal( 'show' );
                     this.displayErrorMessage(this.warningMessage);
                 } else {
-                    self.getAllocatedBasedOnLetter( true );
+                    self.getAllocatedBasedOnLetter(  );
                     self.moveData = [];
                     // if (this.autoAssignSerial) {
                     //     this.closeAllocateDeallocate ();

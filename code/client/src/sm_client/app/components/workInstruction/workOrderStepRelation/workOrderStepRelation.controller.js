@@ -1,4 +1,4 @@
-// LINT_TAG 1E6990B58F4B65F76C4B224391257DA2C89B936DF6FE9374421ECABD6791FD48
+// LINT_TAG D13976B9F98E4766AF7EF33AB9C64D7A241F5E532DBAA3E72918E23C9E98039C
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -697,6 +697,35 @@ class WOOpStepRelController extends WorkInstructionController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openOperationFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.operationCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.operationCode = e.value ? e.value.toUpperCase() : '';
+                                    self.fillRowOpCodeDesc(options.data);
+                                    self.domain.recordEdited = true;
+                                    self.opRecordedEdited = true;
+                                    e.component.refresh();
+                                    e.component.repaint();
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             });
         };
@@ -704,21 +733,22 @@ class WOOpStepRelController extends WorkInstructionController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "operationCode") {
-                e.editorElement.addClass("uppercase");
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    if (!self.opRecordedEdited) {
-                        self.selectedStepCopy = angular.copy(self.selectedStep);
-                    }
-                    e.row.data.operationCode = args.value.toUpperCase();
-                    self.fillRowOpCodeDesc(e.row.data);
-                    self.domain.recordEdited = true;
-                    self.opRecordedEdited = true;
-                    e.component.refresh();
-                    e.component.repaint();
-                };
-            } else {
+            // if (e.dataField == "operationCode") {
+            //     e.editorElement.addClass("uppercase");
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         if (!self.opRecordedEdited) {
+            //             self.selectedStepCopy = angular.copy(self.selectedStep);
+            //         }
+            //         e.row.data.operationCode = args.value.toUpperCase();
+            //         self.fillRowOpCodeDesc(options.data);
+            //         self.domain.recordEdited = true;
+            //         self.opRecordedEdited = true;
+            //         e.component.refresh();
+            //         e.component.repaint();
+            //     };
+            // } else {
+            if (e.dataField !== "operationCode") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     if (self.opRecordedEdited == false) {

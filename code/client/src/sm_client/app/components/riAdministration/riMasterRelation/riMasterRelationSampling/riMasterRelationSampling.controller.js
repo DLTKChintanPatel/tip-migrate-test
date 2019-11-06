@@ -1,4 +1,4 @@
-// LINT_TAG BBD6C163CE9BF747EF417541F4C00A884A00E63DCF404A5BFBE6073EA76CF71D
+// LINT_TAG E54945CBE7D0CD7BD211944EC9717A8661ADE7600CFB72640A0A99E4C6770467
 'use strict';
 import $log from 'hlog';
 import GridController, { activatePivotGrid, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../../grid/grid.controller';
@@ -6,17 +6,16 @@ import RiMasterRelationController from '../riMasterRelation.controller';
 
 class RiMasterRelationSamplingController extends RiMasterRelationController {
     constructor(riMasterRelationSamplingService, dataService, $state, rimasterrelationdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('riMasterRelationSampling', dataService, rimasterrelationdomain,riMasterRelationSamplingService, $state, $stateParams, $q, $scope, $timeout, $location);
+        super('riMasterRelationSampling', dataService, rimasterrelationdomain, riMasterRelationSamplingService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
         this.location =  $location;
         this.fromState = $stateParams.fromState;
         this.domain = rimasterrelationdomain;
         this.riMasterRelationSamplingService = riMasterRelationSamplingService;
-        this.messageDialogBoxService = messageDialogBoxService
+        this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
         this.parentScope = $scope.$parent.$parent.vm;
         var self = this;
-
 
         this.riMasterRelationSamplingListGridContainer = this.enums.RI_MASTER_SAMPLING_LIST_GRID_CONTAINER;
         this.riMasterRelationSamplingListGenericName = this.enums.RI_MASTER_SAMPLING_LIST_GRID_GENERIC_NAME;
@@ -32,7 +31,6 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         this.samplingHistoryList = [];
         // this.riSampleType = [{"riSampleType":"AUTO"},{"riSampleType":"Z14"},{"riSampleType":"1916"}]
 
-        
         $scope.$on( 'tip:logout', () => {
             $log.info("riMasterRelationSampling tip:logout");
             self.removeOrAddListeners(false);
@@ -66,7 +64,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         this.loadGridData();
     }
 
-    loadGridData(){
+    loadGridData() {
         let self = this;
         this.dataLoading = true;
         this.manageScreenAccess();
@@ -78,56 +76,56 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         }, 300 );
         if ( this.vari ) {
             this.riMasterRelationSamplingListGridConfig = this.riSampleLevelGetGridConfig( this );
-        } 
-    }
-
-    manageScreenAccess(){
-        this.isScreenReadOnlyGrid = false;
-        this.gridCanEdit = !this.isScreenReadOnlyGrid;
-        if(this.isRiMasterViewOnly()){
-            this.isScreenReadOnlyGrid = true;
-            this.gridCanEdit = !this.isScreenReadOnlyGrid
         }
     }
 
-    getRiSampleLevelList(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.riMasterPk){
-            let params ={
-                riMasterPk:       this.domain.selectedListRow.riMasterPk,
-                businessUnit:   this.domain.selectedListRow.businessUnit
-            }
+    manageScreenAccess() {
+        this.isScreenReadOnlyGrid = false;
+        this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        if (this.isRiMasterViewOnly()) {
+            this.isScreenReadOnlyGrid = true;
+            this.gridCanEdit = !this.isScreenReadOnlyGrid;
+        }
+    }
+
+    getRiSampleLevelList() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.riMasterPk) {
+            let params = {
+                "riMasterPk":   this.domain.selectedListRow.riMasterPk,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            };
             this.riMasterRelationSamplingService.getRiSampleLevelListForRiMaster(params).then(data =>{
-                if(data.message){
-                    this.warningMessage = data.message
+                if (data.message) {
+                    this.warningMessage = data.message;
                     angular.element("#riMasterRelationSamplingWarningMess").modal("show");
-                }
-                else{
+                } else {
                     this.riMasterRelationSamplingList = data.riSmapleLevelList ? data.riSmapleLevelList : [];
                     this.orignalGridData = [];
                     this.orignalGridData = angular.copy(this.riMasterRelationSamplingList);
                 }
-            })
-        }
-        else{
+            });
+        } else {
             this.orignalGridData = [];
         }
     }
 
-    getAutoLevelList(){
+    getAutoLevelList() {
         this.riMasterRelationSamplingService.getAutoLevelsList().then(data =>{
-            if(data.message){
-                this.warningMessage = data.message
+            if (data.message) {
+                this.warningMessage = data.message;
                 angular.element("#riMasterRelationSamplingWarningMess").modal("show");
-            }
-            else{
+            } else {
                 this.gAutoLevelList =  data.gAutoLevelList;
+                this.gAutoLevelList.push({ "sampleType": "1916Custom", "autoLevel": "1916R" });
+                this.gAutoLevelList.push({ "sampleType": "1916Custom", "autoLevel": "1916N" });
+                this.gAutoLevelList.push({ "sampleType": "1916Custom", "autoLevel": "1916T" });
                 // this.autoLevelList = gAutoLevelList.filter(item => item.sampleType == "AUTO");
                 // this.z14LevelList = gAutoLevelList.filter(item => item.sampleType == "Z14");
             }
-        })
+        });
     }
 
-    riSampleLevelGetGridConfig(self){
+    riSampleLevelGetGridConfig(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.riMasterRelationSamplingService.getRiSampleLevelColumnsList( this.vari[0]);
         gridConfig.columnAutoWidth = true;
@@ -147,7 +145,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
             "dataSource": 'vm.results',
         };
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": this.gridCanEdit,
             // "allowDeleting": this.gridCanEdit,
             // "allowAdding":   this.gridCanEdit,
@@ -155,7 +153,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance( self.riMasterRelationSamplingListGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
             if ( keys.length == 0 && !this.newRecIndex) {
@@ -186,7 +184,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                     col.lookup = {
                         "dataSource": [
                             { "key": 'T', "value": 'T' },
-                            { "key": 'F', "value": 'F' }],
+                            { "key": 'F', "value": 'F' } ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
@@ -195,7 +193,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                     col.lookup = {
                         "dataSource": function (options) {
                             var dataSourceConfiguration = {
-                                store: self.gAutoLevelList
+                                "store": self.gAutoLevelList
                             };
                             return dataSourceConfiguration;
                         },
@@ -207,7 +205,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                     col.lookup = {
                         "dataSource": [
                             { "key": 'T', "value": 'T' },
-                            { "key": 'F', "value": 'F' }],
+                            { "key": 'F', "value": 'F' } ],
                         "valueExpr":   'key',
                         "displayExpr": 'value'
                     };
@@ -219,20 +217,22 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
             if ( e.parentType == 'dataRow' ) {
                 let rowData = e.row.data;
                 let filterValue  = null;
-                if(rowData) {
-                    if(rowData.planCode == "Z14") {
-                        filterValue = ["sampleType", "=", "Z1.4"];
+                if (rowData) {
+                    if (rowData.planCode == "Z14") {
+                        filterValue = [ "sampleType", "=", "Z1.4" ];
+                    } else if (rowData.planCode == "1916") {
+                        filterValue = [ "sampleType", "=", "1916Custom" ];
                     } else {
-                        filterValue = ["sampleType", "=", rowData.planCode];
+                        filterValue = [ "sampleType", "=", rowData.planCode ];
                     }
                 }
                 if ( e.dataField == 'currLevel' ) {
-                        let self_ = this;
-                        e.editorOptions.dataSource = {
-                            store: self_.gAutoLevelList,
-                            filter: filterValue
-                        };
-                        // self_.columnValueChanged(e, "currLevel");
+                    let self_ = this;
+                    e.editorOptions.dataSource = {
+                        "store":  self_.gAutoLevelList,
+                        "filter": filterValue
+                    };
+                    // self_.columnValueChanged(e, "currLevel");
                 }
             }
         };
@@ -251,13 +251,11 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                 e.component.columnOption("changeDate", "allowEditing", false);
                 e.component.columnOption("changeId", "allowEditing", false);
                 e.component.columnOption("changeDirection", "allowEditing", false);
-                if(e.data.riMasterPk >0){
+                if (e.data.riMasterPk > 0) {
                     e.component.columnOption("planCode", "allowEditing", false);
-                }
-                else{
+                } else {
                     e.component.columnOption("planCode", "allowEditing", true);
                 }
-
             } else {
                 // self.disableDeleteButton = false;
                 // e.component.columnOption("defectCode", "allowEditing", true);
@@ -269,18 +267,15 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                 e.cancel = true;
             }
             // self.selectedRelationCopy = angular.copy(self.selectedRelation);
-
-        }
+        };
         gridConfig.onSelectionChanged = ( e ) => {
             $log.info( 'onSelectionChanged', e );
             if (self.isGridDataModified == false) {
-                let data =  e.selectedRowsData.length > 0? e.selectedRowsData[0] : null;
-                if(data){
+                let data =  e.selectedRowsData.length > 0 ? e.selectedRowsData[0] : null;
+                if (data) {
                     self.selectedRelationIndex = self.riMasterRelationSamplingList.indexOf(data);
-
-                }
-                else{
-                    self.selectedRelationIndex = self.riMasterRelationSamplingList.length-1;
+                } else {
+                    self.selectedRelationIndex = self.riMasterRelationSamplingList.length - 1;
                 }
             } else {
                 e.component.selectRowsByIndexes(self.selectedRelationIndex);
@@ -312,16 +307,15 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         return gridConfig;
     }
 
-
-    columnValueChanged(e, fieldName){
+    columnValueChanged(e, fieldName) {
         let self = this;
         e.editorOptions.onValueChanged = function (args) {
             $log.info('onValueChanged', args);
             e.row.data[fieldName] = args.value;
             e.row.data.isEdited = "T";
             e.row.data.changeId = self.userData.loginId;
-            if(fieldName == "currLevel"){
-                e.row.data.prevLevel = e.row.data.currLevel
+            if (fieldName == "currLevel") {
+                e.row.data.prevLevel = e.row.data.currLevel;
             }
             self.dataChangedInGrid();
         };
@@ -345,7 +339,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         }
     }
 
-    cancelChange(){
+    cancelChange() {
         this.riMasterRelationSamplingList = angular.copy(this.orignalGridData);
         getGridInstance(this.riMasterRelationSamplingListGridContainer).refresh();
         this.isGridDataModified = false;
@@ -355,49 +349,48 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         this.domain.saveDataDisable = true;
     }
 
-    addRow(){
-        let row ={            
-            "riMasterPk":           0,
-            "planCode":             "",
-            "currLevel":            "",
-            "prevLevel":            "",
-            "changeId":             this.userData.loginId,
-            "changeDate":           null,
-            "changeSource":         "",
-            "changeReason":         "",
-            "currLvlRev":           1,
-            "useAsSamp":            "T",
-            "rStatus":              "A",
-            "businessUnit":         this.domain.selectedListRow.businessUnit,
-            "discontinue":          "T",
-            "changeEvent":          null,
-            "isEdited":             "F",
-            "isNew":                "T"
-        }
+    addRow() {
+        let row = {
+            "riMasterPk":   0,
+            "planCode":     "",
+            "currLevel":    "",
+            "prevLevel":    "",
+            "changeId":     this.userData.loginId,
+            "changeDate":   null,
+            "changeSource": "",
+            "changeReason": "",
+            "currLvlRev":   1,
+            "useAsSamp":    "T",
+            "rStatus":      "A",
+            "businessUnit": this.domain.selectedListRow.businessUnit,
+            "discontinue":  "T",
+            "changeEvent":  null,
+            "isEdited":     "F",
+            "isNew":        "T"
+        };
         this.riMasterRelationSamplingList.push(row);
         this.selectedRelationIndex = this.riMasterRelationSamplingList.length - 1;
         this.newRecIndex = this.selectedRelationIndex;
         let dataGrid = getGridInstance(this.riMasterRelationSamplingListGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedRelationIndex);
         this.dataChangedInGrid();
-
     }
 
     deleteRow () {
-        if(this.selectedRelationIndex !== undefined && this.selectedRelationIndex !== null) {
+        if (this.selectedRelationIndex !== undefined && this.selectedRelationIndex !== null) {
             this.messageDialogBoxService.show(this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_DELETE_THIS_RECORD, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(result => {
-                if(result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
                     if (!this.domain.selectedListRow.riMasterPk) {
                         this.riMasterRelationSamplingList.splice(this.selectedRelationIndex, 1);
                     } else {
                         let deletedRow = angular.copy(this.riMasterRelationSamplingList[this.selectedRelationIndex]);
                         deletedRow.rStatus = 'I';
                         let params = {
-                            riMaster: this.domain.selectedListRow,
-                            isCreatingRiMaster: false,
-                            riSampleLevelList: [deletedRow],
-                            businessUnit: this.domain.selectedListRow.businessUnit
-                        }
+                            "riMaster":           this.domain.selectedListRow,
+                            "isCreatingRiMaster": false,
+                            "riSampleLevelList":  [ deletedRow ],
+                            "businessUnit":       this.domain.selectedListRow.businessUnit
+                        };
                         this.riMasterRelationSamplingService.saveUpdateRiSampleLevelList(params).then(data => {
                             if (data.message) {
                                 this.warningMessage = data.message;
@@ -422,24 +415,23 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
 
     saveData () {
         let error = false;
-        for(let i = 0;i<this.riMasterRelationSamplingList.length;i++){
-            if(!this.riMasterRelationSamplingList[i].planCode){
+        for (let i = 0;i < this.riMasterRelationSamplingList.length;i++) {
+            if (!this.riMasterRelationSamplingList[i].planCode) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_PLAN_CODE;
                 angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
                 error = true;
                 break;
-            }
-            else if(!this.riMasterRelationSamplingList[i].currLevel){
+            } else if (!this.riMasterRelationSamplingList[i].currLevel) {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_CURRENT_LEVEL_BEFORE_CONTINUING;
                 angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
                 error = true;
                 break;
             }
         }
-        if(!error){
-            for(let i = 0;i<this.riMasterRelationSamplingList.length && !error;i++){
-                for(let j =0;j<this.orignalGridData.length && this.riMasterRelationSamplingList[i].riMasterPk == 0 && !error;j++){
-                    if( this.orignalGridData[j].planCode == this.riMasterRelationSamplingList[i].planCode){
+        if (!error) {
+            for (let i = 0;i < this.riMasterRelationSamplingList.length && !error;i++) {
+                for (let j = 0;j < this.orignalGridData.length && this.riMasterRelationSamplingList[i].riMasterPk == 0 && !error;j++) {
+                    if ( this.orignalGridData[j].planCode == this.riMasterRelationSamplingList[i].planCode) {
                         this.warningMessage = this.vari[0].DUPLICATE_PLAN_CODE_EXIST;
                         angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
                         error = true;
@@ -448,15 +440,15 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                 }
             }
         }
-        if(!error){
-            let editedSamplingLevelList = this.riMasterRelationSamplingList.filter(item => (item.isEdited =="T" || item.riMasterPk == 0) )
-            let params ={
-                riMaster: this.domain.selectedListRow,
-                isCreatingRiMaster: ( this.domain.selectedListRow.riMasterPk != 0 && this.domain.selectedListRow.riMasterPk > 0 ) ? false : true,
-                riSampleLevelList: editedSamplingLevelList,
-                businessUnit: this.domain.selectedListRow.businessUnit
-            }
-            if(params.isCreatingRiMaster && !this.validateHeaderData()){
+        if (!error) {
+            let editedSamplingLevelList = this.riMasterRelationSamplingList.filter(item => (item.isEdited == "T" || item.riMasterPk == 0) );
+            let params = {
+                "riMaster":           this.domain.selectedListRow,
+                "isCreatingRiMaster": ( this.domain.selectedListRow.riMasterPk != 0 && this.domain.selectedListRow.riMasterPk > 0 ) ? false : true,
+                "riSampleLevelList":  editedSamplingLevelList,
+                "businessUnit":       this.domain.selectedListRow.businessUnit
+            };
+            if (params.isCreatingRiMaster && !this.validateHeaderData()) {
                 this.warningMessage = this.vari[0].ENTER_HEADER_DATA;
                 angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
                 return;
@@ -469,12 +461,11 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                 }  else if ( data.message == "DEACTIVE_RI_MASTER_EXIST" ) {
                     this.warningMessage = this.vari[0][data.data.message];
                     angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
-                } else if(data.message){
+                } else if (data.message) {
                     this.warningMessage = data.message;
                     angular.element( "#riMasterRelationSamplingWarningMess" ).modal( "show" );
-                }
-                else{
-                    if(params.isCreatingRiMaster) {
+                } else {
+                    if (params.isCreatingRiMaster) {
                         this.domain.riMasterRelGridData.push( data.riMaster );
                         this.domain.currentRiMasterRelRecordIndex = this.domain.riMasterRelGridData.length - 1;
                         this.domain.selectedListRow = data.riMaster;
@@ -493,29 +484,27 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
                     this.domain.saveDataDisable = true;
                     this.isGridDataModified = false;
                     this.loadGridData();
-                    
                 }
-            })
+            });
         }
     }
 
-    getSamplingHistory(){
-        if(this.domain.selectedListRow && this.domain.selectedListRow.riMasterPk){
+    getSamplingHistory() {
+        if (this.domain.selectedListRow && this.domain.selectedListRow.riMasterPk) {
             let params = {
-                riMasterPk: this.domain.selectedListRow.riMasterPk,
-                businessUnit: this.domain.selectedListRow.businessUnit
-            }
+                "riMasterPk":   this.domain.selectedListRow.riMasterPk,
+                "businessUnit": this.domain.selectedListRow.businessUnit
+            };
             this.riMasterRelationSamplingService.getRiSampleLevelHistoryList(params).then(data =>{
-                if(data.message){
+                if (data.message) {
                     this.warningMessage = data.message;
                     angular.element('#riMasterRelationSamplingWarningMess').modal('show');
-                }
-                else{
+                } else {
                     this.riMasterRelationSamplingListGridConfig = this.samplingHistoryListGetGridConfig(this);
                     this.samplingHistoryList = data.riSampleLevelHistList;
                     angular.element('#samplingAuditModal').modal('show');
                 }
-            })
+            });
         }
     }
 
@@ -544,7 +533,7 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = ( e ) => {
             $log.info( 'onContentReady', e );
-            superOnContentReady(e); 
+            superOnContentReady(e);
         };
         gridConfig.onRowRemoving = ( e ) => {
             $log.info( 'onRowRemoving', e );
@@ -564,7 +553,6 @@ class RiMasterRelationSamplingController extends RiMasterRelationController {
     cleanup ( eventType, event ) {
         return this.cleanupHandlerEvent ( eventType, event ) ;
     }
-    
 }
 
 export default RiMasterRelationSamplingController;

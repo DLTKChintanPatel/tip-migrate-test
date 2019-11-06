@@ -1,4 +1,4 @@
-// LINT_TAG F9E3A30E25AAECB56E045E253BB9084C70C3A30B4B5EEBD5E4BEEE9293DE99F4
+// LINT_TAG EDC55B239C9DC723F00AC45CF2F2E63530D1921FCE7E8EB8E97EF57B1076E5DB
 'use strict';
 import $log from 'hlog';
 import dmTaskPlanTemplateController from '../dmTaskPlanTemplate.controller';
@@ -314,25 +314,27 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == "taskCode") {
-                e.editorOptions.onValueChanged = (args) => {
-                    e.row.data.taskCode = args.value;
-                    this.domain.relationRecordEdited = true;
-                    this.refreshDataGrid();
-                };
-            } else if (e.dataField == "taskSequence") {
+            // if (e.dataField == "taskCode") {
+            //     e.editorOptions.onValueChanged = (args) => {
+            //         e.row.data.taskCode = args.value;
+            //         this.domain.relationRecordEdited = true;
+            //         this.refreshDataGrid();
+            //     };
+            // }
+            if (e.dataField == "taskSequence") {
                 e.editorOptions.onValueChanged = (args) => {
                     e.row.data.taskSequence = args.value;
                     this.domain.relationRecordEdited = true;
                     this.refreshDataGrid();
                 };
-            } else if (e.dataField == "assignTo") {
-                e.editorOptions.onValueChanged = (args) => {
-                    e.row.data.assignTo = args.value;
-                    this.domain.relationRecordEdited = true;
-                    this.refreshDataGrid();
-                };
             }
+            // if (e.dataField == "assignTo") {
+            //     e.editorOptions.onValueChanged = (args) => {
+            //         e.row.data.assignTo = args.value;
+            //         this.domain.relationRecordEdited = true;
+            //         this.refreshDataGrid();
+            //     };
+            // }
         };
 
         gridConfig.onRowUpdated = (e) => {
@@ -357,6 +359,28 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDmTaskCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.taskCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    this.domain.relationRecordEdited = true;
+                                    this.refreshDataGrid();
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = ""vm.openDmTaskCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
                 if (col.dataField === 'assignTo') {
                     col.cellTemplate = (container, options) => {
@@ -367,6 +391,28 @@ class dmTaskPlanTemplateResultController extends dmTaskPlanTemplateController {
                         }
                         if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openPersonApprovalGroupModal(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.assignTo,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value);
+                                    this.domain.relationRecordEdited = true;
+                                    this.refreshDataGrid();
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit && self.domain.screenReadOnly == false) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openPersonApprovalGroupModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }

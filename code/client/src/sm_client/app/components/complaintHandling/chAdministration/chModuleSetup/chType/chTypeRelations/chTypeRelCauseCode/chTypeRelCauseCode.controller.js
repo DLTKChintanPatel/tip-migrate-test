@@ -1,4 +1,4 @@
-// LINT_TAG 68F81D9823AA2FB7FF55C42ACDE3A8D7B70058FD8788DEC996029C545228F474
+// LINT_TAG CA1FEB6B143503AC71D763CDD8636F868B09FA00BBE9E1D5367465B57D2F7B5C
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -9,11 +9,11 @@ import {
     initGridStateStoring
 } from '../../../../../../grid/grid.controller';
 
-import {openCauseCodeFindForm} from '../../../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
+import { openCauseCodeFindForm } from '../../../../../../common/causeCodeFindForm/causeCodeFindForm.controller';
 
 class ChTypeRelCauseCodeController extends ChTypeController {
     constructor(chTypeRelCauseCodeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, chTypeService, messageDialogBoxService) {
-        super("chTypeRelCauseCode", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chTypeRelCauseCode", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -28,11 +28,11 @@ class ChTypeRelCauseCodeController extends ChTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.CH_TYPE_REL_CAUSE_CODE_GRID_CONTAINER;
         this.gridGenericName = this.enums.CH_TYPE_REL_CAUSE_CODE_GRID_GENERIC_NAME;
-        this.scope.$on('CH_SHOW_HISTORY_CHANGED',function(event,arg){
+        this.scope.$on('CH_SHOW_HISTORY_CHANGED', function(event, arg) {
             self.setRelationTabAccess();
         });
-        this.scope.$on('CH_TYPE_RECORD_CHANGED',function(event,arg){
-            if(!self.domain.showHistory) {
+        this.scope.$on('CH_TYPE_RECORD_CHANGED', function(event, arg) {
+            if (!self.domain.showHistory) {
                 self.loadGridData.call(self);
             }
         });
@@ -41,7 +41,7 @@ class ChTypeRelCauseCodeController extends ChTypeController {
     }
 
     setRelationTabAccess() {
-        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -50,24 +50,24 @@ class ChTypeRelCauseCodeController extends ChTypeController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
             let params = {
-                chType: this.domain.currentSelectedRecord.chType,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
+                "chType":       this.domain.currentSelectedRecord.chType,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
 
             this.chTypeRelCauseCodeService.getChTypeToCauseCodeList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.chTypeToCauseList != null) {
+                    if (data.chTypeToCauseList != null) {
                         this.gridData = data.chTypeToCauseList;
                     } else {
                         this.gridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -78,23 +78,23 @@ class ChTypeRelCauseCodeController extends ChTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelation;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes(0);
-                    self.selectedRelation = e.component.getSelectedRowsData()[0]
+                    self.selectedRelation = e.component.getSelectedRowsData()[0];
                 } else {
                     e.component.selectRows(self.selectedRelation, false);
                 }
@@ -108,28 +108,28 @@ class ChTypeRelCauseCodeController extends ChTypeController {
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRelation = e.data;
                 }
             }
             e.component.selectRows(self.selectedRelation, false);
-            if(self.relationIsScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("causeCode", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("causeCode", "allowEditing", true);
             }
-        }
+        };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(self.selectedRelation, false);
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if(self.domain.relationDataEdited == false) {
+            if (self.domain.relationDataEdited == false) {
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             }
             if (self.domain.relationDataEdited == true && self.selectedRelation != e.data) {
@@ -139,7 +139,7 @@ class ChTypeRelCauseCodeController extends ChTypeController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
+            superCustomizeColumns(columns);
             if (refreshColumnOnly) {
                 return;
             }
@@ -155,10 +155,31 @@ class ChTypeRelCauseCodeController extends ChTypeController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridCauseCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.causeCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridCauseCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_CAUSE_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_CAUSE_CODE
                         },
                     ];
                 }
@@ -168,13 +189,13 @@ class ChTypeRelCauseCodeController extends ChTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "causeCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.causeCode = args.value.toUpperCase();
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "causeCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.causeCode = args.value.toUpperCase();
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
@@ -190,7 +211,7 @@ class ChTypeRelCauseCodeController extends ChTypeController {
         let record = datagrid.getKeyByRowIndex(index);
         if (!(this.domain.relationDataEdited && record != this.selectedRelation)) {
             this.selectMultipleRelation = false;
-            if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+            if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
                 angular.element('#causeCodeQuery').modal('show');
                 openCauseCodeFindForm(this, 'CH', this.selectMultipleRelation);
             }
@@ -204,36 +225,36 @@ class ChTypeRelCauseCodeController extends ChTypeController {
     }
 
     causeCodeFindFormGridMutipleClickOK(selectedRows) {
-        if(selectedRows && selectedRows.length > 0) {
+        if (selectedRows && selectedRows.length > 0) {
             let exist = selectedRows.some(item => this.gridData.some(item2 => item2.causeCode == item.causeCode));
-            if(exist) {
+            if (exist) {
                 let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_CAUSE_CD_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 let self = this;
                 let relationList = [];
-                selectedRows.forEach(function(element){
-                    if(element.causeCode) {
+                selectedRows.forEach(function(element) {
+                    if (element.causeCode) {
                         let relationRecord = {
-                            chType: self.domain.currentSelectedRecord.chType,
-                            causeCode: element.causeCode,
-                            origBusinessUnit: element.businessUnit,
-                            businessUnit: self.userData.businessUnit
-                        }
+                            "chType":           self.domain.currentSelectedRecord.chType,
+                            "causeCode":        element.causeCode,
+                            "origBusinessUnit": element.businessUnit,
+                            "businessUnit":     self.userData.businessUnit
+                        };
                         relationList.push(relationRecord);
                     }
                 });
                 let params = {
-                    chTypeToCauseList: relationList,
-                    businessUnit: this.userData.businessUnit
+                    "chTypeToCauseList": relationList,
+                    "businessUnit":      this.userData.businessUnit
                 };
-                this.saveRelations(params)
+                this.saveRelations(params);
             }
         }
     }
 
     causeCodeFindFormGridClickOK(selectedRow) {
-        if(selectedRow && selectedRow.causeCode) {
+        if (selectedRow && selectedRow.causeCode) {
             this.selectedRelation.causeCode = selectedRow.causeCode;
             this.selectedRelation.origBusinessUnit = selectedRow.businessUnit;
             this.selectedRelation.description = selectedRow.causeLongDesc;
@@ -245,12 +266,12 @@ class ChTypeRelCauseCodeController extends ChTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            chType: this.domain.currentSelectedRecord.chType,
-            causeCode: null,
-            description: null,
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit
-        }
+            "chType":           this.domain.currentSelectedRecord.chType,
+            "causeCode":        null,
+            "description":      null,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         let index = this.gridData.length - 1;
@@ -260,10 +281,10 @@ class ChTypeRelCauseCodeController extends ChTypeController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
-                this.selectedRelation =this.gridData[0];
+            if (this.gridData.length > 0) {
+                this.selectedRelation = this.gridData[0];
             }
         } else {
             let index = this.gridData.indexOf(this.selectedRelation);
@@ -276,13 +297,17 @@ class ChTypeRelCauseCodeController extends ChTypeController {
     }
 
     saveRelationChanges() {
-        if(this.selectedRelation.causeCode) {
-            if(this.gridData.map(item => {return item.causeCode}).indexOf(this.selectedRelation.causeCode) == this.gridData.map(item => {return item.causeCode}).lastIndexOf(this.selectedRelation.causeCode)) {
+        if (this.selectedRelation.causeCode) {
+            if (this.gridData.map(item => {
+                return item.causeCode;
+            }).indexOf(this.selectedRelation.causeCode) == this.gridData.map(item => {
+                return item.causeCode;
+            }).lastIndexOf(this.selectedRelation.causeCode)) {
                 let params = {
-                    chTypeToCauseList: [this.selectedRelation],
-                    businessUnit: this.userData.businessUnit
+                    "chTypeToCauseList": [ this.selectedRelation ],
+                    "businessUnit":      this.userData.businessUnit
                 };
-                this.saveRelations(params)
+                this.saveRelations(params);
             } else {
                 let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_CAUSE_CD_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -295,61 +320,60 @@ class ChTypeRelCauseCodeController extends ChTypeController {
 
     saveRelations(params) {
         this.chTypeRelCauseCodeService.saveUpdateChTypeToCauseCode(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.chTypeToCauseList && data.chTypeToCauseList.length > 0) {
-                    if(this.selectMultipleRelation) {
-                        this.gridData.push(...data.chTypeToCauseList)
+                if (data.chTypeToCauseList && data.chTypeToCauseList.length > 0) {
+                    if (this.selectMultipleRelation) {
+                        this.gridData.push(...data.chTypeToCauseList);
                     } else {
                         let index = this.gridData.indexOf(this.selectedRelation);
-                        if(index != -1) {
-                            this.selectedRelation = data.chTypeToCauseList[0]; 
+                        if (index != -1) {
+                            this.selectedRelation = data.chTypeToCauseList[0];
                             this.gridData[index] = this.selectedRelation;
                         }
                     }
                 }
-                
+
                 this.isCreatingNewRelation = false;
                 this.domain.relationDataEdited = false;
                 this.selectMultipleRelation = false;
             }
-        })
+        });
     }
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
-            chTypeToCause: this.selectedRelation,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "chTypeToCause": this.selectedRelation,
+            "businessUnit":  this.selectedRelation.businessUnit
+        };
 
         this.chTypeRelCauseCodeService.deleteChTypeToCauseCode(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
+                if (this.gridData.length > 0) {
                     this.selectedRelation = this.gridData[0];
                 } else {
                     this.selectedRelation = {};

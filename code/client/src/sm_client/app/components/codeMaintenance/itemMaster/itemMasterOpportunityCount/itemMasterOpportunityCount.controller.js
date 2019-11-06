@@ -1,4 +1,4 @@
-// LINT_TAG F5D9CF124D26F86D33B61B27E33EFFB182131C8239E2E1B6B11F697B26E0FD78
+// LINT_TAG 52C9523ED5013691800A44603ED16E192417D6A29BEEEB253149E2DDB2C2FBDD
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -189,6 +189,29 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridProcessCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.processCode,
+                                "maxLength": 20,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    e.row.data.isModified = true;
+                                    self.dataChanged();
+                                }
+                            });
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridProcessCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
                 if (col.dataField === 'operationCode') {
                     col.cellTemplate = (container, options) => {
@@ -201,6 +224,29 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridOperationCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.operationCode,
+                                "maxLength": 15,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    e.row.data.isModified = true;
+                                    self.dataChanged();
+                                }
+                            });
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openGridOperationCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
                 if (col.dataField === 'emailTo') {
                     col.cellTemplate = (container, options) => {
@@ -211,6 +257,26 @@ class ItemMasterOpportunityCount extends ItemMasterController {
                         }
                         if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdForm(${options.rowIndex})"></i>`)(self.scope));
+                        }
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":          options.data.emailTo,
+                                "maxLength":      8,
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    e.row.data.isModified = true;
+                                    self.dataChanged();
+                                }
+                            });
+                        if (self.itemMasterRecord.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.openLoginIdForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
                 }
@@ -239,16 +305,16 @@ class ItemMasterOpportunityCount extends ItemMasterController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'operationCode' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 15;
-                self.columnValueChanged(e, "operationCode");
-            }
-            if ( e.dataField == 'processCode' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 20;
-                self.columnValueChanged(e, "processCode");
-            }
+            // if ( e.dataField == 'operationCode' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 15;
+            //     self.columnValueChanged(e, "operationCode");
+            // }
+            // if ( e.dataField == 'processCode' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 20;
+            //     self.columnValueChanged(e, "processCode");
+            // }
             if ( e.dataField == 'opportunityCount' ) {
                 self.columnValueChanged(e, "opportunityCount");
             }
@@ -267,9 +333,9 @@ class ItemMasterOpportunityCount extends ItemMasterController {
             if ( e.dataField == 'cpv' ) {
                 self.columnValueChanged(e, "cpv");
             }
-            if ( e.dataField == 'emailTo' ) {
-                self.columnValueChanged(e, "emailTo");
-            }
+            // if ( e.dataField == 'emailTo' ) {
+            //     self.columnValueChanged(e, "emailTo");
+            // }
             // }
         };
         gridConfig.onEditingStart = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG D7286B93F3D0DAC5E2637D8F6ACAE1A0E93594AE299D78EDE7B761E12E3EF342
+// LINT_TAG ECDE8F3A899D5B6B77438851343F512764909D0784CBC8507984614B51216DEE
 'use strict';
 import $log from 'hlog';
 //import documentManagementController from '../documentManagement.controller';
@@ -1359,6 +1359,27 @@ class dmProcessController extends ComponentController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.loginId,
+                                "inputAttr": {
+                                    'style': "text-transform: lowercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toLowerCase() : '');
+                                    self.subEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
                 if (col.dataField === 'subscriptionIdent') {
                     col.lookup = {
@@ -1376,13 +1397,13 @@ class dmProcessController extends ComponentController {
         };
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (e.dataField == "loginId") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.loginId = args.value;
-                    self.subEdited = true;
-                };
-            }
+            // if (e.dataField == "loginId") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.loginId = args.value;
+            //         self.subEdited = true;
+            //     };
+            // }
             if (e.dataField == "subscriptionIdent") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);

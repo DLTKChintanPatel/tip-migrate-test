@@ -1,4 +1,4 @@
-// LINT_TAG E65F7D4631E931D0D9066936EB9E3917B2C67A1D01EF874FA41C822E249E56AE
+// LINT_TAG 36DCA4D44DBFE18E16499DF97951D250B37D8BED576626AD23EB90021D9509F3
 'use strict';
 class caTaskPlanService {
     constructor ( dataService ) {
@@ -70,6 +70,21 @@ class caTaskPlanService {
                         container.append($compile(`<i class="glyphicon glyphicon-info-sign show-pointer" ng-click="vm.drilldownAssignedTo(${options.rowIndex})"></i>`)($scope));
                     }
                     container.append($compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)($scope));
+                },
+                "editCellTemplate": (cellElement, options) => {
+                    $('<div>')
+                        .appendTo(cellElement)
+                        .dxTextBox({
+                            "value":          options.data.loginid,
+                            "onValueChanged": (e) => {
+                                options.setValue(e.value);
+                            }
+                        });
+                    let template = "";
+                    template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.drilldownLoginId(${options.rowIndex})">`;
+                    template += `</i>`;
+                    cellElement.append($compile(template)($scope));
                 }
             },
             {

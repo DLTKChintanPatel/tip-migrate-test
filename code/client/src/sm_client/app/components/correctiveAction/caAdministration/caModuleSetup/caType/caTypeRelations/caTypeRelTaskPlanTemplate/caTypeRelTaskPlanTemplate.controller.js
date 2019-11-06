@@ -1,4 +1,4 @@
-// LINT_TAG BF4485DF4C944D38B40C9F4C01EA9CF848DB866D046EB5768759318E85867F1F
+// LINT_TAG 3D808D1C47BED6A533BD19C873D4C17091B3DF787189A21BB96D85ABF5C9439
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -10,11 +10,11 @@ import {
     gridDoubleClick
 } from './../../../../../../grid/grid.controller';
 
-import {openCaTaskPlanTemplateFindForm} from '../../../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.controller';
+import { openCaTaskPlanTemplateFindForm } from '../../../../../../common/caTaskPlanTemplateFindForm/caTaskPlanTemplateFindForm.controller';
 
 class CaTypeRelTaskPlanTemplateController extends CaTypeController {
     constructor(caTypeRelTaskPlanTemplateService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, caTypeService, messageDialogBoxService) {
-        super("caTypeRelTaskPlanTemplate", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("caTypeRelTaskPlanTemplate", caTypeService, dataService, $state, caTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -29,12 +29,12 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
         this.selectedRelation = {};
         this.selectMultipleRelation = false;
         this.gridContainer = "caTypeRelTaskPlanTemplate";
-        if(this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 && this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType == 'E') {
+        if (this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160 && this.userData.menuAccessMap.CAfrmCaTaskPlanTemplates160.accessType == 'E') {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
         }
-        this.scope.$on('CA_TYPE_RECORD_CHANGED',function(event,arg){
+        this.scope.$on('CA_TYPE_RECORD_CHANGED', function(event, arg) {
             self.loadGridData.call(self);
         });
         this.loadGridData();
@@ -42,24 +42,24 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.type) {
             let params = {
-                type: this.domain.currentSelectedRecord.type,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
+                "type":         this.domain.currentSelectedRecord.type,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
 
             this.caTypeRelTaskPlanTemplateService.getCaTypeTaskPlanTempRelList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.caTypeTaskPlanTempRelList != null) {
+                    if (data.caTypeTaskPlanTempRelList != null) {
                         this.gridData = data.caTypeTaskPlanTempRelList;
                     } else {
                         this.gridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -70,17 +70,17 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 if (keys.length == 0 && !self.selectedRelationIndex) {
                     $log.info("Selecting First Row");
@@ -118,7 +118,7 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
                 e.component.columnOption("templateName", "allowEditing", true);
             }
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRecordIndex = self.gridData.indexOf(e.data);
                     e.component.selectRowsByIndexes(self.selectedRecordIndex);
                 }
@@ -126,7 +126,7 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
             } else {
                 e.cancel = true;
             }
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
@@ -138,7 +138,7 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
+            superCustomizeColumns(columns);
             if (refreshColumnOnly) {
                 return;
             }
@@ -154,10 +154,31 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridTaskPlanTemplateFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.templateName,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridTaskPlanTemplateFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_TASK_PLAN_TEMPLATE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_TASK_PLAN_TEMPLATE
                         },
                     ];
                 }
@@ -167,13 +188,13 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "templateName") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.templateName = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "templateName") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.templateName = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;
@@ -181,13 +202,13 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
 
     openGridTaskPlanTemplateFindForm(index) {
         this.selectMultipleRelation = false;
-        if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+        if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
             openCaTaskPlanTemplateFindForm(this, this.selectMultipleRelation);
         }
     }
 
     caTaskPlanTemplateFindFormGridClickOK(selectedRow) {
-        if(selectedRow && selectedRow.templateName) {
+        if (selectedRow && selectedRow.templateName) {
             this.selectedRelation.templateName = selectedRow.templateName;
             this.selectedRelation.templateDesc = selectedRow.templateDesc;
             this.domain.relationDataEdited = true;
@@ -198,11 +219,11 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            caType: this.domain.currentSelectedRecord.type,
-            templateName: null,
-            templateDesc: null,
-            businessUnit: this.userData.businessUnit
-        }
+            "caType":       this.domain.currentSelectedRecord.type,
+            "templateName": null,
+            "templateDesc": null,
+            "businessUnit": this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         this.selectedRelationIndex = this.gridData.length - 1;
@@ -212,9 +233,9 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
+            if (this.gridData.length > 0) {
                 this.selectedRelationIndex = 0;
                 this.selectedRelation = this.gridData[this.selectedRelationIndex];
                 let dataGrid = getGridInstance(this.gridContainer);
@@ -230,24 +251,24 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
 
     saveRelationChanges() {
         let params = {
-            caTypeTaskPlanTempRelRecord: this.selectedRelation,
-            isNew: this.isCreatingNewRelation
+            "caTypeTaskPlanTempRelRecord": this.selectedRelation,
+            "isNew":                       this.isCreatingNewRelation
         };
 
-        if(params.caTypeTaskPlanTempRelRecord.templateName) {
+        if (params.caTypeTaskPlanTempRelRecord.templateName) {
             this.caTypeRelTaskPlanTemplateService.updateSaveCaTypeTaskPlanTempRelRecord(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let index = this.gridData.indexOf(this.selectedRelation);
-                    if(index != -1) {
+                    if (index != -1) {
                         this.gridData[index] = data.caTypeTaskPlanTempRelRecord;
                     }
                     this.isCreatingNewRelation = false;
                     this.domain.relationDataEdited = false;
                 }
-            })
+            });
         } else {
             let warningMessage = this.vari[0].ENTER_VALID_TASK_PLAN_TEMPLATE;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -256,38 +277,37 @@ class CaTypeRelTaskPlanTemplateController extends CaTypeController {
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
-            caType: this.selectedRelation.caType,
-            templateName: this.selectedRelation.templateName,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "caType":       this.selectedRelation.caType,
+            "templateName": this.selectedRelation.templateName,
+            "businessUnit": this.selectedRelation.businessUnit
+        };
 
         this.caTypeRelTaskPlanTemplateService.deleteCaTypeTaskPlanTempRelRecord(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
-                    if(this.gridData.length == index) {
+                if (this.gridData.length > 0) {
+                    if (this.gridData.length == index) {
                         this.selectedRelationIndex--;
                     }
                     let dataGrid = getGridInstance(this.gridContainer);

@@ -1,4 +1,4 @@
-// LINT_TAG 22B258F6CC36933024CC6AC09DE00CDBC571EC8E2748F8016A5DDF524E098410
+// LINT_TAG 22D1D826B7D2A15F6BABBF019885A92374FFA7488772C20C664454645E2984FC
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -22,6 +22,19 @@ class SpecificInstructionApprovalsController extends SpecificInstructionControll
             self.viewOnlyCheck();
         });
         this.viewOnlyCheck();
+        $scope.$on( 'OPERATION_STEP_SELECTION_CHANGED', function ( event, args ) {
+            self.broadCastToRefreshSpecList();
+        });
+        $scope.$on( 'CURRENT_OPERATION_SWITCH_TOGGLED', function ( event, args ) {
+            if (self.domain.showCurrentOperationSelected == false) {
+                self.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+            }
+        });
+
+        $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', function ( event, args ) {
+            self.domain.clearDomain();
+            self.getOperationStepsOfRoutingUnderMFGPlan();
+        });
     }
 
     viewOnlyCheck() {

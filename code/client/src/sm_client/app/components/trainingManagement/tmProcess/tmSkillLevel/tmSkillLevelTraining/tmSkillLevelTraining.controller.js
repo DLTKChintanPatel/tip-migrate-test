@@ -1,4 +1,4 @@
-// LINT_TAG E13764D66D1D25B19CB3B33A48645B08FBE361FE7EF2C76618B02973000569F8
+// LINT_TAG E12693A19E2DC9D3B440A861344730D9DCA95FF5F56B58A2940FD92F9ED9CE
 'use strict';
 import $log from 'hlog';
 import TmSkillLevelController from '../tmSkillLevel.controller';
@@ -382,6 +382,28 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.prereqSkill,
+                                "maxLength": 40,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.dataChangedInPrereqSkillGrid();
+                                }
+                            });
+                        if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             } );
         };
@@ -558,17 +580,39 @@ class TmSkillLevelTrainingController extends TmSkillLevelController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openCourseTemplateFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.courseId,
+                                "maxLength": 40,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.dataChangedInCourseTemplateGrid();
+                                }
+                            });
+                        if (self.domain.selectedListRow.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openCourseTemplateFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             } );
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'courseId' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 40;
-                self.columnValueChangedForCourseTemp(e, "courseId");
-            }
+            // if ( e.dataField == 'courseId' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 40;
+            //     self.columnValueChangedForCourseTemp(e, "courseId");
+            // }
             // }
         };
         gridConfig.onEditingStart = (e) => {

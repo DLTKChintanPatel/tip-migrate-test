@@ -1,4 +1,4 @@
-// LINT_TAG D00F2D8934E919C27371D043B19B85ED7A17ABD4F512B147DFDE5F161122C9E2
+// LINT_TAG 32C46C8A48A5611157AEC459FC90C831234DAA86ED03C2CDB83ADCD978256E19
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -9,11 +9,11 @@ import {
     initGridStateStoring
 } from '../../../../../../grid/grid.controller';
 
-import {openProgramFindForm} from '../../../../../../common/programFindForm/programFindForm.controller';
+import { openProgramFindForm } from '../../../../../../common/programFindForm/programFindForm.controller';
 
 class ChTypeRelProgramCodeController extends ChTypeController {
     constructor(chTypeRelProgramCodeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $location, $timeout, $compile, chTypeService, messageDialogBoxService) {
-        super("chTypeRelProgramCode", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+        super("chTypeRelProgramCode", chTypeService, dataService, $state, chTypeDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -28,11 +28,11 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         this.selectMultipleRelation = false;
         this.gridContainer = this.enums.CH_TYPE_REL_PROGRAM_CODE_GRID_CONTAINER;
         this.gridGenericName = this.enums.CH_TYPE_REL_PROGRAM_CODE_GRID_GENERIC_NAME;
-        this.scope.$on('CH_SHOW_HISTORY_CHANGED',function(event,arg){
+        this.scope.$on('CH_SHOW_HISTORY_CHANGED', function(event, arg) {
             self.setRelationTabAccess();
         });
-        this.scope.$on('CH_TYPE_RECORD_CHANGED',function(event,arg){
-            if(!self.domain.showHistory) {
+        this.scope.$on('CH_TYPE_RECORD_CHANGED', function(event, arg) {
+            if (!self.domain.showHistory) {
                 self.loadGridData.call(self);
             }
         });
@@ -41,7 +41,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
     }
 
     setRelationTabAccess() {
-        if(this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
+        if (this.userData.menuAccessMap.CHfrmChType506 && this.userData.menuAccessMap.CHfrmChType506.accessType == 'E' && !this.domain.showHistory) {
             this.relationIsScreenReadOnly = false;
         } else {
             this.relationIsScreenReadOnly = true;
@@ -50,24 +50,24 @@ class ChTypeRelProgramCodeController extends ChTypeController {
 
     loadGridData() {
         this.gridConfig = this.getGridConfig();
-        if(this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
+        if (this.domain.currentSelectedRecord && this.domain.currentSelectedRecord.chType) {
             let params = {
-                chType: this.domain.currentSelectedRecord.chType,
-                businessUnit: this.domain.currentSelectedRecord.businessUnit
-            }
+                "chType":       this.domain.currentSelectedRecord.chType,
+                "businessUnit": this.domain.currentSelectedRecord.businessUnit
+            };
 
             this.chTypeRelProgramCodeService.getChTypeToProgramList(params).then(data => {
-                if(data.message) {
+                if (data.message) {
                     let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
-                    if(data.chTypeToProgramList != null) {
+                    if (data.chTypeToProgramList != null) {
                         this.gridData = data.chTypeToProgramList;
                     } else {
                         this.gridData = [];
                     }
                 }
-            })
+            });
         }
     }
 
@@ -78,23 +78,23 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true,
         };
 
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            if(self.gridData.length > 0) {
+            if (self.gridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelation;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
                     $log.info("Selecting First Row");
                     e.component.selectRowsByIndexes(0);
-                    self.selectedRelation = e.component.getSelectedRowsData()[0]
+                    self.selectedRelation = e.component.getSelectedRowsData()[0];
                 } else {
                     e.component.selectRows(self.selectedRelation, false);
                 }
@@ -108,28 +108,28 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         gridConfig.onCellClick = (e) => {
             $log.info('onCellClick', e);
             if (self.domain.relationDataEdited == false) {
-                if(e.data) {
+                if (e.data) {
                     self.selectedRelation = e.data;
                 }
             }
             e.component.selectRows(self.selectedRelation, false);
-            if(self.relationIsScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
+            if (self.relationIsScreenReadOnly || (this.selectedRelation.businessUnit != self.userData.businessUnit)) {
                 self.disableDeleteButton = true;
                 e.component.columnOption("programCode", "allowEditing", false);
             } else {
                 self.disableDeleteButton = false;
                 e.component.columnOption("programCode", "allowEditing", true);
             }
-        }
+        };
 
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             e.component.selectRows(self.selectedRelation, false);
-        }
+        };
 
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            if(self.domain.relationDataEdited == false) {
+            if (self.domain.relationDataEdited == false) {
                 self.selectedRelationOriginalData = angular.copy(self.selectedRelation);
             }
             if (self.domain.relationDataEdited == true && self.selectedRelation != e.data) {
@@ -139,7 +139,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
 
         let superCustomizeColumns = gridConfig.customizeColumns;
         gridConfig.customizeColumns = (columns, refreshColumnOnly) => {
-            superCustomizeColumns(columns); 
+            superCustomizeColumns(columns);
             if (refreshColumnOnly) {
                 return;
             }
@@ -155,10 +155,31 @@ class ChTypeRelProgramCodeController extends ChTypeController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openProgramFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.programCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openProgramFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
-                            type: "required",
-                            message: self.vari[0].ENTER_VALID_PROGRAM_CODE
+                            "type":    "required",
+                            "message": self.vari[0].ENTER_VALID_PROGRAM_CODE
                         },
                     ];
                 }
@@ -168,13 +189,13 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "programCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.programCode = args.value.toUpperCase();
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "programCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.programCode = args.value.toUpperCase();
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);
@@ -190,7 +211,7 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         let record = datagrid.getKeyByRowIndex(index);
         if (!(this.domain.relationDataEdited && record != this.selectedRelation)) {
             this.selectMultipleRelation = false;
-            if(!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
+            if (!this.domain.relationDataEdited || this.gridData[index] == this.selectedRelation) {
                 angular.element('#programQuery').modal('show');
                 openProgramFindForm(this, null, this.selectMultipleRelation);
             }
@@ -204,35 +225,35 @@ class ChTypeRelProgramCodeController extends ChTypeController {
     }
 
     programFindFormGridClickOK(selectedRows) {
-        if(this.selectMultipleRelation) {
-            if(selectedRows && selectedRows.length > 0) {
+        if (this.selectMultipleRelation) {
+            if (selectedRows && selectedRows.length > 0) {
                 let exist = selectedRows.some(item => this.gridData.some(item2 => item2.programCode == item.programCode));
-                if(exist) {
+                if (exist) {
                     let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_PROGRAM_CD_REL;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let self = this;
                     let relationList = [];
-                    selectedRows.forEach(function(element){
-                        if(element.programCode) {
+                    selectedRows.forEach(function(element) {
+                        if (element.programCode) {
                             let relationRecord = {
-                                chType: self.domain.currentSelectedRecord.chType,
-                                programCode: element.programCode,
-                                origBusinessUnit: element.businessUnit,
-                                businessUnit: self.userData.businessUnit
-                            }
+                                "chType":           self.domain.currentSelectedRecord.chType,
+                                "programCode":      element.programCode,
+                                "origBusinessUnit": element.businessUnit,
+                                "businessUnit":     self.userData.businessUnit
+                            };
                             relationList.push(relationRecord);
                         }
                     });
                     let params = {
-                        chTypeToProgramList: relationList,
-                        businessUnit: this.userData.businessUnit
+                        "chTypeToProgramList": relationList,
+                        "businessUnit":        this.userData.businessUnit
                     };
-                    this.saveRelations(params)
+                    this.saveRelations(params);
                 }
             }
         } else {
-            if(selectedRows && selectedRows[0].programCode) {
+            if (selectedRows && selectedRows[0].programCode) {
                 this.selectedRelation.programCode = selectedRows[0].programCode;
                 this.selectedRelation.origBusinessUnit = selectedRows[0].businessUnit;
                 this.selectedRelation.description = selectedRows[0].programDesc;
@@ -246,12 +267,12 @@ class ChTypeRelProgramCodeController extends ChTypeController {
         this.isCreatingNewRelation = true;
         this.domain.relationDataEdited = true;
         let newRelation = {
-            chType: this.domain.currentSelectedRecord.chType,
-            programCode: null,
-            description: null,
-            origBusinessUnit: this.userData.businessUnit,
-            businessUnit: this.userData.businessUnit
-        }
+            "chType":           this.domain.currentSelectedRecord.chType,
+            "programCode":      null,
+            "description":      null,
+            "origBusinessUnit": this.userData.businessUnit,
+            "businessUnit":     this.userData.businessUnit
+        };
         this.gridData.push(newRelation);
         this.selectedRelation = newRelation;
         let index = this.gridData.length - 1;
@@ -261,10 +282,10 @@ class ChTypeRelProgramCodeController extends ChTypeController {
     }
 
     cancelRelationChanges() {
-        if(this.isCreatingNewRelation) {
+        if (this.isCreatingNewRelation) {
             this.gridData.splice(this.gridData.length - 1, 1);
-            if(this.gridData.length > 0) {
-                this.selectedRelation =this.gridData[0];
+            if (this.gridData.length > 0) {
+                this.selectedRelation = this.gridData[0];
             }
         } else {
             let index = this.gridData.indexOf(this.selectedRelation);
@@ -277,13 +298,17 @@ class ChTypeRelProgramCodeController extends ChTypeController {
     }
 
     saveRelationChanges() {
-        if(this.selectedRelation.programCode) {
-            if(this.gridData.map(item => {return item.programCode}).indexOf(this.selectedRelation.programCode) == this.gridData.map(item => {return item.programCode}).lastIndexOf(this.selectedRelation.programCode)) {
+        if (this.selectedRelation.programCode) {
+            if (this.gridData.map(item => {
+                return item.programCode;
+            }).indexOf(this.selectedRelation.programCode) == this.gridData.map(item => {
+                return item.programCode;
+            }).lastIndexOf(this.selectedRelation.programCode)) {
                 let params = {
-                    chTypeToProgramList: [this.selectedRelation],
-                    businessUnit: this.userData.businessUnit
+                    "chTypeToProgramList": [ this.selectedRelation ],
+                    "businessUnit":        this.userData.businessUnit
                 };
-                this.saveRelations(params)
+                this.saveRelations(params);
             } else {
                 let warningMessage = this.vari[0].DUPLICATE_CH_TYPE_TO_PROGRAM_CD_REL;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -296,61 +321,60 @@ class ChTypeRelProgramCodeController extends ChTypeController {
 
     saveRelations(params) {
         this.chTypeRelProgramCodeService.saveUpdateChTypeToProgram(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                if(data.chTypeToProgramList && data.chTypeToProgramList.length > 0) {
-                    if(this.selectMultipleRelation) {
-                        this.gridData.push(...data.chTypeToProgramList)
+                if (data.chTypeToProgramList && data.chTypeToProgramList.length > 0) {
+                    if (this.selectMultipleRelation) {
+                        this.gridData.push(...data.chTypeToProgramList);
                     } else {
                         let index = this.gridData.indexOf(this.selectedRelation);
-                        if(index != -1) {
-                            this.selectedRelation = data.chTypeToProgramList[0]; 
+                        if (index != -1) {
+                            this.selectedRelation = data.chTypeToProgramList[0];
                             this.gridData[index] = this.selectedRelation;
                         }
                     }
                 }
-                
+
                 this.isCreatingNewRelation = false;
                 this.domain.relationDataEdited = false;
                 this.selectMultipleRelation = false;
             }
-        })
+        });
     }
 
     openDeleteRelationConfirmation() {
         this.messageDialogBoxService.show(this.vari[0].DELETE_REC_YES_NO, this.enums.MESSAGE_DIALOG_BOX.YESNO)
-        .then(response => {
-            if(response == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                this.deleteRelation();
-            }
-        });
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.deleteRelation();
+                }
+            });
     }
 
     deleteRelation() {
         let params = {
-            chTypeToProgram: this.selectedRelation,
-            businessUnit: this.selectedRelation.businessUnit
-        }
+            "chTypeToProgram": this.selectedRelation,
+            "businessUnit":    this.selectedRelation.businessUnit
+        };
 
         this.chTypeRelProgramCodeService.deleteChTypeToProgram(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 let warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.removeFromRelationGrid();
             }
-        })
-
+        });
     }
 
     removeFromRelationGrid() {
-        if(this.gridData && this.gridData.length > 0) {
+        if (this.gridData && this.gridData.length > 0) {
             let index = this.gridData.indexOf(this.selectedRelation);
-            if(index != -1) {
+            if (index != -1) {
                 this.gridData.splice(index, 1);
-                if(this.gridData.length > 0) {
+                if (this.gridData.length > 0) {
                     this.selectedRelation = this.gridData[0];
                 } else {
                     this.selectedRelation = {};

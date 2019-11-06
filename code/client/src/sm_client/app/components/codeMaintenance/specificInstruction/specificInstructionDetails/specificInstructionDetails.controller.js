@@ -1,4 +1,4 @@
-// LINT_TAG 81F379A6813897B6E2F012977684B747FAF1ECDBC0F5654C802DEC69D1A45FF7
+// LINT_TAG 336E83C4CA62BC587A98FB5B845FE9FAA77B84971D8BE0E745CAAFBE20E5DBE9
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -50,6 +50,8 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         if (this.isInMfgPlanSpecificInstruction()) {
             if (!this.$state.previousState.name.includes("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions")) {
                 this.domain.clearDomain();
+            } else {
+                this.domain.goToFormViewWithSingleInst = false;
             }
         } else if (!this.$state.previousState.name.includes("app.codemaintenance.specificinstruction")) {
             this.domain.clearDomain();
@@ -91,6 +93,20 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         } else {
             this.initializeVariables();
         }
+        $scope.$on( 'OPERATION_STEP_SELECTION_CHANGED', function ( event, args ) {
+            self.broadCastToRefreshSpecList();
+        });
+
+        $scope.$on( 'CURRENT_OPERATION_SWITCH_TOGGLED', function ( event, args ) {
+            if (self.domain.showCurrentOperationSelected == false) {
+                self.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
+    }
+        });
+
+        $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', function ( event, args ) {
+            self.domain.clearDomain();
+            self.getOperationStepsOfRoutingUnderMFGPlan();
+        });
     }
 
     getSummerNoteConfig() {
@@ -124,12 +140,14 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
+        editorConfig.width = '100%';
         // editorConfig.readOnly = 'vm.screenIsViewOnly';
         editorConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             let instance = e.component;
-            let quillInstane = instance.getQuillInstance();
-            quillInstane.on('text-change', function(delta, oldDelta, source) {
+            self.htmlEditor = instance;
+            let quillInstance = instance.getQuillInstance();
+            quillInstance.on('text-change', function(delta, oldDelta, source) {
                 if (source == 'user') {
                     self.updateSpecificInstructionText();
                 }
@@ -142,6 +160,15 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    changeExpand() {
+        this.expanded = this.expanded ? false : true;
+        if (this.expanded) {
+            this.htmlEditor.option('height', '1000px');
+        } else {
+            this.htmlEditor.option('height', '350px');
+        }
     }
 
     reactivateSpecificInstruction () {
@@ -175,9 +202,20 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.whoModified = this.userData.loginId;
         this.specificInstructionRecord.routeCode = null;
         this.specificInstructionRecord.routeNumber = null;
+        this.domain.isDataModified = false;
         if (this.isFromMfgPlan
             && !this.isNullOrEmpty(this.mdManufacturingPlanDomain)
             && !this.isNullOrEmpty(this.mdManufacturingPlanDomain.currentSelectedRecord)) {
+            if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+                this.domain.currentSelectedSpecificInstructionRecord = angular.copy(this.originalSpecificInstruction);
+                this.specificInstructionRecord = this.domain.currentSelectedSpecificInstructionRecord;
+                this.loadSpecificInstrucion();
+                this.specificInstructionRecord.planApprovalStatus = "NEW";
+                this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
+                this.specificInstructionRecord.workOrder = 'N/A';
+                this.specificInstructionRecord.snSpecInstructionsPk = 0;
+                this.specificInstructionRecord.specInstRev = 1;
+            }
             this.specificInstructionRecord.planNumber = this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber != null ? this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber : "";
             this.specificInstructionRecord.planRevision = this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision;
             this.specificInstructionRecord.planningApprovalType = this.mdManufacturingPlanDomain.currentSelectedRecord.planningApprovalType;
@@ -188,6 +226,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             if (!this.specificInstructionRecord.routeCode) {
                 this.specificInstructionRecord.routeNumber = "";
             }
+            if (!this.objectIsEmpty(this.domain.selectedStep)) {
+                this.specificInstructionRecord.operationCode = this.domain.selectedStep.operationCode;
+                this.specificInstructionRecord.stepOrder = this.domain.selectedStep.stepOrder;
+                this.specificInstructionRecord.stepOrderSub = this.domain.selectedStep.stepOrderSub;
+                this.domain.isDataModified = true;
+        }
         }
         this.dateModified = "";
         if ( isForCopyHeader ) {
@@ -203,13 +247,12 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.specificInstructionRecord.stepOrder = this.domain.operationStepFromRouting.stepOrder;
             this.specificInstructionRecord.stepOrderSub = this.domain.operationStepFromRouting.stepOrderSub;
             this.domain.operationStepFromRouting = null;
-        } else {
-            this.specificInstructionRecord.stepOrder = null;
-            this.specificInstructionRecord.stepOrderSub = null;
+        } else if (this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) || this.domain.isSpecficInstructionAddToPlan == false) {
+            this.specificInstructionRecord.stepOrder = this.specificInstructionRecord.stepOrder ? this.specificInstructionRecord.stepOrder : null;
+            this.specificInstructionRecord.stepOrderSub = this.specificInstructionRecord.stepOrderSub ?
+                this.specificInstructionRecord.stepOrderSub : null;
         }
         this.initAttachmentBars();
-        this.specificInstructionRecord.specificInstruction = '';
-        this.domain.isDataModified = false;
         this.domain.saveDataDisable = false;
         this.domain.deleteDisable = true;
         this.domain.createNewDisable = true;
@@ -217,7 +260,13 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.domain.isCreatingNewSpecificInstruction = true;
         this.screenIsViewOnly = false;
         this.domain.isCopyHeaderDisable = true;
-        // $('#summernote').summernote('enable');
+
+        if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+            this.domain.isDataModified = true;
+            this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
+        } else {
+            this.specificInstructionRecord.specificInstruction = '';
+    }
     }
 
     cancelChanges () {
@@ -225,6 +274,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.initializeVariables();
         this.domain.isDataModified = false;
         this.domain.isCreatingNewSpecificInstruction = false;
+        this.domain.isSpecficInstructionAddToPlan = false;
     }
 
     deleteSpecificInstruction () {
@@ -530,13 +580,22 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     saveData () {
         if ( this.specificInstructionRecord && this.specificInstructionRecord.operationCode ) {
             if ( this.domain.isDataModified ) {
-                let elementIds = this.updateRecordsToElementsRelation();
-                let params = {
+                let params = {};
+                if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
+                    params =  {
+                        "snSpecificInstruction":              this.domain.currentSelectedSpecificInstructionRecord,
                     "isSpecificInstructionDetailUpdated":  true,
+                        "businessUnit":                       this.userData.businessUnit,
+                        "isFromManufacturingPlan":            true
+                    };
+                } else {
+                    params = {
+                        "isSpecificInstructionDetailUpdated":  true,
                     "isSpecificInstructionCommentUpdated": this.isSpecificInstructionCommentUpdated,
                     "specificInstructionCommentText":      this.updateHtml5ToSave(),
                     "snSpecificInstruction":               this.specificInstructionRecord
                 };
+                }
                 this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
                     if ( data.message == "DUPLICATE_SPECIFIC_INSTRUCTION" ) {
                         this.warningMessage = this.vari[0][data.message];
@@ -562,6 +621,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                         //this.loadSpecificInstrucion();
                         this.saveUpdateElementsRelation(elementIds);
                         this.checkForEditable();
+                        this.domain.isSpecficInstructionAddToPlan = false;
                         this.domain.cancelDataModified();
                     }
                 } );
@@ -725,6 +785,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             }
         } else {
             if ( this.specificInstructionRecord.RStatus == this.originalRStatus ) {
+                this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
+                this.domain.currentSpecificInstructionGridResults.push(this.specificInstructionRecord);
+            } else if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                 this.domain.specificInstructionGridData.push(this.specificInstructionRecord);
                 this.domain.currentSpecificInstructionGridResults.push(this.specificInstructionRecord);
             }

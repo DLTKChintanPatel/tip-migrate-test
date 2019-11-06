@@ -4222,6 +4222,13 @@ class AppController extends ComponentController {
                                         "url":        "app.amtype.amtypelist",
                                         "parentName": "app.amtype",
                                         "accessType": this.userData.menuAccessMap.AMfrmAmType472 ? this.userData.menuAccessMap.AMfrmAmType472.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('AMfrmNotificationTemplate472'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.amnotificationtemplate",
+                                        "parentName": "app.amnotificationtemplate",
+                                        "accessType": this.userData.menuAccessMap.AMfrmNotificationTemplate472 ? this.userData.menuAccessMap.AMfrmNotificationTemplate472.accessType : "N"
                                     }
                                 ]
                             }

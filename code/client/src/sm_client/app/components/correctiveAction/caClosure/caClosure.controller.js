@@ -1,4 +1,4 @@
-// LINT_TAG A1429DBF056B0B0DD7F64A840E7EA125C8A4BAE9B5433CE3EE00837539F4A54C
+// LINT_TAG E5C728876F9E9884F82D34711F1886FCEB8C8D3638F332FE2E17C40A2CB436ED
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -6,8 +6,8 @@ import CorrectiveActionController from '../correctiveAction.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class CaClosureController extends CorrectiveActionController {
-    constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile ) {
-        super( 'caClosure', dataService, correctiveactiondomain, caClosureService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile );
+    constructor ( caClosureService, dataService, $state, correctiveactiondomain, $stateParams, $q, $scope, $location, $timeout, caTypeDomain, messageDialogBoxService, $compile, notificationService ) {
+        super( 'caClosure', dataService, correctiveactiondomain, caClosureService, $state, $stateParams, $q, $scope, $timeout, $location, messageDialogBoxService, $compile, notificationService );
 
         this.stateName = $state.current.name;
         this.caClosureService = caClosureService;
@@ -97,7 +97,7 @@ class CaClosureController extends CorrectiveActionController {
         this.initUISortingOptions();
         this.bindDataToScreen();
         if ( this.caRecord && this.caRecord.casn > 0 ) {
-            super.lockCa( this.caRecord.casn );
+            // super.lockCa( this.caRecord.casn );
             super.setHeaderInfo(this.caRecord, this.parentScope);
         }
     }
@@ -390,6 +390,9 @@ class CaClosureController extends CorrectiveActionController {
                         this.resetMemoTextFlags();
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
+                        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                            this.unlockCa(this.domain.getCaRecord().casn);
+                        }
                     }
                 } );
         }
@@ -640,6 +643,9 @@ class CaClosureController extends CorrectiveActionController {
                 this.setScreenViewOnly();
                 this.domain.setIsCaCreating(false);
                 this.domain.setIsCaUpdating(false);
+                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                    this.unlockCa(this.domain.getCaRecord().casn);
+                }
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;
                 this.domain.setSelectedListRow(this.caData.caResults);
                 super.setHeaderInfo( this.caData.caResults, this.parentScope );
@@ -701,6 +707,25 @@ class CaClosureController extends CorrectiveActionController {
                     }
                 }
                 this.showHideFieldsBasedOnCaType();
+                if (this.caRecord && this.caRecord.casn > 0) {
+                    if (!this.getIsStatusViewOnly()) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.caRecord.casn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessCaClo').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessCaClo').modal('show');
+                                this.setScreenViewOnly(true);
+                            } else {
+                                if (this.notificationService) {
+                                    this.notificationService.subscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                                }
+                            }
+                        });
+                    }
+                }
                 this.drawAsterisks();
                 this.updateViews();
                 this.applyMenuItemAccess();
@@ -879,6 +904,8 @@ class CaClosureController extends CorrectiveActionController {
                 } else {
                     this.updateMemosTextForLetter();
                 }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -893,6 +920,7 @@ class CaClosureController extends CorrectiveActionController {
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
                     this.saveData( true );
                     super.unlockCa( this.caRecord.casn );
+                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -903,6 +931,10 @@ class CaClosureController extends CorrectiveActionController {
     dataModified () {
         this.userAcceptedClientWarnings = false;
         this.domain.setIsCaUpdating( true );
+        //Lock the record
+        if (this.domain.lockedSn != this.caRecord.casn) {
+            super.lockCa(this.caRecord.casn);
+        }
     }
 
     openZoomMemoForm ( element ) {

@@ -1,4 +1,4 @@
-// LINT_TAG 1659AF5824A56A89269FBFB1F9557849E80ABCB2A17A96104FA231EAA92AA6EC
+// LINT_TAG 11D697CDF098900BE1E4EBC899EE5C136E10F18837CC65D0BF2AA4CAA18F8BF8
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -157,6 +157,27 @@ class ChTypeRelComplaintCodeController extends ChTypeController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridComplaintCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.complaintCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
+                                }
+                            });
+                        if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openGridComplaintCodeFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -169,13 +190,13 @@ class ChTypeRelComplaintCodeController extends ChTypeController {
 
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
-            if (e.dataField == "complaintCode") {
-                e.editorOptions.onValueChanged = function(args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.complaintCode = args.value.toUpperCase();
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "complaintCode") {
+            //     e.editorOptions.onValueChanged = function(args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.complaintCode = args.value.toUpperCase();
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);

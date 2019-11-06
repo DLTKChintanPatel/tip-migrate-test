@@ -1,4 +1,4 @@
-// LINT_TAG 8F272FC03A0209D27FD9A2D4803EF8A3F879BF70F80A3A799262E99330523E97
+// LINT_TAG 2BEBE811E7933721BAE9CCC04C9332170EDAD15DDED5F59F9D364E8972A2E58D
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -327,6 +327,27 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.approvalGroup,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click= "vm.openGridloginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                     col.validationRules = [
                         {
                             "type":    "required",
@@ -340,13 +361,13 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             e.editorElement.addClass("uppercase");
-            if (e.dataField == "critCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.critCode = args.value.toUpperCase();
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "critCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.critCode = args.value.toUpperCase();
+            //         self.relationDataEdited = true;
+            //     };
+            // }
             if (e.dataField == "critCodeOrder") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);

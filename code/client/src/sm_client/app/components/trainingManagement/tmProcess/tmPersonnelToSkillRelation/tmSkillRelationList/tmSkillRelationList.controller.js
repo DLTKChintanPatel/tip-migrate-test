@@ -1,4 +1,4 @@
-// LINT_TAG 3434EE4AF5956AB00EA1D60FB9A8F9B2986B6C1D6076F690B0E2E41E2A66D697
+// LINT_TAG DDA0EA613F837B2A6559FBEDB4EB9B3DCC0E814072CFCACA3A86FFA481DBEBA
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -186,17 +186,39 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                             container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.skillLevel,
+                                "maxLength": 40,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.dataChanged();
+                                }
+                            });
+                        if (options.data.businessUnit == self.userData.businessUnit) {
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openSkillLevelFindFormModal(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self.$compile(template)(self.scope));
+                        }
+                    };
                 }
             } );
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'skillLevel' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 40;
-                self.columnValueChanged(e, "skillLevel");
-            }
+            // if ( e.dataField == 'skillLevel' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 40;
+            //     self.columnValueChanged(e, "skillLevel");
+            // }
             // else if ( e.dataField == 'skillReq' || e.dataField == 'dateSkillObtained' || e.dataField == 'dateSkillExpires' || e.dataField == 'dateExtended'
             //             || e.dataField == 'reasonModified' || e.dataField == 'courseOfStudy' || e.dataField == 'schoolName' ||  e.dataField == 'dateAttended'
             //                 ||  e.dataField == 'documentAchieved' ||  e.dataField == 'designationAchieved') {
