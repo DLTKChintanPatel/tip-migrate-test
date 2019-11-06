@@ -1,4 +1,4 @@
-// LINT_TAG AB4EE200838BF7EA77A7E8D331AC3CB993274A03BFBAF82EE70A429CBCE8DCC4
+// LINT_TAG 6D85B4DE5A3E5E90894C34FCC534CAF78A7AB0FCF41E71A3FB7B3993CB1A16DC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,7 +86,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             return false;
         }
         try{
-            sessionForInterface = getSessionForInterface(agentInfo);
+            sessionForInterface = getSessionForInterface(agentInfo, logId, logs);
             
             evaluatePoDetailsForRoutingCron(businessUnit, tableName, logId, logs, sessionForInterface);
             evaluateItemMasterForRoutingCron(agentInfo, businessUnit, tableName, logId, logs, sessionForInterface);
@@ -99,7 +99,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
         return true;
     }
     
-    private Session getSessionForInterface(AgentInfoDTO agentInfo)throws Exception{
+    private Session getSessionForInterface(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs)throws Exception{
         Session sessionForInterface = null;
         try{
             String dbType = agentInfo.getAgentOptions().riRoutingsOptions.interfaceDbType;
@@ -109,6 +109,7 @@ public class InterfaceCronsDAO extends InterfaceERPToTipQaDAO {
             SessionFactory interfaceSessionFactory = HostConnectionUtils.getSessionFactoryForConfiguration(dbType, connUrl, userName, password);
             sessionForInterface = interfaceSessionFactory.openSession();
         }catch(Exception e){
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Could not create connection. Please Check Connection profile Information", logs);
             throw e;
         }
         return sessionForInterface;       
