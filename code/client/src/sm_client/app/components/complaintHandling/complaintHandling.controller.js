@@ -1,4 +1,4 @@
-// LINT_TAG 574862E7C791E4B8F4A933BF2B05D2CA84B3ADEDBB381C14D85958DFEE851DFC
+// LINT_TAG 835C9355729E2D205C7E0116C171359A1597137C5B8CB9ED6F1B3D0EB8A96330
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -454,8 +454,8 @@ class ComplaintHandlingController extends ComponentController {
             this.domain.ncPwadmin &&
             this.domain.ncPwadmin.allowDocumentCreation == 'T' &&
             this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingNcTrace == 'T' &&
-            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
-            this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) {
+            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA')) {
+            // this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) {
             result = true;
         }
         return result;
