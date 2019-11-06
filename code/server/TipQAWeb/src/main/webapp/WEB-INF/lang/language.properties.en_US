@@ -9372,3 +9372,4 @@ LOW_LEVEL_PART_NUM_DOES_NOT_EXIST=No Lower Level Component Part Number exists on
 SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED = There are %1% Serial Numbers available. %2% of them  are not allocated.
 V_TYPE_APPLIES_TO_SI = Applies to Source Inspection
 NC_DISC_DESC_NOT_ENTERED=A Nonconformance Discrepancy Description has not been entered for line
+FIND_WORK_ORDER_TYPE = Find Work Order Type
