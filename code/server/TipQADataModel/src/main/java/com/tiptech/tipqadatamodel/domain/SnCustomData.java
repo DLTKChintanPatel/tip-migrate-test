@@ -45,6 +45,15 @@ public class SnCustomData extends DomainBase {
     private String businessUnit;
     private long snTransHistSnsn;
     private String serialNum;
+    private String screenName;
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
 
     public long getSnCustomDataPk() {
         return SnCustomDataPk;

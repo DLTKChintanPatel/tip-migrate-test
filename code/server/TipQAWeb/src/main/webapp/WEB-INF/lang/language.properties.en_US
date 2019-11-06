@@ -6136,7 +6136,7 @@ TRANSACTED_DATE=Transacted Date
 USED_ON=Used on
 OVERWRITE_FIELD=Overwrite Field
 ENTER_VALID_SUPER=Please enter a valid Work Supervisor before continuing.
-REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED=Remove FROM RI Results if flowed RI record is deleted
+REMOVE_FROMRI_RESULTS_IF_FLOWED_RI_RECORD_IS_DELETED=Remove FROMRI Results if flowed RI record is deleted
 WARN_IF_OPEN_NCS_ON_SERIAL_NUMBERS=Warn if Open NCs on Serial Number
 INDIVIDUAL_MEASUREMENT_HISTORY=Individual Measurement History
 PLEASE_CHECK_THE_CONSOLE_AND_SERVER_LOGS_FOR_DETAILS=Please check the console and server logs for details.
@@ -9371,4 +9371,7 @@ SKIP_PARAMETERS = Skip Parameters
 LOW_LEVEL_PART_NUM_DOES_NOT_EXIST=No Lower Level Component Part Number exists on the Traceable Configuration for this Inventory Item Number's Part Number. Unable to Continue
 SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED = There are %1% Serial Numbers available. %2% of them  are not allocated.
 V_TYPE_APPLIES_TO_SI = Applies to Source Inspection
-NC_DISC_DESC_NOT_ENTERED=A Nonconformance Discrepancy Description has not been entered for line
+NC_DISC_DESC_NOT_ENTERED=A Nonconformance Discrepancy Description has not been entered for linePLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Order Number
+PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Order NumberADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION = You are about to add a Routing and Associated Instruction from a different Part Number and/or Part Revision %1%. The Specific Instructions will be cloned and updated to the current Plan Part Number and Part Revision. Do you wish to continue?PRIOR_PLAN_ON_HOLD = Prior Plan on Hold
+DUPLICATE_CUSTOM_ELEMENT_ADDED = Duplicate Custom Element Exists
+ADD_SEGMENT = Add Segment 
