@@ -159,6 +159,10 @@ public class TemperatureControlledMaterialService {
                 inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOutWorkOrder(req.getWorkOrder(), 
                         buList, withParentBuList, pwadmin, "IN");
             }
+            else{
+                response.setMessage("PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER");
+                return response;
+            }
         } else {
             inventoryRecordList = temperatureControlledMaterialDAO.getInventoryRecordForTransactionOut(
                     req.getInventoryItemNumber(), req.getPartNumber(), buList, withParentBuList);
@@ -166,7 +170,7 @@ public class TemperatureControlledMaterialService {
         if (inventoryRecordList.isEmpty()) {
             success = false;
             if("WorkOrder".equals(req.getTransactionType())) {
-                response.setMessage("PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER");
+                response.setMessage("NO_RELATION_EXIST_RELATED_TO_WORK_ORDER");
             } else {
                 response.setMessage("PLEASE_ENTER_A_VALID_INVENTORY_ITEM_NUMBER");
             }
