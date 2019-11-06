@@ -1,4 +1,4 @@
-// LINT_TAG 28A76BC4E42876FB082717F6F5440FCED1F8E214DC3129773A8F0526E9EEA7B3
+// LINT_TAG F107413014F45511666B8D57185805B5111BDA2BE2EC8A6CF80602AB6718E438
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -83,6 +83,25 @@ class agentLogController extends configurationInterface {
     }
     refreshLogs() {
         $("#" + this.gridAgentLogContainer).dxDataGrid('instance').refresh();
+        if (!this.objectIsEmpty(this.queryData)) {
+            this.refreshDataFields();
+        }
+    }
+
+    refreshDataFields() {
+        let params = {
+            "agentStatusPk": this.queryData.agentStatusPk,
+            "businessUnit":  this.userData.businessUnit
+        };
+        this.dataService.getAgentInfo(params)
+            .then(result => result.data)
+            .then(data => {
+                if (data.message) {
+                    this.showWarningMessage(data.message);
+                } else if (data.agentInfoList && data.agentInfoList.length) {
+                    lodash.merge(this.queryData, data.agentInfoList[0]);
+                }
+            });
     }
 
     getGridConfigs(self) {
