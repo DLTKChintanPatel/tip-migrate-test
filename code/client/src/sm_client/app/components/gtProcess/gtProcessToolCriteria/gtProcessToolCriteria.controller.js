@@ -603,7 +603,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
         let userData = super.getUser().getUserData();
         var timeStamp = userData.firstName + ' ' + userData.lastName + ' ' + currentTime;
-        var input = document.getElementById( "resultMemo" );
+        var input = document.getElementById( "resultContainer" );
 
         if ( input == undefined ) {
             return;
@@ -836,6 +836,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
         this.getGtRecordToolsGridSettings();
         this.gtToolCriteriaGridConfig = this.getGridCriteriaModalConfig(this.vari[0]);
         this.gtRequiredToolListingGridConfiguration = this.getRequiredGtToolListingGridConfig(this);
+        getGridInstance(this.gtCriteriaGridContainer).refresh();
+        getGridInstance(this.gtToolUsageGridContainer).refresh();
+        getGridInstance(this.gtToolListingGridContainer).refresh();
         //JPC 8/18/16 ID#31946
         //Filter by current criteria.
         // let rows = getGridInstance( this.gtCriteriaGridContainer ).getSelectedRowsData();

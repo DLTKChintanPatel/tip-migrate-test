@@ -258,5 +258,20 @@
             </div>
         </div>
     </div>
+    <div class="row margin-btn-rows">
+        <div class="col-md-6 col-sm-6" style="float: right;">
+            <div class="col-md-12 col-sm-12 has-feedback">
+                <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                <input type="text" class="form-control"
+                    ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned" ng-change="vm.dataModified()"
+                    ng-disabled="vm.screenIsViewOnly" />
+                <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
+                    ng-hide="vm.screenIsViewOnly"
+                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+            </div>
+        </div>
+    </div>
 </div>
 
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>

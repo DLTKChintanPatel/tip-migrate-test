@@ -1,4 +1,4 @@
-// LINT_TAG 1DB546DF2662F963C12683E9D677D77469E1CE259249A24FD7BE9FA062172D6F
+// LINT_TAG 15BEE48012B516C5934F2FEE5A9FBEA72BB6458D0FE533631AC195375753C92E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -240,6 +240,15 @@ class AmTypeController extends ComponentController {
             "pgrpGrpOrder":              3,
             "commGrpOrder":              4,
             "specGrpOrder":              5,
+            "amTypeExt":                 {
+                "amTypePk":             0,
+                "auditTypeCode":        '',
+                "businessUnit":         this.userData.businessUnit,
+                "notiTempltAssigned":   '',
+                "notiTempltAudited":    '',
+                "notiTempltWarnUser":   '',
+                "notiTempltEscalation": ''
+            }
 
         };
 

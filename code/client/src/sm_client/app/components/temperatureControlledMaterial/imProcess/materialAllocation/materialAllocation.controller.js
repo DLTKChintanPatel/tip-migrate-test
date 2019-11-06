@@ -1,4 +1,4 @@
-// LINT_TAG E6B9E752FBFD5BC5BDAE9239A34B49D269642E61B3E9F7CE7352D3A2BB852B6A
+// LINT_TAG D22695FCDF3E653FC700604309982554B0FD27EFBBD3319691DED0AC2B850781
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -331,6 +331,9 @@ class MaterialAllocationController extends ComponentController {
     }
 
     closeAllocationQuantityModal(buttonName) {
+        if (buttonName == 'CANCEL') {
+            return;
+        }
         if (this.issuedQuantityFromModal == null) {
             let warningMessage = this.vari[0].PLEASE_ENTER_A_TRANSACTION_QUANTITY;
             this.showWarningMessage(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK).then(clickKey => {
