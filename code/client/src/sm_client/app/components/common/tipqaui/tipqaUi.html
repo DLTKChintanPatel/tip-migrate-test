@@ -14,7 +14,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'input' && !vm.element.isReadOnly" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'input' && !vm.element.isReadOnly && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -29,7 +29,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'input' && vm.element.isReadOnly" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'input' && vm.element.isReadOnly && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row has-feedback">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -55,7 +55,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'timeControlled'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'timeControlled' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 	<div class="row has-feedback">
 		<div class="row" style="margin-bottom: 5px;">
@@ -290,7 +290,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'number'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'number' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -325,7 +325,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'textarea'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'textarea' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
@@ -458,7 +458,7 @@
 		</div>
 	</div>
 </div>
- <div ng-if="vm.element.elementType == 'dropdown'" ng-show="vm.element.isVisible">
+ <div ng-if="vm.element.elementType == 'dropdown' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -467,7 +467,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'checkbox'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'checkbox' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row form-inline">
 		<div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" >
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -500,7 +500,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'radiogroup'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'radiogroup' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<div>
@@ -522,7 +522,7 @@
 		</div>
 	</div>
 </div>
-<div class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea'" ng-show="vm.element.isVisible">
+<div class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
@@ -574,7 +574,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'date'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'date' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -583,7 +583,7 @@
 		</div>
 	</div>
 </div>
-<div ng-if="vm.element.elementType == 'datetime'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'datetime' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -607,7 +607,7 @@
 	</div>
 </div>
 <!-- only for dateTime data segment to enable stamp functionality -->
-<div ng-if="vm.element.elementType == 'datetimewithstamp'" ng-show="vm.element.isVisible">
+<div ng-if="vm.element.elementType == 'datetimewithstamp' && !vm.element.embeddedHtml" ng-show="vm.element.isVisible">
 	<div class="row">
 		<div class="col-sm-12">
 			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -645,7 +645,6 @@
 		</div>
 	</div>
 </div>
-
 <div ng-if="vm.element.elementType == 'codeWithDescription'" ng-show="vm.element.isVisible">
 	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
 	<div style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></div>
@@ -671,12 +670,13 @@
 	</div>
 </div>
 <div ng-if="vm.element.elementType == 'query'" ng-show="vm.element.isVisible">
-<div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
-	<br/><br/>
-	<div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
-		<tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+	<div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsQuantityView" ng-model="vm.quantityView">
+		<br/><br/>
+		<div class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="element in vm.quantityView">
+			<tipqaui element="element" lang="vm.vari[0]"></tipqaui>
+		</div>
+		<div style="clear: both;"></div>
 	</div>
-	<div style="clear: both;"></div>
 </div>
 <div ng-if="vm.element.elementType == 'doubleDate'" ng-show="vm.element.isVisible">
 	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
@@ -713,3 +713,215 @@
 		</div>
 	</div>
 </div> -->
+<!-- embedded HTML5 editor -->
+<span ng-if="vm.element.elementType == 'input' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input">
+		<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+		<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></span>
+		<input id="{{vm.element.id}}" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" capitalize="true" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}"/>
+		<span ng-hide="!vm.element.isDrilldown" ng-click="vm.element.drilldownClickEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-info-sign"></i></span>
+		<span ng-hide="!vm.element.isDownload" ng-click="vm.element.ngDownloadEvent()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="glyphicon glyphicon-download-alt"></i></span>
+		<span ng-hide="!vm.element.canDelete" class="form-control-feedback glyphicon glyphicon-remove" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" ng-click="vm.element.deleteClickEvent(vm.element)"></span>
+	</span>
+</span>
+<span ng-if="vm.element.elementType == 'checkbox' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<span id="{{vm.element.elementId}}" contenteditable="false" ng-model="input">
+		<!-- <div class="col-sm-12" style="margin-top:31px; margin-bottom:1px" ng-class="{'required-field': vm.element.drawRedBorder}" > -->
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></span>
+			<input id="{{vm.element.id}}" type="checkbox" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-readonly="vm.element.isReadOnly" ng-disabled="vm.element.isReadOnly || vm.element.isDisabled" ng-click="vm.element.ngClickEvent(vm.element)" ng-change="vm.element.ngChangeEvent()" ng-true-value="'T'" ng-false-value="'F'"/>
+		<!-- </div> -->
+	</span>
+</span>
+<span ng-if="vm.element.elementType == 'date' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<!-- <div class="row">
+		<div class="col-sm-12"> -->
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></span>
+			<input id="{{vm.element.id}}" type="date"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+		<!-- </div>
+	</div> -->
+</span>
+<span ng-if="vm.element.elementType == 'datetime' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<!-- <div class="row">
+		<div class="col-sm-12"> -->
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<span class="pull-right" ng-if="!vm.element.dataSource[vm.element.bindValue] && vm.element.showStampUnStampButton">
+				<span>
+					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startStampClickEvent(vm.element)">
+						{{vm.lang.STAMP}}
+					</button>
+				</span>			
+			</span>
+			<span class="pull-right" ng-if="vm.element.dataSource[vm.element.bindValue] && vm.element.showStampUnStampButton">
+				<span>
+					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startStampClickEvent(vm.element)">
+						{{vm.lang.UN_STAMP}}
+					</button>
+				</span>			
+			</span>
+			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></span>
+			<input id="{{vm.element.id}}" type="datetime-local"  max="2999-12-31" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+		<!-- </div>
+	</div> -->
+</span>
+<span ng-if="vm.element.elementType == 'number' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<!-- <div class="row">
+		<div class="col-sm-12"> -->
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></span>
+			<input id="{{vm.element.id}}" type="number" maxlength="{{vm.element.maxlength}}" min="{{vm.element.numMinValue}}" max="{{vm.element.numMaxValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" onkeydown="javascript: return event.keyCode == 69 ? false : true" min="0" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+		<!-- </div>
+	</div> -->
+</span>
+<span ng-if="vm.element.elementType == 'datetimewithstamp' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<!-- <span class="row"> -->
+		<!-- <span class="col-sm-12"> -->
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+		<!-- </span> -->
+	<!-- </span>
+	<span class="row">
+		<span class="col-sm-9"> -->
+			<input id="{{vm.element.id}}" type="datetime-local" placeholder="dd/mm/yy hh:mm AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+		<!-- </span>
+		<span class="col-sm-3" ng-if="!vm.element.dataSource[vm.element.bindValue]"> -->
+			<span>
+				<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startStampClickEvent(vm.element)">
+					{{vm.lang.STAMP}}
+				</button>
+			</span>			
+		<!-- </span> -->
+		<!-- <span class="col-sm-3" ng-if="vm.element.dataSource[vm.element.bindValue]">
+			<span> -->
+				<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.startStampClickEvent(vm.element)">
+					{{vm.lang.UN_STAMP}}
+				</button>
+			<!-- </span>			
+		</span> -->
+	<!-- </span> -->
+</span>
+<span ng-if="vm.element.elementType == 'textarea' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<!-- <div class="row"> -->
+		<!-- <div class="col-sm-12"> -->
+			<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+			<span ng-show="vm.element.isRequired" class="required">*</span>
+			<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></span>
+			<!-- <span style="float: right;" ng-if="!vm.element.typeCodeSetup">
+				<span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span>
+			</span> -->
+			 <!-- <textarea id="{{vm.element.id}}" name="{{vm.element.bindValue}}" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:107px" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly"></textarea> -->
+			<span id="{{vm.element.id}}" name="{{vm.element.bindValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]"  contenteditable="true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-change="vm.element.ngChangeEvent()"></span>			 
+		<!-- </div>
+	</div> -->
+</span>
+<span class="slimAttachmentBar" ng-if="vm.element.elementType == 'attachmentbarWithTextarea' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<span>
+		<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label>
+		<span ng-show="vm.element.isRequired" class="required">*</span>
+		<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></span>
+		<!-- <textarea id="{{vm.element.id}}" name="{{vm.element.bindValue}}" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-click="vm.element.ngClickEvent(vm.element)" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-change="vm.element.ngChangeEvent()"></textarea> -->
+		<span id="{{vm.element.id}}" name="{{vm.element.bindValue}}" ng-model="vm.element.dataSource[vm.element.bindValue]" contenteditable="true" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" style="height:83px; resize: vertical; overflow: auto" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-change="vm.element.ngChangeEvent()"></span>
+	</span>
+	<span style="height:24px;">
+		<attachmentbar class="dropdown" settings="vm.element.attachmentSettings" save-parent="vm.element.attachmentSaveEvent(attachmentGrp)" ng-disabled="vm.element.isReadOnly"></attachmentbar>
+	</span>
+</span>
+<span ng-if="vm.element.elementType == 'dropdown' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<span>
+		<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+		<span style="float: right;" ng-if="vm.element.typeCodeSetup" ng-include="'./app/common/html/global/validationSetup.html'"></span>
+		<select id="{{vm.element.id}}" ng-model="vm.element.dataSource[vm.element.bindValue]" style="width: 200px;" class="customElementInputBox" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-options="temp for temp in vm.element.dataSource[vm.element.dropdownselection] || vm.element.dropdownselection" ng-disabled="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"></select>
+	</span>
+</span>
+<span ng-if="vm.element.elementType == 'timeControlled' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+	<span class="row has-feedback">
+		<span style="margin-bottom: 5px; display: block;">
+			<span>
+				<input id="{{vm.element.id}}+'input1'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue2]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue2]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			</span>
+			<span>
+				<label>{{vm.lang.START_TIME}}</label>
+			</span>
+			<span ng-if="!vm.element.dataSource[vm.element.bindValue2]">
+				<span>
+					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly || vm.element.disableStartTime" ng-click="vm.element.startStampClickEvent(vm.element)">
+						{{vm.lang.STAMP}}
+					</button>
+				</span>			
+			</span>
+			<span ng-if="vm.element.dataSource[vm.element.bindValue2]">
+				<span>
+					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly || vm.element.disableStartTime" ng-click="vm.element.startStampClickEvent(vm.element)">
+						{{vm.lang.UN_STAMP}}
+					</button>
+				</span>			
+			</span>
+		</span>
+		<span style="margin-bottom: 5px; display: block;">
+			<span>
+				<input id="{{vm.element.id}}+'input2'" type="datetime-local" placeholder="dd/mm/yy mm:ss AM/PM" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue3]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue3]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="vm.element.isReadOnly" ng-enter="vm.element.ngEnterEvent()"/>
+			</span>
+			<span>
+				<label>{{vm.lang.END_TIME}}</label>		
+			</span>
+			<span ng-if="!vm.element.dataSource[vm.element.bindValue3]">
+				<span>
+					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.stopStampClickEvent(vm.element)">
+						{{vm.lang.STAMP}}
+					</button>
+				</span>				
+			</span>
+			<span ng-if="vm.element.dataSource[vm.element.bindValue3]">
+				<span>
+					<button class="btn btn-default btn-sm" ng-disabled="vm.element.isReadOnly" ng-click="vm.element.stopStampClickEvent(vm.element)">
+						{{vm.lang.UN_STAMP}}
+					</button>
+				</span>				
+			</span>
+		</span>
+		<span style="margin-bottom: 10px; display: block;">
+			<span>
+				<input id="{{vm.element.id}}+'input3'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-attr-title="{{vm.element.dataSource[vm.element.bindValue]}}" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input3'"/>
+			</span>
+			<span>
+				<label>{{vm.lang.ELAPSED_TIME_IN_MINUTES}}</label>
+			</span>
+		</span>
+		<span style="margin-bottom: 10px; display: block;" ng-if="vm.element.duration">
+			<span>
+				<input id="{{vm.element.id}}+'input4'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.duration" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input4'"/>
+			</span>
+			<span>
+				<label >{{vm.lang.DURATION}}</label>	
+			</span>
+		</span>
+		<span style="margin-bottom: 10px; display: block;" ng-if="vm.element.minDuration">
+			<span>
+				<input id="{{vm.element.id}}+'input5'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.minDuration" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input5'"/>
+			</span>
+			<span>
+				<label >{{vm.lang.MINIMUM_DURATION}}</label>	
+			</span>
+		</span>
+		<span style="margin-bottom: 10px; display: block;" ng-if="vm.element.maxDuration">
+			<span>
+				<input id="{{vm.element.id}}+'input6'" type="text" ng-click="vm.element.ngClickEvent(vm.element)" maxlength="{{vm.element.maxlength}}" ng-model="vm.element.maxDuration" style="width: 200px;" class="customElementInputBox {{vm.element.cssClass}}" ng-class="{'required-field': vm.element.drawRedBorder}" ng-change="vm.element.ngChangeEvent()" ng-blur="vm.element.ngBlurEvent()" ng-readonly="true" ng-enter="vm.element.ngEnterEvent()" autocomplete="off" name="{{vm.element.id}}+'input6'"/>
+			</span>
+			<span>
+				<label >{{vm.lang.MAXIMUM_DURATION}}</label>	
+			</span>
+		</span>
+	</span>
+</span>
+<span ng-if="vm.element.elementType == 'radiogroup' && vm.element.embeddedHtml" ng-show="vm.element.isVisible">
+	<span>
+		<label>{{vm.lang[vm.element.displayLabelID] || vm.element.label}}</label><span ng-show="vm.element.isRequired" class="required">*</span>
+	</span>
+	<span class="row">
+		<span class="form-group col-xs-12 col-sm-6 col-md-4" ng-repeat="option in vm.element.radioGroupOptions">
+			<input type="radio" ng-click="vm.element.ngClickEvent(vm.element)" ng-model="vm.element.dataSource[vm.element.bindValue]" ng-change="vm.element.ngChangeEvent()" ng-value="option.displayKey || option" ng-disabled="vm.element.isReadOnly"/>{{option.displayValue || option}}
+		</span>
+	</span>
+</span>
+<!-- embedded HTML5 editor end -->

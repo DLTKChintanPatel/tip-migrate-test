@@ -757,33 +757,47 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
         if (this.multiSelectProgramFindForm) {
             this.saveUpdateStandardToolNum(data);
         } else {
-            this.LocationGridkey.stdToolNum = data[0].toolNum;
-            this.LocationGridkey.toolNumDesc = data[0].toolNumDesc;
-            this.LocationGridkey.gtype = data[0].gtype;
-            this.LocationGridkey.stockRoom = data[0].stockRoom;
-            this.LocationGridkey.location = data[0].location;
-            this.LocationGridkey.toolNum = data[0].toolNum;
-            this.LocationGridkey.calDueDate = data[0].calDueDate;
-            this.LocationGridkey.gtStatusCode = data[0].gtStatusCode;
-            this.LocationGridkey.manufacturerSn = data[0].manufacturerSn;
-            this.LocationGridkey.partNumber = data[0].partNumber;
-            this.LocationGridkey.whoModified = this.userData.loginId;
-            this.LocationGridkey.locationCode = data[0].locationCode;
-            this.LocationGridkey.locationCmnts = data[0].locationCmnts;
-            this.LocationGridkey.modelNum = data[0].modelNum;
-            this.LocationGridkey.rangeNum = data[0].rangeNum;
-            this.LocationGridkey.category = data[0].category;
-            this.LocationGridkey.totalNumUses = data[0].totalNumUses;
-            this.LocationGridkey.calUses = data[0].calUses;
-            this.LocationGridkey.calIntOrExt = data[0].calIntOrExt;
-            this.LocationGridkey.custodian = data[0].custodian;
-            this.LocationGridkey.owningOrganization = data[0].owningOrganization;
-            this.LocationGridkey.owningDepartment = data[0].owningDepartment;
-            this.LocationGridkey.owningContract = data[0].owningContract;
-            this.LocationGridkey.dateModified = this.getCurrentDate();
-            this.LocationGridkey.businessUnit = data[0].businessUnit;
-            this.LocationGridkey.isToolNumberUpdated = true;
-            this.relationDataEdited = true;
+            if (data[0].toolNum) {
+                var exists = false;
+                for (var j = 0; j < this.standardToolNumListGridData.length; j++) {
+                    if (this.standardToolNumListGridData[j].stdToolNum == data[0].toolNum) {
+                        exists = true;
+                             break;
+                    }
+                }
+                if (exists) {
+                    this.warningMessage = this.vari[0].DUPLICATE_STANDARD_TOOL_NUM_EXIST;
+                    angular.element('#gtMasterStandardToolWarningModal').modal('show');
+                } else {
+                    this.LocationGridkey.stdToolNum = data[0].toolNum;
+                    this.LocationGridkey.toolNumDesc = data[0].toolNumDesc;
+                    this.LocationGridkey.gtype = data[0].gtype;
+                    this.LocationGridkey.stockRoom = data[0].stockRoom;
+                    this.LocationGridkey.location = data[0].location;
+                    this.LocationGridkey.toolNum = data[0].toolNum;
+                    this.LocationGridkey.calDueDate = data[0].calDueDate;
+                    this.LocationGridkey.gtStatusCode = data[0].gtStatusCode;
+                    this.LocationGridkey.manufacturerSn = data[0].manufacturerSn;
+                    this.LocationGridkey.partNumber = data[0].partNumber;
+                    this.LocationGridkey.whoModified = this.userData.loginId;
+                    this.LocationGridkey.locationCode = data[0].locationCode;
+                    this.LocationGridkey.locationCmnts = data[0].locationCmnts;
+                    this.LocationGridkey.modelNum = data[0].modelNum;
+                    this.LocationGridkey.rangeNum = data[0].rangeNum;
+                    this.LocationGridkey.category = data[0].category;
+                    this.LocationGridkey.totalNumUses = data[0].totalNumUses;
+                    this.LocationGridkey.calUses = data[0].calUses;
+                    this.LocationGridkey.calIntOrExt = data[0].calIntOrExt;
+                    this.LocationGridkey.custodian = data[0].custodian;
+                    this.LocationGridkey.owningOrganization = data[0].owningOrganization;
+                    this.LocationGridkey.owningDepartment = data[0].owningDepartment;
+                    this.LocationGridkey.owningContract = data[0].owningContract;
+                    this.LocationGridkey.dateModified = this.getCurrentDate();
+                    this.LocationGridkey.businessUnit = data[0].businessUnit;
+                    this.LocationGridkey.isToolNumberUpdated = true;
+                    this.relationDataEdited = true;
+                }
+            }
         }
     }
 

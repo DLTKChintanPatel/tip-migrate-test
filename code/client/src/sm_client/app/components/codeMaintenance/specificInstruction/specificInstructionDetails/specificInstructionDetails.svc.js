@@ -10,64 +10,72 @@ class SpecificInstructionDetailsService {
         return this.dataService.getMemo( request ).then( result => result.data );
     }
 
-    getAuditTrailListGridColumns(lang){
+    updateRecordsToElementsRelation ( params ) {
+        return this.dataService.updateRecordsToElementsRelation( params ).then( result => result.data );
+    }
+
+    getAllCustomElements ( params ) {
+        return this.dataService.getAllCustomElements( params ).then( result => result.data );
+    }
+
+    getAuditTrailListGridColumns(lang) {
         let self = this;
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'operationCode',
-                caption: lang.OPERATION_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'operationCode',
+                "caption":   lang.OPERATION_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER
+            {
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER
             },
-            {            
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'workOrder',
-                caption: lang.WORK_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'workOrder',
+                "caption":   lang.WORK_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'specInstOrder',
-                caption: lang.DISPLAY_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'specInstOrder',
+                "caption":   lang.DISPLAY_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'stepOrder',
-                caption: lang.STEP_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'stepOrder',
+                "caption":   lang.STEP_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'subStepOrder',
-                caption: lang.SUB_STEP_ORDER
+            {
+                "alignment": 'center',
+                "dataField": 'subStepOrder',
+                "caption":   lang.SUB_STEP_ORDER
             },
-            {            
-                alignment: 'center',
-                dataField: 'specInstRev',
-                caption: lang.REVISION
+            {
+                "alignment": 'center',
+                "dataField": 'specInstRev',
+                "caption":   lang.REVISION
             },
-            {            
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_REVISED
+            {
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
-            {            
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY
+            {
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
         ];
         return columns;
@@ -87,7 +95,7 @@ class SpecificInstructionDetailsService {
         return frmtDate;
     }
 
-    getSpecificInstructionAuditTrail(params){
+    getSpecificInstructionAuditTrail(params) {
         return this.dataService.getSpecificInstructionQueryResult(params).then(result => result.data);
     }
 
@@ -104,5 +112,5 @@ class SpecificInstructionDetailsService {
     }
 }
 
-SpecificInstructionDetailsService.factory.$inject = ['dataService'];
+SpecificInstructionDetailsService.factory.$inject = [ 'dataService' ];
 export default SpecificInstructionDetailsService;

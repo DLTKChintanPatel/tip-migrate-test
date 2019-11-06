@@ -182,6 +182,7 @@ class AppController extends ComponentController {
             if (isEscape) {
                 console.log('Escape Pressed');
                 self.dataService.forceHideLoadingModal();
+                self.$scope.$parent.$broadcast('ESCAPE_PRESSED_MODAL_CLOSED');
                 console.log('Modal closing success');
             } else {
                 console.log('KeyCode : ' + e.keyCode);

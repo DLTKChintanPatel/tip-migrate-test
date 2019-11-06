@@ -58,6 +58,13 @@ class SpecificInstructionDomain {
         }
     }
 
+    cancelDataModified() {
+        this.isDataModified = false;
+        this.createNewDisable = false;
+        this.deleteDisable = false;
+        this.saveDataDisable = true;
+    }
+
     static factory () {
         return new SpecificInstructionDomain();
     }
