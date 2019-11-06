@@ -1,4 +1,4 @@
-// LINT_TAG BF42752C42756E65B2F6BFE51641285BE291297BB1E19DB2F8885F243AAFCB8B
+// LINT_TAG 413FF0E59A7759A4024EE0B12B235FEC7F89275EFB0597D3B55E1B957E288F6B
 import * as dx from 'DevExpress';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -378,7 +378,7 @@ class CorrectiveActionController extends ComponentController {
         this.dataService.lockCa(params).then( result => {
             if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = true;
+                this.domain.lockedByOther = false;
             }
             this.domain.setSelectedViewOnlyStatus( false );
             this.setReassignButton();
@@ -725,12 +725,12 @@ class CorrectiveActionController extends ComponentController {
 
     cancelChanges () {
         if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getCaRecord() ) {
-            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
-            this.domain.setIsCaCreating( false );
-            this.domain.setIsCaUpdating( false );
             if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
                 this.unlockCa(this.domain.getCaRecord().casn);
             }
+            this.setCurrentRecord( this.domain.currentGridResults[this.domain.currentCaRecordIndex], this.Scope );
+            this.domain.setIsCaCreating( false );
+            this.domain.setIsCaUpdating( false );
             this.scope.$broadcast('CA_RECORD_CHANGED');
         } else {
             this.domain.clear();
