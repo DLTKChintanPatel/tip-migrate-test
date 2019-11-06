@@ -192,9 +192,12 @@
                         <select ng-model="vm.domain.dataObject.mdWOStatus" class="form-control input-sm" ng-options="woStatus.code as woStatus.name for woStatus in vm.workOrderStatusList"></select>
                         
                     </div>
-                    <div class="col-sm-12 col-md-4 col-lg-4">
+                    <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdWOType">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
                         <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdWOType" capitalize="true">
+                        <span ng-click="vm.openWorkOrderTypeFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
+                            <i class="fa fa-ellipsis-v"></i>
+                        </span>
                     </div>
                 </div>
         
@@ -339,7 +342,7 @@
                 </div>
         
                 <div class="row">
-                    <div class="col-sm-12 col-md-4 col-lg-4">
+                    <div class="col-sm-12 col-md-4 col-lg-4 has-feedback">
                         <label for="mdRepairNum">{{vm.vari[0].REPAIR_NUMBER}}</label>
                         <input class="form-control   input-sm" ng-model="vm.domain.dataObject.mdRepairNum" capitalize="true">
                         <span ng-click="vm.findRepairOrder()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback">
@@ -522,3 +525,4 @@
 <tipskilllevelfindform lang='vm.vari[0]' pagescope='vm'></tipskilllevelfindform>
 <tiploginidfindform lang="vm.vari[0]" pagescope="vm"></tiploginidfindform>
 <tiprepairorderfindform lang="vm.vari[0]" pagescope="vm"></tiprepairorderfindform>
+<tipworkordertypefindform lang="vm.vari[0]" pagescope="vm"></tipworkordertypefindform>

@@ -1,4 +1,4 @@
-// LINT_TAG 102399A49197D56B658972B119D3E106D4A85EEE42911E1ACF9688E7BC6A5267
+// LINT_TAG 955CC7C4B9776F31B81CE36BA0F216174BA0D02AE84E5B96E09EFD7B9D54FAF2
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -93,7 +93,7 @@ class ItemMasterPartNumber extends ItemMasterController {
 
     manageScreenAccess() {
         this.isScreenReadOnly = false;
-        // this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord ? false : true;
+        this.itemmasterdomain.saveDataDisable = this.itemmasterdomain.modifiedItemMasterRecord || this.itemmasterdomain.recordCreationInProcess ? false : true;
         if (this.itemmasterdomain.accessType != "E" || (this.itemMasterRecord && (this.itemMasterRecord.businessUnit != this.userData.businessUnit || this.itemMasterRecord.RStatus != "A"))) {
             this.isScreenReadOnly = true;
             this.itemmasterdomain.deleteDisable = true;

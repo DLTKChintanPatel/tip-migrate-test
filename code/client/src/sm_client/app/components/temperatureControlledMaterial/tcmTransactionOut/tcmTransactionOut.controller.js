@@ -627,7 +627,7 @@ class TcmTransactionOutController extends ComponentController {
         return this.tcmTransactionOutService.getInventoryRecordForTransactionOut(params)
             .then(data => {
                 if (data.message && !data.takeConfirmation) {
-                    this.showWarningMessage(data.message, data.errorValue).then(res => {
+                    this.showWarningMessage(this.getVariMessage(data.message), data.errorValue).then(res => {
                         this.setFocusToMainField();
                         if (data.message == "THE_INVENTORY_STATUS_IS_SET_FOR_LAB_WORK_ONLY_AND_YOU_DO_NOT_HAVE_PERMISSION_TO_TRANSACT") {
                             this.currentRecord.inventoryItemNumber = "";
