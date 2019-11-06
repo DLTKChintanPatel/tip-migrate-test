@@ -363,7 +363,8 @@ class MaterialAllocationController extends ComponentController {
                 let params = {
                     "workOrder":           this.domain.currentUpperSelectedRecord.workOrder,
                     "inventoryItemNumber": this.submitData.invItemNumber,
-                    "businessUnit":        this.userData.businessUnit
+                    "businessUnit":        this.userData.businessUnit,
+                    "partNumber":          this.submitData.partNumber
                 };
                 this.materialAllocationService.getLowerGridDataListByInvItemNumber(params).then(result => {
                     if (result.message || this.objectIsEmpty(result.materialAllocation) ) {
