@@ -1,4 +1,4 @@
-// LINT_TAG 1D8DCD241BA153A892B0285C46E3696B0D26F8BD9468874A47022322BB8D26EF
+// LINT_TAG FF9C42E1580142310213025D6669DD1E442654062E9501F4BF79BBEA23EB9B1A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -27,6 +27,7 @@ import assetNumberFindForm  from '../../common/assetNumberFindForm/assetNumberFi
 import skillLevelFindForm from '../../common/skillLevelFindForm/skillLevelFindForm';
 import loginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 import repairOrderFindForm from '../../common/repairOrderFindForm/repairOrderFindForm';
+import workOrderTypeFindForm from '../../common/workOrderTypeFindForm/workOrderTypeFindForm';
 
 import 'angular-ui-sortable';
 
@@ -37,7 +38,7 @@ let workInstructionQuery = angular.module('workinstructionquery', [
     openContractFindForm.name, openProductGroupFindForm.name, openProductSubGroupFindForm.name,
     openCustomerFindForm.name, openRouteCodeFindForm.name, openNcNumberFindForm.name, openOperationFindForm.name,
     openWorkCenterFindForm.name, openDepartmentFindForm.name, openProcessFindForm.name, assetNumberFindForm.name,
-    skillLevelFindForm.name, loginIdFindForm.name, repairOrderFindForm.name
+    skillLevelFindForm.name, loginIdFindForm.name, repairOrderFindForm.name, workOrderTypeFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

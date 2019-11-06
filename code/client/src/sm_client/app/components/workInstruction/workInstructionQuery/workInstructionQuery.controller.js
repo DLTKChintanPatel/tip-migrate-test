@@ -1,4 +1,4 @@
-// LINT_TAG B75272B4C0CD85C4594FD78D7DFBB4D134D3991C0EEB2CD7510D496D36580F4A
+// LINT_TAG 98EB5AA7F1DC94DBA950E780CF4A854BECE7BBCCF954EDDA51FF65DF47EA28CD
 'use strict';
 import WorkInstructionController from '../workInstruction.controller';
 import $log from 'hlog';
@@ -19,6 +19,7 @@ import { openLoginIdFindForm } from '../../common/loginIdFindForm/loginIdFindFor
 import { openRepairOrderFindForm } from '../../common/repairOrderFindForm/repairOrderFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
 import { openSkillLevelFindForm } from '../../common/skillLevelFindForm/skillLevelFindForm.controller';
+import { openWorkOrderTypeFindForm } from '../../common/workOrderTypeFindForm/workOrderTypeFindForm.controller';
 
 class WorkInstructionQueryController extends WorkInstructionController {
     constructor ( dataService, workinstructiondomain, workInstructionQueryservice, $state, $stateParams, $q, $scope, $timeout, $compile ) {
@@ -529,13 +530,27 @@ class WorkInstructionQueryController extends WorkInstructionController {
     }
 
     findRepairOrder() {
-        angular.element('#loginIdQuery').modal('show');
+        angular.element('#repairOrderQuery').modal('show');
         openRepairOrderFindForm(this, false);
     }
 
     repairOrderFindFormGridClickOK(data) {
-        angular.element('#loginIdQuery').modal('hide');
-        this.domain.dataObject.mdRepairNum = data.repairNumber;
+        angular.element('#repairOrderQuery').modal('hide');
+        if (data && data.repairNumber) {
+            this.domain.dataObject.mdRepairNum = data.repairNumber;
+        }
+    }
+
+    openWorkOrderTypeFindForm() {
+        angular.element('#WorkOrderTypeFind').modal('show');
+        openWorkOrderTypeFindForm(this, false);
+    }
+
+    selectWorkOrderTypeFind(data) {
+        angular.element('#WorkOrderTypeFind').modal('hide');
+        if (data && data.workOrderType) {
+            this.domain.dataObject.mdWOType = data.workOrderType;
+        }
     }
 }
 
