@@ -75,6 +75,23 @@ class genericNotificationTemplateService {
                 'Component'
             ];
         }
+        if (moduleType == 'AM') {
+            return [
+                'Record Link',
+                'Audit Type',
+                'Date Due',
+                'Assigned To',
+                'To Be Audited',
+                'Project',
+                'Customer',
+                'Supplier Name',
+                'FRACAS Identifier',
+                'Summary',
+                'Sequence Number',
+                'Audit Due Date',
+                'Audit Status'
+            ];
+        }
         return [];
     }
 
