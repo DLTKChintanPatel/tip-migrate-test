@@ -1,4 +1,4 @@
-// LINT_TAG EB9F593603AC780B8C3AA99E3290775E31944E672FFB6A98FF781D21FDCE3080
+// LINT_TAG EC82479B9BEAA46812B34F7D7AA40762735A0795E6FACF2B4C9516DCA8F0EB56
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../../components.controller';
@@ -161,7 +161,8 @@ class RecordToolUsageController extends ComponentController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.recordToolEdited = true;
                                 }
                             });
                         if (!self.recordToolIsScreenReadOnly) {
@@ -177,13 +178,13 @@ class RecordToolUsageController extends ComponentController {
         };
 
         gridConfig.onEditorPreparing = (e) => {
-            if (e.dataField == 'toolNumber') {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.toolNumber = args.value.toUpperCase();
-                    self.domain.recordToolEdited = true;
-                };
-            }
+            // if (e.dataField == 'toolNumber') {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.toolNumber = args.value.toUpperCase();
+            //         self.domain.recordToolEdited = true;
+            //     };
+            // }
         };
 
         gridConfig.stateStoring = initGridStateStoring(self, self.gridContainer, self.gridGenericName);

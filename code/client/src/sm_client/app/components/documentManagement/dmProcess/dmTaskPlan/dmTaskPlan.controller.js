@@ -1,4 +1,4 @@
-// LINT_TAG 5A6FE298FCF68B1AEBF43F5D40C323A0ABAFD0E7C2BA5B171173CABF02EDA6E0
+// LINT_TAG 2F5ECABB578F305D499741F9EFA7504F314ECE523AC8D1B4F7B87A14DBCB2DB8
 'use strict';
 import $log from 'hlog';
 import dmProcessController from '../dmProcess.controller';
@@ -223,6 +223,7 @@ class DmTaskPlanController extends dmProcessController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":          options.data.assignTo,
+                                "maxLength":      8,
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value);
                                 }
@@ -336,9 +337,9 @@ class DmTaskPlanController extends dmProcessController {
         };
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
-            if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
-                e.editorOptions.maxLength = 8;
-            }
+            // if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
+            //     e.editorOptions.maxLength = 8;
+            // }
         };
         gridConfig.onEditingStart = ( e ) =>{
             $log.info( 'onEditingStart', e );

@@ -1,4 +1,4 @@
-// LINT_TAG 3EB8A821D2A61E893422054830BEA118A7DC60C5E4D05E2FABB18A7F72BD3B92
+// LINT_TAG E11604EF4C4C036B0FC0BDD266CA41C988B191F8CEF2907B02D95844B97FAA22
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -165,7 +165,8 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.gridData[self.selectedRelationIndex].modified = true;
                                 }
                             });
                         if (!self.isScreenReadOnlyGrid && options.data.businessUnit == self.userData.businessUnit) {
@@ -183,13 +184,13 @@ class DmAssociatedPartNumbersController extends dmEvaluationController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "partNumber") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.partNumber = args.value;
-                    self.gridData[self.selectedRelationIndex].modified = true;
-                };
-            }
+            // if (e.dataField == "partNumber") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.partNumber = args.value;
+            //         self.gridData[self.selectedRelationIndex].modified = true;
+            //     };
+            // }
         };
 
         return gridConfig;

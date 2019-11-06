@@ -1,4 +1,4 @@
-// LINT_TAG CC9AFB57E00D655208BD692D72175BC6F618CBE4B973E0E894F3CB362D176439
+// LINT_TAG C6E19BA4DA7729C7D9CD1B4C9922DCF3D19CEF5C48615532E9711AD830B8ABA6
 'use strict';
 import $log from 'hlog';
 import ChTypeController from '../../chType.controller';
@@ -167,7 +167,8 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
@@ -191,13 +192,14 @@ class ChTypeRelApprovalGroupController extends ChTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "groupId") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.groupId = args.value.toUpperCase();
-                    self.domain.relationDataEdited = true;
-                };
-            } else if (e.dataField == 'asmntOrder') {
+            // if (e.dataField == "groupId") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.groupId = args.value.toUpperCase();
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
+            if (e.dataField == 'asmntOrder') {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
                     e.row.data.asmntOrder = args.value;

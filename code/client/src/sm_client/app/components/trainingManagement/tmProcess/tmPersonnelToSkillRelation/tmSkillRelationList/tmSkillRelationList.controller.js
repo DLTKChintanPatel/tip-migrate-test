@@ -1,4 +1,4 @@
-// LINT_TAG 97F64FA982212384D9C69D26C6AA26CD37B623BD3C288BEC6CA1228F01F3308
+// LINT_TAG DDA0EA613F837B2A6559FBEDB4EB9B3DCC0E814072CFCACA3A86FFA481DBEBA
 'use strict';
 import $log from 'hlog';
 import TmPersonnelToSkillRelController from '../tmPersonnelToSkillRelation.controller';
@@ -191,11 +191,13 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.skillLevel,
+                                "maxLength": 40,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.dataChanged();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -212,11 +214,11 @@ class TmSkillRelationListController extends TmPersonnelToSkillRelController {
         gridConfig.onEditorPreparing = ( e ) => {
             $log.info( 'onEditorPreparing', e );
             // if ( e.parentType == 'dataRow' ) {
-            if ( e.dataField == 'skillLevel' ) {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.maxLength = 40;
-                self.columnValueChanged(e, "skillLevel");
-            }
+            // if ( e.dataField == 'skillLevel' ) {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.maxLength = 40;
+            //     self.columnValueChanged(e, "skillLevel");
+            // }
             // else if ( e.dataField == 'skillReq' || e.dataField == 'dateSkillObtained' || e.dataField == 'dateSkillExpires' || e.dataField == 'dateExtended'
             //             || e.dataField == 'reasonModified' || e.dataField == 'courseOfStudy' || e.dataField == 'schoolName' ||  e.dataField == 'dateAttended'
             //                 ||  e.dataField == 'documentAchieved' ||  e.dataField == 'designationAchieved') {

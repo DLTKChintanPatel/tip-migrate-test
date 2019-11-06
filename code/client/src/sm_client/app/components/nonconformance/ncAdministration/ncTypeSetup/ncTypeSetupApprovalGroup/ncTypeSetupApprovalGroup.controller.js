@@ -1,4 +1,4 @@
-// LINT_TAG 6D6F3063BBAFEE9AF7A0D9339797957E0793F58258019EB2435B78DE781EF08F
+// LINT_TAG 23B64A6F0C40DBC8BF4C9D3928306AB702F0AB7DCFA2EEE7FB4834A258EFE1C6
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -344,9 +344,12 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "editCellTemplate": function(cellElement, cellInfo) {
                     $("<div class='cell-findform-editbox'>")
                         .dxTextBox({
-                            "value":          cellInfo.data.approvalGroup,
+                            "value":     cellInfo.data.approvalGroup,
+                            "inputAttr": {
+                                'style': "text-transform: uppercase"
+                            },
                             "onValueChanged": function(e) {
-                                cellInfo.setValue(e.value);
+                                cellInfo.setValue(e.value.toUpperCase());
                                 self.dispositionOrApprovalGrpChanged = true;
                                 self.dataChangedInGrid();
                                 cellInfo.data.isEdited = "T";
@@ -391,9 +394,12 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "editCellTemplate": function(cellElement, cellInfo) {
                     $("<div class='cell-findform-editbox'>")
                         .dxTextBox({
-                            "value":          cellInfo.data.title,
+                            "value":     cellInfo.data.title,
+                            "inputAttr": {
+                                'style': "text-transform: uppercase"
+                            },
                             "onValueChanged": function(e) {
-                                cellInfo.setValue(e.value);
+                                cellInfo.setValue(e.value.toUpperCase());
                                 self.dispositionOrApprovalGrpChanged = true;
                                 self.dataChangedInGrid();
                                 cellInfo.data.isEdited = "T";

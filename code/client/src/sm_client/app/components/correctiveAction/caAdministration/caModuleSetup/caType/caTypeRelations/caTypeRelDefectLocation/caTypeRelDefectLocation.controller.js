@@ -1,4 +1,4 @@
-// LINT_TAG E8161773F4F56BC98B8798055AC878921652520DC8A3739600452D4CACF7C9B8
+// LINT_TAG 3A8935FB08CCC7EDCE09EAAB5D65EE521D3A77E94CEC45D49CB356ED00D17ADC
 'use strict';
 import $log from 'hlog';
 import CaTypeController from '../../caType.controller';
@@ -163,7 +163,8 @@ class CaTypeRelDefectLocationController extends CaTypeController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.domain.relationDataEdited = true;
                                 }
                             });
                         if (!self.relationIsScreenReadOnly && options.data.businessUnit == self.userData.businessUnit) {
@@ -187,13 +188,13 @@ class CaTypeRelDefectLocationController extends CaTypeController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "defectLocation") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.defectLocation = args.value;
-                    self.domain.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "defectLocation") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.defectLocation = args.value;
+            //         self.domain.relationDataEdited = true;
+            //     };
+            // }
         };
 
         return gridConfig;

@@ -1,10 +1,10 @@
-// LINT_TAG EC7337D8AB71D4321CC7BB1B266153A141E5D0BBB3F420A7F6F3C14373DC2BB8
+// LINT_TAG 574862E7C791E4B8F4A933BF2B05D2CA84B3ADEDBB381C14D85958DFEE851DFC
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
 import ComponentController from '../components.controller';
 import GridController from '../grid/grid.controller';
-import { getGridInstance, gridDoubleClick, initGridStateStoring  } from '../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, initGridStateStoring } from '../grid/grid.controller';
 import { openReassignModal } from '../common/reassigneeFindForm/reassigneeFindForm.controller';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
 import { runClockOn } from '../common/sfeClock/sfeClock.controller';
@@ -15,8 +15,8 @@ import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/l
 import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 class ComplaintHandlingController extends ComponentController {
-    constructor ( name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout ) {
-        super( name, dataService, $state, $q, $scope, complainthandlingdomain );
+    constructor(name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout) {
+        super(name, dataService, $state, $q, $scope, complainthandlingdomain);
         this.domain = complainthandlingdomain;
         if (!this.domain.startMs) {
             this.domain.startMs = dataService.getStartMs();
@@ -67,36 +67,36 @@ class ComplaintHandlingController extends ComponentController {
         this.chSubscriptionSaveSuccessAction = null;
         this.focusId = null;
         this.subscriptionIdentifiers = [];
-        if ( !this.vari ) {
-            this.initLanguage( $timeout );
+        if (!this.vari) {
+            this.initLanguage($timeout);
         }
 
-        this.domain.isShopFloorCh = ( $state.current.name.includes( 'shopfloorexecution' ) );
+        this.domain.isShopFloorCh = ($state.current.name.includes('shopfloorexecution'));
         // for standalone this should always be true, from external need to set according to their rules
-        this.domain.externalCreateFlag = ( !this.domain.isShopFloorCh );
+        this.domain.externalCreateFlag = (!this.domain.isShopFloorCh);
 
         this.domain.isChUpdating = false;
         this.domain.isChCreating = false;
-        this.domain.userHasEditAccess = this.getUserHasEditAccess( this );
+        this.domain.userHasEditAccess = this.getUserHasEditAccess(this);
 
         this.setReassignButton();
         let self = this;
-        $scope.$on( 'UPDATE_LANG', function () {
+        $scope.$on('UPDATE_LANG', function () {
             self.vari = self.dataService.returnLanguage();
-        } );
+        });
 
-        if ( this.objectIsEmpty( this.userData.menuAccessMap.CHfrmChProcess502 ) || this.userData.menuAccessMap.CHfrmChProcess502 == 'N' ) {
-            $state.go( this.$state.previousState.name );
+        if (this.objectIsEmpty(this.userData.menuAccessMap.CHfrmChProcess502) || this.userData.menuAccessMap.CHfrmChProcess502 == 'N') {
+            $state.go(this.$state.previousState.name);
         }
     }
 
-    getUserHasEditAccess ( thisScope ) {
-        return ( !thisScope.objectIsEmpty( thisScope.userData.menuAccessMap.CHfrmChProcess502 ) && thisScope.userData.menuAccessMap.CHfrmChProcess502.accessType == 'E' );
+    getUserHasEditAccess(thisScope) {
+        return (!thisScope.objectIsEmpty(thisScope.userData.menuAccessMap.CHfrmChProcess502) && thisScope.userData.menuAccessMap.CHfrmChProcess502.accessType == 'E');
     }
 
     //Set the header information
-    setHeaderInfo ( rowData, thisScope ) {
-        if ( rowData ) {
+    setHeaderInfo(rowData, thisScope) {
+        if (rowData) {
             thisScope.revision = rowData.revision;
             thisScope.chStatus = rowData.chStatus;
             thisScope.chType = rowData.chType;
@@ -107,15 +107,15 @@ class ComplaintHandlingController extends ComponentController {
             thisScope.chSupplier = rowData.chSupplier;
             thisScope.siteCode = rowData.siteCode;
             thisScope.businessUnit = rowData.businessUnit;
-            thisScope.modLinkFrom = rowData.modLinkFrom ? rowData.modLinkFrom + ' ' + this.getPaddedSn( rowData.modLinkSn ) : "";
-            thisScope.chnumber = ( rowData.chNumber ? rowData.chNumber : rowData.chnumber );
+            thisScope.modLinkFrom = rowData.modLinkFrom ? rowData.modLinkFrom + ' ' + this.getPaddedSn(rowData.modLinkSn) : "";
+            thisScope.chnumber = (rowData.chNumber ? rowData.chNumber : rowData.chnumber);
             thisScope.chsn = rowData.chsn;
             thisScope.chSubscriptionChsn = rowData.chsn;
             thisScope.keyDataChsn = rowData.chsn;
         }
     }
 
-    emptyHeaderInfo ( thisScope ) {
+    emptyHeaderInfo(thisScope) {
         thisScope.revision = "";
         thisScope.chStatus = "";
         thisScope.chType = "";
@@ -133,26 +133,26 @@ class ComplaintHandlingController extends ComponentController {
         thisScope.keyDataChsn = "";
     }
 
-    setReassignButton () {
-        this.domain.setReassignEnabled( this.domain.userHasEditAccess && this.Scope.name.indexOf( 'chlist' ) == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && this.domain.getSelectedListRow().chStatus != 'CLS' );
+    setReassignButton() {
+        this.domain.setReassignEnabled(this.domain.userHasEditAccess && this.Scope.name.indexOf('chlist') == -1 && this.domain.getSelectedListRow() && this.domain.getSelectedListRow().isChViewOnly == false && this.domain.getSelectedListRow().chStatus != 'CLS');
     }
 
-    getPwadmin () {
+    getPwadmin() {
         if (this.objectIsEmpty(this.domain.getPwadmin())) {
             let params = {
                 "loginId":      this.userData.loginId,
                 "businessUnit": this.userData.businessUnit
             };
 
-            this.dataService.getChPwAdmin( params )
-                .then( data => {
-                    $log.info( 'get pwadmin: ', data );
-                    if ( data.message ) {
-                        this.$state.go( 'error', { "data": data.message } );
+            this.dataService.getChPwAdmin(params)
+                .then(data => {
+                    $log.info('get pwadmin: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { "data": data.message });
                     } else {
-                        this.domain.setPwadmin( data.data.chPwadmin );
+                        this.domain.setPwadmin(data.data.chPwadmin);
                     }
-                } );
+                });
         }
     }
 
@@ -165,7 +165,7 @@ class ComplaintHandlingController extends ComponentController {
             this.dataService.getCaPwAdmin(params).then(data => {
                 $log.info('get pwadmin: ', data.data);
                 if (data.data.message) {
-                    this.$state.go( 'error', { "data": data.message } );
+                    this.$state.go('error', { "data": data.message });
                 } else {
                     this.domain.caPwadmin = data.data.caPwadmin;
                 }
@@ -191,29 +191,29 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    getPaddedSn ( chsn ) {
-        if ( chsn != null ) {
+    getPaddedSn(chsn) {
+        if (chsn != null) {
             let padding = "00000000";
-            let paddedChsn = padding.substring( chsn.toString().length ) + chsn;
+            let paddedChsn = padding.substring(chsn.toString().length) + chsn;
             return paddedChsn;
         } else {
             return "";
         }
     }
 
-    navigateToIdentification ( params, reload ) {
+    navigateToIdentification(params, reload) {
         // this.$state.go('app.complainthandling.chidentification', params);
-        this.navigateToPage( 'chidentification', params, reload );
+        this.navigateToPage('chidentification', params, reload);
     }
 
-    objectIsEmpty ( obj ) {
-        return ( !obj || Object.keys( obj ).length <= 0 );
+    objectIsEmpty(obj) {
+        return (!obj || Object.keys(obj).length <= 0);
     }
 
-    getCh ( row ) {
-        if ( row ) {
-            if ( !row.isChViewOnly ) {
-                row.isChViewOnly = ( !this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember( this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.CH ) ) ? true : false;
+    getCh(row) {
+        if (row) {
+            if (!row.isChViewOnly) {
+                row.isChViewOnly = (!this.domain.userHasEditAccess || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.CH)) ? true : false;
                 // ((this.userData.menuAccessMap.CHfrmChProcess502 && this.userData.menuAccessMap.CHfrmChProcess502.accessType == 'V') || !this.isSameLoginIdOrValidApprGrpMember(this.userData.loginId, row.chWhoResp, this.enums.MODULE_NAME.NC))? true : false;
             }
             let request = {
@@ -226,15 +226,15 @@ class ComplaintHandlingController extends ComponentController {
                 "supplierNumber": this.userData.restrictSupplier,
                 "isChViewOnly":   row.isChViewOnly
             };
-            return this.dataService.getChRecord( request );
+            return this.dataService.getChRecord(request);
         }
     }
 
-    getCHLine ( lines, currentLetter ) {
-        if ( currentLetter != '' ) {
-            if ( lines && lines.length > 0 ) {
-                for ( let i = 0; i < lines.length; i++ ) {
-                    if ( lines[i].chLetter === currentLetter ) {
+    getCHLine(lines, currentLetter) {
+        if (currentLetter != '') {
+            if (lines && lines.length > 0) {
+                for (let i = 0; i < lines.length; i++) {
+                    if (lines[i].chLetter === currentLetter) {
                         return lines[i];
                     }
                 }
@@ -243,10 +243,10 @@ class ComplaintHandlingController extends ComponentController {
         return {};
     }
 
-    getCHLineIndex ( lines, currentLetter ) {
-        if ( lines && lines.length > 0 ) {
-            for ( let i = 0; i < lines.length; i++ ) {
-                if ( lines[i].chLetter === currentLetter ) {
+    getCHLineIndex(lines, currentLetter) {
+        if (lines && lines.length > 0) {
+            for (let i = 0; i < lines.length; i++) {
+                if (lines[i].chLetter === currentLetter) {
                     return i;
                 }
             }
@@ -254,34 +254,34 @@ class ComplaintHandlingController extends ComponentController {
         return -1; //Line doesn't exist
     }
 
-    getLetterFromNumber ( currentNumber ) {
-        if ( currentNumber < 0 ) {
+    getLetterFromNumber(currentNumber) {
+        if (currentNumber < 0) {
             return '';
         }
         let firstLetter = '';
         let secondLetter = '';
-        if ( currentNumber / 26 < 1 ) {
+        if (currentNumber / 26 < 1) {
             firstLetter = '';
         } else {
-            firstLetter = String.fromCharCode( ( currentNumber / 26 ) + 64 );
+            firstLetter = String.fromCharCode((currentNumber / 26) + 64);
         }
-        secondLetter = String.fromCharCode( ( currentNumber % 26 ) + 65 );
+        secondLetter = String.fromCharCode((currentNumber % 26) + 65);
         return firstLetter + secondLetter;
     }
 
-    getNumberFromLetter ( letter ) {
-        if ( letter.length > 1 ) {
-            return ( letter.charCodeAt( 0 ) - 64 ) * 26 + letter.charCodeAt( 1 ) - 65;
+    getNumberFromLetter(letter) {
+        if (letter.length > 1) {
+            return (letter.charCodeAt(0) - 64) * 26 + letter.charCodeAt(1) - 65;
         } else {
-            return letter.charCodeAt( 0 ) - 65;
+            return letter.charCodeAt(0) - 65;
         }
     }
 
-    getHighestCHLine ( lines ) {
-        if ( lines && lines.length > 0 ) {
+    getHighestCHLine(lines) {
+        if (lines && lines.length > 0) {
             let largestCHLineIndex = 0;
-            for ( let i = 0; i < lines.length; i++ ) {
-                if ( this.getNumberFromLetter( lines[i].chLetter ) > this.getNumberFromLetter( lines[largestCHLineIndex].chLetter ) ) {
+            for (let i = 0; i < lines.length; i++) {
+                if (this.getNumberFromLetter(lines[i].chLetter) > this.getNumberFromLetter(lines[largestCHLineIndex].chLetter)) {
                     largestCHLineIndex = i;
                 }
             }
@@ -290,9 +290,9 @@ class ComplaintHandlingController extends ComponentController {
         return {};
     }
 
-    getMessageOrException ( message ) {
-        if ( message ) {
-            if ( message.indexOf( "exception" ) >= 0 ) {
+    getMessageOrException(message) {
+        if (message) {
+            if (message.indexOf("exception") >= 0) {
                 return message;
             } else {
                 return this.vari[0][message];
@@ -302,9 +302,9 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    unlockCh ( chsn, cleanup ) {
+    unlockCh(chsn, cleanup) {
         // if ( this.domain.lockedChsn != 0 ) {
-        if ( chsn != 0 ) {
+        if (chsn != 0) {
             let params = {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId,
@@ -312,45 +312,45 @@ class ComplaintHandlingController extends ComponentController {
                 "moduleCode":   "CH"
             };
 
-            this.dataService.unlockCh( params, cleanup );
+            this.dataService.unlockCh(params, cleanup);
             this.domain.lockedChsn = 0;
         }
     }
 
-    lockCh ( chsn ) {
+    lockCh(chsn) {
         let params = {
             "businessUnit": this.userData.businessUnit,
             "loginId":      this.userData.loginId,
             "chsn":         chsn,
         };
 
-        this.dataService.complaintHandlingLock( params );
+        this.dataService.complaintHandlingLock(params);
         this.domain.lockedChsn = chsn;
     }
 
-    saveAndCleanup ( request, cleanup ) {
-        this.chDataWasSaved() ;
-        return this.dataService.saveAndCleanupCh( request, cleanup );
+    saveAndCleanup(request, cleanup) {
+        this.chDataWasSaved();
+        return this.dataService.saveAndCleanupCh(request, cleanup);
     }
 
-    processReport () {
-        angular.element( '#processReport' ).modal( 'show' );
+    processReport() {
+        angular.element('#processReport').modal('show');
     }
 
-    downloadReport () {
-        if ( this.validateRequestData() ) {
+    downloadReport() {
+        if (this.validateRequestData()) {
             let form = this.constructDownloadForm();
             form.submit();
-            document.body.removeChild( form );
+            document.body.removeChild(form);
         }
         return;
     }
 
-    validateRequestData () {
+    validateRequestData() {
         let isValid = true;
         //Todo
-        if ( !this.chsn || !this.userData.businessUnit ) {
-            $log.info( "Select ComplaintHandling before continue." );
+        if (!this.chsn || !this.userData.businessUnit) {
+            $log.info("Select ComplaintHandling before continue.");
             isValid = false;
             // this.warningMessage = "Select ComplaintHandling before continuing.";
             // angular.element('#warningMess').modal('show');
@@ -358,97 +358,97 @@ class ComplaintHandlingController extends ComponentController {
         return isValid;
     }
 
-    constructDownloadForm () {
+    constructDownloadForm() {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + 'ch/getReport';
-        var form = document.createElement( "form" );
+        var form = document.createElement("form");
         form.method = "POST";
         form.action = url;
         form.encoding = "application/x-www-form-urlencoded";
 
-        this.addFieldsToDownloadForm( form );
+        this.addFieldsToDownloadForm(form);
 
-        document.body.appendChild( form );
+        document.body.appendChild(form);
 
         return form;
     }
 
-    addFieldsToDownloadForm ( form ) {
+    addFieldsToDownloadForm(form) {
         let params = this.prepParamsForReport();
 
-        Object.keys( params ).forEach( function ( key ) {
+        Object.keys(params).forEach(function (key) {
             var value = params[key];
 
-            var hiddenField = document.createElement( "input" );
-            hiddenField.setAttribute( "type", "hidden" );
-            hiddenField.setAttribute( "name", key );
-            hiddenField.setAttribute( "value", value );
+            var hiddenField = document.createElement("input");
+            hiddenField.setAttribute("type", "hidden");
+            hiddenField.setAttribute("name", key);
+            hiddenField.setAttribute("value", value);
 
-            form.appendChild( hiddenField );
-        } );
+            form.appendChild(hiddenField);
+        });
     }
 
-    prepParamsForReport () {
+    prepParamsForReport() {
         let params = {};
         params.chsn = this.chsn;
         params.businessUnit = this.userData.businessUnit;
         return params;
     }
 
-    isEditingRecord () {
-        return ( this.domain.currentGridResults && ( this.domain.isChUpdating || this.domain.isChCreating ) );
+    isEditingRecord() {
+        return (this.domain.currentGridResults && (this.domain.isChUpdating || this.domain.isChCreating));
     }
-    allowPrev () {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentChRecordIndex > 0 ) ? true : false;
-    }
-
-    allowNext () {
-        return ( this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentChRecordIndex < ( this.domain.currentGridResults.length - 1 ) ) ? true : false;
+    allowPrev() {
+        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentChRecordIndex > 0) ? true : false;
     }
 
-    allowReverse () {
+    allowNext() {
+        return (this.domain.currentGridResults && !this.isEditingRecord() && this.domain.currentChRecordIndex < (this.domain.currentGridResults.length - 1)) ? true : false;
+    }
+
+    allowReverse() {
         let row = this.domain.getSelectedListRow();
-        if ( !row ) {
+        if (!row) {
             return false;
         }
-        if ( row.chStatus === 'NEW' || row.chStatus === 'VD' ) {
+        if (row.chStatus === 'NEW' || row.chStatus === 'VD') {
             return false;
         }
-        if ( (this.domain.getPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.alwRvrsFromCls !== 'T')) && row.chStatus === 'CLS' ) {
+        if ((this.domain.getPwadmin().alwRvrsRvsCls !== 'T' || (this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.alwRvrsFromCls !== 'T')) && row.chStatus === 'CLS') {
             return false;
         }
 
-        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WE' &&
-                !(this.checkCurrentPage('evaluation') || this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') ||
-                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WE' &&
+            !(this.checkCurrentPage('evaluation') || this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') ||
+                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
-        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCA' &&
-                !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') ||
-                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCA' &&
+            !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') ||
+                this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
-        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WA' &&
-             !(this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WA' &&
+            !(this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
-        if ( this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCL' &&
-             !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) ) {
+        if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCL' &&
+            !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
-        if ( this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.chStatus === 'CLS' &&
-             !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
-             this.domain.getChData() && this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.alwRvrsFromCls === 'T' ) {
+        if (this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.chStatus === 'CLS' &&
+            !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
+            this.domain.getChData() && this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.alwRvrsFromCls === 'T') {
             return true;
         }
         return false;
     }
 
-    allowSubscription () {
+    allowSubscription() {
         return this.chSubscriptionChsn && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' || this.domain.getPwadmin().allowSubscribeAllLogin === 'T');
     }
 
-    allowNcCreate () {
+    allowNcCreate() {
         let result = false;
         if (this.domain.getProcessEnabled() &&
             this.domain.ncPwadmin &&
@@ -461,29 +461,29 @@ class ComplaintHandlingController extends ComponentController {
         return result;
     }
 
-    allowCaCreate () {
+    allowCaCreate() {
         return (
             (this.domain.getProcessEnabled() &&
-            this.domain.caPwadmin &&
-            this.domain.caPwadmin.allowDocumentCreation == 'T' &&
-            this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
-            (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
-            this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false);
+                this.domain.caPwadmin &&
+                this.domain.caPwadmin.allowDocumentCreation == 'T' &&
+                this.domain.chData && this.domain.chData.chTypeObject && this.domain.chData.chTypeObject.usingCaTrace == 'T' &&
+                (this.domain.chData.chRecord.chStatus == 'WE' || this.domain.chData.chRecord.chStatus == 'WCA') &&
+                this.domain.chData.chProductComplaint && this.domain.chData.chProductComplaint.length > 0) ? true : false);
     }
 
-    allowModifyKeyData () {
+    allowModifyKeyData() {
         return this.keyDataChsn && this.domain.getPwadmin().allowEditKeyData === 'T' && (this.domain.chData && this.domain.chData.seralized);
     }
 
-    checkCurrentPage ( pageName ) {
+    checkCurrentPage(pageName) {
         return this.$state.current.name.indexOf(pageName) != -1;
     }
 
-    canDelete () {
+    canDelete() {
         return false;
     }
 
-    canCreate () {
+    canCreate() {
         //aef 8/7/2018
         //added (this.domain.externalDomain && lodash.has(this.domain.externalDomain, 'currentOperationInfo.woOperationStepRecord.launchExternalType')) ? this.domain.externalDomain.currentOperationInfo.woOperationStepRecord.launchExternalType === 'N' : false)
         //this is for when we are coming from shop floor:
@@ -495,74 +495,74 @@ class ComplaintHandlingController extends ComponentController {
         } else {
             allowChCreation = true;
         }
-        return ( this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag && allowChCreation );
+        return (this.domain.userHasEditAccess && this.domain.getPwadmin().allowDocumentCreation == 'T' && !this.isEditingRecord() && this.domain.externalCreateFlag && allowChCreation);
     }
 
-    saveOrCancelData () {
+    saveOrCancelData() {
         return this.isEditingRecord();
     }
 
-    cancelChanges () {
-        if ( this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow() ) {
+    cancelChanges() {
+        if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0 && this.domain.getSelectedListRow()) {
             this.domain.isChUpdating = false;
             this.domain.isChCreating = false;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope );
-            this.scope.$broadcast( 'CH_RECORD_CHANGED' );
+            this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope);
+            this.scope.$broadcast('CH_RECORD_CHANGED');
         } else {
             this.domain.clear();
             this.domain.isChUpdating = false;
             this.domain.isChCreating = false;
-            this.navigateToPage( 'chlist' );
+            this.navigateToPage('chlist');
         }
     }
 
-    prevRecord () {
-        this.navigateChRecord( -1 );
+    prevRecord() {
+        this.navigateChRecord(-1);
     }
 
-    nextRecord () {
-        this.navigateChRecord( 1 );
+    nextRecord() {
+        this.navigateChRecord(1);
     }
 
-    firstRecord () {
-        this.navigateChRecord( 0 );
+    firstRecord() {
+        this.navigateChRecord(0);
     }
 
-    lastRecord () {
-        this.navigateChRecord( this.domain.currentGridResults.length );
+    lastRecord() {
+        this.navigateChRecord(this.domain.currentGridResults.length);
     }
 
-    navigateChRecord ( indexMove ) {
-        if ( this.domain.currentGridResults ) {
-            if ( indexMove == 0 ) {
-                this.selectChGridRow( 0 );
-            } else if ( indexMove >= this.domain.currentGridResults.length - 1 ) {
-                this.selectChGridRow( this.domain.currentGridResults.length - 1 );
+    navigateChRecord(indexMove) {
+        if (this.domain.currentGridResults) {
+            if (indexMove == 0) {
+                this.selectChGridRow(0);
+            } else if (indexMove >= this.domain.currentGridResults.length - 1) {
+                this.selectChGridRow(this.domain.currentGridResults.length - 1);
             } else {
-                this.selectChGridRow( this.domain.currentChRecordIndex + indexMove );
+                this.selectChGridRow(this.domain.currentChRecordIndex + indexMove);
             }
         }
     }
 
-    selectChGridRow ( index ) {
-        if ( index > -1 ) {
-            this.unlockCh( this.domain.selectedListRow.chsn );
+    selectChGridRow(index) {
+        if (index > -1) {
+            this.unlockCh(this.domain.selectedListRow.chsn);
             this.domain.currentChRecordIndex = index;
-            this.setRecord( this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope );
+            this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope);
         }
     }
 
-    saveData () {
-        this.scope.$broadcast( 'CH_RECORD_SAVE' );
+    saveData() {
+        this.scope.$broadcast('CH_RECORD_SAVE');
     }
 
-    process () {
-        this.scope.$broadcast( 'CH_RECORD_PROCESS' );
+    process() {
+        this.scope.$broadcast('CH_RECORD_PROCESS');
     }
 
-    setRecord ( record, scope ) {
-        if ( record ) {
-            this.domain.setSelectedListRow( record );
+    setRecord(record, scope) {
+        if (record) {
+            this.domain.setSelectedListRow(record);
             this.setReassignButton();
 
             let request = {
@@ -575,73 +575,73 @@ class ComplaintHandlingController extends ComponentController {
                 "supplierNumber": this.userData.restrictSupplier,
                 "isChViewOnly":   record.isChViewOnly
             };
-            this.dataService.getChRecord( request )
-                .then( data => {
-                    if ( !data.message || data.messageType === 'INFO' ) {
-                        this.domain.setChData( data.data );
-                        this.setHeaderInfo( data.data.chRecord, scope );
-                        this.chscope.$broadcast( 'CH_RECORD_CHANGED' );
+            this.dataService.getChRecord(request)
+                .then(data => {
+                    if (!data.message || data.messageType === 'INFO') {
+                        this.domain.setChData(data.data);
+                        this.setHeaderInfo(data.data.chRecord, scope);
+                        this.chscope.$broadcast('CH_RECORD_CHANGED');
                     }
-                } );
+                });
         }
     }
 
-    createCh () {
-        if ( this.domain.isShopFloorCh ) {
+    createCh() {
+        if (this.domain.isShopFloorCh) {
             this.checkClockOn();
         } else {
             this.chTypeListGridConfig = this.getChTypeListGridConfigs();
             let typeSrClass = this.domain.isShopFloorCh ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating CH.
             let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating CH from RI should assign RI, CH from IP = IP, etc. Only use CH when we're doing a failchaing (creating child CH from existing CH)
 
-            this.complainthandlingservice.getChTypeList( modLinkFrom, typeSrClass )
-                .then( data => {
-                    $log.info( 'Received: ', data );
-                    if ( data.message ) {
-                        this.$state.go( 'error', { "data": data.message } );
+            this.complainthandlingservice.getChTypeList(modLinkFrom, typeSrClass)
+                .then(data => {
+                    $log.info('Received: ', data);
+                    if (data.message) {
+                        this.$state.go('error', { "data": data.message });
                     } else {
                         this.chTypeListGridData = data.chTypeList;
                         this.domain.isChCreating = true;
                         this.domain.isNjpCreating = true;
-                        angular.element( '#ChTypeSelect' ).modal( 'show' );
+                        angular.element('#ChTypeSelect').modal('show');
                     }
-                } );
+                });
         }
     }
 
-    targetChStatusForPage () {
-        if ( this.checkCurrentPage('identification') ) {
+    targetChStatusForPage() {
+        if (this.checkCurrentPage('identification')) {
             return 'NEW';
-        } else if ( this.checkCurrentPage('productcomplaint') ) {
+        } else if (this.checkCurrentPage('productcomplaint')) {
             return 'NEW';
-        } else if ( this.checkCurrentPage('evaluation') ) {
+        } else if (this.checkCurrentPage('evaluation')) {
             return 'WE';
-        } else if ( this.checkCurrentPage('causecorrectiveaction') ) {
+        } else if (this.checkCurrentPage('causecorrectiveaction')) {
             return 'WCA';
-        } else if ( this.checkCurrentPage('approvals') ) {
+        } else if (this.checkCurrentPage('approvals')) {
             return 'WA';
-        } else if ( this.checkCurrentPage('closure') ) {
+        } else if (this.checkCurrentPage('closure')) {
             return 'WCL';
         } else {
             return null;
         }
     }
 
-    reverseCh () {
+    reverseCh() {
         if (this.isEditingRecord()) {
             this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
             angular.element('#warningMessCh').modal('show');
             return;
         }
         this.documentReversalChStatus = this.targetChStatusForPage();
-        if ( this.documentReversalChStatus ) {
+        if (this.documentReversalChStatus) {
             this.documentReversalCommentModel = "";
             this.documentReversalAskComments = this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.rvrsCmntPrmpt === 'T';
             angular.element('#documentReversalMess').modal('show');
         }
     }
 
-    warningClickOk () {
+    warningClickOk() {
         let okAction = this.okAction;
         this.okAction = () => {
             angular.element('#warningMessCh').modal('hide');
@@ -649,7 +649,7 @@ class ComplaintHandlingController extends ComponentController {
         okAction();
     }
 
-    clickWarningYes () {
+    clickWarningYes() {
         let yesAction = this.yesAction;
         this.yesAction = () => {
             angular.element('#warningMessYesNoCh').modal('hide');
@@ -657,7 +657,7 @@ class ComplaintHandlingController extends ComponentController {
         yesAction();
     }
 
-    clickWarningNo () {
+    clickWarningNo() {
         let noAction = this.noAction;
         this.noAction = () => {
             angular.element('#warningMessYesNoCh').modal('hide');
@@ -665,14 +665,14 @@ class ComplaintHandlingController extends ComponentController {
         noAction();
     }
 
-    documentReversalClickRestore () {
+    documentReversalClickRestore() {
         this.documentReversalCommentModel = "";
     }
 
-    documentReversalClickOk () {
+    documentReversalClickOk() {
         let comments = this.documentReversalCommentModel;
-        if ( this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.rvrsCmntPrmpt === 'T' ) {
-            if ( this.domain.getChData().chTypeObject.forceReverseComment === 'T' && comments.trim() === '' ) {
+        if (this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.rvrsCmntPrmpt === 'T') {
+            if (this.domain.getChData().chTypeObject.forceReverseComment === 'T' && comments.trim() === '') {
                 this.warningMessage = this.vari[0].PLEASE_ENTER_A_REVERSAL_COMMENT_BEFORE_CONTINUING;
                 this.okAction = () => {
                     // setTimeout(() => {
@@ -691,12 +691,12 @@ class ComplaintHandlingController extends ComponentController {
         this.doReverseCh(comments);
     }
 
-    documentReversalClickCancel () {
+    documentReversalClickCancel() {
     }
 
-    doReverseCh ( comments ) {
+    doReverseCh(comments) {
         let documentReversalChStatus = this.targetChStatusForPage();
-        if ( documentReversalChStatus ) {
+        if (documentReversalChStatus) {
             let selectedListRow = this.domain.getSelectedListRow();
             let params = {
                 "chsn":         selectedListRow.chsn,
@@ -705,8 +705,8 @@ class ComplaintHandlingController extends ComponentController {
                 "newChStatus":  documentReversalChStatus,
                 "comments":     comments
             };
-            this.complainthandlingservice.reverseCh( params ).then( data => {
-                if ( data.message ) {
+            this.complainthandlingservice.reverseCh(params).then(data => {
+                if (data.message) {
                     this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                     angular.element('#warningMessCh').modal('show');
                 } else {
@@ -724,17 +724,17 @@ class ComplaintHandlingController extends ComponentController {
                             this.domain.setChData(data1.data);
                             let chData = this.domain.getChData();
                             this.updateWithChRecord(chData.chRecord);
-                            this.scope.$broadcast( 'CH_RECORD_CHANGED' );
+                            this.scope.$broadcast('CH_RECORD_CHANGED');
                         }
                     });
                     selectedListRow.chStatus = documentReversalChStatus;
                     this.chStatus = documentReversalChStatus;
                 }
-            } );
+            });
         }
     }
 
-    updateWithChRecord ( chRecord ) {
+    updateWithChRecord(chRecord) {
         if (chRecord) {
             this.setHeaderInfo(chRecord, this.chscope.$parent.vm);
             let row = {
@@ -766,7 +766,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    addNewChRecord ( chRecord ) {
+    addNewChRecord(chRecord) {
         if (chRecord) {
             this.setHeaderInfo(chRecord, this.chscope.$parent.vm);
             let row = {
@@ -796,47 +796,47 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    getChTypeListGridConfigs () {
+    getChTypeListGridConfigs() {
         let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.complainthandlingservice.getChTypeListGridColumns( this.vari[0] );
+        gridConfig.columns = this.complainthandlingservice.getChTypeListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
             "mode": 'row'
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady( e );
-            var dataGrid = getGridInstance( self.chTypeListGridContainer );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
+            var dataGrid = getGridInstance(self.chTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
-                e.component.selectRowsByIndexes( 0 );
+            if (keys.length == 0) {
+                e.component.selectRowsByIndexes(0);
                 // this.caType = e.component.getSelectedRowsData(0)[0];
                 // if(this.caType){
                 //     this.getCA(this.caType);
                 // }
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
         };
-        gridConfig.onRowClick = ( e ) => {
-            if ( gridDoubleClick( e ) ) {
+        gridConfig.onRowClick = (e) => {
+            if (gridDoubleClick(e)) {
                 self.chTypeSelectOkClick();
             }
         };
-        gridConfig.onKeyDown = ( e ) => {
-            $log.info( 'onKeyDown', e.jQueryEvent.key );
-            switch ( e.jQueryEvent.key ) {
+        gridConfig.onKeyDown = (e) => {
+            $log.info('onKeyDown', e.jQueryEvent.key);
+            switch (e.jQueryEvent.key) {
                 case "Enter":
                     e.handled = true;
                     self.chTypeSelectOkClick();
                     break;
                 case "Escape":
                     e.handled = true;
-                    angular.element( '#ChTypeSelect' ).modal( 'hide' );
+                    angular.element('#ChTypeSelect').modal('hide');
                     break;
             }
         };
@@ -844,59 +844,59 @@ class ComplaintHandlingController extends ComponentController {
         return gridConfig;
     }
 
-    chTypeSelectOkClick () {
-        $log.info( 'Submit CH type' );
-        let dataGrid = getGridInstance( this.chTypeListGridContainer );
-        let selectedRows = dataGrid.getSelectedRowsData( 0 );
+    chTypeSelectOkClick() {
+        $log.info('Submit CH type');
+        let dataGrid = getGridInstance(this.chTypeListGridContainer);
+        let selectedRows = dataGrid.getSelectedRowsData(0);
         let pass = true;
 
-        if ( selectedRows.length > 0 ) {
-            if ( this.domain.getChData().chRecord && this.domain.getChData().chRecord.chsn ) {
-                this.unlockCh( this.domain.getChData().chRecord.chsn );
+        if (selectedRows.length > 0) {
+            if (this.domain.getChData().chRecord && this.domain.getChData().chRecord.chsn) {
+                this.unlockCh(this.domain.getChData().chRecord.chsn);
             }
-            if ( this.domain.getPwadmin().allowViewWdPriorToWcl == 'F' ) {
-                $( '#chDisposition' ).hide();
+            if (this.domain.getPwadmin().allowViewWdPriorToWcl == 'F') {
+                $('#chDisposition').hide();
             }
             let chType = selectedRows[0];
-            this.domain.setSelectedListRow( null );
+            this.domain.setSelectedListRow(null);
             this.domain.clear();
-            angular.element( '#ChTypeSelect' ).modal( 'hide' );
+            angular.element('#ChTypeSelect').modal('hide');
 
             // WR-II-35481-0174.04, WR-II-35481-0174.05
-            if ( this.domain.isShopFloorCh ) {
-                if ( chType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0 ) {
+            if (this.domain.isShopFloorCh) {
+                if (chType.forceSerialUse == 'T' && this.domain.sfeWorkOrder.traceBySerialNumber == 'T' && this.domain.sfeWorkOrder.woSerialCount == 0) {
                     pass = false;
                     this.domain.isChCreating = false;
                     this.warningMessage = this.vari[0].CH_REQUIRES_SERIAL_NUMBERS;
-                    angular.element ( '#warningMessCh' ).modal ( 'show' );
+                    angular.element('#warningMessCh').modal('show');
                 }
             }
-            if ( pass ) {
-                this.domain.setChType( chType );
-                this.navigateToIdentification( null, true);
+            if (pass) {
+                this.domain.setChType(chType);
+                this.navigateToIdentification(null, true);
             }
         }
     }
 
-    chTypeSelectCancelClick () {
+    chTypeSelectCancelClick() {
         this.domain.isChCreating = false;
     }
 
-    navigateToPage ( pageName, params, reloadPage ) {
+    navigateToPage(pageName, params, reloadPage) {
         let pagePath = this.$state.current.name;
-        if ( pagePath.indexOf( 'app.complainthandling' ) != -1 ) {
+        if (pagePath.indexOf('app.complainthandling') != -1) {
             pagePath = 'app.complainthandling.' + pageName;
         } else {
             pagePath = 'app.shopfloorexecution.sfecomplainthandling.sfe' + pageName;
         }
-        if ( reloadPage ) {
-            this.$state.go( pagePath, params, { "reload": pagePath } );
+        if (reloadPage) {
+            this.$state.go(pagePath, params, { "reload": pagePath });
         } else {
-            this.$state.go( pagePath, params );
+            this.$state.go(pagePath, params);
         }
     }
 
-    isProcessEnabled () {
+    isProcessEnabled() {
         if (this.domain.isChUpdating) {
             return false;
         }
@@ -918,29 +918,29 @@ class ComplaintHandlingController extends ComponentController {
         return this.domain.getProcessEnabled();
     }
 
-    isReassignEnabled () {
+    isReassignEnabled() {
         return this.domain.getReassignEnabled();
     }
 
-    reassignChPrompt () {
+    reassignChPrompt() {
         this.chRecord = (this.domain.chData && this.domain.chData.chRecord) ? this.domain.chData.chRecord : this.chRecord;
-        this.chType =  (this.domain.chData && this.domain.chData.chTypeObject) ? this.domain.chData.chTypeObject : this.chType;
-        if ( !this.isNullOrEmpty( this.chRecord.chsn ) ) {
-            if ( this.userData.restrictSupplier && this.defaultContacts.length == 0 ) {
+        this.chType = (this.domain.chData && this.domain.chData.chTypeObject) ? this.domain.chData.chTypeObject : this.chType;
+        if (!this.isNullOrEmpty(this.chRecord.chsn)) {
+            if (this.userData.restrictSupplier && this.defaultContacts.length == 0) {
                 this.warningMessage = this.vari[0].NO_CONTACT_FOR_REASSIGN;
-                angular.element( '#warningMessCh' ).modal( 'show' );
+                angular.element('#warningMessCh').modal('show');
             } else {
                 this.domain.findFormLoaded.tipreassigneefindform = true;
                 this.timeout(() => {
-                    angular.element( '#reassignModel' ).modal( 'show' );
-                    openReassignModal( this.chType, this, "CH" );
+                    angular.element('#reassignModel').modal('show');
+                    openReassignModal(this.chType, this, "CH");
                 }, 0);
             }
         }
     }
 
-    reassignCh ( newWhoResp, reassignComntText ) {
-        if ( !this.isNullOrEmpty( this.chRecord.chsn ) ) {
+    reassignCh(newWhoResp, reassignComntText) {
+        if (!this.isNullOrEmpty(this.chRecord.chsn)) {
             let params = {
                 "businessUnit":      this.userData.businessUnit,
                 "supplierNumber":    this.chRecord.ChSupplier,
@@ -949,72 +949,72 @@ class ComplaintHandlingController extends ComponentController {
                 "newChWhoResp":      newWhoResp,
                 "isSupplier":        this.userData.restrictSupplier ? true : false
             };
-            this.dataService.reassignCh( params ).then( data => {
-                if ( data.data.message ) {
+            this.dataService.reassignCh(params).then(data => {
+                if (data.data.message) {
                     this.warningMessage = data.data.message;
-                    angular.element( '#warningMessCh' ).modal( 'show' );
+                    angular.element('#warningMessCh').modal('show');
                 } else {
                     // this.updateChRecordFieldAfterReassign(data.data.chRecord);
                     this.domain.chData.chRecord = data.data.chRecord;
-                    this.setHeaderInfo( data.data.chRecord, this );
+                    this.setHeaderInfo(data.data.chRecord, this);
                     this.warningMessage = this.vari[0].CH_REASSIGNED_TO + " " + data.data.chRecord.ChWhoResp;
-                    this.scope.$broadcast( 'CH_RECORD_CHANGED' );
+                    this.scope.$broadcast('CH_RECORD_CHANGED');
                 }
-            } );
+            });
         } else {
             this.warningMessage = this.vari[0].SAVE_CH_FIRST;
-            angular.element( '#warningMessCh' ).modal( 'show' );
+            angular.element('#warningMessCh').modal('show');
         }
     }
 
-    chDataWasSaved () {
+    chDataWasSaved() {
         this.domain.isChCreating = false;
         this.domain.isChUpdating = false;
-        if ( this.domain.externalDomain ) {
+        if (this.domain.externalDomain) {
             this.domain.externalDomain.refreshData = true;
         }
     }
 
-    fullScreenModal () {
-        if ( angular.element( '#pageContent' ).hasClass( "no-margin" ) ) {
-            angular.element( "#stickySidebar" ).show();
-            angular.element( "#shopFloorUiTop" ).show();
-            angular.element( '#pageContent' ).removeClass( "no-margin" );
+    fullScreenModal() {
+        if (angular.element('#pageContent').hasClass("no-margin")) {
+            angular.element("#stickySidebar").show();
+            angular.element("#shopFloorUiTop").show();
+            angular.element('#pageContent').removeClass("no-margin");
             if (this.$state.current.name.includes("app.shopfloorexecution.sfecomplainthandling")) {
                 showFirstPane("ShopFloorSplitter");
             }
         } else {
-            angular.element( "#stickySidebar" ).hide();
-            angular.element( "#shopFloorUiTop" ).hide();
-            angular.element( '#pageContent' ).addClass( "no-margin" );
+            angular.element("#stickySidebar").hide();
+            angular.element("#shopFloorUiTop").hide();
+            angular.element('#pageContent').addClass("no-margin");
             if (this.$state.current.name.includes("app.shopfloorexecution.sfecomplainthandling")) {
                 hideFirstPane("ShopFloorSplitter");
             }
         }
     }
 
-    chTypeSelectCreate () {
+    chTypeSelectCreate() {
         this.chTypeListGridConfig = this.getChTypeListGridConfigs();
         let typeSrClass = this.domain.isShopFloorCh ? "P" : ""; // rjw: may or may not need to be assigned, depending on where/how we're creating CH.
         let modLinkFrom = ""; // rjw: this will need to be assigned in some places. ie. creating CH from RI should assign RI, CH from IP = IP, etc. Only use CH when we're doing a failchaing (creating child CH from existing CH)
 
-        this.complainthandlingservice.getChTypeList( modLinkFrom, typeSrClass )
-            .then( data => {
-                $log.info( 'Received: ', data );
-                if ( data.message ) {
-                    this.$state.go( 'error', { "data": data.message } );
+        this.complainthandlingservice.getChTypeList(modLinkFrom, typeSrClass)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
                 } else {
                     this.chTypeListGridData = data.chTypeList;
                     this.domain.isChCreating = true;
-                    angular.element( '#ChTypeSelect' ).modal( 'show' );
+                    angular.element('#ChTypeSelect').modal('show');
                 }
-            } );
+            });
     }
 
-    checkClockOn () {
-        runClockOn(this.userData.loginId, this.domain.externalDomain, this).then( result => {
+    checkClockOn() {
+        runClockOn(this.userData.loginId, this.domain.externalDomain, this).then(result => {
             $log.info("checkClockOn: ", result.clockedOn);
-            if ( result.clockedOn ) {
+            if (result.clockedOn) {
                 this.getClockState();
             }
             this.chTypeSelectCreate();
@@ -1035,7 +1035,7 @@ class ComplaintHandlingController extends ComponentController {
         });
     }
 
-    showChSubscription () {
+    showChSubscription() {
         if (this.chSubscriptionChsn) {
             if (!this.chSubsriptionGridConfig) {
                 this.chSubscriptionGridConfig = this.getChSubscriptionGridConfig();
@@ -1060,20 +1060,20 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    chSubscriptionClickOk () {
+    chSubscriptionClickOk() {
         this.chSubscriptionSaveSuccessAction = () => {
             angular.element('#chSubscriptionModal').modal('hide');
         };
         this.saveChSubscription();
     }
 
-    chSubscriptionClickCancel () {
+    chSubscriptionClickCancel() {
         angular.element('#chSubscriptionModal').modal('hide');
     }
 
-    getFilteredChSubscriptionData () {
+    getFilteredChSubscriptionData() {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
-        if ( dataGrid ) {
+        if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
             let sortColumn = dataGrid.columnOption("sortIndex:0") || { "dataField": "" };
 
@@ -1087,7 +1087,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    getChSubscriptionGridConfig () {
+    getChSubscriptionGridConfig() {
         this.subscriptionIdentifiers = [];
         let params = {
             "subscriptionIdent": null,
@@ -1109,19 +1109,19 @@ class ComplaintHandlingController extends ComponentController {
             }
         });
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns( this.vari[0], self );
+        gridConfig.columns = this.complainthandlingservice.getChSubscriptionGridColumns(this.vari[0], self);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.height = '350';
         gridConfig.editing = {
             "mode":          'cell',
             "allowUpdating": this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
-                           this.domain.getPwadmin().allowSubscribeAllLogin === 'T'
+                this.domain.getPwadmin().allowSubscribeAllLogin === 'T'
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady( e );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
         };
         gridConfig.onRowUpdating = (e) => {
             if (!this.chSubscriptionModified && !this.chSubscriptionSavedRow) {
@@ -1138,9 +1138,9 @@ class ComplaintHandlingController extends ComponentController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
-                if ( this.chSubscriptionModified && (e.row.data.chsn != this.chSubscriptionModifiedRow.chsn ||
-                                                     e.row.data.loginId != this.chSubscriptionModifiedRow.loginId ||
-                                                     e.row.data.chSubscriptionRelationPk != this.chSubscriptionModifiedRow.chSubscriptionRelationPk) ) {
+                if (this.chSubscriptionModified && (e.row.data.chsn != this.chSubscriptionModifiedRow.chsn ||
+                    e.row.data.loginId != this.chSubscriptionModifiedRow.loginId ||
+                    e.row.data.chSubscriptionRelationPk != this.chSubscriptionModifiedRow.chSubscriptionRelationPk)) {
                     e.editorOptions.disabled = true;
                 } else if (e.dataField === 'loginId') {
                     if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
@@ -1167,7 +1167,7 @@ class ComplaintHandlingController extends ComponentController {
             $.each(columns, (index_, col) => {
                 if (col.dataField === 'loginId') {
                     if (self.domain.getPwadmin().allowSubscribeOwnLogin !== 'T' &&
-                    self.domain.getPwadmin().allowSubscribeAllLogin === 'T') {
+                        self.domain.getPwadmin().allowSubscribeAllLogin === 'T') {
                         col.cellTemplate = (container, options) => {
                             if (options.data.loginId) {
                                 container.append(`${options.data.loginId} `);
@@ -1180,9 +1180,12 @@ class ComplaintHandlingController extends ComponentController {
                             $('<div>')
                                 .appendTo(cellElement)
                                 .dxTextBox({
-                                    "value":          options.data.loginId,
+                                    "value":     options.data.loginId,
+                                    "inputAttr": {
+                                        'style': "text-transform: lowercase"
+                                    },
                                     "onValueChanged": (e) => {
-                                        options.setValue(e.value);
+                                        options.setValue(e.value ? e.value.toLowerCase() : '');
                                     }
                                 });
                             if (self.gridCanEdit) {
@@ -1208,8 +1211,8 @@ class ComplaintHandlingController extends ComponentController {
                 }
             });
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
         };
         return gridConfig;
     }
@@ -1221,10 +1224,10 @@ class ComplaintHandlingController extends ComponentController {
         };
     }
 
-    allowChSubscriptionFirst () {
+    allowChSubscriptionFirst() {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         let keys;
-        if ( dataGrid ) {
+        if (dataGrid) {
             keys = dataGrid.getSelectedRowKeys();
         } else {
             keys = [];
@@ -1237,10 +1240,10 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    allowChSubscriptionPrev () {
+    allowChSubscriptionPrev() {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         let keys;
-        if ( dataGrid ) {
+        if (dataGrid) {
             keys = dataGrid.getSelectedRowKeys();
         } else {
             keys = [];
@@ -1253,10 +1256,10 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    allowChSubscriptionNext () {
+    allowChSubscriptionNext() {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         let keys;
-        if ( dataGrid ) {
+        if (dataGrid) {
             keys = dataGrid.getSelectedRowKeys();
         } else {
             keys = [];
@@ -1269,10 +1272,10 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    allowChSubscriptionLast () {
+    allowChSubscriptionLast() {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         let keys;
-        if ( dataGrid ) {
+        if (dataGrid) {
             keys = dataGrid.getSelectedRowKeys();
         } else {
             keys = [];
@@ -1286,7 +1289,7 @@ class ComplaintHandlingController extends ComponentController {
 
     canCreateChSubscription() {
         if (!this.chSubscriptionModified && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
-                                             this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
+            this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
             if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
                 for (let row of this.chSubscriptionGridData) {
                     if (this.userData.loginId === row.loginId) {
@@ -1302,9 +1305,9 @@ class ComplaintHandlingController extends ComponentController {
 
     canDeleteChSubscription() {
         if (!this.chSubscriptionModified && this.domain.getPwadmin() && (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T' ||
-                                             this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
+            this.domain.getPwadmin().allowSubscribeAllLogin === 'T')) {
             let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
-            if ( dataGrid ) {
+            if (dataGrid) {
                 let keys = dataGrid.getSelectedRowKeys();
                 if (keys.length > 0) {
                     if (this.domain.getPwadmin().allowSubscribeOwnLogin === 'T') {
@@ -1327,20 +1330,20 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    canSaveChSubscription () {
+    canSaveChSubscription() {
         return this.chSubscriptionModified && this.chSubscriptionModifiedRow.loginId;
     }
 
-    canCancelChSubscription () {
+    canCancelChSubscription() {
         return this.chSubscriptionModified;
     }
 
-    firstChSubscription () {
+    firstChSubscription() {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(0), false);
     }
 
-    prevChSubscription () {
+    prevChSubscription() {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
         if (keys.length > 0) {
@@ -1348,7 +1351,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    nextChSubscription () {
+    nextChSubscription() {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
         if (keys.length > 0) {
@@ -1356,12 +1359,12 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    lastChSubscription () {
+    lastChSubscription() {
         let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredChSubscriptionData().length - 1), false);
     }
 
-    createChSubscription () {
+    createChSubscription() {
         if (this.canCreateChSubscription()) {
             let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
             let chSubscription = {
@@ -1400,7 +1403,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    deleteChSubscription () {
+    deleteChSubscription() {
         if (this.canDeleteChSubscription()) {
             let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
             let keys = dataGrid.getSelectedRowKeys();
@@ -1431,7 +1434,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    saveChSubscription () {
+    saveChSubscription() {
         if (this.canSaveChSubscription()) {
             if (this.chSubscriptionModifiedRow.chSubscriptionRelationPk === 0) {
                 let params = {
@@ -1512,7 +1515,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    cancelChSubscriptionChanges () {
+    cancelChSubscriptionChanges() {
         if (this.canCancelChSubscription()) {
             if (this.chSubscriptionModifiedRow.chSubscriptionRelationPk === 0) {
                 this.chSubscriptionGridData.splice(this.chSubscriptionGridData.length - 1, 1);
@@ -1535,7 +1538,7 @@ class ComplaintHandlingController extends ComponentController {
             "loginId":      loginId,
             "businessUnit": businessUnit
         };
-        this.complainthandlingservice.getChSubscriptionList(params).then( data => {
+        this.complainthandlingservice.getChSubscriptionList(params).then(data => {
             if (data.message) {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessCh').modal('show');
@@ -1543,18 +1546,18 @@ class ComplaintHandlingController extends ComponentController {
                 if (data.subscriptions.length > 0) {
                     for (let i = 0; i < this.chSubscriptionGridData.length; i++) {
                         if (this.chSubscriptionGridData[i].chsn === data.subscriptions[0].chsn &&
-                           this.chSubscriptionGridData[i].loginId === data.subscriptions[0].loginId &&
-                           this.chSubscriptionGridData[i].businessUnit === data.subscriptions[0].businessUnit) {
+                            this.chSubscriptionGridData[i].loginId === data.subscriptions[0].loginId &&
+                            this.chSubscriptionGridData[i].businessUnit === data.subscriptions[0].businessUnit) {
                             this.chSubscriptionGridData[i] = data.subscriptions[0];
                             break;
                         }
                     }
                 }
             }
-        } );
+        });
     }
 
-    showModifyKeyData () {
+    showModifyKeyData() {
         if (this.keyDataChsn) {
             if (!this.keyDataGridConfig) {
                 this.keyDataGridConfig = this.getKeyDataGridConfig();
@@ -1584,7 +1587,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    modifyKeyDataClickOk () {
+    modifyKeyDataClickOk() {
         this.saveKeyData();
         for (let row of this.keyDataCurrentData) {
             if (row.fromHost) {
@@ -1610,11 +1613,11 @@ class ComplaintHandlingController extends ComponentController {
         angular.element('#warningMessCh').modal('show');
     }
 
-    modifyKeyDataClickCancel () {
+    modifyKeyDataClickCancel() {
         angular.element('#modifyKeyDataModal').modal('hide');
     }
 
-    getFilteredKeyDataGridData () {
+    getFilteredKeyDataGridData() {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
         if (dataGrid) {
             let filterExpr = dataGrid.getCombinedFilter();
@@ -1630,9 +1633,9 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    getKeyDataGridConfig () {
+    getKeyDataGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
-        gridConfig.columns = this.complainthandlingservice.getKeyDataGridColumns( this.vari[0] );
+        gridConfig.columns = this.complainthandlingservice.getKeyDataGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.editing = {
@@ -1640,9 +1643,9 @@ class ComplaintHandlingController extends ComponentController {
             "allowUpdating": true
         };
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = ( e ) => {
-            $log.info( 'onContentReady', e );
-            superOnContentReady( e );
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            superOnContentReady(e);
         };
         gridConfig.onRowUpdating = (e) => {
             if (!this.keyDataModified && !this.keyDataSavedRow) {
@@ -1658,22 +1661,22 @@ class ComplaintHandlingController extends ComponentController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             if (e.parentType === 'dataRow') {
-                if ( this.keyDataModified && e.row.data.index != this.keyDataModifiedRow.index ) {
+                if (this.keyDataModified && e.row.data.index != this.keyDataModifiedRow.index) {
                     e.editorOptions.disabled = true;
                 } else {
                     e.editorOptions.disabled = false;
                 }
             }
         };
-        gridConfig.onSelectionChanged = ( e ) => {
-            $log.info( 'onSelectionChanged', e );
+        gridConfig.onSelectionChanged = (e) => {
+            $log.info('onSelectionChanged', e);
         };
         return gridConfig;
     }
 
-    allowKeyDataFirst () {
+    allowKeyDataFirst() {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        if ( dataGrid ) {
+        if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -1686,9 +1689,9 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    allowKeyDataPrev () {
+    allowKeyDataPrev() {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        if ( dataGrid ) {
+        if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -1701,9 +1704,9 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    allowKeyDataNext () {
+    allowKeyDataNext() {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        if ( dataGrid ) {
+        if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -1716,9 +1719,9 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    allowKeyDataLast () {
+    allowKeyDataLast() {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
-        if ( dataGrid ) {
+        if (dataGrid) {
             let keys = dataGrid.getSelectedRowKeys();
             if (keys.length > 0) {
                 let index = dataGrid.getRowIndexByKey(keys[0]);
@@ -1731,20 +1734,20 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    canSaveKeyData () {
+    canSaveKeyData() {
         return this.keyDataModified;
     }
 
-    canCancelKeyData () {
+    canCancelKeyData() {
         return this.keyDataModified;
     }
 
-    firstKeyData () {
+    firstKeyData() {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(0), false);
     }
 
-    prevKeyData () {
+    prevKeyData() {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
         if (keys.length > 0) {
@@ -1752,7 +1755,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    nextKeyData () {
+    nextKeyData() {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
         let keys = dataGrid.getSelectedRowKeys();
         if (keys.length > 0) {
@@ -1760,12 +1763,12 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    lastKeyData () {
+    lastKeyData() {
         let dataGrid = getGridInstance(this.keyDataGridContainer);
         dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredKeyDataGridData().length - 1), false);
     }
 
-    saveKeyData () {
+    saveKeyData() {
         if (this.canSaveKeyData()) {
             for (let i = 0; i < this.keyDataCurrentData.length; i++) {
                 if (this.keyDataCurrentData[i].index === this.keyDataModifiedRow.index) {
@@ -1778,7 +1781,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    cancelKeyDataChanges () {
+    cancelKeyDataChanges() {
         if (this.canCancelKeyData()) {
             if (this.keyDataModifiedRow.chSubscriptionRelationPk === 0) {
                 this.keyDataGridData.splice(this.keyDataGridData.length - 1, 1);
@@ -1795,7 +1798,7 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
 
-    saveKeyDataToDb () {
+    saveKeyDataToDb() {
         let params = {
             "updates":      [],
             "businessUnit": this.userData.businessUnit
@@ -1832,7 +1835,7 @@ class ComplaintHandlingController extends ComponentController {
                 this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                 angular.element('#warningMessCh').modal('show');
             } else {
-                this.scope.$broadcast( 'CH_MODIFY_KEY_DATA_UPDATED' );
+                this.scope.$broadcast('CH_MODIFY_KEY_DATA_UPDATED');
                 angular.element('#modifyKeyDataModal').modal('hide');
             }
         });
@@ -1852,7 +1855,7 @@ class ComplaintHandlingController extends ComponentController {
         }, 0);
     }
 
-    openLoginIdFindForm (rowIndex) {
+    openLoginIdFindForm(rowIndex) {
         if (!this.chSubscriptionModified || this.getFilteredChSubscriptionData()[rowIndex].chSubscriptionRelationPk == this.chSubscriptionModifiedRow.chSubscriptionRelationPk) {
             this.domain.findFormLoaded.tiploginidfindform = true;
             this.timeout(() => {
@@ -1871,7 +1874,7 @@ class ComplaintHandlingController extends ComponentController {
         openDataSegmentFindForm(this, false, findFormParams, this.timeout);
     }
 
-    loginIdFindFormGridClickOK (rows) {
+    loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
         if (rows.length > 0) {
             let dataGrid = getGridInstance(this.chSubscriptionGridContainer);
@@ -1899,19 +1902,19 @@ class ComplaintHandlingController extends ComponentController {
         }
     }
     /**Called when user click on Ok button in data segment find form*/
-    dataSegmentFindFormGridClickOK (selectedRow) {
+    dataSegmentFindFormGridClickOK(selectedRow) {
         let selectedElements = selectedRow.length > 0 ? selectedRow : null;
-        if ( selectedElements ) {
+        if (selectedElements) {
             for (let i = 0; i < selectedElements.length; i++) {
                 let duplicateElement = this.lookUpUIElementById[selectedElements[i].elementId];
-                if ( duplicateElement ) {
+                if (duplicateElement) {
                     this.warningMessage = this.vari[0].DUPLICATE_DATA_SEGMENT_IN_TAB;
-                    this.displayErrorMessage( this.warningMessage );
+                    this.displayErrorMessage(this.warningMessage);
                 } else {
-                    let newElementToAdd = angular.copy( selectedElements[i] );
+                    let newElementToAdd = angular.copy(selectedElements[i]);
                     // newElementToAdd.isRequired = 'T';
-                    this.prepareElementToDisplay( newElementToAdd );
-                    this.CHDrawerView.push( newElementToAdd );
+                    this.prepareElementToDisplay(newElementToAdd);
+                    this.CHDrawerView.push(newElementToAdd);
                     this.lookUpUIElementById[newElementToAdd.id] = newElementToAdd;
                     this.hasCustomElement = true;
                     this.isCustomElementUpdated = true;
@@ -1921,7 +1924,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     /**Call this function for each custom element */
-    prepareElementToDisplay( elementToView ) {
+    prepareElementToDisplay(elementToView) {
         elementToView.id = elementToView.elementId;
         elementToView.isRequired = elementToView.isRequired === "T" ? true : false;
         elementToView.mruCapable = elementToView.mruCapable === "T" ? true : false;
@@ -1944,17 +1947,17 @@ class ComplaintHandlingController extends ComponentController {
         elementToView.bindValue = elementToView.elementId;
         elementToView.bindValue2 = elementToView.elementId + 'ev2';
         elementToView.bindValue3 = elementToView.elementId + 'ev3';
-        if ( elementToView.defaultSelectedOption ) {
+        if (elementToView.defaultSelectedOption) {
             this.customElementData[elementToView.bindValue] = elementToView.defaultSelectedOption;
         }
-        if ( elementToView.maxLimitTc ) {
+        if (elementToView.maxLimitTc) {
             elementToView.minLimitTc = elementToView.minLimitTc ? elementToView.minLimitTc : 0;
             //this.customElementData[elementToView.bindValue4] = elementToView.maxLimitTc;
         }
         if (elementToView.elementType === 'attachmentbarWithTextarea') {
             elementToView.attachmentSettings = this.getAttachmentSettings();
-            elementToView.attachmentSaveEvent = ( ) => {
-                this[elementToView.ngChangeEventName]( );
+            elementToView.attachmentSaveEvent = () => {
+                this[elementToView.ngChangeEventName]();
             };
         }
     }
@@ -1976,7 +1979,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     /**Load custom element in screen */
-    loadCustomElements ( ) {
+    loadCustomElements() {
         let params = {
             "moduleFk":     this.chType.chTypePk,
             "moduleRev":    this.chType.typeRev,
@@ -2009,17 +2012,17 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     /**Get custom element data from DB */
-    loadCustomElementsData ( chLetter, chLine ) {
+    loadCustomElementsData(chLetter, chLine) {
         let elementIdList = [];
-        if ( this.lookUpUIElementById ) {
-            for ( var key in this.lookUpUIElementById ) {
-                if ( this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement ) {
-                    elementIdList.push( this.lookUpUIElementById[key].elementId );
+        if (this.lookUpUIElementById) {
+            for (var key in this.lookUpUIElementById) {
+                if (this.lookUpUIElementById[key] && this.lookUpUIElementById[key].isCustomElement) {
+                    elementIdList.push(this.lookUpUIElementById[key].elementId);
                 }
             }
         }
 
-        if ( this.chRecord && this.chRecord.chsn && elementIdList.length > 0) {
+        if (this.chRecord && this.chRecord.chsn && elementIdList.length > 0) {
             let params = {
                 "elementId":    elementIdList,
                 "chsn":         this.chRecord.chsn,
@@ -2028,58 +2031,58 @@ class ComplaintHandlingController extends ComponentController {
                 "chLine":       chLine,
                 "businessUnit": this.chRecord.businessUnit
             };
-            return this.complainthandlingservice.getSavedCustomElementDataForCh( params ).then( data => {
+            return this.complainthandlingservice.getSavedCustomElementDataForCh(params).then(data => {
                 let message = data.message;
-                if ( message ) {
+                if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage( this.warningMessage );
+                    this.displayErrorMessage(this.warningMessage);
                 } else {
-                    if ( data.customElementsData ) {
-                        this.assignCustomDataToElement( data.customElementsData );
+                    if (data.customElementsData) {
+                        this.assignCustomDataToElement(data.customElementsData);
                     }
                 }
-            } );
+            });
         }
     }
 
     /**Assign database data to element to display on screen */
-    assignCustomDataToElement ( dataFromDb ) {
-        if ( dataFromDb && dataFromDb.length > 0 ) {
-            for ( let i = 0; i < dataFromDb.length; i++ ) {
-                for ( let key in this.lookUpUIElementById ) {
-                    if ( dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId ) {
-                        switch ( this.lookUpUIElementById[key].elementType ) {
+    assignCustomDataToElement(dataFromDb) {
+        if (dataFromDb && dataFromDb.length > 0) {
+            for (let i = 0; i < dataFromDb.length; i++) {
+                for (let key in this.lookUpUIElementById) {
+                    if (dataFromDb[i].elementId == this.lookUpUIElementById[key].elementId) {
+                        switch (this.lookUpUIElementById[key].elementType) {
                             case 'input':
                             case 'checkbox':
                             case 'dropdown':
                             case 'radiogroup':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].textValue;
+                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].textValue;
                                 break;
                             case 'textarea':
                             case 'attachmentbarWithTextarea':
-                                if ( dataFromDb[i].textMtsn ) {
-                                    this.getMemoTextByMtsn( dataFromDb[i].textMtsn ).then( data => {
-                                        this.customElementData[ dataFromDb[i].elementId ] = data.text;
-                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[ dataFromDb[i].elementId ]);
+                                if (dataFromDb[i].textMtsn) {
+                                    this.getMemoTextByMtsn(dataFromDb[i].textMtsn).then(data => {
+                                        this.customElementData[dataFromDb[i].elementId] = data.text;
+                                        this.lookUpUIElementById[key].memoTextOriginal = angular.copy(this.customElementData[dataFromDb[i].elementId]);
                                     });
                                 } else {
-                                    this.customElementData[ dataFromDb[i].elementId ] = "";
+                                    this.customElementData[dataFromDb[i].elementId] = "";
                                 }
-                                if ( dataFromDb[i].attachmentGrp ) {
+                                if (dataFromDb[i].attachmentGrp) {
                                     this.lookUpUIElementById[key].attachmentSettings.attachmentGrp = dataFromDb[i].attachmentGrp;
                                 }
                                 break;
                             case 'number':
-                                this.customElementData[ dataFromDb[i].elementId ] = dataFromDb[i].numberValue;
+                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].numberValue;
                                 break;
                             case 'date':
                             case 'datetime':
-                                this.customElementData[ dataFromDb[i].elementId ] = this.frmtDateToDate( dataFromDb[i].dateValue );
+                                this.customElementData[dataFromDb[i].elementId] = this.frmtDateToDate(dataFromDb[i].dateValue);
                                 break;
                             case 'timeControlled':
-                                this.customElementData[ dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
-                                this.customElementData[ dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate( dataFromDb[i].startTime, true );
-                                this.customElementData[ dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate( dataFromDb[i].endTime, true );
+                                this.customElementData[dataFromDb[i].elementId] = dataFromDb[i].elapsedTime;
+                                this.customElementData[dataFromDb[i].elementId + 'ev2'] = this.frmtDateToDate(dataFromDb[i].startTime, true);
+                                this.customElementData[dataFromDb[i].elementId + 'ev3'] = this.frmtDateToDate(dataFromDb[i].endTime, true);
                                 break;
                             default:
                                 break;
@@ -2091,22 +2094,22 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     /**Return memotext for mtsn*/
-    getMemoTextByMtsn( mtsn ) {
+    getMemoTextByMtsn(mtsn) {
         let chParams = {
             "businessUnit": this.userData.businessUnit,
             "moduleType":   'CH',
             "rStatus":      'A',
             "mtsn":         mtsn
         };
-        return this.dataService.getMemoText( chParams ).then( data => {
-            if ( data.data ) {
+        return this.dataService.getMemoText(chParams).then(data => {
+            if (data.data) {
                 return data.data;
             }
-        } );
+        });
     }
 
     /**Save custom element data in DB*/
-    saveCustomElementsData ( chLetter ) {
+    saveCustomElementsData(chLetter) {
         if (chLetter) {
             let dataToSave = this.createCustomElemenetDataDto();
             if (this.chRecord.chsn) {
@@ -2118,38 +2121,38 @@ class ComplaintHandlingController extends ComponentController {
                     "screenName":         this.name,
                     "chLetter":           chLetter
                 };
-                this.complainthandlingservice.saveCustomElementDataForCh( params ).then( data => {
+                this.complainthandlingservice.saveCustomElementDataForCh(params).then(data => {
                     let message = data.message;
-                    if ( message ) {
+                    if (message) {
                         this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
                         this.displayErrorMessage(this.warningMessage);
                     }
-                } );
+                });
             }
         }
     }
 
     /**Creat custom element data dto for save request*/
-    createCustomElemenetDataDto () {
+    createCustomElemenetDataDto() {
         let customElementDataDTO = [];
-        if ( this.customElementData ) {
+        if (this.customElementData) {
             //TODO: Time duration element for CH
-            for ( let key in this.customElementData ) {
-                if ( key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
+            for (let key in this.customElementData) {
+                if (key.includes('ev2') && !this.customElementData[key.replace('ev2', '')]) {
                     let newKey = key.replace('ev2', '');
                     this.customElementData[newKey] = "";
                 }
-                if ( key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
+                if (key.includes('ev3') && !this.customElementData[key.replace('ev3', '')]) {
                     let newKey = key.replace('ev3', '');
                     this.customElementData[newKey] = "";
                 }
             }
-            for ( let key in this.customElementData ) {
+            for (let key in this.customElementData) {
                 if (!key.includes('ev2') && !key.includes('ev3')) {
                     let data = {};
                     data.elementId = key;
                     data.guiElementsFk = this.lookUpUIElementById[key].guiElementsPk;
-                    switch ( this.lookUpUIElementById[key].elementType ) {
+                    switch (this.lookUpUIElementById[key].elementType) {
                         case 'input':
                         case 'checkbox':
                         case 'dropdown':
@@ -2162,16 +2165,16 @@ class ComplaintHandlingController extends ComponentController {
                             if (data.memoText != this.lookUpUIElementById[key].memoTextOriginal) {
                                 data.isMemoTextChanged = true;
                             }
-                            if ( this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp ) {
+                            if (this.lookUpUIElementById[key].attachmentSettings && this.lookUpUIElementById[key].attachmentSettings.attachmentGrp) {
                                 data.attachmentGrp = this.lookUpUIElementById[key].attachmentSettings.attachmentGrp;
                             }
                             break;
                         case 'number':
-                            data.numberValue = Number( this.customElementData[key] );
+                            data.numberValue = Number(this.customElementData[key]);
                             break;
                         case 'date':
                         case 'datetime':
-                            data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate( this.customElementData[key], true ) : null;
+                            data.dateValue = this.customElementData[key] ? this.frmtDateDetailedToDate(this.customElementData[key], true) : null;
                             break;
                         case 'timeControlled'://TODO
                             // data.startTime = this.customElementData[key + 'ev2']? this.frmtDateDetailedToDate( this.customElementData[key + 'ev2'], true ) : null;
@@ -2181,7 +2184,7 @@ class ComplaintHandlingController extends ComponentController {
                         default:
                             break;
                     }
-                    customElementDataDTO.push( data );
+                    customElementDataDTO.push(data);
                 }
             }
         }
@@ -2189,14 +2192,14 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     /**Save screen to custom elements relation in database */
-    updateRecordsToElementsRelation ( ) {
+    updateRecordsToElementsRelation() {
         let elementIds = {};
-        for ( let element in this.lookUpUIElementById) {
-            if ( this.lookUpUIElementById[element].isCustomElement ) {
+        for (let element in this.lookUpUIElementById) {
+            if (this.lookUpUIElementById[element].isCustomElement) {
                 elementIds[this.lookUpUIElementById[element].elementId] = this.lookUpUIElementById[element].isRequired ? "T" : "F";
             }
         }
-        if ( this.hasCustomElement && this.isCustomElementUpdated ) {
+        if (this.hasCustomElement && this.isCustomElementUpdated) {
             let params = {
                 "enableDataCapture": true,
                 "moduleFk":          this.chType.chTypePk,
@@ -2207,16 +2210,16 @@ class ComplaintHandlingController extends ComponentController {
                 "screenName":        this.name,
                 "businessUnit":      this.userData.businessUnit
             };
-            this.complainthandlingservice.updateRecordsToElementsRelation( params ).then( data => {
+            this.complainthandlingservice.updateRecordsToElementsRelation(params).then(data => {
                 let message = data.message;
-                if ( message ) {
+                if (message) {
                     this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
-                    this.displayErrorMessage( this.warningMessage );
+                    this.displayErrorMessage(this.warningMessage);
                 } else {
                     //
                     this.isCustomElementUpdated = false;
                 }
-            } );
+            });
         }
     }
 
@@ -2225,13 +2228,13 @@ class ComplaintHandlingController extends ComponentController {
             "chType":       this.chType,
             "businessUnit": this.userData.businessUnit
         };
-        return this.dataService.saveUpdateChType(params).then(data =>{
+        return this.dataService.saveUpdateChType(params).then(data => {
             if (data.data.message) {
-                this.displayErrorMessage( data.data.message );
+                this.displayErrorMessage(data.data.message);
                 return false;
             } else {
                 if (data.data.chType) {
-                    this.domain.setChType( data.data.chType );
+                    this.domain.setChType(data.data.chType);
                     this.chType = this.domain.getChType();
                     this.chTypeDomain.currentSelectedRecordOriginalData = this.chType;
                     this.chTypeDomain.convertDataForUi(this.chTypeDomain.currentSelectedRecordOriginalData);
@@ -2244,10 +2247,10 @@ class ComplaintHandlingController extends ComponentController {
         });
     }
 
-    getChProductComplaint ( index ) {
+    getChProductComplaint(index) {
         // this.resetMemoTextFlags();
-        if ( index > -1 ) {
-            if ( this.chData.chProductComplaint && this.chData.chProductComplaint.length > 0 ) {
+        if (index > -1) {
+            if (this.chData.chProductComplaint && this.chData.chProductComplaint.length > 0) {
                 this.scope.currentNumber = index;
                 return this.chData.chProductComplaint[index];
             }
@@ -2256,10 +2259,10 @@ class ComplaintHandlingController extends ComponentController {
         return {};
     }
 
-    getChEvaluation ( index ) {
+    getChEvaluation(index) {
         // this.resetMemoTextFlags();
-        if ( index > -1 ) {
-            if ( this.chData.chEvaluation && this.chData.chEvaluation.length > 0 ) {
+        if (index > -1) {
+            if (this.chData.chEvaluation && this.chData.chEvaluation.length > 0) {
                 this.scope.currentNumber = index;
                 return this.chData.chEvaluation[index];
             }
@@ -2282,8 +2285,8 @@ class ComplaintHandlingController extends ComponentController {
             "businessUnit":       this.userData.businessUnit,
             "loginId":            this.userData.loginId
         };
-        return this.dataService.saveChProductComplaint( params_C )
-            .then( data2 => {
+        return this.dataService.saveChProductComplaint(params_C)
+            .then(data2 => {
                 data2 = data2.data;
                 if (data2.message) {
                     this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
@@ -2295,7 +2298,7 @@ class ComplaintHandlingController extends ComponentController {
     }
 
     caCreateClick() {
-        this.scope.$broadcast( 'CREATE_LINKED_CA' );
+        this.scope.$broadcast('CREATE_LINKED_CA');
     }
 
     createCa(currentNumber) {
@@ -2337,7 +2340,7 @@ class ComplaintHandlingController extends ComponentController {
         };
         this.domain.findFormLoaded.tiplinkedcacreationprompt = true;
         setTimeout(() => {
-            openLinkedCaCreationPrompt( this, params);
+            openLinkedCaCreationPrompt(this, params);
         });
     }
 
@@ -2353,14 +2356,14 @@ class ComplaintHandlingController extends ComponentController {
             let params_C = {
                 "chSerialEvaluationList": selectedLetters
             };
-            return this.dataService.updateChSerialEvaluation( params_C )
-                .then( data2 => {
+            return this.dataService.updateChSerialEvaluation(params_C)
+                .then(data2 => {
                     data2 = data2.data;
                     if (data2.message) {
                         this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
                         angular.element('#warningMessCh').modal('show');
                     } else {
-                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn });
+                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.$state.current.name });
                     }
                 });
         } else {
@@ -2371,10 +2374,10 @@ class ComplaintHandlingController extends ComponentController {
                     }
                 }
             }
-            let chEvaluationList = angular.copy( this.domain.chData.chEvaluation );
-            for ( let i = 0; i < chEvaluationList.length; i++ ) {
+            let chEvaluationList = angular.copy(this.domain.chData.chEvaluation);
+            for (let i = 0; i < chEvaluationList.length; i++) {
                 if (chEvaluationList[i].dateActualReturn instanceof Date) {
-                    chEvaluationList[i].dateActualReturn = this.dateToFrmtDate( chEvaluationList[i].dateActualReturn );
+                    chEvaluationList[i].dateActualReturn = this.dateToFrmtDate(chEvaluationList[i].dateActualReturn);
                 }
             }
             let params_C = {
@@ -2383,14 +2386,14 @@ class ComplaintHandlingController extends ComponentController {
                 "businessUnit": this.userData.businessUnit,
                 "loginId":      this.userData.loginId
             };
-            return this.dataService.saveChEvaluation( params_C )
-                .then( data2 => {
+            return this.dataService.saveChEvaluation(params_C)
+                .then(data2 => {
                     data2 = data2.data;
                     if (data2.message) {
                         this.warningMessage = this.vari[0][data2.message] ? this.vari[0][data2.message] : data2.message;
                         angular.element('#warningMessCh').modal('show');
                     } else {
-                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn });
+                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": ncRecord.ncsn, "stateToReturn": this.$state.current.name });
                     }
                 });
         }
@@ -2403,21 +2406,21 @@ class ComplaintHandlingController extends ComponentController {
             "businessUnit": this.userData.businessUnit,
             "chLetter":     chLetter
         };
-        return this.dataService.getAllocatedBasedOnLetterForEvaluation( params )
-            .then( data => {
+        return this.dataService.getAllocatedBasedOnLetterForEvaluation(params)
+            .then(data => {
                 data = data.data;
-                if ( data.message ) {
+                if (data.message) {
                     //
                 } else {
-                    if ( data.chSerialEvaluationList ) {
+                    if (data.chSerialEvaluationList) {
                         self.serialToCreateNc = data.chSerialEvaluationList;
                     }
                 }
-            } );
+            });
     }
 
     ncCreateClick() {
-        this.scope.$broadcast( 'CREATE_LINKED_NC' );
+        this.scope.$broadcast('CREATE_LINKED_NC');
     }
 
     createNc(currentNumber) {
@@ -2455,7 +2458,7 @@ class ComplaintHandlingController extends ComponentController {
             "ncQtyNc":              "chQtyCh"
         };
         // CH Sequence, Work Order Number, Part Number, Contract, Project, and Program Code
-        Promise.all( promiseList ).then( function () {
+        Promise.all(promiseList).then(function () {
             let params = {
                 "parentRecord":      chRecord,     //Object from where you want to copy data to NC identification
                 "parentLines":       chEvaluations,       //Object(s) from where you want to copy data to NC Discrepancy
@@ -2471,9 +2474,9 @@ class ComplaintHandlingController extends ComponentController {
             self.domain.findFormLoaded.tiplinkednccreationprompt = true;
 
             setTimeout(() => {
-                openLinkedNcCreationPrompt( self, params);
+                openLinkedNcCreationPrompt(self, params);
             }, 500);
-        } );
+        });
     }
 
     canClickDone() {

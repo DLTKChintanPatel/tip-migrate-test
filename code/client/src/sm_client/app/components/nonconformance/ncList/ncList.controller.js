@@ -597,6 +597,7 @@ class NcListController extends NonconformanceController {
                         if (!data.message || data.messageType === 'INFO') {
                             self.domain.setNcData(data.data);
                             super.setHeaderInfo(data.data.ncRecord, self.parentScope);
+                            self.clearSelectedLetterAndLine();
                             if (data.data.ncRecord) {
                                 self.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev, navigateToPage, rowData, hideLoadPanel);
                             }
@@ -645,6 +646,7 @@ class NcListController extends NonconformanceController {
                 .then(data => {
                     if (!data.message || data.messageType === 'INFO') {
                         this.domain.setNcData(data.data);
+                        this.clearSelectedLetterAndLine();
                         super.setHeaderInfo(data.data.ncRecord, this.parentScope);
                         this.loadNCTypeObject(data.data.ncRecord.ncType, data.data.ncRecord.ncTypeRev);
                     }
@@ -787,6 +789,7 @@ class NcListController extends NonconformanceController {
         }
         let ncData = this.domain.getNcData();
         let ncRec = ncData ? ncData.ncRecord : {};
+        this.clearSelectedLetterAndLine();
         super.setHeaderInfo(ncRec, this.parentScope);
     }
 

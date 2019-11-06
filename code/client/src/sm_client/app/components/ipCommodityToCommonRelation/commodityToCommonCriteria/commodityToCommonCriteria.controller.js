@@ -1,4 +1,4 @@
-// LINT_TAG DF2A50054EFA91532F4B5C6567F99A4A7DA5DB325EFCD6A1BD4E663DA25EB01A
+// LINT_TAG 50D7CBE710465987528D73DE4E29C567B85FD0AE2507EEAF135DA9F5D43B0AF
 'use strict';
 import $log from 'hlog';
 import IpCommodityToCommonRelationController from '../ipCommodityToCommonRelation.controller';
@@ -166,11 +166,13 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.critCode,
+                                "maxLength": 20,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (self.relationNewRecord && options.component.getKeyByRowIndex(options.rowIndex) == self.currentCriteriaRecord) {
@@ -195,11 +197,13 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                             .appendTo(cellElement)
                             .dxTextBox({
                                 "value":     options.data.operationCode,
+                                "maxLength": 15,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         let template = "";
@@ -217,23 +221,23 @@ class CommodityToCommonCriteriaController extends IpCommodityToCommonRelationCon
                 return;
             }
 
-            if ( e.dataField == "critCode" ) {
-                e.editorElement.addClass('uppercase');
-                e.editorOptions.maxLength = 20;
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.critCode = args.value.toUpperCase();
-                    self.relationDataEdited = true;
-                };
-            } else if (e.dataField == 'operationCode') {
-                e.editorElement.addClass('uppercase');
-                e.editorElement.maxLength = 15;
-                e.editorOptions.onValueChanged = function ( args ) {
-                    $log.info( 'onValueChanged', args );
-                    e.row.data.operationCode = args.value.toUpperCase();
-                    self.relationDataEdited = true;
-                };
-            } else if (e.dataField == 'critCodeOrder') {
+            // if ( e.dataField == "critCode" ) {
+            //     e.editorElement.addClass('uppercase');
+            //     e.editorOptions.maxLength = 20;
+            //     e.editorOptions.onValueChanged = function ( args ) {
+            //         $log.info( 'onValueChanged', args );
+            //         e.row.data.critCode = args.value.toUpperCase();
+            //         self.relationDataEdited = true;
+            //     };
+            // } else if (e.dataField == 'operationCode') {
+            //     e.editorElement.addClass('uppercase');
+            //     e.editorElement.maxLength = 15;
+            //     e.editorOptions.onValueChanged = function ( args ) {
+            //         $log.info( 'onValueChanged', args );
+            //         e.row.data.operationCode = args.value.toUpperCase();
+            //         self.relationDataEdited = true;
+            //     };
+            if (e.dataField == 'critCodeOrder') {
                 e.editorOptions.maxLength = 10;
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.critCodeOrder = args.value;

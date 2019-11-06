@@ -1,4 +1,4 @@
-// LINT_TAG B3E51518B701F9DAE6286052CD52156769AAD9DC76325D3A3597D8D84AA6B322
+// LINT_TAG CDE2ACEF539794AB0F0CC7DB41C3C4E3846F3FC37DAF048C2A1FBAECC8562489
 'use strict';
 import $log from 'hlog';
 import ClauseToCommonRelation from '../riClauseToCommonRelation.controller';
@@ -176,8 +176,19 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                // "onValueChanged": (e) => {
+                                //     options.setValue(e.value);
+                                // }
+                                "onFocusOut": (e) => {
+                                    let value = e.component.option('value').toUpperCase();
+                                    const currentCritCodes = this.riClauseToCommonCritListGridData.map(crit => crit.critCode);
+                                    if (currentCritCodes.includes(value)) {
+                                        this.warningMessage = this.vari[0].DUPLICATE_CRITERIA_EXISTS;
+                                        angular.element('#clauseCritWarningModal').modal('show');
+                                    } else {
+                                        options.data.critCode = value;
+                                        self.relationDataEdited = true;
+                                    }
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit && !self.isScreenReadOnly) {
@@ -207,19 +218,19 @@ class RiClauseToCommonCritController extends ClauseToCommonRelation {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "critCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    const currentCritCodes = self.riClauseToCommonCritListGridData.map(crit => crit.critCode);
-                    if (currentCritCodes.includes(args.value)) {
-                        self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
-                        angular.element('#clauseCritWarningModal').modal('show');
-                    } else {
-                        e.row.data.critCode = args.value;
-                        self.relationDataEdited = true;
-                    }
-                };
-            }
+            // if (e.dataField == "critCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         const currentCritCodes = self.riClauseToCommonCritListGridData.map(crit => crit.critCode);
+            //         if (currentCritCodes.includes(args.value)) {
+            //             self.warningMessage = self.vari[0].DUPLICATE_CRITERIA_EXISTS;
+            //             angular.element('#clauseCritWarningModal').modal('show');
+            //         } else {
+            //             e.row.data.critCode = args.value;
+            //             self.relationDataEdited = true;
+            //         }
+            //     };
+            // }
         };
         return gridConfig;
     }

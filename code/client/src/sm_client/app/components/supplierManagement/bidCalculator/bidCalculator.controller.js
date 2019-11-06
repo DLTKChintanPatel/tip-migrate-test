@@ -1,4 +1,4 @@
-// LINT_TAG ECD09DE0B438115508219154C1AE001BDE85EC9E19E5DBDC4F5554AA0081861A
+// LINT_TAG 71D7C6C89F03F1D6F3DA9D4822A06FD292A8B3B991E8A84350C081340DF54147
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -268,7 +268,7 @@ class BidCalculatorController extends ComponentController {
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
                                 }
                             });
                         let template = "";

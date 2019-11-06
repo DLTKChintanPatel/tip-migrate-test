@@ -394,12 +394,16 @@ class ncClosureController extends NonconformanceController {
             }
             this.updateWithNcRecord(this.ncRecord);
             if ( this.ncData.nclinesCls && this.ncData.nclinesCls.length > 0 ) {
+                let currentNumber = 0;
                 if (this.currentNumber && this.currentNumber > -1) {
                     this.ncLineItem = this.getNCLine( this.currentNumber );
                     this.scope.currentNumber = this.currentNumber;
                 } else {
-                    this.ncLineItem = this.getNCLine( 0 );
-                    this.scope.currentNumber = 0;
+                    if (this.domain.currentSelectedLetter) {
+                        currentNumber = this.getCurrentSelectedLetterIndex();
+                    }
+                    this.ncLineItem = this.getNCLine( currentNumber );
+                    this.scope.currentNumber = currentNumber;
                 }
                 this.scope.highestLine = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesCls[this.ncData.nclinesCls.length - 1].lineNumber;
@@ -414,6 +418,16 @@ class ncClosureController extends NonconformanceController {
         }
         // this.formatDate();
         this.loadUILayout();
+    }
+
+    getCurrentSelectedLetterIndex() {
+        let index = 0;
+        let letterLineList = this.ncData.nclinesCls.map(elem => elem.letterAndLine);
+        if (!this.domain.currentSelectedLine) {
+            this.domain.currentSelectedLine = 1;
+        }
+        index = letterLineList.indexOf(this.domain.currentSelectedLetter + this.domain.currentSelectedLine.toString());
+        return index;
     }
 
     enableDisableFields () {
@@ -678,6 +692,7 @@ class ncClosureController extends NonconformanceController {
     changeState () {
         if ( this.ncRecord.ncStatus == 'CLS' ) {
             // this.$state.go('app.nonconformance.ncclosure', {}, { reload: true });
+            this.clearSelectedLetterAndLine();
             super.navigateToPage( 'ncclosure', {}, true );
             if ( this.siState == "app.sourceinspection.sourcenccriteriaselect" ) {
                 this.$state.go( 'app.sourceinspection.sourceresults' );
@@ -730,12 +745,16 @@ class ncClosureController extends NonconformanceController {
                 this.saveData().then( function () {
                     self.ncLineItem = self.getNCLine( index );
                     self.loadCustomElementsData(self.ncLineItem.ncLetter, self.ncLineItem.lineNumber);
+                    self.domain.currentSelectedLetter = self.ncLineItem.ncLetter;
+                    self.domain.currentSelectedLine = self.ncLineItem.lineNumber;
                     self.getAllocatedBasedOnLetter(self);
                     self.updateViews(self);
                 } );
             } else {
                 this.ncLineItem = this.getNCLine( index );
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+                this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
                 this.getAllocatedBasedOnLetter(self);
                 this.updateViews(self);
             }

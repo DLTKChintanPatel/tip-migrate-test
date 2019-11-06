@@ -1,4 +1,4 @@
-// LINT_TAG 22CCA4C0B7483B0696BAE1F33E244CAB286AE53CA57915984D3913047E5E5F4A
+// LINT_TAG 2BEBE811E7933721BAE9CCC04C9332170EDAD15DDED5F59F9D364E8972A2E58D
 'use strict';
 import $log from 'hlog';
 import procedureToCommonRelationController from '../procedureToCommonRelation.controller';
@@ -336,7 +336,8 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                                     'style': "text-transform: uppercase"
                                 },
                                 "onValueChanged": (e) => {
-                                    options.setValue(e.value);
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    self.relationDataEdited = true;
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -360,13 +361,13 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
             e.editorElement.addClass("uppercase");
-            if (e.dataField == "critCode") {
-                e.editorOptions.onValueChanged = function (args) {
-                    $log.info('onValueChanged', args);
-                    e.row.data.critCode = args.value.toUpperCase();
-                    self.relationDataEdited = true;
-                };
-            }
+            // if (e.dataField == "critCode") {
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         $log.info('onValueChanged', args);
+            //         e.row.data.critCode = args.value.toUpperCase();
+            //         self.relationDataEdited = true;
+            //     };
+            // }
             if (e.dataField == "critCodeOrder") {
                 e.editorOptions.onValueChanged = function (args) {
                     $log.info('onValueChanged', args);
