@@ -1,4 +1,4 @@
-// LINT_TAG B42CA8F575A11DD1C0639C06770DA86036B306ADFC8E6404B3B16956296D2003
+// LINT_TAG DD30AA2355AC8134F2010B246730B22E1D0CE6E267421C745FCD581B55762FC4
 'use strict';
 import $log from 'hlog';
 
@@ -274,6 +274,7 @@ class ShopFloorExecutionService {
         return columns;
     }
 
+    // merge problem?
     getLowerLevelGridColumns(self, userCanEdit, isSerialized) {
         let lang = self.vari[0];
         $log.info("getLowerLevelGridColumns: ", userCanEdit);
