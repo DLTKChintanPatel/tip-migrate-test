@@ -1,5 +1,5 @@
 
-// LINT_TAG EF347ACE13607FDF0A793F7B058C2C051238F35DFA30BB0E217602EBF9223DF0
+// LINT_TAG 7D2795A419C90E869C22D9E57214022C7D8A6968C183230C21FEFAF01032DD62
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -1433,7 +1433,7 @@ public class NotificationTemplateService {
             GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "AM", businessUnitList);
             populateTemplateFieldsForAM(notificationTemplate, amRecord, comments, emailOptions);
 
-            AcIds acIds = businessUnitDAO.getAcIds(amRecord.getWhoModified());
+            AcIds acIds = businessUnitDAO.getAcIds(amRecord.getAssignedTo());
             if (acIds != null) {
                 Date today = dateUtils.getCurrentDBDate();
                 List<String> toEmails = new ArrayList<>();
