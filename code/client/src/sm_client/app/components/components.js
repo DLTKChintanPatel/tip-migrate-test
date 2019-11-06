@@ -1,4 +1,4 @@
-// LINT_TAG 3E9102310378F4D7A6162FC65A13D9484E48D438F0A7CB5133A56CE296FEE41B
+// LINT_TAG 278F0694E9BAFD69D94E5A074A93485E02E47BC9E19C63B7E93FE806473D50EF
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -176,6 +176,7 @@ import caNotificationTemplate from "./correctiveAction/caAdministration/caNotifi
 import ncNotificationTemplate from "./nonconformance/ncAdministration/ncNotificationTemplate/ncNotificationTemplate";
 import chNotificationTemplate from "./complaintHandling/chNotificationTemplate/chNotificationTemplate";
 import dmNotificationTemplate from './documentManagement/dmNotificationTemplate/dmNotificationTemplate';
+import amNotificationTemplate from './auditAdministration/amNotificationTemplate/amNotificationTemplate';
 
 export default angular.module('app.components', [
     'app.nonconformance',
@@ -341,6 +342,7 @@ export default angular.module('app.components', [
     chNotificationTemplate.name,
     dmNotificationTemplate.name,
     caNotificationTemplate.name,
+    amNotificationTemplate.name,
     "app.motd"
 ])
     .controller('ComponentController', ComponentController);

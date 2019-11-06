@@ -6,47 +6,122 @@
                     <label class="wrap-lablel col-sm-12" ng-attr-title="{{vm.vari[0].NUMBER_OF_DAYS_FROM_NEXT_SCHEDULED_DATE_FOR_NOTIFICATION}}">
                         {{vm.vari[0].NUMBER_OF_DAYS_FROM_NEXT_SCHEDULED_DATE_FOR_NOTIFICATION }}
                     </label>
-                    <label class="wrap-lablel col-sm-3 text-right" ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO }}</label>
-                    <div class="col-sm-3">
-                        <input type="number" step="any" max="999" class="form-control"
-                            ng-class="{'required-field': vm.element.drawRedBorder}"
-                            ng-disabled="vm.screenIsViewOnly" 
-                            ng-model="vm.domain.currentSelectedRecord.assigneeDelay" 
-                            ng-change="vm.dataChanged()"
-                        />
-                    </div>
-                    <label class="wrap-lablel col-sm-3 text-right" ng-attr-title="{{vm.vari[0].TO_BE_AUDITED}}">{{vm.vari[0].TO_BE_AUDITED }}</label>
-                    <div class="col-sm-3">
-                        <input type="number" step="any" max="999" class="form-control"
-                            ng-class="{'required-field': vm.element.drawRedBorder}"
-                            ng-disabled="vm.screenIsViewOnly" 
-                            ng-model="vm.domain.currentSelectedRecord.auditedDelay"
-                            ng-change="vm.dataChanged()"
-                        />
-                    </div>
+                    <fieldset class="scheduler-border" style="border: none !important">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 col-sm-12">
+                                    <div class="col-md-6 col-sm-8">
+                                        <label ng-attr-title="{{vm.vari[0].ASSIGNED_TO}}">{{vm.vari[0].ASSIGNED_TO }}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="number" class="form-control" step="any" max="999" 
+                                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                                            ng-disabled="vm.screenIsViewOnly" 
+                                            ng-model="vm.domain.currentSelectedRecord.assigneeDelay" 
+                                            ng-change="vm.dataChanged()"
+                                        />
+                                    </div>
+                                    <div class="col-md-12 col-sm-12 has-feedback">
+                                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                        <input type="text" class="form-control"
+                                            ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAssigned" ng-change="vm.dataModified()"
+                                            ng-disabled="vm.screenIsViewOnly" />
+                                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAssigned')"
+                                            ng-hide="vm.screenIsViewOnly"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+
+                                    <div class="col-md-6 col-sm-8">
+                                        <label ng-attr-title="{{vm.vari[0].TO_BE_AUDITED}}">{{vm.vari[0].TO_BE_AUDITED }}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                            <input type="number" class="form-control" step="any" max="999"
+                                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                                            ng-disabled="vm.screenIsViewOnly" 
+                                            ng-model="vm.domain.currentSelectedRecord.auditedDelay"
+                                            ng-change="vm.dataChanged()"
+                                        />
+                                    </div>
+
+                                    <div class="col-md-12 col-sm-12 has-feedback">
+                                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                        <input type="text" class="form-control"
+                                            ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltAudited" ng-change="vm.dataModified()"
+                                            ng-disabled="vm.screenIsViewOnly" />
+                                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltAudited')"
+                                            ng-hide="vm.screenIsViewOnly"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
                 <div class="row margin-btn-rows">
                     <label class="wrap-lablel col-sm-12" ng-attr-title="{{vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED}}">
                         {{vm.vari[0].ESCALATION_FOR_OVERDUE_WORK_ALL_DATA_IS_NUMBER_OF_DAYS_FROM_LAST_ACTION }}
                     </label>
-                    <label class="wrap-lablel col-sm-3 text-right" ng-attr-title="{{vm.vari[0].WARN_USER}}">{{vm.vari[0].WARN_USER }}</label>
-                    <div class="col-sm-3">
-                        <input type="number" step="any" max="999" class="form-control"
-                            ng-class="{'required-field': vm.element.drawRedBorder}"
-                            ng-disabled="vm.screenIsViewOnly" 
-                            ng-model="vm.domain.currentSelectedRecord.escNotify" 
-                            ng-change="vm.dataChanged()"
-                        />
-                    </div>
-                    <label class="wrap-lablel col-sm-3 text-right" ng-attr-title="{{vm.vari[0].ESCALATION}}">{{vm.vari[0].ESCALATION }}</label>
-                    <div class="col-sm-3">
-                        <input type="number"  step="any" max="999" class="form-control"
-                            ng-class="{'required-field': vm.element.drawRedBorder}"
-                            ng-disabled="vm.screenIsViewOnly" 
-                            ng-model="vm.domain.currentSelectedRecord.escOverdue"
-                            ng-change="vm.dataChanged()"
-                        />
-                    </div>
+                    <fieldset class="scheduler-border" style="border: none !important">
+                        <div class="row margin-btn-rows">
+                            <div class="col-md-6 col-sm-12">
+
+                                    <div class="col-md-6 col-sm-8">
+                                        <label ng-attr-title="{{vm.vari[0].WARN_USER}}">{{vm.vari[0].WARN_USER}}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="number" class="form-control" step="any" max="999"
+                                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                                            ng-disabled="vm.screenIsViewOnly" 
+                                            ng-model="vm.domain.currentSelectedRecord.escNotify" 
+                                            ng-change="vm.dataChanged()"
+                                        />
+                                    </div>
+
+
+                                    <div class="col-md-12 col-sm-12 has-feedback">
+                                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                        <input type="text" class="form-control"
+                                            ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltWarnUser" ng-change="vm.dataModified()"
+                                            ng-disabled="vm.screenIsViewOnly" />
+                                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltWarnUser')"
+                                            ng-hide="vm.screenIsViewOnly"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+
+                            </div>
+                            <div class="col-md-6 col-sm-12">
+
+                                    <div class="col-md-6 col-sm-8">
+                                        <label ng-attr-title="{{vm.vari[0].ESCALATION}}">{{vm.vari[0].ESCALATION }}</label>
+                                    </div>
+                                    <div class="col-md-6 col-sm-6">
+                                        <input type="number" class="form-control" step="any" max="999"
+                                            ng-class="{'required-field': vm.element.drawRedBorder}"
+                                            ng-disabled="vm.screenIsViewOnly" 
+                                            ng-model="vm.domain.currentSelectedRecord.escOverdue"
+                                            ng-change="vm.dataChanged()"
+                                        />
+                                    </div>
+
+
+                                    <div class="col-md-12 col-sm-12 has-feedback">
+                                        <label>{{vm.vari[0].NOTIFICATION_TEMPLATE}}</label>
+                                        <input type="text" class="form-control"
+                                            ng-model="vm.domain.currentSelectedRecord.amTypeExt.notiTempltEscalation" ng-change="vm.dataModified()"
+                                            ng-disabled="vm.screenIsViewOnly" />
+                                        <span ng-click="vm.openNotificationTemplateFindForm('notiTempltEscalation')"
+                                            ng-hide="vm.screenIsViewOnly"
+                                            style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                            class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                                    </div>
+
+                            </div>
+                        </div>
+                    </fieldset>
                 </div>
                 <div class="row margin-btn-rows">
                     <label class="wrap-lablel col-sm-10 text-right" ng-attr-title="{{vm.vari[0].FORCE_POP_UP_TO_BE_COMPLETE_BEFORE_AUDIT_CAN_BE_CLOSED}}">
@@ -66,3 +141,4 @@
         </div>
     </div>
 </div>
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>
