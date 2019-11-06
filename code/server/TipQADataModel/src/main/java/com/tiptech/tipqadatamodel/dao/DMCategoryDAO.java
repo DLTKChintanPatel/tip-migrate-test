@@ -1,4 +1,4 @@
-// LINT_TAG 5CD3FD74EFB9196A24610B85C104B498FD0472AA2BB6BF64503503503554B4FC
+// LINT_TAG 38CE0E63783D43D3B58CE086672F29FDA595B9F1C0B478D81BAF1196C3355E57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -11,7 +11,6 @@ import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Date;
@@ -46,7 +45,10 @@ public class DMCategoryDAO extends BaseDAO {
             List<String> businessUnitList,
             String dmCategory,
             String dmCategoryDesc,
+            String dmType,
             String rStatus) {
+        
+        boolean hasType = StringUtils.isNotBlank(dmType);
 
         StringBuilder sb = new StringBuilder();
         Session session = sessionFactory.getCurrentSession();
@@ -61,12 +63,16 @@ public class DMCategoryDAO extends BaseDAO {
         sb.append(" FROM DM_CATEGORY \n");
         sb.append(" LEFT JOIN DM_CATEGORY_EXT \n");
         sb.append(" ON DM_CATEGORY.DM_CATEGORY_PK = DM_CATEGORY_EXT.DM_CATEGORY_PK \n");
-        sb.append(" AND DM_CATEGORY.BUSINESS_UNIT = DM_CATEGORY_EXT.BUSINESS_UNIT \n");
+        if (hasType) {
+            sb.append(" INNER JOIN DM_TYPE_TO_CAT_REL ON DM_TYPE_TO_CAT_REL.DM_CATEGORY = DM_CATEGORY.DM_CATEGORY ");
+            sb.append("   AND DM_TYPE_TO_CAT_REL.BUSINESS_UNIT IN (:businessUnits) ");
+            sb.append("   AND DM_TYPE_TO_CAT_REL.DM_TYPE_CODE = :type \n");
+        }
         sb.append(" WHERE DM_CATEGORY.BUSINESS_UNIT IN (:businessUnits) \n");
 
         sb.append("AND DM_CATEGORY.R_STATUS = :rStatus \n");
 
-        if (!StringHelper.isNullorEmpty(dmCategory)) {
+        if (StringUtils.isNotBlank(dmCategory)) {
             if (dmCategory.contains("%") || dmCategory.contains("_")) {
                 sb.append("AND DM_CATEGORY.DM_CATEGORY LIKE :dmCategory \n");
             } else {
@@ -74,7 +80,7 @@ public class DMCategoryDAO extends BaseDAO {
             }
         }
 
-        if (!StringHelper.isNullorEmpty(dmCategoryDesc)) {
+        if (StringUtils.isNotBlank(dmCategoryDesc)) {
             if (dmCategoryDesc.contains("%") || dmCategoryDesc.contains("_")) {
                 sb.append("AND DM_CATEGORY.DM_CATEGORY_DESC LIKE :dmCategoryDesc \n");
             } else {
@@ -82,16 +88,20 @@ public class DMCategoryDAO extends BaseDAO {
             }
         }
 
-        NativeQuery query = session.createSQLQuery(sb.toString());
+        NativeQuery query = session.createNativeQuery(sb.toString());
         query.setParameterList("businessUnits", businessUnitList);
         query.setParameter("rStatus", rStatus);
 
-        if (!StringHelper.isNullorEmpty(dmCategory)) {
+        if (StringUtils.isNotBlank(dmCategory)) {
             query.setParameter("dmCategory", dmCategory);
         }
 
-        if (!StringHelper.isNullorEmpty(dmCategoryDesc)) {
+        if (StringUtils.isNotBlank(dmCategoryDesc)) {
             query.setParameter("dmCategoryDesc", dmCategoryDesc);
+        }
+        
+        if (hasType) {
+            query.setParameter("type", dmType);
         }
 
         List<Object[]> qlist = query.list();

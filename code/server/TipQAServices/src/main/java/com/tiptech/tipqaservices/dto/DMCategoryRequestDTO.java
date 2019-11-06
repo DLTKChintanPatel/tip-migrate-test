@@ -1,4 +1,4 @@
-// LINT_TAG 9A4CD070E1C2B57D1CC82C45DE64C166C9EBC9DD58DC39B2AAD15B53F7E22064
+// LINT_TAG 6C4AE8C05C4678D160B8B30520DD6D1E8946E6DEFA15C0DEBD752A0AC060C5FE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class DMCategoryRequestDTO extends BaseRequestDTO {
     private String dmCategoryDesc;
     private String forceLoginidUse;
     private String appliesToDmViewer;
+    private String dmType;
     private String rstatus;
     private boolean isDeleted;
     private List<DmCatToAprovals> dmCatToAprovalsList;
@@ -70,6 +71,14 @@ public class DMCategoryRequestDTO extends BaseRequestDTO {
 
     public void setAppliesToDmViewer(String appliesToDmViewer) {
         this.appliesToDmViewer = appliesToDmViewer;
+    }
+
+    public String getDmType() {
+        return dmType;
+    }
+
+    public void setDmType(String dmType) {
+        this.dmType = dmType;
     }
 
     public String getRstatus() {
