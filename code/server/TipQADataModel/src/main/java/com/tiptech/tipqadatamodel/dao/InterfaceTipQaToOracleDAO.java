@@ -1,4 +1,4 @@
-// LINT_TAG 170BCFF5A3555B7BDD188C7CB9DF0F6356F23B3C5C501EDA5B10A84ACE372D2B
+// LINT_TAG 9D0F029C178CE79AA513B03654AB14F94C3F577DA342C4AE0A3AA9E423D45E54
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2546,12 +2546,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         return response;
     }
-    Map<String,Integer> getHighestStepOrder() {
+    Map<String,Integer> getHighestStepOrder(String BUSINESS_UNIT) {
         Session session = sessionFactory.getCurrentSession();
         Map<String, Integer> highestStepOrder = new HashMap<String, Integer>();
         StringBuilder sql = new StringBuilder();
-        sql.append("SELECT QA_ORDER_NUMBER ,MAX(STEP_ORDER) FROM G_HOST_TRANS WHERE MODULE_CODE = 'SFE' GROUP BY QA_ORDER_NUMBER");
+        sql.append("SELECT WORK_ORDER ,MAX(STEP_ORDER) FROM G_WORK_ORDER_OPERATION_STEPS "
+                + "WHERE  BUSINESS_UNIT = :BUSINESS_UNIT GROUP BY WORK_ORDER");
         SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
+        sqlQuery.setParameter("BUSINESS_UNIT",BUSINESS_UNIT);
         List<Object[]> listOfStepOrder = sqlQuery.list();
         for(Object[] stepOrder : listOfStepOrder) {
             highestStepOrder.put((String) stepOrder[0], Integer.parseInt(stepOrder[1].toString()));
@@ -2569,7 +2571,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactory.openSession();
             List<GHostTrans> gHostTrans = getGHostTransRecords("SFE", "R", logId, logs);
             
-            Map<String,Integer> hishestStepOrder = getHighestStepOrder();
+            Map<String,Integer> hishestStepOrder = getHighestStepOrder(agentInfo.getBusinessUnit());
             Boolean isHighest = false;
             for (GHostTrans record: gHostTrans) {
                 isHighest = hishestStepOrder.get((String)record.getQaOrderNumber())==record.getStepOrder().intValue();

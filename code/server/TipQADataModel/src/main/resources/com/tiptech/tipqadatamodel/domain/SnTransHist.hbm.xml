@@ -350,5 +350,11 @@
     <property name="workShift" type="string">
       <column length="20" name="WORK_SHIFT" />
     </property>
+    <property name="supervisor" type="string">
+      <column length="8" name="SUPERVISOR"/>
+    </property>
+    <property name="commentsMtsn" type="long">
+      <column name="COMMENTS_MTSN" precision="10" scale="0"/>
+    </property>
   </class>
 </hibernate-mapping>

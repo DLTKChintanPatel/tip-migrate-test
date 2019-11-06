@@ -1,4 +1,4 @@
-// LINT_TAG D9831C0AC37845341BABD8128F149257BBD770B37F78AE6CA3229B073B3DA247
+// LINT_TAG 7C2A2169604DF1411FF6E5756381837C1B50C81C8C44413585F94587B6CE224
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -21,6 +21,8 @@ public class GHostTransDeliver  extends DomainBase {
      private String transtat;
      private BigDecimal parentTransactionId;
      private String ncnumber;
+     private String qaOrderNumber;
+     private String hostOrderNumber;
 
     public GHostTransDeliver() {
     }
@@ -36,7 +38,8 @@ public class GHostTransDeliver  extends DomainBase {
         this.businessUnit = businessUnit;
         this.transtat = transtat;
     }
-    public GHostTransDeliver(long GHostTransDeliverPk, long GHostTransId, BigDecimal interfaceTransactionId, BigDecimal organizationId, BigDecimal groupId, String transactionType, String businessUnit, String transtat, BigDecimal parentTransactionId, String ncnumber) {
+    public GHostTransDeliver(long GHostTransDeliverPk, long GHostTransId, BigDecimal interfaceTransactionId, BigDecimal organizationId, BigDecimal groupId, 
+            String transactionType, String businessUnit, String transtat, BigDecimal parentTransactionId, String ncnumber, String qaOrderNumber, String hostOrderNumber) {
        this.GHostTransDeliverPk = GHostTransDeliverPk;
        this.GHostTransId = GHostTransId;
        this.interfaceTransactionId = interfaceTransactionId;
@@ -47,6 +50,8 @@ public class GHostTransDeliver  extends DomainBase {
        this.transtat = transtat;
        this.parentTransactionId = parentTransactionId;
        this.ncnumber = ncnumber;
+       this.qaOrderNumber = qaOrderNumber;
+       this.hostOrderNumber = hostOrderNumber;
     }
    
     public long getGHostTransDeliverPk() {
@@ -120,9 +125,20 @@ public class GHostTransDeliver  extends DomainBase {
         this.ncnumber = ncnumber;
     }
 
+    public String getQaOrderNumber() {
+        return qaOrderNumber;
+    }
 
+    public void setQaOrderNumber(String qaOrderNumber) {
+        this.qaOrderNumber = qaOrderNumber;
+    }
 
+    public String getHostOrderNumber() {
+        return hostOrderNumber;
+    }
+
+    public void setHostOrderNumber(String hostOrderNumber) {
+        this.hostOrderNumber = hostOrderNumber;
+    }
 
 }
-
-

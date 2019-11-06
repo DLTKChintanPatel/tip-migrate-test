@@ -1,4 +1,4 @@
-// LINT_TAG 7B232DC2EBCFB22828B83A5E2AE19B6ACED231A316723A1D0D9C4856D8890710
+// LINT_TAG 7BE68ADEC269F659C888B315A6759EE05971DC73EADE4BA50B4733054B4F8B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3472,5 +3472,20 @@ public class ItemDAO extends BaseDAO {
         }
         
         return recordList;
+    }
+    
+    @Transactional
+    public GItemMaster getItemMasterActiveInactive(String partNumber, List<String> businessUnits) {
+        Session session = sessionFactory.getCurrentSession();
+        return getItemMasterActiveInactive( partNumber, businessUnits, session);
+    }
+
+    public GItemMaster getItemMasterActiveInactive(String partNumber, List<String> businessUnits, Session session) {
+        Criteria cr = session.createCriteria(GItemMaster.class);
+        cr.add(Restrictions.in("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("partNumber", partNumber));
+
+        GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
+        return gItemMaster;
     }
 }

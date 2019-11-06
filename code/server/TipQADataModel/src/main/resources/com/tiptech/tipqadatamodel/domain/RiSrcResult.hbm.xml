@@ -215,5 +215,23 @@
     <property name="sampDiscontinue" type="string">
       <column length="1" name="SAMP_DISCONTINUE"/>
     </property>
+    <property name="kCriterion" type="big_decimal">
+      <column name="K_CRITERION" precision="13" scale="6"/>
+    </property>
+    <property name="fCriterion" type="big_decimal">
+      <column name="F_CRITERION" precision="13" scale="6"/>
+    </property>
+    <property name="kQualityIndex" type="big_decimal">
+      <column name="K_QUALITY_INDEX" precision="13" scale="6"/>
+    </property>
+    <property name="fValue" type="big_decimal">
+      <column name="F_VALUE" precision="13" scale="6"/>
+    </property>
+    <property name="critIs100PctRequired" type="string">
+      <column length="1" name="CRIT_IS_100_PCT_REQUIRED"/>
+    </property>
+    <property name="currentLevel" type="string">
+      <column length="8" name="CURRENT_LEVEL"/>
+    </property>
   </class>
 </hibernate-mapping>

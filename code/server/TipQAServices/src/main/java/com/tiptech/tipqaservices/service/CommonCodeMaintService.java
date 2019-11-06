@@ -1,4 +1,4 @@
-// LINT_TAG B492377D478DEE56BB12476C7FA7B1B1101535CAFA9477FAE17B037785E4B61F
+// LINT_TAG D94DAB90CBFE1C86B82C8E71B53CB13AAF3BB7F1EDA52CCC44E22D3EA49E6C83
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2045,10 +2045,10 @@ public class CommonCodeMaintService {
                 gtToolLimitationsDAO.saveOrUpdateAssetLimitation(gtToolLimitations, req.isIsNew());
                 response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             }
-            //response.setToolLimitationCode(gtToolLimitations.getRStatus());
+            response.setStatus(gtToolLimitations.getRStatus());
+            response.setBusinessUnit(gtToolLimitations.getBusinessUnit());
             response.setToolLimitationDesc(gtToolLimitations.getToolLimitationDesc());
             response.setToolLimitationCode(gtToolLimitations.getToolLimitationCode());
-            response.setToolLimitationCode(gtToolLimitations.getRStatus());
             response.setDateRevised(gtToolLimitations.getDateRevised());
             response.setRevisedBy(gtToolLimitations.getRevisedBy());
             //response.setToolLimitationDesc(getToolLimitationDesc.getToolLimitationDesc());
@@ -2200,6 +2200,8 @@ public class CommonCodeMaintService {
                 gtCategory.setRevisedBy(userInfo.getLoginId());
                 gtCategoryDAO.saveOrUpdateAssetCategory(gtCategory, req.isIsNew());
             }
+            response.setBusinessUnit(gtCategory.getBusinessUnit());
+            response.setStatus(gtCategory.getRStatus());
             response.setCategory(gtCategory.getCategory());
             response.setCategoryDesc(gtCategory.getCategoryDesc());
             response.setRevisedBy(gtCategory.getRevisedBy());
@@ -2404,6 +2406,8 @@ public class CommonCodeMaintService {
                 gtToolClass.setToolClassDesc(req.getToolClassDesc());
                 gtToolClassDAO.saveOrUpdateAssetClassification(gtToolClass, req.isIsNew());
             }
+            response.setStatus(gtToolClass.getRStatus());
+            response.setBusinessUnit(gtToolClass.getBusinessUnit());
             response.setToolClass(gtToolClass.getToolClass());
             response.setToolClassDesc(gtToolClass.getToolClassDesc());
             response.setRevisedBy(gtToolClass.getRevisedBy());
@@ -3176,7 +3180,7 @@ public class CommonCodeMaintService {
 
                 gtCalCriteriahst = new GtCalCriteriahst(0, req.getCritSn(), req.getToolNum(), req.getCritCode(), req.getCritRev(), req.getCritDesc(), req.getMeasurementReq(), req.getAlwNumValues(), req.getCritDate(), req.getWhoModified(), req.getSpecMin(), req.getSpecMax(), req.getTarget(), req.getNewArticle(), req.getCalArticle(), req.getInstMtsn(),
                         req.getCritCodeOrder(), req.getSkillLevel(), req.getClassification(), req.getAttachmentGrp(), req.getBusinessUnit(), req.getPassFailRequired(), req.getUnits2(), req.getAppliesToPmNewArticle(), req.getAppliesToPmMonthly(),
-                        req.getAppliesToPmQuarterly(), req.getAppliesToPmSemiAnnual(), req.getAppliesToPmAnnual(), req.getAttachmentGrp(), req.getAppliesToPmWeekly(), req.getNegativeTolerance(), req.getBilateralTolerance(), req.getPositiveTolerance(), req.getMeasurementType(), req.getToleranceType(), req.getPreloadQtyType(), req.getNumberRowsPerPiece(), req.getAttachmentGrpViewable(), req.getGdtPrimary(), req.getGdtDescription(), req.getToolNumbersRequired(), req.getMinimumNumberToolsRequired(), req.getComponentPartNumber(), req.getAllowAttributeSpecs(), req.getAppliesToPmUses(), req.getAppliesToPmIntervals(), 0L);
+                        req.getAppliesToPmQuarterly(), req.getAppliesToPmSemiAnnual(), req.getAppliesToPmAnnual(), req.getAttachmentGrp(), req.getAppliesToPmWeekly(), req.getNegativeTolerance(), req.getBilateralTolerance(), req.getPositiveTolerance(), req.getMeasurementType(), req.getToleranceType(), req.getPreloadQtyType(), req.getNumberRowsPerPiece(), req.getAttachmentGrpViewable(), req.getGdtPrimary(), req.getGdtDescription(), req.getToolNumbersRequired(), req.getMinimumNumberToolsRequired(), req.getComponentPartNumber(), req.getAllowAttributeSpecs(), req.getAppliesToPmUses(), req.getAppliesToPmIntervals(), 0L, 0L);
 
                 gtCalCriteriahstDAO.saveOrUpdate(gtCalCriteriahst, req.isIsNew());
             } else {
@@ -3318,7 +3322,7 @@ public class CommonCodeMaintService {
                         req.getUnits2(), req.getAppliesToPmNewArticle(), req.getAppliesToPmMonthly(), req.getAppliesToPmQuarterly(), req.getAppliesToPmSemiAnnual(), req.getAppliesToPmAnnual(),
                         req.getAttachmentGrpTemplate(), req.getAppliesToPmWeekly(), req.getNegativeTolerance(), req.getBilateralTolerance(), req.getPositiveTolerance(), req.getMeasurementType(),
                         req.getToleranceType(), req.getPreloadQtyType(), req.getNumberRowsPerPiece(), req.getAttachmentGrpViewable(), req.getGdtPrimary(), req.getGdtDescription(),
-                        req.getToolNumbersRequired(), req.getMinimumNumberToolsRequired(), req.getAllowAttributeSpecs(), req.getAppliesToPmUses(), req.getAppliesToPmIntervals(), req.getGtCommCritPk());
+                        req.getToolNumbersRequired(), req.getMinimumNumberToolsRequired(), req.getAllowAttributeSpecs(), req.getAppliesToPmUses(), req.getAppliesToPmIntervals(), req.getGtCommCritPk(), 0L);
                 gtCommCritHistDAO.saveOrUpdateCommonCalibration(gtCommCritHist, req.isIsNew());
             } else {
                 gtCommCritHist.setCritDesc(req.getCritDesc());
@@ -5689,10 +5693,8 @@ public class CommonCodeMaintService {
             }
         } else {
             SfeWorkOrderPriority recordToSave = request.getSfeWorkOrderPriority();
-            if (recordToSave != null) {
-                if (sfeWorkOrderPriorityDAO.saveOrUpdateSfeWorkOrderPriority(recordToSave, recordToSave.getSfeWorkOrderPriorityPk() == 0)) {
-                    response.setSfeWorkOrderPriority(recordToSave);
-                }
+            if (recordToSave != null && sfeWorkOrderPriorityDAO.saveOrUpdateSfeWorkOrderPriority(recordToSave, recordToSave.getSfeWorkOrderPriorityPk() == 0)) {
+                response.setSfeWorkOrderPriority(recordToSave);
             }
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG E8CC8919CB1B0595DDBF6AC64E874E6AFD0FB42E17D74BCA45A65E13BA0966C6
+// LINT_TAG C247393A4B7D669EA6349BDD005D65E9A7AA46156BAE4C36A58ED1E5FC2C03E1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -87,6 +87,18 @@ public class AmType  extends DomainBase {
      private String showTabCommCode;
      private String showTabPartGroup;
      private String showTabPartNumber;
+     
+     // one-to-one
+     private AmTypeExt amTypeExt;
+
+    public AmTypeExt getAmTypeExt() {
+        return amTypeExt;
+    }
+
+    public void setAmTypeExt(AmTypeExt amTypeExt) {
+        this.amTypeExt = amTypeExt;
+    }
+
 
     public AmType() {
     }

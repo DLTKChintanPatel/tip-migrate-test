@@ -1,4 +1,4 @@
-// LINT_TAG B338234BDF8D8AC764F1D32FF724E149F8CD782A2720CA85B5DB0C3C288D2D9E
+// LINT_TAG 2B8E4F8A9858E1A85691E2E002FB860AC347DD8E9B28237B6BD3F13F0D843D4A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -61,6 +61,12 @@ public class IpResultAudit  extends DomainBase {
      private Long ipResultPk;
      private long instAttachmentGrp;
      private String sampDiscontinue;
+     private BigDecimal kCriterion;
+     private String critIs100PctRequired;
+     private String currentLevel;
+     private BigDecimal fValue;
+     private BigDecimal kQualityIndex;
+     private BigDecimal fCriterion;
 
     public IpResultAudit() {
         super();
@@ -409,6 +415,52 @@ public class IpResultAudit  extends DomainBase {
     public void setSampDiscontinue(String sampDiscontinue) {
         this.sampDiscontinue = sampDiscontinue;
     }
+
+    public BigDecimal getkCriterion() {
+        return kCriterion;
+    }
+
+    public void setkCriterion(BigDecimal kCriterion) {
+        this.kCriterion = kCriterion;
+    }
+
+    public String getCritIs100PctRequired() {
+        return critIs100PctRequired;
+    }
+
+    public void setCritIs100PctRequired(String critIs100PctRequired) {
+        this.critIs100PctRequired = critIs100PctRequired;
+    }
+
+    public String getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public void setCurrentLevel(String currentLevel) {
+        this.currentLevel = currentLevel;
+    }
+
+    public BigDecimal getfValue() {
+        return fValue;
+    }
+
+    public void setfValue(BigDecimal fValue) {
+        this.fValue = fValue;
+    }
+
+    public BigDecimal getkQualityIndex() {
+        return kQualityIndex;
+    }
+
+    public void setkQualityIndex(BigDecimal kQualityIndex) {
+        this.kQualityIndex = kQualityIndex;
+    }
+
+    public BigDecimal getfCriterion() {
+        return fCriterion;
+    }
+
+    public void setfCriterion(BigDecimal fCriterion) {
+        this.fCriterion = fCriterion;
+    }
 }
-
-

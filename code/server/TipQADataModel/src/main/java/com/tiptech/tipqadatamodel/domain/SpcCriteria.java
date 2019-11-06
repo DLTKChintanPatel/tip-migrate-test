@@ -1,4 +1,4 @@
-// LINT_TAG 531A555D4890AD646714B5652BAC730978932EBCB734FB2DAE8F0CA01C282C96
+// LINT_TAG 6E7296A1123E8427727427EDEFD4B24EB5BB0DEE35AC4657EC04CE6E3207F9A5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -44,6 +44,7 @@ public class SpcCriteria  extends DomainBase {
      private String modLinkFrom;
      private long attachmentGrp;
      private String businessUnit;
+     private Long minimumDecimalPrecision;
 
     public SpcCriteria() {
     }
@@ -63,7 +64,11 @@ public class SpcCriteria  extends DomainBase {
         this.attachmentGrp = attachmentGrp;
         this.businessUnit = businessUnit;
     }
-    public SpcCriteria(long spcCriteriaPk, long critSn, String partNumber, String partRevision, String operationCode, String critCode, String critDesc, long critRev, BigDecimal aql, String measurementReq, Date critDate, String whoModified, Long sampleSize, BigDecimal specMin, BigDecimal target, BigDecimal specMax, String units2, Long displayOrder, Long instMtsn, BigDecimal xlcl, BigDecimal xucl, BigDecimal rlcl, BigDecimal rucl, Long numSubgroups, String chartLimitStyle, String chartType, BigDecimal pchartFracDef, String pchartPlotLcl, String chartSubtype, String modLinkFrom, long attachmentGrp, String businessUnit) {
+    public SpcCriteria(long spcCriteriaPk, long critSn, String partNumber, String partRevision, String operationCode, String critCode, String critDesc, long critRev, 
+            BigDecimal aql, String measurementReq, Date critDate, String whoModified, Long sampleSize, BigDecimal specMin, BigDecimal target, BigDecimal specMax, 
+            String units2, Long displayOrder, Long instMtsn, BigDecimal xlcl, BigDecimal xucl, BigDecimal rlcl, BigDecimal rucl, Long numSubgroups, String chartLimitStyle, 
+            String chartType, BigDecimal pchartFracDef, String pchartPlotLcl, String chartSubtype, String modLinkFrom, long attachmentGrp, String businessUnit,
+            Long minimumDecimalPrecision) {
        this.spcCriteriaPk = spcCriteriaPk;
        this.critSn = critSn;
        this.partNumber = partNumber;
@@ -96,6 +101,7 @@ public class SpcCriteria  extends DomainBase {
        this.modLinkFrom = modLinkFrom;
        this.attachmentGrp = attachmentGrp;
        this.businessUnit = businessUnit;
+       this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
    
     public long getSpcCriteriaPk() {
@@ -323,8 +329,13 @@ public class SpcCriteria  extends DomainBase {
         this.businessUnit = businessUnit;
     }
 
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
 
-
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
 
 }
 

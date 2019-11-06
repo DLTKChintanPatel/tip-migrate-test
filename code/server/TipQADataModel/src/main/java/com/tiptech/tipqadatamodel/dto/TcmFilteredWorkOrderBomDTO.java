@@ -1,4 +1,4 @@
-// LINT_TAG 3CB1F8FCC4E525B8D26716F5030D932B60B58D0B00D0B5033708C910FF1781DD
+// LINT_TAG 6CC75EDE0FF1C4B0CAEE99012FB972F897F2056BCD0D4AABED56CF04C26C8981
 package com.tiptech.tipqadatamodel.dto;
 
 public class TcmFilteredWorkOrderBomDTO {
@@ -19,6 +19,7 @@ public class TcmFilteredWorkOrderBomDTO {
     Long taskId;
     Long projectId;
     String wareHouse;
+    Long snBomLowerPk;
     
     public TcmFilteredWorkOrderBomDTO() {}
     
@@ -45,6 +46,7 @@ public class TcmFilteredWorkOrderBomDTO {
         this.projectId = item[i] == null ? 0 : ((Number) item[i]).longValue();
         ++i;
         this.wareHouse = (String) item[i++];
+        this.snBomLowerPk = ((Number) item[i++]).longValue();
     }
 
     public String getWareHouse() {
@@ -181,5 +183,13 @@ public class TcmFilteredWorkOrderBomDTO {
 
     public void setFindNumber(String findNumber) {
         this.findNumber = findNumber;
+    }
+
+    public Long getSnBomLowerPk() {
+        return snBomLowerPk;
+    }
+
+    public void setSnBomLowerPk(Long snBomLowerPk) {
+        this.snBomLowerPk = snBomLowerPk;
     }
 }

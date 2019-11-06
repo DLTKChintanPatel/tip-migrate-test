@@ -1,4 +1,4 @@
-// LINT_TAG 6CE577DD4A7ECAE706390CDD1790C2DC95DEE44E998F28A8454778A87035BF39
+// LINT_TAG B0CAE5AFE7438C234FE403124DFDD3CB1DB691C84833D1204BF6B6A5AC48E139
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,6 +132,7 @@ import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.dto.CaReportsActionPendingRequestDTO;
 import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
@@ -176,7 +177,9 @@ public class CorrectiveActionController {
     @Autowired
     private ApprovalGroupService approvalGroupService;
     
-    
+    @Autowired
+    private PushNotificationService pushNotificationService;
+
     
     @LoggableList
     @RequestMapping(value = "/ca/queryCAList", method = RequestMethod.PUT)
@@ -629,7 +632,10 @@ public class CorrectiveActionController {
         RecordLockingResponseDTO response = null;
         try {
             if (aRequest != null && aRequest.validate()) {
-                return recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                response = recordLockingService.lockRecord(aRequest.getLockSN(), "CA", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                if(response.isSuccess()) {        
+                    pushNotificationService.publish("CA"+aRequest.getLockSN()+aRequest.getBusinessUnit(), response.getLockStatus());
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

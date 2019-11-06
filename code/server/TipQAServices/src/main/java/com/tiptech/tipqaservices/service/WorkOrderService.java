@@ -1,4 +1,4 @@
-// LINT_TAG 6BB8FD1CAEE2672CCF05C61392A974F94E0542B9B0BD575E7B18EFAC1BAD05A6
+// LINT_TAG 39814E5C16CDB58F9FAE26AA590D98951E91D6DBD0376C9D7B5202E51143DFC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -237,7 +237,7 @@ public class WorkOrderService {
         List<WorkOrderOperationsResponseDTO> resultList = workOrderDAO.getWorkOrderOperationsItems(request, userInfo.getBusinessUnit(), businessUnitList);
         if(resultList != null && resultList.size() > 0){
             resultList = resultList.stream()
-                    .filter(item -> !StringHelper.isNullorEmpty(item.getPlanApprovalStatus()) && item.getPlanApprovalStatus().equals("APPROVED"))
+                    .filter(item -> "APPROVED".equals(item.getPlanApprovalStatus()))
                     .collect(Collectors.toList());            
         }
         // for each response

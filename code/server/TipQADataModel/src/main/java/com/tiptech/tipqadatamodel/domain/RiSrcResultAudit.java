@@ -1,4 +1,4 @@
-// LINT_TAG 8246C6A06B72FE439AC47D16EBB0FB1D6D4D8EBD505CD467E9E6F7CABB3A3B26
+// LINT_TAG D284FD7554037A7783477760C209A2A01E61711D20589AFABCE877F3B9C0DF36
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -62,6 +62,12 @@ public class RiSrcResultAudit  extends DomainBase {
      private Long riSrcResultPk;
      private long instAttachmentGrp;
      private String sampDiscontinue;
+     private BigDecimal kCriterion;
+     private String critIs100PctRequired;
+     private String currentLevel;
+     private BigDecimal fValue;
+     private BigDecimal kQualityIndex;
+     private BigDecimal fCriterion;
 
     public RiSrcResultAudit() {
         super();
@@ -376,6 +382,52 @@ public class RiSrcResultAudit  extends DomainBase {
     public void setSampDiscontinue(String sampDiscontinue) {
         this.sampDiscontinue = sampDiscontinue;
     }
+
+    public BigDecimal getkCriterion() {
+        return kCriterion;
+    }
+
+    public void setkCriterion(BigDecimal kCriterion) {
+        this.kCriterion = kCriterion;
+    }
+
+    public String getCritIs100PctRequired() {
+        return critIs100PctRequired;
+    }
+
+    public void setCritIs100PctRequired(String critIs100PctRequired) {
+        this.critIs100PctRequired = critIs100PctRequired;
+    }
+
+    public String getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public void setCurrentLevel(String currentLevel) {
+        this.currentLevel = currentLevel;
+    }
+
+    public BigDecimal getfValue() {
+        return fValue;
+    }
+
+    public void setfValue(BigDecimal fValue) {
+        this.fValue = fValue;
+    }
+
+    public BigDecimal getkQualityIndex() {
+        return kQualityIndex;
+    }
+
+    public void setkQualityIndex(BigDecimal kQualityIndex) {
+        this.kQualityIndex = kQualityIndex;
+    }
+
+    public BigDecimal getfCriterion() {
+        return fCriterion;
+    }
+
+    public void setfCriterion(BigDecimal fCriterion) {
+        this.fCriterion = fCriterion;
+    }
 }
-
-

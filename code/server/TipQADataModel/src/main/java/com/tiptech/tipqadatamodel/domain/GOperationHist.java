@@ -1,4 +1,4 @@
-// LINT_TAG 8BFEAFBC9B5966D2CA8CE3D1D7DAD09D51F987FC2AA4FE32E7898F1F99B8F174
+// LINT_TAG 505D72909202B196BF1C92328C79E7B5F076E85BC5ECD314FA2DAFC8DB294805
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -60,6 +60,7 @@ public class GOperationHist  extends DomainBase {
      private String reworkStep;
      private Long planNumber;
      private Long planRevision;
+     private String useForFaiProcessing;
 
     public GOperationHist() {
     }
@@ -128,7 +129,12 @@ public class GOperationHist  extends DomainBase {
        this.customPopupRevision = customPopupRevision;
     }
 
-    public GOperationHist(long GOperationHistPk, String operationCode, String operationDesc, String passFail, String warnOfOpenNc, String allowProWOpennc, String allowModsByUsr, BigDecimal operationOffset, Long operationOrder, String RStatus, long defectPopupSn, String appliesToIp, String appliesToRouting, String appliesToNc, String appliesToSpc, String businessUnit, String useAsDevhistRec, String preventIfPriorIncomplete, String whoModified, Date dateModified, String snPopupType, long attachmentGrpTemplate, String routeCode, String reqToolUsage, Long minToolsRequired, String limitConfigAccess, String hostMrpType, String hostOrganization, Date hostLastImportDate, String launchExternalType, String opControlFromHost, String opControlInspection, String opControlManufacturing, String opControlOsp, Long GOperationPk, long revision, Long customPopupRevision, String reworkStep) {
+    public GOperationHist(long GOperationHistPk, String operationCode, String operationDesc, String passFail, String warnOfOpenNc, String allowProWOpennc, 
+            String allowModsByUsr, BigDecimal operationOffset, Long operationOrder, String RStatus, long defectPopupSn, String appliesToIp, String appliesToRouting, 
+            String appliesToNc, String appliesToSpc, String businessUnit, String useAsDevhistRec, String preventIfPriorIncomplete, String whoModified, Date dateModified, 
+            String snPopupType, long attachmentGrpTemplate, String routeCode, String reqToolUsage, Long minToolsRequired, String limitConfigAccess, String hostMrpType, 
+            String hostOrganization, Date hostLastImportDate, String launchExternalType, String opControlFromHost, String opControlInspection, 
+            String opControlManufacturing, String opControlOsp, Long GOperationPk, long revision, Long customPopupRevision, String reworkStep, String useForFaiProcessing) {
         this.GOperationHistPk = GOperationHistPk;
         this.operationCode = operationCode;
         this.operationDesc = operationDesc;
@@ -167,6 +173,7 @@ public class GOperationHist  extends DomainBase {
         this.revision = revision;
         this.customPopupRevision = customPopupRevision;
         this.reworkStep = reworkStep;
+        this.useForFaiProcessing = useForFaiProcessing;
     }
     
     
@@ -455,9 +462,13 @@ public class GOperationHist  extends DomainBase {
         this.planRevision = (planRevision != null ? planRevision : 0L);
     }
 
+    public String getUseForFaiProcessing() {
+        return useForFaiProcessing;
+    }
 
-
-
+    public void setUseForFaiProcessing(String useForFaiProcessing) {
+        this.useForFaiProcessing = useForFaiProcessing;
+    }
 }
 
 

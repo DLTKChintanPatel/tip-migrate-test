@@ -178,7 +178,11 @@ public class MainMenuActionListeners implements ActionListener {
         for(File hbmFile : listofHbmFiles) {
             if(hbmFile.isFile()) {
                 String[] fileExtension = hbmFile.getName().split("\\.");
-                if (fileExtension[fileExtension.length-1].equals("xml")) {
+                if (fileExtension[fileExtension.length-1].equals("xml") &&
+                        !("DmTaskCode.hbm.xml".equals(hbmFile.getName())) && //This file is being compared as GTaskCode
+                        !("GEscalationDocument.hbm.xml".equals(hbmFile.getName())) && //This file is being compared as DmDocument
+                        !("GEscalationDocumentHist.hbm.xml".equals(hbmFile.getName())) && //This file is being compared as DmDocumentHist
+                        !("GEscalationDocumentToKeyword.hbm.xml".equals(hbmFile.getName()))) { //This files is being compared as DmDocumentToKeyword
                     list.add(hbmFile);
                 }
             }
@@ -207,6 +211,7 @@ public class MainMenuActionListeners implements ActionListener {
                 NodeList idList = classNode.getElementsByTagName("id");
                 NodeList compositeIdList = classNode.getElementsByTagName("composite-id");
                 NodeList manyToOneList = classNode.getElementsByTagName("many-to-one");
+                NodeList versionList = classNode.getElementsByTagName("version");
                 int columnCount = 1;
 
                 if(idList.getLength() > 0) {
@@ -239,6 +244,14 @@ public class MainMenuActionListeners implements ActionListener {
                     DatabaseColumnProperties manyToOneProperty = getPropertiesFromElement(manyToOneRecord);
                     if(manyToOneProperty != null) {
                         columnsList.add(manyToOneProperty);
+                    }
+                }
+                
+                if(versionList.getLength() > 0) {
+                    Element versionRecord = (Element) versionList.item(0);
+                    DatabaseColumnProperties versionProperty = getPropertiesFromElement(versionRecord);
+                    if(versionProperty != null) {
+                        columnsList.add(versionProperty);
                     }
                 }
 
@@ -306,7 +319,8 @@ public class MainMenuActionListeners implements ActionListener {
                                         dataTypeMismatch = true;
                                     }
                                 } else {
-                                    if (!sourceProperty.getColmunType().toLowerCase().contains("varchar2")) {
+                                    if (!sourceProperty.getColmunType().toLowerCase().contains("varchar2") &&
+                                            !sourceProperty.getColmunType().toLowerCase().contains("clob")) {
                                         dataTypeMismatch = true;
                                     }                                    
                                 }
@@ -364,7 +378,7 @@ public class MainMenuActionListeners implements ActionListener {
             StringJoiner mismatch  = new StringJoiner("");
             for(String tableName : sourceDatabase.keySet()) {
                 char c = tableName.charAt(0);
-                if( Character.isUpperCase(c) ) {
+                if( Character.isUpperCase(c) && !tableName.toLowerCase().startsWith("old_") &&  !"sql_update".equalsIgnoreCase(tableName)) {
                     mismatch.add("\n\t"+ tableName);
                 }
             }

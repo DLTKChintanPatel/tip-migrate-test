@@ -1,4 +1,4 @@
-// LINT_TAG B96A2C878FE690E3554F129131D58669258D78CD60598A89DBE4619159208ED8
+// LINT_TAG 342C623C13209D6A771C4B81354A0EA36E3AD6A8121FC5BD463F47C9481E0109
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -17,6 +17,7 @@ public class GDashboardUser  extends DomainBase {
      private Long displayOrder;
      private String emailOnAlertHigh;
      private String emailOnAlertLow;
+     private String emailSent;
 
     public GDashboardUser() {
     }
@@ -30,7 +31,7 @@ public class GDashboardUser  extends DomainBase {
         this.emailOnAlertHigh = emailOnAlertHigh;
         this.emailOnAlertLow = emailOnAlertLow;
     }
-    public GDashboardUser(long GDashboardUserPk, String loginid, String businessUnit, long itemId, Long displayOrder, String emailOnAlertHigh, String emailOnAlertLow) {
+    public GDashboardUser(long GDashboardUserPk, String loginid, String businessUnit, long itemId, Long displayOrder, String emailOnAlertHigh, String emailOnAlertLow, String emailSent) {
        this.GDashboardUserPk = GDashboardUserPk;
        this.loginid = loginid;
        this.businessUnit = businessUnit;
@@ -38,6 +39,7 @@ public class GDashboardUser  extends DomainBase {
        this.displayOrder = displayOrder;
        this.emailOnAlertHigh = emailOnAlertHigh;
        this.emailOnAlertLow = emailOnAlertLow;
+       this.emailSent = emailSent;
     }
    
     public long getGDashboardUserPk() {
@@ -90,8 +92,13 @@ public class GDashboardUser  extends DomainBase {
         this.emailOnAlertLow = emailOnAlertLow;
     }
 
+    public String getEmailSent() {
+        return emailSent;
+    }
 
-
+    public void setEmailSent(String emailSent) {
+        this.emailSent = emailSent;
+    }
 
 }
 

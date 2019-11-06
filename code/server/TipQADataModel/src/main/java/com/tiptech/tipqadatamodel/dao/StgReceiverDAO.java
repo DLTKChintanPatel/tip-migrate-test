@@ -1,15 +1,17 @@
-// LINT_TAG 82CF548117948778E7A6FFA054DBEF24645126DDAEB1AEED57EE6EC2BBE5D937
+// LINT_TAG 682897F53BACB872C56610229FF4D443A477ABDB56B44F44B7BC7D178A138AB4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
 import com.tiptech.tipqadatamodel.domain.GHostTransDeliver;
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
+import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.StgReceiver;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.Criteria;
@@ -169,4 +171,51 @@ public class StgReceiverDAO {
         }
         return isSuccess;
     }
+
+    public RiRecord getCombineRecord(StgReceiver stgReceiver) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiRecord.class);
+        cr.add(Restrictions.like("receiverNum", stgReceiver.getReceiptNum()+"-%"));
+        if(StringHelper.isNullorEmpty(stgReceiver.getPoNumber())) {
+            cr.add(Restrictions.isNull("poNumber"));
+        } else{
+            cr.add(Restrictions.eq("poNumber", stgReceiver.getPoNumber()));
+        }
+        if(stgReceiver.getLineNumber() == null) {
+            cr.add(Restrictions.isNull("lineNumber"));
+        } else{
+            cr.add(Restrictions.eq("lineNumber", stgReceiver.getLineNumber()));
+        }
+        cr.add(Restrictions.eq("inspOrigin","R"));
+        cr.add(Restrictions.eq("businessUnit", stgReceiver.getBusinessUnit()));
+        cr.add(Restrictions.eq("inspStatus","W"));
+        cr.add(Restrictions.eq("RStatus","A"));
+        cr.add(Restrictions.eq("hostOrganization", stgReceiver.getHostOrganization()));
+        if(StringHelper.isNullorEmpty(stgReceiver.getPartNumber())) {
+            cr.add(Restrictions.isNull("partNumber"));
+        } else{
+            cr.add(Restrictions.eq("partNumber", stgReceiver.getPartNumber()));
+        }
+        if(StringHelper.isNullorEmpty(stgReceiver.getPartRevision())) {
+            cr.add(Restrictions.isNull("partRevision"));
+        } else{
+            cr.add(Restrictions.eq("partRevision", stgReceiver.getPartRevision()));
+        }
+        if(StringHelper.isNullorEmpty(stgReceiver.getLocation())) {
+            cr.add(Restrictions.isNull("location"));
+        } else{
+            cr.add(Restrictions.eq("location", stgReceiver.getLocation()));
+        }
+        if(StringHelper.isNullorEmpty(stgReceiver.getLotNumber())) {
+            cr.add(Restrictions.isNull("lotNumber"));
+        } else {
+            cr.add(Restrictions.eq("lotNumber", stgReceiver.getLotNumber()));
+        }
+        List<RiRecord> queryResult = cr.list();
+        if(queryResult == null || queryResult.isEmpty()) {
+            return null;
+        }
+        return  queryResult.get(0);
+    }
+
 }

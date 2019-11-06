@@ -42,5 +42,8 @@
         <comment>Email on Alert Low. Determine whether or not the user should be emailed when alerts are triggered.</comment>
       </column>
     </property>
+    <property name="emailSent" type="string">
+      <column length="1" name="EMAIL_SENT"/>
+    </property>
   </class>
 </hibernate-mapping>

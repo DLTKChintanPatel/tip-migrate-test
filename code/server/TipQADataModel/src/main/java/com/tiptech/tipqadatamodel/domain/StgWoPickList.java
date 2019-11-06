@@ -1,4 +1,4 @@
-// LINT_TAG ACA260A4480111D5F2B385905268F22549E587E9C8908115A24A7724BE16524F
+// LINT_TAG 3D90246C21671D00AEC6304CA4908C2CBE426D2059BD72EA6E0E9943F479999F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,4 +37,9 @@ public class StgWoPickList extends StgMasterBase {
     private String heatCode;
     private String lowerWorkOrder;
     private String llComponentBomConfigId;
+    private Long locatorId;
+    private Long projectId;
+    private Long taskId;
+    private String planningGroup;
+    private Long transactionId;
 }

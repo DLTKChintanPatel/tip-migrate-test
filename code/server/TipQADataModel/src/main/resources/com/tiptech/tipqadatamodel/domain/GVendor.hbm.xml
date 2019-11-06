@@ -275,5 +275,14 @@
         <comment>3 valid values, P (Primary) S (subtier) B (both).</comment>
       </column>
     </property>
+    <property name="riActivity" type="string">
+      <column length="1" name="RI_ACTIVITY"/>
+    </property>
+    <property name="poActivity" type="string">
+      <column length="1" name="PO_ACTIVITY"/>
+    </property>
+    <property name="ncActivity" type="string">
+      <column length="1" name="NC_ACTIVITY"/>
+    </property>
   </class>
 </hibernate-mapping>

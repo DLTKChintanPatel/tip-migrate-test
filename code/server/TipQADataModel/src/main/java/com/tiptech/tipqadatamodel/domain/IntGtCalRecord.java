@@ -1,8 +1,12 @@
-// LINT_TAG 485935DB0F0EFD691E5D8D857BE7158463E2D9730548AC8761FB951116C947AA
+// LINT_TAG 5853217BB33C4A80290601EE405FC7B48CE8F6AD2C2FBCD54055E71A3B7D42E5
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
@@ -13,7 +17,6 @@ import java.util.Date;
 public class IntGtCalRecord  extends DomainBase {
 
 
-     private long intGtCalRecordPk;
      private long intGtCalRecordSn;
      private String toolNum;
      private Date startDate;
@@ -43,13 +46,15 @@ public class IntGtCalRecord  extends DomainBase {
      private String siteCode;
      private Boolean errorCode;
      private Clob errorMsg;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date hostLastImportDate;
 
     public IntGtCalRecord() {
     }
 
 	
-    public IntGtCalRecord(long intGtCalRecordPk, long intGtCalRecordSn, String calComplete, long attachmentGrp, String businessUnit, String calType, String pmComplete, String RStatus, String transType) {
-        this.intGtCalRecordPk = intGtCalRecordPk;
+    public IntGtCalRecord(long intGtCalRecordSn, String calComplete, long attachmentGrp, String businessUnit, String calType, String pmComplete, String RStatus, String transType) {
         this.intGtCalRecordSn = intGtCalRecordSn;
         this.calComplete = calComplete;
         this.attachmentGrp = attachmentGrp;
@@ -59,8 +64,10 @@ public class IntGtCalRecord  extends DomainBase {
         this.RStatus = RStatus;
         this.transType = transType;
     }
-    public IntGtCalRecord(long intGtCalRecordPk, long intGtCalRecordSn, String toolNum, Date startDate, Date completeDate, Date calDueDate, Date nextCalDate, String endLoginid, String calComplete, String certificateNum, Long ncsn, String calPassFail, Long calRecordMtsn, String calAdjReq, long attachmentGrp, String businessUnit, String VNumber, String startedBy, String whoModified, Date dateModified, String pmType, BigDecimal temperature, BigDecimal humidity, String calType, String pmComplete, String RStatus, String transType, String siteCode, Boolean errorCode, Clob errorMsg) {
-       this.intGtCalRecordPk = intGtCalRecordPk;
+    public IntGtCalRecord(long intGtCalRecordSn, String toolNum, Date startDate, Date completeDate, Date calDueDate, Date nextCalDate, 
+            String endLoginid, String calComplete, String certificateNum, Long ncsn, String calPassFail, Long calRecordMtsn, String calAdjReq, long attachmentGrp, 
+            String businessUnit, String VNumber, String startedBy, String whoModified, Date dateModified, String pmType, BigDecimal temperature, BigDecimal humidity, 
+            String calType, String pmComplete, String RStatus, String transType, String siteCode, Boolean errorCode, Clob errorMsg, Date hostLastImportDate) {
        this.intGtCalRecordSn = intGtCalRecordSn;
        this.toolNum = toolNum;
        this.startDate = startDate;
@@ -90,15 +97,9 @@ public class IntGtCalRecord  extends DomainBase {
        this.siteCode = siteCode;
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
+       this.hostLastImportDate = hostLastImportDate;
     }
    
-    public long getIntGtCalRecordPk() {
-        return this.intGtCalRecordPk;
-    }
-    
-    public void setIntGtCalRecordPk(long intGtCalRecordPk) {
-        this.intGtCalRecordPk = intGtCalRecordPk;
-    }
     public long getIntGtCalRecordSn() {
         return this.intGtCalRecordSn;
     }
@@ -303,8 +304,13 @@ public class IntGtCalRecord  extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
 
-
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
 
 }
 

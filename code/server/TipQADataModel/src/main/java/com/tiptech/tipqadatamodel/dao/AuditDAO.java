@@ -291,6 +291,7 @@ public class AuditDAO extends BaseDAO{
             cr.add(Restrictions.eq("RStatus", "A"));
             cr.add(Restrictions.in("businessUnit", buList));
             cr.add(Restrictions.in("auditTypeCode", auditTypesToView));
+            cr.addOrder(Order.asc("auditTypeCode"));
             if(!StringHelper.isNullorEmpty(auditTypeCode)){
                 if(auditTypeCode.contains("%") || auditTypeCode.contains("_")){
                     cr.add(Restrictions.like("auditTypeCode", auditTypeCode));   
@@ -3562,6 +3563,7 @@ public class AuditDAO extends BaseDAO{
             }
             else{
                 amType.setAmTypePk(0);
+                amType.getAmTypeExt().setAmTypePk(0);
                 currentType.setRStatus("I");
                 session.update(currentType); 
                 session.save(amType); 
