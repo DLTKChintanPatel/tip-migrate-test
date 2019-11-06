@@ -104,7 +104,7 @@
 					<textElement textAlignment="Center" verticalAlignment="Bottom">
 						<font size="10" isBold="true"/>
 					</textElement>
-					<textFieldExpression><![CDATA["Part Number"]]></textFieldExpression>
+					<textFieldExpression><![CDATA[$P{groupByName}]]></textFieldExpression>
 				</textField>
 				<textField pattern="M/d/yy">
 					<reportElement positionType="Float" x="170" y="21" width="90" height="29" uuid="624bf091-e823-4c4b-8994-173331913448">
@@ -218,12 +218,13 @@
 				<textElement textAlignment="Center">
 					<font size="9"/>
 				</textElement>
-				<textFieldExpression><![CDATA[$F{ncPn}]]></textFieldExpression>
+				<textFieldExpression><![CDATA[$F{groupByValue}]]></textFieldExpression>
 			</textField>
 			<textField isBlankWhenNull="true">
 				<reportElement positionType="Float" x="-10" y="10" width="80" height="15" uuid="aec9cf48-d0f6-4c95-a1af-d14b7c93a93b"/>
 				<textElement textAlignment="Center">
 					<font size="9"/>
+					<paragraph lineSpacing="1_1_2"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$F{ncnumber}]]></textFieldExpression>
 			</textField>

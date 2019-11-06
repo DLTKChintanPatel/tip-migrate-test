@@ -1,4 +1,4 @@
-// LINT_TAG 84CFDFFCF9443E873DFCDDE8D072144B483F8591AB3FCC275DAF043C0334D4B4
+// LINT_TAG 37EACC93A08FF88FB2EE88B0C1648DF9129A6302DD7FD3BA44DCF94E4B9A3CB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -220,13 +220,11 @@ public class NonconformanceReportService {
                     PropertyHelper.copyProperties(request, req);
                     req.setNcsn(ncsn);
                     ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
-                    if(ncSnList.size() == 1){
-                        if(!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty() )){
-                            response = responsePdf;
-                            return response;
-                        }
+                    if(ncSnList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty() ))){
+                        response = responsePdf;
+                        return response;
                     }
-                 
+                    
                     String insideFolderName = responsePdf.getFilename().replace(".pdf","");
                     File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
                     if(insideFolder.mkdir()) {
@@ -458,9 +456,9 @@ public class NonconformanceReportService {
         parameters.put("revision", String.valueOf(ncRecord.getRevision()));
         parameters.put("assignedTo", ncRecord.getNcWhoResp());
         
-        if("N".equals(ncProcessReport.getNcRptIntExt()) && !StringHelper.isNullorEmpty(ncRecord.getNcSupplier())){
+        if("N".equals(ncProcessReport.getNcRptIntExt()) && !isNullorEmpty(ncRecord.getNcSupplier())){
             parameters.put("supplierName", ncRecord.getNcSupplier());
-            if(!StringHelper.isNullorEmpty(ncRecord.getSiteCode())){
+            if(!isNullorEmpty(ncRecord.getSiteCode())){
                 SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), ncRecord.getSiteCode());
                 parameters.put("supplierAddress", site.getAdd1());
                 parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
@@ -2036,7 +2034,7 @@ public class NonconformanceReportService {
         if(request.isIsReportTypePDF()) {
             reportService.exportToPdf(jasperPrint, response, "NC History.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "CA History.xls");
+            reportService.exportToExcel(jasperPrint, response, "NC History.xls");
         }
         return response;
     }
