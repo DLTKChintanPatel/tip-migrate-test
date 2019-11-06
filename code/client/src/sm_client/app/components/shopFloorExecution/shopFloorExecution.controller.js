@@ -1,4 +1,4 @@
-// LINT_TAG 3D2C35F9313791CC69EBEB052E52C7ECDD277631742208F7EE8DFD471E085A5
+// LINT_TAG E66D4FC010174A3637C50C6733883971ABB73826B94D42ED89B22434EDB5AE93
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -50,6 +50,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.userData = this.dataService.getUser().getUserData();
         this.shopFloorExecutionService = shopfloorexecutionservice;
         this.tcDetailService = tcDetailService;
+        // dropdown values for software types in TC for shop data
         this.softwareTypes = [
             { "ID": 'N', "Name": "N/A", "SOFTREQ": 'F' },
             { "ID": 'C', "Name": "CSC", "SOFTREQ": 'T' },
