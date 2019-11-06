@@ -1,4 +1,4 @@
-// LINT_TAG 734BF0074C4D97F04A2FF7C80AC064AB47433DAAF815953B59A4774C51DED90A
+// LINT_TAG E0FF4AF6F5B890A44B06BF5F8593DABC98A69FE24DC56D73C601E01A7BEC54CB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2997,6 +2997,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
     }
 
     private String getPoLineAttachmentSql(String viewName,  OracleToQAOptions agentOptions, Date lastRan) {
+        boolean skip = false;
+        if(viewName == "TIPQA_PO_ATTACHMENTS_DV") {
+            skip = true;
+        }
         StringBuilder sql = new StringBuilder(1024);
         sql.append("select * from ");
         sql.append(viewName);
@@ -3005,10 +3009,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (!isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
         }
-        if (!agentOptions.attachmentCategories.isEmpty()) {
+        if (!agentOptions.attachmentCategories.isEmpty() && !skip) {
             sql.append("and upper(ATTACHMENT_CATEGORY) in ( :attachmentCategory ) ");
         }
-        if (!agentOptions.attachmentTitleFilter.isEmpty()) {
+        if (!agentOptions.attachmentTitleFilter.isEmpty() && !skip) {
             sql.append("and upper(ATTACHMENT_TITLE) like  upper(:attachmentTitle) ");
         }
 

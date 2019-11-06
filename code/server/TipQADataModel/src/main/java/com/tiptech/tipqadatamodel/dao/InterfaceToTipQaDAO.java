@@ -1,4 +1,4 @@
-// LINT_TAG 11486E33B651AD2ECF5F5EA57B23B7E9D3906CEB31848BB47644DFA16F209446
+// LINT_TAG 52DB9F23CF71D3B7CEFEB8550ACB78CE74E7D3D379C65A1A537CD2DA927EAC04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3495,21 +3495,31 @@ public class InterfaceToTipQaDAO {
                             "PoLineItemClause record: ID  " + stgPoLineItemClause.getPoLineItemClauseId(), logs);
                     RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit,
                             stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
-                    Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
-
-                    riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
-                    riPoLineItemClause.setPoNumber(stgPoLineItemClause.getPoNumber());
-                    riPoLineItemClause.setBusinessUnit(stgPoLineItemClause.getBusinessUnit());
-                    riPoLineItemClause.setClauseCode(stgPoLineItemClause.getClauseCode());
-                    riPoLineItemClause.setReleaseNum(stgPoLineItemClause.getReleaseNum());
-                    riPoLineItemClause.setShipmentNum(stgPoLineItemClause.getShipmentNum());
-                    riPoLineItemClause.setOrigBusinessUnit(businessUnit);
                     Boolean saveResult = true;
-                    try {
-                        riPoLineItemClauseDAO.updateSavePoLineItemClause(riPoLineItemClause, newRecord);
-                    } catch (Exception ex) {
-                        saveResult = false;
-                        errorMessage = ex.getMessage();
+                    Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
+                    if("D".equals(stgPoLineItemClause.getTransType())) {
+                        try {
+                            stgPoLineDAO.deletePoLineItemClause(riPoLineItemClause.getRiPoLineItemClausePk());
+                        } catch(Exception e) {
+                            saveResult = false;
+                            errorMessage = e.getMessage();
+                        }
+                    } else {
+                    
+                        riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
+                        riPoLineItemClause.setPoNumber(stgPoLineItemClause.getPoNumber());
+                        riPoLineItemClause.setBusinessUnit(stgPoLineItemClause.getBusinessUnit());
+                        riPoLineItemClause.setClauseCode(stgPoLineItemClause.getClauseCode());
+                        riPoLineItemClause.setReleaseNum(stgPoLineItemClause.getReleaseNum());
+                        riPoLineItemClause.setShipmentNum(stgPoLineItemClause.getShipmentNum());
+                        riPoLineItemClause.setOrigBusinessUnit(businessUnit);
+                        
+                        try {
+                            riPoLineItemClauseDAO.updateSavePoLineItemClause(riPoLineItemClause, newRecord);
+                        } catch (Exception ex) {
+                            saveResult = false;
+                            errorMessage = ex.getMessage();
+                        }
                     }
 
                     stgPoLineItemClause.setrStatus(saveResult ? "C" : "E");
