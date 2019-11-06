@@ -1,4 +1,4 @@
-// LINT_TAG AA96BCFF3099CE1561F1120E04EB386283C8131CB8E64C02B5243A7E8D904E17
+// LINT_TAG C6C2D1F22814320AEFE26B25D06899E453E92979E41EF50F7B8014E3DD66021B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -108,6 +108,7 @@ public class IpRecordAudit  extends DomainBase {
      private Long stepOrderSub;
      private String contract;
      private Long ipRecordPk;
+     private String usedIn1916Samp;
 
     public IpRecordAudit() {
     }
@@ -133,7 +134,18 @@ public class IpRecordAudit  extends DomainBase {
         this.copiedOffline = copiedOffline;
         this.isLotControlled = isLotControlled;
     }
-    public IpRecordAudit(long ipRecordAuditPk, long ipsn, String partNumber, String drawingRev, Date orderDate, String supplier, Date dateInsp, String lotNumber, BigDecimal lotQty, BigDecimal sampleSize, String inspBy, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, BigDecimal qtyScrap, String country, String workOrder, Long lineNumber, String location, String warehouse, Date dueDate, Date dateCompleted, String iptype, String project, String operationCode, String workCenter, String partRevision, String commRefNum, String partGroup, String RStatus, String factoryCode, Long lotResultMtsn, String hostOrderNumber, String fromHost, BigDecimal origLotQty, String isSerialized, String serializedFrmHst, Long timeSpent, String processCode, Long dpmSn, long attachmentGrp, String programCode, String businessUnit, String inspStatus, String currentOperation, String currentOperDesc, String startedBy, String whoModified, Date dateModified, String reinspect, String usedInZ14Samp, long revision, String isTextRevised, String isAttachmentRevised, Long auditCommentsMtsn, String drawingNumber, String additionalChanges, String mfgProcessRef, Long ipFirstRecptId, String partPlanner, String isKeyDataModified, String checkedOut, String checkedOutBy, String copiedOffline, String supplierPartNumber, String mfgPartNumber, String productGroup, String productSubgroup, String fracasIdentifier, Long stepOrder, String typeCode, Long typeRev, String workSupervisor, String isLotControlled, String partCriticalityCode, String salesOrderNumber, String salesOrderLineNumber, String customerNumber, String hostOrganization, Long stepOrderSub, String contract, Long ipRecordPk) {
+    public IpRecordAudit(long ipRecordAuditPk, long ipsn, String partNumber, String drawingRev, Date orderDate, String supplier, Date dateInsp, String lotNumber, 
+            BigDecimal lotQty, BigDecimal sampleSize, String inspBy, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyMrb, BigDecimal qtyScrap, 
+            String country, String workOrder, Long lineNumber, String location, String warehouse, Date dueDate, Date dateCompleted, String iptype, String project, 
+            String operationCode, String workCenter, String partRevision, String commRefNum, String partGroup, String RStatus, String factoryCode, Long lotResultMtsn, 
+            String hostOrderNumber, String fromHost, BigDecimal origLotQty, String isSerialized, String serializedFrmHst, Long timeSpent, String processCode, Long dpmSn, 
+            long attachmentGrp, String programCode, String businessUnit, String inspStatus, String currentOperation, String currentOperDesc, String startedBy, 
+            String whoModified, Date dateModified, String reinspect, String usedInZ14Samp, long revision, String isTextRevised, String isAttachmentRevised, 
+            Long auditCommentsMtsn, String drawingNumber, String additionalChanges, String mfgProcessRef, Long ipFirstRecptId, String partPlanner, 
+            String isKeyDataModified, String checkedOut, String checkedOutBy, String copiedOffline, String supplierPartNumber, String mfgPartNumber, String productGroup, 
+            String productSubgroup, String fracasIdentifier, Long stepOrder, String typeCode, Long typeRev, String workSupervisor, String isLotControlled, 
+            String partCriticalityCode, String salesOrderNumber, String salesOrderLineNumber, String customerNumber, String hostOrganization, Long stepOrderSub, 
+            String contract, Long ipRecordPk, String usedIn1916Samp) {
        this.ipRecordAuditPk = ipRecordAuditPk;
        this.ipsn = ipsn;
        this.partNumber = partNumber;
@@ -216,6 +228,7 @@ public class IpRecordAudit  extends DomainBase {
        this.stepOrderSub = stepOrderSub;
        this.contract = contract;
        this.ipRecordPk = ipRecordPk;
+       this.usedIn1916Samp = usedIn1916Samp;
     }
    
     public long getIpRecordAuditPk() {
@@ -793,8 +806,13 @@ public class IpRecordAudit  extends DomainBase {
         this.ipRecordPk = ipRecordPk;
     }
 
+    public String getUsedIn1916Samp() {
+        return usedIn1916Samp;
+    }
 
-
+    public void setUsedIn1916Samp(String usedIn1916Samp) {
+        this.usedIn1916Samp = usedIn1916Samp;
+    }
 
 }
 

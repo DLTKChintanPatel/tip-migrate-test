@@ -1,4 +1,4 @@
-// LINT_TAG DF5DCE1056AF2947938BBD48CC8379FB00797EA500BB1E978230B51ACEA77D41
+// LINT_TAG AF5CF469B2E1367A12D3D155DC044BC77776D19F0402F53B40F7066049989504
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -611,61 +611,12 @@ public class TCMInventoryMasterService {
             if (!gLotTransResponse.isValid()) {
                 throw new Exception("MATERIAL_IS_NOT_ALLOCATED_TO_PROJECT");
             }
-            if (allocationStatus.getTransactionType().equals("P")) {
-                SnLowerLevel insertSnLowerLevel = snLowerLevel;
-                insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
-                tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, false);
-
-                insertSnLowerLevel.setLlsn(0);
-                insertSnLowerLevel.setLlSerialNumber(null);
-                insertSnLowerLevel.setLotCode(null);
-                tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, true);
-
-                gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
-                        new BigDecimal(transactionQuantity), "G_LOT_TRANSACTIONS");
-                gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
-                        new BigDecimal(transactionQuantity), "G_SN_TRANSACTIONS");
-
-            }
-            if (allocationStatus.getTransactionType().equals("N") && transactionQuantity <= snLowerLevel.getIssuedQuantity()) {
-                snLowerLevel.setIssuedQuantity(snLowerLevel.getIssuedQuantity() - transactionQuantity);
-                traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(snLowerLevel);
-            }
-            GHostTrans gHostTrans = new GHostTrans();
-            gHostTrans.setModuleCode("TCM");
-            gHostTrans.setQaOrderNumber(materialAllocation.getWorkOrder());
-            gHostTrans.setQtyAccepted(allocationStatus.getTransactionType().equals("P") ?
-                    new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
-            gHostTrans.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
-            gHostTrans.setInventoryUom(gLotTransResponse.gLotTransactions.getUnitOfMeasure());
-            gHostTrans.setPartRevision(gLotTransResponse.gLotTransactions.getPartRevision());
-            gHostTrans.setWarehouse(gLotTransResponse.gLotTransactions.getHostOrganization());
-            gHostTrans.setPartNumber(gLotTransResponse.gLotTransactions.getHostOrganization());
-            gHostTrans.setDateCompleted(new Date());
-            gHostTrans.setTranstat("R");
-            gHostTrans.setBusinessUnit(materialAllocation.getBusinessUnit());
-            gHostTrans.setProjectId(gLotTransResponse.gLotTransactions.getProjectId());
-            gHostTrans.setTaskId(gLotTransResponse.gLotTransactions.getTaskId());
-            gHostTrans.setLocatorId(gLotTransResponse.gLotTransactions.getLocatorId());
-            gHostTransDAO.saveOrUpdateGHostTrans(gHostTrans, true);
-
-            GHostTransDisp gHostTransDisp = new GHostTransDisp();
-            gHostTransDisp.setTranstat("R");
-            gHostTransDisp.setBusinessUnit(materialAllocation.getBusinessUnit());
-            gHostTransDisp.setModuleCode("TCM");
-            gHostTransDisp.setQaOrderNumber(materialAllocation.getWorkOrder());
-            gHostTransDisp.setQuantity(allocationStatus.getTransactionType().equals("P") ?
-                    new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
-            gHostTransDisp.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
-            gHostTransDisp.setLotCode(gLotTransResponse.gLotTransactions.getLotNumber());
-            gHostTransDisp.setShelfLifeExpire(gLotTransResponse.gLotTransactions.getExpirationDate());
-            gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, true);
-
         }
     }
     
     public void saveMaterialAllocations(SaveMaterialAllocationRequestDTO request) throws Exception {
         List<ImMaterialAllocation> materialAllocations = request.getMaterialAllocationList();
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
         if(materialAllocations != null && materialAllocations.size() > 0) {
             validateMaterialAllocation(materialAllocations, request.getTransactionQuantity(), request.isContinueClicked());
             Date currentDate = dateUtils.getCurrentDBDate();
@@ -676,6 +627,68 @@ public class TCMInventoryMasterService {
             }).collect(Collectors.toList());
             
             tcmInventoryDAO.saveOrUpdateObjects(materialAllocations);
+            long transactionQuantity = request.getTransactionQuantity();
+            for(ImMaterialAllocation materialAllocation: materialAllocations) {
+                TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
+                SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+                TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
+                ValidateGLotTransResponseDTO gLotTransResponse = gLotTransactionsDAO.validateGLotTransactions(
+                    new ValidateGLotTransRequestDTO(snLowerLevel.getLlPartNumber(), snLowerLevel.getLotCode())
+                );
+                if (allocationStatus.getTransactionType().equals("P")) {
+                    SnLowerLevel insertSnLowerLevel = snLowerLevel;
+                    insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
+                    tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, false);
+
+                    if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) > 0) {
+                        insertSnLowerLevel.setLlsn(0);
+                        insertSnLowerLevel.setLlSerialNumber(null);
+                        insertSnLowerLevel.setLotCode(null);
+                        tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, true);    
+                    }
+                    
+                    gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
+                            new BigDecimal(transactionQuantity), "G_LOT_TRANSACTIONS");
+                    gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
+                            new BigDecimal(transactionQuantity), "G_SN_TRANSACTIONS");
+
+                }
+                if (allocationStatus.getTransactionType().equals("N") && transactionQuantity <= snLowerLevel.getIssuedQuantity()) {
+                    snLowerLevel.setIssuedQuantity(snLowerLevel.getIssuedQuantity() - transactionQuantity);
+                    traceableConfigurationListDAO.saveOrUpdateSnLowerLevel(snLowerLevel);
+                }
+                GHostTrans gHostTrans = new GHostTrans();
+                gHostTrans.setModuleCode("TCM");
+                gHostTrans.setQaOrderNumber(materialAllocation.getWorkOrder());
+                gHostTrans.setQtyAccepted(allocationStatus.getTransactionType().equals("P") ?
+                        new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
+                gHostTrans.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
+                gHostTrans.setInventoryUom(gLotTransResponse.gLotTransactions.getUnitOfMeasure());
+                gHostTrans.setPartRevision(gLotTransResponse.gLotTransactions.getPartRevision());
+                gHostTrans.setWarehouse(gLotTransResponse.gLotTransactions.getHostOrganization());
+                gHostTrans.setPartNumber(gLotTransResponse.gLotTransactions.getHostOrganization());
+                gHostTrans.setDateCompleted(dateUtils.getCurrentDBDate());
+                gHostTrans.setTranstat("R");
+                gHostTrans.setBusinessUnit(materialAllocation.getBusinessUnit());
+                gHostTrans.setProjectId(gLotTransResponse.gLotTransactions.getProjectId());
+                gHostTrans.setTaskId(gLotTransResponse.gLotTransactions.getTaskId());
+                gHostTrans.setLocatorId(gLotTransResponse.gLotTransactions.getLocatorId());
+                gHostTransDAO.saveOrUpdateGHostTrans(gHostTrans, true);
+
+                GHostTransDisp gHostTransDisp = new GHostTransDisp();
+                gHostTransDisp.setTranstat("R");
+                gHostTransDisp.setBusinessUnit(materialAllocation.getBusinessUnit());
+                gHostTransDisp.setModuleCode("TCM");
+                gHostTransDisp.setQaOrderNumber(materialAllocation.getWorkOrder());
+                gHostTransDisp.setQuantity(allocationStatus.getTransactionType().equals("P") ?
+                        new BigDecimal(-transactionQuantity) : new BigDecimal(transactionQuantity));
+                gHostTransDisp.setHostOrderNumber(allocationStatus.getHostTransactionTypeId());
+                gHostTransDisp.setLotCode(gLotTransResponse.gLotTransactions.getLotNumber());
+                gHostTransDisp.setShelfLifeExpire(gLotTransResponse.gLotTransactions.getExpirationDate());
+                gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, true);
+            }
+            
+            
             List<MaterialExpirSupOverride> materialExpirSupOverrides = request.getMaterialExpirSupOverrides();
             List<Long> savedPk = new ArrayList();
             List<ImMaterialAllocation> newSavedMaterialAllocations = new ArrayList<>();

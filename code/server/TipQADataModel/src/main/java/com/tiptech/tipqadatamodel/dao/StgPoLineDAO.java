@@ -1,4 +1,4 @@
-// LINT_TAG F28B7E67B63382781CB309AF2E7CD9B37757B3254B746B20C29D67D498D8BABE
+// LINT_TAG 1AF23BEA60980F42272A3E52170F50E67C03A6CB36F153F080D976DE8CFF294D
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -27,6 +27,7 @@ import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
 import java.util.Objects;
+import org.hibernate.SQLQuery;
 import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "StgPoLineDAO")
@@ -238,7 +239,34 @@ public class StgPoLineDAO {
         List<StgPoLineItemClause> response = (List<StgPoLineItemClause>) cr.list();
         return response;
     }
-
+    public void deletePoLineItemClause(long pk){
+        if(pk == 0) {
+            return;
+        }
+        Session session = null;
+        Transaction tx = null;
+        try {
+            session = sessionFactory.openSession();
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            StringBuilder sb = new StringBuilder(200);
+            sb.append("DELETE FROM RI_PO_LINE_ITEM_CLAUSE WHERE RI_PO_LINE_ITEM_CLAUSE_PK = :PK");
+            SQLQuery query = session.createSQLQuery(sb.toString());
+            query.setParameter("PK", pk);
+            query.executeUpdate();
+            tx.commit();
+        } catch(Exception e){
+            if(tx != null){
+                tx.rollback();
+            }
+            throw e;
+        } finally {
+            if(session != null) {
+                session.close();
+            }
+        }
+        return;
+    }
    
     RiPoLineItemClause getPolineItemClause(String businessUnit, String poNumber, long poLine, String clauseCode ) {
         Session session = null;

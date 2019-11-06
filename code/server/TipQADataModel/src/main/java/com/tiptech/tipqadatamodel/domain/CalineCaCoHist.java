@@ -1,4 +1,4 @@
-// LINT_TAG A51242F643166BEA824EC75C8E371220ED0BC4529662A99985425794C154B67B
+// LINT_TAG 538F9807791CD17FD78C08943B97AB36FD95966EB6576FAC75B055B7E526A74A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -66,6 +66,7 @@ public class CalineCaCoHist  extends DomainBase {
      private BigDecimal costOfQuality;
      private String humanFactorCategory;
      private String humanFactorContribution;
+     private String subtierSupplier;
 
     public CalineCaCoHist() {
     }
@@ -89,7 +90,7 @@ public class CalineCaCoHist  extends DomainBase {
         this.firstPassYield = firstPassYield;
         this.humanFactorContribution = humanFactorContribution;
     }
-    public CalineCaCoHist(long calineCaCoHistPk, Long casn, String caLetter, String causeCode, Long causeMtsn, String correctCode, Long correctMtsn, String revisedBy, Date revisedDate, String popupComplete, long preventMtsn, Long attachGrpCause, Long attachGrpCa, Long attachGrpPa, String businessUnit, long revision, String isCauseTextRevised, String isCaTextRevised, String isPreventTextRevised, Long caLetterOrd, String isPopupRevised, String isCauseAttachmentRevised, String isCaAttachmentRevised, String isPaAttachmentRevised, String rcaDefined, String rcaPerformedBy, Date dateRcaDefined, String pcaDefined, String pcaPerformedBy, Date datePcaDefined, String detailTaskPlanReq, String preventiveAction, String correctiveAction, Date actionDueDate, String isLetterDeleted, String firstPassYield, Date firstPassApprovalDate, BigDecimal costOfQuality, String humanFactorCategory, String humanFactorContribution) {
+    public CalineCaCoHist(long calineCaCoHistPk, Long casn, String caLetter, String causeCode, Long causeMtsn, String correctCode, Long correctMtsn, String revisedBy, Date revisedDate, String popupComplete, long preventMtsn, Long attachGrpCause, Long attachGrpCa, Long attachGrpPa, String businessUnit, long revision, String isCauseTextRevised, String isCaTextRevised, String isPreventTextRevised, Long caLetterOrd, String isPopupRevised, String isCauseAttachmentRevised, String isCaAttachmentRevised, String isPaAttachmentRevised, String rcaDefined, String rcaPerformedBy, Date dateRcaDefined, String pcaDefined, String pcaPerformedBy, Date datePcaDefined, String detailTaskPlanReq, String preventiveAction, String correctiveAction, Date actionDueDate, String isLetterDeleted, String firstPassYield, Date firstPassApprovalDate, BigDecimal costOfQuality, String humanFactorCategory, String humanFactorContribution, String subtierSupplier) {
        this.calineCaCoHistPk = calineCaCoHistPk;
        this.casn = casn;
        this.caLetter = caLetter;
@@ -130,6 +131,7 @@ public class CalineCaCoHist  extends DomainBase {
        this.costOfQuality = costOfQuality;
        this.humanFactorCategory = humanFactorCategory;
        this.humanFactorContribution = humanFactorContribution;
+       this.subtierSupplier = subtierSupplier;
     }
    
     public long getCalineCaCoHistPk() {
@@ -413,8 +415,13 @@ public class CalineCaCoHist  extends DomainBase {
         this.humanFactorContribution = humanFactorContribution;
     }
 
+    public String getSubtierSupplier() {
+        return subtierSupplier;
+    }
 
-
+    public void setSubtierSupplier(String subtierSupplier) {
+        this.subtierSupplier = subtierSupplier;
+    }
 
 }
 

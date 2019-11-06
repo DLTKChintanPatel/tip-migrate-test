@@ -1,4 +1,4 @@
-// LINT_TAG CC590E13F3B5A3777F9ACBD0F85D0BFB92FC33504C82CE5A9854FD59FB105C86
+// LINT_TAG FDA61A2B3E26149D78832F6BDD618A09B7F91B7B4ABEE722DC15C05B18E6DC5A
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -67,6 +67,7 @@ public class TcmInventoryHist extends DomainBase {
     @JsonDeserialize(using = JsonDateDeserializer.class)
     private Date manufactureDate;
     private String supplier;
+    private Date shelfLifeWipExpirationDate;
 
     public String getInventoryItemNumber() {
         return inventoryItemNumber;
@@ -451,6 +452,13 @@ public class TcmInventoryHist extends DomainBase {
     public void setSupplier(String supplier) {
         this.supplier = supplier;
     }
-    
+
+    public Date getShelfLifeWipExpirationDate() {
+        return shelfLifeWipExpirationDate;
+    }
+
+    public void setShelfLifeWipExpirationDate(Date shelfLifeWipExpirationDate) {
+        this.shelfLifeWipExpirationDate = shelfLifeWipExpirationDate;
+    }
     
 }

@@ -1,0 +1,6 @@
+-- RJS Adding screen name to sn datasegments 
+
+ALTER TABLE SN_CUSTOM_DATA
+ADD SCREEN_NAME VARCHAR2(80 CHAR) NOT NULL
+DEFAULT 'shopData'
+WITH VALUES

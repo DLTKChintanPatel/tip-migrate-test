@@ -404,6 +404,12 @@
     <property name="editDocRevisionWoReverse" type="string">
       <column length="1" name="EDIT_DOC_REVISION_WO_REVERSE" not-null="true"/>
     </property>
+    <property name="escOverdueRelViewNoti" type="java.lang.Integer">
+      <column name="ESC_OVERDUE_REL_VIEW_NOTI" precision="5" scale="0"/>
+    </property>
+    <property name="escNotifyRelViewNoti" type="java.lang.Integer">
+      <column name="ESC_NOTIFY_REL_VIEW_NOTI" precision="5" scale="0"/>
+    </property>
     <one-to-one name="dmTypeExtHist" cascade="save-update" />
   </class>
 </hibernate-mapping>

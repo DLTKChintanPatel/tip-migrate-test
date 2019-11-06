@@ -3563,6 +3563,7 @@ public class AuditDAO extends BaseDAO{
             }
             else{
                 amType.setAmTypePk(0);
+                amType.getAmTypeExt().setAmTypePk(0);
                 currentType.setRStatus("I");
                 session.update(currentType); 
                 session.save(amType); 

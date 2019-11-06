@@ -31,5 +31,8 @@
                 system.</comment>
       </column>
     </property>
+    <property name="warehouse" type="string">
+      <column length="8" name="WAREHOUSE"/>
+    </property>
   </class>
 </hibernate-mapping>

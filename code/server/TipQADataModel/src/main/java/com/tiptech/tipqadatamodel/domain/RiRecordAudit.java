@@ -1,4 +1,4 @@
-// LINT_TAG F475F78BF8EC7CDF5950BB5FA4E2420F92738F6FD2EE9107C09BD80C0F115D0F
+// LINT_TAG E16804631CF21A892B72310E6E898423356688649EA7F73DE07102D359BA3024
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -153,6 +153,9 @@ public class RiRecordAudit  extends DomainBase {
      private String mfgCageCode;
      private String usedIn1916Samp;
      private String traceFromHost;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date dateSourceInspDue;
 
     public RiRecordAudit() {
     }
@@ -181,7 +184,24 @@ public class RiRecordAudit  extends DomainBase {
         this.purchDetailViewed = purchDetailViewed;
         this.purchAttachmentGrp = purchAttachmentGrp;
     }
-    public RiRecordAudit(long riRecordAuditPk, long risn, String receiverNum, String partNumber, String partRevision, String supplier, String manufacturer, String poNumber, Long lineNumber, String RStatus, String commRefNum, String inspRequired, BigDecimal lotQty, BigDecimal qtyOpen, BigDecimal qtyAccepted, BigDecimal qtyRejected, BigDecimal qtyScrap, BigDecimal qtyMrb, String inspBy, Date dateRec, Date dateInsp, Date dateCompleted, Date dueDate, String drawingRev, String lotNumber, String country, BigDecimal sampleSize, String workOrder, String location, String warehouse, String iitype, String wdsProject, BigDecimal purchPrice, String inspPriority, Date shelfLifeExpire, Long timeSpent, String partGroup, String snPattern, BigDecimal qtyStocked, Long lotResultMtsn, String currentOperation, String currentOperDesc, String factoryCode, String hostOrderNumber, String fromHost, BigDecimal origLotQty, Long srcsn, Date srcDateInserted, String inspStatus, String inspOrigin, String isSerialized, BigDecimal srcTotalQtyRcvd, BigDecimal srcRmainQtyAcpt, String srcFullyReceived, long attachmentGrp, String businessUnit, String serializedDateCd, String startedBy, String whoModified, Date dateModified, String reinspect, String usedInZ14Samp, String usedInAutoSamp, Long releaseNum, String autoReceiver, long revision, String isTextRevised, String isAttachmentRevised, String hasDateCodes, Long auditCommentsMtsn, String programCode, String partBuyer, String isKeyDataModified, String issuingAgencyCode, String enterpriseIdentifier, String siteCode, String hasInspectorAttach, String drawingNumber, String additionalChanges, Long riFirstArticleId, String mfgProcessRef, String hostOrganization, Long hostPoKey, String isLotControlled, String useInvtAbbrv, String isLotSerial, String purchDetailViewed, Long purchNotesMtsn, long purchAttachmentGrp, BigDecimal qtyDestroyed, String ardNumber, String mfgPartNumber, Long hostInspId, String whoResp, String countryOfMelt, Date dateCreated, String supplierPartNumber, String partFamily, String unitOfMeasure, String autoReceivedMethod, String partCriticalityCode, Long stepOrder, String stepOrderDesc, String salesOrderNumber, String salesOrderLineNumber, String hostMrpType, Date hostLastImportDate, String customerNumber, String purchasingUom, String inventoryUom, BigDecimal ptiUomConvFactor, String ptiUomConvMethod, String ptiInvUomConvRounding, String contract, Long receiptLine, Long riRecordPk, String mfgCageCode, String usedIn1916Samp, String traceFromHost) {
+    public RiRecordAudit(long riRecordAuditPk, long risn, String receiverNum, String partNumber, String partRevision, String supplier, String manufacturer, 
+            String poNumber, Long lineNumber, String RStatus, String commRefNum, String inspRequired, BigDecimal lotQty, BigDecimal qtyOpen, BigDecimal qtyAccepted, 
+            BigDecimal qtyRejected, BigDecimal qtyScrap, BigDecimal qtyMrb, String inspBy, Date dateRec, Date dateInsp, Date dateCompleted, Date dueDate, 
+            String drawingRev, String lotNumber, String country, BigDecimal sampleSize, String workOrder, String location, String warehouse, String iitype, 
+            String wdsProject, BigDecimal purchPrice, String inspPriority, Date shelfLifeExpire, Long timeSpent, String partGroup, String snPattern, BigDecimal qtyStocked, 
+            Long lotResultMtsn, String currentOperation, String currentOperDesc, String factoryCode, String hostOrderNumber, String fromHost, BigDecimal origLotQty, 
+            Long srcsn, Date srcDateInserted, String inspStatus, String inspOrigin, String isSerialized, BigDecimal srcTotalQtyRcvd, BigDecimal srcRmainQtyAcpt, 
+            String srcFullyReceived, long attachmentGrp, String businessUnit, String serializedDateCd, String startedBy, String whoModified, Date dateModified, 
+            String reinspect, String usedInZ14Samp, String usedInAutoSamp, Long releaseNum, String autoReceiver, long revision, String isTextRevised, 
+            String isAttachmentRevised, String hasDateCodes, Long auditCommentsMtsn, String programCode, String partBuyer, String isKeyDataModified, 
+            String issuingAgencyCode, String enterpriseIdentifier, String siteCode, String hasInspectorAttach, String drawingNumber, String additionalChanges, 
+            Long riFirstArticleId, String mfgProcessRef, String hostOrganization, Long hostPoKey, String isLotControlled, String useInvtAbbrv, String isLotSerial, 
+            String purchDetailViewed, Long purchNotesMtsn, long purchAttachmentGrp, BigDecimal qtyDestroyed, String ardNumber, String mfgPartNumber, Long hostInspId, 
+            String whoResp, String countryOfMelt, Date dateCreated, String supplierPartNumber, String partFamily, String unitOfMeasure, String autoReceivedMethod, 
+            String partCriticalityCode, Long stepOrder, String stepOrderDesc, String salesOrderNumber, String salesOrderLineNumber, String hostMrpType, 
+            Date hostLastImportDate, String customerNumber, String purchasingUom, String inventoryUom, BigDecimal ptiUomConvFactor, String ptiUomConvMethod, 
+            String ptiInvUomConvRounding, String contract, Long receiptLine, Long riRecordPk, String mfgCageCode, String usedIn1916Samp, String traceFromHost, 
+            Date dateSourceInspDue) {
        this.riRecordAuditPk = riRecordAuditPk;
        this.risn = risn;
        this.receiverNum = receiverNum;
@@ -301,6 +321,7 @@ public class RiRecordAudit  extends DomainBase {
        this.mfgCageCode = mfgCageCode;
        this.usedIn1916Samp = usedIn1916Samp;
        this.traceFromHost = traceFromHost;
+       this.dateSourceInspDue = dateSourceInspDue;
     }
    
     public long getRiRecordAuditPk() {
@@ -1141,7 +1162,12 @@ public class RiRecordAudit  extends DomainBase {
     public void setTraceFromHost(String traceFromHost) {
         this.traceFromHost = traceFromHost;
     }
-    
+
+    public Date getDateSourceInspDue() {
+        return dateSourceInspDue;
+    }
+
+    public void setDateSourceInspDue(Date dateSourceInspDue) {
+        this.dateSourceInspDue = dateSourceInspDue;
+    }    
 }
-
-

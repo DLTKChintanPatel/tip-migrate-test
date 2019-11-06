@@ -9,8 +9,12 @@ and open the template in the editor.
   <class name="com.tiptech.tipqadatamodel.domain.AcExportClassification" optimistic-lock="version" table="AC_EXPORT_CLASSIFICATION">
     <comment>AC Export Classification table.</comment>
     <composite-id>
-      <key-property column="EXPORT_CLASSIFICATION" length="50" name="exportClassification" type="string"/>
-      <key-property column="BUSINESS_UNIT" length="3" name="businessUnit" type="string"/>
+      <key-property name="exportClassification" type="string">
+          <column name="EXPORT_CLASSIFICATION" length="50" not-null="true"/>
+      </key-property>      
+      <key-property name="businessUnit" type="string">
+          <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+      </key-property>
     </composite-id>
     <property name="exportClassificationDesc" type="string">
       <column length="255" name="EXPORT_CLASSIFICATION_DESC"/>

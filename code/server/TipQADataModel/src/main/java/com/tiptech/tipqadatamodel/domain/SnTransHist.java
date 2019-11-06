@@ -1,4 +1,4 @@
-// LINT_TAG 7F6E983BBEDDC6225C9F47D0536D510CE405282B4D05F00F8B33229F745FC41E
+// LINT_TAG 3A057F41864E6ECE23A0F87E7F8013BDEE1261A9B249F44A3E429D13AFF95C8
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -100,7 +100,9 @@ public class SnTransHist  extends DomainBase {
      protected Long overrideAttachmentGrp;
      protected String overrideBy;
      protected Long overrideMtsn;
-    protected String workShift;
+     protected String workShift;
+     protected String supervisor;
+     protected Long commentsMtsn; 
      
      // Non Db fields
      protected String commentText;
@@ -852,5 +854,21 @@ public class SnTransHist  extends DomainBase {
 
     public void setWorkShift(String workShift) {
         this.workShift = workShift;
-    }   
+    } 
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
 }

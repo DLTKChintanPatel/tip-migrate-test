@@ -4,12 +4,24 @@
 <hibernate-mapping>
     <class name="com.tiptech.tipqadatamodel.domain.SrVendorRateQic" optimistic-lock="version" table="SR_VENDOR_RATE_QIC">
         <composite-id>
-            <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
-            <key-property name="supplierNumber" column="SUPPLIER_NUMBER" type="string" length="30" />
-            <key-property name="siteCode" column="SITE_CODE" type="string" length="15" />
-            <key-property name="qicCode" column="QIC_CODE" type="string" length="10" />
-            <key-property name="ratingYear" column="R_YR" type="long" />
-            <key-property name="ratingMonth" column="R_MNT" type="long" />
+            <key-property name="businessUnit" type="string">
+                <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+            </key-property>
+            <key-property name="supplierNumber" type="string">
+                <column name="SUPPLIER_NUMBER" length="30" not-null="true"/>
+            </key-property>
+            <key-property name="siteCode" type="string">
+                <column name="SITE_CODE" length="15" not-null="true"/>
+            </key-property>
+            <key-property name="qicCode" type="string">
+                <column name="QIC_CODE" length="10" not-null="true"/>
+            </key-property>
+            <key-property name="ratingYear" type="long">
+                <column name="R_YR" precision="10" scale="0" not-null="true"/>
+            </key-property>
+            <key-property name="ratingMonth" type="long">
+                <column name="R_MNT" precision="10" scale="0" not-null="true"/>
+            </key-property>
         </composite-id>
         <property name="srCategory" type="string">
           <column length="30" name="SR_CATEGORY" not-null="true">

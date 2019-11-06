@@ -245,5 +245,14 @@
     <property name="defaultInternalContact2" type="string">
       <column length="8" name="DEFAULT_INTERNAL_CONTACT2"/>
     </property>
+    <property name="bypassFaiEngineering" type="string">
+      <column length="1" name="BYPASS_FAI_ENGINEERING" not-null="true"/>
+    </property>
+    <property name="bypassFaiManufacturing" type="string">
+      <column length="1" name="BYPASS_FAI_MANUFACTURING" not-null="true"/>
+    </property>
+    <property name="bypassFaiRepair" type="string">
+      <column length="1" name="BYPASS_FAI_REPAIR" not-null="true"/>
+    </property>
   </class>
 </hibernate-mapping>

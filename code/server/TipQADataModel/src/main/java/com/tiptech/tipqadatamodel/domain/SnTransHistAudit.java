@@ -1,4 +1,4 @@
-// LINT_TAG 3B625A6CD6F940FE71079E29D90DE8BB409E7C3188E0B577F1BBCDD164088177
+// LINT_TAG 57B716F480A70D4D1FADB31A8D22A6DB9AC6979319BC7AD3228C76BFB5775E61
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -99,7 +99,12 @@ public class SnTransHistAudit  extends DomainBase {
      private String opControlManufacturing;
      private String opControlOsp;
      private long opcodeRevision;
-    private String workShift;
+     private Long overrideAttachmentGrp;
+     private String overrideBy;
+     private Long overrideMtsn;
+     private String workShift;
+     private String supervisor;
+     private Long commentsMtsn;
 
     public SnTransHistAudit() {
     }
@@ -725,5 +730,45 @@ public class SnTransHistAudit  extends DomainBase {
 
     public void setWorkShift(String workShift) {
         this.workShift = workShift;
+    }
+
+    public Long getOverrideAttachmentGrp() {
+        return overrideAttachmentGrp;
+    }
+
+    public void setOverrideAttachmentGrp(Long overrideAttachmentGrp) {
+        this.overrideAttachmentGrp = overrideAttachmentGrp;
+    }
+
+    public String getOverrideBy() {
+        return overrideBy;
+    }
+
+    public void setOverrideBy(String overrideBy) {
+        this.overrideBy = overrideBy;
+    }
+
+    public Long getOverrideMtsn() {
+        return overrideMtsn;
+    }
+
+    public void setOverrideMtsn(Long overrideMtsn) {
+        this.overrideMtsn = overrideMtsn;
+    }
+
+    public String getSupervisor() {
+        return supervisor;
+    }
+
+    public void setSupervisor(String supervisor) {
+        this.supervisor = supervisor;
+    }
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
     }
 }

@@ -38,7 +38,7 @@
             <column name="R_STATUS" length="1" not-null="true"/>
         </property>
         <property name="businessUnit" type="string">
-            <column name="	BUSINESS_UNIT" length="3" not-null="true"/>
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
         </property>
         <property name="transType" type="string">
             <column name="TRANS_TYPE" length="1" not-null="true"/>

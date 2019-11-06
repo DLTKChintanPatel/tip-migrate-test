@@ -1,4 +1,4 @@
-// LINT_TAG ACAF971B14DF537348254C93C99241D1F19020E3A17342C6DC69270FF65C12BC
+// LINT_TAG 52DB9F23CF71D3B7CEFEB8550ACB78CE74E7D3D379C65A1A537CD2DA927EAC04
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,6 +29,7 @@ import com.tiptech.tipqadatamodel.domain.GItemMasterExt;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.GOperation;
+import com.tiptech.tipqadatamodel.domain.GOperationExt;
 import com.tiptech.tipqadatamodel.domain.GProject;
 import com.tiptech.tipqadatamodel.domain.GProjectTask;
 import com.tiptech.tipqadatamodel.domain.GRepairOrders;
@@ -697,22 +698,11 @@ public class InterfaceToTipQaDAO {
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
-                        stgBomUpper.setrStatus("E");
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomUpper);
-                        try {
-                            stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
-                        } catch (Exception ex) {
-                            response = false;
-                            errorMessage = ex.getMessage();
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
-                        }
+                        errorMessage = setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo);
 
                         continue;
                     }
-
-                    snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
-                    snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
 
                     BigDecimal previousUlRev = BigDecimal.ONE;
 
@@ -725,11 +715,30 @@ public class InterfaceToTipQaDAO {
 
                     } else {
                         previousUlRev = snBomUpper.getUlRev();
+                        // deactivate the existing revision
+                        if("A".equals(stgBomUpper.getTransType())) {
+                            SnBomUpper snBomUpperOld = new SnBomUpper();
+                            copyProperties(snBomUpper, snBomUpperOld);
+                            snBomUpper.setSnBomUpperPk(0L);
+                            snBomUpperOld.setRStatus("I");
+                            try {
+                                response = stgBomDAO.saveOrUpdate(snBomUpperOld);
+                            } catch (Exception ex) {
+                                response = false;
+                                errorMessage = ex.getMessage();
+                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                                setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo);
+                                continue;
+                            }
+                        }
                         snBomUpper.setUlRev(snBomUpper.getUlRev().add(new BigDecimal("0.001")));
                         Long rev = snBomUpper.getBomRevision() != null ? snBomUpper.getBomRevision() : 0L;
                         snBomUpper.setBomRevision(rev + 1);
                     }
-
+                    
+                    snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
+                    snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
                     snBomUpper.setDateModified(stgBomUpper.getHostLastModifiedDate());
                     snBomUpper.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
@@ -742,6 +751,7 @@ public class InterfaceToTipQaDAO {
                         errorMessage = ex.getMessage();
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+                        setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo);
                         continue;
                     }
 
@@ -914,6 +924,19 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed BOM");
         }
         return response;
+    }
+
+    private String setErrorStatusInStgBomUpper(long logId, List<AgentLogDTO> logs, StgBomUpper stgBomUpper, AgentInfoDTO agentInfo) {
+        String errorMessage = null;
+        stgBomUpper.setrStatus("E");
+        try {
+            stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
+        } catch (Exception ex) {
+            errorMessage = ex.getMessage();
+            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
+        }
+        return errorMessage;
     }
 
     public Boolean processAgentBomForDeltek(String businessUnit, AgentInfoDTO agentInfo, long logId)
@@ -3472,21 +3495,31 @@ public class InterfaceToTipQaDAO {
                             "PoLineItemClause record: ID  " + stgPoLineItemClause.getPoLineItemClauseId(), logs);
                     RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit,
                             stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
-                    Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
-
-                    riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
-                    riPoLineItemClause.setPoNumber(stgPoLineItemClause.getPoNumber());
-                    riPoLineItemClause.setBusinessUnit(stgPoLineItemClause.getBusinessUnit());
-                    riPoLineItemClause.setClauseCode(stgPoLineItemClause.getClauseCode());
-                    riPoLineItemClause.setReleaseNum(stgPoLineItemClause.getReleaseNum());
-                    riPoLineItemClause.setShipmentNum(stgPoLineItemClause.getShipmentNum());
-                    riPoLineItemClause.setOrigBusinessUnit(businessUnit);
                     Boolean saveResult = true;
-                    try {
-                        riPoLineItemClauseDAO.updateSavePoLineItemClause(riPoLineItemClause, newRecord);
-                    } catch (Exception ex) {
-                        saveResult = false;
-                        errorMessage = ex.getMessage();
+                    Boolean newRecord = !(riPoLineItemClause.getRiPoLineItemClausePk() > 0L);
+                    if("D".equals(stgPoLineItemClause.getTransType())) {
+                        try {
+                            stgPoLineDAO.deletePoLineItemClause(riPoLineItemClause.getRiPoLineItemClausePk());
+                        } catch(Exception e) {
+                            saveResult = false;
+                            errorMessage = e.getMessage();
+                        }
+                    } else {
+                    
+                        riPoLineItemClause.setPoLine(stgPoLineItemClause.getPoLine());
+                        riPoLineItemClause.setPoNumber(stgPoLineItemClause.getPoNumber());
+                        riPoLineItemClause.setBusinessUnit(stgPoLineItemClause.getBusinessUnit());
+                        riPoLineItemClause.setClauseCode(stgPoLineItemClause.getClauseCode());
+                        riPoLineItemClause.setReleaseNum(stgPoLineItemClause.getReleaseNum());
+                        riPoLineItemClause.setShipmentNum(stgPoLineItemClause.getShipmentNum());
+                        riPoLineItemClause.setOrigBusinessUnit(businessUnit);
+                        
+                        try {
+                            riPoLineItemClauseDAO.updateSavePoLineItemClause(riPoLineItemClause, newRecord);
+                        } catch (Exception ex) {
+                            saveResult = false;
+                            errorMessage = ex.getMessage();
+                        }
                     }
 
                     stgPoLineItemClause.setrStatus(saveResult ? "C" : "E");
@@ -3822,7 +3855,11 @@ public class InterfaceToTipQaDAO {
 
                         Boolean saveResult = true;
                         try {
-                            gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, null);
+                            gOperationDAO.saveOrUpdateOperationCode(gOperation, newRecord, null, null);                                                        
+                            if(newRecord){
+                                GOperationExt routingExt = gOperationDAO.getGRoutingExt(gOperation);
+                                gOperationDAO.UpdateOperationCodePlanApprovalStatus(routingExt);
+                            }                                                       
                         } catch (Exception ex) {
                             saveResult = false;
                             errorMessage = ex.getMessage();
@@ -4327,23 +4364,11 @@ public class InterfaceToTipQaDAO {
             riRecord.setInspRequired(stgReceiver.getInspRequired());
             riRecord.setWdsProject(stgReceiver.getProject());
 
-            Session session = sessionFactory.openSession();
-            Transaction tx = session.beginTransaction();
-            try {
-                receivingDAO.saveRiRecord(session, riRecord);
-                tx.commit();
-            } catch (Exception e){
-                tx.rollback();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage());
-                throw e;
-            } finally {
-                session.close();
-            }
             SrReceiver srReceiver = null;
             Boolean isNewSrReceiberRecord = false;
             if(!isCombined) {
-                srReceiver = srReceiverDAO.getReciverById(riRecord.getRisn() , businessUnits);
+                srReceiver = srReceiverDAO.getSrReciverRecord(stgReceiver.getReceiverNum(), stgReceiver.getShipmentNum(),
+                        businessUnits);
             }
 
             if(srReceiver == null) {
@@ -4354,15 +4379,17 @@ public class InterfaceToTipQaDAO {
                 isNewSrReceiberRecord = true;
             }
 
-            if(!"I".equals(stgReceiver.getInspOrigin())) {
-                RiPoLineShipment riPoLineShipment = riPoLineShipmentDAO.getPoLineShipment(businessUnit, stgReceiver.getPoNumber(),
-                        stgReceiver.getLineNumber(), stgReceiver.getShipmentNum());
+            RiPoLineShipment riPoLineShipment = riPoLineShipmentDAO.getPoLineShipment(businessUnit, stgReceiver.getPoNumber(),
+                    stgReceiver.getLineNumber(), stgReceiver.getShipmentNum());
 
-                if(!Objects.isNull(riPoLineShipment)) {
-                    srReceiver.setScheduleDate(riPoLineShipment.getScheduleDate());
-                    srReceiver.setDateOrgPromised(riPoLineShipment.getDateOrgPromised());
+            if(!Objects.isNull(riPoLineShipment)) {
+                srReceiver.setScheduleDate(riPoLineShipment.getScheduleDate());
+                srReceiver.setDateOrgPromised(riPoLineShipment.getDateOrgPromised());
+                if(riRecord.getDueDate() == null) {
+                    riRecord.setDueDate(riPoLineShipment.getDateMrpNeeded());
                 }
             }
+
             srReceiver.setHostOrderNumber(stgReceiver.getHostOrderNumber());
             srReceiver.setShipmentNum(stgReceiver.getShipmentNum());
             srReceiver.setLotQty(stgReceiver.getLotQty());
@@ -4370,8 +4397,24 @@ public class InterfaceToTipQaDAO {
             srReceiver.setCommRefNum(riRecord.getCommRefNum());
             srReceiver.setCombined(isCombined ? "T" : "F");
             srReceiver.setReceiverNum(stgReceiver.getReceiverNum());
-            srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
 
+            Session session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            try {
+                receivingDAO.saveRiRecord(session, riRecord);
+                tx.commit();
+            } catch (Exception e){
+                tx.rollback();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage());
+                throw e;
+            } finally {
+                session.close();
+            }
+            srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
+            if(isCombined) {
+                srReceiverDAO.updateSrReceiverRecordWithReiptNum(stgReceiver.getReceiptNum(), stgReceiver.getReceiverNum());
+            }
             response = true;
         }
         return response;

@@ -1,4 +1,4 @@
-// LINT_TAG F72C5FAA209F38C78C328CD64DE9F20985C4F017B1707C1F37AA1446DE4C6037
+// LINT_TAG 99E482840091358396D729526EE9C0CAD23B4F7EFB008F5D441FB405F56C6E5D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -56,6 +56,7 @@ public class GtCommCritHist  extends DomainBase {
      private String appliesToPmUses;
      private String appliesToPmIntervals;
      private Long gtCommCritPk;
+     private Long minimumDecimalPrecision;
 
     public GtCommCritHist() {
     }
@@ -89,7 +90,13 @@ public class GtCommCritHist  extends DomainBase {
         this.appliesToPmUses = appliesToPmUses;
         this.appliesToPmIntervals = appliesToPmIntervals;
     }
-    public GtCommCritHist(long gtCommCritHistPk, long critSn, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String newArticle, String calArticle, Long instMtsn, String skillLevel, String classification, long attachmentGrp, String businessUnit, String passFailRequired, String units2, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals, Long gtCommCritPk) {
+    public GtCommCritHist(long gtCommCritHistPk, long critSn, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, Date critDate, 
+            String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String newArticle, String calArticle, Long instMtsn, String skillLevel, 
+            String classification, long attachmentGrp, String businessUnit, String passFailRequired, String units2, String appliesToPmNewArticle, String appliesToPmMonthly, 
+            String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, 
+            BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, 
+            Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, 
+            String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals, Long gtCommCritPk, Long minimumDecimalPrecision) {
        this.gtCommCritHistPk = gtCommCritHistPk;
        this.critSn = critSn;
        this.critCode = critCode;
@@ -134,6 +141,7 @@ public class GtCommCritHist  extends DomainBase {
        this.appliesToPmUses = appliesToPmUses;
        this.appliesToPmIntervals = appliesToPmIntervals;
        this.gtCommCritPk = gtCommCritPk;
+       this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
    
     public long getGtCommCritHistPk() {
@@ -445,6 +453,13 @@ public class GtCommCritHist  extends DomainBase {
         this.gtCommCritPk = gtCommCritPk;
     }
 
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
 }
 
 

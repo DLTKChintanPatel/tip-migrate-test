@@ -111,5 +111,8 @@
     <property name="locationDitBin" type="string">
       <column length="81" name="LOCATION_DIT_BIN"/>
     </property>
+    <property name="defaultItemType" type="string">
+      <column length="1" name="DEFAULT_ITEM_TYPE"/>
+    </property>
   </class>
 </hibernate-mapping>

@@ -1,4 +1,4 @@
-// LINT_TAG 554416F1DC1599FC74EC5100115F8822547941F981AC8DF970BEB248B6F50684
+// LINT_TAG A36CB31352D6E5C3748CFC74D41A9FAE3952360E45DE076D6F4C9A055E5B854D
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -23,6 +23,7 @@ public class RiRoutingsTransTmp  extends DomainBase {
      private String partGroup;
      private String clauseCode;
      private String critBusinessUnit;
+     private Long releaseNum;
 
     public RiRoutingsTransTmp() {
     }
@@ -35,7 +36,8 @@ public class RiRoutingsTransTmp  extends DomainBase {
         this.transType = transType;
         this.RStatus = RStatus;
     }
-    public RiRoutingsTransTmp(long riRoutingsTransTmpPk, long transId, String businessUnit, String transType, String RStatus, String partNumber, String poNumber, Long poLine, Long critSn, String commRefNum, String partGroup, String clauseCode, String critBusinessUnit) {
+    public RiRoutingsTransTmp(long riRoutingsTransTmpPk, long transId, String businessUnit, String transType, String RStatus, String partNumber, String poNumber, 
+            Long poLine, Long critSn, String commRefNum, String partGroup, String clauseCode, String critBusinessUnit, Long releaseNum) {
        this.riRoutingsTransTmpPk = riRoutingsTransTmpPk;
        this.transId = transId;
        this.businessUnit = businessUnit;
@@ -49,6 +51,7 @@ public class RiRoutingsTransTmp  extends DomainBase {
        this.partGroup = partGroup;
        this.clauseCode = clauseCode;
        this.critBusinessUnit = critBusinessUnit;
+       this.releaseNum = releaseNum;
     }
    
     public long getRiRoutingsTransTmpPk() {
@@ -143,8 +146,13 @@ public class RiRoutingsTransTmp  extends DomainBase {
         this.critBusinessUnit = critBusinessUnit;
     }
 
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
 
-
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
 
 }
 
