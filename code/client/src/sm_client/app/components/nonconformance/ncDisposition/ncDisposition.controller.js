@@ -930,10 +930,14 @@ class ncDispositionController extends NonconformanceController {
             if ( this.ncData.nclinesD && this.ncData.nclinesD.length > 0 ) {
                 this.scope.highestLine = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].letterAndLine;
                 this.scope.lineNumber = this.ncData.nclinesD[this.ncData.nclinesD.length - 1].lineNumber;
+                let currentNumber = 0;
                 if (this.currentNumber && this.currentNumber > -1) {
                     this.ncLineItem = this.getNCLine( this.currentNumber );
                 } else {
-                    this.ncLineItem = this.getNCLine( 0 );
+                    if (this.domain.currentSelectedLetter) {
+                        currentNumber = this.getCurrentSelectedLetterIndex();
+                    }
+                    this.ncLineItem = this.getNCLine( currentNumber );
                 }
                 this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
                 this.checkModifyNclineD();
@@ -947,6 +951,16 @@ class ncDispositionController extends NonconformanceController {
         }
         // this.formatDate();
         this.loadUILayout();
+    }
+
+    getCurrentSelectedLetterIndex() {
+        let index = 0;
+        let letterLineList = this.ncData.nclinesD.map(elem => elem.letterAndLine);
+        if (!this.domain.currentSelectedLine) {
+            this.domain.currentSelectedLine = 1;
+        }
+        index = letterLineList.indexOf(this.domain.currentSelectedLetter + this.domain.currentSelectedLine.toString());
+        return index;
     }
 
     populateCodes () {
@@ -2005,6 +2019,7 @@ class ncDispositionController extends NonconformanceController {
     }
 
     changeState () {
+        this.clearSelectedLetterAndLine();
         if ( this.ncRecord.ncStatus == 'WCL' || this.ncRecord.ncStatus == 'CLS' ) {
             // this.$state.go('app.nonconformance.ncclosure');
             super.navigateToPage( 'ncclosure' );
@@ -2132,6 +2147,8 @@ class ncDispositionController extends NonconformanceController {
                 this.ncLineItem = this.getNCLine( index );
                 this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                 this.checkModifyNclineD();
+                this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
                 this.getAllocatedBasedOnLetter();
                 this.getChildNc();
                 this.updateViews();
@@ -2140,6 +2157,8 @@ class ncDispositionController extends NonconformanceController {
                     this.ncLineItem = this.getNCLine( index );
                     this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
                     this.checkModifyNclineD();
+                    this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                    this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
                     this.getAllocatedBasedOnLetter();
                     this.getChildNc();
                     this.updateViews();
@@ -2294,6 +2313,8 @@ class ncDispositionController extends NonconformanceController {
                 this.enableDisableFields();
                 this.isFirstLoad = false;
             }
+            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+            this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
         });
     }
 
@@ -2329,6 +2350,8 @@ class ncDispositionController extends NonconformanceController {
             this.scope.highestLine = this.getHighestLine();
             this.ncLineItem = this.getNCLine( index );
             this.loadCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber);
+            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+            this.domain.currentSelectedLine = this.ncLineItem.lineNumber;
             this.checkModifyNclineD();
             this.getAllocatedBasedOnLetter();
             this.getChildNc();

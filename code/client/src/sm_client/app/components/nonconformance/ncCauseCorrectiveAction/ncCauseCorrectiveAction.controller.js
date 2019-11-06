@@ -357,9 +357,13 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     bindDataToScreen () {
         this.ncDomainData = this.domain.getNcData();
         // this.caLineItem = this.caDomainData.calineCaCo[0];
-        this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, 'A' );
+        let currentLetter = 'A';
+        if (this.domain.currentSelectedLetter) {
+            currentLetter = this.domain.currentSelectedLetter;
+        }
+        this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, currentLetter );
         if ( !this.objectIsEmpty( this.ncLineItem ) ) {
-            this.scope.currentNumber = 0;
+            this.scope.currentNumber = this.getNumberFromLetter(this.ncLineItem.ncLetter);
             this.scope.letterHighest = this.getHighestNCLine( this.ncDomainData.nclinesCaCo ).ncLetter;
             this.ncLineItemOrig = jQuery.extend( true, {}, this.ncLineItem );
         }
@@ -458,6 +462,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         if ( this.isStatusViewOnly ) {
             this.scope.currentNumber = index;
             this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+            this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+            this.domain.currentSelectedLine = "";
             this.loadCustomElementsData( this.ncLineItem.ncLetter );
             this.checkModifyNclineC();
             this.updateViews();
@@ -465,6 +471,8 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.saveData().then( () => {
                 this.scope.currentNumber = index;
                 this.ncLineItem = this.getNCLine( this.ncDomainData.nclinesCaCo, this.getLetterFromNumber( this.scope.currentNumber ) );
+                this.domain.currentSelectedLetter = this.ncLineItem.ncLetter;
+                this.domain.currentSelectedLine = "";
                 this.loadCustomElementsData( this.ncLineItem.ncLetter );
                 this.checkModifyNclineC();
                 this.updateViews();
@@ -981,6 +989,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
     }
 
     changeState () {
+        this.clearSelectedLetterAndLine();
         if ( this.ncRecord.ncStatus == 'WPD' ) {
             // this.$state.go('app.nonconformance.ncdiscrepancy');
             let isAutoDisplayPopup75 = this.ncType ? (this.ncType.frcDsplyPrePop == 'T' && this.ncType.typePrePopup == 75) : false;

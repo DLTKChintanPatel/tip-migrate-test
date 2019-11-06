@@ -588,6 +588,7 @@ class NonconformanceController extends ComponentController {
             if (this.domain.ncData && this.domain.ncData.ncRecord && this.domain.ncData.ncRecord.ncsn) {
                 this.unlockNc(this.domain.ncData.ncRecord.ncsn);
             }
+            this.clearSelectedLetterAndLine();
             this.ncscope.$broadcast('NC_RECORD_CHANGED');
         } else {
             this.navigateToPage('nclist');
@@ -626,6 +627,7 @@ class NonconformanceController extends ComponentController {
         if (index > -1) {
             this.unlockNc(this.domain.selectedListRow.ncsn);
             this.domain.currentNcRecordIndex = index;
+            this.clearSelectedLetterAndLine();
             this.setRecord(this.domain.currentGridResults[this.domain.currentNcRecordIndex], this.Scope);
         }
     }
@@ -663,6 +665,7 @@ class NonconformanceController extends ComponentController {
                     if (!data.data.message || data.data.messageType === 'INFO') {
                         this.domain.setNcData(data.data);
                         this.setHeaderInfo(data.data.ncRecord, scope);
+                        this.clearSelectedLetterAndLine();
                         this.ncscope.$broadcast('NC_RECORD_CHANGED');
                         this.splitByChoices();
                         this.letterLists = null;
@@ -811,6 +814,7 @@ class NonconformanceController extends ComponentController {
                             this.warningMessage = this.vari[0][data1.data.message] ? this.vari[0][data1.data.message] : data1.data.message;
                             angular.element('#warningMessNc').modal('show');
                         } else {
+                            this.clearSelectedLetterAndLine();
                             this.domain.setNcData(data1.data);
                             let ncData = this.domain.getNcData();
                             this.updateWithNcRecord(ncData.ncRecord);
@@ -1021,6 +1025,7 @@ class NonconformanceController extends ComponentController {
             if (pass) {
                 this.domain.isNcCreateInit = true;
                 this.domain.setNcType(ncType);
+                this.clearSelectedLetterAndLine();
                 this.navigateToIdentification(null, true);
             }
         }
@@ -1345,6 +1350,7 @@ class NonconformanceController extends ComponentController {
             } else {
                 self.domain.setNcData(data);
                 self.setHeaderInfo(data.ncRecord, this.ncscope);
+                self.clearSelectedLetterAndLine();
                 self.ncscope.$broadcast('NC_RECORD_CHANGED');
                 self.splitByChoices();
                 self.letterLists = null;
@@ -1375,6 +1381,7 @@ class NonconformanceController extends ComponentController {
             } else {
                 self.domain.setNcData(data);
                 self.setHeaderInfo(data.ncRecord, self.Scope);
+                self.clearSelectedLetterAndLine();
                 self.ncscope.$broadcast('NC_RECORD_CHANGED');
                 self.splitByChoices();
                 self.letterLists = null;
@@ -3703,6 +3710,11 @@ class NonconformanceController extends ComponentController {
         console.log('NC Process Setup Changed');
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+    }
+
+    clearSelectedLetterAndLine() {
+        this.domain.currentSelectedLine = "";
+        this.domain.currentSelectedLetter = "";
     }
 }
 
