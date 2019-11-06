@@ -1,4 +1,4 @@
-// LINT_TAG 468825719645DC9DC562889647C2C226759E68BD61E17609E8612AA256A02554
+// LINT_TAG 702FEF58676862DABC10A875FB3E0F56A62AFB916D071C3C0668323C311DE253
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -341,7 +341,7 @@ class NonconformanceController extends ComponentController {
         this.dataService.nonconformanceLock(params).then( result => {
             if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = true;
+                this.domain.lockedByOther = false;
             }
         });
         this.domain.lockedNcsn = ncsn;

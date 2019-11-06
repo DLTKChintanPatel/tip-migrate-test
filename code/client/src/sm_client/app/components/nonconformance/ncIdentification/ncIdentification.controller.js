@@ -1691,7 +1691,7 @@ class NcIdentificationController extends NonconformanceController {
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
                                 angular.element('#warningMessNcIdent').modal('show');
-                                this.setScreenViewOnly(true);
+                                this.setScreenViewOnly(false);
                             } else {
                                 if (this.notificationService) {
                                     this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
