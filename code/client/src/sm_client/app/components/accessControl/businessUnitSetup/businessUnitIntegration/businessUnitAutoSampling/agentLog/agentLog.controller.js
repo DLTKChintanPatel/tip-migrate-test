@@ -1,9 +1,9 @@
-// LINT_TAG 849E94AC62D7CCE059A9A0872998837706F1C17B0BB601CAD07B3CA165C96F1A
+// LINT_TAG 1FFA13A04FB7C7E8687E2DDF5E5C8404CFFDFF937EEC23DD4E05D0AF7FEB0ECC
 'use strict';
 import $log from 'hlog';
 import businessUnitAutoSampling from '../businessUnitAutoSampling.controller';
 import GridController from '../../../../../grid/grid.controller';
-import { getToolBarConfig, initGridStateStoring } from '../../../../../grid/grid.controller';
+import lodash from 'lodash';
 
 const SERVICE_TYPE = 'CRONS';
 const AGENT_TYPE = 'AUTOSAMP';
@@ -22,17 +22,72 @@ class agentLogController extends businessUnitAutoSampling {
         this.userData = this.dataService.getUser().getUserData();
         this.gridAgentLogContainer = this.enums.AGENT_LOG_GRID_CONTAINER;
         this.gridAgentLogGenericName = this.enums.AGENT_LOG_GRID_GENERIC_NAME;
+        this.customStore = new DevExpress.data.CustomStore({
+            "key":  "agentLogDetailId",
+            "load": (loadOptions) => {
+                let params = {};
+                if (loadOptions.skip) {
+                    params.skipRows = loadOptions.skip;
+                }
+                if (loadOptions.take) {
+                    params.takeRows = loadOptions.take;
+                }
+                if (this.objectIsEmpty(this.userData)) {
+                    return Promise.resolve({
+                        "data":       [],
+                        "totalCount": 0
+                    });
+                }
+                if (loadOptions.requireTotalCount) { // force load
+                    params.requireTotalCount = true;
+                    params = {
+                        ...params,
+                        "businessUnit": this.userData.businessUnit,
+                        "serviceType":  SERVICE_TYPE,
+                        "processType":  SERVICE_TYPE,
+                        "agentType":    AGENT_TYPE
+                    };
+                    return this.autoSamplingAgentLogService.getAgentLog(params)
+                        .then((data) => {
+                            if (data.message) {
+                                this.showWarningMessage(data.message);
+                                return Promise.resolve({
+                                    "data":       [],
+                                    "totalCount": 0
+                                });
+                            }
+                            return {
+                                "data":       data.agentLogList,
+                                "totalCount": data.totalCount
+                            };
+                        })
+                        .catch(err => {
+                            console.log(err);
+                            return Promise.resolve({
+                                "data":       [],
+                                "totalCount": 0
+                            });
+                        });
+                } else {
+                    $(this.gridAgentLogContainer).dxDataGrid('instance').refresh();
+                }
+            }
+        });
         this.gridAgentLogConfig = this.getGridConfigs(this);
 
         $scope.$on('INITIALIZE_AUTO_SAMPLING_CRON', () => {
-            this.getAgentLog();
+            // this.refreshLogs();
         });
-        this.getAgentLog();
     }
 
     getGridConfigs(self) {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
+        gridConfig.bindingOptions = {};
         gridConfig.columns = self.autoSamplingAgentLogService.getAgentLogGridColumns(this.vari[0]);
+        gridConfig.dataSource = this.customStore;
+        gridConfig.remoteOperations = {
+            "paging": true
+        };
         gridConfig.scrolling = {
             "mode": 'none'
         };
@@ -51,35 +106,9 @@ class agentLogController extends businessUnitAutoSampling {
             $log.info('onContentReady');
             superOnContentReady(e);
         };
-        gridConfig.onRowClick = (e) => {
-            $log.info('onRowClick', e);
-            //probably show the log in a memo!
-        };
-        gridConfig.stateStoring = initGridStateStoring(self, self.gridAgentLogContainer, self.gridAgentLogGenericName);
-        gridConfig.onToolbarPreparing = (e) => {
-            getToolBarConfig(e, self, self.gridAgentLogContainer, self.gridAgentLogGenericName, self.gridConfigList, self.vari[0]);
-        };
         return gridConfig;
     }
 
-    getAgentLog() {
-        if (this.objectIsEmpty(this.domain.agentData)) {
-            return;
-        }
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "serviceType":  SERVICE_TYPE,
-            "processType":  SERVICE_TYPE,
-            "agentType":    AGENT_TYPE
-        };
-        this.autoSamplingAgentLogService.getAgentLog(params).then(data => {
-            if (data.agentLogList) {
-                this.agentLogList = data.agentLogList;
-            } else {
-                this.agentLogList = [];
-            }
-        });
-    }
     changeStatus() {
         const agent = this.domain.agentData;
 
@@ -123,27 +152,24 @@ class agentLogController extends businessUnitAutoSampling {
     }
 
     refreshLogs() {
-        var lastLogId = Math.max.apply(Math, this.agentLogList.map(function(o) {
-            return o.agentLogDetailId;
-        }));
+        $("#" + this.gridAgentLogContainer).dxDataGrid('instance').refresh();
+        if (this.domain.agentData) {
+            this.refreshDataFields();
+        }
+    }
 
+    refreshDataFields() {
         let params = {
-            "businessUnit":  this.userData.businessUnit,
-            "serviceType":   this.domain.agentData.mrpType,
-            "processType":   this.domain.agentData.interfaceType,
-            "agentType":     this.domain.agentData.agentType,
             "agentStatusPk": this.domain.agentData.agentStatusPk,
-            "lastLogId":     lastLogId
+            "businessUnit":  this.userData.businessUnit
         };
-
-        this.dataService.getAgentLogUpdates(params)
+        this.dataService.getAgentInfo(params)
             .then(result => result.data)
             .then(data => {
                 if (data.message) {
                     this.showWarningMessage(data.message);
-                } else {
-                    this.agentLogList = data.agentLogList.concat(this.agentLogList);
-                    this.domain.agentData = data.agentInfoList[0];
+                } else if (data.agentInfoList && data.agentInfoList.length) {
+                    lodash.merge(this.domain.agentData, data.agentInfoList[0]);
                 }
             });
     }

@@ -533,6 +533,7 @@ class NcApprovalsController extends NonconformanceController {
     }
 
     changeState () {
+        this.clearSelectedLetterAndLine();
         if ( this.ncRecord.ncStatus == 'WA' ) {
             super.navigateToPage( 'ncapprovals' );
             // this.$state.go('app.nonconformance.ncapprovals');

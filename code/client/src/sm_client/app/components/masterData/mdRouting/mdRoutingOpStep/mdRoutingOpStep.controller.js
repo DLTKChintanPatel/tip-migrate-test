@@ -1,4 +1,4 @@
-// LINT_TAG 42573FBC24F44FABA471314846366CFFD039BCF333BBC29B560F2D4AA32EB35F
+// LINT_TAG A8BE5B88800147953C7701C49000D8B685FED0B8C3804D3D71BE48B7637C74CF
 'use strict';
 import mdRoutingController from '../mdRouting.controller';
 import GridController from '../../../grid/grid.controller';
@@ -441,7 +441,7 @@ class mdRoutingOpStepController extends mdRoutingController {
                         template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openOperationFindForm(${options.rowIndex})">`;
                         template += `</i>`;
-                        cellElement.append(self.$compile(template)(self.scope));
+                        cellElement.append(self.$compile(template)(self.$scope));
                     };
                 }
             });
