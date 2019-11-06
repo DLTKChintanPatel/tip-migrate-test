@@ -40,7 +40,7 @@
         <div class="col-md-4 col-sm-4">
             <div class="equal-margin has-feedback">
                 <label>{{ vm.vari[0].OPERATION_CODE}}</label><span class="required" ng-show="vm.domain.isCreatingNewSpecificInstruction">*</span>
-                <input id="operationCodeField" type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" class="form-control  uppercase" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction" name="operationCodeField" autocomplete="off"><span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input id="operationCodeField" type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.operationCode" capitalize="true" class="form-control  uppercase" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction" name="operationCodeField" autocomplete="off"><span ng-click="vm.openOperationFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].PART_NUMBER}}</label>

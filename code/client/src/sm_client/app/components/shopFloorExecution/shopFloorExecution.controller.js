@@ -1,4 +1,4 @@
-// LINT_TAG D940459C61CA440561DED21F29896835E1D466D38867F05C051308B11BE8C650
+// LINT_TAG 3D2C35F9313791CC69EBEB052E52C7ECDD277631742208F7EE8DFD471E085A5
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3076,7 +3076,7 @@ class ShopFloorExecutionController extends ComponentController {
         this.checkForTimeLapseWarning(true).then(() => {
             let promise1 = this.loadCustomElements();
             Promise.all([ promise1 ]).then(() => {
-                let promise2 = this.getSavedElementsData();
+                let promise2 = this.getSavedElementsDataAll();
                 Promise.all([ promise2 ]).then(() => {
                     if (!this.validateCustomDataCalculationSegment()) {
                         this.$state.go('sfeoperations');
@@ -4043,6 +4043,7 @@ class ShopFloorExecutionController extends ComponentController {
             "moduleFk":   this.domain.currentOperationInfo.operation.goperationPk,
             "moduleRev":  this.domain.currentOperationInfo.woOperationStepRecord.opcodeRevision,
             "moduleName": "SN",
+            "screenName": "shopData"
         };
         this.customDataCaptureView = [];
         this.pieceLevelDataCaptureView = [];
@@ -4374,6 +4375,49 @@ class ShopFloorExecutionController extends ComponentController {
                         self.incompleteSerialNumbers = data.data.gSerialUnassigned;
                     }
                     self.updatePieceLevelElementsData(dataFromDb);
+                }
+            });
+        }
+    }
+
+    getSavedElementsDataAll(snTransHistSn) {
+        if (this.domain.currentOperationInfo.woOperationStepRecord.stepSn) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "stepSn":       this.domain.currentOperationInfo.woOperationStepRecord.stepSn
+            };
+            return this.shopFloorExecutionService.getMinStepSn(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    this.elementIdSn = data.stepSn;
+                    return this.getSavedElementsDataAllByMinStepSn(data.stepSn, snTransHistSn); // ModuleSn
+                }
+            });
+        }
+    }
+
+    getSavedElementsDataAllByMinStepSn(minStepSn, snTransHistSn) {
+        if (minStepSn) {
+            let params = {
+                "moduleSn":      minStepSn,
+                "snTransHistSn": snTransHistSn,
+                "businessUnit":  this.userData.businessUnit
+            };
+            return this.shopFloorExecutionService.getSavedCustomElementDataForSnAll(params).then(data => {
+                let message = data.message;
+                if (message) {
+                    this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                    angular.element('#sfeWarningMess').modal('show');
+                } else {
+                    $log.info('customElementsData', data.customElementsData);
+                    if (data.customElementsData) {
+                        this.customElementsDataFromDb = data.customElementsData;
+                        this.updateView(data.customElementsData);
+                        return this.getSerialsToDisplayPieceLevelData(data.customElementsData);
+                    }
                 }
             });
         }
@@ -4743,6 +4787,7 @@ class ShopFloorExecutionController extends ComponentController {
                         break;
                     }
                 }
+                data.screenName = "shopData";
                 customElementDataDTO.push(data);
             });
         }
@@ -4836,6 +4881,7 @@ class ShopFloorExecutionController extends ComponentController {
                         }
                     }
                     if (data) {
+                        data.screenName = "shopData";
                         customElementDataDTO.push(data);
                     }
                 }
