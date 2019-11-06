@@ -1,4 +1,4 @@
-// LINT_TAG 72DCA4E2AF309D650C8503C236F9E5A996A4C7EEF1DD909F36F31360B1637C0A
+// LINT_TAG 31813439C94BE553882B902801ADA704E3C315ED91DAB27F9888EA02AB7F8D6A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -132,7 +132,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
-import com.tiptech.tipqaservices.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
@@ -176,7 +176,7 @@ import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDT
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
 import com.tiptech.tipqadatamodel.dto.WorkOrderRequestDTO;
-import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
+//import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
@@ -984,8 +984,10 @@ public class ShopFloorService {
             }
             
             //get custom element data
-            CustomElementGetSaveDataRequestDTO custElementRequest = new CustomElementGetSaveDataRequestDTO();
-            inst.setCustomElementsData(customDataCaptureService.getSnCustomElementsData(custElementRequest).getCustomElementsData());
+            //CustomElementGetSaveDataRequestDTO custElementRequest = new CustomElementGetSaveDataRequestDTO();
+            CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SN", null, 0L, temp.getBusinessUnit());
+            inst.setCustomElementsData(customDataCaptureService.getElementsByCustomRecord(custElementReq).getElements());
+            //inst.setCustomElementsData(customDataCaptureService.getSnCustomElementsData(custElementRequest).getCustomElementsData());
 
             response.setInstructionData( inst );
         }
@@ -3362,7 +3364,7 @@ public class ShopFloorService {
     private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk) {
         try{
             long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
-            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit);
+            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, null);
             return customData != null ? customData.getDateValue() : null;
         } catch (NullPointerException e){
             return null;

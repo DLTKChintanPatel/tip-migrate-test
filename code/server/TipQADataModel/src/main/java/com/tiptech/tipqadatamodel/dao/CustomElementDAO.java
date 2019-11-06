@@ -1,4 +1,4 @@
-// LINT_TAG D923DC82AA41CEEB45099CB6745FADA1AB52654294E80D88B2C48BBCEEEF5755
+// LINT_TAG A86BA7A7F4C145EFF42AC46B7B43494C752ABD921CF7E39D43C7C9EA282EDB67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -66,7 +66,7 @@ public class CustomElementDAO extends BaseDAO {
         return result;
     }
     
-    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit) {
+    public SnCustomData getAlreadySnSavedDataForElement(long elementId, long snsn, String serialNum, String businessUnit, String screenName) {
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxRevisionQuery = DetachedCriteria.forClass(SnCustomData.class);
         Projection proj = Projections.max("revision");
@@ -82,8 +82,14 @@ public class CustomElementDAO extends BaseDAO {
         if(!StringHelper.isNullorEmpty(serialNum)) {
             cr.add(Restrictions.eq("serialNum", serialNum));
         }
+        if(!StringHelper.isNullorEmpty(screenName)) {
+            cr.add(Restrictions.eq("screenName", screenName));
+        } else {
+            cr.add(Restrictions.eq("screenName", screenName));
+        }
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Subqueries.propertyEq("revision", maxRevisionQuery));
+        cr.add(Restrictions.eq("screenName", screenName));
         SnCustomData result = (SnCustomData) cr.uniqueResult();
         if(!isNull(result)) {
            session.evict(result);   //Detach object from hibernate so further updateRelation will not persist in database
@@ -315,6 +321,45 @@ public class CustomElementDAO extends BaseDAO {
             query.setParameter("screenName", screenName);
         } else {
            query.setParameter("screenName", "shopData"); 
+        }
+        List<SnCustomData> result = query.list();
+        return result;
+    }
+     
+    public List<SnCustomData> getSnCustomElementsDataAll(long snsn, long snTransHistSn, List<Long> elementIdList, String businessUnit, String screenName) {
+        StringBuilder sql = new StringBuilder(2048);
+        sql.append("SELECT A.*\n" +
+                        "FROM SN_CUSTOM_DATA A\n" +
+                        "LEFT JOIN SN_CUSTOM_DATA B\n" +
+                        "ON A.ELEMENT_ID   = B.ELEMENT_ID\n" +
+                        "AND A.BUSINESS_UNIT   = B.BUSINESS_UNIT\n" +
+                        "AND A.SNSN        = B.SNSN\n" +
+                        "AND ((A.SERIAL_NUM  = B.SERIAL_NUM) OR (A.SERIAL_NUM IS NULL OR A.SERIAL_NUM = ''))\n");
+        sql.append("AND A.REVISION    < B.REVISION\n" +
+                        "WHERE B.REVISION  IS NULL\n" +
+                       // "AND A.ELEMENT_ID IN (:elementIdList)\n" +
+                        "AND A.BUSINESS_UNIT = :businessUnit\n");
+        if(snTransHistSn != 0) {
+//            sql.append("AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn \n");
+//            sql.append("AND A.SNSN = 0 \n");
+              sql.append("AND (A.SNSN = :snsn AND A.SN_TRANS_HIST_SNSN = 0 AND A.SERIAL_NUM IS NOT NULL) OR (A.SNSN = 0 AND A.SN_TRANS_HIST_SNSN = :snTransHistSnsn) \n");
+        } else {
+            sql.append("AND A.SNSN = :snsn \n");
+        }
+        if(!StringHelper.isNullorEmpty(screenName)){
+            sql.append("AND A.SCREEN_NAME = :screenName \n");
+        }
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.addEntity(SnCustomData.class);
+        query.setParameter("businessUnit", businessUnit);
+        //query.setParameterList("elementIdList", elementIdList);
+        if(snTransHistSn != 0) {
+            query.setParameter("snTransHistSnsn", snTransHistSn);
+        }
+        query.setParameter("snsn", snsn);
+        if(!StringHelper.isNullorEmpty(screenName)){
+            query.setParameter("screenName", screenName);
         }
         List<SnCustomData> result = query.list();
         return result;

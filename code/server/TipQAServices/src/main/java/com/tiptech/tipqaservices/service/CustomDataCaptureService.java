@@ -1,4 +1,4 @@
-// LINT_TAG B2E002CD96622D215F3DB336197E40BCC75195A31B4FA8DC1F271C71957AABCA
+// LINT_TAG 6630A18EEAADBD34C98FEF3B3CE01C2F92CA9E43F38121D94E816A5ED0EF07CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,7 +73,7 @@ import com.tiptech.tipqaservices.dto.CustomElementActivationResponseDTO;
 import com.tiptech.tipqaservices.dto.CustomElementAuditTrailRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementCreateResponseDTO;
-import com.tiptech.tipqaservices.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.SnCustomElementDataDTO;
 import com.tiptech.tipqaservices.dto.CustomElementDeleteRequestDTO;
@@ -863,6 +863,14 @@ public class CustomDataCaptureService {
         return response;
     }
     
+    public CustomElementGetSaveDataResponseDTO getSnCustomElementsDataAll(CustomElementGetSaveDataRequestDTO request) throws SQLException{
+        CustomElementGetSaveDataResponseDTO response = new CustomElementGetSaveDataResponseDTO();
+        List<Long> elementIdList = request.getElementId();
+        List<SnCustomData> savedData = customElementDao.getSnCustomElementsDataAll(request.getModuleSn(), request.getSnTransHistSn(), elementIdList, request.getBusinessUnit(), null);
+        response.setCustomElementsData(savedData);
+        return response;
+    }
+    
     //For NC
     public NcCustomDataGetResponseDTO getNcCustomElementsData(NcCustomDataGetRequestDTO request) throws SQLException{
         NcCustomDataGetResponseDTO response = new NcCustomDataGetResponseDTO();
@@ -1313,7 +1321,7 @@ public class CustomDataCaptureService {
         String template = "The condition '$condDesc$' has been met for the following:\nWork Order: $workOrder$\nOperation Code: $operationCode$\nStep Order: $stepOrder$";
 
         for(SnCustomElementDataDTO elementData : elementDataList){
-            SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn, elementData.getSerialNum(), businessUnit);
+            SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), moduleSn, elementData.getSerialNum(), businessUnit, screenName);
             SnCustomData snCustomData = new SnCustomData();
             if(snCustomDataOld != null) {
                 BeanUtils.copyProperties(snCustomDataOld, snCustomData);
@@ -1341,7 +1349,7 @@ public class CustomDataCaptureService {
             snCustomData.setElapsedTime(elementData.getElapsedTime());
             snCustomData.setWhoModified(whoModified);
             snCustomData.setDateModified(dateUtils.getCurrentDBDate()); 
-            if(StringHelper.isNullorEmpty(screenName)){
+            if(StringHelper.isNullorEmpty(screenName) ){
                 snCustomData.setScreenName("shopData");
             } else {
                 snCustomData.setScreenName(screenName);
@@ -1472,7 +1480,8 @@ public class CustomDataCaptureService {
         if(snCustomDataList != null) {
             for(SnCustomData elementData : snCustomDataList){
                 if(StringHelper.isNullorEmpty(elementData.getSerialNum())) {
-                    SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit());
+                    
+                    SnCustomData snCustomDataOld = customElementDao.getAlreadySnSavedDataForElement(elementData.getElementId(), elementData.getSnsn(), elementData.getSerialNum(), elementData.getBusinessUnit(), elementData.getScreenName());
                     if(snCustomDataOld != null) {
                         //Create transaction record
                         SnCustomData snCustomDataTrans = new SnCustomData();

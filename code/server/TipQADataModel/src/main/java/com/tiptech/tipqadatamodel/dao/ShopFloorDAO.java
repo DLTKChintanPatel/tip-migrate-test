@@ -1,4 +1,4 @@
-// LINT_TAG 2762B336A982D1F6D440814CD473B9455FFF46E19EE6BE36DD595DA0B3AC7EEC
+// LINT_TAG 346AA8FC9CA37E44354D0C9FBB78F4D4B138A8E24251D1906B4EB2CB8C81BAAC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -843,7 +843,7 @@ public class ShopFloorDAO extends BaseDAO {
         List<SnSpecInstructions> response = new ArrayList<>();
 
         StringBuilder sql = new StringBuilder( 512 );
-        sql.append( "SELECT SI.* \n"
+        sql.append( "SELECT DISTINCT SI.* \n"
                 + " FROM SN_TRANS_SPEC_INST_REL SREL \n"
                 + " LEFT JOIN SN_SPEC_INSTRUCTIONS SI \n"
                 + " ON (    SI.SPEC_INST_SN = SREL.SPEC_INST_SN \n"
