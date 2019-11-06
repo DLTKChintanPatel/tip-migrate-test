@@ -2791,14 +2791,19 @@ public class NonconformanceService {
         if("WCL".equals(newNcStatus) || "WA".equals(newNcStatus) || "WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
             fetched.setNcDateCls(null);
         }
-        if("WA".equals(newNcStatus) || "WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
+        if( "WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) { //"WA".equals(newNcStatus) 
             fetched.setNcDateAppr(null);
         }
-        if("WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
-            fetched.setNcDateDis(null);
-        }
+        // DDD: I think we should not clear date of current statuses. Should only be clearing later statuses
+//        if("WD".equals(newNcStatus) || "WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
+//            fetched.setNcDateDis(null);
+//        }
         if("WCA".equals(newNcStatus) || "NEW".equals(newNcStatus)) {
             fetched.setNcDatePre(null);
+//            fetched.setNcDateCca(null);
+            fetched.setNcDateDis(null);
+        }
+        if("NEW".equals(newNcStatus)){
             fetched.setNcDateCca(null);
         }
 
@@ -3920,7 +3925,7 @@ public class NonconformanceService {
         String[] ignorePropertiesArr = getNullPropertyNames(updates);
         //mob 4/5/16 #32246: Exclude ncDateCreat during updateRelation; it doesn't need to be updated and causes data loss.
         if (fetched.getRevision() > 0) {
-            ignorePropertiesArr = (String[])ArrayUtils.addAll(getNullPropertyNames(updates), new String[]{"ncDateCreat","ncDateCca","ncDateAppr","ncDateCls","ncDateDis"});
+            ignorePropertiesArr = (String[])ArrayUtils.addAll(getNullPropertyNames(updates), new String[]{"ncDateCreat"});
         }
 
         BeanUtils.copyProperties(updates, fetched, ignorePropertiesArr);
@@ -4132,7 +4137,7 @@ public class NonconformanceService {
                 processNcToWCL(aNonconformance, acIdsBumObj, response, ncTypeHistObj);
             } else {
                 aNonconformance.setNcStatus("WA");
-
+                aNonconformance.setNcDateAppr(dateUtils.getCurrentDBDate());
                 if ((!isNull(approvalGroups) && !approvalGroups.isEmpty()) || !isNullorEmpty(req.getNcWhoResp())) {
 //                    HashMap<String, NcAppr> ncApprList = new HashMap<>();
                     boolean found = false;
