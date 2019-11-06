@@ -9371,6 +9371,9 @@ SKIP_PARAMETERS = Skip Parameters
 LOW_LEVEL_PART_NUM_DOES_NOT_EXIST=No Lower Level Component Part Number exists on the Traceable Configuration for this Inventory Item Number's Part Number. Unable to Continue
 SERIAL_NUMBER_AVAILABLE_AND_NOT_ALLOCATED = There are %1% Serial Numbers available. %2% of them  are not allocated.
 V_TYPE_APPLIES_TO_SI = Applies to Source Inspection
+NC_DISC_DESC_NOT_ENTERED=A Nonconformance Discrepancy Description has not been entered for line
+FIND_WORK_ORDER_TYPE = Find Work Order Type
+NO_RELATION_EXIST_RELATED_TO_WORK_ORDER = There is no related records exist for Work Order
 NC_DISC_DESC_NOT_ENTERED=A Nonconformance Discrepancy Description has not been entered for linePLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Order Number
 PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Order NumberADD_A_ROUTING_AND_ASSOCIATED_INSTRUCTION_FROM_A_DIFFERENT_PART_NUMBER_AND_OR_PART_REVISION = You are about to add a Routing and Associated Instruction from a different Part Number and/or Part Revision %1%. The Specific Instructions will be cloned and updated to the current Plan Part Number and Part Revision. Do you wish to continue?PRIOR_PLAN_ON_HOLD = Prior Plan on Hold
 DUPLICATE_CUSTOM_ELEMENT_ADDED = Duplicate Custom Element Exists
