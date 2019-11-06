@@ -1,4 +1,4 @@
-// LINT_TAG 9E15D101B10E96D31D272BDCACC59B9A3E757D6F290B650F63704B4D4220E82E
+// LINT_TAG 1D4CE643C3966F9A4E61D1BAF58AC1BC9D5E380A203E5DF136C4EBCFB893E70
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -34,9 +34,18 @@ public class GtTransUse  extends DomainBase {
      private String inToolType;
      private String parentToolNum;
      private String gtStatusCode;
+     private String inPrimaryLocContact;
+     private String inSecondaryLocContact;
+     private String inAlternateLocContact;
      private String inPrimaryGtLocContact;
      private String inSecondaryGtLocContact;
      private String inAlternateGtLocContact;
+     private String outPrimaryLocContact;
+     private String outSecondaryLocContact;
+     private String outAlternateLocContact;
+     private String outPrimaryGtLocContact;
+     private String outSecondaryGtLocContact;
+     private String outAlternateGtLocContact;
 
     public GtTransUse() {
     }
@@ -259,7 +268,76 @@ public class GtTransUse  extends DomainBase {
     public void setInAlternateGtLocContact(String inAlternateGtLocContact) {
         this.inAlternateGtLocContact = inAlternateGtLocContact;
     }
-    
+
+    public String getInPrimaryLocContact() {
+        return inPrimaryLocContact;
+    }
+
+    public void setInPrimaryLocContact(String inPrimaryLocContact) {
+        this.inPrimaryLocContact = inPrimaryLocContact;
+    }
+
+    public String getInSecondaryLocContact() {
+        return inSecondaryLocContact;
+    }
+
+    public void setInSecondaryLocContact(String inSecondaryLocContact) {
+        this.inSecondaryLocContact = inSecondaryLocContact;
+    }
+
+    public String getInAlternateLocContact() {
+        return inAlternateLocContact;
+    }
+
+    public void setInAlternateLocContact(String inAlternateLocContact) {
+        this.inAlternateLocContact = inAlternateLocContact;
+    }
+
+    public String getOutPrimaryLocContact() {
+        return outPrimaryLocContact;
+    }
+
+    public void setOutPrimaryLocContact(String outPrimaryLocContact) {
+        this.outPrimaryLocContact = outPrimaryLocContact;
+    }
+
+    public String getOutSecondaryLocContact() {
+        return outSecondaryLocContact;
+    }
+
+    public void setOutSecondaryLocContact(String outSecondaryLocContact) {
+        this.outSecondaryLocContact = outSecondaryLocContact;
+    }
+
+    public String getOutAlternateLocContact() {
+        return outAlternateLocContact;
+    }
+
+    public void setOutAlternateLocContact(String outAlternateLocContact) {
+        this.outAlternateLocContact = outAlternateLocContact;
+    }
+
+    public String getOutPrimaryGtLocContact() {
+        return outPrimaryGtLocContact;
+    }
+
+    public void setOutPrimaryGtLocContact(String outPrimaryGtLocContact) {
+        this.outPrimaryGtLocContact = outPrimaryGtLocContact;
+    }
+
+    public String getOutSecondaryGtLocContact() {
+        return outSecondaryGtLocContact;
+    }
+
+    public void setOutSecondaryGtLocContact(String outSecondaryGtLocContact) {
+        this.outSecondaryGtLocContact = outSecondaryGtLocContact;
+    }
+
+    public String getOutAlternateGtLocContact() {
+        return outAlternateGtLocContact;
+    }
+
+    public void setOutAlternateGtLocContact(String outAlternateGtLocContact) {
+        this.outAlternateGtLocContact = outAlternateGtLocContact;
+    }
 }
-
-

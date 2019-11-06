@@ -36,5 +36,11 @@
     <property name="ncnumber" type="string">
       <column length="10" name="NCNUMBER"/>
     </property>
+    <property name="qaOrderNumber" type="string">
+      <column length="50" name="QA_ORDER_NUMBER"/>
+    </property>
+    <property name="hostOrderNumber" type="string">
+      <column length="50" name="HOST_ORDER_NUMBER"/>
+    </property>
   </class>
 </hibernate-mapping>

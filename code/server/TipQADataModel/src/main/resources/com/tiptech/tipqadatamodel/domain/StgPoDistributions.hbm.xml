@@ -25,6 +25,9 @@
         <property name="projectId" type="java.lang.Long">
           <column name="PROJECT_ID" precision="10" scale="0"/>
         </property>
+        <property name="taskId" type="java.lang.Long">
+          <column name="TASK_ID" precision="10" scale="0"/>
+        </property>
         <property name="poNumber" type="string">
           <column name="PO_NUMBER" length="20"/>
         </property>

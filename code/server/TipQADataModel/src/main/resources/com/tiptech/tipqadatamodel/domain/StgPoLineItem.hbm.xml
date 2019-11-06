@@ -106,6 +106,9 @@
         <property name="purchaseText" type="clob">
             <column name="PURCHASE_TEXT"/>
         </property>
+        <property name="processDate" type="timestamp">
+            <column name="PROCESS_DATE" length="8"/>
+        </property>
     </class>
 </hibernate-mapping>
 

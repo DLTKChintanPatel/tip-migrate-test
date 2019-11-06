@@ -1,4 +1,4 @@
-// LINT_TAG 325DDA4B62D5571B398CDE1EB1FFB9155EEAF0A9CE50ABDA063723357FEA64CF
+// LINT_TAG 734BF0074C4D97F04A2FF7C80AC064AB47433DAAF815953B59A4774C51DED90A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3303,6 +3303,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgPoLineItem.setSupplierPartNumber((String) queryResult[16]);
                         stgPoLineItem.setPoLineStatus(poLineStatus);
                         stgPoLineItem.setInspRequired((String) queryResult[19]);
+                        stgPoLineItem.setProcessDate((Date) queryResult[20]);
                         stgPoLineItem.setPurchaseType((String) queryResult[21]);
                         stgPoLineItem.setTransType("A");
 
@@ -3661,7 +3662,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgOperation.setDepartmentCode((String) queryResult[4]);
                         stgOperation.setDepartmentId((queryResult[5] != null) ? ((BigDecimal) queryResult[5]).longValue() : 0L);  // default not given
                         stgOperation.setStandardOperationId((queryResult[6] != null) ? ((BigDecimal) queryResult[6]).longValue() : 0L);
-
+                        stgOperation.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        Date currentDateTime = dateUtils.getDateTime();
+                        stgOperation.setDateModified(currentDateTime);
+                        
                         response = stgOperationDAO.saveOperation(stgOperation, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
                             currentDate = hostRecordDate;

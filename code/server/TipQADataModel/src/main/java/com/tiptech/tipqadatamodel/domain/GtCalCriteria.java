@@ -1,4 +1,4 @@
-// LINT_TAG 85D00C8C40A5D3BFBDA223D9022CC34CC516F0A85608511C6E8BF47368B1CCAE
+// LINT_TAG 7A09684DE35E46CA89E2D333C222926266A4C0BDFDA80635251B6CB57E4748C1
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -58,12 +58,17 @@ public class GtCalCriteria  extends DomainBase {
      private String allowAttributeSpecs;
      private String appliesToPmUses;
      private String appliesToPmIntervals;
+     private Long minimumDecimalPrecision;
 
     public GtCalCriteria() {
     }
 
 	
-    public GtCalCriteria(long gtCalCriteriaPk, long critSn, String toolNum, String critCode, long critRev, String measurementReq, String alwNumValues, String newArticle, String calArticle, long attachmentGrp, String businessUnit, String passFailRequired, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals) {
+    public GtCalCriteria(long gtCalCriteriaPk, long critSn, String toolNum, String critCode, long critRev, String measurementReq, String alwNumValues, String newArticle, 
+            String calArticle, long attachmentGrp, String businessUnit, String passFailRequired, String appliesToPmNewArticle, String appliesToPmMonthly, 
+            String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, 
+            String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, String allowAttributeSpecs, 
+            String appliesToPmUses, String appliesToPmIntervals) {
         this.gtCalCriteriaPk = gtCalCriteriaPk;
         this.critSn = critSn;
         this.toolNum = toolNum;
@@ -92,7 +97,14 @@ public class GtCalCriteria  extends DomainBase {
         this.appliesToPmUses = appliesToPmUses;
         this.appliesToPmIntervals = appliesToPmIntervals;
     }
-    public GtCalCriteria(long gtCalCriteriaPk, long critSn, String toolNum, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String newArticle, String calArticle, Long instMtsn, Long critCodeOrder, String skillLevel, String classification, long attachmentGrp, String businessUnit, String passFailRequired, String units2, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals) {
+    public GtCalCriteria(long gtCalCriteriaPk, long critSn, String toolNum, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, 
+            Date critDate, String whoModified, BigDecimal specMin, BigDecimal specMax, BigDecimal target, String newArticle, String calArticle, Long instMtsn, 
+            Long critCodeOrder, String skillLevel, String classification, long attachmentGrp, String businessUnit, String passFailRequired, String units2, 
+            String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, 
+            long attachmentGrpTemplate, String appliesToPmWeekly, BigDecimal negativeTolerance, BigDecimal bilateralTolerance, BigDecimal positiveTolerance, 
+            String measurementType, String toleranceType, String preloadQtyType, Long numberRowsPerPiece, long attachmentGrpViewable, String gdtPrimary, 
+            String gdtDescription, String toolNumbersRequired, Long minimumNumberToolsRequired, String componentPartNumber, String allowAttributeSpecs, 
+            String appliesToPmUses, String appliesToPmIntervals, Long minimumDecimalPrecision) {
        this.gtCalCriteriaPk = gtCalCriteriaPk;
        this.critSn = critSn;
        this.toolNum = toolNum;
@@ -139,9 +151,15 @@ public class GtCalCriteria  extends DomainBase {
        this.allowAttributeSpecs = allowAttributeSpecs;
        this.appliesToPmUses = appliesToPmUses;
        this.appliesToPmIntervals = appliesToPmIntervals;
+       this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
 
-    public GtCalCriteria(long gtCalCriteriaPk, long critSn, String toolNum, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, Date critDate, String whoModified, String newArticle, String calArticle, Long instMtsn, Long critCodeOrder, long attachmentGrp, String businessUnit, String passFailRequired, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, String measurementType, String toleranceType, String preloadQtyType, long attachmentGrpViewable, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String appliesToPmUses, String appliesToPmIntervals) {
+    public GtCalCriteria(long gtCalCriteriaPk, long critSn, String toolNum, String critCode, long critRev, String critDesc, String measurementReq, String alwNumValues, 
+            Date critDate, String whoModified, String newArticle, String calArticle, Long instMtsn, Long critCodeOrder, long attachmentGrp, String businessUnit, 
+            String passFailRequired, String appliesToPmNewArticle, String appliesToPmMonthly, String appliesToPmQuarterly, String appliesToPmSemiAnnual, 
+            String appliesToPmAnnual, long attachmentGrpTemplate, String appliesToPmWeekly, String measurementType, String toleranceType, String preloadQtyType, 
+            long attachmentGrpViewable, String toolNumbersRequired, Long minimumNumberToolsRequired, String allowAttributeSpecs, String appliesToPmUses, 
+            String appliesToPmIntervals) {
         this.gtCalCriteriaPk = gtCalCriteriaPk;
         this.critSn = critSn;
         this.toolNum = toolNum;
@@ -502,6 +520,11 @@ public class GtCalCriteria  extends DomainBase {
         this.appliesToPmIntervals = appliesToPmIntervals;
     }
 
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
 }
-
-

@@ -1,4 +1,4 @@
-// LINT_TAG D892C4BD71E176A58BD85A08595E7F40CA0BB376C5CA125B4715BB819FF82C14
+// LINT_TAG E4E60CA087789348F9B8887053B1668B35A2326DE602D60252458D9A3F94D1EE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -42,6 +42,7 @@ public class SpcCommCritHist  extends DomainBase {
      private long attachmentGrp;
      private String businessUnit;
      private Long spcCommCritPk;
+     private Long minimumDecimalPrecision;
 
     public SpcCommCritHist() {
     }
@@ -59,7 +60,10 @@ public class SpcCommCritHist  extends DomainBase {
         this.attachmentGrp = attachmentGrp;
         this.businessUnit = businessUnit;
     }
-    public SpcCommCritHist(long spcCommCritHistPk, long critSn, String critCode, long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, String whoModified, Long sampleSize, BigDecimal specMin, BigDecimal target, BigDecimal specMax, String units2, Long displayOrder, Long instMtsn, BigDecimal xlcl, BigDecimal xucl, BigDecimal rlcl, BigDecimal rucl, Long numSubgroups, String chartLimitStyle, String chartType, BigDecimal pchartFracDef, String pchartPlotLcl, String chartSubtype, String modLinkFrom, long attachmentGrp, String businessUnit, Long spcCommCritPk) {
+    public SpcCommCritHist(long spcCommCritHistPk, long critSn, String critCode, long critRev, String critDesc, BigDecimal aql, String measurementReq, Date critDate, 
+            String whoModified, Long sampleSize, BigDecimal specMin, BigDecimal target, BigDecimal specMax, String units2, Long displayOrder, Long instMtsn, 
+            BigDecimal xlcl, BigDecimal xucl, BigDecimal rlcl, BigDecimal rucl, Long numSubgroups, String chartLimitStyle, String chartType, BigDecimal pchartFracDef, 
+            String pchartPlotLcl, String chartSubtype, String modLinkFrom, long attachmentGrp, String businessUnit, Long spcCommCritPk, Long minimumDecimalPrecision) {
        this.spcCommCritHistPk = spcCommCritHistPk;
        this.critSn = critSn;
        this.critCode = critCode;
@@ -90,6 +94,7 @@ public class SpcCommCritHist  extends DomainBase {
        this.attachmentGrp = attachmentGrp;
        this.businessUnit = businessUnit;
        this.spcCommCritPk = spcCommCritPk;
+       this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
    
     public long getSpcCommCritHistPk() {
@@ -303,8 +308,13 @@ public class SpcCommCritHist  extends DomainBase {
         this.spcCommCritPk = spcCommCritPk;
     }
 
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
 
-
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
 
 }
 

@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgSerialNum" optimistic-lock="version" table="STG_SERIAL_NUM">
         <comment></comment>
         <id name="serialNumId" type="long">
-            <column name="	SERIAL_NUM_ID" precision="10" scale="0" not-null="true"/>
+            <column name="SERIAL_NUM_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_SERIAL_NUM_SEQ</param>
             </generator>

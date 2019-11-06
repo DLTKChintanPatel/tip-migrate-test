@@ -1,8 +1,12 @@
-// LINT_TAG DD47466533D98DC12468CDE4AFB4852093B023BD36E6407812950223050A437
+// LINT_TAG 791EFD2E4C93471317A97540690A5910363DD5D4CEA1EF224705DA893E4BA249
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -12,7 +16,6 @@ import java.util.Date;
 public class IntGtCalResult  extends DomainBase {
 
 
-     private long intGtCalResultPk;
      private long intGtCalResultSn;
      private long intGtCalRecordSn;
      private String businessUnit;
@@ -36,13 +39,15 @@ public class IntGtCalResult  extends DomainBase {
      private String transType;
      private Boolean errorCode;
      private Clob errorMsg;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date hostLastImportDate;
 
     public IntGtCalResult() {
     }
 
 	
-    public IntGtCalResult(long intGtCalResultPk, long intGtCalResultSn, long intGtCalRecordSn, String businessUnit, long critSn, long critRev, long revision, String isTextRevised, String RStatus, String transType) {
-        this.intGtCalResultPk = intGtCalResultPk;
+    public IntGtCalResult(long intGtCalResultSn, long intGtCalRecordSn, String businessUnit, long critSn, long critRev, long revision, String isTextRevised, String RStatus, String transType) {
         this.intGtCalResultSn = intGtCalResultSn;
         this.intGtCalRecordSn = intGtCalRecordSn;
         this.businessUnit = businessUnit;
@@ -53,8 +58,9 @@ public class IntGtCalResult  extends DomainBase {
         this.RStatus = RStatus;
         this.transType = transType;
     }
-    public IntGtCalResult(long intGtCalResultPk, long intGtCalResultSn, long intGtCalRecordSn, String businessUnit, long critSn, long critRev, String passFail, String beforeCal, String afterCal, String loginId, String skillLevel, String operationStatus, Long calResultMtsn, Date revisionDate, String critType, Long critCodeOrder, Long critGroupOrder, long revision, String isTextRevised, String critCode, String RStatus, String transType, Boolean errorCode, Clob errorMsg) {
-       this.intGtCalResultPk = intGtCalResultPk;
+    public IntGtCalResult(long intGtCalResultSn, long intGtCalRecordSn, String businessUnit, long critSn, long critRev, String passFail, String beforeCal, String afterCal, 
+            String loginId, String skillLevel, String operationStatus, Long calResultMtsn, Date revisionDate, String critType, Long critCodeOrder, Long critGroupOrder, 
+            long revision, String isTextRevised, String critCode, String RStatus, String transType, Boolean errorCode, Clob errorMsg, Date hostLastImportDate) {
        this.intGtCalResultSn = intGtCalResultSn;
        this.intGtCalRecordSn = intGtCalRecordSn;
        this.businessUnit = businessUnit;
@@ -78,15 +84,9 @@ public class IntGtCalResult  extends DomainBase {
        this.transType = transType;
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
+       this.hostLastImportDate = hostLastImportDate;
     }
    
-    public long getIntGtCalResultPk() {
-        return this.intGtCalResultPk;
-    }
-    
-    public void setIntGtCalResultPk(long intGtCalResultPk) {
-        this.intGtCalResultPk = intGtCalResultPk;
-    }
     public long getIntGtCalResultSn() {
         return this.intGtCalResultSn;
     }
@@ -249,8 +249,13 @@ public class IntGtCalResult  extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
 
-
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
 
 }
 

@@ -1,5 +1,5 @@
 
-// LINT_TAG 7D2795A419C90E869C22D9E57214022C7D8A6968C183230C21FEFAF01032DD62
+// LINT_TAG EF58B59241FA0D0A2F1B8A0F1DF465C7E86754714D64D36E25F088520BA58971
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -63,6 +63,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
+import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -417,6 +418,9 @@ public class NotificationTemplateService {
     private boolean buildEmailStrings(List<String> emails, StringBuilder sb1, StringBuilder sb2, int limit) {
         boolean result = true;
         for (String email : emails) {
+            if(email == null) {
+                continue;
+            }
             if (sb1.length() + email.length() + MAILSEP.length() > limit) {
                 if (sb2.length() + email.length() + MAILSEP.length() > limit) {
                     logger.error("email address doesn't fit: " + email);
@@ -451,8 +455,13 @@ public class NotificationTemplateService {
             if (agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
                 emailOptions = agentInfo.getAgentOptions().tEmailOptions;
             }
-            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "NC", businessUnitList);
-            
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "NC", businessUnitList);
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if(notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate = null;
+            }
             Map<String, String> emailByLogin = new HashMap<>();
             Map<String, String> nameByLogin = new HashMap<>();
             Set<String> primaryLogins = new HashSet<>();

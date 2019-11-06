@@ -1,8 +1,11 @@
-// LINT_TAG 3033BA6A16598766ACA8D9D201D773FD8DD6222A33A2DEF47733078B86D5FFA0
+// LINT_TAG 2DB429FE7AEBD62DCB863D1DED82072E037AD600CB2FFD3C48E3ACB1613BB957
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
-
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -12,7 +15,6 @@ import java.util.Date;
 public class IntGtTstStation  extends DomainBase {
 
 
-     private long intGtTstStationPk;
      private long intGtTstStationSn;
      private String toolNum;
      private String subToolNum;
@@ -24,13 +26,15 @@ public class IntGtTstStation  extends DomainBase {
      private String transType;
      private Boolean errorCode;
      private Clob errorMsg;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)
+     private Date hostLastImportDate;
 
     public IntGtTstStation() {
     }
 
 	
-    public IntGtTstStation(long intGtTstStationPk, long intGtTstStationSn, String toolNum, String subToolNum, String businessUnit, String RStatus, String transType) {
-        this.intGtTstStationPk = intGtTstStationPk;
+    public IntGtTstStation(long intGtTstStationSn, String toolNum, String subToolNum, String businessUnit, String RStatus, String transType) {
         this.intGtTstStationSn = intGtTstStationSn;
         this.toolNum = toolNum;
         this.subToolNum = subToolNum;
@@ -38,8 +42,8 @@ public class IntGtTstStation  extends DomainBase {
         this.RStatus = RStatus;
         this.transType = transType;
     }
-    public IntGtTstStation(long intGtTstStationPk, long intGtTstStationSn, String toolNum, String subToolNum, String businessUnit, String whoModified, Date dateModified, String reasonModified, String RStatus, String transType, Boolean errorCode, Clob errorMsg) {
-       this.intGtTstStationPk = intGtTstStationPk;
+    public IntGtTstStation(long intGtTstStationSn, String toolNum, String subToolNum, String businessUnit, String whoModified, Date dateModified, String reasonModified, 
+            String RStatus, String transType, Boolean errorCode, Clob errorMsg, Date hostLastImportDate) {
        this.intGtTstStationSn = intGtTstStationSn;
        this.toolNum = toolNum;
        this.subToolNum = subToolNum;
@@ -51,15 +55,9 @@ public class IntGtTstStation  extends DomainBase {
        this.transType = transType;
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
+       this.hostLastImportDate = hostLastImportDate;
     }
    
-    public long getIntGtTstStationPk() {
-        return this.intGtTstStationPk;
-    }
-    
-    public void setIntGtTstStationPk(long intGtTstStationPk) {
-        this.intGtTstStationPk = intGtTstStationPk;
-    }
     public long getIntGtTstStationSn() {
         return this.intGtTstStationSn;
     }
@@ -138,8 +136,13 @@ public class IntGtTstStation  extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
 
-
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
 
 }
 

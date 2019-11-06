@@ -1,4 +1,4 @@
-// LINT_TAG F9D38E9BDF48FFD814C174A5939C7DEF42E98E0274D6A838DD9FAC6FB7A8203A
+// LINT_TAG 9F7CF0D95F0FBEC485145261D2F5F213C8ED321FB01244FE42D9209DC0A65DFD
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -77,7 +77,9 @@ public class GHostTrans extends DomainBase {
     private String locationDitBin;
     private Long taskId; 
     private Long projectId; 
-    private Long locatorId; 
+    private Long locatorId;
+    private String paymentDispDit;
+    
     public GHostTrans() {
         super();
         this.opControlInspection = "F";
@@ -638,4 +640,11 @@ public class GHostTrans extends DomainBase {
         this.locatorId = locatorId;
     }
 
+    public String getPaymentDispDit() {
+        return paymentDispDit;
+    }
+
+    public void setPaymentDispDit(String paymentDispDit) {
+        this.paymentDispDit = paymentDispDit;
+    }
 }

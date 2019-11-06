@@ -9,8 +9,12 @@ and open the template in the editor.
 <hibernate-mapping>
   <class name="com.tiptech.tipqadatamodel.domain.GTaskPlanTemplateUpper" optimistic-lock="version" table="G_TASK_PLAN_TEMPLATE_UPPER">
     <composite-id>
-        <key-property name="templateULSN" column="TEMPLATE_ULSN" type="long" />
-        <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
+        <key-property name="templateULSN" type="long">
+            <column name="TEMPLATE_ULSN" precision="10" scale="0" not-null="true"/>
+        </key-property>
+        <key-property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </key-property>
     </composite-id>
     <property name="templateName" type="string">
       <column length="30" name="TEMPLATE_NAME" not-null="true">

@@ -1,4 +1,4 @@
-// LINT_TAG 855F20050202B58464255EAB9D145AC0396CA84E3761C328D6222B541FA555A9
+// LINT_TAG 25D9FA51B1216B94F9BE7F310AEE77862D747DE62D6669FCCE4EE6D609983AEA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -256,7 +256,8 @@ public class StgWorkOrderDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxSetupSn = DetachedCriteria.forClass(SnSetup.class);
         maxSetupSn.setProjection(Projections.max("snsetupSn"));
-        
+        maxSetupSn.add(Restrictions.eq("businessUnit", businessUnit));
+
         Criteria cr = session.createCriteria(SnSetup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Property.forName("snsetupSn").eq(maxSetupSn));

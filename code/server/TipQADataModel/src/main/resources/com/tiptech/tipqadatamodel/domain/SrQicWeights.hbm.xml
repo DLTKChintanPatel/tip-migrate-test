@@ -2,14 +2,20 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.SrQicWeights" optimistic-lock="version" table="SR_QIC_WEIGHTS">
-    <composite-id>
-      <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3" />
-      <key-property name="srCategory" column="SR_CATEGORY" type="string" length="30" />
-      <key-property name="qicCode" column="QIC_CODE" type="string" length="10" />
-    </composite-id>
-    <property name="qicWeight" type="long">
-      <column name="QIC_WEIGHT" not-null="true" precision="10" scale="0"/>
-    </property>
-  </class>
+    <class name="com.tiptech.tipqadatamodel.domain.SrQicWeights" optimistic-lock="version" table="SR_QIC_WEIGHTS">
+        <composite-id>
+            <key-property name="businessUnit" type="string">
+                <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+            </key-property>
+            <key-property name="srCategory" type="string">
+                <column name="SR_CATEGORY" length="30" not-null="true"/>
+            </key-property>
+            <key-property name="qicCode" type="string">
+                <column name="QIC_CODE" length="10" not-null="true"/>
+            </key-property>
+        </composite-id>
+        <property name="qicWeight" type="long">
+            <column name="QIC_WEIGHT" not-null="true" precision="10" scale="0"/>
+        </property>
+    </class>
 </hibernate-mapping>

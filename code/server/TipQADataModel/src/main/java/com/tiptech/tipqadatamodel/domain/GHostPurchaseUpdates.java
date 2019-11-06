@@ -1,4 +1,4 @@
-// LINT_TAG BD446331036FF322E58B6B2EC08D6D985C9A03EEED888C3A61A6458FCE2E0ABA
+// LINT_TAG BE5922F497EA6A0AF9937D12E296CCA74C68991859519A8D78D0A8DFD56DDEC0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -19,6 +19,7 @@ public class GHostPurchaseUpdates  extends DomainBase {
      private String transtat;
      private String errorMsg;
      private String hostOrganization;
+     private Long releaseNum;
 
     public GHostPurchaseUpdates() {
     }
@@ -33,7 +34,8 @@ public class GHostPurchaseUpdates  extends DomainBase {
         this.inspRequired = inspRequired;
         this.transtat = transtat;
     }
-    public GHostPurchaseUpdates(long GHostPurchaseUpdatesPk, String businessUnit, String poNumber, long poLine, String poLineStatus, String inspRequired, String transtat, String errorMsg, String hostOrganization) {
+    public GHostPurchaseUpdates(long GHostPurchaseUpdatesPk, String businessUnit, String poNumber, long poLine, String poLineStatus, String inspRequired, 
+            String transtat, String errorMsg, String hostOrganization, Long releaseNum) {
        this.GHostPurchaseUpdatesPk = GHostPurchaseUpdatesPk;
        this.businessUnit = businessUnit;
        this.poNumber = poNumber;
@@ -43,6 +45,7 @@ public class GHostPurchaseUpdates  extends DomainBase {
        this.transtat = transtat;
        this.errorMsg = errorMsg;
        this.hostOrganization = hostOrganization;
+       this.releaseNum = releaseNum;
     }
    
     public long getGHostPurchaseUpdatesPk() {
@@ -109,8 +112,13 @@ public class GHostPurchaseUpdates  extends DomainBase {
         this.hostOrganization = hostOrganization;
     }
 
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
 
-
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
 
 }
 

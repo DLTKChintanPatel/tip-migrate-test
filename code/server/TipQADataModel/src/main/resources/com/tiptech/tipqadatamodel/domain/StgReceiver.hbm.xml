@@ -5,7 +5,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.StgReceiver" optimistic-lock="version" table="STG_RECEIVER">
         <comment></comment>
         <id name="receiverId" type="long">
-            <column name="	RECEIVER_ID" precision="10" scale="0" not-null="true"/>
+            <column name="RECEIVER_ID" precision="10" scale="0" not-null="true"/>
             <generator class="native">
                 <param name="sequence">STG_RECEIVER_SEQ</param>
             </generator>

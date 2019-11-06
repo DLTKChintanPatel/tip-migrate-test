@@ -1,4 +1,4 @@
-// LINT_TAG E54E3E95FDDBA349404D59C02EE35E9808ED784634DAD5AB258B58EBAAAF3032
+// LINT_TAG B865AFFB55CFA5A993C104561528EE6472813BCA2A3C81EDAEC7F7F57A07B4B6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -33,6 +33,7 @@ public class GWarehouse  extends DomainBase {
      private String locationMrbBin;
      private String locationScrapBin;
      private String locationDitBin;
+     private String defaultItemType;
 
     public GWarehouse() {
     }
@@ -47,7 +48,9 @@ public class GWarehouse  extends DomainBase {
         this.costpointLeftpadRisn = costpointLeftpadRisn;
         this.RStatus = RStatus;
     }
-    public GWarehouse(long GWarehousePk, String warehouse, String location, String country, String reqBaanAutomation, String businessUnit, String locationAccept, String locationReject, String locationMrb, String reasonCdScrap, String reasonCdReject, String autoCompleteReceiver, String reasonCdDestroy, String costpointPrepend, String costpointLeftpadRisn, String RStatus, String locationScrap, String locationDit) {
+    public GWarehouse(long GWarehousePk, String warehouse, String location, String country, String reqBaanAutomation, String businessUnit, String locationAccept, 
+            String locationReject, String locationMrb, String reasonCdScrap, String reasonCdReject, String autoCompleteReceiver, String reasonCdDestroy, 
+            String costpointPrepend, String costpointLeftpadRisn, String RStatus, String locationScrap, String locationDit, String defaultItemType) {
        this.GWarehousePk = GWarehousePk;
        this.warehouse = warehouse;
        this.location = location;
@@ -66,6 +69,7 @@ public class GWarehouse  extends DomainBase {
        this.RStatus = RStatus;
        this.locationScrap = locationScrap;
        this.locationDit = locationDit;
+       this.defaultItemType = defaultItemType;
     }
    
     public long getGWarehousePk() {
@@ -235,6 +239,11 @@ public class GWarehouse  extends DomainBase {
         this.locationDitBin = locationDitBin;
     }
 
+    public String getDefaultItemType() {
+        return defaultItemType;
+    }
+
+    public void setDefaultItemType(String defaultItemType) {
+        this.defaultItemType = defaultItemType;
+    }
 }
-
-

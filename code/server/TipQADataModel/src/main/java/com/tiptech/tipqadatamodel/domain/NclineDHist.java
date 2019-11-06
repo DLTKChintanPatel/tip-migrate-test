@@ -1,4 +1,4 @@
-// LINT_TAG 2A0D2A21B3925FDCABB82C1AD12EB76EC0F2209AFFA9709C2F8B3C02512F0024
+// LINT_TAG FDB85EF27BD21A62F354904C432A30A150171C9F0A62AEB96DF50D5F885B7F09
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -51,6 +51,7 @@ public class NclineDHist  extends DomainBase {
      private String isInvestAttachmentRevised;
      private String splitToNcnumber;
      private Long nclineDPk;
+     private String subtierSupplier;
 
     public NclineDHist() {
     }
@@ -69,7 +70,11 @@ public class NclineDHist  extends DomainBase {
         this.isInvestTextRevised = isInvestTextRevised;
         this.isInvestAttachmentRevised = isInvestAttachmentRevised;
     }
-    public NclineDHist(long nclineDHistPk, Long ncsn, String ncLetter, Long lineNumber, String causeCode, String disposition, String loginid, BigDecimal lineQty, Long dispMtsn, String dresp, Date ndate, String dispPn, String dispPnSn, Long childDocNcsn, Long ncLetterOrd, String popupComplete, Long attachmentGrp, String businessUnit, BigDecimal costOfQuality, long revision, String isTextRevised, String routeCode, String isPopupRevised, String isAttachmentRevised, String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, String isInvestTextRevised, String isInvestAttachmentRevised, String splitToNcnumber, Long nclineDPk) {
+    public NclineDHist(long nclineDHistPk, Long ncsn, String ncLetter, Long lineNumber, String causeCode, String disposition, String loginid, BigDecimal lineQty, 
+            Long dispMtsn, String dresp, Date ndate, String dispPn, String dispPnSn, Long childDocNcsn, Long ncLetterOrd, String popupComplete, Long attachmentGrp, 
+            String businessUnit, BigDecimal costOfQuality, long revision, String isTextRevised, String routeCode, String isPopupRevised, String isAttachmentRevised, 
+            String detailTaskPlanReq, String isLetterDeleted, String referenceDesignator, Long investigationMtsn, long attachmentGrpInvestigation, 
+            String isInvestTextRevised, String isInvestAttachmentRevised, String splitToNcnumber, Long nclineDPk, String subtierSupplier) {
        this.nclineDHistPk = nclineDHistPk;
        this.ncsn = ncsn;
        this.ncLetter = ncLetter;
@@ -103,6 +108,7 @@ public class NclineDHist  extends DomainBase {
        this.isInvestAttachmentRevised = isInvestAttachmentRevised;
        this.splitToNcnumber = splitToNcnumber;
        this.nclineDPk = nclineDPk;
+       this.subtierSupplier = subtierSupplier;
     }
    
     public long getNclineDHistPk() {
@@ -337,8 +343,13 @@ public class NclineDHist  extends DomainBase {
         this.nclineDPk = nclineDPk;
     }
 
+    public String getSubtierSupplier() {
+        return subtierSupplier;
+    }
 
-
+    public void setSubtierSupplier(String subtierSupplier) {
+        this.subtierSupplier = subtierSupplier;
+    }
 
 }
 

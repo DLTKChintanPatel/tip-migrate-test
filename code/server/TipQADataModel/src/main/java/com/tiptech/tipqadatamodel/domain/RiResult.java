@@ -1,4 +1,4 @@
-// LINT_TAG 8535D036C226618EEA845BEBA2CD883967A4DA493AA5548AE9EEE8F9C4CF5169
+// LINT_TAG A586D3E35A123B34060239070B85F93EC3A24915A262C787DFE544E7C4126E90
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -55,6 +55,12 @@ public class RiResult  extends DomainBase {
      private String defectLocation;
      private long instAttachmentGrp;
      private String sampDiscontinue;
+     private BigDecimal kCriterion;
+     private String critIs100PctRequired;
+     private String currentLevel;
+     private BigDecimal fValue;
+     private BigDecimal kQualityIndex;
+     private BigDecimal fCriterion;
      
     public RiResult() {
         super();
@@ -362,6 +368,52 @@ public class RiResult  extends DomainBase {
     public void setSampDiscontinue(String sampDiscontinue) {
         this.sampDiscontinue = sampDiscontinue;
     }
+
+    public BigDecimal getkCriterion() {
+        return kCriterion;
+    }
+
+    public void setkCriterion(BigDecimal kCriterion) {
+        this.kCriterion = kCriterion;
+    }
+
+    public String getCritIs100PctRequired() {
+        return critIs100PctRequired;
+    }
+
+    public void setCritIs100PctRequired(String critIs100PctRequired) {
+        this.critIs100PctRequired = critIs100PctRequired;
+    }
+
+    public String getCurrentLevel() {
+        return currentLevel;
+    }
+
+    public void setCurrentLevel(String currentLevel) {
+        this.currentLevel = currentLevel;
+    }
+
+    public BigDecimal getfValue() {
+        return fValue;
+    }
+
+    public void setfValue(BigDecimal fValue) {
+        this.fValue = fValue;
+    }
+
+    public BigDecimal getkQualityIndex() {
+        return kQualityIndex;
+    }
+
+    public void setkQualityIndex(BigDecimal kQualityIndex) {
+        this.kQualityIndex = kQualityIndex;
+    }
+
+    public BigDecimal getfCriterion() {
+        return fCriterion;
+    }
+
+    public void setfCriterion(BigDecimal fCriterion) {
+        this.fCriterion = fCriterion;
+    }
 }
-
-

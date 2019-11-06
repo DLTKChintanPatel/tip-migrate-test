@@ -2,63 +2,62 @@
 <!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
 <!-- Generated Oct 27, 2015 7:59:59 AM by Hibernate Tools 4.3.1 -->
 <hibernate-mapping>
-  <class name="com.tiptech.tipqadatamodel.domain.IntCustomerSiteContacts" optimistic-lock="version" table="INT_CUSTOMER_SITE_CONTACTS">
-    <id name="intCustomerSiteContactsPk" type="long">
-      <column name="INT_CUSTOMER_SITE_CONTACTS_PK" precision="10" scale="0"/>
-      <generator class="native">
-          <param name="sequence">INT_CUSTOMER_SITE_CONTACTS_SEQ</param>
-      </generator>
-    </id>
-    <property name="businessUnit" type="string">
-      <column length="3" name="BUSINESS_UNIT" not-null="true">
-        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
-                system.</comment>
-      </column>
-    </property>
-    <property name="customerNumber" type="string">
-      <column length="30" name="CUSTOMER_NUMBER" not-null="true">
-        <comment>Customer Number: A unique identifier established and maintained for each Customer in the system</comment>
-      </column>
-    </property>
-    <property name="hostAddressId" type="string">
-      <column length="20" name="HOST_ADDRESS_ID" not-null="true"/>
-    </property>
-    <property name="hostContactId" type="string">
-      <column length="20" name="HOST_CONTACT_ID" not-null="true"/>
-    </property>
-    <property name="lastName" type="string">
-      <column length="50" name="LAST_NAME" not-null="true"/>
-    </property>
-    <property name="firstName" type="string">
-      <column length="40" name="FIRST_NAME"/>
-    </property>
-    <property name="phoneNumber" type="string">
-      <column length="25" name="PHONE_NUMBER"/>
-    </property>
-    <property name="faxNumber" type="string">
-      <column length="25" name="FAX_NUMBER"/>
-    </property>
-    <property name="emailAddress" type="string">
-      <column length="240" name="EMAIL_ADDRESS"/>
-    </property>
-    <property name="RStatus" type="string">
-      <column length="1" name="R_STATUS" not-null="true"/>
-    </property>
-    <property name="intCustomerSiteContactsSn" type="long">
-      <column name="INT_CUSTOMER_SITE_CONTACTS_SN" not-null="true" precision="10" scale="0">
-        <comment>Unique numeric identifier for each record.</comment>
-      </column>
-    </property>
-    <property name="transType" type="string">
-      <column length="1" name="TRANS_TYPE" not-null="true">
-        <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
-      </column>
-    </property>
-    <property name="errorCode" type="java.lang.Boolean">
-      <column name="ERROR_CODE" precision="1" scale="0"/>
-    </property>
-    <property name="errorMsg" type="clob">
-      <column name="ERROR_MSG"/>
-    </property>
-  </class>
+    <class name="com.tiptech.tipqadatamodel.domain.IntCustomerSiteContacts" optimistic-lock="version" table="INT_CUSTOMER_SITE_CONTACTS">
+        <composite-id>
+            <key-property name="intCustomerSiteContactsSn" type="long">
+                <column name="INT_CUSTOMER_SITE_CONTACTS_SN" not-null="true" precision="10" scale="0">
+                    <comment>Unique numeric identifier for each record.</comment>
+                </column>
+            </key-property>
+            <key-property name="businessUnit" type="string">
+                <column length="3" name="BUSINESS_UNIT" not-null="true">
+                    <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
+                        system.</comment>
+                </column>
+            </key-property>
+        </composite-id> 
+        <property name="customerNumber" type="string">
+          <column length="30" name="CUSTOMER_NUMBER" not-null="true">
+            <comment>Customer Number: A unique identifier established and maintained for each Customer in the system</comment>
+          </column>
+        </property>
+        <property name="hostAddressId" type="string">
+          <column length="20" name="HOST_ADDRESS_ID" not-null="true"/>
+        </property>
+        <property name="hostContactId" type="string">
+          <column length="20" name="HOST_CONTACT_ID" not-null="true"/>
+        </property>
+        <property name="lastName" type="string">
+          <column length="50" name="LAST_NAME" not-null="true"/>
+        </property>
+        <property name="firstName" type="string">
+          <column length="40" name="FIRST_NAME"/>
+        </property>
+        <property name="phoneNumber" type="string">
+          <column length="25" name="PHONE_NUMBER"/>
+        </property>
+        <property name="faxNumber" type="string">
+          <column length="25" name="FAX_NUMBER"/>
+        </property>
+        <property name="emailAddress" type="string">
+          <column length="240" name="EMAIL_ADDRESS"/>
+        </property>
+        <property name="RStatus" type="string">
+          <column length="1" name="R_STATUS" not-null="true"/>
+        </property>
+        <property name="transType" type="string">
+          <column length="1" name="TRANS_TYPE" not-null="true">
+            <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
+          </column>
+        </property>
+        <property name="errorCode" type="java.lang.Boolean">
+          <column name="ERROR_CODE" precision="1" scale="0"/>
+        </property>
+        <property name="errorMsg" type="clob">
+          <column name="ERROR_MSG"/>
+        </property>
+        <property name="hostLastImportDate" type="timestamp">
+          <column length="7" name="HOST_LAST_IMPORT_DATE"/>
+        </property>
+    </class>
 </hibernate-mapping>

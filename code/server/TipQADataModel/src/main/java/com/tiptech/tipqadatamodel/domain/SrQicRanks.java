@@ -1,4 +1,4 @@
-// LINT_TAG 2928E92FF4FA2361160F5225151B96A5F727ADE07AA3A5C593141F5D310A38E3
+// LINT_TAG B1FC7968FF239D1D70B791A6890F238C089B3B2B87DAA69722CEBA689001AC84
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,6 +20,7 @@ public class SrQicRanks extends DomainBase {
     private String siteCode;
     private BigDecimal score;
     private long attachmentGrp;
+    private Long commentsMtsn;
 
     public SrQicRanks() {
     }
@@ -106,5 +107,12 @@ public class SrQicRanks extends DomainBase {
     public void setAttachmentGrp(long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
-    
+
+    public Long getCommentsMtsn() {
+        return commentsMtsn;
+    }
+
+    public void setCommentsMtsn(Long commentsMtsn) {
+        this.commentsMtsn = commentsMtsn;
+    }
 }

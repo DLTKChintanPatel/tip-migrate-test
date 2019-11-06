@@ -1,4 +1,4 @@
-// LINT_TAG CBC549E0848CE7378323AC25112226333119C13BBDB08676D9FF65C5BB16D64A
+// LINT_TAG E6C56845BD869673DC1AEB088C2BF847E62C875CCF3424D89515A92EF22A0BFA
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -75,6 +75,7 @@ public class IntSpecificCriteria  extends DomainBase {
      private String siteCode;
      private Boolean errorCode;
      private Clob errorMsg;
+     private Long minimumDecimalPrecision;
 
     public IntSpecificCriteria() {
     }
@@ -104,7 +105,15 @@ public class IntSpecificCriteria  extends DomainBase {
         this.toleranceType = toleranceType;
         this.toolNumbersRequired = toolNumbersRequired;
     }
-    public IntSpecificCriteria(long intSpecificCriteriaPk, long intSpecificCriteriaSn, String businessUnit, String critCode, String transType, String RStatus, String appliesToRi, String appliesToIp, String accountability, String allowAttributeSpecs, String appliesToCertify, BigDecimal aql, BigDecimal bilateralTolerance, String classification, String componentPartNumber, String critDesc, Date dateExpires, String defectLocation, Long displayOrder, String engineering, String firstarticle, Long forceCompReplacementCount, Long frequency, String frequencyType, String inspectionLevel, Clob instructionText, String lotByLot, String manufacturer, String measurementReq, String measurementType, Long minimumNumberToolsRequired, BigDecimal negativeTolerance, Long numberRowsPerPiece, String operationCode, String partNumber, String partRevision, Long percentQty, String periodType, String periodicInsp, String planCode, Long poLine, String poNumber, BigDecimal positiveTolerance, String preloadQtyType, String processCode, BigDecimal quantity, String quantityType, String referenceLocation, String rework, String skillLevel, String sourceInsp, BigDecimal specMax, BigDecimal specMin, String supplier, BigDecimal target, String toleranceType, String toolNumbersRequired, String units2, Long stepOrder, String siteCode, Boolean errorCode, Clob errorMsg) {
+    public IntSpecificCriteria(long intSpecificCriteriaPk, long intSpecificCriteriaSn, String businessUnit, String critCode, String transType, String RStatus, 
+            String appliesToRi, String appliesToIp, String accountability, String allowAttributeSpecs, String appliesToCertify, BigDecimal aql, 
+            BigDecimal bilateralTolerance, String classification, String componentPartNumber, String critDesc, Date dateExpires, String defectLocation, Long displayOrder, 
+            String engineering, String firstarticle, Long forceCompReplacementCount, Long frequency, String frequencyType, String inspectionLevel, Clob instructionText, 
+            String lotByLot, String manufacturer, String measurementReq, String measurementType, Long minimumNumberToolsRequired, BigDecimal negativeTolerance, 
+            Long numberRowsPerPiece, String operationCode, String partNumber, String partRevision, Long percentQty, String periodType, String periodicInsp, String planCode, 
+            Long poLine, String poNumber, BigDecimal positiveTolerance, String preloadQtyType, String processCode, BigDecimal quantity, String quantityType, 
+            String referenceLocation, String rework, String skillLevel, String sourceInsp, BigDecimal specMax, BigDecimal specMin, String supplier, BigDecimal target, 
+            String toleranceType, String toolNumbersRequired, String units2, Long stepOrder, String siteCode, Boolean errorCode, Clob errorMsg, Long minimumDecimalPrecision) {
        this.intSpecificCriteriaPk = intSpecificCriteriaPk;
        this.intSpecificCriteriaSn = intSpecificCriteriaSn;
        this.businessUnit = businessUnit;
@@ -167,6 +176,7 @@ public class IntSpecificCriteria  extends DomainBase {
        this.siteCode = siteCode;
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
+       this.minimumDecimalPrecision = minimumDecimalPrecision;
     }
    
     public long getIntSpecificCriteriaPk() {
@@ -604,6 +614,11 @@ public class IntSpecificCriteria  extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
+    public Long getMinimumDecimalPrecision() {
+        return minimumDecimalPrecision;
+    }
+
+    public void setMinimumDecimalPrecision(Long minimumDecimalPrecision) {
+        this.minimumDecimalPrecision = minimumDecimalPrecision;
+    }
 }
-
-

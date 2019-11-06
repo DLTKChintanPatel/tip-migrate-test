@@ -12,17 +12,12 @@
       </generator>
     </id-->
     <composite-id>
-    <key-property name="loginid" column="LOGINID" type="string" length="8"/>
-      <!--column length="8" name="LOGINID" not-null="true">
-        <comment>Login ID: Login ID is a unique identification assigned by a System Administrator for the person(s) requiring access to the quality system.</comment>
-      </column>
-    </key-property-->
-    <key-property name="businessUnit" column="BUSINESS_UNIT" type="string" length="3"/>
-      <!--column length="3" name="BUSINESS_UNIT" not-null="true">
-        <comment>An alpha numeric user-defined code for the Business Unit utilized by the site. The Business Units defined will be marked to all transactions within the
-                system.</comment>
-      </column>
-    </key-property-->
+        <key-property name="loginid" type="string">
+            <column name="LOGINID" length="8" not-null="true"/>
+        </key-property>
+        <key-property name="businessUnit" type="string">
+            <column name="BUSINESS_UNIT" length="3" not-null="true"/>
+        </key-property>
     </composite-id>
     <property name="MdAccess" type="string">
       <column length="1" name="MD_ACCESS" not-null="true">

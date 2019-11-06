@@ -1,4 +1,4 @@
-// LINT_TAG 6054146D6AD68A7134386BAEE70AE2E6EB5A9C045E5EE683C799641347F3A4A
+// LINT_TAG CD7FEB120EE07F4D451A3CB26890F6CA44216C376A9671C053D11142F289215C
  // LINT_TAG 77B53FAB4A152D1191D9EBC36B7616D72A643B5D16BF6025C199D830B9DD36C7
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
@@ -23,9 +23,7 @@ public class IntCommCode extends DomainBase {
     private Boolean errorCode;
     private Clob errorMsg;
     private Date hostLastImportDate;
-    private String hostMrpType;
-    private String hostOrganization;
-
+    
     public IntCommCode() {
     }
 	
@@ -37,7 +35,7 @@ public class IntCommCode extends DomainBase {
         this.transType = transType;
     }
 
-    public IntCommCode(long intCommodityCodeSn, String businessUnit, String commRefNum, String commDesc, String RStatus, String transType, Boolean errorCode, Clob errorMsg, Date hostLastImportDate, String hostMrpType, String hostOrganization) {
+    public IntCommCode(long intCommodityCodeSn, String businessUnit, String commRefNum, String commDesc, String RStatus, String transType, Boolean errorCode, Clob errorMsg, Date hostLastImportDate) {
        this.intCommodityCodeSn = intCommodityCodeSn;
        this.businessUnit = businessUnit;
        this.commRefNum = commRefNum;
@@ -47,8 +45,6 @@ public class IntCommCode extends DomainBase {
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
        this.hostLastImportDate = hostLastImportDate;
-       this.hostMrpType = hostMrpType;
-       this.hostOrganization = hostOrganization;
     }
    
     public IntCommCode(Object[] queryResult) throws SQLException, IOException {
@@ -124,25 +120,9 @@ public class IntCommCode extends DomainBase {
         this.hostLastImportDate = hostLastImportDate;
     }
 
-    public String getHostMrpType() {
-        return hostMrpType;
-    }
-
-    public void setHostMrpType(String hostMrpType) {
-        this.hostMrpType = hostMrpType;
-    }
-
-    public String getHostOrganization() {
-        return hostOrganization;
-    }
-
-    public void setHostOrganization(String hostOrganization) {
-        this.hostOrganization = hostOrganization;
-    }
-
     @Override
     public String toString() {
-        return "IntCommCode{" + "intCommodityCodeSn=" + intCommodityCodeSn + ", businessUnit=" + businessUnit + ", commRefNum=" + commRefNum + ", commDesc=" + commDesc + ", RStatus=" + RStatus + ", transType=" + transType + ", errorCode=" + errorCode + ", errorMsg=" + errorMsg + ", hostLastImportDate=" + hostLastImportDate + ", hostMrpType=" + hostMrpType + ", hostOrganization=" + hostOrganization + '}';
+        return "IntCommCode{" + "intCommodityCodeSn=" + intCommodityCodeSn + ", businessUnit=" + businessUnit + ", commRefNum=" + commRefNum + ", commDesc=" + commDesc + ", RStatus=" + RStatus + ", transType=" + transType + ", errorCode=" + errorCode + ", errorMsg=" + errorMsg + ", hostLastImportDate=" + hostLastImportDate + "}";
     }
     
 }

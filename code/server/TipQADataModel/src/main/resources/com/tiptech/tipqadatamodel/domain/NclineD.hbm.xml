@@ -163,7 +163,7 @@
     <property name="splitToNcnumber" type="string">
       <column length="10" name="SPLIT_TO_NCNUMBER"/>
     </property>
-        <property name="subtierSupplier" type="string">
+    <property name="subtierSupplier" type="string">
       <column length="30" name="SUBTIER_SUPPLIER"/>
     </property>
   </class>
