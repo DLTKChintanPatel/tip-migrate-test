@@ -1,4 +1,4 @@
-// LINT_TAG 638A2D7114227A8DDFBCB3D764F3FFF6957E23230E18AA2EEE3EE689C15F72DB
+// LINT_TAG 11486E33B651AD2ECF5F5EA57B23B7E9D3906CEB31848BB47644DFA16F209446
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4354,23 +4354,11 @@ public class InterfaceToTipQaDAO {
             riRecord.setInspRequired(stgReceiver.getInspRequired());
             riRecord.setWdsProject(stgReceiver.getProject());
 
-            Session session = sessionFactory.openSession();
-            Transaction tx = session.beginTransaction();
-            try {
-                receivingDAO.saveRiRecord(session, riRecord);
-                tx.commit();
-            } catch (Exception e){
-                tx.rollback();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage());
-                throw e;
-            } finally {
-                session.close();
-            }
             SrReceiver srReceiver = null;
             Boolean isNewSrReceiberRecord = false;
             if(!isCombined) {
-                srReceiver = srReceiverDAO.getReciverById(riRecord.getRisn() , businessUnits);
+                srReceiver = srReceiverDAO.getSrReciverRecord(stgReceiver.getReceiverNum(), stgReceiver.getShipmentNum(),
+                        businessUnits);
             }
 
             if(srReceiver == null) {
@@ -4381,15 +4369,17 @@ public class InterfaceToTipQaDAO {
                 isNewSrReceiberRecord = true;
             }
 
-            if(!"I".equals(stgReceiver.getInspOrigin())) {
-                RiPoLineShipment riPoLineShipment = riPoLineShipmentDAO.getPoLineShipment(businessUnit, stgReceiver.getPoNumber(),
-                        stgReceiver.getLineNumber(), stgReceiver.getShipmentNum());
+            RiPoLineShipment riPoLineShipment = riPoLineShipmentDAO.getPoLineShipment(businessUnit, stgReceiver.getPoNumber(),
+                    stgReceiver.getLineNumber(), stgReceiver.getShipmentNum());
 
-                if(!Objects.isNull(riPoLineShipment)) {
-                    srReceiver.setScheduleDate(riPoLineShipment.getScheduleDate());
-                    srReceiver.setDateOrgPromised(riPoLineShipment.getDateOrgPromised());
+            if(!Objects.isNull(riPoLineShipment)) {
+                srReceiver.setScheduleDate(riPoLineShipment.getScheduleDate());
+                srReceiver.setDateOrgPromised(riPoLineShipment.getDateOrgPromised());
+                if(riRecord.getDueDate() == null) {
+                    riRecord.setDueDate(riPoLineShipment.getDateMrpNeeded());
                 }
             }
+
             srReceiver.setHostOrderNumber(stgReceiver.getHostOrderNumber());
             srReceiver.setShipmentNum(stgReceiver.getShipmentNum());
             srReceiver.setLotQty(stgReceiver.getLotQty());
@@ -4397,8 +4387,24 @@ public class InterfaceToTipQaDAO {
             srReceiver.setCommRefNum(riRecord.getCommRefNum());
             srReceiver.setCombined(isCombined ? "T" : "F");
             srReceiver.setReceiverNum(stgReceiver.getReceiverNum());
-            srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
 
+            Session session = sessionFactory.openSession();
+            Transaction tx = session.beginTransaction();
+            try {
+                receivingDAO.saveRiRecord(session, riRecord);
+                tx.commit();
+            } catch (Exception e){
+                tx.rollback();
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage());
+                throw e;
+            } finally {
+                session.close();
+            }
+            srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
+            if(isCombined) {
+                srReceiverDAO.updateSrReceiverRecordWithReiptNum(stgReceiver.getReceiptNum(), stgReceiver.getReceiverNum());
+            }
             response = true;
         }
         return response;
