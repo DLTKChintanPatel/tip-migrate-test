@@ -44,12 +44,12 @@
     <div class="row">
         <div class="col-md-12 col-sm-12">
             <button class="btn btn-md btn-primary" ng-disabled="vm.screenIsViewOnly" ng-click="vm.addDataSegment()">{{vm.vari[0].ADD_SEGMENT}}</button>
-            <summernote class="form-control input-md" id="summernote" min-height="500" config="vm.summerNoteConfig" ng-model="vm.specificInstructionRecord.specificInstruction"></summernote>
+            <summernote class="form-control input-md" id="summernote" min-height="500" style="margin-bottom: 0px;" config="vm.summerNoteConfig" ng-model="vm.specificInstructionRecord.specificInstruction"></summernote>
             <attachmentbar class="dropup" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)"></attachmentbar>
         </div>
-    <div class="row">
+    <!-- <div class="row">
         <div class="col-sm-12" style="height:24px;">
-            <attachmentbar class="dropdown" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)" ></attachmentbar>
+            <attachmentbar class="dropdown" settings="vm.specificInstructionAttachmentSettings" save-parent="vm.saveSpecificInstructionVisibleAttachment(attachmentGrp)" ></attachmentbar> -->
     </div>
 </div>
 

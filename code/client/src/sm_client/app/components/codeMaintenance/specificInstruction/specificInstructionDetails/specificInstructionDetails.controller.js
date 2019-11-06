@@ -100,7 +100,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         $scope.$on( 'CURRENT_OPERATION_SWITCH_TOGGLED', function ( event, args ) {
             if (self.domain.showCurrentOperationSelected == false) {
                 self.$state.go("app.masterdata.mdmanufacturingplan.mdmanufacturingplanspecificinstructions.mfgspecificinstructionlist");
-    }
+            }
         });
 
         $scope.$on( 'MANUFACTURING_PLAN_RECORD_CHANGED', function ( event, args ) {
@@ -231,7 +231,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 this.specificInstructionRecord.stepOrder = this.domain.selectedStep.stepOrder;
                 this.specificInstructionRecord.stepOrderSub = this.domain.selectedStep.stepOrderSub;
                 this.domain.isDataModified = true;
-        }
+            }
         }
         this.dateModified = "";
         if ( isForCopyHeader ) {
@@ -266,7 +266,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
             this.visibleAttachmentSettings.attachmentGrp = this.specificInstructionRecord.attachmentGrpViewable;
         } else {
             this.specificInstructionRecord.specificInstruction = '';
-    }
+        }
     }
 
     cancelChanges () {
@@ -574,7 +574,6 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     updateSpecificInstructionText () {
         this.domain.dataModified();
         this.isSpecificInstructionCommentUpdated = true;
-        console.log( this.specificInstructionRecord.specificInstruction );
     }
 
     saveData () {
@@ -584,17 +583,17 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                     params =  {
                         "snSpecificInstruction":              this.domain.currentSelectedSpecificInstructionRecord,
-                    "isSpecificInstructionDetailUpdated":  true,
+                        "isSpecificInstructionDetailUpdated": true,
                         "businessUnit":                       this.userData.businessUnit,
                         "isFromManufacturingPlan":            true
                     };
                 } else {
                     params = {
                         "isSpecificInstructionDetailUpdated":  true,
-                    "isSpecificInstructionCommentUpdated": this.isSpecificInstructionCommentUpdated,
-                    "specificInstructionCommentText":      this.updateHtml5ToSave(),
-                    "snSpecificInstruction":               this.specificInstructionRecord
-                };
+                        "isSpecificInstructionCommentUpdated": this.isSpecificInstructionCommentUpdated,
+                        "specificInstructionCommentText":      this.updateHtml5ToSave(),
+                        "snSpecificInstruction":               this.specificInstructionRecord
+                    };
                 }
                 this.specificInstructionDetailsService.saveOrUpdateSpecificInstructionData( params ).then( data =>{
                     if ( data.message == "DUPLICATE_SPECIFIC_INSTRUCTION" ) {
