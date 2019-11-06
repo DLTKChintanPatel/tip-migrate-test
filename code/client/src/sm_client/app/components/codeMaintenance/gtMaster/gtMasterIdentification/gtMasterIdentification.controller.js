@@ -1892,6 +1892,7 @@ class GTMasterIdentificationController extends GTMasterController {
         }
         if (self.domain.newRecord && self.creationInitiated) {
             self.domain.gtMaster = {};
+            self.domain.gtMaster.siteCodeList = [];
             self.domain.gtMaster.businessUnit = self.userData.businessUnit;
             if (self.domain.gtMaster && self.gtType.autoSequenceToolnumbers == "T" && self.gtType.forceAutoSequenceUse == "T") {
                 self.isToolNumDisabled = true;
