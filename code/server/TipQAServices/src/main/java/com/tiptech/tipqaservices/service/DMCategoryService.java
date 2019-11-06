@@ -1,13 +1,15 @@
-// LINT_TAG F25232DF33AAA14AB90C367E8C7AB74F44200DB9249CAB61AB296DA028A38B20
+// LINT_TAG 67A7C34D327B2F1DA8EFAB279F0796C2969B0D2FF31F1E501EB9656816DFA6F3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
 import com.tiptech.tipqadatamodel.dao.DMCategoryDAO;
+import com.tiptech.tipqadatamodel.dao.DMTypeDAO;
 import com.tiptech.tipqadatamodel.dao.GApprGroupsToLoginRelDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.DmCatToAprovals;
 import com.tiptech.tipqadatamodel.domain.DmCategory;
 import com.tiptech.tipqadatamodel.domain.DmCategoryExt;
+import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.GApprGroupsToLoginRel;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.DMCatToApprovalsListResponseDTO;
@@ -54,6 +56,9 @@ public class DMCategoryService {
     private DMCategoryDAO dmCategoryDAO;
     
     @Autowired
+    private DMTypeDAO dmTypeDAO;
+    
+    @Autowired
     private DateUtils dateUtils;
     
 
@@ -74,9 +79,17 @@ public class DMCategoryService {
         if (StringUtils.isEmpty(rstat)) {
             rstat = "A";
         }
+        String type = null;
+        if (StringUtils.isNotEmpty(req.getDmType())) {
+            DmType typeObj = dmTypeDAO.getDmType(buList, req.getDmType());
+            if (typeObj != null && "T".equals(typeObj.getUseDmTypeToCatRel())) {
+                type = req.getDmType();
+            }
+        }
         List<DmCategory> result = dmCategoryDAO.getDMCategoryList(buList,
                 req.getDmCategory(),
                 req.getDmCategoryDesc(),
+                type,
                 rstat);
 
         response.setDmCategoryList(result);
@@ -114,6 +127,7 @@ public class DMCategoryService {
                     businessUnits,
                     dmCategory.getDmCategory(),
                     dmCategory.getDmCategoryDesc(),
+                    null,
                     rstat);
 
             if (!dmCategoryList.isEmpty() && request.isIsNew()) {
@@ -131,6 +145,7 @@ public class DMCategoryService {
                 businessUnits,
                 dmCategory.getDmCategory(),
                 dmCategory.getDmCategoryDesc(),
+                null,
                 rstat);
 
         if (dmCategoryList.isEmpty()) {
