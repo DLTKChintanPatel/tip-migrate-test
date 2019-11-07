@@ -1,4 +1,4 @@
-// LINT_TAG D13976B9F98E4766AF7EF33AB9C64D7A241F5E532DBAA3E72918E23C9E98039C
+// LINT_TAG DA925FC5D7E107387179A4A406EF6F99AB85451FB19203919BB6A022D0C04AE0
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -286,6 +286,13 @@ class WOOpStepRelController extends WorkInstructionController {
                 "caption":      lang.DATE_REVISED,
                 "cssClass":     'readonly'
             },
+            {
+                "alignment":    'center',
+                "dataField":    'planApprovalStatus',
+                "allowEditing": false,
+                "caption":      lang.PLAN_APPROVAL_STATUS,
+                "cssClass":     'readonly'
+            }
         ];
         return columns;
     }
@@ -416,6 +423,7 @@ class WOOpStepRelController extends WorkInstructionController {
 
             //needed for only sending over edited records moving record edited and new rec checks to this method
             this.selectedStep.operationStatus = this.selectedStep.altOperation == 'N' ? 'W' : 'A';
+            this.selectedStep.planApprovalStatus = this.domain.workInstructions.selectedWo.planNumber != 0 ? "NEW" : "APPROVED";
             this.updateSaveStepsList(this.selectedStep);
 
             // row edited. set approval status to NEW if PLAN NUMBER is populated

@@ -44,8 +44,8 @@
                         {{vm.vari[0].SHOW_CLOSING}}
                     </label>
             </div>
-            <div class="col-sm-12 ">
-                <textarea id='closing' ng-model="vm.closingService.commAdminMemoData.closeText" rows="12" cols="100" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCloseMtsn == 'F'" ng-readonly="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCloseMtsn == 'F'" ng-change="vm.updateClosingText()"></textarea>
+            <div class="col-sm-12" id="closing" dx-html-editor="vm.getClosingTextEditor()">
+                <!--<textarea id='closing' ng-model="vm.closingService.commAdminMemoData.closeText" rows="12" cols="100" ng-disabled="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCloseMtsn == 'F'" ng-readonly="vm.closingService.isLetterReadOnly || vm.closingService.commAdminData.showCloseMtsn == 'F'" ng-change="vm.updateClosingText()"></textarea> -->
             </div>
             <div class="col-sm-12">
                 <div class="col-sm-3">

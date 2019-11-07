@@ -1,4 +1,4 @@
-// LINT_TAG 4E575F68127A33A0A7A706B1347E62A82CA2CCDB1AB0E26CD1F4A8170CA74E3D
+// LINT_TAG 1A13E47F9DDFD5FD56069E2F254371AFAA26EC58B11DE04B791599E34CF03F77
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -762,7 +762,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 for (var j = 0; j < this.standardToolNumListGridData.length; j++) {
                     if (this.standardToolNumListGridData[j].stdToolNum == data[0].toolNum) {
                         exists = true;
-                             break;
+                        break;
                     }
                 }
                 if (exists) {

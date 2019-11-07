@@ -1,4 +1,4 @@
-// LINT_TAG CC3B8E850FEFF9E19D632C401292BCF34EF91D0B1B8058B7D3898C9013A0A306
+// LINT_TAG 4D919902A1992C5948498403827D8E021C08C297948F7406156D66C6306F1C7A
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -925,7 +925,7 @@ class SmAddressController extends SupplierMasterController {
         };
         this.smAddressService.getSiteDetails(params).then(data => {
             this.addressList = [];
-            this.smRecord = data;
+            this.smRecord = data ? data : {};
             let s = angular.copy(this.smRecord);
             this.addressList.push(s);
             this.addressIdx = 0;

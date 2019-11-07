@@ -1,0 +1,96 @@
+<!-- workOrder Find Form -->
+<div class="modal" id="WorkOrderTypeFind" tabindex="-1" role="dialog" data-backdrop="static" aria-labelledby="myModalLabel">
+    <div class="modal-dialog modal-lg" role="document" style="margin-top: 50px !important;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title text-center">
+                    <span>{{vm.vari[0].FIND_WORK_ORDE_TYPER}}</span>
+                </h4>
+            </div>
+            <div class="modal-body">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="findWorkOrderTypeQueryTab" role="presentation" class="tablinks active" onclick="openTab(event, 'findWorkOrderTypeQuery')">
+                        <a id="fwoTypeQueryTab" ng-attr-title="{{vm.vari[0].QUERY}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{vm.vari[0].QUERY}}</span>
+                        </a>
+                    </li>
+                    <li id="findWorkOrderTypeQueryResultTab" role="presentation" class="tablinks" onclick="openTab(event, 'findWorkOrderTypeQueryResult')">
+                        <a id="fwoTypeResultTab" ng-attr-title="{{vm.vari[0].LIST}}" class="inner_tab wrap-lablel " aria-controls="">
+                            <span>{{vm.vari[0].LIST}}</span>
+                        </a>
+                    </li>
+                </ul>
+                <div id="findWorkOrderTypeQuery" class="tabcontent white-bk" style="display: block;">
+                    <div class="row">
+                        <div class="pull-right">
+                            <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].CLEAR}}" ng-click="vm.clearFields()">{{vm.vari[0].CLEAR}}</button>
+                            <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.workOrderTypeGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL}}">{{vm.vari[0].CANCEL}}</button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.findWorkOrderType()" ng-attr-title="{{vm.vari[0].QUERY}}">{{vm.vari[0].QUERY}}</button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].WORK_ORDER_TYPE}}">{{vm.vari[0].WORK_ORDER_TYPE}}</label>
+                                <input type="text" maxlength="60" class="form-control uppercase" ng-model="vm.findForm.workOrderType" name="none"
+                                    autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="equal-margin has-feedback">
+                                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+                                <input type="text" maxlength="120" class="form-control" ng-model="vm.findForm.workOrderTypeDesc" name="none" autocomplete="off">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="equal-margin has-feedback">
+                                <div id="autoAssignSerialNumbers" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.autoAssignSerialNumbers"></div>
+                                <label>{{vm.vari[0].AUTO_ASSIGN_SERIAL_NUMBERS}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="equal-margin has-feedback">
+                                <div id="suppressAutoCreateTc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.suppressAutoCreateTc"></div>
+                                <label>{{vm.vari[0].SUPPRESS_AUTO_CREATION_OF_TRACEABLE_CONFIGURATIONS_FOR_THIS_WO_TYPE}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-12">
+                            <div class="equal-margin has-feedback">
+                                <div id="updateUID" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.findForm.updateUidOnReassign"></div>
+                                <label>{{vm.vari[0].UPDATE_UID_ON_REASSIGN}}</label>
+                            </div>
+                        </div>
+                    </div>
+                    </div>
+                </div>
+                <div id="findWorkOrderTypeQueryResult" class="tabcontent white-bk">
+                    <div class="row margin-btn-rows">
+                        <div class="pull-right">
+                            <button class="btn btn-default " type="button" data-dismiss="modal" ng-click="vm.workOrderGridClickCancel()" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                                <div class="fixed-length" style="width: 60px;">Cancel</div>
+                            </button>
+                            <button type="button" class="btn btn-primary" ng-click="vm.clickWorkOrderOkFunction()" ng-disabled="vm.isOKDisabled" ng-attr-title="{{vm.vari[0].OK }}" data-dismiss="modal">
+                                <div class="fixed-length" style="width: 30px;">OK</div>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="row margin-btn-rows">
+                        <div class="col-sm-12">
+                            <tipgrid gridcontainer="vm.workOrderTypeListGridContainer" gridconfig="vm.workOrderTypeListGridConfig" results="vm.workOrderTypeListGridData"></tipgrid>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<tipinfodrilldownform lang='vm.vari[0]' pagescope='vm'></tipinfodrilldownform>
