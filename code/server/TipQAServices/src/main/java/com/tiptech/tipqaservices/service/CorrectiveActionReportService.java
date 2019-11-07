@@ -1,4 +1,4 @@
-// LINT_TAG D497CD7CEC2E0BB1291A720BC2226DA07A55715195207909C031B03DF3865EBC
+// LINT_TAG F4652FCF770920E7E852F803A8EEFA7C092D82B276B94691C40247E8CE128F68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1366,7 +1366,7 @@ public class CorrectiveActionReportService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         Long relationCount = caTypeDAO.getDistinctReportRelation(req.getCaList(), businessUnits);
         if(relationCount == 1){
-            List<CaTypeRptTypeRel> rptRelation = caTypeDAO.getCaType(businessUnits, req.getCaList());
+            List<CaTypeRptTypeRel> rptRelation = caTypeDAO.getCaReportTypeList(businessUnits, req.getCaList());
             for(CaTypeRptTypeRel temp : rptRelation){
                 response.addReportTypeList(temp.getCaRptType());
             }
