@@ -1,15 +1,16 @@
-// LINT_TAG 2B2F4FFB5A47AE483D8016B00EE9E39416C3382C3803169C40609B93102401C6
+// LINT_TAG 28CE2910CF0717648F42A37789F88811525CE0334580CE08C981D7FEDB62538F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 
 class WorkCenterFindController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'workCenterFind';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.workCenterListGridContainer = 'workCenterListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -75,6 +76,11 @@ class WorkCenterFindController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.workCenterRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.workCenterGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

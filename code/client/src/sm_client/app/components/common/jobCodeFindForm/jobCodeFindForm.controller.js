@@ -1,12 +1,13 @@
-// LINT_TAG DF0F5A781BBEC2016DA5567A47D825E5F9922AF84F84AAB034A575F7705F534B
+// LINT_TAG 54464F371C966D77514120A5FACBFF825F467637713BC9C8E0488315E03DCEB8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 
 class JobCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'jobCodeFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.scope = $scope;
         this.jobCodeListGridContainer = 'jobCodeListGridContainer';
@@ -73,6 +74,11 @@ class JobCodeFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.jobCodeRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickJobCodeOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

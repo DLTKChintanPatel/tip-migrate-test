@@ -1,17 +1,17 @@
-// LINT_TAG AFBABE8011D400B41846C9B8C719B56965A0FCEC35692C4F27DE5839370777ED
+// LINT_TAG D25BCEE40F1EDB2D3BC8C18A043BC8B2CDA5851EB6534E04BF3C39CC2F94C3DA
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-
 class keywordFindFormController {
-	constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'keywordFindForm';
-        this.dataService = dataService
+        this.timeout = $timeout;
+        this.dataService = dataService;
         this.scope = $scope;
-        this.keywordListGridContainer = 'keywordListGridContainer'
+        this.keywordListGridContainer = 'keywordListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -20,32 +20,31 @@ class keywordFindFormController {
     initialize() {
         this.keywordListGridConfig = this.getkeywordListGridConfig();
         this.keywordListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
-        if(field == '' || field == null || field == 0){
-            return true
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findKeywords(){
+    findKeywords() {
         angular.element('#keywordListTab').trigger('click');
         this.keywordListGridData = [];
         let params = {
-            gKeyword: this.findForm.keyword ? this.findForm.keyword : null,
-            rstatus: "A",
-            businessUnit: this.userData.businessUnit
-        }
+            "gKeyword":     this.findForm.keyword ? this.findForm.keyword : null,
+            "rstatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getKeywordList(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#fndDeptQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.keywordListGridData = data.data.gKeywordList;
                 this.isOKDisabled = (!this.keywordListGridData || (this.keywordListGridData.length == 0));
             }
@@ -58,57 +57,62 @@ class keywordFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.keywordListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.keywordRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.keywordRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickKeywordOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
-    getKeywordListGridColumns(lang){
-        let columns = [{
-            alignment: 'center',
-            dataField: 'keyword',
-            caption: lang.KEYWORD_CODE
+    getKeywordListGridColumns(lang) {
+        let columns = [ {
+            "alignment": 'center',
+            "dataField": 'keyword',
+            "caption":   lang.KEYWORD_CODE
         },
         {
-            alignment: 'center',
-            dataField: 'appliesToDmViewer',
-            caption: lang.ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS,
-            gKeywordList: 258
+            "alignment":    'center',
+            "dataField":    'appliesToDmViewer',
+            "caption":      lang.ALLOW_KEYWOTD_TO_BE_AVAILABLE_ON_THE_DM_VIEWER_QUERY_DROPDOWN_SELECTIONS,
+            "gKeywordList": 258
         },
         {
-            alignment: 'center',
-            dataField: 'appliesToDm',
-            caption: lang.APPLIES_TO_DM
+            "alignment": 'center',
+            "dataField": 'appliesToDm',
+            "caption":   lang.APPLIES_TO_DM
         },
         {
-            alignment: 'center',
-            dataField: 'businessUnit',
-            caption: lang.BUSINESS_UNIT
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT
         }
-    ]
-    return columns;
+        ];
+        return columns;
     }
 
-    clickKeywordOkFunction(){
+    clickKeywordOkFunction() {
         let dataGrid = getGridInstance(this.keywordListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.keywordFindFormGridClickOK(selectedRows)
+        parentScope.keywordFindFormGridClickOK(selectedRows);
     }
 
     keywordGridClickCancel() {
@@ -116,13 +120,12 @@ class keywordFindFormController {
     }
 
     clearFields() {
-        this.findForm ={}
-        this.keywordRowData = {}
+        this.findForm = {};
+        this.keywordRowData = {};
     }
-
 }
 
-export function openkeywordFindForm(pageScope, type){
+export function openkeywordFindForm(pageScope, type) {
     angular.element('#keywordQuery').trigger('click');
     parentScope = pageScope;
 }

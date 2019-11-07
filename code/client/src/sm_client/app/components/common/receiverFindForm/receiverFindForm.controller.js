@@ -1,8 +1,8 @@
-// LINT_TAG 852F9143CA5F6F37F5088BE395647473132E85566F971A90F3188A049618A8D9
+// LINT_TAG B01808C0C34E5BAE85D255D11017A8439EB8B2B57722B1242D7C405BA107DF21
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -10,9 +10,10 @@ var parentScope = {};
 var modalScope = {};
 
 class ReceiverFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, $compile, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $compile, $timeout, dataService ) {
         this.name = 'receiverFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.receiverListGridContainer = 'receiverListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -120,6 +121,11 @@ class ReceiverFindFormController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.receiverRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.receiverGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }
@@ -168,13 +174,13 @@ class ReceiverFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dateRec',
-                "dataType": 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_RECEIVED,
             },
             {
                 "alignment": 'center',
                 "dataField": 'dateInsp',
-                "dataType": 'date',
+                "dataType":  'date',
                 "caption":   lang.ROUTING_DATE_INSPECTION_STARTED,
             },
             {
@@ -191,7 +197,7 @@ class ReceiverFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dueDate',
-                "dataType": 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_DUE,
             },
             {
@@ -202,7 +208,7 @@ class ReceiverFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dateCompleted',
-                "dataType": 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_INSPECTION_COMPLETED,
             },
             {
@@ -213,7 +219,7 @@ class ReceiverFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'dateModified',
-                "dataType": 'date',
+                "dataType":  'date',
                 "caption":   lang.DATE_MODIFIED,
             },
             {
@@ -289,7 +295,7 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
     parentScope = pageScope;
     modalScope.isPartNumReadOnly = false;
     modalScope.isSupplierReadOnly = false;
-    if(!pnValue){
+    if (!pnValue) {
         if ( parentScope.addNewReceiversFlag == true ) {
             modalScope.findForm.partNumber = parentScope.ncRecord.ncPn;
             modalScope.findForm.supplier = parentScope.ncRecord.ncSupplier;
@@ -303,12 +309,10 @@ export function openReceiverFindForm ( pageScope, pnValue ) {
             modalScope.findForm.supplier = "";
             modalScope.findForm.siteCode = "";
         }
-    }
-    else if (pnValue){
+    } else if (pnValue) {
         modalScope.findForm.partNumber = pnValue;
-        modalScope.isPartNumReadOnly = true; 
+        modalScope.isPartNumReadOnly = true;
     }
-
 }
 
 export default ReceiverFindFormController;

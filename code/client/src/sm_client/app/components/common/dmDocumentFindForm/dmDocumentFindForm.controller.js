@@ -1,17 +1,18 @@
-// LINT_TAG 1781DF1ECFC00F5E2B11BFA0DC1865F58DA7DC6D50394F961DD908FBE45C1190
+// LINT_TAG 503DAE3C0E9FA3B12F4F56758912D245F51A4E0D43CE6716910F49040E42B9A6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 var dmTemp;
 
 class DmDocumentFindFormController extends ComponentController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
         super( 'DmDocumentFindFormController', dataService, $state, $q, $scope );
         this.name = 'dmDocumentFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.scope = $scope;
         var generateUid = function (separator) {
@@ -108,6 +109,11 @@ class DmDocumentFindFormController extends ComponentController {
             $log.info( 'onRowClick', e );
             this.dmDocumentRowData = e.data;
             this.isOKDisabled = false;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickDmDocumentOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

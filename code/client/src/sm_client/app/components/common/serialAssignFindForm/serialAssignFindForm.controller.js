@@ -1,17 +1,18 @@
-// LINT_TAG 50F52D8A54A05CBF8DA326759C171F562A72D33458450F03C3EC6DF4DBD5144D
+// LINT_TAG 1A881CF487C3140EB1A9A61D7615C7D92181A4E49EB80D946613D52825796363
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../workOrderFindForm/workOrderFindForm.controller';
 var parentScope = {};
 var currentScope = null;
 
 class SerialAssignFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
         this.name = 'serialAssignFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.serialAssignListGridContainer = 'serialAssignListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -83,6 +84,11 @@ class SerialAssignFindFormController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.serialAssignRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.serialAssignGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

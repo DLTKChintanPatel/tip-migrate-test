@@ -1,14 +1,15 @@
-// LINT_TAG D3322066909AE140F49259D95D2E35EF584F934D0A0B6E9CA3DA40C0561D53DC
+// LINT_TAG 6EA81E093F9D98A4C10F0A66E8413F7E4DAAEF67D4C081696EA2A8C1C935FAE5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 
 class FracasIdentifierFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'fracasIdentifierFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.fracasIdentifierListGridContainer = 'fracasIdentifierListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -73,6 +74,11 @@ class FracasIdentifierFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.fracasIdentifierGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

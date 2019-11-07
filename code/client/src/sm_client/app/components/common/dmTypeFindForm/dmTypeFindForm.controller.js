@@ -1,17 +1,17 @@
-// LINT_TAG 22BF6ABA168A512B0D65FDD26DB88FF3025B677956C7FDFCF0F6648E29F0F90D
+// LINT_TAG 318C7877D9EEFDDE9E954BA9B20EBD1B8B189CB4FD3360AA8F5898824730F1EE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-
-class DmTypeFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class DmTypeFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'dmTypeFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.departmentListGridContainer = 'dmTypeFindFormListGridContainer'
+        this.timeout = $timeout;
+        this.departmentListGridContainer = 'dmTypeFindFormListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -20,105 +20,108 @@ class DmTypeFindFormController{
     initialize() {
         this.departmentListGridConfig = this.getDepartmentListGridConfig();
         this.departmentListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
     findDmTypeCodes () {
         angular.element('#fndDeptListTab').trigger('click');
         this.departmentListGridData = [];
         let params = {
-            dmTypeCode: this.findForm.dmTypeCode ? this.findForm.dmTypeCode : null,
-            businessUnit: this.userData.businessUnit,
-            typeDesc: this.findForm.typeDesc ? this.findForm.typeDesc : null
-        }
-        
+            "dmTypeCode":   this.findForm.dmTypeCode ? this.findForm.dmTypeCode : null,
+            "businessUnit": this.userData.businessUnit,
+            "typeDesc":     this.findForm.typeDesc ? this.findForm.typeDesc : null
+        };
+
         this.dataService.findDmTypeList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#departmentQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.departmentListGridData = data.data.dmTypeList;
                 this.isOKDisabled = (!this.departmentListGridData || (this.departmentListGridData.length == 0));
             }
         });
     }
 
-    getDepartmentListGridConfig(){
+    getDepartmentListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getDepartmentListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.departmentListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.departmentRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.departmentRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickDmTypeOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
     getDepartmentListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'dmTypeCode',
-                caption: lang.FIND_FORM_DM_TYPE_CODE
+                "alignment": 'center',
+                "dataField": 'dmTypeCode',
+                "caption":   lang.FIND_FORM_DM_TYPE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'typeDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
         ];
         return columns;
     }
 
-    clickDmTypeOkFunction(){
+    clickDmTypeOkFunction() {
         let dataGrid = getGridInstance(this.departmentListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.dmTypeFindFormGridClickOK(selectedRows)
+        parentScope.dmTypeFindFormGridClickOK(selectedRows);
     }
 
-    departmentGridClickCancel(){
+    departmentGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.departmentRowData = {}
+    clearFields() {
+        this.findForm = {};
+        this.departmentRowData = {};
     }
-
 }
 
-export function openDmTypeFindForm(pageScope){
+export function openDmTypeFindForm(pageScope) {
     angular.element('#fndDmTypeQuery').trigger('click');
     parentScope = pageScope;
 }

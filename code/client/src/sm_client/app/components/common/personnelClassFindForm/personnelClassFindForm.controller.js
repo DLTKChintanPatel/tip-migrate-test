@@ -1,13 +1,14 @@
-// LINT_TAG 95B1A2C33B4F05846CADE00290C98EBA181BF421F8866936F5B7491D44F1EAE9
+// LINT_TAG 954F26C3814A0F0656840AC293949FCC20C480C3690F4BE6E7F0E5741B2D52A
 -'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
 class PersonnelClassFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'personnelClassFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.personnelClassFindFormGridContainer = 'personnelClassFindFormGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -63,6 +64,11 @@ class PersonnelClassFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.personnelClassGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

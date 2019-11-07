@@ -1,12 +1,13 @@
-// LINT_TAG FDF33EDF2EBE0E019C5B9B05DC96545FBFF7BAAF411217EFAE78D3723BA1AE42
+// LINT_TAG 7470894F6065AC33CCBB34706C8CFF20590EE2FAC7D23B42D98AFFA0D0EBF04E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 
 class DepartmentFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'departmentFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.scope = $scope;
         this.departmentListGridContainer = 'departmentListGridContainer';
@@ -74,6 +75,11 @@ class DepartmentFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.departmentRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickDepartmentOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

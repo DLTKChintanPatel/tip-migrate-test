@@ -1,17 +1,18 @@
-// LINT_TAG A161C65CF90421AAFE4B064D6AF54501A28DDC94773366A786CD484E9007264E
+// LINT_TAG 10D8D5E4D64F96FDA6C1EE5945338D7C8BF5CF91C9C0FDEEC8325680F1307EC5
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 var currentScope = {};
 
 class ExpiredSkillSearchFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'expiredSkillSearchForm';
         this.dataService = dataService;
         this.scope = $scope;
+        this.timeout = $timeout;
         this.expiredSkillSearchListGridContainer = 'expiredSkillSearchListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -81,6 +82,11 @@ class ExpiredSkillSearchFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickExpiredSkillSearchOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

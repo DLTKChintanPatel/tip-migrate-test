@@ -1,14 +1,15 @@
-// LINT_TAG 2243371FE29390E56893C6403840A24129B71862B21514880AB902694027A70C
+// LINT_TAG 18656010C98AA11328952A58455B3E485B699C02E2EB9F5A10DEA7C00AA75D8B
 
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
 class ExportClassificationFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'exportClassificationFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.exportClassificationListGridContainer = 'exportClassificationListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -66,6 +67,11 @@ class ExportClassificationFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.exportClassificationRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.exportClassificationGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

@@ -1,8 +1,8 @@
-// LINT_TAG 2125D5FDC2EC932CE1069A28CE4388F32B63030B368EEEC7C80924A66033B67E
+// LINT_TAG B420E0C72994924CF37D729AA59DB610089B4A9C83E59EE056BB8C55F033E7FD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 import { getDefaultHtmlEditorConfig } from '../../components.controller';
 
@@ -25,8 +25,9 @@ var memoFindFormAttachSettings = {
 // [ APPLIES_TO_RI_CRITERIA , APPLIES_TO_RI_RESULT , APPLIES_TO_SN_TEST_INSP ]
 
 class MemoTextFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'memoTextFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.memoTextListGridContainer = 'memoTextListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -115,6 +116,11 @@ class MemoTextFindFormController {
             $log.info('onRowClick', e);
             this.memoTextRowData = e.data;
             this.getMemoText();
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.memoTextGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

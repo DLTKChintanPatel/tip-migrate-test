@@ -1,8 +1,8 @@
-// LINT_TAG 98089AB58372C95CA13BE62B46842B558AA8230CAA15B44804FE61D5E3C7B437
+// LINT_TAG 4F98A4CC739861D963DB9A122FF098DF64F7B1A5C811D58420B666885AA57E79
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -10,7 +10,7 @@ var parentScope = {};
 var multiSelect = false;
 
 class AssetFamilyFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'assetFamilyFindForm';
         this.dataService = dataService;
         this.scope = $scope;
@@ -18,6 +18,7 @@ class AssetFamilyFindFormController {
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
+        this.timeout = $timeout;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -88,6 +89,11 @@ class AssetFamilyFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.assetFamilyRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickAssetFamilyOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

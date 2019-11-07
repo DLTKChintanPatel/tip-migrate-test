@@ -1,105 +1,110 @@
-// LINT_TAG 552C34308851A806B5A27D29421A4D9A1C179DFFF8A84E6654930BC0F45AF749
+// LINT_TAG D56F98FD9B47547F0600BEC0523E90BB0661A61C14D1924BE6396D5DF356BFB7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
 class SecurityGroupFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService){
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'securityGroupFindForm';
-        this.dataService = dataService
-        this.securityGroupFindFormGridContainer = 'securityGroupFindFormGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.securityGroupFindFormGridContainer = 'securityGroupFindFormGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
 
-    initialize(){
+    initialize() {
         this.securityGroupFindFormGridConfig = this.getSecurityGroupFindFormGridConfig();
         this.securityGroupFindFormGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    findSecurityGroupList(){
+    findSecurityGroupList() {
         angular.element('#securityResult').trigger('click');
         this.securityGroupFindFormGridData = [];
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            securityGroup: this.findForm.securityGroup,
-            securityDesc: this.findForm.securityDesc
-        }
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "securityGroup": this.findForm.securityGroup,
+            "securityDesc":  this.findForm.securityDesc
+        };
 
         this.dataService.findSecurityGroupList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMessage').modal('show');
-            }
-            else{
+            } else {
                 this.securityGroupFindFormGridData = data.data.securityGroupList;
             }
         });
     }
 
-    getSecurityGroupFindFormGridConfig(){
+    getSecurityGroupFindFormGridConfig() {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getSecurityGroupGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.securityGroupFindFormGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.securityGroupGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getSecurityGroupGridColumns(lang){
+    getSecurityGroupGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'securityGroup',
-                caption: lang.SECURITY_GROUP,
+                "alignment": 'center',
+                "dataField": 'securityGroup',
+                "caption":   lang.SECURITY_GROUP,
             },
             {
-                alignment: 'center',
-                dataField: 'securityDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'securityDesc',
+                "caption":   lang.DESCRIPTION,
             },
-        ]
+        ];
 
         return columns;
     }
 
-    securityGroupGridClickOK(){
+    securityGroupGridClickOK() {
         let dataGrid = getGridInstance(this.securityGroupFindFormGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.securityGroupFindFormGridClickOK(selectedRows);  
+        parentScope.securityGroupFindFormGridClickOK(selectedRows);
     }
 
-    securityGroupGridClickCancel(){
+    securityGroupGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
     }
 }
 
-export function openSecurityGroupFindForm(pageScope){
+export function openSecurityGroupFindForm(pageScope) {
     angular.element('#securityQuery').trigger('click');
     parentScope = pageScope;
 }

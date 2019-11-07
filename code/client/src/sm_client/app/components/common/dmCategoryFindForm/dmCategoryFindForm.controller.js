@@ -1,15 +1,16 @@
-// LINT_TAG 88483CD467A679A2F6335285C4B71DCA705068F086B938094B5EA69FC88DC71A
+// LINT_TAG 57C10E026CE6C68D39AC0ADABECC793069AE4842BC1E57E8AB4E4C0A131B0F25
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var dmcff;
 
 class DMCategoryFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'dmCategoryFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.dmCategoryListGridContainer = 'dmCategoryListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -79,6 +80,11 @@ class DMCategoryFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.dmCategoryRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickDMCategoryOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

@@ -1,219 +1,223 @@
+// LINT_TAG D338B12B192F7B3D2C872D07363C72113E135896FEBF69789A1DCE8B517F170F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-class RepairOrderFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class RepairOrderFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'repairOrderFindForm';
-        this.dataService = dataService
-        this.repairOrderListGridContainer = 'repairOrderListGridContainer'
+        this.dataService = dataService;
+        this.timeout = $timeout;
+        this.repairOrderListGridContainer = 'repairOrderListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.repairOrderListGridConfig = this.getRepairOrderListGridConfig();
         this.repairOrderListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findRepairOrder(){
+    findRepairOrder() {
         angular.element('#repairOrderListTab').trigger('click');
 
         this.repairOrderListGridData = [];
-        let params ={
-            repairNumber: this.findForm.repairNumber,
-            partNumber: this.findForm.partNumber,
-            partRevision: this.findForm.partRevision,
-            serialNumber: this.findForm.serialNumber,
-            problemDescription: this.findForm.problemDescription,
-            customerNumber: this.findForm.customerNumber,
-            serviceRequestNumber: this.findForm.serviceRequestNumber,
-            requestType: this.findForm.requestType,
-            dateCreated: this.dateToFrmtDate(this.findForm.dateCreated),
-            dateClosed: this.dateToFrmtDate(this.findForm.dateClosed),
-            resolveByDate: this.dateToFrmtDate(this.findForm.resolveByDate),
-            promiseDate: this.dateToFrmtDate(this.findForm.promiseDate),
-            unitOfMeasure: this.findForm.unitOfMeasure,
-            quantity: this.findForm.quantity,
-            qtyReceived: this.findForm.qtyReceived,
-            qtyShipped: this.findForm.qtyShipped,
-            qtyInWip: this.findForm.qtyInWip,
-            businessUnit: this.userData.businessUnit
-        }
-        console.log(this.findForm)
+        let params = {
+            "repairNumber":         this.findForm.repairNumber,
+            "partNumber":           this.findForm.partNumber,
+            "partRevision":         this.findForm.partRevision,
+            "serialNumber":         this.findForm.serialNumber,
+            "problemDescription":   this.findForm.problemDescription,
+            "customerNumber":       this.findForm.customerNumber,
+            "serviceRequestNumber": this.findForm.serviceRequestNumber,
+            "requestType":          this.findForm.requestType,
+            "dateCreated":          this.dateToFrmtDate(this.findForm.dateCreated),
+            "dateClosed":           this.dateToFrmtDate(this.findForm.dateClosed),
+            "resolveByDate":        this.dateToFrmtDate(this.findForm.resolveByDate),
+            "promiseDate":          this.dateToFrmtDate(this.findForm.promiseDate),
+            "unitOfMeasure":        this.findForm.unitOfMeasure,
+            "quantity":             this.findForm.quantity,
+            "qtyReceived":          this.findForm.qtyReceived,
+            "qtyShipped":           this.findForm.qtyShipped,
+            "qtyInWip":             this.findForm.qtyInWip,
+            "businessUnit":         this.userData.businessUnit
+        };
+        console.log(this.findForm);
 
         this.dataService.findRepairOrderList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.repairOrderListGridData = data.data.repairOrderList;
             }
         });
     }
 
-    getRepairOrderListGridConfig(){
+    getRepairOrderListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getRepairOrderListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.repairOrderListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.repairOrderRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.repairOrderRowData = e.data;
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.repairOrderGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getRepairOrderListGridColumns(lang){
+    getRepairOrderListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'repairNumber',
-                caption: lang.REPAIR_NUMBER,
+                "alignment": 'center',
+                "dataField": 'repairNumber',
+                "caption":   lang.REPAIR_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'partNumber',
-                caption: lang.PART_NUMBER,
+                "alignment": 'center',
+                "dataField": 'partNumber',
+                "caption":   lang.PART_NUMBER,
             },
             {
-                alignment: 'center',
-                dataField: 'partRevision',
-                caption: lang.PART_REVISION,
+                "alignment": 'center',
+                "dataField": 'partRevision',
+                "caption":   lang.PART_REVISION,
             },
             {
-                alignment: 'center',
-                dataField: 'serialNumber',
-                caption: lang.SERIAL_NUMBERS,
+                "alignment": 'center',
+                "dataField": 'serialNumber',
+                "caption":   lang.SERIAL_NUMBERS,
             },
             {
-                alignment: 'center',
-                dataField: 'problemDescription',
-                caption: lang.PROBLEM_DESC,
+                "alignment": 'center',
+                "dataField": 'problemDescription',
+                "caption":   lang.PROBLEM_DESC,
             },
             {
-                alignment: 'center',
-                dataField: 'customerNumber',
-                caption: lang.LAST_OPERATION,
+                "alignment": 'center',
+                "dataField": 'customerNumber',
+                "caption":   lang.LAST_OPERATION,
             },
             {
-                alignment: 'center',
-                dataField: 'custSerialNumber',
-                caption: lang.CUSTOMER_NUM,
+                "alignment": 'center',
+                "dataField": 'custSerialNumber',
+                "caption":   lang.CUSTOMER_NUM,
             },
             {
-                alignment: 'center',
-                dataField: 'serviceRequestNumber',
-                caption: lang.SERVICE_REQ_NUM,
+                "alignment": 'center',
+                "dataField": 'serviceRequestNumber',
+                "caption":   lang.SERVICE_REQ_NUM,
             },
             {
-                alignment: 'center',
-                dataField: 'requestType',
-                caption: lang.REQUEST_TYPE,
+                "alignment": 'center',
+                "dataField": 'requestType',
+                "caption":   lang.REQUEST_TYPE,
             },
             {
-                alignment: 'center',
-                dataField: 'dateCreated',
-                caption: lang.DATE_CREATED,
+                "alignment": 'center',
+                "dataField": 'dateCreated',
+                "caption":   lang.DATE_CREATED,
             },
             {
-                alignment: 'center',
-                dataField: 'dateClosed',
-                caption: lang.DATE_CLOSED,
+                "alignment": 'center',
+                "dataField": 'dateClosed',
+                "caption":   lang.DATE_CLOSED,
             },
             {
-                alignment: 'center',
-                dataField: 'resolveByDate',
-                caption: lang.RESOLVE_BY_DATE,
+                "alignment": 'center',
+                "dataField": 'resolveByDate',
+                "caption":   lang.RESOLVE_BY_DATE,
             },
             {
-                alignment: 'center',
-                dataField: 'promiseDate',
-                caption: lang.PROMISE_DATE,
+                "alignment": 'center',
+                "dataField": 'promiseDate',
+                "caption":   lang.PROMISE_DATE,
             },
             {
-                alignment: 'center',
-                dataField: 'unitOfMeasure',
-                caption: lang.UNIT_OF_MESURE,
+                "alignment": 'center',
+                "dataField": 'unitOfMeasure',
+                "caption":   lang.UNIT_OF_MESURE,
             },
             {
-                alignment: 'center',
-                dataField: 'quantity',
-                caption: lang.QUANTITY,
+                "alignment": 'center',
+                "dataField": 'quantity',
+                "caption":   lang.QUANTITY,
             },
             {
-                alignment: 'center',
-                dataField: 'qtyReceived',
-                caption: lang.QTY_RECEIVED,
+                "alignment": 'center',
+                "dataField": 'qtyReceived',
+                "caption":   lang.QTY_RECEIVED,
             },
             {
-                alignment: 'center',
-                dataField: 'qtyShipped',
-                caption: lang.QTY_SHIPPED,
+                "alignment": 'center',
+                "dataField": 'qtyShipped',
+                "caption":   lang.QTY_SHIPPED,
             },
             {
-                alignment: 'center',
-                dataField: 'qtyInWip',
-                caption: lang.QTY_IN_WIP,
+                "alignment": 'center',
+                "dataField": 'qtyInWip',
+                "caption":   lang.QTY_IN_WIP,
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                caption: lang.DATE_MODIFIED,
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "caption":   lang.DATE_MODIFIED,
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.WHO_MODIFIED,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED,
             },
 
-           
-        ]
+        ];
 
         return this.columns;
     }
 
-    repairOrderGridClickOK(){
+    repairOrderGridClickOK() {
         parentScope.repairOrderFindFormGridClickOK(this.repairOrderRowData);
     }
 
-    repairOrderGridClickCancel(){
+    repairOrderGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.repairOrderRowData = {}
+        this.repairOrderRowData = {};
     }
 
     /** Convert date object into mm/dd/yyyy format */
@@ -236,7 +240,7 @@ class RepairOrderFindFormController{
     }
 }
 
-export function openRepairOrderFindForm(pageScope){
+export function openRepairOrderFindForm(pageScope) {
     angular.element('#repairOrderQueryTab').trigger('click');
     parentScope = pageScope;
 }

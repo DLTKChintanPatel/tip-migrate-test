@@ -1,8 +1,8 @@
-// LINT_TAG 859F7B1F7A6AB1B3D55D4A94F7F4112155F7D42D7DD01F59FBDD285477629DE9
+// LINT_TAG C31E3175CC408AB78B05AF64659A68C54D09B776EE8304E81C8BFFD627B1AEF3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import Enums from '../enums';
 
 var parentScope = {};
@@ -10,9 +10,10 @@ var multiSelect = false;
 var childScope = null;
 
 class CriteriaClassCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'criteriaClassCodeFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.enums = new Enums();
         this.findCriteriaClassListGridContainer = this.enums.FIND_CRITERIA_CLASS_LIST_GRID_CONTAINER;
@@ -122,6 +123,11 @@ class CriteriaClassCodeFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.criteriaClassRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickCriteriaClassOkFunction();
+                }, 0);
+            }
         };
         // gridConfig.stateStoring = initGridStateStoring(self, self.findCriteriaClassListGridContainer, self.findCriteriaClassListGenericName);
         // gridConfig.onToolbarPreparing = (e) => {

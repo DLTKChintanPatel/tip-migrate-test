@@ -1,8 +1,8 @@
-// LINT_TAG 1A9B0A5BA5066406CA816B498B50FED1E2CF5048B4A585070B9D46DC4F6042D0
+// LINT_TAG F493BE673848E1C913B8D48C9E7BD5C369271548FB576413A0BF03BAD41705C3
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
@@ -21,8 +21,9 @@ import { openProductGroupFindForm } from '../../common/productGroupFindForm/prod
 var parentScope = {};
 
 class NonconformanceFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'nonconformanceFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.nonconformanceListGridContainer = 'nonconformanceListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -119,6 +120,11 @@ class NonconformanceFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.nonconformanceRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.nonconformanceGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }
@@ -312,7 +318,7 @@ class NonconformanceFindFormController {
         this.handleQuery('customerQuery');
         openCustomerFindForm(this);
     }
-    
+
     queryProcessCode() {
         this.handleQuery('processCodeQuery');
         openProcessCodeFindForm(this);

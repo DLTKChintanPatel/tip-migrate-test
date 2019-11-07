@@ -1,4 +1,4 @@
-// LINT_TAG B817B28FE3AB3DC3D18898D595D7943FF62484101A0C05516F44D3DDA39744BB
+// LINT_TAG 7895DA7AA296519F5BD1C99AA4F04920563D8BA81F4469351D3C93886580E46A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -6,6 +6,7 @@ import moment from 'moment';
 import {
     gridGetSelectedRowKeys,
     getGridInstance,
+    gridDoubleClick,
     gridGetRowIndexByKey
 } from '../../grid/grid.controller';
 var parentScope = {};
@@ -29,7 +30,8 @@ import {
 } from "../projectFindForm/projectFindForm.controller";
 
 class ComplaintFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService, messageDialogBoxService) {
+        this.timeout = $timeout;
         this.name = 'complaintFindForm';
         this.dataService = dataService;
         this.complaintListGridContainer = 'FindFormComplaintListGridContainer';
@@ -65,24 +67,24 @@ class ComplaintFindFormController {
         } else if (!dateModifiedFrom && dateModifiedTo) {
             dateModifiedFrom = dateModifiedTo;
         }
-        
+
         chDateCreatTo = chDateCreatTo ? moment(new Date(chDateCreatTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
         dateModifiedTo = dateModifiedTo ? moment(new Date(dateModifiedTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
         this.complaintListGridData = [];
         let params = {
-            chnumber: this.findForm.chnumber,
-            chSummary: this.findForm.chSummary,
-            customerNumber: this.findForm.customerNumber,
-            partNumber: this.findForm.partNumber,
-            productGroup: this.findForm.productGroup,
-            project: this.findForm.project,
-            programCode: this.findForm.programCode,
-            chDateCreatFrom: chDateCreatFrom,
-            chDateCreatTo: chDateCreatTo,
-            dateModifiedFrom: dateModifiedFrom,
-            dateModifiedTo: dateModifiedTo,
-            businessUnit: this.userData.businessUnit
+            "chnumber":         this.findForm.chnumber,
+            "chSummary":        this.findForm.chSummary,
+            "customerNumber":   this.findForm.customerNumber,
+            "partNumber":       this.findForm.partNumber,
+            "productGroup":     this.findForm.productGroup,
+            "project":          this.findForm.project,
+            "programCode":      this.findForm.programCode,
+            "chDateCreatFrom":  chDateCreatFrom,
+            "chDateCreatTo":    chDateCreatTo,
+            "dateModifiedFrom": dateModifiedFrom,
+            "dateModifiedTo":   dateModifiedTo,
+            "businessUnit":     this.userData.businessUnit
         };
 
         this.dataService.findFormGetComplaintList(params).then(data => {
@@ -101,7 +103,7 @@ class ComplaintFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
@@ -119,42 +121,47 @@ class ComplaintFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.complaintRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.complaintRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.complaintGridClickOK();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
     getComplaintListGridColumns(lang) {
-        this.columns = [{
-                alignment: 'center',
-                dataField: 'chnumber',
-                caption: lang.CH_NUMBER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'chSummary',
-                caption: lang.SUMMARY,
-            },
-            {
-                alignment: 'center',
-                dataField: 'customerNumber',
-                caption: lang.CUSTOMER,
-            },
-            {
-                alignment: 'center',
-                dataField: 'chDateCreat',
-                dataType: 'date',
-                caption: lang.DATE_CREATED
-            },
-            {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType: 'date',
-                caption: lang.DATE_MODIFIED
-            },
+        this.columns = [ {
+            "alignment": 'center',
+            "dataField": 'chnumber',
+            "caption":   lang.CH_NUMBER,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'chSummary',
+            "caption":   lang.SUMMARY,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'customerNumber',
+            "caption":   lang.CUSTOMER,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'chDateCreat',
+            "dataType":  'date',
+            "caption":   lang.DATE_CREATED
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "dataType":  'date',
+            "caption":   lang.DATE_MODIFIED
+        },
         ];
         return this.columns;
     }
@@ -190,7 +197,7 @@ class ComplaintFindFormController {
         if (!multiSelect) {
             parentScope.complaintFindFormGridClickOK(this.complaintRowData);
         } else {
-            let getSelectedRowsData = gridGetSelectedRowKeys(this.complaintListGridContainer)
+            let getSelectedRowsData = gridGetSelectedRowKeys(this.complaintListGridContainer);
             parentScope.complaintFindFormGridMultipleClickOK(getSelectedRowsData);
         }
     }
@@ -285,7 +292,6 @@ class ComplaintFindFormController {
     getVariMessage(message) {
         return this.vari[0][message] ? this.vari[0][message] : message;
     }
-
 }
 
 export function openComplaintFindForm(pageScope, selectionModeMultiple) {

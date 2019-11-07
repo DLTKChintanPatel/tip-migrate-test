@@ -1,8 +1,8 @@
-// LINT_TAG 3A3B562D017CEF7D35C23D0C9F775FEEE683802C2203DB8A7C2846A3D373A30D
+// LINT_TAG 362D5641858A8920C0C5A0784C10A26F507CD910E445984853C7C3A9EE9D8DAD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -10,9 +10,10 @@ var parentScope = {};
 var multiSelect = false;
 
 class ToolTypeFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'toolTypeFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.toolTypeListGridContainer = 'toolTypeListGridContainer';
         this.enums = new Enums();
@@ -87,6 +88,11 @@ class ToolTypeFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.toolTypeRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickToolTypeOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

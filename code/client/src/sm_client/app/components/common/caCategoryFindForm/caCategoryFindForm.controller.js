@@ -1,68 +1,68 @@
-// LINT_TAG 74763D6FDA51C97962CC4E47850255C3FAF6D791F980BE2283BA238E0800F455
+// LINT_TAG 9126AFC0AC582AB042697ADC6900C3D241BC67AC24C0CBABBC273BB6C49CFC94
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 var controller = {};
 var multiSelect = false;
 
-class CaCategoryFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
-        this.$state = $state
+class CaCategoryFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
+        this.$state = $state;
+        this.timeout = $timeout;
         this.name = 'caCategoryFindForm';
-        this.dataService = dataService
-        this.caCategoryListGridContainer = 'caCategoryListGridContainer'
+        this.dataService = dataService;
+        this.caCategoryListGridContainer = 'caCategoryListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.caCategoryListGridConfig = this.getCaCategoryListGridConfig();
         this.caCategoryListGridData = [];
         this.findForm = {};
         this.caCategoryMRUValues = this.dataService.getMRUList("caCategoryMRU");
     }
 
-    findCaCategory(){
+    findCaCategory() {
         document.getElementById('findCaCategoryQueryResultTab').click();
-        if(this.findForm.caCategory) {
+        if (this.findForm.caCategory) {
             this.dataService.addMRUEntry("caCategoryMRU", this.findForm.caCategory);
         }
 
         this.caCategoryListGridData = [];
         let params = {
-            caCategory: this.findForm.caCategory || null,
-            caCategoryDesc: this.findForm.caCategoryDesc || null,
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A'
+            "caCategory":     this.findForm.caCategory || null,
+            "caCategoryDesc": this.findForm.caCategoryDesc || null,
+            "businessUnit":   this.userData.businessUnit,
+            "RStatus":        'A'
         };
 
         this.dataService.getCaCategoryList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessCaFindForm').modal('show');
-            }
-            else{
+            } else {
                 this.caCategoryListGridData = data.data.caCategoryList;
             }
         });
     }
 
-    getCaCategoryListGridConfig(){
+    getCaCategoryListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getCaCategoryListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
-        gridConfig['height'] = 320
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
@@ -74,53 +74,61 @@ class CaCategoryFindFormController{
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
+            }
         };
-        return gridConfig; 
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.caCategoryGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getCaCategoryListGridColumns(lang){
+    getCaCategoryListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'caCategory',
-                caption: lang.CATEGORY
+                "alignment": 'center',
+                "dataField": 'caCategory',
+                "caption":   lang.CATEGORY
             },
             {
-                alignment: 'center',
-                dataField: 'caCategoryDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'caCategoryDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
 
         return this.columns;
     }
 
-    caCategoryGridClickOK(){
+    caCategoryGridClickOK() {
         let rows = getGridInstance(this.caCategoryListGridContainer).getSelectedRowsData();
-        if(multiSelect) {
+        if (multiSelect) {
             parentScope.caCategoryFindFormGridMutipleClickOK(rows);
         } else {
             parentScope.caCategoryFindFormGridClickOK(rows[0]);
         }
     }
 
-    caCategoryGridClickCancel(){
+    caCategoryGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
+    clearFields() {
         this.findForm = {};
         this.caCategoryListGridData = [];
     }
 }
 
-export function openCaCategoryFindForm(pageScope, selectMultiple){
+export function openCaCategoryFindForm(pageScope, selectMultiple) {
     multiSelect = selectMultiple;
     angular.element('#caCategoryQuery').modal('show');
     angular.element('#caCategoryQueryTab').trigger('click');

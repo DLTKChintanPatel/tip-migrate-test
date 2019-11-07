@@ -1,8 +1,8 @@
-// LINT_TAG 28AFE84C73FF573B2CDA0EDA9D62A331476D3CF7340C6143E4037879D940EAD5
+// LINT_TAG 58C1CD158C10D06F0BA8018ABA0F7F3030A01463E8850215B262F5DAA69B41C9
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { getDefaultHtmlEditorConfig } from '../../components.controller';
 
 var parentScope = {};
@@ -10,8 +10,9 @@ var controller = {};
 var multiSelect = false;
 
 class CaStdTextsFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.$state = $state;
+        this.timeout = $timeout;
         this.name = 'caStdTextsFindForm';
         this.dataService = dataService;
         this.caStdTextsListGridContainer = 'caStdTextsListGridContainer';
@@ -113,6 +114,14 @@ class CaStdTextsFindFormController {
                 this.caStdTextCommentsModel = "";
                 this.caStdTextAttachmentSettings.attachmentGrp = 0;
                 this.setupAttachBars(this.caStdTextAttachmentSettings);
+            }
+        };
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.caStdTextsGridClickOK();
+                }, 0);
             }
         };
         return gridConfig;

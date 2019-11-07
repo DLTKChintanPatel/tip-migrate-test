@@ -1,4 +1,4 @@
-// LINT_TAG A7A9156722AEC05AF4E94759346E548D71594EE66E694884FD2636974786C42A
+// LINT_TAG 87AEDAE5CF933BA5875AF963DE7540B4B8F1D7A5C486ABF8D394CDCCEFF9A8B7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -10,14 +10,15 @@ var parentScope = {};
 var multiSelect = false;
 
 class AssetClassifictaionFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'assetClassifictaionFindForm';
         this.dataService = dataService;
         this.scope = $scope;
-        this.assetClassifictaionListGridContainer = 'assetClassifictaionListGridContainer'
+        this.assetClassifictaionListGridContainer = 'assetClassifictaionListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
+        this.timeout = $timeout;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -26,26 +27,26 @@ class AssetClassifictaionFindFormController {
     initialize() {
         this.assetClassifictaionListGridConfig = this.getassetClassifictaionListGridConfig();
         this.assetClassifictaionListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findassetClassifictaionCodes() {
         angular.element('#findassetClassifictaionList').trigger('click');
         this.assetClassifictaionListGridData = [];
         let params = {
-            toolClass: this.findForm.toolClass,
-            toolClassDesc: this.findForm.toolClassDesc,
-            status: 'A',
-            businessUnit: this.userData.businessUnit,
-        }
+            "toolClass":     this.findForm.toolClass,
+            "toolClassDesc": this.findForm.toolClassDesc,
+            "status":        'A',
+            "businessUnit":  this.userData.businessUnit,
+        };
 
         this.dataService.listAssetClassification(params).then(data => {
             if (data.data.message) {
@@ -55,7 +56,7 @@ class AssetClassifictaionFindFormController {
             } else {
                 this.assetClassifictaionListGridData = data.data.gtToolClassList;
                 if (!this.assetClassifictaionListGridData || !(this.assetClassifictaionListGridData.length > 0)) {
-                    this.isOKDisabled = true
+                    this.isOKDisabled = true;
                 }
             }
         });
@@ -67,9 +68,9 @@ class AssetClassifictaionFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -86,11 +87,16 @@ class AssetClassifictaionFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.assetClassifictaionRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.assetClassifictaionRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickassetClassifictaionOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
@@ -99,17 +105,17 @@ class AssetClassifictaionFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'toolClass',
-                "caption": lang.ASSET_CLASSIFICATION
+                "caption":   lang.ASSET_CLASSIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'toolClassDesc',
-                "caption": lang.DESCRIPTION
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption": lang.BUSINESS_UNIT
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -126,8 +132,8 @@ class AssetClassifictaionFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.assetClassifictaionRowData = {}
+        this.findForm = {};
+        this.assetClassifictaionRowData = {};
     }
 
     drilldownassetClassifictaion(index) {
@@ -170,8 +176,8 @@ class AssetClassifictaionFindFormController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }

@@ -1,153 +1,154 @@
-// LINT_TAG B94322EC8C2C1E1D00AC7B43E5DB31A4FA07CA17F44F016EECDD43247F42D1B7
+// LINT_TAG E2A749E85E7414CBBCD3AD8E87375261DFA5BD0A95DED39C6F3B8CCD50D4532
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
 var multipleSelect = false;
 
-class SkillClassificationFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class SkillClassificationFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'skillClassificationFindForm';
-        this.dataService = dataService
-        this.skillClassificationListGridContainer = 'skillClassificationListGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.skillClassificationListGridContainer = 'skillClassificationListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.skillClassificationListGridConfig = this.getSkillClassificationListGridConfig();
         this.skillClassificationListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findSkillClassification(){
+    findSkillClassification() {
         angular.element('#skillClassificationListTab').trigger('click');
 
         this.skillClassificationListGridData = [];
-        let params ={
-            skillClass: this.findForm.skillClass,
-            skillDesc: this.findForm.skillClassDesc,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "skillClass":   this.findForm.skillClass,
+            "skillDesc":    this.findForm.skillClassDesc,
+            "businessUnit": this.userData.businessUnit
+        };
 
         this.dataService.getTmSkillClassificationList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.skillClassificationListGridData = data.data.skillClassificationList;
             }
         });
     }
 
-    getSkillClassificationListGridConfig(){
+    getSkillClassificationListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getSkillClassificationListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
-           if (multipleSelect) {
-               getGridInstance(this.skillClassificationListGridContainer).option('selection.mode', 'multiple');
-           } else {
-               getGridInstance(this.skillClassificationListGridContainer).option('selection.mode', 'single');
-           }
+            if (multipleSelect) {
+                getGridInstance(this.skillClassificationListGridContainer).option('selection.mode', 'multiple');
+            } else {
+                getGridInstance(this.skillClassificationListGridContainer).option('selection.mode', 'single');
+            }
 
             var dataGrid = getGridInstance(this.skillClassificationListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-                if(!multipleSelect){
+                if (!multipleSelect) {
                     this.skillClassificationRowData = e.component.getSelectedRowsData(0)[0];
                 }
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-            if(!multipleSelect){
+            if (!multipleSelect) {
                 this.skillClassificationRowData = e.data;
             }
-            
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.skillClassificationGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getSkillClassificationListGridColumns(lang){
+    getSkillClassificationListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'skillClass',
-                caption: lang.SKILL_CLASSIFICATION,
+                "alignment": 'center',
+                "dataField": 'skillClass',
+                "caption":   lang.SKILL_CLASSIFICATION,
             },
             {
-                alignment: 'center',
-                dataField: 'skillClassDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'skillClassDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-           
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    skillClassificationGridClickOK(){
-        if(!multipleSelect){
+    skillClassificationGridClickOK() {
+        if (!multipleSelect) {
             parentScope.skillClassificationFindFormGridClickOK(this.skillClassificationRowData);
-        }
-        else{
+        } else {
             let dataGrid = getGridInstance( this.skillClassificationListGridContainer );
             let selectedRows = dataGrid.getSelectedRowsData();
             parentScope.skillClassificationFindFormGridMutipleClickOK(selectedRows);
         }
 
-        angular.element("#skillClassificationQuery").modal("hide")
+        angular.element("#skillClassificationQuery").modal("hide");
     }
 
-    skillClassificationGridClickCancel(){
+    skillClassificationGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.skillClassificationRowData = {}
+        this.skillClassificationRowData = {};
     }
 }
 
-export function openSkillClassificationFindForm(pageScope, type, selectionModeMultiple){
+export function openSkillClassificationFindForm(pageScope, type, selectionModeMultiple) {
     angular.element('#skillClassificationQueryTab').trigger('click');
     parentScope = pageScope;
     moduleType = type;
     if ( selectionModeMultiple ) {
         if ( selectionModeMultiple == true ) {
             multipleSelect = true;
-        }
-        else {
+        } else {
             multipleSelect = false;
         }
     } else {

@@ -1,16 +1,17 @@
-// LINT_TAG 79C8E42741821AF521E7AFE163EAF9CF24ACCB17B23420862D5178CC26769667
+// LINT_TAG 5E398C4424BB3A6BDE1C89691121D3EB5CD4CAB390D7628985EEBCF846CC0DA1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var findForm = {};
 
 class CommodityFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
         this.name = 'commodityFindForm';
         this.dataService = dataService;
         this.scope = $scope;
+        this.timeout = $timeout;
         this.commodityListGridContainer = 'commodityListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -81,6 +82,11 @@ class CommodityFindFormController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.commodityRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickCommodityOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

@@ -1,9 +1,9 @@
-// LINT_TAG E89318E43389573B8293DF6E7FBC64A63F5AE6D9FB86895BE757FF33341D1DD5
+// LINT_TAG EC090F1760852F0C38D5B718BF9E401E1C92C6F3F40B2E9BA2C3B411D79C4C87
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 var lookupParams = {};
@@ -168,6 +168,11 @@ class OperationFindFormController extends ComponentController {
             $log.info( 'onRowClick', e );
             this.operationRowData = e.data;
             this.isOKDisabled = false;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickOperationOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

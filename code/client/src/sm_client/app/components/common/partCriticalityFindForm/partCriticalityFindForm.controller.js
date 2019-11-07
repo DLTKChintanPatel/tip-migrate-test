@@ -1,50 +1,50 @@
-// LINT_TAG E69AA98BA22D05005B804F1B5B34AE98B6C93597DF52EC6B72ED61F7FF7CC193
+// LINT_TAG AD21FB10AD82BF4A77E967EFFB4E28F143428C293076B0D517EF4F3884B199A8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 
-class PartCriticalityFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
-        this.$state = $state
+class PartCriticalityFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
+        this.$state = $state;
+        this.timeout = $timeout;
         this.name = 'partCriticalityFindForm';
-        this.dataService = dataService
-        this.partCriticalityListGridContainer = 'partCriticalityListGridContainer'
+        this.dataService = dataService;
+        this.partCriticalityListGridContainer = 'partCriticalityListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.partCriticalityListGridConfig = this.getPartCriticalityListGridConfig();
         this.partCriticalityListGridData = [];
         this.findForm = {};
         this.partCriticalityRowData = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
             return true;
         }
         return false;
     }
 
-    findPartCriticality(){
+    findPartCriticality() {
         this.partCriticalityListGridData = [];
         let params = {
-            partCriticalityCode: this.findForm.partCriticalityCode || null,
-            description: this.findForm.description || null,
-            businessUnit: this.userData.businessUnit
+            "partCriticalityCode": this.findForm.partCriticalityCode || null,
+            "description":         this.findForm.description || null,
+            "businessUnit":        this.userData.businessUnit
         };
 
         this.dataService.findPartCriticality(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessPartCriticalityFindForm').modal('show');
-            }
-            else{
+            } else {
                 this.partCriticalityListGridData = data.data.partCriticalityList;
                 document.getElementById('findPartCriticalityQueryResultTab').click();
             }
@@ -55,68 +55,73 @@ class PartCriticalityFindFormController{
         return `${date.getMonth() + 1}/${date.getDate()}/${date.getFullYear()}`;
     }
 
-    getPartCriticalityListGridConfig(){
+    getPartCriticalityListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getPartCriticalityListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.partCriticalityListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.partCriticalityRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.partCriticalityRowData = e.data;
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.partCriticalityGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getPartCriticalityListGridColumns(lang){
+    getPartCriticalityListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'partCriticalityCode',
-                caption: lang.PART_CRITICALITY_CODE
+                "alignment": 'center',
+                "dataField": 'partCriticalityCode',
+                "caption":   lang.PART_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION
             }
-        ]
+        ];
 
         return this.columns;
     }
 
-    partCriticalityGridClickOK(){
+    partCriticalityGridClickOK() {
         parentScope.partCriticalityFindFormGridClickOK(this.partCriticalityRowData);
     }
 
-    partCriticalityGridClickCancel(){
+    partCriticalityGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
+    clearFields() {
         this.findForm = {};
         this.partCriticalityRowData = {};
     }
 }
 
-export function openPartCriticalityFindForm(pageScope){
+export function openPartCriticalityFindForm(pageScope) {
     angular.element('#partCriticalityQuery').modal('show');
     angular.element('#partCriticalityQueryTab').trigger('click');
-    parentScope = pageScope
+    parentScope = pageScope;
 }
 
 export default PartCriticalityFindFormController;

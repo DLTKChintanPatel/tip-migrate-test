@@ -1,8 +1,8 @@
-// LINT_TAG 92FD4B5A0F9C2AA3E6D94D38488DDCE96240A9DF566DC46D5CEE164F40012D14
+// LINT_TAG 2C9BD04C2F5C10081AF01DFD2B0A95E3B47106E59D942DA1A2C53E7B04C1DE78
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 var multiSelect = false;
@@ -10,7 +10,8 @@ var ffo;
 //Currently supported module types (IP) From web release II
 
 class CommonCriteriaFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
+        this.timeout = $timeout;
         this.name = 'commonCriteriaFindForm';
         this.dataService = dataService;
         this.commonCriteriaListGridContainer = 'commonCriteriaListGridContainer';
@@ -152,6 +153,11 @@ class CommonCriteriaFindFormController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.commonCriteriaRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.commonCriteriaGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

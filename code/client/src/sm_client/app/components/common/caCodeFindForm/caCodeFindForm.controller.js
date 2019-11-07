@@ -1,19 +1,20 @@
-// LINT_TAG 21B8FACC8536A50B45DB0675ABF19F6D8E2CD4CD34B1751E07A0428C61D98416
+// LINT_TAG 124D011394FE549F9304DAF6F50883E156A7279CED1FD5BBEACC6D08C930846
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 var controller = {};
 var multiSelect = false;
 
-class CaCodeFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
-        this.$state = $state
+class CaCodeFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
+        this.$state = $state;
+        this.$timeout = timeout;
         this.name = 'caCodeFindForm';
-        this.dataService = dataService
-        this.caCodeListGridContainer = 'caCodeListGridContainer'
+        this.dataService = dataService;
+        this.caCodeListGridContainer = 'caCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
 
@@ -50,55 +51,54 @@ class CaCodeFindFormController{
 
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.caCodeListGridConfig = this.getCaCodeListGridConfig();
         this.caCodeListGridData = [];
         this.findForm = {};
         this.correctCodeMRUValues = this.dataService.getMRUList("correctCodeMRU");
     }
 
-    findCaCode(){
-        if(this.findForm.correctCode) {
+    findCaCode() {
+        if (this.findForm.correctCode) {
             this.dataService.addMRUEntry("correctCodeMRU", this.findForm.correctCode);
         }
 
         this.caCodeListGridData = [];
         let params = {
-            correctCode: this.findForm.correctCode || null,
-            correctLongDesc: this.findForm.correctLongDesc || null,
-            ncTrace: this.findForm.ncTrace === true ? 'T' : this.findForm.ncTrace === false ? 'F' : null,
-            caTrace: this.findForm.caTrace === true ? 'T' : this.findForm.caTrace === false ? 'F' : null,
-            chTrace: this.findForm.chTrace === true ? 'T' : this.findForm.chTrace === false ? 'F' : null,
-            appliesToFracas: this.findForm.appliesToFracas === true ? 'T' : this.findForm.appliesToFracas === false ? 'F' : null,
-            appliestoSpr: this.findForm.appliestoSpr === true ? 'T' : this.findForm.appliestoSpr === false ? 'F' : null,
-            businessUnit: this.userData.businessUnit,
-            RStatus: 'A'
+            "correctCode":     this.findForm.correctCode || null,
+            "correctLongDesc": this.findForm.correctLongDesc || null,
+            "ncTrace":         this.findForm.ncTrace === true ? 'T' : this.findForm.ncTrace === false ? 'F' : null,
+            "caTrace":         this.findForm.caTrace === true ? 'T' : this.findForm.caTrace === false ? 'F' : null,
+            "chTrace":         this.findForm.chTrace === true ? 'T' : this.findForm.chTrace === false ? 'F' : null,
+            "appliesToFracas": this.findForm.appliesToFracas === true ? 'T' : this.findForm.appliesToFracas === false ? 'F' : null,
+            "appliestoSpr":    this.findForm.appliestoSpr === true ? 'T' : this.findForm.appliestoSpr === false ? 'F' : null,
+            "businessUnit":    this.userData.businessUnit,
+            "RStatus":         'A'
         };
 
         this.dataService.getCaCodeList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessCaFindForm').modal('show');
-            }
-            else{
+            } else {
                 this.caCodeListGridData = data.data.caCodeList;
                 document.getElementById('findCaCodeQueryResultTab').click();
             }
         });
     }
 
-    getCaCodeListGridConfig(){
+    getCaCodeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getCaCodeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
-        gridConfig['height'] = 320
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
@@ -110,88 +110,96 @@ class CaCodeFindFormController{
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
+            }
         };
-        return gridConfig; 
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.caCodeGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getCaCodeListGridColumns(lang){
+    getCaCodeListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'correctCode',
-                caption: lang.CORRECTIVE_ACTION_CODE
+                "alignment": 'center',
+                "dataField": 'correctCode',
+                "caption":   lang.CORRECTIVE_ACTION_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'correctLongDesc',
-                caption: lang.CORRECTIVE_ACTION_CODE_DESC
+                "alignment": 'center',
+                "dataField": 'correctLongDesc',
+                "caption":   lang.CORRECTIVE_ACTION_CODE_DESC
             },
             {
-                alignment: 'center',
-                dataField: 'ncTrace',
-                dataType: 'boolean',
-                caption: lang.APPLIES_TO_NC,
-                calculateCellVallue: (data) => data.ncTrace === 'T'
+                "alignment":           'center',
+                "dataField":           'ncTrace',
+                "dataType":            'boolean',
+                "caption":             lang.APPLIES_TO_NC,
+                "calculateCellVallue": (data) => data.ncTrace === 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'caTrace',
-                dataType: 'boolean',
-                caption: lang.APPLIES_TO_CA,
-                calculateCellVallue: (data) => data.caTrace === 'T'
+                "alignment":           'center',
+                "dataField":           'caTrace',
+                "dataType":            'boolean',
+                "caption":             lang.APPLIES_TO_CA,
+                "calculateCellVallue": (data) => data.caTrace === 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'chTrace',
-                dataType: 'boolean',
-                caption: lang.APPLIES_TO_CH,
-                calculateCellVallue: (data) => data.chTrace === 'T'
+                "alignment":           'center',
+                "dataField":           'chTrace',
+                "dataType":            'boolean',
+                "caption":             lang.APPLIES_TO_CH,
+                "calculateCellVallue": (data) => data.chTrace === 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToFracas',
-                dataType: 'boolean',
-                caption: lang.APPLIES_TO_FRACAS,
-                calculateCellVallue: (data) => data.appliesToFracas === 'T'
+                "alignment":           'center',
+                "dataField":           'appliesToFracas',
+                "dataType":            'boolean',
+                "caption":             lang.APPLIES_TO_FRACAS,
+                "calculateCellVallue": (data) => data.appliesToFracas === 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToSpr',
-                dataType: 'boolean',
-                caption: lang.APPLIES_TO_SPR,
-                calculateCellVallue: (data) => data.appliesToSpr === 'T'
+                "alignment":           'center',
+                "dataField":           'appliesToSpr',
+                "dataType":            'boolean',
+                "caption":             lang.APPLIES_TO_SPR,
+                "calculateCellVallue": (data) => data.appliesToSpr === 'T'
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
 
         return this.columns;
     }
 
-    caCodeGridClickOK(){
+    caCodeGridClickOK() {
         let rows = getGridInstance(this.caCodeListGridContainer).getSelectedRowsData();
-        if(multiSelect) {
+        if (multiSelect) {
             parentScope.caCodeFindFormGridMutipleClickOK(rows);
         } else {
             parentScope.caCodeFindFormGridClickOK(rows[0]);
         }
     }
 
-    caCodeGridClickCancel(){
+    caCodeGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
+    clearFields() {
         this.findForm = {};
         this.caCodeListGridData = [];
     }
 }
 
-export function openCaCodeFindForm(pageScope, selectMultiple){
+export function openCaCodeFindForm(pageScope, selectMultiple) {
     multiSelect = selectMultiple;
     angular.element('#caCodeQuery').modal('show');
     angular.element('#caCodeQueryTab').trigger('click');

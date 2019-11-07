@@ -1,20 +1,21 @@
-// LINT_TAG B4A716C6866A266BCEE05F3AE53B1CABBEDCB4BEE7BB451040989D1054C1CA0D
+// LINT_TAG BDF838501929BDDF6DC8959B1A560471EA7CBFF6E2D2E1FEB0ABABC4170DB6BD
 'use strict';
 import $log from 'hlog';
 import GridController, { getGridInstance } from '../../grid/grid.controller';
 var parentScope = {};
 
-class openDmNumberFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class openDmNumberFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'dmNumberFindForm';
-        this.dataService = dataService
+        this.timeout = $timeout;
+        this.dataService = dataService;
         this.dmNumberListGridContainer = 'dataManagementNumberFindFormListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.dmNumberRowData = {};
         this.initialize();
     }
-    
+
     initialize() {
         this.dmNumberListGridConfig = this.getDmNumberListGridConfig();
         this.dmNumberListGridData = [];
@@ -22,26 +23,26 @@ class openDmNumberFindFormController{
         this.findForm.routingReleased = true;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
     findDmNumber() {
         this.dmNumberListGridData = [];
         let params = {
-            dmsn: this.findForm.dmsn ? this.findForm.dmsn: null,
-            docTitle: this.findForm.docTitle ? this.findForm.docTitle : null,
-            dmTypeCode: this.findForm.dmTypeCode ? this.findForm.dmTypeCode: null,
-            dmCategory: this.findForm.dmCategory ? this.findForm.dmCategory : null,
-            dmReferenceDoc: this.findForm.dmReferenceDoc ? this.findForm.dmReferenceDoc : null,
-            factoryCode: this.findForm.factoryCode ? this.findForm.factoryCode : null,
-            location: this.findForm.location ? this.findForm.location : null,
-            keyword: this.findForm.keyword ? this.findForm.keyword : null,
-            businessUnit: this.userData.businessUnit,
-        }
+            "dmsn":           this.findForm.dmsn ? this.findForm.dmsn : null,
+            "docTitle":       this.findForm.docTitle ? this.findForm.docTitle : null,
+            "dmTypeCode":     this.findForm.dmTypeCode ? this.findForm.dmTypeCode : null,
+            "dmCategory":     this.findForm.dmCategory ? this.findForm.dmCategory : null,
+            "dmReferenceDoc": this.findForm.dmReferenceDoc ? this.findForm.dmReferenceDoc : null,
+            "factoryCode":    this.findForm.factoryCode ? this.findForm.factoryCode : null,
+            "location":       this.findForm.location ? this.findForm.location : null,
+            "keyword":        this.findForm.keyword ? this.findForm.keyword : null,
+            "businessUnit":   this.userData.businessUnit,
+        };
 
         this.dataService.findDmNumberList(params).then(data => {
             if (data.data.message) {
@@ -65,13 +66,13 @@ class openDmNumberFindFormController{
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.dmNumberListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0 && this.dmNumberRowData == null) {
@@ -80,81 +81,86 @@ class openDmNumberFindFormController{
             } else {
                 e.component.selectRows(this.dmNumberRowData, false);
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.dmNumberRowData = e.data;
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.dmNumberGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getDmNumberListGridColumns(lang){
+    getDmNumberListGridColumns(lang) {
         let columns = [
             {
-                "alignment":    'center',
-                "dataField":    'dmsn',
-                "caption":      lang.DM_NUMBER,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'dmsn',
+                "caption":   lang.DM_NUMBER,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'docTitle',
-                "caption":      lang.TITLE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'docTitle',
+                "caption":   lang.TITLE,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'docRev',
-                "caption":      lang.DOCUMENT_REVISION,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'docRev',
+                "caption":   lang.DOCUMENT_REVISION,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmCategory',
-                "caption":      lang.DM_CATEGORY_CODE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'dmCategory',
+                "caption":   lang.DM_CATEGORY_CODE,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmTypeCode',
-                "caption":      lang.DM_TYPE_CODE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'dmTypeCode',
+                "caption":   lang.DM_TYPE_CODE,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'dmReferenceDoc',
-                "caption":      lang.REFERENCE_DOCUMENT,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'dmReferenceDoc',
+                "caption":   lang.REFERENCE_DOCUMENT,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'factoryCode',
-                "caption":      lang.FACTORY_CODE,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'factoryCode',
+                "caption":   lang.FACTORY_CODE,
+                "cssClass":  'readonly'
             },
             {
-                "alignment":    'center',
-                "dataField":    'location',
-                "caption":      lang.LOCATION,
-                "cssClass":     'readonly'
+                "alignment": 'center',
+                "dataField": 'location',
+                "caption":   lang.LOCATION,
+                "cssClass":  'readonly'
             },
-            
+
         ];
         return columns;
     }
 
-    dmNumberGridClickOK(){
+    dmNumberGridClickOK() {
         parentScope.dmNumberFindFormGridClickOK(this.dmNumberRowData);
     }
 
-    dmNumberGridClickCancel(){
+    dmNumberGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.dmNumberRowData = {}
+        this.dmNumberRowData = {};
     }
 }
 

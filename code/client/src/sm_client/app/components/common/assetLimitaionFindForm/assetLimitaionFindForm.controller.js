@@ -1,52 +1,52 @@
-// LINT_TAG EEEF0C805B38284F187C663C1EC74E71EEAB772F9055A584633B290D26FD0FB4
+// LINT_TAG 3ABB534F04CF8949061FB36CD07106424166736CBFE951E0302CE4EB8158D818
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
 
-class AssetLimitaionFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class AssetLimitaionFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'assetLimitaionFindForm';
-        this.dataService = dataService
-        this.assetLimitaionListGridContainer = 'assetLimitaionListGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.assetLimitaionListGridContainer = 'assetLimitaionListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.assetLimitaionListGridConfig = this.getAssetLimitaionListGridConfig();
         this.assetLimitaionListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
     findAssetLimitaion() {
         angular.element('#assetLimitaionListTab').trigger('click');
         this.assetLimitaionListGridData = [];
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            toolLimitationCode: this.findForm.toolLimitationCode,
-            toolLimitationDesc: this.findForm.toolLimitationDesc
-        }
+        let params = {
+            "businessUnit":       this.userData.businessUnit,
+            "toolLimitationCode": this.findForm.toolLimitationCode,
+            "toolLimitationDesc": this.findForm.toolLimitationDesc
+        };
 
         this.dataService.listAssetLimitation(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.assetLimitaionListGridData = data.data.gtToolLimitationsList;
             }
         });
@@ -58,46 +58,51 @@ class AssetLimitaionFindFormController{
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.assetLimitaionListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.assetLimitaionRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.assetLimitaionRowData = e.data;
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.assetLimitaionGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
     getAssetLimitaionListGridColumns(lang) {
         this.columns = [
-            {            
-                alignment: 'center',
-                dataField: 'toolLimitationCode',
-                caption: lang.ASSET_LIMITATION
-            }, 
-            {            
-                 alignment: 'center',
-                 dataField: 'toolLimitationDesc',
-                 caption: lang.DESCRIPTION
- 
+            {
+                "alignment": 'center',
+                "dataField": 'toolLimitationCode',
+                "caption":   lang.ASSET_LIMITATION
             },
-            {            
-                 alignment: 'center',
-                 dataField: 'businessUnit',
-                 caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'toolLimitationDesc',
+                "caption":   lang.DESCRIPTION
+
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
 
         return this.columns;
     }
@@ -113,17 +118,17 @@ class AssetLimitaionFindFormController{
     }
 
     clearFields() {
-        this.findForm ={}
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.assetLimitaionRowData = {}
+        this.assetLimitaionRowData = {};
     }
 }
 
-export function openAssetLimitaionFindForm(pageScope, type){
+export function openAssetLimitaionFindForm(pageScope, type) {
     angular.element('#assetLimitaionQueryTab').trigger('click');
     parentScope = pageScope;
     moduleType = type;
-    openTab(event, 'findAssetLimitaionQuery')
+    openTab(event, 'findAssetLimitaionQuery');
 }
 
 export default AssetLimitaionFindFormController;

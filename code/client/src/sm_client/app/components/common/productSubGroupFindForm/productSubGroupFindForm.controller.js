@@ -1,81 +1,81 @@
-// LINT_TAG CDF7DF7DB82793715B2CF94A6EBB38694B62E19D6A1F72BA9D389FDF9CAA9A95
+// LINT_TAG 41416643345029E07DC87BC7F1830CB9CEB0A379D816FCA8F9BC361ECC89B601
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
-class ProductSubGroupFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class ProductSubGroupFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'productSubGroupFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
-        this.productSubGroupListGridContainer = 'productSubGroupListGridContainer'
+        this.productSubGroupListGridContainer = 'productSubGroupListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.productSubGroupListGridConfig = this.getProductSubGroupListGridConfig();
         this.productSubGroupListGridData = [];
-        this.findForm ={};
+        this.findForm = {};
         this.isOKDisabled = false;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findProductSubGroup(){
+    findProductSubGroup() {
         angular.element('#fprodsubgrpResult').trigger('click');
         this.productSubGroupListGridData = [];
-        let params ={
-            productGroup: this.findForm.productSubGroup,
-            description: this.findForm.productSubgroupDesc,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "productGroup": this.findForm.productSubGroup,
+            "description":  this.findForm.productSubgroupDesc,
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getProductSubGroupList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#productSubGroupQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.productSubGroupListGridData = data.data.productSubGroup;
                 this.isOKDisabled = false;
-                if(!this.productSubGroupListGridData || !(this.productSubGroupListGridData.length > 0) ){
-                    this.isOKDisabled = true
+                if (!this.productSubGroupListGridData || !(this.productSubGroupListGridData.length > 0) ) {
+                    this.isOKDisabled = true;
                 }
             }
         });
     }
 
-    getProductSubGroupListGridConfig(){
+    getProductSubGroupListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getProductSubGroupListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['selection'] = {
-            mode: "multiple"
-        }
+            "mode": "multiple"
+        };
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
-            if(multiSelect){
+            superOnContentReady(e);
+            if (multiSelect) {
                 getGridInstance(this.productSubGroupListGridContainer).option('selection.mode', 'multiple');
-            } else{
+            } else {
                 getGridInstance(this.productSubGroupListGridContainer).option('selection.mode', 'single');
             }
             var dataGrid = getGridInstance(this.productSubGroupListGridContainer);
@@ -83,66 +83,69 @@ class ProductSubGroupFindFormController{
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.productSubGroupRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.productSubGroupRowData = e.data;
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickProductSubGroupOkFunction();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getProductSubGroupListGridColumns(lang){
+    getProductSubGroupListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'productSubgroup',
-                caption: 'Product Sub Group'
-            }, 
+                "alignment": 'center',
+                "dataField": 'productSubgroup',
+                "caption":   'Product Sub Group'
+            },
             {
-                alignment: 'center',
-                dataField: 'productSubgroupDesc',
-                caption: 'Description'
-            }, 
+                "alignment": 'center',
+                "dataField": 'productSubgroupDesc',
+                "caption":   'Description'
+            },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: 'Business Unit'
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   'Business Unit'
             }
-            
+
         ];
         return columns;
     }
 
-    clickProductSubGroupOkFunction(){
+    clickProductSubGroupOkFunction() {
         let dataGrid = getGridInstance(this.productSubGroupListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.productSubGroupFindFormGridClickOK(selectedRows);
-        
     }
 
-    productSubGroupGridClickCancel(){
+    productSubGroupGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.productSubGroupRowData = {}
+    clearFields() {
+        this.findForm = {};
+        this.productSubGroupRowData = {};
     }
-
 }
 
-export function openProductSubGroupFindForm(pageScope, selectionModeMultiple){
+export function openProductSubGroupFindForm(pageScope, selectionModeMultiple) {
     angular.element('#fprodsubgrpQuery').trigger('click');
     parentScope = pageScope;
 
-    if(selectionModeMultiple){
-        if(selectionModeMultiple == true){
+    if (selectionModeMultiple) {
+        if (selectionModeMultiple == true) {
             multiSelect = true;
-        } else{
+        } else {
             multiSelect = false;
         }
-    } else{
+    } else {
         multiSelect = false;
     }
     // console.log(parentScope.getMultiPartObjectFromThis(fieldName));

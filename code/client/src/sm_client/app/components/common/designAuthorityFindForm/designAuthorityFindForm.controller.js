@@ -1,116 +1,120 @@
-// LINT_TAG 1DB5F8A80E03C3246FEE169EB7CB8FAAD3F1AC979EC955F0860DA641DE8CC170
+// LINT_TAG 37F785A8FF6934D5FC1016491B74842370498B7D43784154C64B2BE27A211E4E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
-class DesignAuthorityFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class DesignAuthorityFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'designAuthorityFindForm';
-        this.dataService = dataService
-        this.designAuthorityListGridContainer = 'designAuthorityListGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.designAuthorityListGridContainer = 'designAuthorityListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.designAuthorityListGridConfig = this.getDesignAuthorityListGridConfig();
         this.designAuthorityListGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findDesignAuthorityList(){
+    findDesignAuthorityList() {
         angular.element('#designAuthResult').trigger('click');
         this.designAuthorityListGridData = [];
-        let params ={
-            designAuthority:this.findForm.designAuthority,
-            countryName:this.findForm.countryName,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "designAuthority": this.findForm.designAuthority,
+            "countryName":     this.findForm.countryName,
+            "businessUnit":    this.userData.businessUnit
+        };
         this.dataService.getDesignAuthorityList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMessage').modal('show');
-            }
-            else{
+            } else {
                 this.designAuthorityListGridData = data.data.designAuthorityList;
             }
         });
     }
 
-    getDesignAuthorityListGridConfig(){
+    getDesignAuthorityListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getDesignAuthorityListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.designAuthorityListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.designAuthorityGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getDesignAuthorityListGridColumns(lang){
+    getDesignAuthorityListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'designAuthority',
-                caption: lang.DESIGN_AUTHORITY,
+                "alignment": 'center',
+                "dataField": 'designAuthority',
+                "caption":   lang.DESIGN_AUTHORITY,
             },
             {
-                alignment: 'center',
-                dataField: 'description',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-        ]
+        ];
 
         return columns;
     }
 
-    designAuthorityGridClickOK(){
+    designAuthorityGridClickOK() {
         let dataGrid = getGridInstance(this.designAuthorityListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.designAuthorityFindFormGridClickOK(selectedRows);  
+        parentScope.designAuthorityFindFormGridClickOK(selectedRows);
     }
 
-    designAuthorityGridClickCancel(){
+    designAuthorityGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-    }   
-
+    clearFields() {
+        this.findForm = {};
+    }
 }
 
-export function openDesignAuthorityFindForm(pageScope){
+export function openDesignAuthorityFindForm(pageScope) {
     angular.element('#designAuthQuery').trigger('click');
     parentScope = pageScope;
 }

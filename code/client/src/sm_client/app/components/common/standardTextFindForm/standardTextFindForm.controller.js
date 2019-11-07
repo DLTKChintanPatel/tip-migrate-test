@@ -1,17 +1,18 @@
-// LINT_TAG 5B0F68460FB4C1EABFC73A59F9E120AB5CD75B3A7E20B0A797F76B71D1C45677
+// LINT_TAG 68A671BB7BC0B158D2252EBF596F0C3EF2C57E76EDFF552FD64AB21E742FD340
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 
 var parentScope = {};
 var fstxtCtx;
 
 class StandardTextFindFormController extends ComponentController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
         super( 'StandardTextFindFormController', dataService, $state, $q, $scope );
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
 
         this.description = "";
@@ -60,6 +61,11 @@ class StandardTextFindFormController extends ComponentController {
             $log.info( 'onRowClick', e );
             if ( e.data ) {
                 self.getMemoText ( self, e.data );
+            }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.stdTextOkFunction();
+                }, 0);
             }
         };
         return gridConfig;

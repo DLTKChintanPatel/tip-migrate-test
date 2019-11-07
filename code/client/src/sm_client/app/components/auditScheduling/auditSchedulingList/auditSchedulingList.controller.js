@@ -1,9 +1,9 @@
+// LINT_TAG E632C815723C390759ED0FD80DBD5C9083AEE3505E218930AE3C95BE65148BAA
 'use strict';
 import $log from 'hlog';
 import AuditSchedulingController from '../auditScheduling.controller';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
- 
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class AuditSchedulingListController extends AuditSchedulingController {
     constructor(auditSchedulingListService, dataService, $state, auditschedulingdomain, $stateParams, $q, $scope, $location, $timeout) {
@@ -26,13 +26,12 @@ class AuditSchedulingListController extends AuditSchedulingController {
         } else {
             $scope.$on('LANGUAGE_READY', function (event, arg) {
                 self.vari = self.dataService.returnLanguage();
-                self.activate(self);;
+                self.activate(self);
             });
         }
-
     }
 
-    activate(self){
+    activate(self) {
         super.activate();
         this.gridConfig = new GridController().getGridDefaultConfig();      //Load default config from Grid Component
 
@@ -41,41 +40,36 @@ class AuditSchedulingListController extends AuditSchedulingController {
         this.gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick');
             this.navigateBasedOnStatus(e.data, this.fromState);
-        }
+        };
 
         let superOnContentReady = this.gridConfig['onContentReady'];
-        this.gridConfig['onContentReady'] = (e) => {   
+        this.gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.gridContainer);
 
             var lastSelectedRow = this.domain.getSelectedListRow();
             var keys = dataGrid.getSelectedRowKeys();
-
-        }   
-        this.gridConfig['selectedRowKeys'] = [1];
+        };
+        this.gridConfig['selectedRowKeys'] = [ 1 ];
 
         this.gridConfig['stateStoring'] = initGridStateStoring(this, this.gridContainer, this.auditScheduleListGenericName);
         this.gridConfig['onToolbarPreparing'] = (e) => getToolBarConfig(e, this, this.gridContainer, this.auditScheduleListGenericName, this.gridConfigList, this.vari[0], this.qyeryButton);
-
     }
 
     scheduleAudit() {
-    
         this.amTypeListGridConfig = this.getAmTypeListGridConfigs();
         this.auditSchedulingListService.getAuditSchedulingTypeSelect()
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.message) {
-                    this.$state.go('error', { data: data.message });
+                    this.$state.go('error', { "data": data.message });
                 } else {
                     this.amTypeListGridData = data;
                     angular.element('#AmTypeSelect').modal('show');
                 }
-
             });
-    };
-
+    }
 
     getAmTypeListGridConfigs() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
@@ -83,12 +77,12 @@ class AuditSchedulingListController extends AuditSchedulingController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['editing'] = {
-            mode: 'row'
-        }
+            "mode": 'row'
+        };
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.amTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
@@ -98,15 +92,15 @@ class AuditSchedulingListController extends AuditSchedulingController {
                 //     this.getCA(this.caType);
                 // }
             }
-        }
+        };
         gridConfig['onSelectionChanged'] = (e) => {
             $log.info('onSelectionChanged', e);
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             if ( gridDoubleClick(e) ) {
                 this.amTypeSelectOkClick();
             }
-        }
+        };
         gridConfig['onKeyDown'] = (e) => {
             $log.info('onKeyDown', e.jQueryEvent.key);
             switch ( e.jQueryEvent.key ) {
@@ -119,7 +113,7 @@ class AuditSchedulingListController extends AuditSchedulingController {
                     angular.element('#AmTypeSelect').modal('hide');
                     break;
             }
-        }
+        };
         return gridConfig;
     }
 
@@ -127,8 +121,8 @@ class AuditSchedulingListController extends AuditSchedulingController {
         $log.info('Submit AM type');
         let dataGrid = getGridInstance(this.amTypeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData(0);
-        
-        if(selectedRows.length > 0){
+
+        if (selectedRows.length > 0) {
             let amType = selectedRows[0];
             this.domain.clear();
             this.domain.setAmType(amType);
@@ -136,8 +130,6 @@ class AuditSchedulingListController extends AuditSchedulingController {
             this.navigateToDetail();
         }
     }
-
-    
 }
 
 export default AuditSchedulingListController;
