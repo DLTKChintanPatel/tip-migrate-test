@@ -1,8 +1,12 @@
-// LINT_TAG 33AED8F667283A168DBD4A2C5A8EFD735954ABE34D6712A9EFCC98582255A51B
+// LINT_TAG 7BED4BE8BBA5092E37A2F975277DC4161938F3C94D20C5E625F7F90406E3EC2
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
@@ -54,6 +58,9 @@ public class IntNcHeader  extends DomainBase {
      private String ncEndItemSn;
      private Boolean errorCode;
      private Clob errorMsg;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date hostLastImportDate;
 
     public IntNcHeader() {
     }
@@ -107,6 +114,14 @@ public class IntNcHeader  extends DomainBase {
        this.ncEndItemSn = ncEndItemSn;
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getIntNcHeaderPk() {

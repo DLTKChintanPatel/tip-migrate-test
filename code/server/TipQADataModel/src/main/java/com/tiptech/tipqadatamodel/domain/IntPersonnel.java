@@ -1,8 +1,12 @@
-// LINT_TAG 77372AD979741E33A1D263171680C1224EB3D39C2B837085BE0AC8F1FC945FED
+// LINT_TAG 5C0ADCF45ACE077F54C2D614F5E1F7943392062ADBD469AB2D6D3C566754EFC
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -45,6 +49,13 @@ public class IntPersonnel  extends DomainBase {
      private String receiveSprEmail;
      private Boolean errorCode;
      private Clob errorMsg;
+     private String partPlanner;
+     private String partBuyer;
+     private String receiveGtEmail;
+     private String receiveRiEmail;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date hostLastImportDate;
 
     public IntPersonnel() {
     }
@@ -102,6 +113,46 @@ public class IntPersonnel  extends DomainBase {
        this.receiveSprEmail = receiveSprEmail;
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
+    }
+
+    public String getPartPlanner() {
+        return partPlanner;
+    }
+
+    public void setPartPlanner(String partPlanner) {
+        this.partPlanner = partPlanner;
+    }
+
+    public String getPartBuyer() {
+        return partBuyer;
+    }
+
+    public void setPartBuyer(String partBuyer) {
+        this.partBuyer = partBuyer;
+    }
+
+    public String getReceiveGtEmail() {
+        return receiveGtEmail;
+    }
+
+    public void setReceiveGtEmail(String receiveGtEmail) {
+        this.receiveGtEmail = receiveGtEmail;
+    }
+
+    public String getReceiveRiEmail() {
+        return receiveRiEmail;
+    }
+
+    public void setReceiveRiEmail(String receiveRiEmail) {
+        this.receiveRiEmail = receiveRiEmail;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getIntPersonnelPk() {

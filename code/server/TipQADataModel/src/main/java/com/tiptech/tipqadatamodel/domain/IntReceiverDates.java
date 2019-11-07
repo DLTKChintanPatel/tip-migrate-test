@@ -1,8 +1,12 @@
-// LINT_TAG D007A8658EDD5A305A6C70F789C8287467D102C169C136BBF3C901D749621B8D
+// LINT_TAG 4DFC940AF2485A073B233D6C6A33336D0F2A3629FE245AA0550B7D08323AD103
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
@@ -23,6 +27,10 @@ public class IntReceiverDates  extends DomainBase {
      private String RStatus;
      private Boolean errorCode;
      private Clob errorMsg;
+     private long shipmentNum;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date hostLastImportDate;
 
     public IntReceiverDates() {
     }
@@ -46,6 +54,22 @@ public class IntReceiverDates  extends DomainBase {
        this.RStatus = RStatus;
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
+    }
+
+    public long getShipmentNum() {
+        return shipmentNum;
+    }
+
+    public void setShipmentNum(long shipmentNum) {
+        this.shipmentNum = shipmentNum;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getIntReceiverDatesPk() {

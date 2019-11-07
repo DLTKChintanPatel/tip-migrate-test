@@ -238,5 +238,77 @@
     <property name="errorMsg" type="clob">
       <column name="ERROR_MSG"/>
     </property>
+    <property name="gtMasterMtsn" type="java.lang.Long">
+      <column name="GT_MASTER_MTSN" precision="10" scale="0"></column>
+    </property>
+    <property name="extendedCost" type="java.lang.Long">
+      <column name="EXTENDED_COST" precision="15" scale="4"></column>
+    </property>
+    <property name="contactAuthDate" type="timestamp">
+        <column length="23" name="CONTRACT_AUTH_DATE"></column>
+    </property>
+    <property name="invRefDoc" type="string">
+        <column length="20" name="INV_REF_DOC"></column>
+    </property>
+    <property name="loanType" type="string">
+        <column length="30" name="LOANTYPE"></column>
+    </property>
+    <property name="locationCode" type="string">
+        <column length="60" name="LOCATION_CODE"></column>
+    </property>
+    <property name="unitOfMeasure" type="string">
+        <column length="4" name="UNIT_OF_MEASURE"></column>
+    </property>
+    <property name="invDate" type="timestamp">
+        <column length="23" name="INV_DATE"></column>
+    </property>
+    <property name="invPostDate" type="timestamp">
+        <column length="23" name="INV_POST_DATE"></column>
+    </property>
+    <property name="invRefDocDate" type="timestamp">
+        <column length="23" name="INV_REF_DOC_DATE"></column>
+    </property>
+    <property name="fedSupplyClass" type="string">
+        <column length="10" name="FED_SUPPLY_CLASS"></column>
+    </property>
+    <property name="custodian" type="string">
+        <column length="30" name="CUSTODIAN"></column>
+    </property>
+    <property name="weight" type="string">
+        <column length="10" name="WEIGHT"></column>
+    </property>
+    <property name="contractPostDate" type="timestamp">
+        <column length="23" name="CONTRACT_POST_DATE"></column>
+    </property>
+    <property name="natoStockroomNumber" type="string">
+        <column length="20" name="NATO_STOCKROOM_NUMBER"></column>
+    </property>
+    <property name="invLastAccounted" type="string">
+        <column length="1" name="INV_LAST_ACCOUNTED" not-null="true"></column>
+    </property>
+    <property name="industrialSecClass" type="string">
+        <column length="20" name="INDUSTRIAL_SEC_CLASS"></column>
+    </property>
+    <property name="owningContract" type="string">
+        <column length="130" name="OWNING_CONTRACT"></column>
+    </property>
+    <property name="contractAuthDoc" type="string">
+        <column length="20" name="CONTRACT_AUTH_DOC"></column>
+    </property>
+    <property name="toolQuantity" type="java.lang.Long">
+        <column name="TOOL_QUANTITY" precision="10" scale="0"></column>
+    </property>
+    <property name="owningOrganization" type="string">
+        <column length="30" name="OWNING_ORGANIZATION"></column>
+    </property>
+    <property name="cost" type="java.lang.Long">
+        <column name="COST" precision="15" scale="4"></column>
+    </property>
+    <property name="fedSupplyCode" type="string">
+        <column length="8" name="FED_SUPPLY_CODE"></column>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+        <column length="23" name="HOST_LAST_IMPORT_DATE"></column>
+    </property>
   </class>
 </hibernate-mapping>

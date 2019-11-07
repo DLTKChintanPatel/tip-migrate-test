@@ -44,5 +44,11 @@
         <comment>Transaction Type.A = AddD = DeleteU = Update</comment>
       </column>
     </property>
+    <property name="hostLastImportDate" type="timestamp">
+        <column length="23" name="HOST_LAST_IMPORT_DATE"></column>
+    </property>
+    <property name="attachment" type="blob">
+        <column name="ATTACHMENT"></column>
+    </property>
   </class>
 </hibernate-mapping>
