@@ -1,4 +1,4 @@
-// LINT_TAG D896561E29FF1D347C289128BFF8B7DAC371FF5F6F716B8571ECD3972A2DB2DE
+// LINT_TAG 7B859421E1BBAABB7143B5088945F16450BEC39F5A4272786AEB31FC78C53FF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -32,6 +32,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.DetachedCriteria;
+import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Projections;
 import org.hibernate.criterion.Restrictions;
 import org.hibernate.criterion.Subqueries;
@@ -304,6 +305,7 @@ public class CustomerDAO {
         ca.add(Restrictions.in("businessUnit", buList));
         ca.add(Restrictions.eq("RStatus", rStatus));
         ca.add(Restrictions.eq("customerNumber", customerNumber));
+        ca.addOrder(Order.desc("siteId"));
         List<GCustomerSites> customerRecord = ca.list();
         return customerRecord;
     }

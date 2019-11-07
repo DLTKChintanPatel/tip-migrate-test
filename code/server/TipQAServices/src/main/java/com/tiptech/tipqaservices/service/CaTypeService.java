@@ -1,4 +1,4 @@
-// LINT_TAG F813BE872CD0FB41D27875AE92EFD707853CA397FBD88BED3FC720AE907DEBDC
+// LINT_TAG 7B0174DB30C28EC9C5664034A0E258902094BD4E024EEE97A5272AEEBB0531F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,9 +23,12 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.CaTypeExt;
 import com.tiptech.tipqadatamodel.domain.CaTypeStdLnRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeExtHist;
+import com.tiptech.tipqadatamodel.domain.CaTypeRptTypeRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.dto.CaTypeCategoryCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeApprGroupRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCauseCdRelDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeCorrectCdRelDTO;
@@ -634,6 +637,50 @@ public class CaTypeService {
             response.setMessage("CA_TYPE_TASK_PLAN_TEMP_REL_NOT_FOUND");
         }
 
+        return response;
+    }
+    
+    public CaReportTypeRelResponseDTO getCaTypeReportTypeRelList(CaReportTypeRelRequestDTO request) {
+        CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> typeList = new ArrayList<>();
+        typeList.add(request.getType());
+        response.setCaTypeReportTypeRelList(caTypeDAO.getCaReportTypeList(businessUnits, typeList));
+        return response;
+    }
+    
+    public CaReportTypeRelResponseDTO updateSaveCaReportTypeRelRecord(CaReportTypeRelRequestDTO request) {
+        CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaTypeRptTypeRel> rptList = caTypeDAO.getCaReportTypeList(businessUnits, request.getCaTypeReportTypeRelRecord().getCaType(), request.getCaTypeReportTypeRelRecord().getCaRptType());
+        if(rptList.size() == 0){
+            if(request.isIsNew()){
+                caTypeDAO.saveObject(request.getCaTypeReportTypeRelRecord());
+            } else {
+                caTypeDAO.saveOrUpdate(request.getCaTypeReportTypeRelRecord());
+            }
+            response.setCaTypeReportTypeRelRecord(caTypeDAO.getCaReportType(businessUnits, request.getCaTypeReportTypeRelRecord().getCaType(), request.getCaTypeReportTypeRelRecord().getCaRptType()));
+        } else {
+            response.setMessage("DUPLICATE_REPORT_TYPE_RELATION");
+        }
+        return response;
+    }
+    
+    public CaReportTypeRelResponseDTO deleteCaTypeReportTypeRelRecord(CaReportTypeRelRequestDTO request) {
+        CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
+        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<CaTypeRptTypeRel> rptList = caTypeDAO.getCaReportTypeList(businessUnits, request.getType(), request.getCaRptType());
+        if(rptList.size() == 1){
+            caTypeDAO.deleteObject(rptList.get(0));
+        } else {
+            response.setMessage("INVALID_PROCESS_REPORT_TYPE");
+        }
+        return response;
+    }
+    
+    public CaReportTypeRelResponseDTO getCaReportTypeList(CaReportTypeRelRequestDTO request) {
+        CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
+        response.setCaReportTypeList(caTypeDAO.getCaProcessReport(request.getBusinessUnit()));
         return response;
     }
 }
