@@ -1,8 +1,12 @@
-// LINT_TAG 4D8AA79A23EA4CFBF04F5CCD17429AC7FCED41A1F015BC9F701C4799DDC3349F
+// LINT_TAG E99B86343FD5453FACA892A287E127FC148978AAF288BFD84BD81709AB7AD079
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -44,6 +48,11 @@ public class IntRouteCode  extends DomainBase {
      private String opControlInspection;
      private String opControlManufacturing;
      private String opControlOsp;
+     private Long stepOrderSub;
+     private long routeNumber;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date hostLastImportDate;
 
     public IntRouteCode() {
     }
@@ -95,6 +104,30 @@ public class IntRouteCode  extends DomainBase {
        this.opControlInspection = opControlInspection;
        this.opControlManufacturing = opControlManufacturing;
        this.opControlOsp = opControlOsp;
+    }
+
+    public Long getStepOrderSub() {
+        return stepOrderSub;
+    }
+
+    public void setStepOrderSub(Long stepOrderSub) {
+        this.stepOrderSub = stepOrderSub;
+    }
+
+    public long getRouteNumber() {
+        return routeNumber;
+    }
+
+    public void setRouteNumber(long routeNumber) {
+        this.routeNumber = routeNumber;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getIntRouteCodePk() {

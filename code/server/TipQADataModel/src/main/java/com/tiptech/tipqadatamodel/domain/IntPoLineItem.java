@@ -1,8 +1,12 @@
-// LINT_TAG 134C5E000E541271D35372B541CF90A782D6EFE452741D25F60D0AC981F8CFCC
+// LINT_TAG 9CB937142BF6562D153157811338BD30A908D8B3CC08614F089FAE30ED594AE0
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.sql.Clob;
 import java.util.Date;
 
@@ -37,6 +41,15 @@ public class IntPoLineItem  extends DomainBase {
      private Clob errorMsg;
      private String mfgPartNumber;
      private String supplierPartNumber;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date hostLastImportDate;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date dateMrpNeeded;
+    private Long shipmentQty;
+    private long shipmentNum;
+    private long releaseNum;
 
     public IntPoLineItem() {
     }
@@ -78,6 +91,46 @@ public class IntPoLineItem  extends DomainBase {
        this.errorMsg = errorMsg;
        this.mfgPartNumber = mfgPartNumber;
        this.supplierPartNumber = supplierPartNumber;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
+
+    public Date getDateMrpNeeded() {
+        return dateMrpNeeded;
+    }
+
+    public void setDateMrpNeeded(Date dateMrpNeeded) {
+        this.dateMrpNeeded = dateMrpNeeded;
+    }
+
+    public Long getShipmentQty() {
+        return shipmentQty;
+    }
+
+    public void setShipmentQty(Long shipmentQty) {
+        this.shipmentQty = shipmentQty;
+    }
+
+    public long getShipmentNum() {
+        return shipmentNum;
+    }
+
+    public void setShipmentNum(long shipmentNum) {
+        this.shipmentNum = shipmentNum;
+    }
+
+    public long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(long releaseNum) {
+        this.releaseNum = releaseNum;
     }
    
     public long getIntPoLineItemPk() {

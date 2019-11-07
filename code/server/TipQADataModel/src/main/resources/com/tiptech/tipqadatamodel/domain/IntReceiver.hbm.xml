@@ -180,5 +180,20 @@
     <property name="receiptLine" type="java.lang.Long">
       <column name="RECEIPT_LINE" precision="10" scale="0"/>
     </property>
+    <property name="attachmentGrp" type="long">
+        <column name="ATTACHMENT_GRP" precision="10" scale="0" not-null="true"></column>
+    </property>
+    <property name="customerNumber" type="string">
+        <column name="CUSTOMER_NUMBER" length="30"></column>
+    </property>
+    <property name="attachmentOnlyUpdate" type="string">
+        <column name="ATTACHMENT_ONLY_UPDATE" length="1" not-null="true"></column>
+    </property>
+    <property name="releaseNum" type="java.lang.Long">
+        <column name="RELEASE_NUM" precision="10" scale="0"></column>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+        <column length="23" name="HOST_LAST_IMPORT_DATE"></column>
+    </property>
   </class>
 </hibernate-mapping>
