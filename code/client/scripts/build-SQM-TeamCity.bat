@@ -9,12 +9,18 @@ copy /Y .\src\sm_client\app\app.js .\src\sm_client\app\app.bak.js
 copy /Y .\src\sm_client\login.html .\src\sm_client\login.bak.html
 copy /Y .\src\sm_client\home.html .\src\sm_client\home.bak.html
 copy /Y .\src\sm_client\app\app.css .\src\sm_client\app\app.bak.css
+copy /Y .\src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.html .\src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.bak.html
+copy /Y .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.bak.appcache
 
 REM To make a production build, references to localhost need to be removed. 
 powershell -command "& {(Get-Content .\src\sm_client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setBaseUrl\(''http://localhost:8080''\)', 'restServiceProvider.setBaseUrl('''')'} | Set-Content .\src\sm_client\app\app.js}"
 powershell -command "& {(Get-Content .\src\sm_client\app\app.js) | ForEach-Object { $_ -replace 'restServiceProvider.setApiPath\(''/TipQAWeb/''\)', 'restServiceProvider.setApiPath(''/TipQAWeb/'')'} | Set-Content .\src\sm_client\app\app.js}" 
 powershell -command "& {(Get-Content .\src\sm_client\login.html) | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/sm/login''', 'ajax(''/TipQAWeb/sm/login'''} | Set-Content .\src\sm_client\login.html}"
 powershell -command "& {(Get-Content .\src\sm_client\home.html)  | ForEach-Object { $_ -replace 'ajax\(''http://localhost:8080/TipQAWeb/authorize''', 'ajax(''/TipQAWeb/authorize'''} | Set-Content .\src\sm_client\home.html}"
+powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.html)  | ForEach-Object { $_ -replace 'assets', 'TipQAWeb/views/assets'} | Set-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.html}"
+powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache)  | ForEach-Object { $_ -replace 'assets', 'TipQAWeb/views/assets'} | Set-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache}"
+powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache)  | ForEach-Object { $_ -replace 'images', 'TipQAWeb/views/images'} | Set-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache}"
+powershell -command "& {(Get-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache)  | ForEach-Object { $_ -replace 'offlineAuditFallback.html', '/TipQAWeb/views/offlineAuditFallback.html'} | Set-Content .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache}"
 
 REM Build!
 del /Q .\product\*
@@ -52,3 +58,11 @@ copy /Y product\app.min.js "..\server\TipQABase\TipQAWeb\src\main\webapp\views\"
 copy /Y product\styles\app.css "..\server\TipQABase\TipQAWeb\src\main\webapp\views\styles\"
 copy /Y product\login.html "..\server\TipQABase\TipQAWeb\src\main\webapp\views\"
 copy /Y product\home.html "..\server\TipQABase\TipQAWeb\src\main\webapp\views\"
+copy /Y src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache "..\server\TipQABase\TipQAWeb\src\main\webapp\views\"
+copy /Y src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.html "..\server\TipQABase\TipQAWeb\src\main\webapp\views\"
+
+REM Restore backed up files for offline mode. 
+copy /Y .\src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.bak.html .\src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.html
+del .\src\sm_client\app\components\auditProcess\offlineAudit\offlineAuditFallback.bak.html 
+copy /Y .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.bak.appcache .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.appcache
+del .\src\sm_client\app\components\auditProcess\offlineAudit\offlineCache.bak.appcache 

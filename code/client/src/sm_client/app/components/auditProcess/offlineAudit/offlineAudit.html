@@ -236,6 +236,7 @@
 
                 var openType =indexedDB.open("offlineAudit",1);
                 var tableRow = null;
+                var criteriaList = [];
 
                 openType.onsuccess = function(e){
                     var db = e.target.result;
@@ -271,38 +272,18 @@
                     $(this).addClass('active').siblings().removeClass('active');
                     var target = e.currentTarget.id;
                     if(tableRow != null){
-                        saveCriteriaRow(tableRow);
-                        
+                        saveCriteriaRowInList(tableRow);
                     }
                     fillMemoText(target);
                     tableRow = target;
                     
                 });
 
-                function fillMemoText(id){
-                    amsn = $('#amsn').val()
-                    var temp = indexedDB.open(amsn,1);
-                    temp.onsuccess = function(e) {
-                        var db = e.target.result;
-                        var tx = db.transaction(amsn, "readwrite");
-                        var store = tx.objectStore(amsn);
-                    
-                        
-                        
-
-                        var getCriteria = store.get("criteria");
-                        getCriteria.onsuccess = function(){
-
-                            key = getCriteria.result.criteriaDetailsResponseListDTO[id].amResult.resultMtsn;
-                            $('#criteriaInstructions').text("");
-                            $('#criteriaResults').val("");
-                            $('#criteriaInstructions').text(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.instructionText);
-                            $('#criteriaResults').val(getCriteria.result.criteriaDetailsResponseListDTO[id].memo.resultText);
-                        }
-                        
-                            
-                    }
-
+                function fillMemoText(id){    
+                    $('#criteriaInstructions').text("");
+                    $('#criteriaResults').val("");
+                    $('#criteriaInstructions').text(criteriaList[id].memo.instructionText);
+                    $('#criteriaResults').val(criteriaList[id].memo.resultText);
                 }
 
                 function isNull(record)
@@ -321,20 +302,12 @@
                     amsn = $('#amsn').val()
 
                     if(amsn != "Select Sequence Number"){
+                        console.log("cancelling");
+                        tableRow = null;
+                        openCriteria();
+                        openIdentification();
+                        openAuditRemarks();
                 
-                        $("#cancelButton").removeClass("btn btn-primary btn-md").addClass("btn btn-warning btn-md");
-
-                        var DBDeleteRequest = indexedDB.deleteDatabase(amsn,1);
-                        
-                        var openType =indexedDB.open("offlineAudit",1);
-
-                        openType.onsuccess = function(e){
-                            var db = e.target.result;
-                            var tx = db.transaction("offlineAudit", "readwrite");
-                            var store = tx.objectStore("offlineAudit");
-                            var DBKeyDelete = store.delete(parseInt(amsn));
-                            
-                        }
                     }
                     
 
@@ -355,20 +328,31 @@
                             var getCriteria = store.get("criteria");
 
                             getCriteria.onsuccess = function(){
-                                if(tableRow != null){
-                                    saveCriteriaRow(tableRow);
+                                if(criteriaList.length > 0) {
+                                    for (var i = 0; i < criteriaList.length; i++) {
+                                        saveCriteriaRow(i);
+                                    }
                                 }
                             }
 
                             var getRemarks = store.get("auditRemarks");
                             
                             getRemarks.onsuccess = function(){
-                                data = getRemarks.result;
-                                data = $("#auditRemarks").val();
-                                var updateRemarks = store.put(data,"auditRemarks");
+                                let data = getRemarks.result.text;
+                                if (data !== $("#auditRemarks").val()) {
+                                    let remarks = {};
+                                    remarks.text = $("#auditRemarks").val();
+                                    remarks.isMemoChanged = true;
+                                    var updateRemarks = store.put(remarks,"auditRemarks");
+                                }
                             }
                         }
                     }
+                }
+
+                function saveCriteriaRowInList(row){
+                    criteriaList[row].amResult.pfCode = $('#passFail'+row).val();
+                    criteriaList[row].memo.resultText = $('#criteriaResults').val();
                 }
 
                 function saveCriteriaRow(row){
@@ -385,13 +369,14 @@
 
                         getCriteria.onsuccess = function(){
                             var criteriaData =  getCriteria.result;
-                            criteriaData.criteriaDetailsResponseListDTO[row].amResult.pfCode = $('#passFail'+row).val();
-                            criteriaData.criteriaDetailsResponseListDTO[row].memo.resultText = $('#criteriaResults').val();
+                            criteriaData.criteriaDetailsResponseListDTO[row].amResult.pfCode = criteriaList[row].amResult.pfCode;
+                            criteriaData.criteriaDetailsResponseListDTO[row].memo.resultText = criteriaList[row].memo.resultText;
                             var updatePassFail = store.put(criteriaData,"criteria");
                         }
                     }
 
                 }
+
                 function openAuditRemarks(){
                     var amsn = $('#amsn').val();
                     var open = indexedDB.open(amsn,1);
@@ -404,8 +389,8 @@
                         var getRemarks = store.get("auditRemarks");
                         
                         getRemarks.onsuccess = function(){
-
-                            $('#auditRemarks').text(getRemarks.result);
+                            
+                            $('#auditRemarks').val(getRemarks.result.text);
                         }
                         
 
@@ -445,6 +430,7 @@
 
 
                             if(getCriteria.result.criteriaDetailsResponseListDTO.length > 0){
+                                criteriaList = getCriteria.result.criteriaDetailsResponseListDTO;
                                 for (var i=0;i<getCriteria.result.criteriaDetailsResponseListDTO.length;i++){
                                     $('#criteriaCodes').append('<tr class="clickable-row" id='+i+'><td>'+ getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critCode +
                                     '</td><td>'+ isNull(getCriteria.result.criteriaDetailsResponseListDTO[i].critDesc) +

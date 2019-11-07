@@ -87,10 +87,21 @@
 			  
 			  function doLogin() {	
                 
-					  username = $("#name").val().toLowerCase();
-					  password = $("#word").val();
-				   var request;
-				   request = $.ajax('http://localhost:8080/TipQAWeb/sm/login', {
+					username = $("#name").val().toLowerCase();
+					password = $("#word").val();
+				   	var request;
+				   	var url = window.location.href;
+					var fields = url.split("/");
+					var loginUrl = '';
+					var auditUrl = '';
+					if (fields[1].toLowerCase() === 'localhost') {
+						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
+						auditUrl = fields[0] + "//" + fields[1] + fields[2] + "/index.spa.html#!/app/auditprocess/offlineaudit";
+					} else {
+						loginUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/sm/login";
+						auditUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/views/index.spa.html#!/app/auditprocess/offlineaudit";
+				   	}
+					request = $.ajax(loginUrl, {
 						method: 'PUT',
 						contentType: 'application/json',
 						xhrFields: {
@@ -126,7 +137,7 @@
 								console.log("logged in");
 								$('#loginPopup').modal('toggle');
 								//window.location.replace("index.spa.html#!/app/auditprocess/auditlist");
-								window.location = "http://localhost:3000/index.spa.html#!/app/auditprocess/offlineaudit";
+								window.location = auditUrl;
 						  }else{
 								//$("#login_error").show();
 								$("#login_error").html("Error: "+result.message);
