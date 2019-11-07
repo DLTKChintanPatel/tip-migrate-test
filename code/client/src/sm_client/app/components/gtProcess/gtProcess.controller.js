@@ -1,4 +1,4 @@
-// LINT_TAG B2322B40DBCBE94092D15098DF6000785A033A6A85EDB64B8C1118AB489A21EC
+// LINT_TAG 1B35B7FA5B25DA759C09614CFBA7CC06FB1ABC59AD3070C0B2D702DE95D5E753
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8,7 +8,7 @@ import { gridGetSelectedRowsDataAll, getGridInstance } from '../grid/grid.contro
 class GtProcessController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
-    constructor(name, dataService, gtprocessdomain, gtprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, dataService, gtprocessdomain, gtprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super(name, dataService, $state, $q, $scope, gtprocessdomain);
         this.name = "gtProcess";
         this.dataService = dataService;
@@ -19,6 +19,7 @@ class GtProcessController extends ComponentController {
         this.timeout = $timeout;
         this.$state = $state;
         this.messageDialogBoxService = messageDialogBoxService;
+        this.notificationService = notificationService;
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         $log.info("userData: ", this.userData);
@@ -292,6 +293,20 @@ class GtProcessController extends ComponentController {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+            this.unlockRecord(this.domain.gtSelectRow.gtsn);
+        }
+    }
+
+    subscribeRecordLockUpdate(gtRecord) {
+        //GT process is implemented differently than other module. 
+        if (this.notificationService) {
+            if (gtRecord && gtRecord.gtsn > 0) {
+                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+                this.notificationService.unsubscribe("GT" + gtRecord.gtsn + this.userData.businessUnit, this);
+            }
+            this.notificationService.subscribe("GT" + gtRecord.gtsn + this.userData.businessUnit, this);
+        }
     }
 
     triggerSave() {
@@ -319,6 +334,9 @@ class GtProcessController extends ComponentController {
                             this.domain.gtCalRecord = data.gtCalRecord;
                         }
                         this.domain.recordEdited = false;
+                        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                            this.unlockRecord(this.domain.gtSelectRow.gtsn);
+                        }
                     }
                 });
             }
@@ -490,6 +508,69 @@ class GtProcessController extends ComponentController {
         if (this.domain.gtProcessListGridData && this.domain.gtProcessListGridData.length > 1) {
             this.domain.currentGtRecordIndex = this.domain.gtProcessListGridData.length - 1;
             this.changeRecord();
+        }
+    }
+
+    unlockRecord ( gtsn, cleanup, hideLoadPanel ) {
+        if (gtsn != 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       gtsn,
+                "moduleCode":   "GT"
+            };
+            this.dataService.unLockRecord( params, cleanup, hideLoadPanel );
+            this.domain.lockedSn = 0;
+        }
+    }
+
+    lockRecord ( lockSn ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "GT"
+        };
+        this.dataService.lockRecord(params).then( result => {
+            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = false;
+            }
+            // this.domain.setSelectedViewOnlyStatus( false );
+            // this.setReassignButton();
+        });
+        this.domain.lockedSn = lockSn;
+    }
+
+    checkRecordLockStatus(lockSn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "GT"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
         }
     }
 
