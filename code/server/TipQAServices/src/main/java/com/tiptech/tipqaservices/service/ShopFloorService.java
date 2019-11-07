@@ -1,4 +1,4 @@
-// LINT_TAG 122D7750F6200E2190BF951A41D85A1213E207D23AFD41C1E3718BD0B42FB24E
+// LINT_TAG 7220FF0377A4E9C3328331AA4319F8658FD9F21C40C16F9AD9287578EAB54BD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2416,7 +2416,7 @@ public class ShopFloorService {
 
     private Long saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber) throws Exception{
         snTransHistRecord.setAccepted("F");
-        snTransHistRecord.setAttachmentGrp(0);
+        snTransHistRecord.setAttachmentGrp(0L);
         snTransHistRecord.setBusinessUnit(userInfo.getBusinessUnit());
         snTransHistRecord.setComponent(null);
         snTransHistRecord.setCompvend(null);
