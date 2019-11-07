@@ -1,4 +1,4 @@
-// LINT_TAG BC46888B2EABA99CE07DE84D51535E4808FA92BBC03900C75E88EDB19BB44F4E
+// LINT_TAG 76A9E1BC20BAEF6A5AE5F9A06D2D3579DEB0B22879A72822A9714CC2F491C318
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8368,6 +8368,22 @@ class DataService {
 
     getNcTypesForReport(params) {
         return this.doPut("/nc/getNcTypesForReport", params);
+    }
+
+    getCaTypeReportTypeRelList(params) {
+        return this.doPut('ca/getCaTypeReportTypeRelList', params);
+    }
+
+    updateSaveCaReportTypeRelRecord(params) {
+        return this.doPut('ca/updateSaveCaReportTypeRelRecord', params);
+    }
+
+    deleteCaTypeReportTypeRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeReportTypeRelRecord', params);
+    }
+
+    getCaReportTypeList(params) {
+        return this.doPut('ca/getCaReportTypeList', params);
     }
 
     static factory($q, $http, restService) {
