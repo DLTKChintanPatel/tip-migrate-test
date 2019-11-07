@@ -1,28 +1,48 @@
-// LINT_TAG 7BF79ABB2E33BB4589DFB77B97DB1351665401E8E52B8DF90F0CB773EC0E3D6C
+// LINT_TAG 50416D9F59D64477AA0BCFB8265615F4C8C157570A781327A1AA44DDDE21B6EE
 'use strict';
 import $log from 'hlog';
 import SupplierCommAdminController from '../supplierCommAdmin.controller';
 
-class ClosingController extends SupplierCommAdminController{
-    constructor(closingService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout){
+class ClosingController extends SupplierCommAdminController {
+    constructor(closingService, dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout) {
         super(closingService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout);
-        this.domain = suppliermanagementdomain;        
-        this.dataService = dataService;  
-        this.closingService = closingService;   
-        this.vari = this.dataService.returnLanguage();  
-               
+        this.domain = suppliermanagementdomain;
+        this.dataService = dataService;
+        this.closingService = closingService;
+        this.vari = this.dataService.returnLanguage();
+
         let self = this;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
-        });          
-                          
+        });
     }
 
-    updateClosingText(){
+    updateClosingText() {
         this.closingService.commAdminMemoData.updateCloseText = true;
         this.updateField();
     }
-    
+
+    getClosingTextEditor() {
+        let self = this;
+        let editorConfig = this.getDefaultHtmlEditorConfig();
+        editorConfig.height = 250; // Height you want to specify
+        editorConfig.onContentReady = (e) => {
+            let instance = e.component;
+            let quillInstane = instance.getQuillInstance();
+            quillInstane.on('text-change', function(delta, oldDelta, source) {
+                if (source == 'user') {
+                    self.updateClosingText();// Put your code or call function which you want to be called when data changed
+                }
+            });
+        };
+        editorConfig.readOnly = '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn)'; // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                        //incase editing is always readonly or always editable
+        editorConfig.bindingOptions = {
+            "value":    'vm.closingService.commAdminMemoData.closeText', //  This is a model element that we want to tie
+            "readOnly": '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn)', // function we want to call or variable to decide read only or not. ex “vm.isScreenReadOnly” or “vm.isScreenReadOnly()” or “false” or “true” (false or true        I                                                                                                                     //  incase editing is always readonly or always editable
+            "disabled": '(vm.closingService.isLetterReadOnly || "F" == vm.closingService.commAdminData.showCloseMtsn)'
+        };
+        return editorConfig;
+    }
 }
 
 export default ClosingController;

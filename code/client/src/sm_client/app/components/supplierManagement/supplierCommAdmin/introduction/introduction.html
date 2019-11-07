@@ -92,8 +92,8 @@
                     {{vm.vari[0].SHOW_INTRODUCTION}}
                 </label>
             </div>
-            <div class="col-sm-12 ">
-                <textarea id='introdText' ng-model="vm.introductionService.commAdminMemoData.introText" rows="12" cols="100" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showIntroMtsn == 'F'" ng-readonly="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showIntroMtsn == 'F'" ng-change="vm.updateIntroText()"></textarea>
+            <div class="col-sm-12" id="introdText" dx-html-editor="vm.getIntroductionTextEditor()">
+                <!--<textarea id='introdText' ng-model="vm.introductionService.commAdminMemoData.introText" rows="12" cols="100" ng-disabled="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showIntroMtsn == 'F'" ng-readonly="vm.introductionService.isLetterReadOnly || vm.introductionService.commAdminData.showIntroMtsn == 'F'" ng-change="vm.updateIntroText()"></textarea>-->
             </div>
         </div>
     </div>

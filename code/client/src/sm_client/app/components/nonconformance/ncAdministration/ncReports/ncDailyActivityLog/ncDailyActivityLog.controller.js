@@ -1,4 +1,4 @@
-// LINT_TAG 6452F32E80A17F1F85F4FE12A5B098D0EC1E4B3054E7E72531EE4BE1325636FF
+// LINT_TAG BED64457A505699F931A5642ECD85224E61A39E3A94E36B57953A6B511D323C6
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -47,6 +47,9 @@ class ncDailyActivityLogController extends ncReportsController {
                     this.$state.go( 'error', { "data": data.message } );
                 } else {
                     this.ncTypes = data.ncTypeList;
+                    this.timeout(() => {
+                        $('#ncTypes option').prop('selected', true);
+                    }, 0);
                 }
             } );
     }
