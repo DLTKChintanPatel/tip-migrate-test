@@ -141,5 +141,14 @@
     <property name="opControlOsp" type="string">
       <column length="1" name="OP_CONTROL_OSP"/>
     </property>
+    <property name="stepOrderSub" type="java.lang.Long">
+        <column name="STEP_ORDER_SUB" precision="10" scale="0"></column>
+    </property>
+    <property name="routeNumber" type="long">
+        <column name="ROUTE_NUMBER" precision="10" scale="0" not-null="true"></column>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+        <column length="23" name="HOST_LAST_IMPORT_DATE"></column>
+    </property>
   </class>
 </hibernate-mapping>

@@ -163,5 +163,20 @@
     <property name="errorMsg" type="clob">
       <column name="ERROR_MSG"/>
     </property>
+    <property name="partPlanner" type="string">
+        <column length="12" name="PART_PLANNER"></column>
+    </property>
+    <property name="partBuyer" type="string">
+        <column length="12" name="PART_BUYER"></column>
+    </property>
+    <property name="receiveGtEmail" type="string">
+        <column length="1" name="RECEIVE_GT_EMAIL" not-null="true"></column>
+    </property>
+    <property name="receiveRiEmail" type="string">
+        <column length="1" name="RECEIVE_RI_EMAIL" not-null="true"></column>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+        <column length="23" name="HOST_LAST_IMPORT_DATE"></column>
+    </property>
   </class>
 </hibernate-mapping>

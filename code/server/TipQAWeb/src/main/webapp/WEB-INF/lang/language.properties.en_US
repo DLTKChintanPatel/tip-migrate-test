@@ -9379,3 +9379,4 @@ PLEASE_ENTER_VALID_INVENTORY_WORK_ORDER = Please enter a valid Inventory Work Or
 DUPLICATE_CUSTOM_ELEMENT_ADDED = Duplicate Custom Element Exists
 ADD_SEGMENT = Add Segment
 DMCATEGORY_IS_NOT_VALID = DM Category is not valid
+DUPLICATE_PROCEDURE_CODE_EXIST = A duplicate Common Calibration Criteria Relation already exists. Please re-enter.

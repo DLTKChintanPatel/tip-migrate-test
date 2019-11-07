@@ -1,4 +1,4 @@
-// LINT_TAG D2310403383A9F6D46B43E2CA6BE7F53DAFFFB99EC80C1C649F9B3C3271EA698
+// LINT_TAG 4B2B3812374D8A1EB7C70A5EBB7A91C6AEE10E875803CB5980175264C5F4CE88
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1239,6 +1239,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         workOrderOperationSteps.setOperationStatus("W");
+                        workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -1553,6 +1554,7 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                     workOrderOperationSteps.setOperationStatus("W");
                     workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                    workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     objectsToSaveOrUpdate.add(workOrderOperationSteps);
                 }
             }
@@ -1724,6 +1726,26 @@ public class ManufacturingPlanService {
                          gPlanAppr.setTransactedBy(gWorkOrderResponse.getWhoModifiedRouting());
                          gPlanAppr.setItemValue(String.valueOf(gWorkOrderResponse.getWorkOrder()));
                          response.setgWorkOrderResponse(gWorkOrderResponse);
+                         
+                         List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrderResponse.getWorkOrder(), 
+                                businessUnitList, 
+                                gWorkOrderResponse.getRouteRev());
+                         if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
+                            gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
+                                    .filter(element -> element.getPlanApprovalStatus().equals("NEW"))
+                                    .collect(Collectors.toList());
+
+                            if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
+                                gWorkOrderOperationStepses.forEach(element -> {
+                                        element.setPlanApprovalStatus("WAITING");
+                                        element.setRouteRev(gWorkOrderResponse.getRouteRev());
+                                        element.setDateModifiedStep(gWorkOrderResponse.getDateModifiedRouting());
+                                        element.setWhoModifiedStep(gWorkOrderResponse.getWhoModifiedRouting());
+                                    }
+                                ); 
+                            }
+                            workOrderDAO.saveOrUpdateObjects(gWorkOrderOperationStepses);
+                         }
                          break;
                      default:
                          break;
@@ -2176,6 +2198,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         workOrderOperationSteps.setOperationStatus("W");
+                        workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }

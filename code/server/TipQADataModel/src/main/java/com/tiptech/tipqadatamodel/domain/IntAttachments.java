@@ -1,6 +1,14 @@
-// LINT_TAG 6C0991ED31912F92EC094DB424C361130BE00DEFB70A2F635CEAC71DCF5A5383
+// LINT_TAG 171D8111AC66CCA00E814C6C1033D64D37891284770E170AF38C847184C544DF
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
+
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.sql.Blob;
+import java.util.Date;
+
 
 
 
@@ -18,6 +26,10 @@ public class IntAttachments  extends DomainBase {
      private String proprietary;
      private String RStatus;
      private String transType;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date hostLastImportDate;
+     private Blob attachment;
 
     public IntAttachments() {
     }
@@ -41,6 +53,22 @@ public class IntAttachments  extends DomainBase {
        this.proprietary = proprietary;
        this.RStatus = RStatus;
        this.transType = transType;
+    }
+
+    public Blob getAttachment() {
+        return attachment;
+    }
+
+    public void setAttachment(Blob attachment) {
+        this.attachment = attachment;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getIntAttachmentsPk() {

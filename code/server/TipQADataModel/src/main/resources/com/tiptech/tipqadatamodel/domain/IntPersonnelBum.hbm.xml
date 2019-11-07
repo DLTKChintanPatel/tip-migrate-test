@@ -183,5 +183,8 @@
     <property name="sfeTrace" type="string">
       <column length="1" name="SFE_TRACE" not-null="true"/>
     </property>
+    <property name="hostLastImportDate" type="timestamp">
+        <column length="23" name="HOST_LAST_IMPORT_DATE"></column>
+    </property>
   </class>
 </hibernate-mapping>

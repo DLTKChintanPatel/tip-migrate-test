@@ -1,8 +1,12 @@
-// LINT_TAG 7FA2830A2852968FDEFB1A4EC9203AD696F297F5F4B664B8789059947370C1A3
+// LINT_TAG E98254CBE24BA8BA3665A8B3CFE72F7F2DCA2DE9A9C27B92B95A6CA84BC58576
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
@@ -59,6 +63,42 @@ public class IntGageMaster  extends DomainBase {
      private String firmwareRevision;
      private Boolean errorCode;
      private Clob errorMsg;
+    private Long gtMasterMtsn;
+    private Long extendedCost;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date contactAuthDate;
+    private String invRefDoc;
+    private String loanType;
+    private String locationCode;
+    private String unitOfMeasure;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date invDate;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date invPostDate;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date invRefDocDate;
+    private String fedSupplyClass;
+    private String custodian;
+    private String weight;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date contractPostDate;
+    private String natoStockroomNumber;
+    private String invLastAccounted;
+    private String industrialSecClass;
+    private String owningContract;
+    private String contractAuthDoc;
+    private Long toolQuantity;
+    private String owningOrganization;
+    private Long cost;
+    private String fedSupplyCode;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date hostLastImportDate;
 
     public IntGageMaster() {
     }
@@ -125,6 +165,198 @@ public class IntGageMaster  extends DomainBase {
        this.firmwareRevision = firmwareRevision;
        this.errorCode = errorCode;
        this.errorMsg = errorMsg;
+    }
+
+    public Long getGtMasterMtsn() {
+        return gtMasterMtsn;
+    }
+
+    public void setGtMasterMtsn(Long gtMasterMtsn) {
+        this.gtMasterMtsn = gtMasterMtsn;
+    }
+
+    public Long getExtendedCost() {
+        return extendedCost;
+    }
+
+    public void setExtendedCost(Long extendedCost) {
+        this.extendedCost = extendedCost;
+    }
+
+    public Date getContactAuthDate() {
+        return contactAuthDate;
+    }
+
+    public void setContactAuthDate(Date contactAuthDate) {
+        this.contactAuthDate = contactAuthDate;
+    }
+
+    public String getInvRefDoc() {
+        return invRefDoc;
+    }
+
+    public void setInvRefDoc(String invRefDoc) {
+        this.invRefDoc = invRefDoc;
+    }
+
+    public String getLoanType() {
+        return loanType;
+    }
+
+    public void setLoanType(String loanType) {
+        this.loanType = loanType;
+    }
+
+    public String getLocationCode() {
+        return locationCode;
+    }
+
+    public void setLocationCode(String locationCode) {
+        this.locationCode = locationCode;
+    }
+
+    public String getUnitOfMeasure() {
+        return unitOfMeasure;
+    }
+
+    public void setUnitOfMeasure(String unitOfMeasure) {
+        this.unitOfMeasure = unitOfMeasure;
+    }
+
+    public Date getInvDate() {
+        return invDate;
+    }
+
+    public void setInvDate(Date invDate) {
+        this.invDate = invDate;
+    }
+
+    public Date getInvPostDate() {
+        return invPostDate;
+    }
+
+    public void setInvPostDate(Date invPostDate) {
+        this.invPostDate = invPostDate;
+    }
+
+    public Date getInvRefDocDate() {
+        return invRefDocDate;
+    }
+
+    public void setInvRefDocDate(Date invRefDocDate) {
+        this.invRefDocDate = invRefDocDate;
+    }
+
+    public String getFedSupplyClass() {
+        return fedSupplyClass;
+    }
+
+    public void setFedSupplyClass(String fedSupplyClass) {
+        this.fedSupplyClass = fedSupplyClass;
+    }
+
+    public String getCustodian() {
+        return custodian;
+    }
+
+    public void setCustodian(String custodian) {
+        this.custodian = custodian;
+    }
+
+    public String getWeight() {
+        return weight;
+    }
+
+    public void setWeight(String weight) {
+        this.weight = weight;
+    }
+
+    public Date getContractPostDate() {
+        return contractPostDate;
+    }
+
+    public void setContractPostDate(Date contractPostDate) {
+        this.contractPostDate = contractPostDate;
+    }
+
+    public String getNatoStockroomNumber() {
+        return natoStockroomNumber;
+    }
+
+    public void setNatoStockroomNumber(String natoStockroomNumber) {
+        this.natoStockroomNumber = natoStockroomNumber;
+    }
+
+    public String getInvLastAccounted() {
+        return invLastAccounted;
+    }
+
+    public void setInvLastAccounted(String invLastAccounted) {
+        this.invLastAccounted = invLastAccounted;
+    }
+
+    public String getIndustrialSecClass() {
+        return industrialSecClass;
+    }
+
+    public void setIndustrialSecClass(String industrialSecClass) {
+        this.industrialSecClass = industrialSecClass;
+    }
+
+    public String getOwningContract() {
+        return owningContract;
+    }
+
+    public void setOwningContract(String owningContract) {
+        this.owningContract = owningContract;
+    }
+
+    public String getContractAuthDoc() {
+        return contractAuthDoc;
+    }
+
+    public void setContractAuthDoc(String contractAuthDoc) {
+        this.contractAuthDoc = contractAuthDoc;
+    }
+
+    public Long getToolQuantity() {
+        return toolQuantity;
+    }
+
+    public void setToolQuantity(Long toolQuantity) {
+        this.toolQuantity = toolQuantity;
+    }
+
+    public String getOwningOrganization() {
+        return owningOrganization;
+    }
+
+    public void setOwningOrganization(String owningOrganization) {
+        this.owningOrganization = owningOrganization;
+    }
+
+    public Long getCost() {
+        return cost;
+    }
+
+    public void setCost(Long cost) {
+        this.cost = cost;
+    }
+
+    public String getFedSupplyCode() {
+        return fedSupplyCode;
+    }
+
+    public void setFedSupplyCode(String fedSupplyCode) {
+        this.fedSupplyCode = fedSupplyCode;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getIntGageMasterPk() {

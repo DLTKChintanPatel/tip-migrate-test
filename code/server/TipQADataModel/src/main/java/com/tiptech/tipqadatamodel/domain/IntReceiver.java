@@ -1,8 +1,12 @@
-// LINT_TAG AE35F57A86D077CCE5E019F7FADF88DB4ABB8B91FCE7EA6E8D214DAB09D7739C
+// LINT_TAG D6632D2B98BA62E3DDCDC04A2A2FA599C5A1E039B8829F005B677C9C37BE429E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
@@ -50,6 +54,13 @@ public class IntReceiver  extends DomainBase {
      private String mfgPartNumber;
      private String supplierPartNumber;
      private Long receiptLine;
+     private long attachmentGrp;
+     private String customerNumber;
+     private String attachmentOnlyUpdate;
+     private Long releaseNum;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date hostLastImportDate;
 
     public IntReceiver() {
     }
@@ -103,6 +114,46 @@ public class IntReceiver  extends DomainBase {
        this.mfgPartNumber = mfgPartNumber;
        this.supplierPartNumber = supplierPartNumber;
        this.receiptLine = receiptLine;
+    }
+
+    public long getAttachmentGrp() {
+        return attachmentGrp;
+    }
+
+    public void setAttachmentGrp(long attachmentGrp) {
+        this.attachmentGrp = attachmentGrp;
+    }
+
+    public String getCustomerNumber() {
+        return customerNumber;
+    }
+
+    public void setCustomerNumber(String customerNumber) {
+        this.customerNumber = customerNumber;
+    }
+
+    public String getAttachmentOnlyUpdate() {
+        return attachmentOnlyUpdate;
+    }
+
+    public void setAttachmentOnlyUpdate(String attachmentOnlyUpdate) {
+        this.attachmentOnlyUpdate = attachmentOnlyUpdate;
+    }
+
+    public Long getReleaseNum() {
+        return releaseNum;
+    }
+
+    public void setReleaseNum(Long releaseNum) {
+        this.releaseNum = releaseNum;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getIntReceiverPk() {
