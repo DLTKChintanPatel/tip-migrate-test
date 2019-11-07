@@ -1,4 +1,4 @@
-// LINT_TAG F107413014F45511666B8D57185805B5111BDA2BE2EC8A6CF80602AB6718E438
+// LINT_TAG 3AC726F59ABB68BCFDEB22F45E6C81ADD7C3050A52EE03CFF9060B86E5C0E482
 'use strict';
 import $log from 'hlog';
 import configurationInterface from '../configurationInterface.controller';
@@ -100,6 +100,7 @@ class agentLogController extends configurationInterface {
                     this.showWarningMessage(data.message);
                 } else if (data.agentInfoList && data.agentInfoList.length) {
                     lodash.merge(this.queryData, data.agentInfoList[0]);
+                    this.domain.currentSelectedAgent.agentStatus = this.queryData.agentStatus;
                 }
             });
     }
