@@ -1,74 +1,72 @@
-// LINT_TAG F5A6B4FBD52F048517BCA95777EB2FCE73C8790343D69688B3FACE00A644DAF3
+// LINT_TAG 197E8224923FD3B069D510B873F58C23D67E205D2621010116B639F78AADA75F
 'use strict';
 import $log from 'hlog';
 import SupplierManagementController from '../supplierManagement.controller';
 import GridController from '../../grid/grid.controller';
 
-class SupplierCommAdminController extends SupplierManagementController{
+class SupplierCommAdminController extends SupplierManagementController {
     constructor(supplierCommAdminService, dataService, $state, suppliermanagementdomain, $stateParams, $q, $scope, $timeout) {
         super('supplierCommAdmin', dataService, suppliermanagementdomain, $state, $stateParams, $q, $scope, $timeout);
-        this.domain = suppliermanagementdomain;        
-        this.dataService = dataService;   
+        this.domain = suppliermanagementdomain;
+        this.dataService = dataService;
         this.parent = SupplierManagementController;
-        this.supplierCommAdminService = supplierCommAdminService;   
-        this.vari = this.dataService.returnLanguage();  
-        
+        this.supplierCommAdminService = supplierCommAdminService;
+        this.vari = this.dataService.returnLanguage();
 
         let self = this;
-        $scope.$on('UPDATE_LANG',function(event,arg){
+        $scope.$on('UPDATE_LANG', function(event, arg) {
             self.vari = self.dataService.returnLanguage();
         });
-
     }
 
-    updateField(){
+    updateField() {
         this.supplierCommAdminService.isLetterUpdated = true;
     }
-    
-    getNewLetterType(){
+
+    getNewLetterType() {
         this.supplierCommAdminService.addLetter = true;
         this.supplierCommAdminService.isLetterReadOnly = false;
         this.supplierCommAdminService.resetCommAdminData();
-        this.supplierCommAdminService.resetLetterSetupQmData()
+        this.supplierCommAdminService.resetLetterSetupQmData();
         this.supplierCommAdminService.resetCommAdminMemoData();
         this.supplierCommAdminService.commAdminData.businessUnit = this.userData.businessUnit;
         this.supplierCommAdminService.letterSetupQmData.businessUnit = this.userData.businessUnit;
         this.navigateToHeader();
     }
 
-    deleteLetterType(){
+    deleteLetterType() {
         this.supplierCommAdminService.addLetter = false;
         var params = {
-            "letterSetup" : this.supplierCommAdminService.commAdminData,
-            "letterSetupQm" : this.supplierCommAdminService.letterSetupQmData
-        }
+            "letterSetup":   this.supplierCommAdminService.commAdminData,
+            "letterSetupQm": this.supplierCommAdminService.letterSetupQmData
+        };
         this.supplierCommAdminService.deleteLetterSetup(params)
-        .then(data => {
-            $log.info('Received: ', data);
-            if (data.message){
-                this.$state.go('error', { data: data.message });
-            }
-            if(data.isSuccess){
-                angular.element('#tabLetterList').trigger('click');
-            }
-        });
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                if (data.isSuccess) {
+                    angular.element('#tabLetterList').trigger('click');
+                }
+            });
     }
 
-    saveLetterType(){
-        var changesMade = this.supplierCommAdminService.isLetterUpdated || this.supplierCommAdminService.commAdminMemoData.updateAddressText || 
-            this.supplierCommAdminService.commAdminMemoData.updateIntroText || this.supplierCommAdminService.commAdminMemoData.updateTrendsText || 
+    saveLetterType() {
+        var changesMade = this.supplierCommAdminService.isLetterUpdated || this.supplierCommAdminService.commAdminMemoData.updateAddressText ||
+            this.supplierCommAdminService.commAdminMemoData.updateIntroText || this.supplierCommAdminService.commAdminMemoData.updateTrendsText ||
             this.supplierCommAdminService.commAdminMemoData.updateGoalsText || this.supplierCommAdminService.commAdminMemoData.updateCloseText;
-        if (changesMade){
-            if (this.supplierCommAdminService.addLetter){
+        if (changesMade) {
+            if (this.supplierCommAdminService.addLetter) {
                 this.supplierCommAdminService.commAdminData.configName = angular.uppercase(this.supplierCommAdminService.commAdminData.configName);
-                this.supplierCommAdminService.letterSetupQmData.configName = this.supplierCommAdminService.commAdminData.configName; 
+                this.supplierCommAdminService.letterSetupQmData.configName = this.supplierCommAdminService.commAdminData.configName;
                 var typeParams = {
-                    "businessUnit" : this.supplierCommAdminService.commAdminData.businessUnit,
-                    "configName" : this.supplierCommAdminService.commAdminData.configName
-                }
+                    "businessUnit": this.supplierCommAdminService.commAdminData.businessUnit,
+                    "configName":   this.supplierCommAdminService.commAdminData.configName
+                };
                 this.supplierCommAdminService.checkForDuplicateLetterType(typeParams).then(data =>{
                     $log.info('Received: ', data);
-                    if (data.message){
+                    if (data.message) {
                         this.warningMessage = data.message;
                         angular.element('#warningMess').modal('show');
                     } else {
@@ -78,44 +76,43 @@ class SupplierCommAdminController extends SupplierManagementController{
             } else {
                 this.processSaveLetterType();
             }
-        }   
-    }
-
-    processSaveLetterType(){
-        var params = {
-            "letterSetup" : this.supplierCommAdminService.commAdminData,
-            "letterSetupQm" : this.supplierCommAdminService.letterSetupQmData,
-            "memoText" : this.supplierCommAdminService.commAdminMemoData,
-            "loginId" : this.userData.loginId,
-            "databaseType" : this.userData.setupObj.dbType
         }
-        this.supplierCommAdminService.saveLetterSetup(params)
-        .then(data => {
-            $log.info('Received: ', data);
-            if (data.message){
-                this.$state.go('error', { data: data.message });
-            }
-            if(data.isSuccess){
-                this.supplierCommAdminService.commAdminMemoData.updateAddressText = false;
-                this.supplierCommAdminService.commAdminMemoData.updateIntroText = false;
-                this.supplierCommAdminService.commAdminMemoData.updateTrendsText = false;
-                this.supplierCommAdminService.commAdminMemoData.updateGoalsText = false;
-                this.supplierCommAdminService.commAdminMemoData.updateCloseText = false;
-                if (this.supplierCommAdminService.addLetter){
-                    this.supplierCommAdminService.letterSetupQmData = data.letterSetupQm;
-                    this.supplierCommAdminService.commAdminData = data.letterSetup; 
-                } 
-                this.supplierCommAdminService.addLetter = false; 
-                this.supplierCommAdminService.isLetterUpdated = false;
-                this.supplierCommAdminService.origCommAdminData = JSON.stringify(this.supplierCommAdminService.commAdminData);
-                this.supplierCommAdminService.origCommAdminMemoData = JSON.stringify(this.supplierCommAdminService.commAdminMemoData);
-                this.supplierCommAdminService.origLetterSetupQmData = JSON.stringify(this.supplierCommAdminService.letterSetupQmData);
-                     
-            }
-        });
     }
 
-    cancelChanges(){
+    processSaveLetterType() {
+        var params = {
+            "letterSetup":   this.supplierCommAdminService.commAdminData,
+            "letterSetupQm": this.supplierCommAdminService.letterSetupQmData,
+            "memoText":      this.supplierCommAdminService.commAdminMemoData,
+            "loginId":       this.userData.loginId,
+            "databaseType":  this.userData.setupObj.dbType
+        };
+        this.supplierCommAdminService.saveLetterSetup(params)
+            .then(data => {
+                $log.info('Received: ', data);
+                if (data.message) {
+                    this.$state.go('error', { "data": data.message });
+                }
+                if (data.isSuccess) {
+                    this.supplierCommAdminService.commAdminMemoData.updateAddressText = false;
+                    this.supplierCommAdminService.commAdminMemoData.updateIntroText = false;
+                    this.supplierCommAdminService.commAdminMemoData.updateTrendsText = false;
+                    this.supplierCommAdminService.commAdminMemoData.updateGoalsText = false;
+                    this.supplierCommAdminService.commAdminMemoData.updateCloseText = false;
+                    if (this.supplierCommAdminService.addLetter) {
+                        this.supplierCommAdminService.letterSetupQmData = data.letterSetupQm;
+                        this.supplierCommAdminService.commAdminData = data.letterSetup;
+                    }
+                    this.supplierCommAdminService.addLetter = false;
+                    this.supplierCommAdminService.isLetterUpdated = false;
+                    this.supplierCommAdminService.origCommAdminData = JSON.stringify(this.supplierCommAdminService.commAdminData);
+                    this.supplierCommAdminService.origCommAdminMemoData = JSON.stringify(this.supplierCommAdminService.commAdminMemoData);
+                    this.supplierCommAdminService.origLetterSetupQmData = JSON.stringify(this.supplierCommAdminService.letterSetupQmData);
+                }
+            });
+    }
+
+    cancelChanges() {
         this.supplierCommAdminService.addLetter = false;
         this.supplierCommAdminService.isLetterUpdated = false;
         this.supplierCommAdminService.isLetterReadOnly = this.supplierCommAdminService.origIsLetterReadOnly;
@@ -124,10 +121,9 @@ class SupplierCommAdminController extends SupplierManagementController{
         this.supplierCommAdminService.letterSetupQmData = JSON.parse(this.supplierCommAdminService.origLetterSetupQmData);
     }
 
-    navigateToHeader(){
+    navigateToHeader() {
         angular.element('#tabHeader').trigger('click');
     }
-    
 }
 
 export default SupplierCommAdminController;

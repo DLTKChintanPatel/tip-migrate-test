@@ -1,4 +1,4 @@
-// LINT_TAG C2F22C8883DE21ADAD925F6A0FEC3A204216A4B973ECC4A667713C804A52AA72
+// LINT_TAG 44431DA18EF2D7BC4BE0F35D9DB2EC230FFBA3289A979BA32EA0DC9BACDD5D91
 
 'use strict';
 import $log from 'hlog';
@@ -258,6 +258,7 @@ class ItemMasterController extends ComponentController {
                     // data.data.gItemMaster.gItemMasterExt = data.data.gItemMasterExt;
                     this.setRecord( data.data.gItemMaster, this.Scope );
                 }
+                this.itemMasterScope.$broadcast( 'UPDATE_DOMAIN_OBJ' );
             } );
         }
     }

@@ -16,8 +16,8 @@
                     {{vm.vari[0].SHOW_ADDRESS_LINES}}
                 </label>
             </div>
-            <div class="col-sm-12 ">
-                <textarea ng-model="vm.headerService.commAdminMemoData.addressText" id='addressLines' rows="12" cols="100" ng-disabled="vm.headerService.isLetterReadOnly || vm.headerService.commAdminData.showAddressMtsn == 'F'" ng-readonly="vm.headerService.isLetterReadOnly || vm.headerService.commAdminData.showAddressMtsn == 'F'" ng-change="vm.updateAddressText()"></textarea>                
+            <div class="col-sm-12" id="addressLines" dx-html-editor="vm.getAddressTextEditor()">
+                <!--<textarea ng-model="vm.headerService.commAdminMemoData.addressText" id='addressLines' rows="12" cols="100" ng-disabled="vm.headerService.isLetterReadOnly || vm.headerService.commAdminData.showAddressMtsn == 'F'" ng-readonly="vm.headerService.isLetterReadOnly || vm.headerService.commAdminData.showAddressMtsn == 'F'" ng-change="vm.updateAddressText()"></textarea> -->                
             </div>
         </div>
     </div>
