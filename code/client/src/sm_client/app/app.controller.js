@@ -1,4 +1,4 @@
-// LINT_TAG B93C1F9191A391A82D56F0DAAF47F9C59A8A477DD25D91F67D0E069A5A1F691F
+// LINT_TAG 4D5CD8704613A8A60B451B3254169AFCE7FFCDE35D658D3A7C58CF510F1D9810
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -3497,83 +3497,84 @@ class AppController extends ComponentController {
                 ]
             });
         }
-        menuItemArr.push({
-            "menuName": lang.ADMINISTRATION,
-            "ul":       [
+        let gtAdmin = [];
+        if (this.userData.businessUnitObj.buIsMasterBu != 'T') {
+            gtAdmin.push({
+                "name": lang.GENERAL,
+                "li":   [
+                    {
+                        "isVisible":  (this.userCanViewPageForGt('GTfrmGtCommCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
+                        "name":       lang.COMMON_CALIBRATION_PM_CRITERIA,
+                        "url":        "app.commoncalibration.commoncalibrationquery",
+                        "parentName": "app.commoncalibration",
+                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477.accessType : "N"
+                    },
+                    {
+                        "isVisible":  (this.userCanViewPageForGt('GTfrmGtDfltCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
+                        "name":       lang.DEFAULT_CALIBRATION_PM_CRITERIA,
+                        "url":        "app.defaultcalibration.defaultcalibrationdetail",
+                        "parentName": "app.defaultcalibration",
+                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477.accessType : "N"
+                    },
+                    {
+                        "isVisible":  (this.userCanViewPageForGt('GTfrmGtCommToCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
+                        "name":       lang.PROCEDURE_TO_COMMON_RELATION,
+                        "url":        "app.proceduretocommonrelation.proceduretocommonrelationquery",
+                        "parentName": "app.proceduretocommonrelation",
+                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477.accessType : "N"
+                    },
+                    {
+                        "isVisible":  (this.userCanViewPageForGt('GTfrmGtProgramToLogin476') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
+                        "name":       lang.PROGRAM_TO_NOTIFICATION_RELATION,
+                        "url":        "app.programtonotificationrelation.programtonotificationrelationquery",
+                        "parentName": "app.programtonotificationrelation",
+                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
+                    },
+                    {
+                        "isVisible":  (this.userCanViewPageForGt('GTfrmGtCalCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
+                        "name":       lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
+                        "url":        "app.specificcalibration.specificcalibrationquery",
+                        "parentName": "app.specificcalibration",
+                        "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
+                    }
+                    // Backend code is not ready. -tab
+                    // {
+                    //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
+                    //     "name": lang.ESCALATION,
+                    //     "url": "app.gtescalation.gtescalationquery",
+                    //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
+                    // },
+                ]
+            });
+        }
+        gtAdmin.push({
+            "name": lang.SETUP,
+            "li":   [
+                // {
+                //     "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
+                //     "name": lang.GT_SETUP_ASSET_FAMILY,
+                //     "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
+                //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
+                // },
                 {
-                    "name": lang.GENERAL,
-                    "li":   [
-                        {
-                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtCommCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
-                            "name":       lang.COMMON_CALIBRATION_PM_CRITERIA,
-                            "url":        "app.commoncalibration.commoncalibrationquery",
-                            "parentName": "app.commoncalibration",
-                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommCrit477.accessType : "N"
-                        },
-                        {
-                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtDfltCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
-                            "name":       lang.DEFAULT_CALIBRATION_PM_CRITERIA,
-                            "url":        "app.defaultcalibration.defaultcalibrationdetail",
-                            "parentName": "app.defaultcalibration",
-                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtDfltCrit477.accessType : "N"
-                        },
-                        {
-                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtCommToCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
-                            "name":       lang.PROCEDURE_TO_COMMON_RELATION,
-                            "url":        "app.proceduretocommonrelation.proceduretocommonrelationquery",
-                            "parentName": "app.proceduretocommonrelation",
-                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCommToCrit477.accessType : "N"
-                        },
-                        {
-                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtProgramToLogin476') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
-                            "name":       lang.PROGRAM_TO_NOTIFICATION_RELATION,
-                            "url":        "app.programtonotificationrelation.programtonotificationrelationquery",
-                            "parentName": "app.programtonotificationrelation",
-                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476 ? this.userData.gtData.gtAccessMap.GTfrmGtProgramToLogin476.accessType : "N"
-                        },
-                        {
-                            "isVisible":  (this.userCanViewPageForGt('GTfrmGtCalCrit477') && this.userData.businessUnitObj.buIsMasterBu == 'F'),
-                            "name":       lang.SPECIFIC_CALIBRATION_PM_CRITERIA,
-                            "url":        "app.specificcalibration.specificcalibrationquery",
-                            "parentName": "app.specificcalibration",
-                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477 ? this.userData.gtData.gtAccessMap.GTfrmGtCalCrit477.accessType : "N"
-                        }
-                        // Backend code is not ready. -tab
-                        // {
-                        //     "isVisible": this.userCanViewPageForGt('GTfrmGtEscalation476'),
-                        //     "name": lang.ESCALATION,
-                        //     "url": "app.gtescalation.gtescalationquery",
-                        //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtEscalation476 ? this.userData.gtData.gtAccessMap.GTfrmGtEscalation476.accessType : "N"
-                        // },
-                    ]
+                    "isVisible":  this.userCanViewPage('GTfrmGtToolFamily475'),
+                    "name":       lang.ASSET_FAMILY,
+                    "url":        "app.codemaintenance.assetfamily.assetfamilyquery",
+                    "parentName": "app.codemaintenance.assetfamily",
+                    "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
                 },
-
                 {
-                    "name": lang.SETUP,
-                    "li":   [
-                        // {
-                        //     "isVisible": this.userCanViewPageForGt('GTfrmGtToolFamily475'),
-                        //     "name": lang.GT_SETUP_ASSET_FAMILY,
-                        //     "url": "app.programtonotificationrelation.programtonotificationrelationquery", //???
-                        //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
-                        // },
-                        {
-                            "isVisible":  this.userCanViewPage('GTfrmGtToolFamily475'),
-                            "name":       lang.ASSET_FAMILY,
-                            "url":        "app.codemaintenance.assetfamily.assetfamilyquery",
-                            "parentName": "app.codemaintenance.assetfamily",
-                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
-                        },
-                        {
-                            "isVisible":  this.userCanViewPageForGt('GTfrmGtType475'),
-                            "name":       lang.GT_TYPE,
-                            "url":        "app.gttype.gttypelist",
-                            "parentName": "app.gttype",
-                            "accessType": this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
-                        }
-                    ]
+                    "isVisible":  this.userCanViewPageForGt('GTfrmGtType475'),
+                    "name":       lang.GT_TYPE,
+                    "url":        "app.gttype.gttypelist",
+                    "parentName": "app.gttype",
+                    "accessType": this.userData.gtData.gtAccessMap.GTfrmGtType475 ? this.userData.gtData.gtAccessMap.GTfrmGtType475.accessType : "N"
                 }
             ]
+        });
+        menuItemArr.push({
+            "menuName": lang.ADMINISTRATION,
+            "ul":       gtAdmin
         });
         menuItemArr.push({
             "menuName": lang.CODE_MAINTENANCE,
