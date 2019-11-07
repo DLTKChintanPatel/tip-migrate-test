@@ -8370,6 +8370,22 @@ class DataService {
         return this.doPut("/nc/getNcTypesForReport", params);
     }
 
+    getCaTypeReportTypeRelList(params) {
+        return this.doPut('ca/getCaTypeReportTypeRelList', params);
+    }
+
+    updateSaveCaReportTypeRelRecord(params) {
+        return this.doPut('ca/updateSaveCaReportTypeRelRecord', params);
+    }
+
+    deleteCaTypeReportTypeRelRecord(params) {
+        return this.doPut('ca/deleteCaTypeReportTypeRelRecord', params);
+    }
+
+    getCaReportTypeList(params) {
+        return this.doPut('ca/getCaReportTypeList', params);
+    }
+
     static factory($q, $http, restService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new DataService($q, $http, restService);

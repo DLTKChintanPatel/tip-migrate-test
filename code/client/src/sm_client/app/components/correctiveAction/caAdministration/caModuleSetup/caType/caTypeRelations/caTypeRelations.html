@@ -57,6 +57,12 @@
                         {{vm.vari[0].TASK_PLAN_TEMPLATE}}
                     </a>
                 </li>
+                <li id="query" role="presentation" ui-sref-active="active" style="max-width:15em">
+                    <a id="nav_sub_tab_report_type" ng-attr-title="{{vm.vari[0].REPORT_TYPE}}" class="inner_tab wrap-lablel" ui-sref="app.catype.catyperelations.catyperelreporttype" aria-controls="tab_disposition"
+                        role="tab">
+                        {{vm.vari[0].REPORT_TYPE}}
+                    </a>
+                </li>
             </ul>
             <ui-view></ui-view>
         </div>
