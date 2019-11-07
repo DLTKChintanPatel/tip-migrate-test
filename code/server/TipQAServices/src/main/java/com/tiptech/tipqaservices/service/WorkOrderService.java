@@ -1,4 +1,4 @@
-// LINT_TAG 39814E5C16CDB58F9FAE26AA590D98951E91D6DBD0376C9D7B5202E51143DFC
+// LINT_TAG 20E97C4EE8A97C3F13C946EF1C2D5F9820B09B54847BCC55F0A3546553D10D8A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -658,9 +658,6 @@ public class WorkOrderService {
 
                         GWorkOrderOperationSteps gWorkOrderOperationSteps = new GWorkOrderOperationSteps();
                         BeanUtils.copyProperties(op, gWorkOrderOperationSteps);
-                        if(gWorkOrderOperationSteps.getGWorkOrderOperStepsPk() == 0){
-                            gWorkOrderOperationSteps.setPlanApprovalStatus("NEW");
-                        }
                         workOrderDAO.saveGWorkOrderOperationSteps(gWorkOrderOperationSteps);
                     }
                 }

@@ -1,4 +1,4 @@
-// LINT_TAG EFA8451E78E172801AD5C24B62A76BD3590B29D85BB1FE08118DA93E8C7CEB4E
+// LINT_TAG C003301FC67EA8FE09E6B227742F2349DDA501E6B37F0C2E210E1BC64B13D884
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -186,7 +186,7 @@ public class OperationCodeService {
                                     request.getOperationRecord().setPlanRevision(existingManufacturingPlanDto.getPlanRevision());
                                 }
                                 GManufacturingChangeRecord changeEvent = updateChangeEventForOperationCode(request.getOperationRecord());
-                                if(changeEvent != null) {
+                                if(!isNull(changeEvent)) {
                                     changeEvent.setDateModified(dateModified);
                                 }
                                 operationDAO.saveOrUpdateOperationCode(request.getOperationRecord(), false, changeEvent, request.getRequiredToolsList());

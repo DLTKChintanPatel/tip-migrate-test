@@ -1,4 +1,4 @@
-// LINT_TAG 19A5C3D38514A0D2FEAFE99257822D48D9B24A6585F842DE8CD84A23A2B5F9A1
+// LINT_TAG 6B05CDECD2EDE43E2F9E25F58936282DFB3CB47B54374C8B2C0BF4F9D4E16F37
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ public class CustomElementSaveRequestDto extends BaseDTO {
     private String businessUnit;
     private long moduleFk;
     private long moduleRev;
+    private String screenName;
 
     public List<SnCustomElementDataDTO> getCustomElementsData() {
         return customElementsData;
@@ -130,6 +131,14 @@ public class CustomElementSaveRequestDto extends BaseDTO {
 
     public void setModuleRev(long moduleRev) {
         this.moduleRev = moduleRev;
+    }
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
     }
     
     public boolean validate() throws Exception {

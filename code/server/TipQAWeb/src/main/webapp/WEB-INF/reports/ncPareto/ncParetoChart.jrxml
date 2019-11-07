@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Created with Jaspersoft Studio version 6.4.3.final using JasperReports Library version 6.4.3  -->
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="ncPareto" pageWidth="595" pageHeight="842" whenNoDataType="AllSectionsNoDetail" columnWidth="555" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="3a2d19d1-8c22-4eb3-a2d0-8ddff71bdb55">
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="One Empty Record"/>
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<import value="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<style name="BoldFont" isBold="true"/>
+	<parameter name="reportHeader" class="java.lang.String"/>
+	<parameter name="ncNumber" class="java.lang.String"/>
+	<parameter name="dateRange" class="java.lang.String"/>
+	<parameter name="groupByName" class="java.lang.String"/>
+	<parameter name="columnHeader1" class="java.lang.String"/>
+	<parameter name="columnHeader2" class="java.lang.String"/>
+	<parameter name="columnHeader3" class="java.lang.String"/>
+	<parameter name="ncParetoGroupDataSource" class="net.sf.jasperreports.engine.data.JRBeanCollectionDataSource"/>
+	<queryString>
+		<![CDATA[]]>
+	</queryString>
+	<group name="ReportContents" isReprintHeaderOnEachPage="true">
+		<groupHeader>
+			<band height="21">
+				<subreport overflowType="Stretch">
+					<reportElement positionType="Float" x="0" y="1" width="555" height="20" uuid="c8d669fb-85eb-42d5-8b00-b02e2bcd8e26">
+						<property name="com.jaspersoft.studio.unit.width" value="px"/>
+						<property name="com.jaspersoft.studio.unit.height" value="px"/>
+					</reportElement>
+					<subreportParameter name="groupByName">
+						<subreportParameterExpression><![CDATA[$P{groupByName}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="columnHeader1">
+						<subreportParameterExpression><![CDATA[$P{columnHeader1}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="columnHeader2">
+						<subreportParameterExpression><![CDATA[$P{columnHeader2}]]></subreportParameterExpression>
+					</subreportParameter>
+					<subreportParameter name="columnHeader3">
+						<subreportParameterExpression><![CDATA[$P{columnHeader3}]]></subreportParameterExpression>
+					</subreportParameter>
+					<dataSourceExpression><![CDATA[$P{ncParetoGroupDataSource}]]></dataSourceExpression>
+					<subreportExpression><![CDATA["ncParetoSubreportChart.jasper"]]></subreportExpression>
+				</subreport>
+			</band>
+		</groupHeader>
+	</group>
+	<title>
+		<band height="64" splitType="Stretch">
+			<textField>
+				<reportElement positionType="Float" mode="Transparent" x="1" y="0" width="554" height="40" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
+				<textElement textAlignment="Center" verticalAlignment="Middle">
+					<font size="16" isBold="true"/>
+				</textElement>
+				<textFieldExpression><![CDATA[$P{reportHeader}]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="23" splitType="Immediate"/>
+	</pageHeader>
+	<pageFooter>
+		<band height="32">
+			<textField>
+				<reportElement x="450" y="13" width="57" height="17" uuid="2f366461-4ef3-470c-a0c7-681585624ed3"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement x="507" y="13" width="48" height="17" uuid="49bac4c0-639b-43cc-bf67-217fe0925a55"/>
+				<textElement textAlignment="Left"/>
+				<textFieldExpression><![CDATA[" of " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+			<textField pattern="MMMMM dd, yyyy HH:mm">
+				<reportElement x="0" y="13" width="130" height="18" uuid="08f30fa9-efb3-4215-bfc9-e7a82c503f5c"/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</pageFooter>
+</jasperReport>

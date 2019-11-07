@@ -1,4 +1,4 @@
-// LINT_TAG 38B2CE7D28289406DCE056ACAD0FB9CE49D3B736C16D34E4A9D48B17CADCC1A2
+// LINT_TAG A1C4FBE7C6FCCD678ABC574FE2658F8632AE07E790064B03E276A1FED88134C9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.WorkOrderManufacturingDTO;
@@ -2377,7 +2377,7 @@ public class WorkOrderDAO extends BaseDAO {
         query.setParameterList("businessUnitList", businessUnitList);
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("workOrder", workOrder);
-        query.setParameter("routeRev", routeRev);
+        query.setParameter("routeRev", routeRev == null ? 0L : routeRev);
         List<Object[]> queryResult = query.list();
 
         List<WoOpStepResultDTO> resultList = new ArrayList<>();

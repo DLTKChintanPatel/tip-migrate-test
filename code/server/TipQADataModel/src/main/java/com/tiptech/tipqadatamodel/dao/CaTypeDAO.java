@@ -1,4 +1,4 @@
-// LINT_TAG 235AD6B2EE17DF195D16394A2CF3F7FC374548F770EE7FC6898DEC08D28B9F50
+// LINT_TAG BCEFE466D859ABB1D01AF400750279DC31BC187BA90EA2229F6789347A984876
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@ package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.dto.CaTypeFactoryCdRelDTO;
 import com.tiptech.tipqadatamodel.domain.CaApprovals;
+import com.tiptech.tipqadatamodel.domain.CaProcessReport;
 import com.tiptech.tipqadatamodel.domain.CaType;
 import com.tiptech.tipqadatamodel.domain.CaTypeCaCdRel;
 import com.tiptech.tipqadatamodel.domain.CaTypeCategoryCdRel;
@@ -61,7 +62,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 @Repository(value = "CaTypeDAO")
 @Transactional
-public class CaTypeDAO {
+public class CaTypeDAO extends BaseDAO {
     
     @Autowired
     private SessionFactory sessionFactory;
@@ -1348,12 +1349,43 @@ public class CaTypeDAO {
         return ((Number) query.uniqueResult()).longValue();
     }
     
-    public List<CaTypeRptTypeRel> getCaType(List<String> businessUnitList, List<String> caTypes ){
+    public List<CaTypeRptTypeRel> getCaReportTypeList(List<String> businessUnitList, List<String> caTypes ){
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaTypeRptTypeRel.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
         ca.add(Restrictions.in("caType", caTypes));
         List<CaTypeRptTypeRel> caTypeRptTypeRel =  ca.list();
         return caTypeRptTypeRel;
+    }
+    
+    public List<CaTypeRptTypeRel> getCaReportTypeList(List<String> businessUnitList, String caType, String caRptType){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeRptTypeRel.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("caType", caType));
+        ca.add(Restrictions.eq("caRptType", caRptType));
+        List<CaTypeRptTypeRel> caTypeRptTypeRel =  ca.list();
+        if(caTypeRptTypeRel == null){
+            caTypeRptTypeRel = new ArrayList<>();
+        }
+        return caTypeRptTypeRel;
+    }
+    
+     public CaTypeRptTypeRel getCaReportType(List<String> businessUnitList, String caType, String caRptType){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaTypeRptTypeRel.class);
+        ca.add(Restrictions.in("businessUnit", businessUnitList));
+        ca.add(Restrictions.eq("caType", caType));
+        ca.add(Restrictions.eq("caRptType", caRptType));
+        CaTypeRptTypeRel caTypeRptTypeRel = (CaTypeRptTypeRel)  ca.uniqueResult();
+        return caTypeRptTypeRel;
+    }
+    
+    public List<CaProcessReport> getCaProcessReport(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria ca = session.createCriteria(CaProcessReport.class);
+        ca.add(Restrictions.in("businessUnit", businessUnit));
+        List<CaProcessReport> caReportList =  ca.list();
+        return caReportList;
     }
 }

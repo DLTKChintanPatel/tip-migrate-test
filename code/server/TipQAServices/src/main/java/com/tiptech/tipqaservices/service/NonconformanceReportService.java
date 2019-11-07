@@ -1,4 +1,4 @@
-// LINT_TAG 84CFDFFCF9443E873DFCDDE8D072144B483F8591AB3FCC275DAF043C0334D4B4
+// LINT_TAG 37EACC93A08FF88FB2EE88B0C1648DF9129A6302DD7FD3BA44DCF94E4B9A3CB1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -220,13 +220,11 @@ public class NonconformanceReportService {
                     PropertyHelper.copyProperties(request, req);
                     req.setNcsn(ncsn);
                     ReportResponseDTO responsePdf =  this.fillJasperReportFromUI(compiledReportFilePath, req, attachmentList);
-                    if(ncSnList.size() == 1){
-                        if(!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty() )){
-                            response = responsePdf;
-                            return response;
-                        }
+                    if(ncSnList.size() == 1 && (!request.isPrintRelatedAttachments() || (request.isPrintRelatedAttachments() && attachmentList.isEmpty() ))){
+                        response = responsePdf;
+                        return response;
                     }
-                 
+                    
                     String insideFolderName = responsePdf.getFilename().replace(".pdf","");
                     File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
                     if(insideFolder.mkdir()) {
@@ -458,9 +456,9 @@ public class NonconformanceReportService {
         parameters.put("revision", String.valueOf(ncRecord.getRevision()));
         parameters.put("assignedTo", ncRecord.getNcWhoResp());
         
-        if("N".equals(ncProcessReport.getNcRptIntExt()) && !StringHelper.isNullorEmpty(ncRecord.getNcSupplier())){
+        if("N".equals(ncProcessReport.getNcRptIntExt()) && !isNullorEmpty(ncRecord.getNcSupplier())){
             parameters.put("supplierName", ncRecord.getNcSupplier());
-            if(!StringHelper.isNullorEmpty(ncRecord.getSiteCode())){
+            if(!isNullorEmpty(ncRecord.getSiteCode())){
                 SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(ncRecord.getBusinessUnit(), ncRecord.getNcSupplier(), ncRecord.getSiteCode());
                 parameters.put("supplierAddress", site.getAdd1());
                 parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
@@ -1530,11 +1528,22 @@ public class NonconformanceReportService {
     public ReportResponseDTO generateParetoReport(NcParetoRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = "";
         if(request.getParetoOption().equals("N")){
-           String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
+           if("C".equals(request.getReportStyle())){
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart.jasper";
+           }
+           else{
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
+           }
            response = this.fillParetoNcCount(compiledReportFilePath, request); 
         } else {
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoCount.jasper";
+            if("C".equals(request.getReportStyle())){
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart2.jasper";
+            }
+            else{
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoCount.jasper";
+            }
             response = this.fillParetoCount(compiledReportFilePath, request);
         }
         
@@ -1575,7 +1584,7 @@ public class NonconformanceReportService {
             parameters.put("columnHeader1", "Defect Quantity");
         }
         if(request.getParetoOption().equals("C")){
-            parameters.put("columnHeader1", "Cost of Quantity");
+            parameters.put("columnHeader1", "Cost of Quality");
         }
         parameters.put("columnHeader2", groupMap.get("columnHeader2"));
         parameters.put("columnHeader3", groupMap.get("columnHeader3"));
@@ -1632,7 +1641,7 @@ public class NonconformanceReportService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<NcParetoDTO> groupedList = nonconformanceDAO.ncParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
         for(NcParetoDTO listItem : groupedList){
-            if(req.getReportOption().equals("D")){
+            if(req.getReportOption().equals("D") && "R".equals(req.getReportStyle())){
                 listItem.setNcParetoList(ncParetoNonconformList(req, listItem.getHeaderValue2(), groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup")));
             }
             ncParetoGroupDataSource.add(listItem);
@@ -2036,7 +2045,7 @@ public class NonconformanceReportService {
         if(request.isIsReportTypePDF()) {
             reportService.exportToPdf(jasperPrint, response, "NC History.pdf");
         } else {
-            reportService.exportToExcel(jasperPrint, response, "CA History.xls");
+            reportService.exportToExcel(jasperPrint, response, "NC History.xls");
         }
         return response;
     }

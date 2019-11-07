@@ -61,5 +61,8 @@
         <property name="serialNum" type="string">
             <column length="40" name="SERIAL_NUM"/>
         </property>
+        <property name="screenName" type="string">
+            <column name="SCREEN_NAME" precision="80" scale="0"/>
+        </property>
     </class>
 </hibernate-mapping>

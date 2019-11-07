@@ -1,5 +1,5 @@
-// LINT_TAG E0550498EF0A3B54C6CCBF18E49701EC60453646BEAAC9ACAB943E3062590930
-// LINT_TAG 2F18C4DAB742B75281F5D4D752035AC9D4A6D420AE0711DDF202B8D3CD95652
+// LINT_TAG D9B6D85B30256EF8D5FD54BEDC407AF3270C0A878404F4C0339C8D1EC29CBC35
+// LINT_TAG 30FB4049421FA403601C25E68534F43BAFB975F686811DA76197773973A68689
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -865,7 +865,7 @@ public class DMDocumentService {
                 req.getDmTypeCode(),
                 req.getCreateAttach() != null ? req.getCreateAttach().getFilename():null, req.getDocTitle());
 
-        String saveValidation = getValidationMsg(req);
+        String saveValidation = getValidationMsg(req, dmType);
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
             return response;
@@ -1134,7 +1134,7 @@ public class DMDocumentService {
         return response;
     }
       
-     public String getValidationMsg(DmDocumentManagementRequestDTO req) {
+     public String getValidationMsg(DmDocumentManagementRequestDTO req, DmType dmType) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String validMessage = new String();
         if (!isNullorEmpty(req.getProject())) {
@@ -1157,7 +1157,8 @@ public class DMDocumentService {
         }
         
         if (!isNullorEmpty(req.getDmCategory())) {
-            List<DmCategory> dmCategories = dMCategoryDAO.dmCategoryCheck(businessUnits, req.getDmCategory());
+            String type = "T".equals(dmType.getUseDmTypeToCatRel()) ? dmType.getDmTypeCode() : null;
+            List<DmCategory> dmCategories = dMCategoryDAO.getDMCategoryList(businessUnits, req.getDmCategory(), null, type, "A");
             if (dmCategories.isEmpty()) {
                 validMessage = "DMCATEGORY_IS_NOT_VALID";
             }

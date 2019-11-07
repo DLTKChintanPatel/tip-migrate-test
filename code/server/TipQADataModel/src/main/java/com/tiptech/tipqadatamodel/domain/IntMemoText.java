@@ -1,7 +1,12 @@
-// LINT_TAG 4EB9D1D8E1EB22B76E0EE571B67F0A8431D794548071CD1DF2D0A70F8FC74103
+// LINT_TAG 79C430DFC77E4684280A87B4D4C203D5F443F808107B76E5E0F5503B809E8908
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
+import java.util.Date;
 
 
 /**
@@ -16,6 +21,9 @@ public class IntMemoText  extends DomainBase {
      private Long textOrder;
      private String memoText;
      private String RStatus;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+    private Date hostLastImportDate;
 
     public IntMemoText() {
     }
@@ -34,6 +42,14 @@ public class IntMemoText  extends DomainBase {
        this.textOrder = textOrder;
        this.memoText = memoText;
        this.RStatus = RStatus;
+    }
+
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
+
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
     }
    
     public long getIntMemoTextPk() {
