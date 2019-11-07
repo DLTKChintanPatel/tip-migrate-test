@@ -1,4 +1,4 @@
-// LINT_TAG 12AD491020E8B8CCDEFA23E5E75E5D6F35A58ED8E182BFD5CEDCCBFEDB04F503
+// LINT_TAG C409E2E51BD47751F0EB9DA45801A0E308D7EAA79EA04018F5F157041E6AFAFA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1081,7 +1081,9 @@ public class InterfaceToTipQaDAO {
                             } else {
                                 String[] lowerNullPropertyNames = getNullPropertyNames(stgBomlower);
                                 String[] defaultLowerProperties = {"itemType", "llComponentRelease", "softwareRequired", "softwareType", "timeControlledItem", "attachmentGrp"};
-                                lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerNullPropertyNames), Arrays.stream(defaultLowerProperties))
+                                lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip), Arrays.stream(lowerNullPropertyNames))
+                                            .toArray(String[]::new);
+                                lowerPropertiesToSkip = Stream.concat(Arrays.stream(lowerPropertiesToSkip), Arrays.stream(defaultLowerProperties))
                                         .toArray(String[]::new);
                             }
 
