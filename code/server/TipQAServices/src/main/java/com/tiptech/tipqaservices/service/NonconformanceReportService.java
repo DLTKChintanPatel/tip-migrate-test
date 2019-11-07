@@ -1528,11 +1528,22 @@ public class NonconformanceReportService {
     public ReportResponseDTO generateParetoReport(NcParetoRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
         String webAppContextPath = context.getRealPath("");
+        String compiledReportFilePath = "";
         if(request.getParetoOption().equals("N")){
-           String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
+           if("C".equals(request.getReportStyle())){
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart.jasper";
+           }
+           else{
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncPareto.jasper";
+           }
            response = this.fillParetoNcCount(compiledReportFilePath, request); 
         } else {
-            String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoCount.jasper";
+            if("C".equals(request.getReportStyle())){
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoChart2.jasper";
+            }
+            else{
+                compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncPareto" + File.separator + "ncParetoCount.jasper";
+            }
             response = this.fillParetoCount(compiledReportFilePath, request);
         }
         
@@ -1573,7 +1584,7 @@ public class NonconformanceReportService {
             parameters.put("columnHeader1", "Defect Quantity");
         }
         if(request.getParetoOption().equals("C")){
-            parameters.put("columnHeader1", "Cost of Quantity");
+            parameters.put("columnHeader1", "Cost of Quality");
         }
         parameters.put("columnHeader2", groupMap.get("columnHeader2"));
         parameters.put("columnHeader3", groupMap.get("columnHeader3"));
@@ -1630,7 +1641,7 @@ public class NonconformanceReportService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         List<NcParetoDTO> groupedList = nonconformanceDAO.ncParetoGroupList(req, groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup"), businessUnits);
         for(NcParetoDTO listItem : groupedList){
-            if(req.getReportOption().equals("D")){
+            if(req.getReportOption().equals("D") && "R".equals(req.getReportStyle())){
                 listItem.setNcParetoList(ncParetoNonconformList(req, listItem.getHeaderValue2(), groupMap.get("groupTable"), groupMap.get("groupDesc"), groupMap.get("joinNc") , groupMap.get("joinGroup")));
             }
             ncParetoGroupDataSource.add(listItem);

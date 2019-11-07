@@ -7,6 +7,7 @@ package com.tiptech.tipqadatamodel.dto;
 
 
 import java.util.List;
+import static java.util.Objects.isNull;
 
 /**
  *
@@ -29,7 +30,7 @@ public class NcParetoDTO {
     }
 
     public Long getHeaderValue1() {
-        return headerValue1;
+        return isNull(headerValue1) ? 0 : headerValue1;
     }
 
     public void setHeaderValue1(Long headerValue1) {
@@ -37,7 +38,7 @@ public class NcParetoDTO {
     }
 
     public String getHeaderValue2() {
-        return headerValue2;
+        return isNull(headerValue2) ? "" : headerValue2;
     }
 
     public void setHeaderValue2(String headerValue2) {

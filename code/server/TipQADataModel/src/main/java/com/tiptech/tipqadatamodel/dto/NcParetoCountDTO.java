@@ -5,6 +5,8 @@
  */
 package com.tiptech.tipqadatamodel.dto;
 
+import static java.util.Objects.isNull;
+
 /**
  *
  * @author rs
@@ -15,7 +17,7 @@ public class NcParetoCountDTO {
     private String groupDesc;
 
     public Long getQtySum() {
-        return qtySum;
+        return isNull(qtySum) ? 0 : qtySum;
     }
 
     public void setQtySum(Long qtySum) {
@@ -23,7 +25,7 @@ public class NcParetoCountDTO {
     }
 
     public String getGroup() {
-        return group;
+        return isNull(group)? "" : group;
     }
 
     public void setGroup(String group) {
