@@ -254,12 +254,13 @@ class OperationCodeDetailsController extends OperationCodeController {
             $.each(columns, function (index, col) {
                 if (col.dataField === 'assetName') {
                     col.editCellTemplate = (container, options) => {
-                        let templtet = `<div class="row"><div class="col-sm-10"><input type="text" class="form-control"`;
-                        templtet += `class="form-control input-sm" `;
+                        let templtet = `<div class="row"><div class="col-md-9 col-sm-9"><input type="text" class="form-control" style="height:30px"`;
+                        // templtet += `class="form-control input-sm" `;
                         templtet += `ng-model="vm.customEditField.assetName" ng-disabled = "true"/>`;
-                        templtet += `</div><div class="col-sm-1 text-center">`;
-                        templtet += `<i class="fa fa-ellipsis-v text-center cell-findform" ng-click = "vm.openSearchOnTypeFindForm('show')">`;
-                        templtet += `</i></div>`;
+                        templtet += `</div><div class="col-md-2 col-sm-2">`;
+                        templtet += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                        style="pointer-events: auto;cursor: pointer;margin-top: 7px;margin-right: 6px; width:10px; font-size:14px" ng-click = "vm.openSearchOnTypeFindForm('show')">`;
+                        templtet += `</i></div></div>`;
                         container.append(self.$compile(templtet)(self.scope));
                     };
                 }
