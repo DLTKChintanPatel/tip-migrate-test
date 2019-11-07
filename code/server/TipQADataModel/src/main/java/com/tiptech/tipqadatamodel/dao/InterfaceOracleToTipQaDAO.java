@@ -1,4 +1,4 @@
-// LINT_TAG 2CEF6DFCC927E6BDDF3B2E6EA7B7C59D12B9C91C2E332C9CE4BFEA6A1C224E80
+// LINT_TAG 15B1472FF5CF3ADBEED152677F857B438B2E5857D75CA7C69A21A87E9EFFE8AF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1102,18 +1102,41 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     StringBuilder sql = new StringBuilder(1024);
                     sql.append("SELECT * FROM ( ");
-                    sql.append(" SELECT * from TIPQA_WOBOM_V ");
+                    StringBuilder viewColumns = new StringBuilder(1024);
+                    viewColumns.append(" LAST_UPDATE_DATE, ");
+                    viewColumns.append(" TRANS_TYPE, ");
+                    viewColumns.append(" TYPE_RECORD, ");
+                    viewColumns.append(" ORGANIZATION_ID, ");
+                    viewColumns.append(" BOM_CONFIG_ID, ");
+                    viewColumns.append(" WORK_ORDER, ");
+                    viewColumns.append(" UL_PART_NUMBER, ");
+                    viewColumns.append(" UL_PART_DESC, ");
+                    viewColumns.append(" UL_PART_REV, ");
+                    viewColumns.append(" LL_COMPONENT_FIND_NUMBER, ");
+                    viewColumns.append(" STEP_ORDER, ");
+                    viewColumns.append(" LL_PART_NUMBER, ");
+                    viewColumns.append(" LL_PART_REV, ");
+                    viewColumns.append(" LL_QUANTITY, ");
+                    viewColumns.append(" ORDER_QTY, ");
+                    viewColumns.append(" COMPONENT_CONFIG_ID, ");
+                    viewColumns.append(" LL_EFFECT_START_DATE, ");
+                    viewColumns.append(" LL_COMPONENT_RELEASE_DATE, ");
+                    viewColumns.append(" LL_EFFECT_END_DATE, ");
+                    viewColumns.append(" LL_COMMENTS, ");
+                    viewColumns.append(" LL_REF_DESIGNATOR, ");
+                    viewColumns.append(" QTY_TYPE ");
+                    sql.append(" SELECT " + viewColumns + " from TIPQA_WOBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                     sql = appendLastRun(sql, lastRan);
 
                     if (isDeletionViewPresent) {
-                        sql.append(" UNION SELECT * from TIPQA_WOBOM_DV ");
+                        sql.append(" UNION SELECT " + viewColumns + " from TIPQA_WOBOM_DV ");
                         sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                         sql = appendLastRun(sql, lastRan);
                     }
 
                     if (agentOptions.explodeBOM) {
-                        sql.append(" UNION SELECT * from TIPQA_WOBOM_RDES_V ");
+                        sql.append(" UNION SELECT " + viewColumns + " from TIPQA_WOBOM_RDES_V ");
                         sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                         sql = appendLastRun(sql, lastRan);
                     }
@@ -1121,15 +1144,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     Date hostRecordDate = null;
 
                     agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-                    List<String> orgIds = getOrganizationIds(sessionFactoryORA, agentOptions.organizationID.split(";"));
-
-                    if(orgIds.isEmpty()){
+                    Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
+                    
+                    if(orgIdCodeMap.isEmpty()){
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "BOM filter 'Organization Code' is invalid", logs);
                         return false;
                     }
 
                     SQLQuery query = session.createSQLQuery(sql.toString());
-                    query.setParameter("orgIds", orgIds);
+                    query.setParameter("orgIds", orgIdCodeMap.keySet());
 
                     if (!isNull(lastRan)) {
                         query.setParameter("lastRan", lastRan);
@@ -1153,7 +1176,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String transType = queryResult[1] == null ? null : queryResult[1].toString();
                         String typeRecord = queryResult[2].toString();
 
-                        StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo);
+                        StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo, orgIdCodeMap);
                         stgBomUpper.setTransType(transType);
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
