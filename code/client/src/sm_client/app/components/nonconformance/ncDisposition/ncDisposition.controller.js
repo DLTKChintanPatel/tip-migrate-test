@@ -2673,7 +2673,7 @@ class ncDispositionController extends NonconformanceController {
             this.isStatusViewOnly = disabled;
         }
         if (this.isStatusViewOnly) {
-            if (this.ncRecord && this.ncRecord.ncsn > 0) {
+            if (this.ncRecord && this.ncRecord.ncsn > 0 && !this.domain.lockedByOther) {
                 super.unlockNc(this.ncRecord.ncsn);
             }
         }
@@ -2751,7 +2751,7 @@ class ncDispositionController extends NonconformanceController {
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
                                 angular.element('#warningMessNcDisp').modal('show');
-                                this.setScreenViewOnly(true);
+                                this.setScreenViewOnly(false);
                             } else {
                                 if (this.notificationService) {
                                     this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);

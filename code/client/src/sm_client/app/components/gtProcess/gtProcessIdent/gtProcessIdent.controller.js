@@ -1,4 +1,4 @@
-// LINT_TAG 27E2D47CE004A4243751154D1D6717665D6CD43427E5FD26DEFAEFACE8AA398D
+// LINT_TAG 34CD872A4110F2E8A764D0B06BA65DE5E2C8C35DFADE1BDD3ED580B3BC83D8FC
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../g
 import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.controller';
 
 class GtProcessIdentController extends GtProcessController {
-    constructor ( gtProcessIdentService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("gtProcessIdent", dataService, gtprocessdomain, gtProcessIdentService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor ( gtProcessIdentService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, notificationService) {
+        super("gtProcessIdent", dataService, gtprocessdomain, gtProcessIdentService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
 
         this.gtProcessIdentService = gtProcessIdentService;
 
@@ -454,6 +454,10 @@ class GtProcessIdentController extends GtProcessController {
 
     updateIdenti() {
         this.domain.recordEdited = true;
+        //Lock the record
+        if (this.domain.gtProcessIdent.gtsn && this.domain.lockedSn != this.domain.gtProcessIdent.gtsn) {
+            super.lockRecord(this.domain.gtProcessIdent.gtsn);
+        }
     }
 
     validateRequiredFields() {
@@ -468,12 +472,69 @@ class GtProcessIdentController extends GtProcessController {
         self.loadCommentData();
         self.domain.gtProcessOrig = angular.copy(self.domain.gtProcessIdent);
         self.assignViewDataSources(self.criticalView, self.commentsView);
+        let combinedArrayOfAllSection = [ self.criticalView, self.commentsView ];
+        self.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
         self.commentAttachSettings.attachmentGrp = self.domain.gtProcessIdent.attachmentGrp;
         $("#commentText").attr('contenteditable', false);
         setTimeout(function () {
             self.dataLoading = false;
             $("#commentText").attr('contenteditable', false);
         }, 250);
+
+        if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {
+            if (!this.sro) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.gtProcessIdent.gtsn).then( data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMessCaIdent').modal('show');
+                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                        angular.element('#warningMessCaIdent').modal('show');
+                        //Only two fields are editable in screen
+                        this.setScreenViewOnly();
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.gtProcessIdent);
+                    }
+                });
+            }
+        }
+    }
+
+    cleanup(eventType, event) {
+        $log.info("cleanup eventType =" + eventType);
+        var doLogout = true;
+        switch (eventType) {
+            case "stateChange":
+                super.cleanup();
+                $log.info("goingtostate=", super.getGoingToState());
+                // this.saveData();
+                if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtProcessIdent.gtsn);
+                }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("GT" + this.domain.gtProcessIdent.gtsn + this.userData.businessUnit, this);
+                doLogout = false;
+                break;
+            case "tip:download":
+                doLogout = false;
+                break;
+            case "unloadHandler":
+            case "tip:logout":
+                super.cleanup();
+                if (this.domain.gtProcessIdent && this.domain.gtProcessIdent.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtProcessIdent.gtsn);
+                    this.notificationService.unsubscribe("GT" + this.domain.gtProcessIdent.gtsn + this.userData.businessUnit, this);
+                }
+                doLogout = false;
+                break;
+        }
+        return doLogout;
+    }
+
+    setScreenViewOnly() {
+        let combinedArrayOfAllSection = [ this.criticalView, this.commentsView ];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 }
 

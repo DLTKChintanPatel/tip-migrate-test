@@ -1,4 +1,4 @@
-// LINT_TAG 27940761B20EC7E1A36296E3BE25003D00EE847B0B2E2033D397F6752AD1CB84
+// LINT_TAG 11752B5C4EEA5C5F5451CBE20FF9C5A69DF9DE5BD29D7242C8381D1B8E1132D4
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7,7 +7,7 @@ import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSeg
 import { gridGetSelectedRowKeys, getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from '../grid/grid.controller';
 
 class AuditProcessController extends ComponentController {
-    constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
+    constructor(name, dataService, auditprocessdomain, auditprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super(name, dataService, $state, $q, $scope, auditprocessdomain);
         this.domain = auditprocessdomain;
         this.auditProcessService = auditprocessservice;
@@ -16,6 +16,7 @@ class AuditProcessController extends ComponentController {
         this.dataService = dataService;
         this.Scope = $scope.vm;
         this.timeout = $timeout;
+        this.notificationService = notificationService;
         this.findFormLoaded = {};
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -29,14 +30,6 @@ class AuditProcessController extends ComponentController {
             self.vari = self.dataService.returnLanguage();
         });
         $log.info("this.vari", this.vari);
-
-        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
-            if (self.domain.recordChanged) {
-                event.preventDefault();
-                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
-                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
-            }
-        });
 
         this.domain.isAuditReadOnly = true;
         this.domain.hasEdit = false;
@@ -398,12 +391,76 @@ class AuditProcessController extends ComponentController {
     }
     //unlockAudit
     unlockAudit() {
+        if (this.domain.selectedListRow.amsn != 0 && !this.domain.lockedByOther) {
+            let params = {
+                "amSn":         this.domain.selectedListRow.amsn,
+                "businessUnit": this.domain.getSelectedListRow().businessUnit,
+                "loginId":      this.userData.loginId,
+                "moduleCode":   "AM"
+            };
+            this.auditProcessService.unlockAudit(params);
+            this.domain.lockedSn = 0;
+        }
+    }
+
+    lockAudit ( lockSn ) {
         let params = {
-            "amSn":         this.domain.selectedListRow.amsn,
-            "businessUnit": this.domain.getSelectedListRow().businessUnit,
-            "loginId":      this.userData.loginId
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "AM"
         };
-        this.auditProcessService.unlockAudit(params);
+        this.dataService.lockRecord(params).then( result => {
+            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = false;
+            }
+            // this.domain.setSelectedViewOnlyStatus( false );
+            // this.setReassignButton();
+        });
+        this.domain.lockedSn = lockSn;
+    }
+
+    checkRecordLockStatus(lockSn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "AM"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
+    }
+
+    subscribeRecordLockUpdate(record) {
+        if (this.notificationService) {
+            if (record && record.gtsn > 0) {
+                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+                this.notificationService.unsubscribe("AM" + record.amsn + this.userData.businessUnit, this);
+            }
+            this.notificationService.subscribe("AM" + record.amsn + this.userData.businessUnit, this);
+        }
     }
 
     //navigation
@@ -663,6 +720,7 @@ class AuditProcessController extends ComponentController {
         if (this.domain.getCurrentGridResults() && this.domain.getCurrentGridResults().length > 0) {
             this.setRecord(this.domain.currentGridResults[this.domain.currentAuditRecordIndex], this.Scope);
             this.scope.$broadcast('AM_RECORD_CHANGED');
+            this.unlockAudit();
             this.clearRecordChanged();
         } else {
             this.clearRecordChanged();

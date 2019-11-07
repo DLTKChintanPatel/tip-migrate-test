@@ -1,4 +1,4 @@
-// LINT_TAG 2A34CF6C721ED3605B8501C20F5B18983B367C78273FE73D3938C4F504A9868E
+// LINT_TAG B00E42A09B6DBF0C2F0D71219A28E801D28A1F22509AC330B095B501E262B20
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -1658,7 +1658,7 @@ class CaIdentificationController extends CorrectiveActionController {
                                         this.domain.setSelectedListRow(this.caRecord);
                                         // this.caLinkedDocumentGridData = data.caLinkedDocuments;
                                     }
-                                    if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                                    if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                         this.unlockCa(this.domain.getCaRecord().casn);
                                     }
                                     if (coRecordParams.isCaCreating) {

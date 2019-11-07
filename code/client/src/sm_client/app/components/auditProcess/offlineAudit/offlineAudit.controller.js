@@ -1,11 +1,11 @@
-// LINT_TAG 599C7DDC9F57FCA914403229DE118452D70A3D8CB7E6D9580226952B097BCBDE
+// LINT_TAG 6FB0D9C9DB4EAC4AB8C4FC98CA995A9819B448D320C14CB25337F5E70E00502B
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
 
 class OfflineAuditController extends AuditProcessController {
-    constructor(offlineAuditService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService) {
-        super('offlineAudit', dataService, auditprocessdomain, offlineAuditService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(offlineAuditService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
+        super('offlineAudit', dataService, auditprocessdomain, offlineAuditService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.offlineAuditService = offlineAuditService;
         this.isRecordViewOnly = false;
         this.userData = this.dataService.getUser().getUserData();
@@ -269,13 +269,13 @@ class OfflineAuditController extends AuditProcessController {
                                 var timestamp = "<" + _this.userData.loginId + "> on " + Date();
                                 appendedMemo = timestamp + "\n" + getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultText + "\n---\n" + appendedMemo;
 
-                                var data = getCriteria.result;
+                                data = getCriteria.result;
                                 data.criteriaDetailsResponseListDTO[q].memo.resultText = appendedMemo;
 
                                 var tx2 = db.transaction(amsn, "readwrite");
                                 var store2 = tx2.objectStore(amsn);
 
-                                var updateResultText = store2.put(data, "criteria");
+                                // var updateResultText = store2.put(data, "criteria");
 
                                 if (q == (getCriteria.result.criteriaDetailsResponseListDTO.length) - 1) {
                                     _this.saveCriteriaRows(amsn);

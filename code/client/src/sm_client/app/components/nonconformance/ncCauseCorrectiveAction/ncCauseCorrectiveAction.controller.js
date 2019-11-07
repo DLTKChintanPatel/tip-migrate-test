@@ -1,4 +1,4 @@
-// LINT_TAG B7CD93BD54CC6C7FF3F5E8288D6339D452A58D19900CDBBA669819DB672F1909
+// LINT_TAG 3C2461B4D10E6D20287D7368D5FB2CA47CC41D886635694873E7BF94FA432FF3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1087,7 +1087,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
                                 angular.element('#warningMessNcIdent').modal('show');
-                                this.setScreenViewOnly(true);
+                                this.setScreenViewOnly(false);
                             } else {
                                 if (this.notificationService) {
                                     this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);

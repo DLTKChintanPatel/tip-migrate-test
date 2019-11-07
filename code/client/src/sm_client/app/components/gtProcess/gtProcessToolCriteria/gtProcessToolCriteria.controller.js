@@ -1,4 +1,4 @@
-// LINT_TAG 7AAE62C607B135249C78BAC477C798898239F59416801FA54B005141BE59CB4
+// LINT_TAG F277F9272F8C929183D17362A35F58D7165C37D6AB04CFB4B0CFE969EC313459
 'use strict';
 import $log from 'hlog';
 import moment from 'moment';
@@ -11,8 +11,8 @@ import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetN
 import { checkSkillValidation } from '../../common/skillValidation/skillValidation.controller';
 
 class GtProcessToolCriteriaController extends GtProcessController {
-    constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile) {
-        super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor ( gtProcessToolCriteriaService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, $compile, notificationService) {
+        super("gtProcessToolCriteria", dataService, gtprocessdomain, gtProcessToolCriteriaService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.$compile = $compile;
         this.scope = $scope;
 
@@ -58,6 +58,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
             self.domain.resetToolCriteria();
             self.gtToolCriteriaGridData = self.domain.toolCriteria ? self.domain.toolCriteria : [];
             self.loadInspectionData();
+            if (self.domain.gtSelectRow && self.domain.gtSelectRow.gtsn > 0) {
+                self.unlockRecord(self.domain.gtSelectRow.gtsn);
+            }
         } );
 
         $scope.$on( 'GT_PROCESS_CHANGED', function () {
@@ -69,7 +72,7 @@ class GtProcessToolCriteriaController extends GtProcessController {
     }
 
     hasCurrentSkillValidationPassed () {
-        return this.selectedCriteria && this.hasValidationPassed(this.selectedCriteria.critCode, this.selectedCriteria.gtCalResultPk);
+        return this.selectedCriteria && !this.screenViewOnly && this.hasValidationPassed(this.selectedCriteria.critCode, this.selectedCriteria.gtCalResultPk);
     }
 
     checkSkillValidation(params) {
@@ -126,9 +129,33 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 self.screenViewOnly = true;
             }
         }
-
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+            if (!this.screenViewOnly) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.gtSelectRow.gtsn).then( data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#gToolCriteriatWarn').modal('show');
+                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                        angular.element('#gToolCriteriatWarn').modal('show');
+                        //Set screen view only
+                        this.setScreenViewOnly();
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
+                    }
+                });
+            }
+        }
         $('#resultRemarks').attr('contenteditable', !this.screenViewOnly);
         this.gtToolCriteriaGridConfig = this.getGridConfig(this.vari[0]);
+    }
+
+    setScreenViewOnly() {
+        this.screenViewOnly = true;
+        this.resultRemarksAttachSettings.readOnly = true;
+        let datagrid = getGridInstance(this.gtToolCriteriaGridContainer);
+        datagrid.option("editing.allowUpdating", false);
     }
 
     getGridConfig ( lang ) {
@@ -595,6 +622,10 @@ class GtProcessToolCriteriaController extends GtProcessController {
 
     setHasChanged() {
         this.domain.recordEdited = true;
+        //Lock the record
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
+            super.lockRecord(this.domain.gtSelectRow.gtsn);
+        }
     }
 
     createTimeStamp () {
@@ -828,6 +859,9 @@ class GtProcessToolCriteriaController extends GtProcessController {
                 this.gtToolCriteriaGridData = this.domain.toolCriteria ? this.domain.toolCriteria : [];
                 this.selectedCriteria = this.gtToolCriteriaGridData[this.selectedRowIndex];
                 this.domain.recordEdited = false;
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                }
             }
         } );
     }
@@ -1358,17 +1392,32 @@ class GtProcessToolCriteriaController extends GtProcessController {
                             if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
                                 this.domain.recordEdited = false;
                                 this.$state.go(goingTo, {});
+                                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                                }
+                                this.domain.lockedByOther = false;
+                                this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                             }
                         });
+                        break;
                     }
                 }
                 super.cleanup();
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                }
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             }
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
+                }
                 doLogout = false;
                 break;
         }
