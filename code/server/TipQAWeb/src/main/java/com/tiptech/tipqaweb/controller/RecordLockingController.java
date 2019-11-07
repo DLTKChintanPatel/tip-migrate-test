@@ -1,4 +1,4 @@
-// LINT_TAG 79A9DE93FC093310882927D746219029473DC1F250BC95B3EBBE884D04D85A57
+// LINT_TAG 6F4D27B06A6F8B68C8A1B7030417B3780472DFFAF0E12C4C9B2B72148E1E89AF
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -14,6 +14,7 @@ import com.tiptech.tipqaservices.dto.SaveRecordLockResponseDTO;
 import com.tiptech.tipqaservices.dto.SuccessDTO;
 import com.tiptech.tipqaservices.dto.UnlockRecordLockRequestDTO;
 import com.tiptech.tipqaservices.service.RecordLockingService;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +31,9 @@ public class RecordLockingController {
 
     @Autowired
     RecordLockingService recordLockingService;
+    
+    @Autowired
+    private PushNotificationService pushNotificationService;
 
     @RequestMapping(value = "/lockRecord", method = RequestMethod.PUT)
     public RecordLockingResponseDTO lockRecord(@RequestBody RecordLockingRequestDTO req) {
@@ -41,6 +45,9 @@ public class RecordLockingController {
                 String loginId = req.getLoginId();
                 String businessUnit = req.getBusinessUnit();
                 response = recordLockingService.lockRecord(lockSN, moduleCode, loginId, businessUnit, false);
+                if(response.isSuccess()) {        
+                    pushNotificationService.publish(req.getModuleCode()+req.getLockSN()+req.getBusinessUnit(), response.getLockStatus());
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

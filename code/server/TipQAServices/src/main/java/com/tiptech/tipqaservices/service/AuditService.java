@@ -1,4 +1,4 @@
-// LINT_TAG 776A3B279EBD3FE4203D99696C928A31727B4199008E16845CD7E5E2F871EF9D
+// LINT_TAG B556E9884797A9C7962996FB62697DF570A0D0A1A9F28613E329B15331A6D501
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -177,7 +177,6 @@ import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveRequestDTO;
 import com.tiptech.tipqaservices.dto.AmObjectiveCommentSaveResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignAuditResponseDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveAuditRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListRequestDTO;
 import com.tiptech.tipqaservices.dto.SavedCriteriaListResponseDTO;
@@ -318,9 +317,6 @@ public class AuditService {
     private QueryService queryService;
     
     @Autowired
-    private RecordLockingService recordLockingService;
-    
-    @Autowired
     private SecurityDAO securityDAO;
     
     @Autowired
@@ -440,13 +436,13 @@ public class AuditService {
         response.setFracasIdentifierList(fracasResponseDTO.getFracasIdentifierStringList());
         
         //Do not lock if audit is readonly
-        if(req.isLockRecord()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getAmSn(), "AM", req.getLoginId(), req.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                response.setMessage(lockResponse.getMessage());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }
-        }
+//        if(req.isLockRecord()){
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(req.getAmSn(), "AM", req.getLoginId(), req.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                response.setMessage(lockResponse.getMessage());
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }
+//        }
         
         return response;
     }
@@ -1270,13 +1266,13 @@ public class AuditService {
         response.setAuditSettings(amTypeDto);
         
          //Do not lock if audit is readonly
-        if(request.isLockRecord()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getAmSn(), "AM", request.getLoginId(), request.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                response.setMessage(lockResponse.getMessage());
-                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }
-        }
+//        if(request.isLockRecord()){
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(request.getAmSn(), "AM", request.getLoginId(), request.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                response.setMessage(lockResponse.getMessage());
+//                response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }
+//        }
         return response;
     }
     
