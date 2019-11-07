@@ -132,6 +132,7 @@
                     <div class="tipitem margin-betn-divs">
                         <div class="row">
                             <div class="col-md-12">
+                                <button type="button" class="btn-sm btn-default" ng-click="vm.selectAllOpenStatus()">{{vm.toggleBtn}}</button>
                                 <select ng-model="vm.record.ncStatus" style="height:200px" multiple class="form-control" ng-options="obj.text for obj in [{'value': 'NEW', 'text':'{{vm.vari[0].NEW_MULTI_SELECT}}'},{'value': 'SPR', 'text':'{{vm.vari[0].SPR_STATUS_MULTI_SELECT}}'},{'value': 'WCA', 'text':'{{vm.vari[0].WCA_MULTI_SELECT}}'},{'value': 'WPD', 'text':'{{vm.vari[0].WPD_MULTI_SELECT}}'},{'value': 'WD', 'text':'{{vm.vari[0].WD_MULTI_SELECT}}'},{'value': 'WA', 'text':'{{vm.vari[0].WA_MULTI_SELECT}}'},{'value': 'WCL', 'text':'{{vm.vari[0].WCL_MULTI_SELECT}}'},{'value': 'CLS', 'text':'{{vm.vari[0].CLS_MULTI_SELECT}}'},{'value': 'VD', 'text':'{{vm.vari[0].VD_MULTI_SELECT}}'}] track by obj.value"></select>
                             </div>
                         </div>
@@ -158,13 +159,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_OPTION}}">{{vm.vari[0].REPORT_OPTION}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-disabled="vm.record.paretoOption != 'N'" ng-model="vm.record.reportOption" value="S"/>
+                                <input type="radio" ng-disabled="vm.record.paretoOption != 'N' || vm.record.reportStyle =='C' " ng-model="vm.record.reportOption" value="S"/>
                                 <label>{{vm.vari[0].SUMMARY}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-disabled="vm.record.paretoOption != 'N'" ng-model="vm.record.reportOption" value="D"/>
+                                <input type="radio" ng-disabled="vm.record.paretoOption != 'N' || vm.record.reportStyle =='C' " ng-model="vm.record.reportOption" value="D"/>
                                 <label>{{vm.vari[0].DETAIL}}</label>
                             </div>
                         </div>
@@ -175,13 +176,13 @@
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].REPORT_STYLE}}">{{vm.vari[0].REPORT_STYLE}}</legend>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.reportStyle" ng-disabled='true' value="R"/>
+                                <input type="radio" ng-model="vm.record.reportStyle"  value="R"/>
                                 <label>{{vm.vari[0].VIEW_REPORT}}</label>
                             </div>
                         </div>
                         <div class="row">
                             <div class="col-md-12">
-                                <input type="radio" ng-model="vm.record.reportStyle" ng-disabled='true' value="C"/>
+                                <input type="radio" ng-model="vm.record.reportStyle" ng-change="vm.record.reportStyle == 'C' ? vm.record.reportOption = 'S' : return"  value="C"/>
                                 <label>{{vm.vari[0].VIEW_CHART}}</label>
                             </div>
                         </div>

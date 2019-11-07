@@ -1361,10 +1361,10 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         this.savedDataWarningMsgs = [];
         let self = this;
         for ( let i = 0; i < this.caData.calineCaCo.length; i++ ) {
-            if ( !this.caData.calineCaCo[i].causeCode ) {
-                let message = this.vari[0].ENTER_CAUSE_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
-                this.addWarningMessageToList(message);
-            }
+            // if ( !this.caData.calineCaCo[i].causeCode ) {
+            //     let message = this.vari[0].ENTER_CAUSE_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
+            //     this.addWarningMessageToList(message);
+            // }
             // if ( this.caData.calineCaCo[i].detailTaskPlanReq === "F" && !this.caData.calineCaCo[i].correctCode ) {
             //     this.warningMessage = this.vari[0].ENTER_CA_CODE_WARN + ' ' + this.caData.calineCaCo[i].caLetter;
             // }

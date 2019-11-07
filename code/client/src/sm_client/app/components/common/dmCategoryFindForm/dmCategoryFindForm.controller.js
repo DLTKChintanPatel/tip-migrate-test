@@ -1,56 +1,57 @@
-// LINT_TAG 5E11DDCF8C5C98E52F85A9232E8416342B27A0AB21F5F4BC1DB332355F519CA6
+// LINT_TAG 88483CD467A679A2F6335285C4B71DCA705068F086B938094B5EA69FC88DC71A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
-
+var dmcff;
 
 class DMCategoryFindFormController {
-	constructor($stateParams, $state, $q, $scope, dataService){
+    constructor($stateParams, $state, $q, $scope, dataService) {
         this.name = 'dmCategoryFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.dmCategoryListGridContainer = 'dmCategoryListGridContainer'
+        this.dmCategoryListGridContainer = 'dmCategoryListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
+        dmcff = this;
         this.initialize();
     }
 
-    initialize(){
+    initialize() {
         this.dmCategoryListGridConfig = this.getdmCategoryListGridConfig();
         this.dmCategoryListGridData = [];
-        this.findForm ={}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findDMCategoryCodes(){
+    findDMCategoryCodes() {
         angular.element('#fndDeptListTab').trigger('click');
         this.dmCategoryListGridData = [];
         let params = {
-            dmCategory: this.findForm.dmCategory ? this.findForm.dmCategory : null,
-            businessUnit: this.userData.businessUnit,
-            dmCategoryDesc: this.findForm.dmCategoryName ? this.findForm.dmCategoryName : null,
-            rstatus: "A"
-        }
-        
+            "dmCategory":     this.findForm.dmCategory ? this.findForm.dmCategory : null,
+            "businessUnit":   this.userData.businessUnit,
+            "dmCategoryDesc": this.findForm.dmCategoryName ? this.findForm.dmCategoryName : null,
+            "dmType":         this.type ? this.type : null,
+            "rstatus":        "A"
+        };
+
         this.dataService.getDmCategoryList(params).then(data =>{
-            if(data.message){
+            if (data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#dmCategoryQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.dmCategoryListGridData = data.data.dmCategoryList;
-                openTab(event, 'findDMCategoryQueryResult');
                 this.isOKDisabled = (!this.dmCategoryListGridData || (this.dmCategoryListGridData.length == 0));
+                angular.element( '#fndDeptListTab' ).trigger( 'click' );
             }
         });
     }
@@ -61,71 +62,70 @@ class DMCategoryFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.dmCategoryListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.dmCategoryRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.dmCategoryRowData = e.data;
-        }
+        };
         return gridConfig;
     }
 
-    getDMCategoryListGridColumns(lang){
+    getDMCategoryListGridColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'dmCategory',
-                caption: lang.DM_CATEGORY_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'dmCategory',
+                "caption":   lang.DM_CATEGORY_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'dmCategoryDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'dmCategoryDesc',
+                "caption":   lang.DESCRIPTION
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-            
-        ]
+
+        ];
         return columns;
     }
 
-    clickDMCategoryOkFunction(){
+    clickDMCategoryOkFunction() {
         let dataGrid = getGridInstance(this.dmCategoryListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.dmCategoryFindFormGridClickOK(selectedRows)
-
+        parentScope.dmCategoryFindFormGridClickOK(selectedRows);
     }
 
-    dmCategoryGridClickCancel(){
+    dmCategoryGridClickCancel() {
         this.clearFields();
     }
 
     clearFields() {
-        this.findForm ={}
-        this.dmCategoryRowData = {}
+        this.findForm = {};
+        this.dmCategoryRowData = {};
     }
-
 }
 
-export function openDMCategoryFindForm(pageScope, type){
+export function openDMCategoryFindForm(pageScope, type) {
     angular.element('#dmCategoryQuery').trigger('click');
     parentScope = pageScope;
-    openTab(event, 'findDMCategoryQuery');
+    dmcff.type = type;
+    angular.element( '#fndDeptQuery' ).trigger( 'click' );
 }
 
 export default DMCategoryFindFormController;

@@ -316,22 +316,22 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                 return;
             }
             $.each(columns, function (index, col) {
-                if (col.dataField === 'approvalGroup') {
+                if (col.dataField === 'critCode') {
                     col.cellTemplate = (container, options) => {
-                        if (options.data.approvalGroup) {
-                            container.append(`${options.data.approvalGroup} `);
+                        if (options.data.critCode) {
+                            container.append(`${options.data.critCode} `);
                         } else {
                             container.append(`${""} `);
                         }
                         if (options.data.businessUnit == self.userData.businessUnit) {
-                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridloginIdFindForm(${options.rowIndex})"></i>`)(self.scope));
+                            container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openGridCommonCriteriaFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
                     col.editCellTemplate = (cellElement, options) => {
                         $('<div>')
                             .appendTo(cellElement)
                             .dxTextBox({
-                                "value":     options.data.approvalGroup,
+                                "value":     options.data.critCode,
                                 "inputAttr": {
                                     'style': "text-transform: uppercase"
                                 },
@@ -343,17 +343,11 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
                         if (options.data.businessUnit == self.userData.businessUnit) {
                             let template = "";
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click= "vm.openGridloginIdFindForm(${options.rowIndex})">`;
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click= "vm.openGridCommonCriteriaFindForm(${options.rowIndex})">`;
                             template += `</i>`;
                             cellElement.append(self.$compile(template)(self.scope));
                         }
                     };
-                    col.validationRules = [
-                        {
-                            "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_LOGIN_ID
-                        },
-                    ];
                 }
             });
         };
@@ -391,6 +385,13 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         angular.element('#loginIdQuery').modal('show');
         openLoginIdFindForm(this, false);
     }
+
+    openGridCommonCriteriaFindForm(index) {      
+        this.multiSelectCommonCreteriaFindForm = false;
+        angular.element('#commonCriteriaQuery').modal('show');
+        openCommonCriteriaFindForm(this, true, false);
+    }
+
     openCommonCriteriaFindForm() {
         angular.element('#commonCriteriaQuery').modal('show');
 
@@ -419,9 +420,9 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
             }
             if (!exist) {
                 this.procedureToCommonRelationGridData[this.selectedRelationIndex].critCode = data[0].critCode;
-                this.procedureToCommonRelationGridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
-                this.procedureToCommonRelationGridData[this.selectedRelationIndex].critDesc = data[0].critDesc;
+                this.procedureToCommonRelationGridData[this.selectedRelationIndex].critCodeDesc = data[0].critDesc;
                 this.procedureToCommonRelationGridData[this.selectedRelationIndex].critRev = data[0].critRev;
+                this.procedureToCommonRelationGridData[this.selectedRelationIndex].businessUnit = this.userData.businessUnit;
                 this.relationDataEdited = true;
                 this.relationNewRecord = true;
             } else {

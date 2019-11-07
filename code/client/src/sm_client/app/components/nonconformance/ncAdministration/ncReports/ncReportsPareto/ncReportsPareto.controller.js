@@ -38,6 +38,8 @@ class ncReportsParetoController extends ncReportsController {
     }
 
     activate() {
+        this.allOpenStatusSelected = true;
+        this.toggleBtn = this.vari[0].CLEAR;
         this.ncTypes = [];
         this.ncReportsParetoService.getNcTypeList( "", "" )
             .then( data => {
@@ -300,7 +302,7 @@ class ncReportsParetoController extends ncReportsController {
 
     receiverFindFormGridClickOK ( selectedRow ) {
         angular.element( '#receiverQuery' ).modal( 'hide' );
-        this.record.ncRecNum = selectedRow[0].receiverNum;
+        this.record.ncRecNum = selectedRow ? selectedRow.receiverNum : "";
     }
 
     openDepartmentFindForm () {
@@ -446,6 +448,24 @@ class ncReportsParetoController extends ncReportsController {
     complaintFindFormGridClickOK(selectedRow) {
         if (selectedRow) {
             this.record.lineComplaintCode = selectedRow.complaintCode;
+        }
+    }
+
+    selectAllOpenStatus() {
+        if (!this.allOpenStatusSelected) {
+            this.record.ncStatus = [ { 'value': 'NEW', 'text': this.vari[0].NEW_MULTI_SELECT },
+                { 'value': 'SPR', 'text': this.vari[0].SPR_STATUS_MULTI_SELECT },
+                { 'value': 'WCA', 'text': this.vari[0].WCA_MULTI_SELECT },
+                { 'value': 'WPD', 'text': this.vari[0].WPD_MULTI_SELECT },
+                { 'value': 'WD', 'text': this.vari[0].WD_MULTI_SELECT },
+                { 'value': 'WA', 'text': this.vari[0].WA_MULTI_SELECT },
+                { 'value': 'WCL', 'text': this.vari[0].WCL_MULTI_SELECT } ];
+            this.allOpenStatusSelected = true;
+            this.toggleBtn = this.vari[0].CLEAR;
+        } else {
+            this.record.ncStatus = [];
+            this.toggleBtn = this.vari[0].ALL_OPEN;
+            this.allOpenStatusSelected = false;
         }
     }
 }

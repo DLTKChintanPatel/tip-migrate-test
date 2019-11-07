@@ -1,4 +1,4 @@
-// LINT_TAG D483EB9A48A856E10E7CCB5EF600DE98F612CDA7D77F1328A7E038FBF9A7E279
+// LINT_TAG 86BC92EAAFCE5FC32FE79D48C40748DF438B7AD49429541B3ADD6A7295A69F8E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -8,25 +8,27 @@ import 'angular-sanitize';
 import * as jQuery from 'jquery';
 import * as Globalize from 'jquery/globalize';
 import * as dx from 'DevExpress';
-import specificInstructionDetailsService from './specificInstructionDetails.svc'
+import specificInstructionDetailsService from './specificInstructionDetails.svc';
+import DataSegmentFindForm  from './../../../common/dataSegmentFindForm/dataSegmentFindForm';
+import 'angular-summernote';
 
 let specificInstructionDetails = angular.module('specificinstructiondetails', [
-    'ui.router','dx','ngSanitize','ui.sortable'
+    'ui.router', 'dx', 'ngSanitize', 'ui.sortable', 'summernote', DataSegmentFindForm.name
 ])
-.config(($stateProvider, $urlRouterProvider)=>{
-    $urlRouterProvider.otherwise('/');
+    .config(($stateProvider, $urlRouterProvider)=>{
+        $urlRouterProvider.otherwise('/');
 
-    $stateProvider
-        .state('app.codemaintenance.specificinstruction.specificinstructiondetails', {
-            url: '/specificinstructiondetails',
-            template: '<specificinstructiondetails></specificinstructiondetails>',
-            params: {
-                invokeCreateNew : false,
-                initialValues: null
-            }
-        });
-})
-.directive('specificinstructiondetails', specificInstructionDetailsComponent)
-.factory('specificInstructionDetailsService', specificInstructionDetailsService.factory);
+        $stateProvider
+            .state('app.codemaintenance.specificinstruction.specificinstructiondetails', {
+                "url":      '/specificinstructiondetails',
+                "template": '<specificinstructiondetails></specificinstructiondetails>',
+                "params":   {
+                    "invokeCreateNew": false,
+                    "initialValues":   null
+                }
+            });
+    })
+    .directive('specificinstructiondetails', specificInstructionDetailsComponent)
+    .factory('specificInstructionDetailsService', specificInstructionDetailsService.factory);
 
 export default specificInstructionDetails;

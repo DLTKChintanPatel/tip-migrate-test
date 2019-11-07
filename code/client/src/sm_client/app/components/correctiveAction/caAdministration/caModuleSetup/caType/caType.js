@@ -1,4 +1,4 @@
-// LINT_TAG 4EA00C0F85D18BB20D030C5C1903646AAC27F80A765C1DA3197437AA86B63ADF
+// LINT_TAG 5FDB3BA980EB9F00694987CE35CEE4746AF63C56DA38AE82E248B46D3EF7727C
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -30,6 +30,7 @@ import caTypeRelProcessCode from './caTypeRelations/caTypeRelProcessCode/caTypeR
 import caTypeRelStandardText from './caTypeRelations/caTypeRelStandardText/caTypeRelStandardText';
 import caTypeRelTaskPlanTemplate from './caTypeRelations/caTypeRelTaskPlanTemplate/caTypeRelTaskPlanTemplate';
 import caTypeRelCategoryCode from './caTypeRelations/caTypeRelCategoryCode/caTypeRelCategoryCode';
+import caTypeRelReportType from './caTypeRelations/caTypeRelReportType/caTypeRelReportType';
 import caTypeComments from './caTypeComments/caTypeComments';
 import messageDialogBox from '../../../../messageDialogBox/messageDialogBox';
 import notificationTemplateFindForm from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm';
@@ -58,7 +59,8 @@ let caType = angular.module('app.caType', [
     caTypeRelCategoryCode.name,
     caTypeComments.name,
     messageDialogBox.name,
-    notificationTemplateFindForm.name
+    notificationTemplateFindForm.name,
+    caTypeRelReportType.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

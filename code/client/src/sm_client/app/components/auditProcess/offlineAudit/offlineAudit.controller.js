@@ -121,7 +121,8 @@ class OfflineAuditController extends AuditProcessController {
                         "businessUnit":     getCriteria.result.auditRecord.businessUnit,
                         "amSn":             getCriteria.result.auditRecord.amsn,
                         "inspMtsn":         getCriteria.result.auditRecord.inspMtsn,
-                        "auditRemarksText": m.target.result,
+                        "auditRemarksText": m.target.result.text,
+                        "memoChanged":      m.target.result.isMemoChanged,
                         "attachmentGrp":    getCriteria.result.auditRecord.attachmentGrp
                     };
 
