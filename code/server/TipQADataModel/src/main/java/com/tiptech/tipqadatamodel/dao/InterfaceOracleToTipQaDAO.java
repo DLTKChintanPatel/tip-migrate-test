@@ -1,4 +1,4 @@
-// LINT_TAG 15B1472FF5CF3ADBEED152677F857B438B2E5857D75CA7C69A21A87E9EFFE8AF
+// LINT_TAG 778F2D62871CBBB4EF0D4261E78809E9A3A95DCB465B24D506A496F406C2EF67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -899,12 +899,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
 
             //WO Customer
-            if (agentOptions.activateWOCustomer != null && agentOptions.activateWOCustomer == true) {
+            if (agentOptions.activateWOCustomer != null && agentOptions.activateWOCustomer == true && isNull(subAgentWorkOrder) ) {
                 response = processWorkOrderCustomerAgent(agentOptions, agentInfo, logId, orgIds, response, logs);
             }
 
             // WO Routing
-            if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true) {
+            if (agentOptions.activateWORouting != null && agentOptions.activateWORouting  && isNull(subAgentWorkOrder)  ) {
                 agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
                 lastRan = null;
                 hostDateObj = interfaceDAO.getAgentHostTableDate(agentInfo.getBusinessUnit(), "WO_ROUTING");
@@ -913,8 +913,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 StringBuilder woRoutingSql = new StringBuilder(1024);
                 String routeViewName = "TIPQA_WO_ROUTING_V";
                 woRoutingSql.append("SELECT * FROM ( ");
-                woRoutingSql.append("select * from TIPQA_WO_ROUTING_V ");
-                woRoutingSql.append("WHERE 1=1 ");
+                woRoutingSql.append("select * from  ");
+                woRoutingSql.append(routeViewName);
+                woRoutingSql.append(" WHERE 1=1 ");
 
                 if (!agentOptions.organizationID.isEmpty()) {
                     woRoutingSql.append("AND ORGANIZATION_ID IN (:orgIds) ");
@@ -939,10 +940,16 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                         Boolean routingDeletionViewPresent = isViewPresent(sessionFactoryORA, "TIPQA_WO_ROUTING_DV", agentInfo);
                         if (routingDeletionViewPresent) {
-                            woRoutingSql.append(" union select * from TIPQA_WO_ROUTING_DV ");
+                            woRoutingSql.append(" union select * from TIPQA_WO_ROUTING_DV  WHERE 1=1  ");
+                            if (!agentOptions.organizationID.isEmpty()) {
+                                woRoutingSql.append(" AND ORGANIZATION_ID IN (:orgIds) ");
+                            }
+                            if (!isNull(lastRan)) {
+                                woRoutingSql.append("AND (LAST_UPDATE_DATE > :lastRan) ");  //or LAST_UPDATE_DATE_SETS > :lastRan
+                            }
                         }
                         
-                        woRoutingSql.append(") ");
+                        woRoutingSql.append("   ) ");
                         woRoutingSql.append("ORDER BY ORGANIZATION_ID, ROUTE_CODE, WORK_ORDER ");
                         
                         SQLQuery query = session.createSQLQuery(woRoutingSql.toString());
@@ -990,7 +997,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                                 
                                 stgWoRouteHeader.setTemplateRouteNumberUsed(1L);
                                 stgWoRouteHeader.setWorkOrderStatus("REL");
-                                
+
                                 response = stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWoRouteHeader, true, logId, agentInfo, logs);
                                 
                                 prevHeader = Arrays.copyOf(curHeader, curHeader.length);
@@ -1041,11 +1048,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             }
             
             // WO Operations
-            if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true) {
+            if (agentOptions.activateWORouting != null && agentOptions.activateWORouting == true && isNull(subAgentWorkOrder) ) {
                 processSubAgentOperations(agentInfo, logId, logs);
             }
             
-            if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData() != null && agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 1) {
+            if (agentInfo.getInterfaceOptions().getOracleToQAOptionsData() != null && agentInfo.getInterfaceOptions().getOracleToQAOptionsData().snAssignFrom == 1 && isNull(subAgentWorkOrder) ) {
                 processSerialNumberForWorkOrderWipOperation(agentInfo, logId, logs);
             }
             
