@@ -1,4 +1,4 @@
-// LINT_TAG 869BA9A41A270858B728174D30F3C28F75B8B6B85C46B6B66F2D7423473A167E
+// LINT_TAG 2CF8F4E6EF6BEDBFD34E3225371758F58C8EA4B825F4BFA2E266D3F4E582107
 'use strict';
 import GTMasterController from '../gtMaster.controller';
 import $log from 'hlog';
@@ -1892,6 +1892,7 @@ class GTMasterIdentificationController extends GTMasterController {
         }
         if (self.domain.newRecord && self.creationInitiated) {
             self.domain.gtMaster = {};
+            self.domain.gtMaster.siteCodeList = [];
             self.domain.gtMaster.businessUnit = self.userData.businessUnit;
             if (self.domain.gtMaster && self.gtType.autoSequenceToolnumbers == "T" && self.gtType.forceAutoSequenceUse == "T") {
                 self.isToolNumDisabled = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 8D99C9943EE474631A7083B78A6C43743EEF0C73D1434B08128CDC5FDA663A00
+// LINT_TAG 40E92D953C2592464ADA32D3F1036494C651AA727EA3D5FCECCEAE33C0C9D6D3
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1781,6 +1781,9 @@ class AuditResultController extends AuditProcessController {
     }
 
     storeAuditRemarksIndexedb(params, remarks) {
+        let auditRemarks = {};
+        auditRemarks.text = remarks;
+        auditRemarks.isMemoChanged = false;
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
         window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
@@ -1800,7 +1803,7 @@ class AuditResultController extends AuditProcessController {
             var tx = db.transaction(params.amsn, "readwrite");
             var store = tx.objectStore(params.amsn);
 
-            var addremarks = store.add(remarks, "auditRemarks");
+            var addremarks = store.add(auditRemarks, "auditRemarks");
         };
     }
 
@@ -1865,10 +1868,13 @@ class AuditResultController extends AuditProcessController {
             addName.onsuccess = function () {
                 var pathname = window.location.pathname; // Returns path only
                 var url = window.location.href;
-
+                var test = '';
                 var fields = url.split("/");
-                var test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/app/auditprocess/offlineaudit.html";
-
+                if (fields[3].toLowerCase() === "tipqaweb" ) {
+                    test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/views/offlineAuditFallback.html";
+                } else {
+                    test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/app/components/auditProcess/offlineAudit/offlineAuditFallback.html";
+                }
                 var hiddenElement = document.createElement('a');
 
                 hiddenElement.href = 'data:attachment/text,' + encodeURI(test);

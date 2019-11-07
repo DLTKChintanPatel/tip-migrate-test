@@ -1,4 +1,4 @@
-// LINT_TAG 7FFB8AF2975E19148540C521872908F5F0F73F2F47CA43A61B1BF41B9F59F3C
+// LINT_TAG CD4144158E5AE0FCB4A81FCA3DC011083DE4767B57F15CF72AF5FDD25FCC1CD2
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -29,7 +29,7 @@ class GTMasterCalibrationController extends GTMasterController {
         }
 
         let self = this;
-        this.siteCodeList = [];
+
         this.calibrateCateogory = [ 'I', 'E' ];
         this.passFailList = [ 'P', 'F' ];
         this.freqTypeList = [ 'Days', 'Weeks', 'Months', 'Uses' ];
@@ -50,10 +50,13 @@ class GTMasterCalibrationController extends GTMasterController {
 
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
-            self.updateViews();
+            self.domain.gtMaster.siteCodeList = [];
+            self.loadGtMasterIdentificationData();
         });
         $scope.$on( 'DELETE_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.domain.gtMaster.siteCodeList = [];
+            self.loadGtMasterIdentificationData();
         } );
         $scope.$on('LANGUAGE_READY', function () {
             self.vari = self.dataService.returnLanguage();
@@ -88,8 +91,11 @@ class GTMasterCalibrationController extends GTMasterController {
         super.activate();
         if (this.domain.currentSelectedRecord && this.domain.recordEdited == false) {
             this.domain.gtMaster = angular.copy(this.domain.currentSelectedRecord);
+            this.domain.gtMaster.siteCodeList = [];
+            // this.updateSiteCode();
         } else if (this.domain.newRecord == true && (!this.domain.gtMaster || !this.domain.gtMaster.isInitilized)) {
             this.domain.gtMaster = {};
+            this.domain.gtMaster.siteCodeList = [];
         } else if (this.domain.currentSelectedRecord && (this.domain.recordEdited == true || this.domain.newRecord == true)) {
             //Do nothing
         }
@@ -166,9 +172,11 @@ class GTMasterCalibrationController extends GTMasterController {
         this.domain.gtMaster = angular.copy(this.domain.gtMasterOrig);
         this.domain.isGtMasterUpdating = false;
         this.domain.newRecord = false;
+        this.domain.gtMaster.siteCodeList = [];
+        this.updateSiteCode();
         this.updateViews();
         // this.$state.go('app.nonconformance.chlist');
-        super.navigateToPage('chlist');
+        // super.navigateToPage('chlist');
     }
 
     /**Set screen in view only mode */
@@ -612,7 +620,7 @@ class GTMasterCalibrationController extends GTMasterController {
                 "drawRedBorder":           false,
                 "isReadOnly":              false,
                 "dataSourceName":          "domain.gtMaster",
-                "dropdownselection":       this.siteCodeList,
+                "dropdownselection":       "siteCodeList",
                 "bindValue":               "siteCode",
                 "ngChangeEventName":       "dataModified",
                 "isLockIconVisible":       false,
@@ -703,7 +711,9 @@ class GTMasterCalibrationController extends GTMasterController {
             this.getDefaultContacts();
         }
         this.formatDate();
-        this.loadUILayout();
+        this.validateSupplierAndGetSiteCodes().then(()=>{
+            this.loadUILayout();
+        });
     }
 
     /** Convert all string date into javascript object to display in UI*/
@@ -877,7 +887,7 @@ class GTMasterCalibrationController extends GTMasterController {
 
     updateSiteCode() {
         if (this.domain.gtMaster && this.domain.gtMaster.vnumber) {
-            this.siteCodeList = [];
+            this.domain.gtMaster.siteCodeList = [];
             this.validateSupplierAndGetSiteCodes();
         }
     }
@@ -887,13 +897,14 @@ class GTMasterCalibrationController extends GTMasterController {
             "businessUnit": this.userData.businessUnit,
             "supplier":     this.domain.gtMaster.vnumber
         };
-        this.dataService.getSupplierName(params).then(data => {
-            this.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
-            if (this.siteCodeList && this.domain.gtMaster.siteCode && this.siteCodeList.indexOf(this.domain.gtMaster.siteCode) < 0) {
+        return this.dataService.getSupplierName(params).then(data => {
+            this.domain.gtMaster.siteCodeList = data.data.siteCodeList ? data.data.siteCodeList : [];
+            if (this.domain.gtMaster.siteCodeList && this.domain.gtMaster.siteCode && this.domain.gtMaster.siteCodeList.indexOf(this.domain.gtMaster.siteCode) < 0) {
                 this.domain.gtMaster.siteCode = "";
             }
         });
     }
+
     supplierDrillDownOpen() {
         this.showInfoDrilldownFrom(this.domain.gtMaster.vnumber, this.vari[0].SUPPLIER, this.enums.INFO_DRILLDOWN_TYPE.SUPPLIER, this.domain.gtMaster.siteCode);
     }
