@@ -1,4 +1,4 @@
-// LINT_TAG DF9FE0E5E59EAFF686FEB543D0F49F8885F55EE741BD8FE39400A2D2EA39F20D
+// LINT_TAG AD1B9FD0354C2DC81E2B6E49E7781C3FFA525CD44C7A55E358B20AF8CC796307
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -153,7 +153,8 @@ class WOOpStepRelController extends MasterDataController {
             "stepOrderAttachmentGrp": 0,
             "stepOrderMtsn":          0,
             "text":                   "",
-            "textEdited":             false
+            "textEdited":             false,
+            "planApprovalStatus":     "APPROVED"
         };
         this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
         if (this.selectedStepIndex > this.opStepListGridData.length) {
