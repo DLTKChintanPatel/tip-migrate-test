@@ -1,4 +1,4 @@
-// LINT_TAG 915FFB9D1980C42EE8450A9FA1E967CF15FF2801DA52AC175E0FBF4590BFA112
+// LINT_TAG CA35270B6A4DC60F1C2BEAD301C1DA7D4A11749D44A49D1F2749B2390A32EF0E
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -60,16 +60,19 @@ class ReceivingInspectionListController extends RiMaintenanceController {
     }
 
     handleQuery(params) {
-        params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
-        params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
-        params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
-        params.waitingSourceInspection = this.domain.queryCheckBoxData.waitingSourceInspection;
-        params.startedSourceInspection = this.domain.queryCheckBoxData.startedSourceInspection;
-        params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
-        if ( this.domain.queryCheckBoxData.skippable ) {
-            params.skippable = "T";
-        } else if ( this.domain.queryCheckBoxData.skippable === false) {
-            params.skippable = "F";
+        params.skippable = "F";
+        if (this.domain && this.domain.queryCheckBoxData) {
+            params.waitingInspection = this.domain.queryCheckBoxData.waitingInspection;
+            params.startedInspection = this.domain.queryCheckBoxData.startedInspection;
+            params.completedInspection = this.domain.queryCheckBoxData.completedInspection;
+            params.waitingSourceInspection = this.domain.queryCheckBoxData.waitingSourceInspection;
+            params.startedSourceInspection = this.domain.queryCheckBoxData.startedSourceInspection;
+            params.completedSourceInspection = this.domain.queryCheckBoxData.completedSourceInspection;
+            if ( this.domain.queryCheckBoxData.skippable ) {
+                params.skippable = "T";
+            } else if ( this.domain.queryCheckBoxData.skippable === false) {
+                params.skippable = "F";
+            }
         }
         this.savedQuery = angular.copy(params);
         this.loadRIListGrid(params);
