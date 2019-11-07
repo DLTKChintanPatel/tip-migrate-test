@@ -1,4 +1,4 @@
-// LINT_TAG 1C545211B747B110EF7F2C8FE43DB70F97922151A29FC328D328E9814FD6B710
+// LINT_TAG 2CEF6DFCC927E6BDDF3B2E6EA7B7C59D12B9C91C2E332C9CE4BFEA6A1C224E80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -247,49 +247,52 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     StringBuilder sql = new StringBuilder(1024);
                     sql.append("SELECT * FROM ( ");
-
-                    sql.append(" SELECT LAST_UPDATE_DATE, ");
-                    sql.append(" TRANS_TYPE, ");
-                    sql.append(" TYPE_RECORD, ");
-                    sql.append(" BOM_CONFIG_ID, ");
-                    sql.append(" WORK_ORDER, ");
-                    sql.append(" ORGANIZATION_ID, ");
-                    sql.append(" ASSEMBLY_ITEM_ID, ");
-                    sql.append(" ALTERNATE, ");
-                    sql.append(" UL_PART_NUMBER, ");
-                    sql.append(" UL_PART_DESC, ");
-                    sql.append(" UL_PART_REV, ");
-                    sql.append(" COMPONENT_CONFIG_ID, ");
-                    sql.append(" COMPONENT_ITEM_ID, ");
-                    sql.append(" LL_PART_NUMBER, ");
-                    sql.append(" LL_PART_DESC, ");
-                    sql.append(" LL_PART_REV, ");
-                    sql.append(" LL_COMPONENT_FIND_NUMBER, ");
-                    sql.append(" STEP_ORDER, ");
-                    sql.append(" LL_QUANTITY, ");
-                    sql.append(" LL_COMMENTS, ");
-                    sql.append(" LL_COMPONENT_RELEASE_DATE, ");
-                    sql.append(" LL_EFFECT_START_DATE, ");
-                    sql.append(" LL_EFFECT_END_DATE, ");
-                    sql.append(" LL_REF_DESIGNATOR, ");
-                    sql.append(" QTY_TYPE from TIPQA_MBOM_V ");
+                    sql.append(" SELECT ");
+                    StringBuilder viewColumns = new StringBuilder(1024);
+                    viewColumns.append(" LAST_UPDATE_DATE, ");
+                    viewColumns.append(" TRANS_TYPE, ");
+                    viewColumns.append(" TYPE_RECORD, ");
+                    viewColumns.append(" BOM_CONFIG_ID, ");
+                    viewColumns.append(" WORK_ORDER, ");
+                    viewColumns.append(" ORGANIZATION_ID, ");
+                    viewColumns.append(" ASSEMBLY_ITEM_ID, ");
+                    viewColumns.append(" ALTERNATE, ");
+                    viewColumns.append(" UL_PART_NUMBER, ");
+                    viewColumns.append(" UL_PART_DESC, ");
+                    viewColumns.append(" UL_PART_REV, ");
+                    viewColumns.append(" COMPONENT_CONFIG_ID, ");
+                    viewColumns.append(" COMPONENT_ITEM_ID, ");
+                    viewColumns.append(" LL_PART_NUMBER, ");
+                    viewColumns.append(" LL_PART_DESC, ");
+                    viewColumns.append(" LL_PART_REV, ");
+                    viewColumns.append(" LL_COMPONENT_FIND_NUMBER, ");
+                    viewColumns.append(" STEP_ORDER, ");
+                    viewColumns.append(" LL_QUANTITY, ");
+                    viewColumns.append(" LL_COMMENTS, ");
+                    viewColumns.append(" LL_COMPONENT_RELEASE_DATE, ");
+                    viewColumns.append(" LL_EFFECT_START_DATE, ");
+                    viewColumns.append(" LL_EFFECT_END_DATE, ");
+                    viewColumns.append(" LL_REF_DESIGNATOR, ");
+                    viewColumns.append(" QTY_TYPE ");
+                    sql.append(viewColumns);
+                    sql.append(" from TIPQA_MBOM_V ");
                     sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                     sql = appendLastRun(sql, lastRan);
 
                     if (isDeletionViewPresent) {
-                        sql.append(" UNION SELECT * from TIPQA_MBOM_DV ");
+                        sql.append(" UNION SELECT "+ viewColumns +" from TIPQA_MBOM_DV ");
                         sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                         sql = appendLastRun(sql, lastRan);
 
                     }
 
                     if (agentOptions.explodeBOM) {
-                        sql.append(" UNION SELECT * from TIPQA_MBOM_RDES_V ");
+                        sql.append(" UNION SELECT "+ viewColumns +" from TIPQA_MBOM_RDES_V ");
                         sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                         sql = appendLastRun(sql, lastRan);
 
                         if (isRedesDeletionViewPresent) {
-                            sql.append(" UNION SELECT * from TIPQA_MBOM_RDES_DV ");
+                            sql.append(" UNION SELECT "+ viewColumns +" from TIPQA_MBOM_RDES_DV ");
                             sql.append(" WHERE ORGANIZATION_ID IN (:orgIds) ");
                             sql = appendLastRun(sql, lastRan);
                         }
@@ -337,15 +340,16 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                         if (shouldInsertUpper && !isAlreadyInserted) {
-                            try {
+                            // commented out as the process should not contine if any error occurs
+//                            try {
                                 response = stgBomDAO.saveBomUpper(stgBomUpper, true, logId, agentInfo, logs);
-                            } catch (Exception e) {
-                                response = false;
-                                //errorMessage = e.getMessage();
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
-                                continue;
-                            }
+//                            } catch (Exception e) {
+//                                response = false;
+//                                //errorMessage = e.getMessage();
+//                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+//                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+//                                continue;
+//                            }
                             lastStgUpperProcessed = stgBomUpper;
                         }
 
@@ -357,13 +361,14 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         Boolean shouldSkipLower = "BILL".equals(typeRecord);
 
                         if (!shouldSkipLower) {
-                            try {
+                            // commented out as the process should not contine if any error occurs
+//                            try {
                                 response = stgBomDAO.saveBomLower(stgBomLower, true, logId, agentInfo, logs);
-                            } catch (Exception e) {
-                                response = false;
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
-                            }
+//                            } catch (Exception e) {
+//                                response = false;
+//                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+//                                    "InterfaceOracleToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+//                            }
                         }
 
                         if (hostRecordDate.after(currentDate)) {

@@ -1,4 +1,4 @@
-// LINT_TAG 7BE68ADEC269F659C888B315A6759EE05971DC73EADE4BA50B4733054B4F8B
+// LINT_TAG 70B2C678BF523B1492111F43C6FBBCE09FF539F7B9966DCE9636D946E11C1C09
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3372,9 +3372,16 @@ public class ItemDAO extends BaseDAO {
         if (hostItemId != null) {
             cr.add(Restrictions.eq("hostItemid", hostItemId));
         }
-
-        SnBomLower snBomLower = (SnBomLower) cr.uniqueResult();
-
+        
+        SnBomLower snBomLower = null;
+        if(llRefDesignator == null || "N/A".equals(llRefDesignator)) {
+            List<SnBomLower> snBomLowerList = cr.list();
+            snBomLower = snBomLowerList.size() > 0 ? snBomLowerList.get(0) : null;
+        }
+        else {
+            snBomLower = (SnBomLower) cr.uniqueResult();
+        }
+        
         if (isNull(snBomLower)) {
             snBomLower = new SnBomLower();
             snBomLower.setBusinessUnit(businessUnit);

@@ -1,4 +1,4 @@
-// LINT_TAG 6143A4D4444D5366F94FC69268355940AAD3CBE51B395891A0099D17A13A8BCF
+// LINT_TAG 4E1A17EB704DF9845081DB4FEF727D76CFAD840730BA66205EF699F465D21E6D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -230,13 +230,14 @@ public class StgBomDAO {
         return stgBomUpper;
     }
     
-    public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo) {
+    public StgBomUpper getStgWoBomUpper(Object[] queryResult, AgentInfoDTO agentInfo, Map<String, String> orgMap) {
 
         StgBomUpper stgBomUpper = new StgBomUpper();
 
         stgBomUpper.setBomConfigId(stgBomUpper.convertBigDecimalToLong(queryResult[4]));
         stgBomUpper.setWorkOrder(queryResult[5] == null ? null: queryResult[5].toString());
-        stgBomUpper.setHostOrganization(queryResult[3].toString());
+        String orgId = queryResult[3].toString();
+        stgBomUpper.setHostOrganization(orgMap.get(orgId));
         stgBomUpper.setUlPartNumber((String) queryResult[6]);
         String ulPartRev = (String) queryResult[8];
 
@@ -433,6 +434,27 @@ public class StgBomDAO {
 
         String key = snBomUpper.getBusinessUnit() + Long.toString(snBomUpper.getUlsn()) + previousUlRev +
                 llPartNumber + llOrder + llRefDesignator + hostItemId + llPartRev;
+        return key;
+    }
+    
+    public String getKeyForCountingLowerBomMap(SnBomUpper snBomUpper, StgBomLower stgBomLower, SnBomLower snBomLower, Long hostItemId) {
+        String llPartNumber = null;
+        String llOrder = null;
+        String llPartRev = null;
+
+        if (stgBomLower != null) {
+            llPartNumber = stgBomLower.getLlPartNumber();
+            llOrder = stgBomLower.getLlOrder() == null ? null: stgBomLower.getLlOrder().toString();
+            llPartRev = stgBomLower.getLlPartRev();
+        } else {
+            llPartNumber = snBomLower.getLlPartNumber();
+            llOrder = snBomLower.getLlOrder() == null ? null: snBomLower.getLlOrder().toString();
+            llPartRev = snBomLower.getLlPnRev();
+        }
+
+
+        String key = snBomUpper.getBusinessUnit() + snBomUpper.getUlsn() + snBomUpper.getUlRev() +
+                llPartNumber + llOrder +  hostItemId + llPartRev;
         return key;
     }
 }
