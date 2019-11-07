@@ -1,4 +1,4 @@
-// LINT_TAG E0FF4AF6F5B890A44B06BF5F8593DABC98A69FE24DC56D73C601E01A7BEC54CB
+// LINT_TAG 1C545211B747B110EF7F2C8FE43DB70F97922151A29FC328D328E9814FD6B710
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -82,6 +82,7 @@ import java.util.StringJoiner;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import org.hibernate.query.NativeQuery;
+import org.springframework.beans.BeanUtils;
 
 
 /**
@@ -1522,7 +1523,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if ("F".equals(partFamily.getSerialNumberUniqueness()) && StringHelper.isNullorEmpty(partFamily.getPartFamily())) {
             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                     String.format("(Work Order: %s) Auto Assign Work Order Serial Numbers: The Serial Number Uniqueness Control is set to Part Family but Part Family is empty for Part %s",
-                            workOrder.getWorkOrder(), workOrder.getPartNumber()), logs);
+                            workOrder.getWorkOrder(), partFamily.getPartNumber()), logs);
             return false;
         }
         if (StringHelper.isNullorEmpty(partFamily.getPatternNumber())) {
@@ -1538,11 +1539,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<IntSnTransTmp> finalList, List<AgentLogDTO> logs) throws SQLException, IOException {
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
-        GItemMaster itemFamily = null;
+        GItemMaster itemFamily = new GItemMaster();
         if(itemMaster != null) {
-            itemFamily = itemDAO.getPartFamily(itemMaster.getPartFamily(), buList);
-            if(itemFamily != null && itemMaster.getPartNumber().equals(workOrder.getPartNumber())) {
-                itemFamily= null;
+            BeanUtils.copyProperties(itemMaster, itemFamily);
+            if(itemMaster.getPartFamily() != null && !itemMaster.getPartFamily().equals(workOrder.getPartNumber())) {
+                itemFamily = itemDAO.getPartFamily(itemMaster.getPartFamily(), buList);
             }
         }
         if (!commonValidationForAutoAssignSnToWo(workOrder, itemMaster, itemFamily, logId, logs)) {
@@ -1597,6 +1598,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 autoCreateConfig = "T";
             }
             newSn.setCreateConfiguration(autoCreateConfig);
+            newSn.setBusinessUnit(workOrder.getBusinessUnit());
             newSnList.add(newSn);
             lastSn = serialSn;
         }
@@ -1612,11 +1614,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             GItemMaster itemMaster, GBusinessUnit buObject, long logId, GWorkOrderType workOrderType, List<AgentLogDTO> logs) throws SQLException, IOException {
         List<String> buList = new ArrayList<>();
         buList.add(buObject.getBusinessUnit());
-        GItemMaster itemFamily = null;
+        GItemMaster itemFamily = new GItemMaster();
         if(itemMaster != null) {
-            itemFamily = itemDAO.getPartFamily(itemMaster.getPartFamily(), buList);
-            if(itemFamily != null && itemMaster.getPartNumber().equals(workOrder.getPartNumber())) {
-                itemFamily= null;
+            BeanUtils.copyProperties(itemMaster, itemFamily);
+            if(itemMaster.getPartFamily() != null && !itemMaster.getPartFamily().equals(workOrder.getPartNumber())) {
+                itemFamily = itemDAO.getPartFamily(itemMaster.getPartFamily(), buList);
             }
         }
         if (!commonValidationForAutoAssignSnToWo(workOrder, itemMaster, itemFamily, logId, logs)) {
@@ -1672,6 +1674,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 autoCreateConfig = "T";
             }
             newSn.setCreateConfiguration(autoCreateConfig);
+            newSn.setBusinessUnit(workOrder.getBusinessUnit());
             newSnList.add(newSn);
             lastSn = serialSn;
         }
@@ -1725,7 +1728,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             serials = getSerialNumbers(midstr, endingSn, quantity, prefix, suffix, intRange);
 
             String lastSn = serials.get(serials.size() - 1);
-            if (!StringHelper.isNullorEmpty(endingSn) && ((quantity > 0 && serials.size() != quantity) || !lastSn.equals(endingSn))) {
+            if(endingSn == null || endingSn.isEmpty()) {
+                endingSn = lastSn;
+            }
+            if (!StringHelper.isNullorEmpty(endingSn) && ((quantity > 0 && serials.size() != quantity) || lastSn.compareTo(endingSn) > 0)) {
                 serials.clear();
             }
         }
