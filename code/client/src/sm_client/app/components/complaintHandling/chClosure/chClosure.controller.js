@@ -1,4 +1,4 @@
-// LINT_TAG E66DA3EA2D523A3544E9E866D3DCE4BAB69E09203B752EB95D77C888011C824D
+// LINT_TAG 3B8D1702B3A59E51C7CFED37891ED6C401E652BF1675EEC1E965CF6284177A57
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -8,8 +8,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 
 class chClosureController extends ComplaintHandlingController {
-    constructor ( chClosureService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain ) {
-        super( 'chClosure', dataService, complainthandlingdomain, chClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( chClosureService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
+        super( 'chClosure', dataService, complainthandlingdomain, chClosureService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         // this.siState = this.domain.getSiStateData();
         this.processClick = false;
@@ -227,6 +227,10 @@ class chClosureController extends ComplaintHandlingController {
     dataModified () {
         if ( this.chRecord.chsn && !this.dataLoading ) {
             this.domain.isChUpdating = true;
+            //Lock the record
+            if (this.domain.lockedChsn != this.chRecord.chsn) {
+                super.lockCh(this.chRecord.chsn);
+            }
         }
     }
 
@@ -798,6 +802,7 @@ class chClosureController extends ComplaintHandlingController {
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.clsAttachSettings.isViewOnly = true;
+        $('#clsCommentsText').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.CHDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -884,7 +889,18 @@ class chClosureController extends ComplaintHandlingController {
                 }
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockCh(this.chRecord.chsn);
+                        this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessChClose').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessChClose').modal('show');
+                                this.setScreenViewOnly();
+                            } else {
+                                this.subscribeRecordLockUpdate(this.chRecord);
+                            }
+                        });
                     }
                 }
                 if ( this.isFromChUIConfig != true ) {
@@ -1042,6 +1058,8 @@ class chClosureController extends ComplaintHandlingController {
                     } else {
                         this.updateMemosTextForLetter();
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -1057,6 +1075,8 @@ class chClosureController extends ComplaintHandlingController {
                     if ( this.chRecord && this.chRecord.chsn > 0 ) {
                         this.saveData( true );
                         super.unlockCh( this.chRecord.chsn );
+                        this.domain.lockedByOther = false;
+                        this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;

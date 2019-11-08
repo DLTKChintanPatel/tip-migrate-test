@@ -1,4 +1,4 @@
-// LINT_TAG 60EBF2EC0359433E543E581BD66718B65780653F8952AF60A20D00C1597B6F2F
+// LINT_TAG 17172A3CF14C9AFA18AA579EFEBD16F47A1A55E3BF7AF940489E56743F16FC6B
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -10,8 +10,8 @@ import { openZoomMemoForm } from '../../common/zoomMemoForm/zoomMemoForm.control
 import { openStandardTextFindForm } from '../../common/standardTextFindForm/standardTextFindForm.controller';
 
 class chCauseCorrectiveActionController extends ComplaintHandlingController {
-    constructor ( chCauseCorrectiveActionService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain ) {
-        super( 'chCauseCorrectiveAction', dataService, complainthandlingdomain, chCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( chCauseCorrectiveActionService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
+        super( 'chCauseCorrectiveAction', dataService, complainthandlingdomain, chCauseCorrectiveActionService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.chScope = $scope;
         this.siState = this.domain.getSiStateData();
@@ -219,6 +219,10 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
     dataModified () {
         if ( this.chRecord.chsn && !this.dataLoading ) {
             this.domain.isChUpdating = true;
+            //Lock the record
+            if (this.domain.lockedChsn != this.chRecord.chsn) {
+                super.lockCh(this.chRecord.chsn);
+            }
         }
     }
 
@@ -657,6 +661,9 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
         this.causeAttachSettings.isViewOnly = true;
         this.correctiveActionAttachSettings.isViewOnly = true;
         this.preventiveActionAttachSettings.isViewOnly = true;
+        $('#causeDescription').attr('contenteditable', false);
+        $('#correctiveActionDescription').attr('contenteditable', false);
+        $('#preventiveActionDescription').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.CHDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -959,7 +966,18 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
 
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockCh(this.chRecord.chsn);
+                        this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessChCause').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessChCause').modal('show');
+                                this.setScreenViewOnly();
+                            } else {
+                                this.subscribeRecordLockUpdate(this.chRecord);
+                            }
+                        });
                     }
                 }
                 this.enableDisableFields();
@@ -1147,6 +1165,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                     } else {
                         // this.updateMemosTextForLetter();
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -1163,6 +1183,8 @@ class chCauseCorrectiveActionController extends ComplaintHandlingController {
                     if ( this.chRecord && this.chRecord.chsn > 0 ) {
                         this.saveData( true );
                         super.unlockCh( this.chRecord.chsn );
+                        this.domain.lockedByOther = false;
+                        this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;

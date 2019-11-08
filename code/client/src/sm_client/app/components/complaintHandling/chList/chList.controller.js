@@ -1,4 +1,4 @@
-// LINT_TAG 98CF97933C1F1C961F683B7BFAC7C31CB1AAD55C0AC804EA2BC31AA79A0E0070
+// LINT_TAG A8272112E52BBAF5A3BF67BB74300184D4A8E39BDC0443DC88A62389A1FB26DD
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, activatePivotGrid, updatePivotGridConfig, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 
 class ChListController extends ComplaintHandlingController {
-    constructor(chListService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window) {
-        super('chList', dataService, complainthandlingdomain, chListService, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
+    constructor(chListService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, shopfloorexecutiondomain, $window, messageDialogBoxService, notificationService) {
+        super('chList', dataService, complainthandlingdomain, chListService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService);
 
         this.location = $location;
         this.fromState = $stateParams.fromState;
@@ -633,8 +633,10 @@ class ChListController extends ComplaintHandlingController {
             $('#chDisposition').show();
         }
         let dataGrid = getGridInstance(this.chListGridContainer);
-        dataGrid.selectRows(this.domain.selectedListRow, false);
-        this.scrollToSelectedListRow(dataGrid, this.domain.currentChRecordIndex);
+        if (dataGrid) {
+            dataGrid.selectRows(this.domain.selectedListRow, false);
+            this.scrollToSelectedListRow(dataGrid, this.domain.currentChRecordIndex);
+        }
     }
 
     // www.devexpress.com/Support/Center/Question/Details/T501746/dxdatagrid-how-to-scroll-to-the-selected-row-on-another-page

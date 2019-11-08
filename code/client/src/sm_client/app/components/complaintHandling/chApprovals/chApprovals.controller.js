@@ -1,4 +1,4 @@
-// LINT_TAG CE61D5DCF51110107744550CD565ABCD2C87CB2D9C5A26A9531F63941476C05
+// LINT_TAG 9A46A767F2171FA2285D81A6E1CA9285FA5F3E93F25A0EA02AE86DE6F16A2448
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complainthandling.controller';
@@ -8,8 +8,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller'
 
 class ChApprovalsController extends ComplaintHandlingController {
-    constructor ( chApprovalsService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout ) {
-        super( 'chApprovals', dataService, complainthandlingdomain, chApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( chApprovalsService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, messageDialogBoxService, notificationService ) {
+        super( 'chApprovals', dataService, complainthandlingdomain, chApprovalsService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.location = $location;
         this.chScope = $scope;
@@ -784,6 +784,7 @@ class ChApprovalsController extends ComplaintHandlingController {
                 if ( ( !super.getGoingToState().includes( "app.complainthandling" ) || super.getGoingToState().includes( "app.complainthandling.chlist" ) ) && this.chRecord && this.chRecord.chsn ) {
                     super.unlockCh( this.chRecord.chsn );
                 }
+                this.domain.lockedByOther = false;
                 doLogout = false;
                 break;
             case "tip:download":
