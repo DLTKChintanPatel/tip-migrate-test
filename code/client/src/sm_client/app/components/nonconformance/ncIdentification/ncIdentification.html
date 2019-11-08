@@ -431,7 +431,7 @@
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                         <label ng-attr-title="{{vm.vari[0].LOT_CODE}}" style="float:left">{{vm.vari[0].LOT_CODE}}</label>
-                        <input type="text" class="form-control" ng-model="vm.defaultLotCode" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control" ng-model="vm.defaultLotCode" capitalize="true" name="none" ng-disabled="!vm.traceByLotGridCanEdit" autocomplete="off">
                         <!-- </div>
                         </div> -->
                     </div>
@@ -439,7 +439,7 @@
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                         <label ng-attr-title="{{vm.vari[0].HEAT_CODE}}" style="float:left">{{vm.vari[0].HEAT_CODE}}</label>
-                        <input type="text" class="form-control input-width" ng-model="vm.defaultHeatCode" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-width" ng-model="vm.defaultHeatCode" capitalize="true" ng-disabled="!vm.traceByLotGridCanEdit" name="none" autocomplete="off">
                         <!-- </div>
                         </div> -->
                     </div>
@@ -447,22 +447,22 @@
                         <!-- <div class="row">
                             <div class="col-sm-12"> -->
                         <label ng-attr-title="{{vm.vari[0].DATE_CODE}}" style="float:left">{{vm.vari[0].DATE_CODE}}</label>
-                        <input type="text" class="form-control input-width" ng-model="vm.defaultDateCode" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" class="form-control input-width" ng-model="vm.defaultDateCode" capitalize="true" ng-disabled="!vm.traceByLotGridCanEdit" name="none" autocomplete="off">
                         <!-- </div>
                         </div> -->
                     </div>
                 </div>
                 <div class="row" style="margin-top: 20px; margin-bottom: 20px">
                     <div class="col-sm-8">
-                        <button type="button" class="btn btn-default" ng-attr-title="{{vm.vari[0].DEFAULT_ALL }}"
+                        <button type="button" class="btn btn-default" ng-disabled="!vm.traceByLotGridCanEdit" ng-attr-title="{{vm.vari[0].DEFAULT_ALL }}"
                             ng-click="vm.defaultAll()">
                             <div class="fixed-length" style="width: 75px;">{{vm.vari[0].DEFAULT_ALL}}</div>
                         </button>
                     </div>
                     <div class="col-sm-4 pull-right">
-                        <button class="btn" title="New" ng-disabled="false" ng-click="vm.lotTraceAdd()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
+                        <button class="btn" title="New" ng-disabled="!vm.traceByLotGridCanEdit" ng-click="vm.lotTraceAdd()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
                                 class="glyphicon glyphicon-plus noMargin"></i></button>
-                        <button class="btn" title="Delete" ng-disabled="false" ng-click="vm.lotTraceDelete()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
+                        <button class="btn" title="Delete" ng-disabled="!vm.traceByLotGridCanEdit" ng-click="vm.lotTraceDelete()" ng-if="vm.domain.userHasEditAccess && !vm.isTraceBySerial"><i
                                 class="glyphicon glyphicon-minus noMargin"></i></button>
                         <!-- <button class="btn" title="Save" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.saveData()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-ok noMargin"></i></button> -->
                         <!-- <button class="btn" title="Cancel" ng-disabled="!vm.saveOrCancelData()" ng-click="vm.cancelChanges()" ng-if="vm.domain.userHasEditAccess"><i class="glyphicon glyphicon-remove noMargin"></i></button> -->
@@ -480,7 +480,7 @@
                 </div>
             </div>
             <div class="modal-footer">
-                <button type="button" class="btn btn-default" data-dismiss="modal" ng-attr-title="{{vm.vari[0].CANCEL }}">
+                <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.gridcanedit = true" ng-attr-title="{{vm.vari[0].CANCEL }}">
                     <div class="fixed-length" style="width: 50px;">{{ vm.vari[0].CANCEL }}</div>
                 </button>
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].OK }}"

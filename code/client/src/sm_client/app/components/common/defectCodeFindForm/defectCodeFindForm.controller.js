@@ -1,17 +1,18 @@
-// LINT_TAG 1D2C3C38DC78AE4A9AC5259DFAEF40DCFF2571E0F3EE38EDC572F22C0815F78C
+// LINT_TAG 5B2BF02758ACA27AEA39651D04617B4ED870D22F4E265C825FD807A1902753C7
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 var self = {};
 var multiSelect = false;
 class DefectCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'defectCodeFindForm';
         this.dataService = dataService;
         this.scope = $scope;
+        this.timeout = $timeout;
         this.defectCodeListGridContainer = 'defectCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -103,6 +104,11 @@ class DefectCodeFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.defectCodeRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickDefectCodeOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

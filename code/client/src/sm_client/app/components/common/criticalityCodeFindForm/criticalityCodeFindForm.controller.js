@@ -1,8 +1,8 @@
-// LINT_TAG FC8103195BDFA40CF3584BAA1A1AACCAD8B156E8B0DA1182F6A702DC534DD8C2
+// LINT_TAG 775F020E37EB49809A06345482C11A66A5D55DE1B686F0812DFDF770020F1D8C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -10,14 +10,15 @@ var parentScope = {};
 var multiSelect = false;
 
 class CriticalityCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'criticalityCodeFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
         this.scope = $scope;
-        this.criticalityCodeListGridContainer = 'criticalityCodeListGridContainer'
+        this.criticalityCodeListGridContainer = 'criticalityCodeListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
+        this.timeout = $timeout;
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -26,35 +27,34 @@ class CriticalityCodeFindFormController {
     initialize() {
         this.criticalityCodeListGridConfig = this.getCriticalityCodeListGridConfig();
         this.criticalityCodeListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findCriticalityCodeCodes() {
         angular.element('#findCritResult').trigger('click');
         this.criticalityCodeListGridData = [];
         let params = {
-            toolCriticalityCode: this.findForm.toolCriticalityCode,
-            toolCriticalityDesc: this.findForm.toolCriticalityDesc,
-            businessUnit: this.userData.businessUnit,
-        }
+            "toolCriticalityCode": this.findForm.toolCriticalityCode,
+            "toolCriticalityDesc": this.findForm.toolCriticalityDesc,
+            "businessUnit":        this.userData.businessUnit,
+        };
         this.dataService.listAssetCriticality(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#criticalityCodeQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.criticalityCodeListGridData = data.data.toolCriticalities;
                 if (!this.criticalityCodeListGridData || !(this.criticalityCodeListGridData.length > 0)) {
-                    this.isOKDisabled = true
+                    this.isOKDisabled = true;
                 }
             }
         });
@@ -66,9 +66,9 @@ class CriticalityCodeFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -84,36 +84,41 @@ class CriticalityCodeFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.criticalityCodeRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.criticalityCodeRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickCriticalityCodeOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
     getCriticalityCodeListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'criticalityCode',
-                caption: 'Login Id',
+                "alignment": 'center',
+                "dataField": 'criticalityCode',
+                "caption":   'Login Id',
             },
             {
-                alignment: 'center',
-                dataField: 'toolCriticalityCode',
-                caption: lang.ASSET_CRITICALITY_CODE
+                "alignment": 'center',
+                "dataField": 'toolCriticalityCode',
+                "caption":   lang.ASSET_CRITICALITY_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'toolCriticalityDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'toolCriticalityDesc',
+                "caption":   lang.DESCRIPTION
 
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
 
             }
 
@@ -125,7 +130,6 @@ class CriticalityCodeFindFormController {
         let dataGrid = getGridInstance(this.criticalityCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.criticalityCodeFindFormGridClickOK(selectedRows);
-
     }
 
     criticalityCodeGridClickCancel() {
@@ -133,8 +137,8 @@ class CriticalityCodeFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.criticalityCodeRowData = {}
+        this.findForm = {};
+        this.criticalityCodeRowData = {};
     }
 
     drilldownCriticalityCode(index) {
@@ -177,13 +181,12 @@ class CriticalityCodeFindFormController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }
     }
-
 }
 
 export function openCriticalityCodeFindForm(pageScope, selectionModeMultiple) {
@@ -200,7 +203,6 @@ export function openCriticalityCodeFindForm(pageScope, selectionModeMultiple) {
         multiSelect = false;
     }
     openTab(event, 'findCriticalityCodeQuery');
-
 }
 
 export default CriticalityCodeFindFormController;

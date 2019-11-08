@@ -1,16 +1,17 @@
-// LINT_TAG 7DF4D5F4FCDC1B646BE8B5DAE53C29CA9F43A0B13F6751F61BA35DFACB0E9F04
+// LINT_TAG D863EC08FBE2F1E5E00464788E5C057ECC20925E47643F15A92ED5F067C346F8
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 import moment from 'moment';
 
 class RecordLockFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService){
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'recordLockFindForm';
-        this.dataService = dataService
-        this.recordLockFindFormGridContainer = 'recordLockFindFormGridContainer'
+        this.dataService = dataService;
+        this.timeout = $timeout;
+        this.recordLockFindFormGridContainer = 'recordLockFindFormGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
@@ -45,13 +46,13 @@ class RecordLockFindFormController {
         };
     }
 
-    initialize(){
+    initialize() {
         this.recordLockFindFormGridConfig = this.getRecordLockFindFormGridConfig();
         this.recordLockFindFormGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    findRecordLockList(){
+    findRecordLockList() {
         angular.element('#recordLockResult').trigger('click');
 
         let lockDateTo = angular.copy(this.findForm.lockDateTo);
@@ -60,44 +61,43 @@ class RecordLockFindFormController {
         if (lockDateFrom && !lockDateTo) {
             lockDateTo = lockDateFrom;
         } else if (!lockDateFrom && lockDateTo) {
-            lockDateFrom = lockDateTo
+            lockDateFrom = lockDateTo;
         }
 
         lockDateTo = lockDateTo ? moment(new Date(lockDateTo)).add(1, 'days').subtract(1, 'second').toDate() : null;
 
         this.recordLockFindFormGridData = [];
-        let params ={
-            lockSn: this.findForm.lockSn,
-            lockBy: this.findForm.lockBy,
-            lockDateFrom: lockDateFrom,
-            lockDateTo: lockDateTo,
-            moduleCode: this.findForm.moduleCode,
-            recordLocked: this.findForm.recordLocked == null ? null : (this.findForm.recordLocked ? 'T' : 'F'),
-            lockedForOffline: this.findForm.lockedForOffline == null ? null : (this.findForm.lockedForOffline ? 'T' : 'F'),
-            businessUnit: this.userData.businessUnit,
-        }
+        let params = {
+            "lockSn":           this.findForm.lockSn,
+            "lockBy":           this.findForm.lockBy,
+            "lockDateFrom":     lockDateFrom,
+            "lockDateTo":       lockDateTo,
+            "moduleCode":       this.findForm.moduleCode,
+            "recordLocked":     this.findForm.recordLocked == null ? null : (this.findForm.recordLocked ? 'T' : 'F'),
+            "lockedForOffline": this.findForm.lockedForOffline == null ? null : (this.findForm.lockedForOffline ? 'T' : 'F'),
+            "businessUnit":     this.userData.businessUnit,
+        };
 
         this.dataService.findRecordLockList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMessage').modal('show');
-            }
-            else{
+            } else {
                 this.recordLockFindFormGridData = data.data.lockFileList;
             }
         });
     }
 
-    getRecordLockFindFormGridConfig(){
+    getRecordLockFindFormGridConfig() {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getRecordLockGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -107,74 +107,79 @@ class RecordLockFindFormController {
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.recordLockGridClickOK();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
-    getRecordLockGridColumns(lang){
+    getRecordLockGridColumns(lang) {
         let self = this;
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'lockSn',
-                caption: lang.SEQUENCE_NUMBER
+                "alignment": 'center',
+                "dataField": 'lockSn',
+                "caption":   lang.SEQUENCE_NUMBER
             },
             {
-                alignment: 'center',
-                dataField: 'lockValue',
-                caption: lang.LOCK_VALUE
+                "alignment": 'center',
+                "dataField": 'lockValue',
+                "caption":   lang.LOCK_VALUE
             },
             {
-                alignment: 'center',
-                dataField: 'lockBy',
-                caption: lang.LOCKED_BY
+                "alignment": 'center',
+                "dataField": 'lockBy',
+                "caption":   lang.LOCKED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'lockDate',
-                dataType: 'date',
-                caption: lang.DATE_LOCKED
+                "alignment": 'center',
+                "dataField": 'lockDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_LOCKED
             },
             {
-                alignment: 'center',
-                dataField: 'moduleCode',
-                caption: lang.MODULE
+                "alignment": 'center',
+                "dataField": 'moduleCode',
+                "caption":   lang.MODULE
             },
             {
-                alignment: 'center',
-                dataField: 'recordLocked',
-                caption: lang.LOCK_STATUS
+                "alignment": 'center',
+                "dataField": 'recordLocked',
+                "caption":   lang.LOCK_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'lockedForOffline',
-                caption: lang.LOCKED_FOR_OFFLINE
+                "alignment": 'center',
+                "dataField": 'lockedForOffline',
+                "caption":   lang.LOCKED_FOR_OFFLINE
             }
-        ]
+        ];
 
         return columns;
     }
 
-    recordLockGridClickOK(){
+    recordLockGridClickOK() {
         let dataGrid = getGridInstance(this.recordLockFindFormGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.recordLockFindFormGridClickOK(selectedRows);
     }
 
-    recordLockGridClickCancel(){
+    recordLockGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={};
+    clearFields() {
+        this.findForm = {};
     }
 
     dateToFrmtDate(dateObj) {
@@ -213,7 +218,7 @@ class RecordLockFindFormController {
     }
 }
 
-export function openRecordLockFindForm(pageScope){
+export function openRecordLockFindForm(pageScope) {
     angular.element('#recordLockQuery').trigger('click');
     parentScope = pageScope;
 }

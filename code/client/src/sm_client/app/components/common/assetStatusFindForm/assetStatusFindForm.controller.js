@@ -1,17 +1,18 @@
-// LINT_TAG C9923B6329691CB3A2CD2F45D9088DC344F5ACDC087F9E3863A594DA4920B84
+// LINT_TAG 6198B98430253ED9C5EDEB64C8D30E07E00B75D5AAE45F5EBD6DBF61066BE0D4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 var controller = {};
 var multiSelect = false;
 
 class AssetStatusFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.$state = $state;
         this.name = 'assetStatusFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.assetStatusListGridContainer = 'assetStatusListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -103,6 +104,11 @@ class AssetStatusFindFormController {
         };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.assetStatusGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

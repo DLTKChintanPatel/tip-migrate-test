@@ -1,13 +1,15 @@
+// LINT_TAG 634D5C271488C10D5F13FEDC0608E5ECDB74178D23D810EDAD9237C2C0E7A4B6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 
 class SurveyApprovalFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'surveyApprovalFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.surveyApprovalListGridContainer = 'surveyApprovalListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -77,6 +79,11 @@ class SurveyApprovalFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.surveyApprovalRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.surveyApprovalGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

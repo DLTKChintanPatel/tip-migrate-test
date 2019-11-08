@@ -1,8 +1,8 @@
-// LINT_TAG 346FCAAE63A4834A7F0DA52202178C27BC0B6221CBAB1D02CAE08D753193A37C
+// LINT_TAG EADDC274E2582F1102AD0F68B60D3A4F8B3A49C978343A35853410F624605530
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
@@ -20,7 +20,8 @@ var parentScope = {};
 var moduleType = "";
 
 class CorrectiveActionFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
+        this.timeout = $timeout;
         this.$state = $state;
         this.name = 'correctiveActionFindForm';
         this.dataService = dataService;
@@ -142,6 +143,11 @@ class CorrectiveActionFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.correctiveActionRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.correctiveActionGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

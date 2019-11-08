@@ -1,16 +1,17 @@
-// LINT_TAG B94322EC8C2C1E1D00AC7B43E5DB31A4FA07CA17F44F016EECDD43247F42D1B7
+// LINT_TAG 81DD34FE04CB983654970B79527328AE2D427C23DB0550BABFDF32E9168F1674
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multipleSelect = false;
 var currentScope = {};
 
 class PersonnelIdFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'personnelIdFindForm';
         this.$state = $state;
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.personnelIdListGridContainer = 'personnelIdListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -100,6 +101,11 @@ class PersonnelIdFindFormController {
             $log.info('onRowClick', e);
             if (!multipleSelect) {
                 this.personnelIdRowData = e.data;
+            }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.personnelIdGridClickOK();
+                }, 0);
             }
         };
         return gridConfig;

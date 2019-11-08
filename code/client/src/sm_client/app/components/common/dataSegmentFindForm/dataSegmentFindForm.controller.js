@@ -1,8 +1,8 @@
-// LINT_TAG E8A97117E01E97118AD4AE213D6142E6217A07188D414022DF1E405E3AC8638F
+// LINT_TAG 4B372CAE3D790F4E2E2BD3C00745300D53A7B51F94FDF895410CAAD72AE0301D
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var lookupParams = {};
 var singleSelect = false;
@@ -91,6 +91,11 @@ class DataSegmentFindFormController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.dataSegmentRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.$timeout(() => {
+                    this.dataSegmentGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

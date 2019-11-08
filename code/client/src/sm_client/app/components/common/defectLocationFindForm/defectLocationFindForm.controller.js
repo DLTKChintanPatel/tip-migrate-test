@@ -1,138 +1,143 @@
-// LINT_TAG 91FE4728C8FEA085BC35FC91DF396B88219F3F7DDBCC000BB715383477FADA99
+// LINT_TAG BCD83D7C1A73785FF1B8021F040FC4FF6F7ED4A56A95CD51FFB7CFCB69DE4370
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 var multiSelect = false;
 //possible moudleTypes (CA, IP, NC, RI, SFE)
 
-class DefectLocationFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class DefectLocationFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'defectLocationFindForm';
-        this.dataService = dataService
-        this.defectLocationListGridContainer = 'defectLocationListGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.defectLocationListGridContainer = 'defectLocationListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.defectLocationListGridConfig = this.getDefectLocationListGridConfig();
         this.defectLocationListGridData = [];
         this.findForm = {};
         this.defectLocationMRUValues = this.dataService.getMRUList("defectLocationMRU");
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findDefectLocation(){
+    findDefectLocation() {
         angular.element('#defectLocationListTab').trigger('click');
-        
-        if(this.findForm.defectLocation) {
+
+        if (this.findForm.defectLocation) {
             this.dataService.addMRUEntry("defectLocationMRU", this.findForm.defectLocation);
         }
 
         this.defectLocationListGridData = [];
-        let params ={
-            moduleType: moduleType,
-            defectLocation: this.findForm.defectLocation,
-            defectLocDesc: this.findForm.description,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "moduleType":     moduleType,
+            "defectLocation": this.findForm.defectLocation,
+            "defectLocDesc":  this.findForm.description,
+            "businessUnit":   this.userData.businessUnit
+        };
 
         this.dataService.findDefectLocationList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.defectLocationListGridData = data.data.defectLocationList;
             }
         });
     }
 
-    getDefectLocationListGridConfig(){
+    getDefectLocationListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.getDefectLocationListGridColumns(this.vari[0]);
         gridConfig.columnAutoWidth = true;
         gridConfig.wordWrapEnabled = true;
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results'
-        }
-        gridConfig.height = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig.height = 320;
         let superOnContentReady = gridConfig.onContentReady;
-        gridConfig.onContentReady = (e) => {   
+        gridConfig.onContentReady = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.defectLocationListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.defectLocationListGridContainer ).option( 'selection.mode', 'single' );
-            }   
+            }
             var dataGrid = getGridInstance(this.defectLocationListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.defectLocationRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.defectLocationRowData = e.data;
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.defectLocationGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getDefectLocationListGridColumns(lang){
+    getDefectLocationListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'defectLocation',
-                caption: lang.DEFECT_LOCATION,
+                "alignment": 'center',
+                "dataField": 'defectLocation',
+                "caption":   lang.DEFECT_LOCATION,
             },
             {
-                alignment: 'center',
-                dataField: 'defectLocDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'defectLocDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-           
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    defectLocationGridClickOK(){
-        if(!multiSelect) {
+    defectLocationGridClickOK() {
+        if (!multiSelect) {
             parentScope.defectLocationFindFormGridClickOK(this.defectLocationRowData);
         } else {
-            let getSelectedRowsData = gridGetSelectedRowKeys(this.defectLocationListGridContainer)
+            let getSelectedRowsData = gridGetSelectedRowKeys(this.defectLocationListGridContainer);
             parentScope.defectLocationFindFormGridMutipleClickOK(getSelectedRowsData);
         }
     }
 
-    defectLocationGridClickCancel(){
+    defectLocationGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.defectLocationRowData = {}
+    clearFields() {
+        this.findForm = {};
+        this.defectLocationRowData = {};
     }
 }
 
-export function openDefectLocationFindForm(pageScope, type, selectionModeMultiple){
+export function openDefectLocationFindForm(pageScope, type, selectionModeMultiple) {
     angular.element( '#defectLocationQuery' ).modal( 'show' );
     parentScope = pageScope;
     moduleType = type;

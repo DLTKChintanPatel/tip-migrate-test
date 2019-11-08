@@ -1,4 +1,4 @@
-// LINT_TAG BED64457A505699F931A5642ECD85224E61A39E3A94E36B57953A6B511D323C6
+// LINT_TAG F0ABD55A7C4B112C7C44FDAE76CA09FA828C2E5EF75961104726C8CD060FA5EA
 'use strict';
 import $log from 'hlog';
 import ncReportsController from '../ncReports.controller';
@@ -48,7 +48,7 @@ class ncDailyActivityLogController extends ncReportsController {
                 } else {
                     this.ncTypes = data.ncTypeList;
                     this.timeout(() => {
-                        $('#ncTypes option').prop('selected', true);
+                        this.record.ncType = this.ncTypes.map(ncType => ncType.typeCode);
                     }, 0);
                 }
             } );

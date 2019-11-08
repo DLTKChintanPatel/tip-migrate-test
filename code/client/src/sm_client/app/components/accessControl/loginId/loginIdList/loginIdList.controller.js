@@ -1,4 +1,4 @@
-// LINT_TAG 9019947C37B3C53EDFEB8C0A382B1E0A86D8E855AB2A01AC463E7562EDC4DFF1
+// LINT_TAG BEDBAA85F51733038F1D1E9774808A20198916883B958A8861AC22BEB9E457C3
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -147,16 +147,32 @@ class loginIdListController extends LoginIdController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                if (this.userCanViewPage('ACtsFormView319')) {
-                    this.$state.go("app.accesscontrol.loginid.loginiddetails");
+            if (e.key) {
+                if (this.doubleClickDelay) {
+                    this.doubleClickDelay = false;
+                    if (this.userCanViewPage('ACtsFormView319')) {
+                        this.domain.currentSelectedLoginIdRecord = e.data;
+                        this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                        this.loadLoginIdDetails();
+                        this.timeout(() => {
+                            this.$state.go("app.accesscontrol.loginid.loginiddetails");
+                        }, 300);
+                    }
+                } else {
+                    if (!this.doubleClickDelay) {
+                        this.doubleClickDelay = true;
+                        this.timeout(() => {
+                            if (this.doubleClickDelay) {
+                                this.doubleClickDelay = false;
+                                this.domain.currentSelectedLoginIdRecord = e.data;
+                                this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                                this.loadLoginIdDetails();
+                            }
+                        }, 305);
+                    }
+                    //this.domain.currentSelectedLoginIdDetail = {};
+                    //this.domain.loginIdCountryCodeGridData = [];
                 }
-            } else {
-                this.domain.currentSelectedLoginIdRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-                this.loadLoginIdDetails();
-                //this.domain.currentSelectedLoginIdDetail = {};
-                //this.domain.loginIdCountryCodeGridData = [];
             }
         };
 

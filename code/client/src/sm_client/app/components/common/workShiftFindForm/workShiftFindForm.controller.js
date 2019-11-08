@@ -1,115 +1,120 @@
-// LINT_TAG E406F3E67E6A788B209A6FC5CB313A343742A77504D7859815FD419AA508FD61
+// LINT_TAG 528546A08910113444F42D03F5642914C51A7B1A6C343163C86B16B1784289AD
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
 class WorkShiftFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService){
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'workShiftFindForm';
-        this.dataService = dataService
-        this.workShiftFindFormGridContainer = 'workShiftFindFormGridContainer'
+        this.dataService = dataService;
+        this.timeout = $timeout;
+        this.workShiftFindFormGridContainer = 'workShiftFindFormGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
 
-    initialize(){
+    initialize() {
         this.workShiftFindFormGridConfig = this.getWorkShiftFindFormGridConfig();
         this.workShiftFindFormGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    findWorkShiftList(){
+    findWorkShiftList() {
         angular.element('#workShiftResult').trigger('click');
         this.workShiftFindFormGridData = [];
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            workShift: this.findForm.workShift,
-            workShiftDesc: this.findForm.workShiftDesc
-        }
+        let params = {
+            "businessUnit":  this.userData.businessUnit,
+            "workShift":     this.findForm.workShift,
+            "workShiftDesc": this.findForm.workShiftDesc
+        };
 
         this.dataService.findWorkShiftList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMessage').modal('show');
-            }
-            else{
+            } else {
                 this.workShiftFindFormGridData = data.data.workShiftList;
             }
         });
     }
 
-    getWorkShiftFindFormGridConfig(){
+    getWorkShiftFindFormGridConfig() {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getWorkShiftGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.workShiftFindFormGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.workShiftGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getWorkShiftGridColumns(lang){
+    getWorkShiftGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'workShift',
-                caption: lang.SECURITY_GROUP,
+                "alignment": 'center',
+                "dataField": 'workShift',
+                "caption":   lang.SECURITY_GROUP,
             },
             {
-                alignment: 'center',
-                dataField: 'workShiftDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'workShiftDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
             {
-                alignment: 'center',
-                dataField: 'rstatus',
-                caption: lang.ACTIVE,
+                "alignment": 'center',
+                "dataField": 'rstatus',
+                "caption":   lang.ACTIVE,
             },
-        ]
+        ];
 
         return columns;
     }
 
-    workShiftGridClickOK(){
+    workShiftGridClickOK() {
         let dataGrid = getGridInstance(this.workShiftFindFormGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.workShiftFindFormGridClickOK(selectedRows);  
+        parentScope.workShiftFindFormGridClickOK(selectedRows);
     }
 
-    workShiftGridClickCancel(){
+    workShiftGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
     }
 }
 
-export function openWorkShiftFindForm(pageScope){
+export function openWorkShiftFindForm(pageScope) {
     angular.element('#workShiftQuery').trigger('click');
     parentScope = pageScope;
 }

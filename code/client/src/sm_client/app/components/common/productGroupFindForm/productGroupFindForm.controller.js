@@ -1,15 +1,16 @@
-// LINT_TAG 469904D5B769979D599DDA36982EC80C0D4BB7DFA8784522C109C1169C3C7DAD
+// LINT_TAG BBA7C611D507F90A6B5ED16ED7C37F134E478AB5E77B3E7318D60CE872DD6C2B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 
 class ProductGroupFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'productGroupFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.productGroupListGridContainer = 'productGroupListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -79,6 +80,11 @@ class ProductGroupFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.productGroupRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickProductGroupOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

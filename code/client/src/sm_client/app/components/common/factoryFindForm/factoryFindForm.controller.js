@@ -1,17 +1,18 @@
-// LINT_TAG DB4E93A0DC378AB7F3F38FC69686DC2BF723FDAB1DB68003A931BD1D52414B00
+// LINT_TAG A7DAE7DAE4C58D6D5942D09E22A465459E3A91D48DE3B0C9296BD6530A9972D2
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 var multiSelect = false;
 //Possible Module Types [AM,CA,DM,IP,NC,RI]
 
 class FactoryFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
         this.name = 'factoryFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.factoryListGridContainer = 'factoryListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -84,6 +85,11 @@ class FactoryFindFormController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.factoryRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickFactoryOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

@@ -1,13 +1,14 @@
-// LINT_TAG 871E22AD75A6BEDBA420A13E0C8877A757E8D655A4CA677442E50B3CECD02B48
+// LINT_TAG 6D6A83EE680E88D462DF04192D1252101B7144AC7C2FE534F934F94E5179D6EC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
 class ModelNumberFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'modelNumberFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.modelNumberListGridContainer = 'modelNumberListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -77,6 +78,11 @@ class ModelNumberFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.modelNumberRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.modelNumberGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

@@ -1,16 +1,17 @@
-// LINT_TAG E3B99869FA9864B35C2765466CD1C776D265099E94D01DDBFC1C0739180B011
+// LINT_TAG 1E19F1ACF728058DDF04A0BA23C025BCD09F617DFE22AD8FF7641D4308D14515
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import ComponentController from '../../components.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var currentScope = null;
 
 class SupplierFindFormController extends ComponentController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         super('supplierFindForm', dataService, $state, $q, $scope);
         this.name = 'supplierFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.supplierListGridContainer = 'supplierListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -108,6 +109,11 @@ class SupplierFindFormController extends ComponentController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.supplierRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.supplierGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

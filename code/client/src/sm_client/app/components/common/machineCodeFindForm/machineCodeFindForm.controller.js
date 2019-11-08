@@ -1,8 +1,8 @@
-// LINT_TAG 2B46F421D599E2096828FA23DBAC31B34EEFE693DDBF8C48A3155E1BC566438C
+// LINT_TAG 64B5F69F0506B483BC623FE09B1E501DA309854EF9B0C4BABB2DD2A0233E5F33
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey, initGridStateStoring, getToolBarConfig } from '../../grid/grid.controller';
 import Enums from '../enums';
 
 var parentScope = {};
@@ -10,9 +10,10 @@ var multiSelect = false;
 var childScope = null;
 
 class MachineCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'machineCodeFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.enums = new Enums();
         this.findMachineListGridContainer = this.enums.FIND_MACHINE_LIST_GRID_CONTAINER;
@@ -90,6 +91,11 @@ class MachineCodeFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.machineRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickMachineOkFunction();
+                }, 0);
+            }
         };
         // gridConfig.stateStoring = initGridStateStoring(self, self.findMachineListGridContainer, self.findMachineListGenericName);
         // gridConfig.onToolbarPreparing = (e) => {

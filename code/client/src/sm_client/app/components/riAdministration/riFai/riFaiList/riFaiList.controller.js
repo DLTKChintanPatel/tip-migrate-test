@@ -1,4 +1,4 @@
-// LINT_TAG 5286385D8ED660B236250144E0DF0FB7847962EC891A016A23A87C492F4EB75B
+// LINT_TAG 14BD9370856F3CC60D920A918ED43C2B928F2608F40C70DC655E81758004C28B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -113,13 +113,26 @@ class RiFaiListController extends RiFaiController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
-            if ( e.key ) {
-                if (gridDoubleClick(e)) {
-                    this.$state.go( 'app.rifai.rifaiinspect' );
-                } else {
+            if (e.key) {
+                if (this.doubleClickDelay) {
+                    this.doubleClickDelay = false;
                     self.domain.selectedRow = e.key;
-                    self.domain.riFaiListIdx = e.component.getRowIndexByKey( e.key );
+                    self.domain.riFaiListIdx = e.component.getRowIndexByKey(e.key);
                     this.setCurrentRecordFromSelected();
+                    this.timeout(() => {
+                        this.$state.go("app.rifai.rifaiinspect");
+                    }, 300);
+                } else {
+                    if (!this.doubleClickDelay) {
+                        this.doubleClickDelay = true;
+                        this.timeout(() => {
+                            if (this.doubleClickDelay) {
+                                self.domain.selectedRow = e.key;
+                                self.domain.riFaiListIdx = e.component.getRowIndexByKey(e.key);
+                                this.setCurrentRecordFromSelected();
+                            }
+                        }, 305);
+                    }
                 }
             }
         };

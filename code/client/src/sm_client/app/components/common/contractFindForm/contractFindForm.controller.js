@@ -1,14 +1,15 @@
-// LINT_TAG 762B9E2189D6A4EF26A6BC81270E9637940F9BE4925775E26E3C43FA1E90DCEC
+// LINT_TAG 235637F2196B5257357D5AFBCAC9E1BDFE146A51EA7A7654F21A14F807193886
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class ContractFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
+        this.timeout = $timeout;
         this.name = 'contractFindForm';
         this.dataService = dataService;
         this.scope = $scope;
@@ -84,6 +85,11 @@ class ContractFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.contractRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickContractOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

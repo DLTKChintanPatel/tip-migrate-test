@@ -1,4 +1,4 @@
-// LINT_TAG EA4621E19D222C8925D5FCA78A1E125348EED1985824177D23C3413420B7298D
+// LINT_TAG AB6B46F378E872DD5B1179F419DFD994A9F49F485D87648813E0D41AC62CACE5
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -20,8 +20,8 @@ import { openLinkedNcCreationPrompt } from '../../../common/linkedNcCreationProm
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class GtProcessCaliResultsController extends GtResultController {
-    constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService) {
-        super("gtProcessCaliResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice, messageDialogBoxService);
+    constructor(gtProcessCaliResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService, notificationService) {
+        super("gtProcessCaliResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -203,7 +203,29 @@ class GtProcessCaliResultsController extends GtResultController {
         if (!this.currentCalibRec.gtMasterRec) {
             this.currentCalibRec.gtMasterRec = {};
         }
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+            if (!this.screenIsReadOnly()) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.gtSelectRow.gtsn).then( data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#gtCalibResultsWarningModal').modal('show');
+                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                        angular.element('#gtCalibResultsWarningModal').modal('show');
+                        this.setScreenViewOnly();
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
+                    }
+                });
+            }
+        }
         this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentCalibRec.gtMasterRec, "C");
+    }
+
+    setScreenViewOnly() {
+        let uiView = this.getUILayoutView();
+        super.setScreenViewOnly(uiView);
     }
 
     getAttachmentSettings() {
@@ -333,7 +355,7 @@ class GtProcessCaliResultsController extends GtResultController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    self.gridDataModified = true;
+                                    self.toolGridDataModified();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -871,6 +893,9 @@ class GtProcessCaliResultsController extends GtResultController {
                 if (isComplete) {
                     this.domain.gtSelectRow.inspStatus = "C";
                 }
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    this.unlockRecord(this.domain.gtSelectRow.gtsn);
+                }
                 this.loadData();
             }
         });
@@ -1243,11 +1268,18 @@ class GtProcessCaliResultsController extends GtResultController {
 
     toolGridDataModified() {
         this.gridDataModified = true;
+        //Lock the record
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
+            super.lockRecord(this.domain.gtSelectRow.gtsn);
+        }
     }
 
     cancelToolGridEdit() {
         this.stdToolNumGridData = angular.copy( this.origStdToolNumGridData );
         this.gridDataModified = false;
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+            super.unlockRecord(this.domain.gtSelectRow.gtsn);
+        }
     }
 
     addSingleToolRecord() {
@@ -1309,6 +1341,10 @@ class GtProcessCaliResultsController extends GtResultController {
     screenDataModified() {
         this.calibResultDataModified = true;
         this.domain.recordEdited = true;
+        //Lock the record
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
+            super.lockRecord(this.domain.gtSelectRow.gtsn);
+        }
     }
 
     remarkChanged() {
@@ -1327,6 +1363,12 @@ class GtProcessCaliResultsController extends GtResultController {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element( '#gtCalibResultsWarningModal' ).modal( 'show' );
+                } else {
+                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                        super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
                 }
                 doLogout = false;
                 break;
@@ -1335,7 +1377,11 @@ class GtProcessCaliResultsController extends GtResultController {
                 break;
             case "unloadHandler":
             case "tip:logout":
-                $log.info( "unloadHandler" );
+                super.cleanup();
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
+                }
                 doLogout = false;
                 break;
         }

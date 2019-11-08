@@ -1,33 +1,33 @@
-// LINT_TAG E2719A3FE6CF18EA3B28707E044607BDE8EBA997166311CF57A0668E3FFB353F
+// LINT_TAG A4D1DBA87D2B40894E0DBDE52104A8AC4A2B9D9DDD615D93213AB2CBD547E210
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetSelectedRowsDataAll } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class StandardDispositionFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'standardDispositionFindForm';
-        this.dataService = dataService
+        this.timeout = $timeout;
+        this.dataService = dataService;
         this.scope = $scope;
-        this.dispositionDataListGridContainer = 'dispositionDataListGridContainer'
+        this.dispositionDataListGridContainer = 'dispositionDataListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
 
-
         this.dispositionDataAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "NC",
+            "isViewOnly":          true,
+            "moduleType":          "NC",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.dispositionDataAttachSettings);
@@ -48,32 +48,31 @@ class StandardDispositionFindFormController {
     initialize() {
         this.dispositionDataListGridConfig = this.getDispositionDataListGridConfig();
         this.dispositionDataListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findDispositionData() {
         angular.element('#fndDispositionResult').trigger('click');
         this.dispositionDataListGridData = [];
         let params = {
-            shortDesc: this.findForm.shortDesc ? this.findForm.shortDesc : "",
-            rStatus: "A",
-            businessUnit: this.userData.businessUnit
-        }
+            "shortDesc":    this.findForm.shortDesc ? this.findForm.shortDesc : "",
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
         this.dataService.getStandardDispositionList(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#dispositionDataQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.dispositionDataListGridData = data.data.dispositionRecordList;
                 this.isOKDisabled = (!this.dispositionDataListGridData || (this.dispositionDataListGridData.length == 0));
             }
@@ -82,10 +81,10 @@ class StandardDispositionFindFormController {
 
     updateMemoText(rowData) {
         let commentTextReqDto = {
-            moduleType: "NC",
-            rStatus: "A",
-            mtsn: rowData.standDispMtsn,
-            businessUnit: rowData.businessUnit
+            "moduleType":   "NC",
+            "rStatus":      "A",
+            "mtsn":         rowData.standDispMtsn,
+            "businessUnit": rowData.businessUnit
         };
         if (commentTextReqDto.mtsn != null && commentTextReqDto.mtsn != 0) {
             this.dataService.getMemo(commentTextReqDto).then(result => result.data)
@@ -108,9 +107,9 @@ class StandardDispositionFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -127,37 +126,42 @@ class StandardDispositionFindFormController {
                 this.getDispositionDataNotesData();
                 this.dispositionDataRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.getDispositionDataNotesData();
             this.dispositionDataRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickStandardDispositionOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
     getDispositionDataListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'shortDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'shortDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'loginid',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'loginid',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'ndate',
-                dataType: 'date',
-                caption: lang.DATE_REVISED
+                "alignment": 'center',
+                "dataField": 'ndate',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -167,8 +171,7 @@ class StandardDispositionFindFormController {
         let dataGrid = getGridInstance(this.dispositionDataListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         selectedRows.memoText = this.dispositionDataNotes;
-        parentScope.standardDispositionFindFormGridClickOK(selectedRows)
-
+        parentScope.standardDispositionFindFormGridClickOK(selectedRows);
     }
 
     getDispositionDataNotesData() {
@@ -179,7 +182,6 @@ class StandardDispositionFindFormController {
         }
     }
 
-
     saveAttachments(grp) {
         this.selectedDispositionData.attachmentGrp = grp;
     }
@@ -189,10 +191,9 @@ class StandardDispositionFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.dispositionDataRowData = {}
+        this.findForm = {};
+        this.dispositionDataRowData = {};
     }
-
 }
 
 export function openStandardDispositionFindForm(pageScope, selectionModeMultiple) {

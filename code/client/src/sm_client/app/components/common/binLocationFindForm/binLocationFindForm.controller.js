@@ -1,8 +1,8 @@
-// LINT_TAG 97F6BCBD0277E363BA278DC945BCAF8249EA79CE82A59A9BDE6D3A2167F4C1B6
+// LINT_TAG 3C9E1E476F18931201134D2E857D271DA5DE077555B5B6C69AC2DD91B7F1303E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 var location = "";
@@ -10,10 +10,11 @@ var location = "";
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class BinLocationFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
         this.name = 'binLocationFindForm';
         this.dataService = dataService;
         this.scope = $scope;
+        this.timeout = $timeout;
         this.binLocListGridContainer = 'binLocListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -83,6 +84,11 @@ class BinLocationFindFormController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.binLocRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickBinLocOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

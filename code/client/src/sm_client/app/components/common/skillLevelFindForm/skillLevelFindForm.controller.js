@@ -1,16 +1,17 @@
-// LINT_TAG 99774DEFD453FEA8AA1244C699D5E800EA0E10E7B1DB975AA92BFC44D1F30E0D
+// LINT_TAG 761631B8BF8A3F92E6D45529AD0069C84E77E4823646D334897CC4ECA3FFB192
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
 var multipleSelect = false;
 
 class SkillLevelFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'skillLevelFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.skillLevelListGridContainer = 'skillLevelListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -88,6 +89,11 @@ class SkillLevelFindFormController {
             $log.info('onRowClick', e);
             if (!multipleSelect) {
                 this.skillLevelRowData = e.data;
+            }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.skillLevelGridClickOK();
+                }, 0);
             }
         };
         return gridConfig;

@@ -1,4 +1,4 @@
-// LINT_TAG 6B633FEA317B652683A78D04C780DBD82C0BB067648752879BCCA93495657908
+// LINT_TAG D8E85018CF1AF11FE7A85831FEBCF0EEB59FAA876F00F6D9F53F8F7631B1567A
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -1359,7 +1359,7 @@ class IpInspectIdentController extends IpInspectController {
         if (rowData && rowData.partCriticalityCode) {
             this.domain.inspectDetails.ipRec.partCriticalityCode = rowData.partCriticalityCode;
             // this.domain.inspectDetails.ipRec.partCriticalityDesc = rowData.description;
-            this.valueChanged();
+            this.valChanged();
         }
     }
 
@@ -1523,10 +1523,10 @@ class IpInspectIdentController extends IpInspectController {
         if (selectedRow) {
             if (this.focusId == 'supplierPartNumber' && selectedRow.supplierPartNumber) {
                 this.domain.inspectDetails.ipRec.supplierPartNumber = selectedRow.supplierPartNumber;
-                this.valueChanged();
+                this.valChanged();
             } else if (this.focusId == 'mfgPartNumber' && selectedRow.mfgPartNumber) {
                 this.domain.inspectDetails.ipRec.mfgPartNumber = selectedRow.mfgPartNumber;
-                this.valueChanged();
+                this.valChanged();
             }
         }
     }
@@ -1540,7 +1540,7 @@ class IpInspectIdentController extends IpInspectController {
         angular.element('#fracasIdentifierQuery').modal('hide');
         if (selectedRows && selectedRows.length > 0 && selectedRows[0] && selectedRows[0].fracasIdentifier) {
             this.domain.inspectDetails.ipRec.fracasIdentifier = selectedRows[0].fracasIdentifier;
-            this.valueChanged();
+            this.valChanged();
         }
     }
 
