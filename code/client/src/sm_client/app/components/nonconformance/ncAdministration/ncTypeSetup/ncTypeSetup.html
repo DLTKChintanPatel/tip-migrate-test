@@ -35,19 +35,19 @@
                     {{vm.vari[0].NC_TYPE_LIST}}
                 </a>
             </li>
-            <li id="activation" role="presentation" ui-sref-active="active">
+            <li id="activation" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupactivation.**'}">
                 <a id="tab_0" ng-attr-title="Activation" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupactivation.general"
                     aria-controls="" role="tab">
                     {{vm.vari[0].ACTIVATION}}
                 </a>
             </li>
-            <li id="integration" role="presentation" ui-sref-active="active">
+            <li id="integration" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupintegration.**'}">
                 <a id="tab_0" ng-attr-title="Integration" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupintegration.module"
                     aria-controls="" role="tab">
                     {{vm.vari[0].INTEGRATION}}
                 </a>
             </li>
-            <li id="codeusage" role="presentation" ui-sref-active="active">
+            <li id="codeusage" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupcodeusage.**'}">
                 <a id="tab_0" ng-attr-title="Code Usage" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupcodeusage.force"
                     aria-controls="" role="tab">
                     {{vm.vari[0].CODE_USAGE}}
@@ -65,7 +65,7 @@
                     {{vm.vari[0].VALIDATION}}
                 </a>
             </li>
-            <li id="validation" role="presentation" ui-sref-active="active">
+            <li id="validation" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupuiconfig.**'}">
                 <a id="tab_0" ng-attr-title="{{vm.vari[0].UI_CONFIG}}" class="inner_tab wrap-lablel" ui-sref="app.nctypesetup.nctypesetupuiconfig.identification"
                     aria-controls="" role="tab">
                     {{vm.vari[0].UI_CONFIG}}
@@ -119,7 +119,7 @@
                     {{vm.vari[0].DISP_CODE_RELATION}}
                 </a>
             </li>
-            <li id="notifications" role="presentation" ui-sref-active="active">
+            <li id="notifications" role="presentation" ui-sref-active="{'active': 'app.nctypesetup.nctypesetupnotifications.**'}">
                 <a id="tab_0" ng-attr-title="{{vm.vari[0].NOTIFICATIONS}}" class="inner_tab wrap-lablel"
                     ui-sref="app.nctypesetup.nctypesetupnotifications.notification"
                     aria-controls="" role="tab">
