@@ -1,4 +1,4 @@
-// LINT_TAG CA35270B6A4DC60F1C2BEAD301C1DA7D4A11749D44A49D1F2749B2390A32EF0E
+// LINT_TAG 7E497EF55E255EF0C6CD004F9DABF4DB3861847D80FBCA28EAC81CF0CFAFC79F
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -204,18 +204,18 @@ class ReceivingInspectionListController extends RiMaintenanceController {
                     this.timeout(() => {
                         this.$state.go("app.rimaintenance.rimaintenanceidentification");
                     }, 300);
-            } else {
+                } else {
                     if (!this.doubleClickDelay) {
                         this.doubleClickDelay = true;
                         this.timeout(() => {
                             if (this.doubleClickDelay) {
                                 this.doubleClickDelay = false;
-                this.domain.currentSelectedRI = e.data;
-                this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
-                this.domain.modifiedRiIdentRec = {};
-                super.initializeRiRecord();
-                this.changeSelectedRow();
-            }
+                                this.domain.currentSelectedRI = e.data;
+                                this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
+                                this.domain.modifiedRiIdentRec = {};
+                                super.initializeRiRecord();
+                                this.changeSelectedRow();
+                            }
                         }, 305);
                     }
                 }

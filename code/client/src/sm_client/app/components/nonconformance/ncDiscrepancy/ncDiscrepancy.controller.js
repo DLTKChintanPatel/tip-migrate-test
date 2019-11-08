@@ -1,4 +1,4 @@
-// LINT_TAG 82583D1A84543A617988D26854FC1AC1DDF77EDB038F081F1EFD41F1DD29AE5
+// LINT_TAG 5619605C90887ADA733FDBDA004FB56E5EC662820F27BC3C9703B9B1C32F1929
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -826,7 +826,7 @@ class ncDiscrepancyController extends NonconformanceController {
             } else {
                 if (this.domain.currentSelectedLetter) {
                     currentNumber = this.getNumberFromLetter(this.domain.currentSelectedLetter);
-            }
+                }
                 this.ncLineItem = this.getNCLine( currentNumber );
             }
             this.checkModifyNcline();

@@ -1,4 +1,4 @@
-// LINT_TAG 702FEF58676862DABC10A875FB3E0F56A62AFB916D071C3C0668323C311DE253
+// LINT_TAG 759A4D9E839B287FA91640E21658C9E0CAF7F8031192557DFDEB411C49407ED9
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -3715,7 +3715,7 @@ class NonconformanceController extends ComponentController {
     clearSelectedLetterAndLine() {
         this.domain.currentSelectedLine = "";
         this.domain.currentSelectedLetter = "";
-}
+    }
 }
 
 export default NonconformanceController;
