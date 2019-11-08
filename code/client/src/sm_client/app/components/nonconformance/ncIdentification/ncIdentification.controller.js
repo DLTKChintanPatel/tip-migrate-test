@@ -4179,7 +4179,7 @@ class NcIdentificationController extends NonconformanceController {
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
             this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
         } else {
-            this.ncRecord.partExtendedCost = "";
+            this.ncRecord.partExtendedCost = null;
         }
     }
 
