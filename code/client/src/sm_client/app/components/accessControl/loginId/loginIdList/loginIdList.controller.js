@@ -1,4 +1,4 @@
-// LINT_TAG 3A557BAF587ED10FCA8DA96CA7F8DA748157355275BFB155C0C5D2C2A4D82158
+// LINT_TAG 7D6FD64C5222355073294C718D4603B5269630842E8C091AB538F5FD16D4A3DC
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -147,30 +147,32 @@ class loginIdListController extends LoginIdController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (this.doubleClickDelay) {
-                this.doubleClickDelay = false;
-                if (this.userCanViewPage('ACtsFormView319')) {
-                    this.domain.currentSelectedLoginIdRecord = e.data;
-                    this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-                    this.loadLoginIdDetails();
-                    this.timeout(() => {
-                        this.$state.go("app.accesscontrol.loginid.loginiddetails");
-                    }, 300);
+            if (e.key) {
+                if (this.doubleClickDelay) {
+                    this.doubleClickDelay = false;
+                    if (this.userCanViewPage('ACtsFormView319')) {
+                        this.domain.currentSelectedLoginIdRecord = e.data;
+                        this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                        this.loadLoginIdDetails();
+                        this.timeout(() => {
+                            this.$state.go("app.accesscontrol.loginid.loginiddetails");
+                        }, 300);
+                    }
+                } else {
+                    if (!this.doubleClickDelay) {
+                        this.doubleClickDelay = true;
+                        this.timeout(() => {
+                            if (this.doubleClickDelay) {
+                                this.doubleClickDelay = false;
+                                this.domain.currentSelectedLoginIdRecord = e.data;
+                                this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                                this.loadLoginIdDetails();
+                            }
+                        }, 305);
+                    }
+                    //this.domain.currentSelectedLoginIdDetail = {};
+                    //this.domain.loginIdCountryCodeGridData = [];
                 }
-            } else {
-                if (!this.doubleClickDelay) {
-                    this.doubleClickDelay = true;
-                    this.timeout(() => {
-                        if (this.doubleClickDelay) {
-                            this.doubleClickDelay = false;
-                            this.domain.currentSelectedLoginIdRecord = e.data;
-                            this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-                            this.loadLoginIdDetails();
-                        }
-                    }, 305);
-                }
-                //this.domain.currentSelectedLoginIdDetail = {};
-                //this.domain.loginIdCountryCodeGridData = [];
             }
         };
 

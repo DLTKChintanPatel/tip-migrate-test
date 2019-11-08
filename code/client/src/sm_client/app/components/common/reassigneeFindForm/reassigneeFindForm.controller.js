@@ -1,8 +1,8 @@
-// LINT_TAG EAC1397ACA25CDFA82757BDD0C9A9BB2220B209A17CDF480D6CD3A6AC70BFC35
+// LINT_TAG D18B91D6CC206F6D0766B3364713D023A8CA05609E7DE2FCDDA8FDBDFB7E1294
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, initGridStateStoring } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey, initGridStateStoring } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../infoDrilldownForm/infoDrilldownForm.controller';
 import { openCommodityFindForm } from '../commodityFindForm/commodityFindForm.controller';
 import { openModelNumberFindForm } from '../modelNumberFindForm/modelNumberFindForm.controller';
@@ -22,6 +22,7 @@ class ReassigneeFindFormController {
     constructor($stateParams, $state, $q, $scope, $compile, dataService, $timeout, messageDialogBoxService) {
         this.name = 'assigneeFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
         this.assigneeListGridContainer = 'assigneeListGridContainer';
         this.assigneeListGridGenericName = 'reassignFindFormGrid';
@@ -157,9 +158,14 @@ class ReassigneeFindFormController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.assigneeRowData = e.data;
-            setTimeout(() => {
-                $('#assgineeGridClickOK').focus();
-            }, 500);
+            // setTimeout(() => {
+            //     $('#assgineeGridClickOK').focus();
+            // }, 500);
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.assigneeGridClickOK();
+                }, 0);
+            }
         };
         gridConfig.stateStoring = {
             "enabled":       true,

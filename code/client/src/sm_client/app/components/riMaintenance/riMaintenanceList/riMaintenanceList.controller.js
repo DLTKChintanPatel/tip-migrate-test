@@ -1,4 +1,4 @@
-// LINT_TAG 915FFB9D1980C42EE8450A9FA1E967CF15FF2801DA52AC175E0FBF4590BFA112
+// LINT_TAG E4C19DF970AD48D70EF0A1DE514D49655597D6CD35D7E31216604A80215DEC7D
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -18,6 +18,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.riMaintenanceListService = riMaintenanceListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -189,14 +190,32 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.rimaintenance.rimaintenanceidentification');
-            } else {
-                this.domain.currentSelectedRI = e.data;
-                this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
-                this.domain.modifiedRiIdentRec = {};
-                super.initializeRiRecord();
-                this.changeSelectedRow();
+            if (e.key) {
+                if (this.doubleClickDelay) {
+                    this.doubleClickDelay = false;
+                    this.domain.currentSelectedRI = e.data;
+                    this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
+                    this.domain.modifiedRiIdentRec = {};
+                    super.initializeRiRecord();
+                    this.changeSelectedRow();
+                    this.timeout(() => {
+                        this.$state.go("app.rimaintenance.rimaintenanceidentification");
+                    }, 300);
+                } else {
+                    if (!this.doubleClickDelay) {
+                        this.doubleClickDelay = true;
+                        this.timeout(() => {
+                            if (this.doubleClickDelay) {
+                                this.doubleClickDelay = false;
+                                this.domain.currentSelectedRI = e.data;
+                                this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
+                                this.domain.modifiedRiIdentRec = {};
+                                super.initializeRiRecord();
+                                this.changeSelectedRow();
+                            }
+                        }, 305);
+                    }
+                }
             }
         };
 
