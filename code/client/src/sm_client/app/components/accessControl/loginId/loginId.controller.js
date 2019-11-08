@@ -1,4 +1,4 @@
-// LINT_TAG 7AC7BB7FCD0E82E3AB8459B7DD3A0B6EDE066933A4B3CF861363F96AC7C6EF6B
+// LINT_TAG CF06F50E534F174EA774AB05798260B238E8612D27635002D6FB906CDD36E709
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -10,6 +10,7 @@ class LoginIdController extends ComponentController {
         this.messageDialogBoxService = messageDialogBoxService;
         this.domain = loginIdDomain;
         this.Scope = $scope;
+        this.timeout = $timeout;
         this.$stateParams = $stateParams;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();

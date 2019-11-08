@@ -1,4 +1,4 @@
-// LINT_TAG 9019947C37B3C53EDFEB8C0A382B1E0A86D8E855AB2A01AC463E7562EDC4DFF1
+// LINT_TAG 3A557BAF587ED10FCA8DA96CA7F8DA748157355275BFB155C0C5D2C2A4D82158
 'use strict';
 import $log from 'hlog';
 import LoginIdController from '../loginId.controller';
@@ -147,14 +147,28 @@ class loginIdListController extends LoginIdController {
         };
 
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
+            if (this.doubleClickDelay) {
+                this.doubleClickDelay = false;
                 if (this.userCanViewPage('ACtsFormView319')) {
-                    this.$state.go("app.accesscontrol.loginid.loginiddetails");
+                    this.domain.currentSelectedLoginIdRecord = e.data;
+                    this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                    this.loadLoginIdDetails();
+                    this.timeout(() => {
+                        this.$state.go("app.accesscontrol.loginid.loginiddetails");
+                    }, 300);
                 }
             } else {
-                this.domain.currentSelectedLoginIdRecord = e.data;
-                this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
-                this.loadLoginIdDetails();
+                if (!this.doubleClickDelay) {
+                    this.doubleClickDelay = true;
+                    this.timeout(() => {
+                        if (this.doubleClickDelay) {
+                            this.doubleClickDelay = false;
+                            this.domain.currentSelectedLoginIdRecord = e.data;
+                            this.domain.currentRecordIndex = this.domain.currentLoginIdGridResults.indexOf(e.data);
+                            this.loadLoginIdDetails();
+                        }
+                    }, 305);
+                }
                 //this.domain.currentSelectedLoginIdDetail = {};
                 //this.domain.loginIdCountryCodeGridData = [];
             }
