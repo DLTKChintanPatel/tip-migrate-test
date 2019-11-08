@@ -1,4 +1,4 @@
-// LINT_TAG 4FA2091A50E1FF6E571C2822DA3772F355F206F90E56AC7503ADC1283149335E
+// LINT_TAG F687DEC0B4E3935AAB0696A58334188803AFAA630452EEE25D67CD4B9DAE1872
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1989,7 +1989,45 @@ public class ReceivingInspectionService {
                     partGroup = itemMaster.getPartGroup();
                 }
             }
-            
+            /**
+             * 11/08: Refactored code to ensure PO Clauses and Part Group Clause relations
+             * are respected and loaded during Initiation.
+             * Still needs a TABster review.
+             */
+            Set<String> clauses = new HashSet<>();
+            List<PoLineClauseCodeRelationDTO> poClauses = null;
+            List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
+            if (StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
+                poClauses = receivingDAO.getPoLineClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+            }
+            if (StringUtils.isNotEmpty(riRecord.getPartGroup())) {
+                pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(session, riRecord.getPartGroup(), buList);
+            }
+
+            // Clauses
+            if (req.isInitialize()) {
+                if (poClauses != null) {
+                    for (PoLineClauseCodeRelationDTO poDto : poClauses) {
+                        if (clauses.contains(poDto.getClauseCode())) {
+                            continue;
+                        }
+                        copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
+                        clauses.add(poDto.getClauseCode());
+                    }
+                }
+                if (pgrpClauses != null) {
+                    for (PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
+                        if (clauses.contains(pgDto.getClauseCode())) {
+                            continue;
+                        }
+                        copyClause(session, riRecord.getRisn(), businessUnit, pgDto.getClauseCode(), pgDto.getClauseMtsn(), pgDto.getOrigBusinessUnit(), pgDto.getAttachmentGrp());
+                        clauses.add(pgDto.getClauseCode());
+                    }
+                }
+            }
+            /**
+             * 
+             */
             List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord);
             if(res == null || res.isEmpty()) {
                 // get default?
@@ -2028,18 +2066,7 @@ public class ReceivingInspectionService {
                     return response;
                 }
             }
-            Set<String> clauses = new HashSet<>();
-            List<PoLineClauseCodeRelationDTO> poClauses = null;
-            List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
-
-            if(req.isInitialize()) {
-                if(StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
-                    poClauses = receivingDAO.getPoLineClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
-                }
-                if(StringUtils.isNotEmpty(riRecord.getPartGroup())) {
-                    pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(session, riRecord.getPartGroup(), buList);
-                }
-            }
+            
             String busUnit;
             if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
                 busUnit = gBusinessUnit.getParentBu();
@@ -2095,27 +2122,7 @@ public class ReceivingInspectionService {
             //Remove the hidden criteria
             removeHiddenCriteria(res);
 
-            // Clauses
-            if(req.isInitialize()) {
-                if(poClauses != null) {
-                    for(PoLineClauseCodeRelationDTO poDto : poClauses) {
-                        if(clauses.contains(poDto.getClauseCode())) {
-                            continue;
-                        }
-                        copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
-                        clauses.add(poDto.getClauseCode());
-                    }
-                }
-                if(pgrpClauses != null) {
-                    for(PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
-                        if(clauses.contains(pgDto.getClauseCode())) {
-                            continue;
-                        }
-                        copyClause(session, riRecord.getRisn(), businessUnit, pgDto.getClauseCode(), pgDto.getClauseMtsn(), pgDto.getOrigBusinessUnit(), pgDto.getAttachmentGrp());
-                        clauses.add(pgDto.getClauseCode());
-                    }
-                }
-            }
+
 
         } else {
             // Pull from RI_RESULT
