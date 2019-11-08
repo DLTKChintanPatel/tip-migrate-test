@@ -288,7 +288,7 @@ class BusinessUnitSetupController extends ComponentController {
             if (this.addBusinessUnit.buType == "CHILD" && this.addBusinessUnit.parentBu == "") {
                 this.buscope.$emit("SET_WARNING_MESS", this.vari[0].A_PARENT_BUSINESS_UNIT_MUST_BE_ACTIVATE_AND_MUST_BE_FLAGGED_AS_A_MASTER_BU);
                 angular.element('#warningMess').modal('show');
-            } else if (this.addBusinessUnit.buType != "CHILD") {
+            } else if (this.addBusinessUnit.buType != "MASTER") {
                 angular.element("#buCreateModal").modal("hide");
                 this.selectToolType();
             } else {
