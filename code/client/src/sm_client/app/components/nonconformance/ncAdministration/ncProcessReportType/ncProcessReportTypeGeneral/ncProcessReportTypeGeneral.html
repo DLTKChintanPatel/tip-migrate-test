@@ -87,13 +87,19 @@
                             <div class="row">
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].HEADER}}</label>
-                                    <input type="text" maxlength="225" class="form-control" ng-model="vm.record.ncHeaderMessage" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                                    <input type="text" maxlength="255" class="form-control" ng-model="vm.record.ncHeaderMessage" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-md-12">
                                     <label>{{vm.vari[0].SUBJECT}}</label>
-                                    <input type="text" maxlength="225" class="form-control" ng-model="vm.record.ncHeaderSubject" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                                    <input type="text" maxlength="255" class="form-control" ng-model="vm.record.ncHeaderSubject" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12">
+                                    <label>{{vm.vari[0].FROM}}</label>
+                                    <input type="text" maxlength="255" class="form-control" ng-model="vm.record.ncHeaderFrom" ng-change="vm.domain.recordIsEdited()" name="none" autocomplete="off">
                                 </div>
                             </div>
                         </div>

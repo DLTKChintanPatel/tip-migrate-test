@@ -483,7 +483,7 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].PRINT_RELATED_ATTACHMENTS}}</label>
-                                        <input ng-disabled="vm.printRelAttachDisable" type="checkbox" ng-model="vm.processReport.printRelatedAttachments"/>
+                                        <input type="checkbox" ng-model="vm.processReport.printRelatedAttachments" ng-disabled="vm.printRelAttachDisable"/>
                                     </div>
                                 </div>
                             </div>
@@ -491,19 +491,18 @@
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].SHOW_SQL_QUERY_ON_REPORT}}</label>
-                                        <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport"/>
+                                        <input type="checkbox" ng-model="vm.processReport.showSqlQueryOnReport" ng-disabled="vm.showSqlDisable"/>
                                     </div>
                                 </div>
                             </div>
-                            <!-- DDD: Badri asked to hide this  -->
-                            <!-- <div class="row">
+                            <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">
                                         <label>{{vm.vari[0].USE_SUPPLIER_EMAIL_DESTINATION}}</label>
-                                        <input ng-disabled="vm.useSupEmailDisable" type="checkbox" ng-model="vm.processReport.useEmail"/>
+                                        <input ng-disabled="!vm.canSupEmail()" type="checkbox" ng-model="vm.processReport.useEmail" ng-change="vm.useSupplierEmailChanged()"/>
                                     </div>
                                 </div>
-                            </div> -->
+                            </div>
                             <div class="row">
                                 <div class="col-sm-12">
                                     <div class="pull-right">

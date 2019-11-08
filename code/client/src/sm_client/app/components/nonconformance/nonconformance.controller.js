@@ -1,4 +1,4 @@
-// LINT_TAG 759A4D9E839B287FA91640E21658C9E0CAF7F8031192557DFDEB411C49407ED9
+// LINT_TAG 74DFECAC2541AF011E415B8C039A37A6C90B0F4B1EBF8D722302E11855E3DEC5
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -210,6 +210,33 @@ class NonconformanceController extends ComponentController {
             return paddedNcsn;
         } else {
             return "";
+        }
+    }
+
+    canSupEmail() {
+        let res = false;
+
+        if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
+                this.ncProcessReport && this.ncProcessReport.ncEnableSupEmailDest === 'T' &&
+                this.processReport && this.processReport.reportOption === "selectedNc")  {
+            res = true;
+        }
+
+        if (!res && this.processReport) {
+            this.processReport.useEmail = false;
+        }
+        return res;
+    }
+
+    useSupplierEmailChanged() {
+        if (this.processReport && this.processReport.useEmail) {
+            this.printRelAttachDisable = true;
+            this.processReport.printRelatedAttachments = false;
+            this.showSqlDisable = true;
+            this.processReport.showSqlQueryOnReport = false;
+        } else {
+            this.printRelAttachDisable = false;
+            this.showSqlDisable = false;
         }
     }
 
@@ -3684,31 +3711,29 @@ class NonconformanceController extends ComponentController {
             this.reportTypeDisable = true;
             this.includePopUpInfoDisable = true;
             this.printRelAttachDisable = true;
-            this.useSupEmailDisable = true;
         } else if (this.processReport.reportOption == "selectedCurNc") {
             this.reportTypeDisable = false;
             this.includePopUpInfoDisable = false;
             this.printRelAttachDisable = false;
-            this.useSupEmailDisable = false;
             this.setNcTypeToNcProcessReportType();
         } else if (this.processReport.reportOption == "allNcInCq") {
             this.reportTypeDisable = false;
             this.includePopUpInfoDisable = true;
             this.printRelAttachDisable = false;
-            this.useSupEmailDisable = true;
             this.setNcTypeToNcProcessReportType();
         } else if (this.processReport.reportOption == "selectedNc") {
             this.reportTypeDisable = false;
             this.includePopUpInfoDisable = true;
             this.printRelAttachDisable = false;
-            this.useSupEmailDisable = true;
             this.setNcTypeToNcProcessReportType();
         }
+        this.useSupplierEmailChanged();
     }
 
     ncProcessReportTypeChanged() {
         console.log('NC Process Setup Changed');
         let processReportSetup = this.domain.ncProcessTypeList.find(item => item.ncRptType == this.processReport.reportType);
+        this.ncProcessReport = processReportSetup ? processReportSetup : {};
         this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
     }
 

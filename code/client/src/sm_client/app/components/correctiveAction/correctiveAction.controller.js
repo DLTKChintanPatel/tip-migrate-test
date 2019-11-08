@@ -1,4 +1,4 @@
-// LINT_TAG 89E3F865C02E841DEB466D3A6951CA76135947B057855DA9172721C747C4A430
+// LINT_TAG B275368E1719FBE5C1058E9E3BE1C2707F651F812C45ACFEFEF14BAD5259F5F5
 import * as dx from 'DevExpress';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -220,6 +220,28 @@ class CorrectiveActionController extends ComponentController {
         } else {
             return "";
         }
+    }
+
+    printRelAttachDisable() {
+        let result = true;
+        if (this.processReport.reportOption  != 'listOfAllCa' && !this.processReport.useEmail) {
+            result = false;
+        } else {
+            this.processReport.printRelatedAttachments = false;
+        }
+        return result;
+    }
+
+    useSupEmailDisable() {
+        let result = true;
+        if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
+                this.caProcessReport && this.caProcessReport.ncEnableSupEmailDest === 'T' &&
+                this.processReport && this.processReport.reportOption === "selectedCa")  {
+            result = false;
+        } else {
+            this.processReport.useEmail = false;
+        }
+        return result;
     }
 
     navigateToIdentification () {
