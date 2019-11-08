@@ -23,6 +23,7 @@ import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
@@ -439,7 +440,7 @@ public class BusinessUnitService {
         businessUnitHelperDao.createBusinessUnitInDb(businessUnit, lData, session);
         this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
         this.handleSamplingDefaultData(businessUnit, session);
-//            this.handleGtCriteriaData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
+        this.handleGtCriteriaData(businessUnit, session); //DDD: as discussed not needed as of now 10/19/2018
         this.handleIpModuleDefaultData(businessUnit, session);
         this.handleNcModuleDefaultData(businessUnit, session);
         this.handleRiModuleDefaultData(businessUnit, session);
@@ -584,14 +585,16 @@ public class BusinessUnitService {
         businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan5, session);
     }
     
-//    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
-//        String businessUnit = businessUnitObj.getBusinessUnit();
-//        ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
-//        GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", new Long(0), new Long(1), new Long(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", new Long(0), "F", "F", "F");
-////        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
-//        businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
-//        businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
-//    }
+    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
+        if(isNullorEmpty(businessUnitObj.getParentBu()) || "T".equals(businessUnitObj.getBuIsMasterBu())){
+            String businessUnit = businessUnitObj.getBusinessUnit();
+            ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
+            GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", new Long(0), new Long(1), new Long(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", new Long(0), "F", "F", "F");
+    //        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
+            businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
+        }
+    }
     
     private void handleIpModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();
