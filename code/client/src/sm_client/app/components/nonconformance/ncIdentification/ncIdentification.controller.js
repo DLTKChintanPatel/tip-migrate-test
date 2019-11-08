@@ -1852,9 +1852,8 @@ class NcIdentificationController extends NonconformanceController {
         }
 
         // let canViewCost = this.userData.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
-        this.setElementState("ncPnCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
-        this.setElementState("partExtendedCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
-
+        this.setElementState("ncPnCost", "T", this.userData.showPartCost == "T" ? "O" : "D", "F");
+        this.setElementState("partExtendedCost", "T", this.userData.showPartCost == "T" ? "O" : "D", "F");
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
         if (this.associatedWoListGridData.length > 0) {
@@ -2149,6 +2148,10 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncQtyInsp = this.nullIfNotPos(this.ncRecord.ncQtyInsp);
         this.ncRecord.ncQtyNc = this.nullIfNotPos(this.ncRecord.ncQtyNc);
         this.checkNcQuantity();
+
+        if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+            this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+        } 
     }
 
     poModified() {
@@ -2583,7 +2586,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":          "PART_STANDARD_COST",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              false, // never editable
+            "isReadOnly":              true,  // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncPnCost",
             "ngChangeEventName":       "dataModified",
@@ -2599,7 +2602,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":          "PART_EXTENDED_COST",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              false, // never editable
+            "isReadOnly":              true,  // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "partExtendedCost",
             "ngChangeEventName":       "dataModified",
@@ -4173,6 +4176,11 @@ class NcIdentificationController extends NonconformanceController {
         this.loadedPn = this.ncRecord.ncPn;
         this.ncRecord.ncDrawNum = rec.drawingNumber;
         this.ncRecord.ncPnCost = rec.partStdCost;
+        if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+            this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+        } else {
+            this.ncRecord.partExtendedCost = "";
+        }
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
