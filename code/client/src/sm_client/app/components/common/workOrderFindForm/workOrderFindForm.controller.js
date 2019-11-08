@@ -1,19 +1,20 @@
-// LINT_TAG 9E029AB18B5E53067F3BA01EB308637B1BD3016A1EC2161975EE6B832CC59A65
+// LINT_TAG 4D3DD83BECBFDFFE4A518A6E7815A02752FCDEB9D8F9F8678AAE64BE85B37140
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 
 var parentScope = {};
 var woff;
 var  multiSelect;
 
 class WorkOrderFindFormController extends ComponentController {
-    constructor ( $stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService ) {
+    constructor ( $stateParams, $state, $q, $scope, $compile, $timeout, dataService, messageDialogBoxService ) {
         super( 'WorkOrderFindFormController', dataService, $state, $q, $scope );
         this.name = 'workOrderFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.messageDialogBoxService = messageDialogBoxService;
 
         this.workOrderListGridContainer = 'workOrderListGridContainer';
@@ -175,24 +176,30 @@ class WorkOrderFindFormController extends ComponentController {
         };
         gridConfig.onRowClick = (e) => {
             this.isOKDisabled = false;
-            // standard gridDoubleClick doesn't work, as we need both single & double click.
-            // the only difference is whether or not we navigate to the new page
-            if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
-                clearTimeout(this.clickTimer);
-                this.clickTimer = null;
-                this.lastRowCLickedId = e.rowIndex;
-                if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                    self.workOrderRowData = e.data;
+            self.workOrderRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
                     self.clickWorkOrderOkFunction();
-                }
-            } else {
-                this.clickTimer = setTimeout(function () {
-                    if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
-                        self.workOrderRowData = e.data;
-                    }
-                }, 350);
+                }, 0);
             }
-            this.lastRowCLickedId = e.rowIndex;
+            // // standard gridDoubleClick doesn't work, as we need both single & double click.
+            // // the only difference is whether or not we navigate to the new page
+            // if (this.clickTimer && this.lastRowCLickedId === e.rowIndex) {
+            //     clearTimeout(this.clickTimer);
+            //     this.clickTimer = null;
+            //     this.lastRowCLickedId = e.rowIndex;
+            //     if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            //         self.workOrderRowData = e.data;
+            //         self.clickWorkOrderOkFunction();
+            //     }
+            // } else {
+            //     this.clickTimer = setTimeout(function () {
+            //         if (e.data && e.rowType != 'group' && e.rowType != 'groupFooter') {
+            //             self.workOrderRowData = e.data;
+            //         }
+            //     }, 350);
+            // }
+            // this.lastRowCLickedId = e.rowIndex;
         };
         return gridConfig;
     }
@@ -354,6 +361,7 @@ class WorkOrderFindFormController extends ComponentController {
         } else {
             workOrderFindResult = selectedRows[0];
         }
+        angular.element('#WorkOrderFind').modal('hide');
         if (woff.context === 'parent') {
             parentScope.selectParentWorkOrderFind( workOrderFindResult );
         } else if (woff.context === 'child') {

@@ -1,16 +1,17 @@
-// LINT_TAG 8FC5A9BB050ABC8626B30EF6DCE54A82C7F0D3B282E2ED59B3112CEED405259
+// LINT_TAG 4658A311E53D093E13B775EF2E7C0B842EF784CB597CB74A7042FF1F7F62E4F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var singleSelect = false;
 var pnff;
 
 class PartNumberFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
         this.name = 'partNumberFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.partNumberListGridContainer = 'partNumberListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -101,6 +102,11 @@ class PartNumberFindFormController {
         };
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickPartNumberOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

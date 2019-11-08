@@ -1,4 +1,4 @@
-// LINT_TAG F5ABD460490C935AC6510417EED716F9B99801BBB0DCB48F64D566C68496266D
+// LINT_TAG 3F4CC285B5C615718090E9ACDB82B17262504FA0082CB909F6FB7F94CB62A54E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -6,8 +6,8 @@ import { openPersonApprovalGroupModal } from '../../common/reassigneeFindForm/re
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
 
 class AuditSchedulingQueryController extends AuditProcessController {
-    constructor(auditSchedulingQueryService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super('auditSchedulingQuery', dataService, auditprocessdomain, auditSchedulingQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(auditSchedulingQueryService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, notificationService) {
+        super('auditSchedulingQuery', dataService, auditprocessdomain, auditSchedulingQueryService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.name = 'auditSchedulingQuery';
         this.stateParams = $stateParams;
         this.location =  $location;

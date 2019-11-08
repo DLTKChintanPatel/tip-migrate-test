@@ -1,24 +1,26 @@
+// LINT_TAG EC2A51B7C217489193A83A399B66E5099F12E6E76813CFE8E2A1BB70C5E9BC05
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var mouduleType = "";
 var multiSelect = false;
 
 //Possible module Types (NC, NC_Cause, CA, CH, SPR)
 
-class CauseCodeFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class CauseCodeFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'causeCodeFindForm';
-        this.dataService = dataService
-        this.causeCodeListGridContainer = 'causeCodeListGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.causeCodeListGridContainer = 'causeCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.causeCodeListGridConfig = this.getCauseCodeListGridConfig();
         this.causeCodeListGridData = [];
         this.findForm = {};
@@ -26,132 +28,134 @@ class CauseCodeFindFormController{
         this.causeCodeMRUValues = this.dataService.getMRUList("causeCodeMRU");
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
             return true;
         }
         return false;
     }
 
-    findCauseCode(){
+    findCauseCode() {
         angular.element('#causeCodeListTab').trigger('click');
 
-        if(this.findForm.causeCode) {
+        if (this.findForm.causeCode) {
             this.dataService.addMRUEntry("causeCodeMRU", this.findForm.causeCode);
         }
 
         this.causeCodeListGridData = [];
-        let params ={
-            causeCode: this.findForm.causeCode,
-            causeLongDesc: this.findForm.description,
-            moduleType: mouduleType,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "causeCode":     this.findForm.causeCode,
+            "causeLongDesc": this.findForm.description,
+            "moduleType":    mouduleType,
+            "businessUnit":  this.userData.businessUnit
+        };
 
         this.dataService.findCauseCodeList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.causeCodeListGridData = data.data.causeCodeList;
             }
         });
     }
 
-    getCauseCodeListGridConfig(){
+    getCauseCodeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getCauseCodeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.causeCodeListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.causeCodeListGridContainer ).option( 'selection.mode', 'single' );
-            } 
+            }
             var dataGrid = getGridInstance(this.causeCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.causeCodeRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.causeCodeRowData = e.data;
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.causeCodeGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getCauseCodeListGridColumns(lang){
+    getCauseCodeListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'causeCode',
-                caption: lang.CAUSE_CODE,
+                "alignment": 'center',
+                "dataField": 'causeCode',
+                "caption":   lang.CAUSE_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'causeLongDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'causeLongDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
             {
-                alignment: 'center',
-                dataField: 'chargeV',
-                caption: lang.CHARGE_SUPPLIER_WITH_FAILURE,
+                "alignment": 'center',
+                "dataField": 'chargeV',
+                "caption":   lang.CHARGE_SUPPLIER_WITH_FAILURE,
             },
             {
-                alignment: 'center',
-                dataField: 'resetSkipLot',
-                caption: lang.RESET_RI_SKIP_LOT_VALUES,
+                "alignment": 'center',
+                "dataField": 'resetSkipLot',
+                "caption":   lang.RESET_RI_SKIP_LOT_VALUES,
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToSampling',
-                caption: lang.APPLIES_TO_AUTO,
+                "alignment": 'center',
+                "dataField": 'appliesToSampling',
+                "caption":   lang.APPLIES_TO_AUTO,
             },
-           
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    causeCodeGridClickOK(){
-        if(!multiSelect){
+    causeCodeGridClickOK() {
+        if (!multiSelect) {
             parentScope.causeCodeFindFormGridClickOK(this.causeCodeRowData);
-        }
-        else{
-            let getSelectedRowsData = gridGetSelectedRowKeys(this.causeCodeListGridContainer)
+        } else {
+            let getSelectedRowsData = gridGetSelectedRowKeys(this.causeCodeListGridContainer);
             parentScope.causeCodeFindFormGridMutipleClickOK(getSelectedRowsData);
         }
-           
     }
 
-    causeCodeGridClickCancel(){
+    causeCodeGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.causeCodeRowData = {}
+        this.causeCodeRowData = {};
     }
 }
 
-export function openCauseCodeFindForm(pageScope, type, selectionModeMultiple){
+export function openCauseCodeFindForm(pageScope, type, selectionModeMultiple) {
     angular.element('#causeCodeQueryTab').trigger('click');
     parentScope = pageScope;
     moduleType = type;

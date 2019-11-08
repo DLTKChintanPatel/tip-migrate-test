@@ -1,4 +1,4 @@
-// LINT_TAG DA7C806306DBAD3470301F3F8464A75F2B2A71218756AED593E012C1FA55BF91
+// LINT_TAG 9D054512F6BB8D9DD982291E0C3248151C80674D04BEDB7A6E266F114F295DB2
 'use strict';
 import $log from 'hlog';
 import RiMaintenanceController from '../riMaintenance.controller';
@@ -191,12 +191,17 @@ class RiMaintenanceIdentificationController extends RiMaintenanceController {
     }
 
     enableDisableFields() {
-        console.log(this.domain.riSetup);
+
+        //The RI Maintenance screen fields should not be disabled.
+        //This is used for supervisor override and correction.
+        /*
+         console.log(this.domain.riSetup);
         this.setElementState('siteCode', this.domain.riSetup.lockSiteCode);
         this.setElementState('poNumber', this.domain.riSetup.lockPoFld);
         this.setElementState('lineNumber', this.domain.riSetup.lockPoLineFld);
         this.setElementState('wdsProject', this.domain.riSetup.lockProjectFld);
         this.setElementState('contract', this.domain.riSetup.lockContractFld);
+        */
     }
 
     activateTypeCodeSetup() {

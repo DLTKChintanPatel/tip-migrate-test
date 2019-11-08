@@ -1,19 +1,20 @@
-// LINT_TAG 6E69317BE64DEBEE81C91F746429BB0F3E779325C8A17B95CA4231C3B7A147DB
+// LINT_TAG 9787312D9DFB1423F61639EA027E391884E0F5C357686DF1D32841A18F3F1FD4
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var childScope = {};
 var multiSelect = false;
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class DmTaskCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'dmTaskCodeFindForm';
-        this.dataService = dataService
+        this.timeout = $timeout;
+        this.dataService = dataService;
         this.scope = $scope;
-        this.taskCodeListGridContainer = 'taskCodeListGridContainer'
+        this.taskCodeListGridContainer = 'taskCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         childScope = this;
@@ -49,15 +50,15 @@ class DmTaskCodeFindFormController {
         };
 
         this.taskCodeAttachSettings = {
-            "isViewOnly": true,
-            "moduleType": "G",
+            "isViewOnly":          true,
+            "moduleType":          "G",
             "canInsertAttachment": true,
-            "maxAttachmentSize": 0,
-            "allowProprietary": false,
-            "canShowProprietary": false,
-            "businessUnit": "",
-            "attachmentGrp": 0,
-            "viewingDoc": false
+            "maxAttachmentSize":   0,
+            "allowProprietary":    false,
+            "canShowProprietary":  false,
+            "businessUnit":        "",
+            "attachmentGrp":       0,
+            "viewingDoc":          false
         };
 
         this.setupAttachBars(this.taskCodeAttachSettings);
@@ -78,34 +79,33 @@ class DmTaskCodeFindFormController {
     initialize() {
         this.taskCodeListGridConfig = this.getTaskCodeListGridConfig();
         this.taskCodeListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findTaskCodes() {
         angular.element('#fndTaskCoResult').trigger('click');
         this.taskCodeListGridData = [];
         let params = {
-            dmTaskCode: this.findForm.dmTaskCode,
-            taskDesc: this.findForm.taskDesc,
-            rStatus: "A",
-            businessUnit: this.userData.businessUnit,
-            appliesToDM: this.findForm.appliesToDM == false ? 'F' : (this.findForm.appliesToDM == true ? 'T' : null)
+            "dmTaskCode":   this.findForm.dmTaskCode,
+            "taskDesc":     this.findForm.taskDesc,
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit,
+            "appliesToDM":  this.findForm.appliesToDM == false ? 'F' : (this.findForm.appliesToDM == true ? 'T' : null)
         };
         this.dataService.getDMTaskCode(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#taskCodeQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else {
+            } else {
                 this.taskCodeListGridData = data.data.dmTaskCodeList;
                 this.isOKDisabled = (!this.taskCodeListGridData || (this.taskCodeListGridData.length == 0));
             }
@@ -118,9 +118,9 @@ class DmTaskCodeFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -136,43 +136,48 @@ class DmTaskCodeFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.taskCodeRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.getTaskCodeNotesData(e.data);
             this.taskCodeRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickDmTaskCodeOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
     getTaskCodeListGridColumns(lang) {
         let columns = [
-            {            
-                alignment: 'center',
-                dataField: 'taskCode',
-                caption: lang.TASK_CODE
+            {
+                "alignment": 'center',
+                "dataField": 'taskCode',
+                "caption":   lang.TASK_CODE
             },
-            {            
-                alignment: 'center',
-                dataField: 'taskDesc',
-                caption: lang.DESCRIPTION
+            {
+                "alignment": 'center',
+                "dataField": 'taskDesc',
+                "caption":   lang.DESCRIPTION
             },
-            {            
-                alignment: 'center',
-                dataField: 'appliesToDM',
-                caption: lang.APPLIES_TO_DM
+            {
+                "alignment": 'center',
+                "dataField": 'appliesToDM',
+                "caption":   lang.APPLIES_TO_DM
             },
-            {            
-                alignment: 'center',
-                dataField: 'taskPlanCompletion',
-                caption: lang.TASK_COMPLETION
+            {
+                "alignment": 'center',
+                "dataField": 'taskPlanCompletion',
+                "caption":   lang.TASK_COMPLETION
             },
-            {            
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+            {
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
         return columns;
     }
 
@@ -209,15 +214,14 @@ class DmTaskCodeFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.taskCodeRowData = {}
+        this.findForm = {};
+        this.taskCodeRowData = {};
     }
-
 }
 
 export function openDmTaskCodeFindForm(pageScope, selectionModeMultiple, fromDmModule) {
     angular.element('#taskCodeQuery').trigger('click');
-    
+
     parentScope = pageScope;
 
     if (selectionModeMultiple) {

@@ -1,16 +1,17 @@
-// LINT_TAG B7DE6E15E3D877966520B5BCD18A742E174383657352403BC94D83ECC1C34C30
+// LINT_TAG 48E0BACAC21EB88B508926394EC8EE196930D5B5FD149CA62DBA5AA0B724BB6
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class NcTaskCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'ncTaskCodeFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.taskCodeListGridContainer = 'taskCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -108,6 +109,11 @@ class NcTaskCodeFindFormController {
             $log.info('onRowClick', e);
             this.getTaskCodeNotesData(e.data);
             this.taskCodeRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickNcTaskCodeOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

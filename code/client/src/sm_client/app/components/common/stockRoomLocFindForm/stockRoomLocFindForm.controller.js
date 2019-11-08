@@ -1,8 +1,8 @@
-// LINT_TAG 5529A76DCE038F2D5C868D69F572B1FD0A4B86DB545DEA2E07996F281CE8C0DA
+// LINT_TAG 1CB1603F0E455C3D26C2C5E7A6817C0760414B6EF314394A6AB5A24CC7752021
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -10,9 +10,10 @@ var parentScope = {};
 var multiSelect = false;
 
 class StockRoomLocFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'stockRoomLocFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.stockLocationListGridContainer = 'stockLocationListGridContainer';
         this.enums = new Enums();
@@ -87,6 +88,11 @@ class StockRoomLocFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.assetFamilyRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickAssetFamilyOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

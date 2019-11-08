@@ -1,116 +1,120 @@
-// LINT_TAG 5931AA3AFA5544BC54966077D137B854F162CBF1976A313F8CC6BFDD63C02A1C
+// LINT_TAG 85CDD635A2FE6C87ABE1462A93A6E6858022C93A645398FA4813A2D00AA81A91
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 
-class CountryCodeFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class CountryCodeFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
+        this.timeout = $timeout;
         this.name = 'countryCodeFindForm';
-        this.dataService = dataService
-        this.countryCodeListGridContainer = 'countryCodeListGridContainer'
+        this.dataService = dataService;
+        this.countryCodeListGridContainer = 'countryCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.countryCodeListGridConfig = this.getCountryCodeListGridConfig();
         this.countryCodeListGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findCountryCodeList(){
+    findCountryCodeList() {
         angular.element('#countryResult').trigger('click');
         this.countryCodeListGridData = [];
-        let params ={
-            countryCode:this.findForm.countryCode,
-            countryName:this.findForm.countryName,
-        }
+        let params = {
+            "countryCode": this.findForm.countryCode,
+            "countryName": this.findForm.countryName,
+        };
         this.dataService.findCountryCodeList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMessage').modal('show');
-            }
-            else{
+            } else {
                 this.countryCodeListGridData = data.data.gCountryCodeList;
             }
         });
     }
 
-    getCountryCodeListGridConfig(){
+    getCountryCodeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getCountryCodeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.countryCodeListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.countryCodeListGridContainer ).option( 'selection.mode', 'single' );
-            } 
+            }
             var dataGrid = getGridInstance(this.countryCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.countryCodeGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getCountryCodeListGridColumns(lang){
+    getCountryCodeListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'countryCode',
-                caption: lang.COUNTRY_CODE,
+                "alignment": 'center',
+                "dataField": 'countryCode',
+                "caption":   lang.COUNTRY_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'countryName',
-                caption: lang.COUNTRY_NAME,
+                "alignment": 'center',
+                "dataField": 'countryName',
+                "caption":   lang.COUNTRY_NAME,
             },
-        ]
+        ];
 
         return columns;
     }
 
-    countryCodeGridClickOK(){
+    countryCodeGridClickOK() {
         let dataGrid = getGridInstance(this.countryCodeListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.countryCodeFindFormGridClickOK(selectedRows);  
+        parentScope.countryCodeFindFormGridClickOK(selectedRows);
     }
 
-    countryCodeGridClickCancel(){
+    countryCodeGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
-    }   
-
+    clearFields() {
+        this.findForm = {};
+    }
 }
 
-export function openCountryCodeFindForm(pageScope, selectionModeMultiple){
+export function openCountryCodeFindForm(pageScope, selectionModeMultiple) {
     angular.element('#countryQuery').trigger('click');
     parentScope = pageScope;
 

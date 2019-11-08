@@ -1,118 +1,123 @@
-// LINT_TAG F4B78FBEE37D7A89F4D6385319A24DA3799B004488E37B633B7A7D23314FD0F7
+// LINT_TAG 58243665DEDF4A590F961551FA85265ED3C9F23FF842935D3A8DC958AED4BC5F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
 class SubscriptionIdentifierFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService){
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'subscriptionIdentifierFindForm';
-        this.dataService = dataService
-        this.subscriptionIdentifierFindFormGridContainer = 'subscriptionIdentifierFindFormGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.subscriptionIdentifierFindFormGridContainer = 'subscriptionIdentifierFindFormGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
 
-    initialize(){
+    initialize() {
         this.subscriptionIdentifierFindFormGridConfig = this.getSubscriptionIdentifierFindFormGridConfig();
         this.subscriptionIdentifierFindFormGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    findSubscriptionIdentifierList(){
+    findSubscriptionIdentifierList() {
         angular.element('#subscriptionIdentifierResult').trigger('click');
         this.subscriptionIdentifierFindFormGridData = [];
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            subscriptionIdent: this.findForm.subscriptionIdent,
-            subscriptionDesc: this.findForm.subscriptionDesc
-        }
+        let params = {
+            "businessUnit":      this.userData.businessUnit,
+            "subscriptionIdent": this.findForm.subscriptionIdent,
+            "subscriptionDesc":  this.findForm.subscriptionDesc
+        };
 
         this.dataService.findSubscriptionIdentifierList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMessage').modal('show');
-            }
-            else{
+            } else {
                 this.subscriptionIdentifierFindFormGridData = data.data.subscriptionIdentList;
             }
         });
     }
 
-    getSubscriptionIdentifierFindFormGridConfig(){
+    getSubscriptionIdentifierFindFormGridConfig() {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getSubscriptionIdentifierGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.subscriptionIdentifierFindFormGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.subscriptionIdentifierGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getSubscriptionIdentifierGridColumns(lang){
+    getSubscriptionIdentifierGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'subscriptionIdent',
-                caption: lang.SUBSCRIPTION_IDENTIFIER
+                "alignment": 'center',
+                "dataField": 'subscriptionIdent',
+                "caption":   lang.SUBSCRIPTION_IDENTIFIER
             },
             {
-                alignment: 'center',
-                dataField: 'subscriptionDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'subscriptionDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'tipDefault',
-                caption: lang.TIP_DEFAULT,
-                calculateCellValue: function (data) {
+                "alignment":          'center',
+                "dataField":          'tipDefault',
+                "caption":            lang.TIP_DEFAULT,
+                "calculateCellValue": function (data) {
                     return data.tipDefault == 'T' ? true : false;
                 }
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             }
-        ]
+        ];
 
         return columns;
     }
 
-    subscriptionIdentifierGridClickOK(){
+    subscriptionIdentifierGridClickOK() {
         let dataGrid = getGridInstance(this.subscriptionIdentifierFindFormGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.subscriptionIdentifierFindFormGridClickOK(selectedRows);  
+        parentScope.subscriptionIdentifierFindFormGridClickOK(selectedRows);
     }
 
-    subscriptionIdentifierGridClickCancel(){
+    subscriptionIdentifierGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
     }
 }
 
-export function openSubscriptionIdentifierFindForm(pageScope){
+export function openSubscriptionIdentifierFindForm(pageScope) {
     angular.element('#subscriptionIdentifierQuery').trigger('click');
     parentScope = pageScope;
 }

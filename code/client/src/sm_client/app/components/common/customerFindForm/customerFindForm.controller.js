@@ -1,17 +1,18 @@
-// LINT_TAG E7D825081D0223F512F59573008F57CAD4D5FC3188210C28EC04FF3E218AC95B
+// LINT_TAG 7A20A484EF8FAB2311827292F8AD289BF39BAEDECFE86822071415890AAF8574
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var moduleType = "";
 
 //TODO Not used as of 4/6/2018, remove this all if still not used in a year.
 
 class CustomerFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
         this.name = 'customerFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.customerListGridContainer = 'customerListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -85,6 +86,11 @@ class CustomerFindFormController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.customerRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickCustomerOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

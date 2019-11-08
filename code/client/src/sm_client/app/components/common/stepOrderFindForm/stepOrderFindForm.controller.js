@@ -1,14 +1,15 @@
-// LINT_TAG 4968D20A73FCAE6A8E5C29DCFDB11EECE114E59E3BF0ADF22F5A37CD385A73B5
+// LINT_TAG 310DDA1D9F5E67CC4AFCF37DD4370DB9ABB07DFFF462D5E25071F96AE019A949
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 var parentScope = {};
 var self;
 
 class StepOrderFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'stepOrderFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.stepOrderListGridContainer = 'stepOrderListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -82,6 +83,11 @@ class StepOrderFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.stepOrderRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.stepOrderGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

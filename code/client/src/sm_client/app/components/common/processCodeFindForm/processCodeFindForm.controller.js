@@ -1,17 +1,18 @@
-// LINT_TAG 8543203CAB75B5ED03CF599C6602CA3E9AED80E17118929383F23D47F7A208C5
+// LINT_TAG 7E84E3D6B7673874DBA1AAA3C44CB8BE499B7A60C58C3931C91603EBA021953B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import Enums from '../../common/enums';
 var parentScope = {};
 var multiSelect = false;
 var childScope = {};
 
 class ProcessCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService, messageDialogBoxService) {
         this.name = 'processCodeFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.processCodeListGridContainer = 'processCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -92,6 +93,11 @@ class ProcessCodeFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.processCodeRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.processCodeGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

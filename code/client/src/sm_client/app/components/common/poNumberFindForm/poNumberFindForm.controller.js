@@ -1,14 +1,15 @@
-// LINT_TAG B886592AD1B27F734EB3BDA091FBF24C31E07F71B91837C1C4118BC2C5EAD1E1
+// LINT_TAG 65BE282C7D700A3BBD1BC367514D24CE5199D3460179A655C97A0E6077CD66CE
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick, } from '../../grid/grid.controller';
 var parentScope = {};
 
 class PoNumberFindFormController {
-    constructor ( $stateParams, $state, $q, $scope, dataService ) {
+    constructor ( $stateParams, $state, $q, $scope, $timeout, dataService ) {
         this.name = 'poNumberFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.poNumberListGridContainer = 'poNumberListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -119,6 +120,11 @@ class PoNumberFindFormController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             this.poNumberRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickPoNumberOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

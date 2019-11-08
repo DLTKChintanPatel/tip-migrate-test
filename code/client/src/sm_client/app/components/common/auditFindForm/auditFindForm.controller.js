@@ -1,8 +1,8 @@
-// LINT_TAG 517708DED16951B2F764E8CE3509AF5B8D400C7598882839827681AA5CC77512
+// LINT_TAG ABAB8F7567974902C772E3AFD927393B8427A5AF32E1A3A12D2504740806F474
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 import { openLocationFindForm } from '../locationFindForm/locationFindForm.controller';
 import { openFactoryFindForm } from '../factoryFindForm/factoryFindForm.controller';
 import { openCustomerFindForm } from '../customerFindForm/customerFindForm.controller';
@@ -18,10 +18,11 @@ let parentScope = {};
 let multiSelect = false;
 
 class AuditFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'auditFindForm';
         this.dataService = dataService;
         this.scope = $scope;
+        this.timeout = $timeout;
         this.auditListGridContainer = 'auditListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
@@ -134,6 +135,11 @@ class AuditFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.auditRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickAuditOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

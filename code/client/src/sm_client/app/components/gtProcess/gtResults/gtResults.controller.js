@@ -1,4 +1,4 @@
-// LINT_TAG 184B49A2E3669225C288A504911DEE6D969F5549D3316C6BA14753DD0A74C31C
+// LINT_TAG 9710A63DC14735B7B6E8329ED04F03E0B97FC1A04CFF1172EA7CC5E1D90C14D
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -14,8 +14,8 @@ import {
 
 // For handling the common functionality
 class GtResultsController extends GtProcessController {
-    constructor(name,  dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice, messageDialogBoxService) {
-        super(name, dataService, gtprocessdomain, gtprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(name,  dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice, messageDialogBoxService, notificationService) {
+        super(name, dataService, gtprocessdomain, gtprocessservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.$state = $state;
         // this.fromState = $stateParams.fromState;
@@ -313,7 +313,7 @@ class GtResultsController extends GtProcessController {
 
     screenIsReadOnly() {
         let isReadOnly = false;
-        if (!this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.gtSelectRow.inspStatus == "C") {
+        if (!this.domain.gtSelectRow || !this.domain.gtSelectRow.gtsn || this.domain.gtSelectRow.inspStatus == "W" || this.domain.gtSelectRow.inspStatus == "C" || this.domain.lockedByOther) {
             isReadOnly = true;
         }
         return isReadOnly;

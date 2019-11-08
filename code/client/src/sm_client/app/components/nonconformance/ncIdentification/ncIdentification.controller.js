@@ -1,4 +1,4 @@
-// LINT_TAG 7B725444C06AEB918426676B8A8D2C20EAD12154578E6D207419DA762DC52EC8
+// LINT_TAG 76CEAB247C79AB7930B18969B6F9AC383EC94173B63403F42F0F7D0FDF2B7B57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1698,7 +1698,7 @@ class NcIdentificationController extends NonconformanceController {
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
                                 angular.element('#warningMessNcIdent').modal('show');
-                                this.setScreenViewOnly(true);
+                                this.setScreenViewOnly(false);
                             } else {
                                 if (this.notificationService) {
                                     this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);

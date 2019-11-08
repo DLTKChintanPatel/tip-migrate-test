@@ -1,215 +1,218 @@
-// LINT_TAG D70844C47A0ACED2502FFD09ADD5B0A28D323BACC075D72D3076D7FC6F84994E
+// LINT_TAG 3877B4F371B7AC78D91E859134DB9D5896CF1D1BB5B38E1320CB35411D6AC427
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 
-class DispositionCodeFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class DispositionCodeFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'dispositionCodeFindForm';
-        this.dataService = dataService
-        this.dispositionCodeListGridContainer = 'dispositionCodeListGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.dispositionCodeListGridContainer = 'dispositionCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.dispositionCodeListGridConfig = this.getDispositionCodeListGridConfig();
         this.dispositionCodeListGridData = [];
         this.findForm = {};
         this.findForm.routingReleased = true;
-
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findDispositionCode(){
+    findDispositionCode() {
         angular.element('#dispositionCodeListTab').trigger('click');
 
         this.dispositionCodeListGridData = [];
-        let params ={
-            disCode: this.findForm.disCode,
-            disLongDesc: this.findForm.disLongDesc,
-            mrpDisCode: this.findForm.mrpDisCode,
+        let params = {
+            "disCode":      this.findForm.disCode,
+            "disLongDesc":  this.findForm.disLongDesc,
+            "mrpDisCode":   this.findForm.mrpDisCode,
             // forceFailChain: this.findForm.forceFailChain,
             // forcePopupComplete: this.findForm.forcePopupComplete,
             // promptForConfigUpdate: this.findForm.promptForConfigUpdate,
             // deviceHistoryCheck: this.findForm.deviceHistoryCheck,
             // useForRework: this.findForm.useForRework,
-            // markNoNaAppr: this.findForm.markNoNaAppr, 
-            businessUnit: this.userData.businessUnit
-        }
+            // markNoNaAppr: this.findForm.markNoNaAppr,
+            "businessUnit": this.userData.businessUnit
+        };
 
-        if(this.findForm.forceFailChain != undefined){
-            if(this.findForm.forceFailChain == true){
+        if (this.findForm.forceFailChain != undefined) {
+            if (this.findForm.forceFailChain == true) {
                 params.forceFailChain = "T";
-            }else{
+            } else {
                 params.forceFailChain = "F";
             }
         }
-        if(this.findForm.forcePopupComplete != undefined){
-            if(this.findForm.forcePopupComplete == true){
+        if (this.findForm.forcePopupComplete != undefined) {
+            if (this.findForm.forcePopupComplete == true) {
                 params.forcePopupComplete = "T";
-            }else{
+            } else {
                 params.forcePopupComplete = "F";
             }
         }
-        if(this.findForm.promptForConfigUpdate != undefined){
-            if(this.findForm.promptForConfigUpdate == true){
+        if (this.findForm.promptForConfigUpdate != undefined) {
+            if (this.findForm.promptForConfigUpdate == true) {
                 params.promptForConfigUpdate = "T";
-            }else{
+            } else {
                 params.promptForConfigUpdate = "F";
             }
         }
-        if(this.findForm.deviceHistoryCheck != undefined){
-            if(this.findForm.deviceHistoryCheck == true){
+        if (this.findForm.deviceHistoryCheck != undefined) {
+            if (this.findForm.deviceHistoryCheck == true) {
                 params.deviceHistoryCheck = "T";
-            }else{
+            } else {
                 params.deviceHistoryCheck = "F";
             }
         }
-        if(this.findForm.useForRework != undefined){
-            if(this.findForm.useForRework == true){
+        if (this.findForm.useForRework != undefined) {
+            if (this.findForm.useForRework == true) {
                 params.useForRework = "T";
-            }else{
+            } else {
                 params.useForRework = "F";
             }
         }
-        if(this.findForm.markNoNaAppr != undefined){
-            if(this.findForm.markNoNaAppr == true){
+        if (this.findForm.markNoNaAppr != undefined) {
+            if (this.findForm.markNoNaAppr == true) {
                 params.markNoNaAppr = "T";
-            }else{
+            } else {
                 params.markNoNaAppr = "F";
             }
         }
 
         this.dataService.findDispositionCodeList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMessForDispositionCode').modal('show');
-            }
-            else{
+            } else {
                 this.dispositionCodeListGridData = data.data.dispositionCodeList;
             }
         });
     }
 
-    getDispositionCodeListGridConfig(){
+    getDispositionCodeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getDispositionCodeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.dispositionCodeListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.dispositionCodeListGridContainer ).option( 'selection.mode', 'single' );
-            }   
+            }
             var dataGrid = getGridInstance(this.dispositionCodeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.dispositionCodeRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.dispositionCodeRowData = e.data;
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.dispositionCodeGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getDispositionCodeListGridColumns(lang){
+    getDispositionCodeListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'disCode',
-                caption: lang.DISPOSITION_CODE,
+                "alignment": 'center',
+                "dataField": 'disCode',
+                "caption":   lang.DISPOSITION_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'disLongDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'disLongDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'mrpDisCode',
-                caption: lang.MRP_DISPOSITION_CODE,
+                "alignment": 'center',
+                "dataField": 'mrpDisCode',
+                "caption":   lang.MRP_DISPOSITION_CODE,
             },
             {
-                alignment: 'center',
-                dataField: 'forceFailChain',
-                caption: lang.FORCE_FAILURE_CHAIN,
+                "alignment": 'center',
+                "dataField": 'forceFailChain',
+                "caption":   lang.FORCE_FAILURE_CHAIN,
             },
             {
-                alignment: 'center',
-                dataField: 'forcePopupComplete',
-                caption: lang.FORCE_POPUP_COMPLETE,
+                "alignment": 'center',
+                "dataField": 'forcePopupComplete',
+                "caption":   lang.FORCE_POPUP_COMPLETE,
             },
             {
-                alignment: 'center',
-                dataField: 'promptForConfigUpdate',
-                caption: lang.PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE,
+                "alignment": 'center',
+                "dataField": 'promptForConfigUpdate',
+                "caption":   lang.PROMPT_USER_FOR_TRACEABLE_CONFIGURATION_UPDATE,
             },
             {
-                alignment: 'center',
-                dataField: 'deviceHistoryCheck',
-                caption: lang.DEVICE_HISTORY_EXCEPTION_CHECKING,
+                "alignment": 'center',
+                "dataField": 'deviceHistoryCheck',
+                "caption":   lang.DEVICE_HISTORY_EXCEPTION_CHECKING,
             },
             {
-                alignment: 'center',
-                dataField: 'useForRework',
-                caption: lang.USED_FOR_QUALIFYING_EXCESSIVE_REWORK,
+                "alignment": 'center',
+                "dataField": 'useForRework',
+                "caption":   lang.USED_FOR_QUALIFYING_EXCESSIVE_REWORK,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-           
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    dispositionCodeGridClickOK(){
-        if(multiSelect){
+    dispositionCodeGridClickOK() {
+        if (multiSelect) {
             let dataGrid = getGridInstance(this.dispositionCodeListGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
             parentScope.dispositionCodeFindFormMultipleGridClickOK(selectedRows);
-        }
-        else{
+        } else {
             parentScope.dispositionCodeFindFormGridClickOK(this.dispositionCodeRowData);
         }
     }
 
-    dispositionCodeGridClickCancel(){
+    dispositionCodeGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.dispositionCodeRowData = {}
+        this.dispositionCodeRowData = {};
     }
 }
 
-export function openDispositionCodeFindForm(pageScope, selectionModeMultiple){
+export function openDispositionCodeFindForm(pageScope, selectionModeMultiple) {
     angular.element('#dispositionCodeQueryTab').trigger('click');
     parentScope = pageScope;
 

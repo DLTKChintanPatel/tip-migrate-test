@@ -1,4 +1,4 @@
-// LINT_TAG A4DE31DD731B66561F20CCC2CEF53FA2A92DE665F2C4504A64C2DEA070961D4A
+// LINT_TAG F6044E612A46CD5E2E77E4AB3D24479FAF8AE3DE93A461B3EE8C0767010656B6
 'use strict';
 import $log from 'hlog';
 
@@ -17,6 +17,7 @@ class GtProcessDomain {
         this.newRecord = false;
         this.selectedGtProcessData = [];
         this.toolCriteria = [];
+        this.lockedSn = 0;
         this.gtCritRequiredTools = [];
         this.gtToolUsageData = [];
     }

@@ -1,15 +1,16 @@
-// LINT_TAG 26AD184B90CA45D570DE3D4857F6EE29CF8DEF5CA98140A07BE110ED795DD718
+// LINT_TAG BB77BF03407484270C40A97016687EC435823BC98D12CE705E15360B2DCD852A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var currentScope = {};
 
 class RouteCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'routeCodeFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.routeCodeListGridContainer = 'routeCodeListGridContainer';
         this.routeCodeStepListGridContainer = 'routeCodeStepListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -144,6 +145,11 @@ class RouteCodeFindFormController {
             $log.info('onRowClick', e);
             this.routeCodeRowData = e.data;
             this.loadRouteCodeStepOperations();
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.routeCodeGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

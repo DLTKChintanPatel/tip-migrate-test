@@ -1,4 +1,4 @@
-// LINT_TAG E5C728876F9E9884F82D34711F1886FCEB8C8D3638F332FE2E17C40A2CB436ED
+// LINT_TAG 2955C330F885D5A3DCBDE59AF25D4F6010F6CFF602BF978EE10F876E144ED84A
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -390,7 +390,7 @@ class CaClosureController extends CorrectiveActionController {
                         this.resetMemoTextFlags();
                         this.domain.setIsCaCreating(false);
                         this.domain.setIsCaUpdating(false);
-                        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                             this.unlockCa(this.domain.getCaRecord().casn);
                         }
                     }
@@ -531,6 +531,10 @@ class CaClosureController extends CorrectiveActionController {
         }
     }
 
+    getIsStatusViewOnly () {
+        return this.isCaViewOnly || super.objectIsEmpty( this.caRecord );
+    }
+
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.closureAttachSettings.isViewOnly = true;
@@ -643,7 +647,7 @@ class CaClosureController extends CorrectiveActionController {
                 this.setScreenViewOnly();
                 this.domain.setIsCaCreating(false);
                 this.domain.setIsCaUpdating(false);
-                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                     this.unlockCa(this.domain.getCaRecord().casn);
                 }
                 this.domain.currentGridResults[this.domain.currentCaRecordIndex] = this.caData.caResults;

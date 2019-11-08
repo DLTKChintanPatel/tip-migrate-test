@@ -1,4 +1,4 @@
-// LINT_TAG 397E3E7EAD05E2D40BC24E2C9267C2CBF57FE78FCDC732DB3A38B5C3A6A3B420
+// LINT_TAG 66103FF6EE2D214C8C81EDD2DCB6F209E7637472DFF682FC24002D174A99F94C
 
 'use strict';
 import $log from 'hlog';
@@ -1161,7 +1161,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         $log.info( 'updateViews' );
         this.domain.setIsCaCreating( false );
         this.domain.setIsCaUpdating( false );
-        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+        if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
             this.unlockCa(this.domain.getCaRecord().casn);
         }
         this.caLineItemOrig = jQuery.extend( true, {}, this.caLineItem );

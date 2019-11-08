@@ -1,4 +1,4 @@
-// LINT_TAG F2A30CF9760BAC57508444B4FCE44B4C7438A6D272F1BD5B9652B6B0C48A199A
+// LINT_TAG 43A503C75AFDCD68DDCDE69FD0582132F45C374FF88F0273EE26F78934E9D0E6
 'use strict';
 import $log from 'hlog';
 import CorrectiveActionController from '../correctiveAction.controller';
@@ -812,7 +812,7 @@ class CaFollowUpController extends CorrectiveActionController {
                             this.domain.setIsCaUpdating( false );
                             this.caRecord = this.caData.caResults = angular.copy( data.caRecord );
                             this.domain.setCaRecord( this.caRecord );
-                            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                 this.unlockCa(this.domain.getCaRecord().casn);
                             }
                             super.setHeaderInfo( this.caRecord, this.parentScope );

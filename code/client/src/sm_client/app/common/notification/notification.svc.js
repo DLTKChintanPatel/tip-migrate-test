@@ -1,4 +1,4 @@
-// LINT_TAG 74BF241E3E54AA773D795AC0F7D10379C5F8BE82E553CE58100F05634F0A9E4F
+// LINT_TAG FF4635F3CD936768FD91E876F2DD53D1C1363EE673CA88D22DD963A701B1DA59
 export var protocol = 'ws';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
@@ -64,9 +64,14 @@ export class NotificationService {
     getSubscription(topic, scope) {
         let length = this.TopicSubscibers.length;
         for (let i = 0; i < length; i++) {
-            if (this.TopicSubscibers[i].topic == topic &&
-                angular.equals(this.TopicSubscibers[i].scope, scope)) {
-                return this.TopicSubscibers[i];
+            if (this.TopicSubscibers[i].topic == topic) {
+                if (this.TopicSubscibers[i].scope.name && scope.name) {
+                    if (this.TopicSubscibers[i].scope.name == scope.name) {
+                        return this.TopicSubscibers[i];
+                    }
+                } else {
+                    return this.TopicSubscibers[i];
+                }
             }
         }
     }
