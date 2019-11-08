@@ -1,4 +1,4 @@
-// LINT_TAG C1B9F1E2C8B52E0EF60270AD1CAC568A51ACC1549F8745341EEFE1EF7EFA8E79
+// LINT_TAG 2EC7885313D709B8F5075FE5B9C5292F3CE4E1E36EDB2D5AB6172E4B5C5AE9C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -146,6 +146,7 @@ import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewRequestDTO;
 import com.tiptech.tipqadatamodel.dto.SrQICRanksPreviewResponseDTO;
 import com.tiptech.tipqadatamodel.dto.SubtierSupplierListItemDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes.EMAIL_TYPE;
 import com.tiptech.tipqadatamodel.util.EnumTypes.MODULE_NAME;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
@@ -2314,5 +2315,125 @@ public class SupplierMasterService {
         }
         return response;
     }
+   
+   public VendorContactDTO getReportEmail(String supplier, String siteCode, String busUnit, String type) {
+        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode( userInfo.getBusinessUnit() );
+        List<String> buList = new ArrayList();
+        buList.add(busUnit);
+        if(StringUtils.isNotBlank(buInfo.getParentBU()) && !busUnit.equals(buInfo.getParentBU())) {
+            buList.add(buInfo.getParentBU());
+        }
+        
+        VendorContactDTO result = null;
+        // try provided site code first
+        boolean hasAddress = false;
+        VendorContactDTO res = null;
+        if(StringUtils.isNotBlank(siteCode)) {
+            
+            res = supplierMasterDAO.getVendorContactInfo(supplier, siteCode, buList);
+            if(res != null && "Q".equals(type) && StringUtils.isNotBlank(res.getContact2Email())) {
+                hasAddress = true;
+                result = res;
+            }
+            if(res != null && "R".equals(type) && StringUtils.isNotBlank(res.getvQualEmail())) {
+                hasAddress = true;
+                result = res;
+            }
+        }
+        if(!hasAddress) {
+            // Try for report site
+            List<VendorContactDTO> vlist = supplierMasterDAO.getVendorContactList(supplier, buList);
+            for(VendorContactDTO dto : vlist) {
+                if("T".equals(dto.getUseForReports())) {
+                    res = dto;
+                    break;
+                }
+            }
+            if(res != null && "Q".equals(type) && StringUtils.isNotBlank(res.getContact2Email())) {
+                hasAddress = true;
+                result = res;
+            }
+            if(res != null && "R".equals(type) && StringUtils.isNotBlank(res.getvQualEmail())) {
+                hasAddress = true;
+                result = res;
+            }
+            if(!hasAddress) {
+                // take first one with valid address of type needed
+                for(VendorContactDTO dto : vlist) {
+                    if(dto != null && "Q".equals(type) && StringUtils.isNotBlank(dto.getContact2Email())) {
+                        hasAddress = true;
+                        result = dto;
+                        break;
+                    }
+                    if(dto != null && "R".equals(type) && StringUtils.isNotBlank(dto.getvQualEmail())) {
+                        hasAddress = true;
+                        result = dto;
+                        break;
+                    }
+                }
+            }
+        }
+        return result;
+   }
+   
+   public VendorContactDTO getReportEmail(Session session, String supplier, String siteCode, String busUnit, String type) {
+        SupplierBySiteCodeDTO buInfo = supplierMasterDAO.getSupplierBySiteCode( session, busUnit );
+        List<String> buList = new ArrayList();
+        buList.add(busUnit);
+        if(StringUtils.isNotBlank(buInfo.getParentBU()) && !busUnit.equals(buInfo.getParentBU())) {
+            buList.add(buInfo.getParentBU());
+        }
+        
+        VendorContactDTO result = null;
+        // try provided site code first
+        boolean hasAddress = false;
+        VendorContactDTO res = null;
+        if(StringUtils.isNotBlank(siteCode)) {
+            
+            res = supplierMasterDAO.getVendorContactInfo(session, supplier, siteCode, buList);
+            if(res != null && "Q".equals(type) && StringUtils.isNotBlank(res.getContact2Email())) {
+                hasAddress = true;
+                result = res;
+            }
+            if(res != null && "R".equals(type) && StringUtils.isNotBlank(res.getvQualEmail())) {
+                hasAddress = true;
+                result = res;
+            }
+        }
+        if(!hasAddress) {
+            // Try for report site
+            List<VendorContactDTO> vlist = supplierMasterDAO.getVendorContactList(session, supplier, buList);
+            for(VendorContactDTO dto : vlist) {
+                if("T".equals(dto.getUseForReports())) {
+                    res = dto;
+                    break;
+                }
+            }
+            if(res != null && "Q".equals(type) && StringUtils.isNotBlank(res.getContact2Email())) {
+                hasAddress = true;
+                result = res;
+            }
+            if(res != null && "R".equals(type) && StringUtils.isNotBlank(res.getvQualEmail())) {
+                hasAddress = true;
+                result = res;
+            }
+            if(!hasAddress) {
+                // take first one with valid address of type needed
+                for(VendorContactDTO dto : vlist) {
+                    if(dto != null && "Q".equals(type) && StringUtils.isNotBlank(dto.getContact2Email())) {
+                        hasAddress = true;
+                        result = dto;
+                        break;
+                    }
+                    if(dto != null && "R".equals(type) && StringUtils.isNotBlank(dto.getvQualEmail())) {
+                        hasAddress = true;
+                        result = dto;
+                        break;
+                    }
+                }
+            }
+        }
+        return result;
+   }
 
 }

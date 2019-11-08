@@ -1,4 +1,4 @@
-// LINT_TAG 77ACC3B59BE95898E3A7DEAA3986A917EDFB18B1464089A34C3D774E03EDE3CA
+// LINT_TAG F800CFEEBB10816EDB8BE82E99AA73BE9DA842120EC87C4726A9FF8950F917E1
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -153,6 +153,11 @@ public class AttachmentsDAO extends BaseDAO {
     //  very large (mutiple mb each)
     @Transactional
     public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getAttachmentList(session, aRequest);
+    }
+    
+    public List<AttachmentResponseDTO> getAttachmentList(Session session, AttachmentRequestDTO aRequest) throws SQLException {
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
             throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
         }
@@ -173,8 +178,7 @@ public class AttachmentsDAO extends BaseDAO {
         
         logger.debug(sql.toString());
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
         query.setParameter("R_STATUS", aRequest.getrStatus());
