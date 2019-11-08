@@ -148,7 +148,7 @@ class RiDefaultCriteriaController extends ComponentController {
             "businessUnit":        this.userData.masterBusinessUnit ? this.userData.masterBusinessUnit : this.userData.businessUnit,
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
+            // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG" ]
         };
 
         this.setupAttachBars(this.dmTemplateAttachmentSettings);
