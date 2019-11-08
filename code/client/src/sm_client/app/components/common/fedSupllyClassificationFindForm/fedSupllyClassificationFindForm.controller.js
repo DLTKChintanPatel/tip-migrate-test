@@ -1,8 +1,8 @@
-// LINT_TAG D4076316EA864FD3C21C28424F0B6122017F2E2AB69A63A632A68F31A2058A76
+// LINT_TAG 27037199C72CDEBB604A96115BB9A95719DED4AF19C444346E9E4D37DF5F3C4E
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -10,9 +10,10 @@ var parentScope = {};
 var multiSelect = false;
 
 class FedSupllyClassificationFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'fedSupllyClassificationFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.fedSupllyClassificationListGridContainer = 'fedSupllyClassificationListGridContainer';
         this.enums = new Enums();
@@ -26,25 +27,25 @@ class FedSupllyClassificationFindFormController {
     initialize() {
         this.fedSupllyClassificationListGridConfig = this.getFedSupllyClassificationListGridConfig();
         this.fedSupllyClassificationListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findfedSupllyClassificationCodes() {
         angular.element('#findfedSupllyClassificationList').trigger('click');
         this.fedSupllyClassificationListGridData = [];
         let params = {
-            fedSupplyClass: this.findForm.fedSupplyClass,
-            fedSupplyClassDesc: this.findForm.fedSupplyClassDesc,
-            businessUnit: this.userData.businessUnit,
-        }
+            "fedSupplyClass":     this.findForm.fedSupplyClass,
+            "fedSupplyClassDesc": this.findForm.fedSupplyClassDesc,
+            "businessUnit":       this.userData.businessUnit,
+        };
         this.dataService.listFederalSupplyClassification(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
@@ -53,7 +54,7 @@ class FedSupllyClassificationFindFormController {
             } else {
                 this.fedSupllyClassificationListGridData = data.data.gtFedSupplyClassList;
                 if (!this.fedSupllyClassificationListGridData || !(this.fedSupllyClassificationListGridData.length > 0)) {
-                    this.isOKDisabled = true
+                    this.isOKDisabled = true;
                 }
             }
         });
@@ -65,9 +66,9 @@ class FedSupllyClassificationFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -78,11 +79,16 @@ class FedSupllyClassificationFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.fedSupllyClassificationRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.fedSupllyClassificationRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickfedSupllyClassificationOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
@@ -91,17 +97,17 @@ class FedSupllyClassificationFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyClass',
-                "caption": lang.FEDERAL_SUPPLY_CLASSIFICATION
+                "caption":   lang.FEDERAL_SUPPLY_CLASSIFICATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyClassDesc',
-                "caption": lang.DESCRIPTION
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption": lang.BUSINESS_UNIT
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -111,7 +117,6 @@ class FedSupllyClassificationFindFormController {
         let dataGrid = getGridInstance(this.fedSupllyClassificationListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.fedSupllyClassificationFindFormGridClickOK(selectedRows);
-
     }
 
     fedSupllyClassificationGridClickCancel() {
@@ -119,8 +124,8 @@ class FedSupllyClassificationFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.fedSupllyClassificationRowData = {}
+        this.findForm = {};
+        this.fedSupllyClassificationRowData = {};
     }
 
     drilldownFedSupllyClassification(index) {
@@ -163,8 +168,8 @@ class FedSupllyClassificationFindFormController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }

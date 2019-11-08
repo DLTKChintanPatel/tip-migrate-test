@@ -1,4 +1,4 @@
-// LINT_TAG 7B725444C06AEB918426676B8A8D2C20EAD12154578E6D207419DA762DC52EC8
+// LINT_TAG 76CEAB247C79AB7930B18969B6F9AC383EC94173B63403F42F0F7D0FDF2B7B57
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1217,6 +1217,7 @@ class NcIdentificationController extends NonconformanceController {
 
     tracebilityModal() {
         this.isTracebilityUpdating = true;
+        this.traceByLotGridCanEdit = true;
         this.getSerialCreate();
     }
 
@@ -1305,14 +1306,15 @@ class NcIdentificationController extends NonconformanceController {
                 this.ncSerialMasterList =  data.data.ncSerialMasterList;
                 if (this.isTracebilityUpdating) {
                     if (!this.disTraceability && this.ncSerialCreateList && this.ncSerialCreateList.length > 0 ) {
-                        this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
-                        angular.element('#warningMessNcIdent').modal('show');
+                        // this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
+                        // angular.element('#warningMessNcIdent').modal('show');
+                        this.traceByLotGridCanEdit = false;
                     } else {
                         this.clickTracebilityModal = true;
-                        angular.element('#traceByLot').modal('show');
-                        this.loadTraceBySerialGridData();
-                        this.loadTraceByLotGrid();
                     }
+                    angular.element('#traceByLot').modal('show');
+                    this.loadTraceBySerialGridData();
+                    this.loadTraceByLotGrid();
                 } else if (this.isSerialUpdating) {
                     // if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
                     //     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
@@ -1363,6 +1365,11 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     traceByLotOk() {
+        if (!this.traceByLotGridCanEdit) {
+            angular.element('#traceByLot').modal('hide');
+            this.traceByLotGridCanEdit = true;
+            return;
+        }
         let dataGrid = getGridInstance(this.traceByLotGridContainer);
         let self = this;
         $log.info('traceByLotOk');
@@ -1691,7 +1698,7 @@ class NcIdentificationController extends NonconformanceController {
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
                                 angular.element('#warningMessNcIdent').modal('show');
-                                this.setScreenViewOnly(true);
+                                this.setScreenViewOnly(false);
                             } else {
                                 if (this.notificationService) {
                                     this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);

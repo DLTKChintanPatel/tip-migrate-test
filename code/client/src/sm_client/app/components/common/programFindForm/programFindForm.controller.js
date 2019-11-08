@@ -1,187 +1,190 @@
-// LINT_TAG 72D3C84598B57C96277165AB6ED7DF8AB29A11BC0C1B161B6C7593BC12FEF671
+// LINT_TAG 65A8F82894161F0E766FA26CBF77C0AC2B62424011895D919FC296D554F356B0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 
 var parentScope = {};
 var lookupParams = {};
 var multiSelect = false;
 var currentScope = null;
 
-class ProgramFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class ProgramFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'programFindForm';
-        this.dataService = dataService
+        this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
-        this.programListGridContainer = 'programListGridContainer'
+        this.programListGridContainer = 'programListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
 
-    initialize(){
+    initialize() {
         this.programListGridData = [];
-        this.findForm ={}
-        this.findForm.fracas = "F"
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.findForm.fracas = "F";
+        this.isOKDisabled = false;
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
-            return true
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
+            return true;
         }
-        return false
+        return false;
     }
 
-    findProgramCodes(){
+    findProgramCodes() {
         angular.element('#fprogResult').trigger('click');
         this.programListGridData = [];
-        let params ={
-            programCode: this.findForm.program? this.findForm.program.toUpperCase():"",
-            description: this.findForm.description,
-            businessUnit: this.userData.businessUnit,
-//            appliesToFracas: this.findForm.fracas,
-            useContractToProgram: (lookupParams.useContractToProgram && lookupParams.useContractToProgram == "T")? "T": "F",
-            contract: (lookupParams.contract)? lookupParams.contract: "",
-            useProjectToProgram: (lookupParams.useProjectToProgram && lookupParams.useProjectToProgram == "T")? "T": "F",
-            project: (lookupParams.project)? lookupParams.project: "",
-            useChTypeToProgram: (lookupParams.useChTypeToProgram && lookupParams.useChTypeToProgram == "T")? "T": "F",
-            chType: (lookupParams.chType)? lookupParams.chType: ""
-        }
+        let params = {
+            "programCode":          this.findForm.program ? this.findForm.program.toUpperCase() : "",
+            "description":          this.findForm.description,
+            "businessUnit":         this.userData.businessUnit,
+            //            appliesToFracas: this.findForm.fracas,
+            "useContractToProgram": (lookupParams.useContractToProgram && lookupParams.useContractToProgram == "T") ? "T" : "F",
+            "contract":             (lookupParams.contract) ? lookupParams.contract : "",
+            "useProjectToProgram":  (lookupParams.useProjectToProgram && lookupParams.useProjectToProgram == "T") ? "T" : "F",
+            "project":              (lookupParams.project) ? lookupParams.project : "",
+            "useChTypeToProgram":   (lookupParams.useChTypeToProgram && lookupParams.useChTypeToProgram == "T") ? "T" : "F",
+            "chType":               (lookupParams.chType) ? lookupParams.chType : ""
+        };
 
-        if(this.findForm.appliesToFracas != undefined){
-            if(this.findForm.appliesToFracas == true){
+        if (this.findForm.appliesToFracas != undefined) {
+            if (this.findForm.appliesToFracas == true) {
                 params.appliesToFracas = "T";
-            }else{
+            } else {
                 params.appliesToFracas = "F";
             }
         }
 
         this.dataService.getProgramList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#programQuery').modal('hide');
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.programListGridConfig = this.getProgramListGridConfig();
                 this.programListGridData = data.data.programCodes;
-                if(!this.programListGridData || !(this.programListGridData.length > 0) ){
-                    this.isOKDisabled = true
-                }
-                else{
-                    this.isOKDisabled = false
+                if (!this.programListGridData || !(this.programListGridData.length > 0) ) {
+                    this.isOKDisabled = true;
+                } else {
+                    this.isOKDisabled = false;
                 }
             }
         });
     }
 
-    getProgramListGridConfig(){
+    getProgramListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getProgramListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
             superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.programListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.programListGridContainer ).option( 'selection.mode', 'single' );
-            }  
+            }
             var dataGrid = getGridInstance(this.programListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.programRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.programRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickProgramOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
-    getProgramListGridColumns(lang){
+    getProgramListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'programCode',
-                caption: lang.PROGRAM_CODE
+                "alignment": 'center',
+                "dataField": 'programCode',
+                "caption":   lang.PROGRAM_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'programDesc',
-                caption: lang.DESCRIPTION
+                "alignment": 'center',
+                "dataField": 'programDesc',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'appliesToFracas',
-                caption: 'Applies To FRACAS',
-                dataType: 'boolean',
-                calculateCellValue: function (data) {
-                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true)? true: false;
+                "alignment":          'center',
+                "dataField":          'appliesToFracas',
+                "caption":            'Applies To FRACAS',
+                "dataType":           'boolean',
+                "calculateCellValue": function (data) {
+                    let cellvalue = (data.appliesToFracas == 'T' || data.appliesToFracas == true) ? true : false;
                     return cellvalue;
                 },
             },
             {
-                alignment: 'center',
-                dataField: 'useAutogenTraceInRi',
-                caption: lang.AUTO_GENERATED_TYRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM
+                "alignment": 'center',
+                "dataField": 'useAutogenTraceInRi',
+                "caption":   lang.AUTO_GENERATED_TYRACE_CODES_IF_ACTIVATED_WILL_BE_APPLIED_TO_RECEIVERS_FOR_THIS_PROGRAM
             },
             {
-                alignment: 'center',
-                dataField: 'useProgramMrbAppr',
-                caption: lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM
+                "alignment": 'center',
+                "dataField": 'useProgramMrbAppr',
+                "caption":   lang.USE_PROGRAM_TO_NCR_RELATION_FOR_APPROVING_THIS_PROGRAM
             },
 
         ];
         return columns;
     }
 
-    clickProgramOkFunction(){
+    clickProgramOkFunction() {
         let dataGrid = getGridInstance(this.programListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.programFindFormGridClickOK(selectedRows)
-        angular.element("#programQuery").modal("hide")
+        parentScope.programFindFormGridClickOK(selectedRows);
+        angular.element("#programQuery").modal("hide");
     }
 
-    programGridClickCancel(){
+    programGridClickCancel() {
         this.clearFields();
-        if(parentScope.programFindFormClickCancel) {
+        if (parentScope.programFindFormClickCancel) {
             parentScope.programFindFormClickCancel();
         }
     }
 
-    clearFields(){
-        this.findForm ={}
-        this.findForm.program = ""
-        this.findForm.description=""
-        this.findForm.fracas = false
-        this.programRowData = {}
+    clearFields() {
+        this.findForm = {};
+        this.findForm.program = "";
+        this.findForm.description = "";
+        this.findForm.fracas = false;
+        this.programRowData = {};
     }
-
 }
 
-export function openProgramFindForm(pageScope, params, selectionModeMultiple){
+export function openProgramFindForm(pageScope, params, selectionModeMultiple) {
     angular.element('#fprogQuery').trigger('click');
     parentScope = pageScope;
     if (params) {
         lookupParams = params;
     } else {
-        lookupParams ={};
+        lookupParams = {};
     }
 
     if ( selectionModeMultiple ) {

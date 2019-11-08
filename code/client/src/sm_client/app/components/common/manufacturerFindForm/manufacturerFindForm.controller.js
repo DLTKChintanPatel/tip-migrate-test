@@ -1,14 +1,15 @@
-// LINT_TAG 79A26AFB4FEBF10130A55BF3601CA2AB374BFD8E28E4256C122006DA1CA8FC5C
+// LINT_TAG EE417F3F152A0BBE3CD93E9E108EC5F935444658448168C071E01EE3E2B6300D
 
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
 class ManufacturerFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'manufacturerFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.manufacturerListGridContainer = 'manufacturerListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -72,6 +73,11 @@ class ManufacturerFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.manufacturerRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.manufacturerGridClickOK();
+                }, 0);
+            }
         };
         return gridConfig;
     }

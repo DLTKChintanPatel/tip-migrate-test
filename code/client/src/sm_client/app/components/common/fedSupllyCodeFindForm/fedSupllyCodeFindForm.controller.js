@@ -1,8 +1,8 @@
-// LINT_TAG 5C05744E20265063842E2EA6B5E297888943356CC5D595BB6832216736B040D
+// LINT_TAG F90100ED6BF31C52F1BF6B08D10C3BDA629709506B19B4E2D11137B78452BA6C
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -10,11 +10,12 @@ var parentScope = {};
 var multiSelect = false;
 
 class FedSupplyCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'fedSupplyCodeFindForm';
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
-        this.fedSupplyCodeListGridContainer = 'fedSupplyCodeListGridContainer'
+        this.fedSupplyCodeListGridContainer = 'fedSupplyCodeListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
         this.$compile = $compile;
@@ -26,25 +27,25 @@ class FedSupplyCodeFindFormController {
     initialize() {
         this.fedSupplyCodeListGridConfig = this.getFedSupplyCodeListGridConfig();
         this.fedSupplyCodeListGridData = [];
-        this.findForm = {}
-        this.isOKDisabled = false
+        this.findForm = {};
+        this.isOKDisabled = false;
     }
 
     isNullOrEmpty(field) {
         if (field == '' || field == null || field == 0) {
-            return true
+            return true;
         }
-        return false
+        return false;
     }
 
     findfedSupplyCodeCodes() {
         angular.element('#findfedSupplyCodeQueryResultList').trigger('click');
         this.fedSupplyCodeListGridData = [];
         let params = {
-            fedSupplyCode: this.findForm.fedSupplyCode,
-            fedSupplyCodeDesc: this.findForm.fedSupplyCodeDesc,
-            businessUnit: this.userData.businessUnit,
-        }
+            "fedSupplyCode":     this.findForm.fedSupplyCode,
+            "fedSupplyCodeDesc": this.findForm.fedSupplyCodeDesc,
+            "businessUnit":      this.userData.businessUnit,
+        };
         this.dataService.listFederalSupplyCode(params).then(data => {
             if (data.data.message) {
                 this.warningMessage = data.data.message;
@@ -53,7 +54,7 @@ class FedSupplyCodeFindFormController {
             } else {
                 this.fedSupplyCodeListGridData = data.data.gtFedSupplyCodeList;
                 if (!this.fedSupplyCodeListGridData || !(this.fedSupplyCodeListGridData.length > 0)) {
-                    this.isOKDisabled = true
+                    this.isOKDisabled = true;
                 }
             }
         });
@@ -65,9 +66,9 @@ class FedSupplyCodeFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
         gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
@@ -83,11 +84,16 @@ class FedSupplyCodeFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.fedSupplyCodeRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.fedSupplyCodeRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickfedSupplyCodeOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
@@ -96,17 +102,17 @@ class FedSupplyCodeFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyCode',
-                "caption": lang.FEDERAL_SUPPLY_CODE
+                "caption":   lang.FEDERAL_SUPPLY_CODE
             },
             {
                 "alignment": 'center',
                 "dataField": 'fedSupplyCodeDesc',
-                "caption": lang.DESCRIPTION
+                "caption":   lang.DESCRIPTION
             },
             {
                 "alignment": 'center',
                 "dataField": 'businessUnit',
-                "caption": lang.BUSINESS_UNIT
+                "caption":   lang.BUSINESS_UNIT
             }
         ];
         return columns;
@@ -123,8 +129,8 @@ class FedSupplyCodeFindFormController {
     }
 
     clearFields() {
-        this.findForm = {}
-        this.fedSupplyCodeRowData = {}
+        this.findForm = {};
+        this.fedSupplyCodeRowData = {};
     }
 
     drilldownFedSupplyCode(index) {
@@ -167,13 +173,12 @@ class FedSupplyCodeFindFormController {
             let userData = this.dataService.getUser().getUserData();
             let params = {
                 "drilldownValue": value,
-                "businessUnit": userData.businessUnit,
-                "drilldownType": type
+                "businessUnit":   userData.businessUnit,
+                "drilldownType":  type
             };
             showInfoDrilldown(this, caption, params);
         }
     }
-
 }
 
 export function openFedSupplyCodeFindForm(pageScope, selectionModeMultiple) {

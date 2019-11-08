@@ -1,8 +1,8 @@
-// LINT_TAG 6B01498768AB3C2539D1D440BF493B9F9639A4419A714000236DCE60C9E42201
+// LINT_TAG 154DC6D2E645A4F8942120B05A8EB60FB7A1C7608360902F186786BE4E05D68B
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 
@@ -163,6 +163,9 @@ class AlternatePartFindFormController {
         gridConfig.onRowClick = (e) => {
             $log.info('onRowClick', e);
             this.alternatePartRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.alternatePartGridClickOK();
+            }
         };
         return gridConfig;
     }

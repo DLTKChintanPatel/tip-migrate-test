@@ -1,4 +1,4 @@
-// LINT_TAG EEB107C654878A5FC66F49F4834407B66951219334415D97A392DEE5C4B49F3C
+// LINT_TAG DB3EC75A91C21A0C9933D532A4AE9A844B52EBDD99EECF9707D7C6D3B2D1FE9E
 'use strict';
 import $log from 'hlog';
 import GtProcessController from '../gtProcess.controller';
@@ -6,8 +6,8 @@ import GridController from '../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 
 class GtProcessListController extends GtProcessController {
-    constructor ( gtProcessListService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService) {
-        super("gtProcessList", dataService, gtprocessdomain, gtProcessListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor ( gtProcessListService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, messageDialogBoxService, notificationService) {
+        super("gtProcessList", dataService, gtprocessdomain, gtProcessListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
 
         this.gtProcessListService = gtProcessListService;
 

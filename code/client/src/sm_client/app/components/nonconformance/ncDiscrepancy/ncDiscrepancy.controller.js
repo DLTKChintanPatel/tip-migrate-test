@@ -1,4 +1,4 @@
-// LINT_TAG 3E0C2B0B99B21CF34BEE817AD9AEEEDED1BD9FBBBB1671025A7878BF15DE0D7E
+// LINT_TAG 82583D1A84543A617988D26854FC1AC1DDF77EDB038F081F1EFD41F1DD29AE5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -826,7 +826,7 @@ class ncDiscrepancyController extends NonconformanceController {
             } else {
                 if (this.domain.currentSelectedLetter) {
                     currentNumber = this.getNumberFromLetter(this.domain.currentSelectedLetter);
-                }
+            }
                 this.ncLineItem = this.getNCLine( currentNumber );
             }
             this.checkModifyNcline();
@@ -2590,7 +2590,7 @@ class ncDiscrepancyController extends NonconformanceController {
                             } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
                                 this.warningMessage = this.generateRecordLockInfoMessage(data);
                                 angular.element('#warningMessNcDiscrep').modal('show');
-                                this.setScreenViewOnly(true);
+                                this.setScreenViewOnly(false);
                             } else {
                                 if (this.notificationService) {
                                     this.notificationService.subscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);

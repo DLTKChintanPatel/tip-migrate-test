@@ -1,8 +1,8 @@
-// LINT_TAG 2C9DD0821E672FDA120035F6DE93914E7B1B68659404F7D3C7CD52141BC53E1D
+// LINT_TAG 3E95CD690724515190032880AE31207B59FB24024873E458317F5CCBAC63376F
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 import Enums from '../../common/enums';
 
@@ -11,10 +11,11 @@ var multiSelect = false;
 var additionalParams = {};
 
 class LoginIdFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService) {
         this.name = 'loginIdFindForm';
         this.dataService = dataService;
         this.scope = $scope;
+        this.timeout = $timeout;
         this.loginIdListGridContainer = 'loginIdListGridContainer';
         this.enums = new Enums();
         this.$scope = $scope;
@@ -97,6 +98,11 @@ class LoginIdFindFormController {
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.loginIdRowData = e.data;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickLoginIdOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

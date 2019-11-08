@@ -1,4 +1,4 @@
-// LINT_TAG 96DA2B6A59D601BDD811983EF92DDAA59D147EA768B0C0E3463B3BB55A5ABD22
+// LINT_TAG 21DD69999FBEEFADB6F1B699EB9E6FB46655D136D8F84BDACFD433ABDA8B6BAC
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -6,6 +6,7 @@ import ComponentController from '../../components.controller';
 import {
     gridGetSelectedRowKeys,
     getGridInstance,
+    gridDoubleClick,
     gridGetRowIndexByKey
 } from '../../grid/grid.controller';
 
@@ -16,6 +17,7 @@ class PartFamilyFindFormController extends ComponentController {
     constructor($stateParams, $state, $q, $scope, dataService, $timeout, messageDialogBoxService) {
         super('partFamilyFindForm', dataService, $state, $q, $scope);
         this.dataService = dataService;
+        this.timeout = $timeout;
         this.scope = $scope;
         this.messageDialogBoxService = messageDialogBoxService;
         this.partFamilyGridContainer = 'partFamilyFindFormGridContainer';
@@ -76,6 +78,14 @@ class PartFamilyFindFormController extends ComponentController {
             "dataSource": 'vm.results'
         };
         gridConfig.height = 320;
+        gridConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickPartFamilyOkFunction();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 

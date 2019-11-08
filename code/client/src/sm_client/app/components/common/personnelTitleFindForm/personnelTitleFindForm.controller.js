@@ -1,110 +1,115 @@
-// LINT_TAG 95B1A2C33B4F05846CADE00290C98EBA181BF421F8866936F5B7491D44F1EAE9
+// LINT_TAG 36385E2D7E9F4593F1A9680A374DF7B4D39E4A592FA8920AA2910F9E593E4DDC
 -'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 
 class PersonnelTitleFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService){
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'personnelTitleFindForm';
-        this.dataService = dataService
-        this.personnelTitleFindFormGridContainer = 'personnelTitleFindFormGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.personnelTitleFindFormGridContainer = 'personnelTitleFindFormGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
 
-    initialize(){
+    initialize() {
         this.personnelTitleFindFormGridConfig = this.getPersonnelTitleFindFormGridConfig();
         this.personnelTitleFindFormGridData = [];
-        this.findForm ={}
+        this.findForm = {};
     }
 
-    findPersonnelTitleList(){
+    findPersonnelTitleList() {
         angular.element('#personnelResult').trigger('click');
         this.personnelTitleFindFormGridData = [];
-        let params ={
-            businessUnit: this.userData.businessUnit,
-            personnelTitle: this.findForm.personnelTitle,
-            personnelTitleDesc: this.findForm.personnelTitleDesc
-        }
+        let params = {
+            "businessUnit":       this.userData.businessUnit,
+            "personnelTitle":     this.findForm.personnelTitle,
+            "personnelTitleDesc": this.findForm.personnelTitleDesc
+        };
 
         this.dataService.findPersonnelTitleList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 parentScope.warningMessage = data.data.message;
                 angular.element('#warningMessage').modal('show');
-            }
-            else{
+            } else {
                 this.personnelTitleFindFormGridData = data.data.personnelTitleList;
             }
         });
     }
 
-    getPersonnelTitleFindFormGridConfig(){
+    getPersonnelTitleFindFormGridConfig() {
         //Load default config from Grid Component
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getPersonnelTitleGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e);  
+            superOnContentReady(e);
             var dataGrid = getGridInstance(this.personnelTitleFindFormGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.personnelTitleGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getPersonnelTitleGridColumns(lang){
+    getPersonnelTitleGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'personnelTitle',
-                caption: lang.TITLE_OCCUPATION,
+                "alignment": 'center',
+                "dataField": 'personnelTitle',
+                "caption":   lang.TITLE_OCCUPATION,
             },
             {
-                alignment: 'center',
-                dataField: 'personnelTitleDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'personnelTitleDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             }
-        ]
+        ];
 
         return columns;
     }
 
-    personnelTitleGridClickOK(){
+    personnelTitleGridClickOK() {
         let dataGrid = getGridInstance(this.personnelTitleFindFormGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
-        parentScope.personnelTitleFindFormGridClickOK(selectedRows);  
+        parentScope.personnelTitleFindFormGridClickOK(selectedRows);
     }
 
-    personnelTitleGridClickCancel(){
+    personnelTitleGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
     }
 }
 
-export function openPersonnelTitleFindForm(pageScope){
+export function openPersonnelTitleFindForm(pageScope) {
     angular.element('#personnelQuery').trigger('click');
     parentScope = pageScope;
 }

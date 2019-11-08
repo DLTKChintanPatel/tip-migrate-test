@@ -1,4 +1,4 @@
-// LINT_TAG B9CBE4FF5CDDE43631F657C7DA02B7C174877C27D8C2319EECB135BD0D6EF537
+// LINT_TAG 702FEF58676862DABC10A875FB3E0F56A62AFB916D071C3C0668323C311DE253
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -341,7 +341,7 @@ class NonconformanceController extends ComponentController {
         this.dataService.nonconformanceLock(params).then( result => {
             if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
                 this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
-                this.domain.lockedByOther = true;
+                this.domain.lockedByOther = false;
             }
         });
         this.domain.lockedNcsn = ncsn;
@@ -3715,7 +3715,7 @@ class NonconformanceController extends ComponentController {
     clearSelectedLetterAndLine() {
         this.domain.currentSelectedLine = "";
         this.domain.currentSelectedLetter = "";
-    }
+}
 }
 
 export default NonconformanceController;

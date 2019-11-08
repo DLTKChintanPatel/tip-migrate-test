@@ -18,6 +18,7 @@ class ReceivingInspectionListController extends RiMaintenanceController {
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
+        this.timeout = $timeout;
         this.fromState = $stateParams.fromState;
         this.riMaintenanceListService = riMaintenanceListService;
         this.parentScope = $scope.$parent.$parent.vm;
@@ -192,14 +193,32 @@ class ReceivingInspectionListController extends RiMaintenanceController {
             e.toolbarOptions.items.unshift(mr);
         };
         gridConfig.onRowClick = (e) => {
-            if (gridDoubleClick(e)) {
-                this.$state.go('app.rimaintenance.rimaintenanceidentification');
+            if (e.key) {
+                if (this.doubleClickDelay) {
+                    this.doubleClickDelay = false;
+                    this.domain.currentSelectedRI = e.data;
+                    this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
+                    this.domain.modifiedRiIdentRec = {};
+                    super.initializeRiRecord();
+                    this.changeSelectedRow();
+                    this.timeout(() => {
+                        this.$state.go("app.rimaintenance.rimaintenanceidentification");
+                    }, 300);
             } else {
+                    if (!this.doubleClickDelay) {
+                        this.doubleClickDelay = true;
+                        this.timeout(() => {
+                            if (this.doubleClickDelay) {
+                                this.doubleClickDelay = false;
                 this.domain.currentSelectedRI = e.data;
                 this.domain.currentRIIndex = this.domain.riMaintenanceListData.indexOf(e.data);
                 this.domain.modifiedRiIdentRec = {};
                 super.initializeRiRecord();
                 this.changeSelectedRow();
+            }
+                        }, 305);
+                    }
+                }
             }
         };
 

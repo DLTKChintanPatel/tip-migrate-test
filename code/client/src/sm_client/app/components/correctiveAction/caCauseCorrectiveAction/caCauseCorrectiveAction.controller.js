@@ -1,4 +1,4 @@
-// LINT_TAG 9126D69F00166C8A9BF6970910E4EAF66364048BDFDC6C525236BDF9BB94FF66
+// LINT_TAG ED906BFCCB64C9399E0FBE3E3573E85A6D8BA9EDD28D413DE6790860B8CD9B91
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -1043,7 +1043,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
                             if (!stopViewUpdate) {
                                 this.updateViews();
                             }
-                            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn) {
+                            if (this.domain.getCaRecord() && this.domain.getCaRecord().casn && !this.domain.lockedByOther) {
                                 this.unlockCa(this.domain.getCaRecord().casn);
                             }
                             // this.formatDate();

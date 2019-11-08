@@ -1,4 +1,4 @@
-// LINT_TAG 40E92D953C2592464ADA32D3F1036494C651AA727EA3D5FCECCEAE33C0C9D6D3
+// LINT_TAG 7D3E3D7005880050848265EF5FC82663EF362AF2268187030C3F9DC579D8F35C
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -12,8 +12,8 @@ import { openCommonCriteriaFindForm } from '../../common/commonCriteriaFindForm/
 //import { openMemoTextFindForm } from '../../common/memoTextFindForm/memoTextFindForm.controller';
 
 class AuditResultController extends AuditProcessController {
-    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService) {
-        super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(auditResultService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService, notificationService) {
+        super('auditResult', dataService, auditprocessdomain, auditResultService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.name = 'auditResult';
         this.gridContainer = this.enums.AUDIT_RESULT_GRID_CONTAINER;
         this.generatingCaSelectListGridContainer = 'generatingCaSelectListGridContainer';
@@ -227,6 +227,14 @@ class AuditResultController extends AuditProcessController {
             self.domain.setAmType(self.amTypeDomain.currentSelectedRecord);
             self.uiDataSource = self.amTypeDomain.currentSelectedRecord;
             self.loadUILayout(self.domain.getAmType().auditTypeCode, self.domain.getAmType().typeRev);
+        });
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordChanged) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
         });
 
         var displayAdminPane = false;
@@ -783,6 +791,7 @@ class AuditResultController extends AuditProcessController {
                             this.dataChanged = false;
                             this.resultText = this.uiDataSource.resultText;
                             this.uiDataSource.attachmentUpdated = false;
+                            this.unlockAudit();
                         }
                     }
                 });
@@ -839,6 +848,23 @@ class AuditResultController extends AuditProcessController {
                 if (this.internalUser) {
                     this.lookUpUIElementById[2].isReadOnly = this.domain.isAuditReadOnly;
                     this.resultAttachSettings.isViewOnly = this.domain.isAuditReadOnly;
+                }
+                if (this.uiDataSource && this.uiDataSource.amsn > 0) {
+                    if (!this.isRecordViewOnly) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.uiDataSource.amsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMess').modal('show');
+                                this.setScreenViewOnly();
+                            } else {
+                                this.subscribeRecordLockUpdate(this.uiDataSource);
+                            }
+                        });
+                    }
                 }
             });
         });
@@ -934,6 +960,7 @@ class AuditResultController extends AuditProcessController {
                     self2.clearRecordChanged();
                 }
                 self2.saveCustomElementsData();
+                self2.unlockAudit();
             }
             self2.unsavedDataIsOk = true;
         });
@@ -1519,21 +1546,20 @@ class AuditResultController extends AuditProcessController {
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
                 // if (super.getGoingToState() != "app.auditprocess.auditidentification") {
-                if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks || this.dataChanged) {
-                    // this.saveAudit(false);
-                    if (!this.unsavedDataIsOk) {
-                        event.preventDefault();
-                        angular.element('#unsavedDataWarning').modal('show');
-                    }
+                // if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks || this.dataChanged) {
+                //     // this.saveAudit(false);
+                //     if (!this.unsavedDataIsOk) {
+                //         event.preventDefault();
+                //         angular.element('#unsavedDataWarning').modal('show');
+                //     }
+                // }
+                if (this.domain.recordChanged) {
+                    event.preventDefault();
+                    break;
                 }
-                switch (super.getGoingToState()) {
-                    case "app.auditprocess.auditidentification":
-                    case "app.auditprocess.offlineAudit":
-                        break;
-                    default:
-                        this.unlockAudit();
-                        break;
-                }
+                this.unlockAudit();
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("AM" + this.uiDataSource.amsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -1555,12 +1581,15 @@ class AuditResultController extends AuditProcessController {
     }
 
     unlockAudit() {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "amSn":         this.uiDataSource.amsn
-        };
-        this.auditResultService.unlockAudit(params);
+        if ( !this.domain.lockedByOther ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "amSn":         this.uiDataSource.amsn
+            };
+            this.auditResultService.unlockAudit(params);
+            this.domain.lockedSn = 0;
+        }
     }
 
     //offline
@@ -2404,6 +2433,10 @@ class AuditResultController extends AuditProcessController {
 
     recChanged() {
         this.markRecordChanged();
+        //Lock the record
+        if (this.uiDataSource.amsn && this.domain.lockedSn != this.uiDataSource.amsn) {
+            super.lockAudit(this.uiDataSource.amsn);
+        }
     }
 
     //Audit Objective/ memo Text

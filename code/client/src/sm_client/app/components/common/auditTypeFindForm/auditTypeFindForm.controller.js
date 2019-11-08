@@ -1,154 +1,157 @@
-// LINT_TAG 1924BE45E472D363D747F44DA349F90A740EA618EEB2F9B0566ADBDD62B6B84F
+// LINT_TAG 76D721F761D233F5AC7526100B6A350D99F99C386F095E2232C05EAFDBC971E0
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 var multiSelect = false;
 
-class AuditTypeFindFormController{
-	constructor($stateParams, $state, $q, $scope, dataService){
+class AuditTypeFindFormController {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'auditTypeFindForm';
-        this.dataService = dataService
-        this.auditTypeListGridContainer = 'auditTypeListGridContainer'
+        this.timeout = $timeout;
+        this.dataService = dataService;
+        this.auditTypeListGridContainer = 'auditTypeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.initialize();
     }
-    
-    initialize(){
+
+    initialize() {
         this.auditTypeListGridConfig = this.getAuditTypeListGridConfig();
         this.auditTypeListGridData = [];
         this.findForm = {};
     }
 
-    isNullOrEmpty(field){
-        if(field == '' || field == null || field == 0){
+    isNullOrEmpty(field) {
+        if (field == '' || field == null || field == 0) {
             return true;
         }
         return false;
     }
 
-    findAuditType(){
+    findAuditType() {
         angular.element('#auditTypeListTab').trigger('click');
 
         this.auditTypeListGridData = [];
-        let params ={
-            auditTypeCode: this.findForm.auditType,
-            typeDesc: this.findForm.description,
-            businessUnit: this.userData.businessUnit
-        }
+        let params = {
+            "auditTypeCode": this.findForm.auditType,
+            "typeDesc":      this.findForm.description,
+            "businessUnit":  this.userData.businessUnit
+        };
 
         this.dataService.findAuditTypeList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.auditTypeListGridData = data.data.auditTypeList;
             }
         });
     }
 
-    getAuditTypeListGridConfig(){
+    getAuditTypeListGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();   //Load default config from Grid Component
         gridConfig['columns'] = this.getAuditTypeListGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
-        }
-        gridConfig['height'] = 320
+            "dataSource": 'vm.results'
+        };
+        gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
-        gridConfig['onContentReady'] = (e) => {   
+        gridConfig['onContentReady'] = (e) => {
             $log.info('onContentReady');
-            superOnContentReady(e); 
+            superOnContentReady(e);
             if ( multiSelect ) {
                 getGridInstance( this.auditTypeListGridContainer ).option( 'selection.mode', 'multiple' );
             } else {
                 getGridInstance( this.auditTypeListGridContainer ).option( 'selection.mode', 'single' );
-            } 
+            }
             var dataGrid = getGridInstance(this.auditTypeListGridContainer);
             var keys = dataGrid.getSelectedRowKeys();
             if (keys.length == 0) {
                 e.component.selectRowsByIndexes(0);
                 this.auditTypeRowData = e.component.getSelectedRowsData(0)[0];
-            }     
-        }
+            }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.auditTypeRowData = e.data;
-        }
-        return gridConfig; 
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.auditTypeGridClickOK();
+                }, 0);
+            }
+        };
+        return gridConfig;
     }
 
-    getAuditTypeListGridColumns(lang){
+    getAuditTypeListGridColumns(lang) {
         this.columns = [
             {
-                alignment: 'center',
-                dataField: 'auditTypeCode',
-                caption: lang.AUDIT_TYPE,
+                "alignment": 'center',
+                "dataField": 'auditTypeCode',
+                "caption":   lang.AUDIT_TYPE,
             },
             {
-                alignment: 'center',
-                dataField: 'typeDesc',
-                caption: lang.DESCRIPTION,
+                "alignment": 'center',
+                "dataField": 'typeDesc',
+                "caption":   lang.DESCRIPTION,
             },
             {
-                alignment: 'center',
-                dataField: 'typeRev',
-                caption: lang.REVISION,
+                "alignment": 'center',
+                "dataField": 'typeRev',
+                "caption":   lang.REVISION,
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.REVISED_BY,
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.REVISED_BY,
             },
             {
-                alignment: 'center',
-                dataField: 'revDate',
-                dataType: 'date',
-                caption: lang.DATE_REVISED,
+                "alignment": 'center',
+                "dataField": 'revDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_REVISED,
             },
             {
-                alignment: 'center',
-                dataField: 'typeAdmin',
-                caption: lang.ADMINISTRATOR,
+                "alignment": 'center',
+                "dataField": 'typeAdmin',
+                "caption":   lang.ADMINISTRATOR,
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT,
             },
-           
-        ]
+
+        ];
 
         return this.columns;
     }
 
-    auditTypeGridClickOK(){
-        if(!multiSelect){
+    auditTypeGridClickOK() {
+        if (!multiSelect) {
             parentScope.auditTypeFindFormGridClickOK(this.auditTypeRowData);
-        }
-        else{
-            let getSelectedRowsData = gridGetSelectedRowKeys(this.auditTypeListGridContainer)
+        } else {
+            let getSelectedRowsData = gridGetSelectedRowKeys(this.auditTypeListGridContainer);
             parentScope.auditTypeFindFormGridMutipleClickOK(getSelectedRowsData);
         }
-           
     }
 
-    auditTypeGridClickCancel(){
+    auditTypeGridClickCancel() {
         this.clearFields();
     }
 
-    clearFields(){
-        this.findForm ={}
+    clearFields() {
+        this.findForm = {};
         this.findForm.routingReleased = true;
-        this.auditTypeRowData = {}
+        this.auditTypeRowData = {};
     }
 }
 
-export function openAuditTypeFindForm(pageScope, selectionModeMultiple){
+export function openAuditTypeFindForm(pageScope, selectionModeMultiple) {
     angular.element('#auditTypeQueryTab').trigger('click');
     parentScope = pageScope;
 

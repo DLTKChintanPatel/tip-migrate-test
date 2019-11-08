@@ -1,10 +1,11 @@
-// LINT_TAG BBAFAE2787DBE3209D97C2B96BA5C59A0B810A47D44F2BD337AEC268B817E974
+// LINT_TAG 90E44C5D2E68E916F13691A036369079821E906BF3851FB4D8E4EFACF2CF236A
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
 import {
     gridGetSelectedRowKeys,
     getGridInstance,
+    gridDoubleClick,
     gridGetRowIndexByKey
 } from '../../grid/grid.controller';
 var parentScope = {};
@@ -13,10 +14,11 @@ var multiSelect = false;
 import Enums from '../enums';
 
 class ComplaintCodeFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService, messageDialogBoxService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService, messageDialogBoxService) {
+        this.timeout = $timeout;
         this.name = 'complaintCodeFindForm';
-        this.dataService = dataService
-        this.complaintListGridContainer = 'FindFormComplaintCodeListGridContainer'
+        this.dataService = dataService;
+        this.complaintListGridContainer = 'FindFormComplaintCodeListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
         this.vari = this.dataService.returnLanguage();
         this.messageDialogBoxService = messageDialogBoxService;
@@ -42,10 +44,10 @@ class ComplaintCodeFindFormController {
         angular.element('#complaintListTab').trigger('click');
         this.complaintListGridData = [];
         let params = {
-            complaintCode: this.findForm.complaintCode,
-            complaintDesc: this.findForm.complaintDesc,
-            businessUnit: this.userData.businessUnit
-        }
+            "complaintCode": this.findForm.complaintCode,
+            "complaintDesc": this.findForm.complaintDesc,
+            "businessUnit":  this.userData.businessUnit
+        };
 
         this.dataService.findComplaintCodeList(params).then(data => {
             if (data.data.message) {
@@ -63,7 +65,7 @@ class ComplaintCodeFindFormController {
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] = {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         gridConfig['height'] = 320;
         let superOnContentReady = gridConfig['onContentReady'];
@@ -81,30 +83,35 @@ class ComplaintCodeFindFormController {
                 e.component.selectRowsByIndexes(0);
                 this.complaintRowData = e.component.getSelectedRowsData(0)[0];
             }
-        }
+        };
         gridConfig['onRowClick'] = (e) => {
             $log.info('onRowClick', e);
             this.complaintRowData = e.data;
-        }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.complaintGridClickOK();
+                }, 0);
+            }
+        };
         return gridConfig;
     }
 
     getComplaintListGridColumns(lang) {
-        this.columns = [{
-                alignment: 'center',
-                dataField: 'complaintCode',
-                caption: lang.COMPLAINT_CODE,
-            },
-            {
-                alignment: 'center',
-                dataField: 'complaintDesc',
-                caption: lang.DESCRIPTION,
-            },
-            {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT,
-            },
+        this.columns = [ {
+            "alignment": 'center',
+            "dataField": 'complaintCode',
+            "caption":   lang.COMPLAINT_CODE,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'complaintDesc',
+            "caption":   lang.DESCRIPTION,
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'businessUnit',
+            "caption":   lang.BUSINESS_UNIT,
+        },
         ];
         return this.columns;
     }
@@ -113,7 +120,7 @@ class ComplaintCodeFindFormController {
         if (!multiSelect) {
             parentScope.complaintFindFormGridClickOK(this.complaintRowData);
         } else {
-            let getSelectedRowsData = gridGetSelectedRowKeys(this.complaintListGridContainer)
+            let getSelectedRowsData = gridGetSelectedRowKeys(this.complaintListGridContainer);
             parentScope.complaintFindFormGridMultipleClickOK(getSelectedRowsData);
         }
     }

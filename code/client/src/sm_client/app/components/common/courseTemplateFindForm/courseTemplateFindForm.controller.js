@@ -1,15 +1,16 @@
-// LINT_TAG 20511C8E1E6D7695887B0AA95866DC27A77E8ACF46C170B1FEC746D143885B32
+// LINT_TAG D9562EA01C1140DBAEA982AD12946FB10CAE0F7532753C446EAB25CC2CB4E449
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 var parentScope = {};
 //possible module types (RI, IP, GT, AM, SN, TM, NC, CA)
 var multipleSelect = false;
 
 class CourseTemplateFindFormController {
-    constructor($stateParams, $state, $q, $scope, dataService) {
+    constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.name = 'courseTemplateFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.courseTemplateListGridContainer = 'courseTemplateListGridContainer';
         this.userData = this.dataService.getUser().getUserData();
@@ -83,6 +84,11 @@ class CourseTemplateFindFormController {
             $log.info('onRowClick', e);
             if (!multipleSelect) {
                 this.courseTemplateRowData = e.data;
+            }
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.courseTemplateGridClickOK();
+                }, 0);
             }
         };
         return gridConfig;

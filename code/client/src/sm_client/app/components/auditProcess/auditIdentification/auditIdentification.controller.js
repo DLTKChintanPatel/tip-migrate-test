@@ -1,4 +1,4 @@
-// LINT_TAG 48B308A4460C3E46386C10E92EBEA1FF3D670B3626DA64D52D2E3B316A698D73
+// LINT_TAG 99DC550B0CD9B63BE9010122F008DC586BA699370951DC56BA3B94A53D6A069E
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -21,15 +21,15 @@ import { openCustomerFindForm } from "../../common/customerFindForm/customerFind
 import { showInfoDrilldown } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class AuditIdentificationController extends AuditProcessController {
-    constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService) {
-        super('auditIdentification', dataService, auditprocessdomain, auditIdentificationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(auditIdentificationService, dataService, $state, auditprocessdomain, $stateParams, $q, $scope, $compile, $timeout, amTypeDomain, messageDialogBoxService, notificationService) {
+        super('auditIdentification', dataService, auditprocessdomain, auditIdentificationService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.name = 'auditIdentification';
         this.auditParams = $stateParams.auditDTO;
         this.auditamsn = $stateParams.amsn;
         this.showRecordLinkData = false;
         //if redirected from an am-link
         let url = new URL(window.location.href);
-        console.log("URLLLLLLLLLLLLLLLLLL: ",url);
+        console.log("URLLLLLLLLLLLLLLLLLL: ", url);
         if (url && url.searchParams && url.searchParams.get("amsn"))  {
             let amsn = url.searchParams.get("amsn");
             if (amsn && !this.domain.ignoreUrl) {
@@ -158,6 +158,14 @@ class AuditIdentificationController extends AuditProcessController {
 
         var displayAdminPane = false;
         this.handleAdminUIPaneOpenClose("auditIdentificationParentId", displayAdminPane);
+
+        $scope.$on('$stateChangeStart', function (event, toState, toParams, fromState, fromParams) {
+            if (self.domain.recordChanged) {
+                event.preventDefault();
+                self.warningMessage = self.vari[0].SAVE_DATA_WARNING;
+                self.messageDialogBoxService.show(self.warningMessage, self.enums.MESSAGE_DIALOG_BOX.OK);
+            }
+        });
     }
 
     assignVariables() {
@@ -206,23 +214,27 @@ class AuditIdentificationController extends AuditProcessController {
                 doLogout = false;
                 break;
             case "stateChange":
-                if (event) {
-                    //Need to show warning when user wants to navigate to different screen without creating a CA
-                    if (!this.domain.isFromUIConfiguration && this.dataChanged) {
-                        this.goingToStateWithoutSaving = super.getGoingToState();
-                        event.preventDefault();
-                        doLogout = false;
-                        this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
-                        angular.element('#warnOnUnSavedData').modal('show');
-                        break;
-                    }
+                // if (event) {
+                //     //Need to show warning when user wants to navigate to different screen without creating a CA
+                //     if (!this.domain.isFromUIConfiguration && this.dataChanged) {
+                //         this.goingToStateWithoutSaving = super.getGoingToState();
+                //         event.preventDefault();
+                //         doLogout = false;
+                //         this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
+                //         angular.element('#warnOnUnSavedData').modal('show');
+                //         break;
+                //     }
+                // }
+                if (this.domain.recordChanged) {
+                    event.preventDefault();
+                    break;
                 }
                 super.cleanup();
                 $log.info("goingtostate=", super.getGoingToState());
-                if (super.getGoingToState() != "app.auditprocess.auditresult") {
-                    this.unlockAudit();
-                    this.domain.stateToReturn = null;
-                }
+                this.unlockAudit();
+                this.domain.stateToReturn = null;
+                this.domain.lockedByOther = false;
+                this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
             case "tip:download":
@@ -235,6 +247,7 @@ class AuditIdentificationController extends AuditProcessController {
             case "tip:logout":
                 super.cleanup();
                 this.unlockAudit(true);
+                this.notificationService.unsubscribe("AM" + this.amsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
         }
@@ -359,6 +372,23 @@ class AuditIdentificationController extends AuditProcessController {
                 this.assingViewDataSources(this.criticalView, this.standardView, this.adminDrawerView);
                 this.applyMenuItemAccess();
                 this.enableDisableFields();
+                if (this.auditIdentificationData.amRecord && this.auditIdentificationData.amRecord.amsn > 0) {
+                    if (!this.domain.isAuditReadOnly && !this.getIsStatusViewOnly()) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.auditIdentificationData.amRecord.amsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMess').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMess').modal('show');
+                                this.setScreenViewOnly();
+                            } else {
+                                this.subscribeRecordLockUpdate(this.auditIdentificationData.amRecord);
+                            }
+                        });
+                    }
+                }
                 this.drawAsterisks();
                 if (this.$state.current.name.includes('amtypeuiconfig')) {
                     this.enableDisableTypeFields();
@@ -412,9 +442,13 @@ class AuditIdentificationController extends AuditProcessController {
         this.updateSiteCode();
     }
 
+    onSupplierChange() {
+        this.updateSiteCode();
+        this.dataUpdated();
+    }
+
     updateSiteCode() {
         if (!this.domain.isAuditReadOnly) {
-            this.dataUpdated();
             this.markRecordChanged();
             if (this.userData.restrictSupplier) {
                 this.auditIdentificationData.amRecord.siteCodeList = [];
@@ -750,7 +784,7 @@ class AuditIdentificationController extends AuditProcessController {
                 "dataSourceName":          "auditIdentificationData.amRecord",
                 "bindValue":               "supplier",
                 "dropdownselection":       "supplierList",
-                "ngChangeEventName":       "updateSiteCode",
+                "ngChangeEventName":       "onSupplierChange",
                 "ngClickEventName":        "openAmSupplierFindForm",
                 "isLockIconVisible":       false,
                 "isRequiredIconVisible":   true,
@@ -1140,6 +1174,10 @@ class AuditIdentificationController extends AuditProcessController {
         if (!this.domain.isAuditReadOnly) {
             this.dataChanged = true;
             this.markRecordChanged();
+            //Lock the record
+            if (this.auditIdentificationData.amRecord && this.domain.lockedSn != this.auditIdentificationData.amRecord.amsn) {
+                super.lockAudit(this.auditIdentificationData.amRecord.amsn);
+            }
         }
     }
 
@@ -1519,6 +1557,7 @@ class AuditIdentificationController extends AuditProcessController {
                         this.domain.currentAuditRecordIndex = (this.domain.getCurrentGridResults().length);
                     }
                     this.saveCustomElementsData();
+                    this.unlockAudit();
                     this.clearRecordChanged();
                 }
             });
@@ -1813,13 +1852,16 @@ class AuditIdentificationController extends AuditProcessController {
     }
 
     unlockAudit(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "amSn":         this.amsn
-        };
-        $log.info('params: ' + params);
-        this.dataService.unlockAudit(params, cleanup);
+        if ( !this.domain.lockedByOther ) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "amSn":         this.amsn
+            };
+            $log.info('params: ' + params);
+            this.dataService.unlockAudit(params, cleanup);
+            this.domain.lockedSn = 0;
+        }
     }
 
     //PartGroup Find Form
@@ -2298,6 +2340,7 @@ class AuditIdentificationController extends AuditProcessController {
                     this.updateViews();
                     this.setHeaderInfo(this.amRecord, this.parentScope);
                     this.dataChanged = false;
+                    this.unlockAudit();
                     this.clearRecordChanged();
                     self.$state.go('app.auditprocess.auditresult');
                 }

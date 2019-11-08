@@ -1,9 +1,9 @@
-// LINT_TAG 116AC80BF165049FFE2548B9BAEECBAD886800EF649654A8C7639BB70FA86DFD
+// LINT_TAG 28BD94F557B3F08F780EBEEE23DCB81C5EDC4BF008C568BAEEE2BD611D76CEA9
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
 import GridController from '../../grid/grid.controller';
-import { getGridInstance } from '../../grid/grid.controller';
+import { getGridInstance, gridDoubleClick } from '../../grid/grid.controller';
 import { openPoNumberFindForm } from "../../common/poNumberFindForm/poNumberFindForm.controller";
 import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFindForm.controller';
 import { openAssetNumberFindForm } from '../../common/assetNumberFindForm/assetNumberFindForm.controller';
@@ -13,9 +13,10 @@ var parentScope = {};
 var woff;
 
 class InventoryItemNumberFindFormController extends ComponentController {
-    constructor ( $stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService ) {
+    constructor ( $stateParams, $state, $q, $scope, $compile, $timeout, dataService, messageDialogBoxService ) {
         super( 'InventoryItemNumberFindFormController', dataService, $state, $q, $scope );
         this.name = 'inventoryItemNumberFindForm';
+        this.timeout = $timeout;
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.inventoryItemNumberListGridContainer = 'inventoryItemNumberListGridContainer';
@@ -121,6 +122,11 @@ class InventoryItemNumberFindFormController extends ComponentController {
             $log.info( 'onRowClick', e );
             this.inventoryItemNumberRowData = e.data;
             this.isOKDisabled = false;
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickInventoryItemNumberOkFunction();
+                }, 0);
+            }
         };
         return gridConfig;
     }

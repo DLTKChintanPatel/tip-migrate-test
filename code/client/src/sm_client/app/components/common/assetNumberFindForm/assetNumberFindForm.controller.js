@@ -1,9 +1,9 @@
 
-// LINT_TAG 8991ADA901C47CC7F6A01396207154E0FA1AF994185F50245AAD5F528C66ECE2
+// LINT_TAG EB301DB53801B4B1552BE6758751C4B560CABB0CA37141B78124A8C24F140892
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
-import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey } from '../../grid/grid.controller';
+import { gridGetSelectedRowKeys, getGridInstance, gridDoubleClick, gridGetRowIndexByKey } from '../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../common/partNumberFindForm/partNumberFindForm.controller';
 import { openAssetCategoryFindForm } from '../../common/assetCategoryFindForm/assetCategoryFindForm.controller';
 import { openSupplierFindForm } from '../../common/supplierFindForm/supplierFindForm.controller';
@@ -19,10 +19,11 @@ var childScope = {};
 var multiSelect = false;
 
 class AssetNumberFindFormController {
-    constructor($stateParams, $state, $q, $scope, $compile, dataService, messageDialogBoxService) {
+    constructor($stateParams, $state, $q, $scope, $compile, $timeout, dataService, messageDialogBoxService) {
         this.name = 'assetNumberFindForm';
         this.dataService = dataService;
         this.scope = $scope;
+        this.timeout = $timeout;
         this.assetNumberListGridContainer = 'assetNumberFindFormListGridContainer';
         this.statusCodeGridContainer = 'statusCodeAuxillaryGridContainer';
         this.enums = new Enums();
@@ -195,6 +196,14 @@ class AssetNumberFindFormController {
                         allTools.push(row.toolNum);
                     });
                 }
+            }
+        };
+        treeListConfig.onRowClick = ( e ) => {
+            $log.info( 'onRowClick', e );
+            if (gridDoubleClick(e)) {
+                this.timeout(() => {
+                    this.clickAssetNumberOkFunction();
+                }, 0);
             }
         };
         return treeListConfig;

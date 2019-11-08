@@ -1,4 +1,4 @@
-// LINT_TAG F8C13954DF53B41707F10AF9A0C2A65261AF4EFC020E9AC743BB3D43C86AE9AC
+// LINT_TAG BC4EABF4ED5C85FE1698476E80FF63982E5CD828E4FC96A6EDA5E4C5AF104731
 'use strict';
 import $log from 'hlog';
 import GtResultController from '../gtResults.controller';
@@ -21,8 +21,8 @@ import { openMaintenanceDetails } from '../../../gageAndTool/common/maintenanceD
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
 class GtProcessPmResultsController extends GtResultController {
-    constructor(gtProcessPmResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService) {
-        super("gtProcessPmResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice, messageDialogBoxService);
+    constructor(gtProcessPmResultsService, dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $location, $timeout, gtprocessservice, $compile, messageDialogBoxService, notificationService) {
+        super("gtProcessPmResults", dataService, $state, gtprocessdomain, $stateParams, $q, $scope, $timeout, gtprocessservice, messageDialogBoxService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -232,6 +232,28 @@ class GtProcessPmResultsController extends GtResultController {
             this.currentPrevMaintRec.gtMasterRec = {};
         }
         this.enableDisableShowHideFields(this.lookUpUIElementById, this.currentPrevMaintRec.gtMasterRec, "P", this.maintSchedulingGridData);
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+            if (!this.screenIsReadOnly()) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.domain.gtSelectRow.gtsn).then( data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#gtPrevMaintResultsWarningModal').modal('show');
+                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                        angular.element('#gtPrevMaintResultsWarningModal').modal('show');
+                        this.setScreenViewOnly();
+                    } else {
+                        this.subscribeRecordLockUpdate(this.domain.gtSelectRow);
+                    }
+                });
+            }
+        }
+    }
+
+    setScreenViewOnly() {
+        let uiView = this.getUILayoutView();
+        super.setScreenViewOnly(uiView);
     }
 
     getAttachmentSettings() {
@@ -352,7 +374,7 @@ class GtProcessPmResultsController extends GtResultController {
                                 },
                                 "onValueChanged": (e) => {
                                     options.setValue(e.value ? e.value.toUpperCase() : '');
-                                    self.gridDataModified = true;
+                                    self.toolGridDataModified();
                                 }
                             });
                         if (options.data.businessUnit == self.userData.businessUnit) {
@@ -802,6 +824,9 @@ class GtProcessPmResultsController extends GtResultController {
                     if (isComplete) {
                         this.domain.gtSelectRow.inspStatus = 'C';
                     }
+                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                        this.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    }
                     this.loadData();
                 }
             });
@@ -1176,11 +1201,17 @@ class GtProcessPmResultsController extends GtResultController {
 
     toolGridDataModified() {
         this.gridDataModified = true;
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
+            super.lockRecord(this.domain.gtSelectRow.gtsn);
+        }
     }
 
     cancelToolGridEdit() {
         this.stdToolNumGridData = angular.copy(this.origStdToolNumGridData);
         this.gridDataModified = false;
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+            super.unlockRecord(this.domain.gtSelectRow.gtsn);
+        }
     }
 
     addSingleToolRecord() {
@@ -1265,6 +1296,10 @@ class GtProcessPmResultsController extends GtResultController {
     screenDataModified() {
         this.pmResultDataModified = true;
         this.domain.recordEdited = true;
+        //Lock the record
+        if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn && this.domain.lockedSn != this.domain.gtSelectRow.gtsn) {
+            super.lockRecord(this.domain.gtSelectRow.gtsn);
+        }
     }
 
     //Maintenance Detail Screen
@@ -1292,6 +1327,10 @@ class GtProcessPmResultsController extends GtResultController {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     angular.element('#gtPrevMaintResultsWarningModal').modal('show');
+                } else {
+                    if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                        super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    }
                 }
                 doLogout = false;
                 break;
@@ -1300,7 +1339,10 @@ class GtProcessPmResultsController extends GtResultController {
                 break;
             case "unloadHandler":
             case "tip:logout":
-                $log.info("unloadHandler");
+                if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
+                    super.unlockRecord(this.domain.gtSelectRow.gtsn);
+                    this.notificationService.unsubscribe("GT" + this.domain.gtSelectRow.gtsn + this.userData.businessUnit, this);
+                }
                 doLogout = false;
                 break;
         }
