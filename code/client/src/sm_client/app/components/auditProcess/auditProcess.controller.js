@@ -1,4 +1,4 @@
-// LINT_TAG 833C8D332D6E7B7C155C3D408CC607632CCD81746BAF14526FB98BF006749D79
+// LINT_TAG 42F011212136AC25F8582BB3F0928B7637D43B8C452F58F11728668F9D2B62A7
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -455,7 +455,7 @@ class AuditProcessController extends ComponentController {
 
     subscribeRecordLockUpdate(record) {
         if (this.notificationService) {
-            if (record && record.gtsn > 0) {
+            if (record && record.amsn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
                 this.notificationService.unsubscribe("AM" + record.amsn + this.userData.businessUnit, this);
             }
