@@ -8,6 +8,7 @@ import GridController from '../../../grid/grid.controller';
 class NcTypeSetupController extends ComponentController {
     constructor ( name, dataService, nctypesetupdomain, nctypesetupservice, $state, $stateParams, $q, $scope, $timeout ) {
         super( name, dataService, $state, $q, $scope );
+        this.ncState = $state;
         this.domain = nctypesetupdomain;
         this.nctypesetupservice = nctypesetupservice;
         this.dataService = dataService;

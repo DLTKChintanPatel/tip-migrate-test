@@ -169,7 +169,7 @@ class RiCommonCriteriaDetailController extends RiCommonCriteriaController {
             "businessUnit":        "",
             "attachmentGrp":       0,
             "viewingDoc":          false,
-            "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ]
+            // "allowedFileTypes":    [ "png", "gif", "jpg", "jpeg", "wmf", "tiff", "PNG", "bmp" ]
         };
 
         this.setupAttachBars( this.dmTemplateAttachmentSettings );

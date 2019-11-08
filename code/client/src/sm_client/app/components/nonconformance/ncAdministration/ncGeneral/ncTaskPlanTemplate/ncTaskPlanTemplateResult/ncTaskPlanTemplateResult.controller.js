@@ -1,4 +1,4 @@
-// LINT_TAG E5F2D7744FA6D4901F3FAD20916DB6507E8ABF4F3210956F31FBF09D21A17AD9
+// LINT_TAG BB845E3B1D64C06DFC9258488CEB210E7D9753E40CF53BBD48C6E2E04D91495B
 'use strict';
 import $log from 'hlog';
 import ncTaskPlanTemplateController from '../ncTaskPlanTemplate.controller';
@@ -481,12 +481,12 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                         $("<div class='cell-findform-editbox'>")
                             .dxTextBox({
                                 "value":          cellInfo.data.taskCode,
-                                "onValueChanged": function(e) {
+                                "onValueChanged": (e) => {
                                     cellInfo.setValue(e.value.toUpperCase());
                                     self.taskCodeDataEdited = true;
                                     cellInfo.data.taskCode = e.value.toUpperCase();
                                     self.loadTaskCodeDetails(cellInfo.data);
-                                },
+                                }
                             })
                             .appendTo(cellElement);
                         cellElement.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform-edit" ng-click="vm.openGridTaskCodeFindForm(${cellInfo.rowIndex})"></i>`)(self.scope));
@@ -518,14 +518,14 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
         gridConfig.onEditorPreparing = (e) => {
             $log.info('onEditorPreparing', e);
 
-            if (e.dataField == "taskCode") {
-                e.editorElement.addClass( "uppercase" );
-                e.editorOptions.onValueChanged = function (args) {
-                    e.row.data.taskCode = args.value ? args.value.toUpperCase() : null;
-                    self.taskCodeDataEdited = true;
-                    self.loadTaskCodeDetails(e.row.data);
-                };
-            }
+            // if (e.dataField == "taskCode") {
+            //     e.editorElement.addClass( "uppercase" );
+            //     e.editorOptions.onValueChanged = function (args) {
+            //         e.row.data.taskCode = args.value ? args.value.toUpperCase() : null;
+            //         self.taskCodeDataEdited = true;
+            //         self.loadTaskCodeDetails(e.row.data);
+            //     };
+            // }
             if (e.dataField == "taskSequence") {
                 e.editorOptions.onValueChanged = function (args) {
                     e.row.data.taskSequence = args.value ? args.value : 0;
@@ -556,6 +556,7 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             } else {
                 if (data.data.taskCodeList && data.data.taskCodeList.length == 1) {
                     let taskCodeRowData = data.data.taskCodeList[0];
+                    this.LocationGridkey.taskCode = taskCodeRowData.taskCode;
                     this.LocationGridkey.taskDesc = taskCodeRowData.taskDesc;
                     this.LocationGridkey.taskSequence = 1;
                     this.LocationGridkey.skillLevel = taskCodeRowData.skillLevel;
@@ -563,6 +564,10 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
                     this.LocationGridkey.taskPlanType = taskCodeRowData.taskPlanType;
                     this.LocationGridkey.whoModified = taskCodeRowData.whoModified;
                     this.LocationGridkey.dateModified = this.getCurrentDate();
+                    this.LocationGridkey.memoText = taskCodeRowData.memoText;
+                    this.taskCodeNotes = taskCodeRowData.memoText;
+                    this.taskCodeAttachSettings.attachmentGrp = taskCodeRowData.attachGrpTaskPlan;
+                    this.LocationGridkey.attachGrpTaskPlan = taskCodeRowData.attachGrpTaskPlan;
                     this.LocationGridkey.businessUnit = taskCodeRowData.businessUnit;
                     this.taskCodeDataEdited = true;
                     this.templateNameNewRecord = true;
@@ -604,8 +609,8 @@ class ncTaskPlanTemplateResultController extends ncTaskPlanTemplateController {
             this.LocationGridkey.dateModified = this.getCurrentDate();
             this.LocationGridkey.memoText = data[0].memoText;
             this.taskCodeNotes = data[0].memoText;
-            this.taskCodeAttachSettings.attachmentGrp = data[0].attachGrpTaskPlan,
-            this.LocationGridkey.attachGrpTaskPlan = data[0].attachGrpTaskPlan,
+            this.taskCodeAttachSettings.attachmentGrp = data[0].attachGrpTaskPlan;
+            this.LocationGridkey.attachGrpTaskPlan = data[0].attachGrpTaskPlan;
             this.LocationGridkey.businessUnit = data[0].businessUnit;
             this.taskCodeDataEdited = true;
             this.templateNameNewRecord = true;

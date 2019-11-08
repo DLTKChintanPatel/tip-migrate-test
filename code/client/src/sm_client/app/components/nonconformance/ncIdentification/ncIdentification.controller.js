@@ -1312,9 +1312,9 @@ class NcIdentificationController extends NonconformanceController {
                     } else {
                         this.clickTracebilityModal = true;
                     }
-                    angular.element('#traceByLot').modal('show');
-                    this.loadTraceBySerialGridData();
-                    this.loadTraceByLotGrid();
+                        angular.element('#traceByLot').modal('show');
+                        this.loadTraceBySerialGridData();
+                        this.loadTraceByLotGrid();
                 } else if (this.isSerialUpdating) {
                     // if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
                     //     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
@@ -1852,9 +1852,8 @@ class NcIdentificationController extends NonconformanceController {
         }
 
         // let canViewCost = this.userData.showPartCost == "T" || this.isFromNcUIConfig ? this.ncType.pnValidate : "D";
-        this.setElementState("ncPnCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
-        this.setElementState("partExtendedCost", "F", this.userData.showPartCost == "T" ? "O" : "D", "F");
-
+        this.setElementState("ncPnCost", "T", this.userData.showPartCost == "T" ? "O" : "D", "F");
+        this.setElementState("partExtendedCost", "T", this.userData.showPartCost == "T" ? "O" : "D", "F");
         // workOrder has extra setting for the Modal Popup of multiple Associated WO
         this.setElementState("workOrder", "F", this.ncType.woValidate, "F");
         if (this.associatedWoListGridData.length > 0) {
@@ -2149,6 +2148,10 @@ class NcIdentificationController extends NonconformanceController {
         this.ncRecord.ncQtyInsp = this.nullIfNotPos(this.ncRecord.ncQtyInsp);
         this.ncRecord.ncQtyNc = this.nullIfNotPos(this.ncRecord.ncQtyNc);
         this.checkNcQuantity();
+
+        if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+            this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+        } 
     }
 
     poModified() {
@@ -2583,7 +2586,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":          "PART_STANDARD_COST",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              false, // never editable
+            "isReadOnly":              true,  // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "ncPnCost",
             "ngChangeEventName":       "dataModified",
@@ -2599,7 +2602,7 @@ class NcIdentificationController extends NonconformanceController {
             "displayLabelID":          "PART_EXTENDED_COST",
             "isVisible":               true,
             "drawRedBorder":           false,
-            "isReadOnly":              false, // never editable
+            "isReadOnly":              true,  // never editable
             "dataSourceName":          "ncRecord",
             "bindValue":               "partExtendedCost",
             "ngChangeEventName":       "dataModified",
@@ -3505,7 +3508,6 @@ class NcIdentificationController extends NonconformanceController {
     }
 
     loadTraceByLotGrid() {
-        this.traceByLotGridConfig = this.getTraceByLotGridConfig();
         this.traceByLotGridData = [];
         if (this.isTraceBySerial || this.isTraceByLotDateHeat) {
             for (let i = 0; i < this.traceBySerialGridData.length; i++) {
@@ -3520,11 +3522,15 @@ class NcIdentificationController extends NonconformanceController {
                 this.traceByLotGridData.push(element);
             }
         }
+        this.traceByLotGridConfig = this.getTraceByLotGridConfig();
     }
 
     lotTraceAdd() {
-        let dataGrid = getGridInstance(this.traceByLotGridContainer);
-        dataGrid.addRow();
+        //let dataGrid = getGridInstance(this.traceByLotGridContainer);
+        if ((this.traceByLotGridData.length > 0 && this.traceByLotGridData[this.selectedRowIndex].quantity != null) || this.traceByLotGridData.length == 0) {
+            this.traceByLotGridData.push({ "lotCode": null, "dateCode": null, "heatCode": null });
+            this.selectedRowIndex = this.traceByLotGridData.length - 1;
+        }
     }
 
     lotTraceDelete() {
@@ -3538,6 +3544,9 @@ class NcIdentificationController extends NonconformanceController {
                 let rIndex = gridGetRowIndexByKey(self.traceByLotGridContainer, row);
                 gridDeleteRow(self.traceByLotGridContainer, rIndex);
             });
+        }
+        if (this.traceByLotGridData.length > 0) {
+            this.selectedRowIndex = 0;
         }
     }
 
@@ -3743,6 +3752,7 @@ class NcIdentificationController extends NonconformanceController {
         });
     }
     getTraceByLotGridConfig() {
+        let self = this;
         let gridConfig = new GridController().getGridDefaultConfig(); //Load default config from Grid Component
         gridConfig.columns = this.ncIdentificationService.getTraceByLotGridColumns(this.vari[0], this.isTraceBySerial);
         gridConfig.editing = {
@@ -3755,11 +3765,23 @@ class NcIdentificationController extends NonconformanceController {
             //'editing.allowDeleting': 'vm.gridcanedit',
             //'editing.allowAdding':   'vm.gridcanedit',
         };
+        gridConfig.onContentReady = (e) => {
+            $log.info('onContentReady', e);
+            if (this.traceByLotGridData.length > 0 && this.selectedRowIndex != null) {
+                e.component.selectRowsByIndexes(this.selectedRowIndex);
+            }
+        };
         gridConfig.onEditingStart = (e) => {
             $log.info('onEditingStart', e);
-            let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.key);
-            if (this.selectedRowIndex !== currentRow) {
-                gridSelectRows(this.traceByLotGridContainer, e.key, false);
+            var index = self.traceByLotGridData.indexOf(e.data);
+            if (index != this.selectedRowIndex && this.traceByLotGridData[this.selectedRowIndex].quantity == null) {
+                e.cancel = true;
+                e.component.selectRowsByIndexes(this.selectedRowIndex);
+            } else {
+                let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.key);
+                if (this.selectedRowIndex !== currentRow) {
+                    gridSelectRows(this.traceByLotGridContainer, e.key, false);
+                }
             }
         };
         gridConfig.onEditorPreparing = (e) => {
@@ -3776,22 +3798,35 @@ class NcIdentificationController extends NonconformanceController {
                     this.columnValueChanged(e, 'dateCode');
                 }
             }
+            let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.key);
+            e.component.selectRowsByIndexes(currentRow);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             //On grid data update this event is getting fired with null selected data
             if (e.selectedRowsData.length > 0) {
                 let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.selectedRowsData[0]);
-                if (this.selectedRowIndex !== currentRow) {
+                if (this.selectedRowIndex !== currentRow && this.traceByLotGridData[this.selectedRowIndex].quantity != null) {
                     gridSaveEditData(this.traceByLotGridContainer);
                     // this.saveTaskPlans(true);
                     // this.updateMemoText(e.selectedRowsData[0]);
                     // this.capaAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpTaskPlan;
                     // this.followUpAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpFollowup;
                     this.selectedRowIndex = gridGetRowIndexByKey(this.traceByLotGridContainer, e.selectedRowsData[0]);
+                } else {
+                    e.component.selectRowsByIndexes(this.selectedRowIndex);
                 }
             }
             if (e.selectedRowsData.length == 0 && e.currentDeselectedRowKeys.length > 0) {
+                e.component.selectRowsByIndexes(this.selectedRowIndex);
+            }
+        };
+        gridConfig.onCellClick = (e) => {
+            $log.info('onCellClick', e);
+            // let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.key);
+            // e.component.selectRowsByIndexes(currentRow);
+            var index = self.traceByLotGridData.indexOf(e.data);
+            if (index != this.selectedRowIndex && this.traceByLotGridData[this.selectedRowIndex].quantity == null) {
                 e.component.selectRowsByIndexes(this.selectedRowIndex);
             }
         };
@@ -3804,10 +3839,20 @@ class NcIdentificationController extends NonconformanceController {
         gridConfig.onInitNewRow = (e) => {
             $log.info('onInitNewRow', e);
         };
+        gridConfig.onRowInserted = (e) => {
+            $log.info('onRowInserted', e);
+            e.component.selectRows([ e.key ], true);
+        };
         gridConfig.onRowUpdating = (e) => {
             $log.info('onRowUpdating', e);
         };
-
+        gridConfig.onRowValidating = (e) => {
+            $log.info('onRowValidating', e);
+            if (e.brokenRules.length > 0) {
+                let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.key);
+                e.component.selectRowsByIndexes(currentRow);
+            }
+        };
         return gridConfig;
     }
 
@@ -4131,6 +4176,11 @@ class NcIdentificationController extends NonconformanceController {
         this.loadedPn = this.ncRecord.ncPn;
         this.ncRecord.ncDrawNum = rec.drawingNumber;
         this.ncRecord.ncPnCost = rec.partStdCost;
+        if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
+            this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
+        } else {
+            this.ncRecord.partExtendedCost = null;
+        }
     }
 
     partNumberFindFormGridClickOK(selectedRow) {
