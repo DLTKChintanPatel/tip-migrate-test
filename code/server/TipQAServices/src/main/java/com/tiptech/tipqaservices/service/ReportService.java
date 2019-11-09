@@ -1,4 +1,4 @@
-// LINT_TAG A7D7497D679D71D1792E4F0A53C0690CFC4F12CD64183EB55568AE562771D39C
+// LINT_TAG 73C74B2812EBE6DA423EC212527F4EA63D119C6E7953865C0FC3844D1385EA73
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -43,6 +43,7 @@ import net.sf.jasperreports.export.SimplePdfExporterConfiguration;
 import net.sf.jasperreports.export.SimpleXlsReportConfiguration;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -174,7 +175,7 @@ public class ReportService {
         }
    }
      
-   public List<String> getAttachmentFileNameList(long attachmentGrp, String businessUnit, String rStatus, String moduleType) throws SQLException{
+    public List<String> getAttachmentFileNameList(long attachmentGrp, String businessUnit, String rStatus, String moduleType) throws SQLException{
         List<String> attachmentFileNameList = new ArrayList<>();
         AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
         attachRequest.setAttachmentGrp(attachmentGrp);
@@ -186,7 +187,21 @@ public class ReportService {
             attachmentFileNameList.add(attchment.getFilename());
         }
         return attachmentFileNameList;
-   }
+    }
+    
+    public List<String> getAttachmentFileNameList(Session session, long attachmentGrp, String businessUnit, String rStatus, String moduleType) throws SQLException{
+        List<String> attachmentFileNameList = new ArrayList<>();
+        AttachmentRequestDTO attachRequest = new AttachmentRequestDTO();
+        attachRequest.setAttachmentGrp(attachmentGrp);
+        attachRequest.setBusinessUnit(businessUnit);
+        attachRequest.setModuleType(moduleType);
+        attachRequest.setrStatus(rStatus);
+        List<AttachmentResponseDTO> attachmentList = attachmentsDAO.getAttachmentList(session, attachRequest);
+        for(AttachmentResponseDTO attchment: attachmentList){
+            attachmentFileNameList.add(attchment.getFilename());
+        }
+        return attachmentFileNameList;
+    }
    
    public ReportResponseDTO generateJasperReport(
            String templateFolderName, 

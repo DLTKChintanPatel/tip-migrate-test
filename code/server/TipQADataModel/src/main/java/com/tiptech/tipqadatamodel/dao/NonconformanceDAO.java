@@ -1,4 +1,4 @@
-// LINT_TAG 5C1293F189DA33C5BB7C44C4FAA2595A43BC1EC6F5A59E97A14041745904FA3C
+// LINT_TAG 8CD2FDF388595F6FD4417F99C767D6C103986777BA3B376592DAF1739B65938
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -316,6 +316,13 @@ public class NonconformanceDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.IN, "ncsn", ncsnList));
         return queryList(Nonconform.class, conditions);
+    }
+    
+    public List<Nonconform> getNonconformance(Session session, List<Long> ncsnList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "ncsn", ncsnList));
+        return queryList(Nonconform.class, conditions, session);
     }
     
     public Nonconform getNonconformance(Session session, long ncsn, String businessUnit) {

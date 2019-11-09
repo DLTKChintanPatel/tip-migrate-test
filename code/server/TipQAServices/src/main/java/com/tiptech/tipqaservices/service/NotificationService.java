@@ -1,4 +1,4 @@
-// LINT_TAG FA98DD3D20FB514886C7E0A23D6775261A516B3E24B52CD19FA47C64043E44FD
+// LINT_TAG A1A4FDF1474415EA107C3AFD9DAD2889894AD1F0560EE468EC1605D87A8C9471
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,17 +29,23 @@ import java.util.Properties;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import javax.activation.DataHandler;
+import javax.activation.DataSource;
 import javax.annotation.PostConstruct;
 import javax.mail.AuthenticationFailedException;
 import javax.mail.Authenticator;
+import javax.mail.BodyPart;
 import javax.mail.Message;
 import javax.mail.MessagingException;
+import javax.mail.Multipart;
 import javax.mail.PasswordAuthentication;
 import javax.mail.SendFailedException;
 import javax.mail.Session;
 import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jsmpp.InvalidResponseException;
@@ -309,8 +315,35 @@ public class NotificationService {
             msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
             Transport.send(msg);
         } catch (Exception e) {
-	    e.printStackTrace();
-	}
+            e.printStackTrace();
+        }
+    }
+    
+    public static void sendMultiPart(Session session, String fromEmail, String fromUser, String toEmail, String toUser, String subject, String body, Date sentDate, DataSource source, String fileName) throws Exception {
+        MimeMessage msg = new MimeMessage(session);
+        msg.setFrom(new InternetAddress(fromEmail, fromUser));
+        msg.setSubject(subject, "UTF-8");
+        msg.setSentDate(sentDate);
+        InternetAddress[] addresses = InternetAddress.parse(toEmail, false);
+        if (addresses.length == 1) {
+            addresses[0].setPersonal(toUser);
+        }
+        msg.setRecipients(Message.RecipientType.TO, addresses);
+        
+        BodyPart messageBodyPart1 = new MimeBodyPart();
+        messageBodyPart1.setText(body);
+        
+        MimeBodyPart messageBodyPart2 = new MimeBodyPart();
+        messageBodyPart2.setDataHandler(new DataHandler(source));
+        messageBodyPart2.setFileName(fileName);
+        
+        Multipart multipart = new MimeMultipart();
+        multipart.addBodyPart(messageBodyPart1);
+        multipart.addBodyPart(messageBodyPart2);
+
+        msg.setContent(multipart);
+        
+        Transport.send(msg);
     }
     
     /**

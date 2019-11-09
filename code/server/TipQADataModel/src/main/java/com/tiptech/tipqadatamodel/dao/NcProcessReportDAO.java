@@ -1,4 +1,4 @@
-// LINT_TAG 454B5B080748BD897FD8D9FB0066929729DB69C1EBB4D29BAB5790B87CCD2456
+// LINT_TAG 1F21D68C5532244BA726100D225341ACBD224E79A1A0570AF9AABAE173102EFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -37,7 +37,10 @@ public class NcProcessReportDAO {
     
     public NcProcessReport getNcProcessReportRecordData(String ncRptType, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
+        return getNcProcessReportRecordData(session, ncRptType, businessUnit);
+    }
 
+    public NcProcessReport getNcProcessReportRecordData(Session session, String ncRptType, String businessUnit) {
         Criteria cr = session.createCriteria(NcProcessReport.class);
         cr.add(Restrictions.in("businessUnit", businessUnit));
         cr.add(Restrictions.eq("ncRptType", ncRptType));
