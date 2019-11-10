@@ -1,4 +1,4 @@
-// LINT_TAG C561395753D78FFC8304FA24AF8394BF7FC3DF5AA753E7844FC84ACA28F65D2E
+// LINT_TAG 153A0FB9A45CADC0703A5731667049511D75B3769AF86C7B5BA65DE36E56DD18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3077,6 +3077,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return attachmentCategoryCapitalized;
     }
+    Clob getClauseText(Object shortText,Object longText) throws Exception{
+        Clob clauseTextClob = null;
+        try{
+            String clauseTextStr =  shortText == null ? "" : shortText.toString();
+            clauseTextStr += (longText == null ? "" : longText.toString());
+            StringBuilder clauseText =  new StringBuilder(clauseTextStr);
+            clauseTextClob = (clauseText != null ? new javax.sql.rowset.serial.SerialClob(clauseText.toString().toCharArray()) : null) ;
+        } catch(Exception e){
+            throw e;
+        }
+        return clauseTextClob;
+    }
     public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
             throws Exception {
 
@@ -3171,12 +3183,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgClauseCode.setClauseCode(queryResult[1].toString());
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Clause Code record: " + stgClauseCode.getClauseCode(),logs);
-                        String clauseCodeDes =   concatObject(queryResult[6] ,  queryResult[7]) ;
-                        stgClauseCode.setClauseDesc(clauseCodeDes);
+                        
+                        stgClauseCode.setClauseDesc((String) queryResult[2]);
                         stgClauseCode.setAttachmentFileName((String) queryResult[8]);
                         stgClauseCode.setFileAttachment((Blob) queryResult[9]);
                         stgClauseCode.setTransType("A");
                         stgClauseCode.setrStatus("A");
+                        stgClauseCode.setClauseText(getClauseText(queryResult[6],queryResult[7]));
                         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
                         hostRecordDate = (Date) queryResult[0];
