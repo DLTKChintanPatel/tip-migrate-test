@@ -1,4 +1,4 @@
-// LINT_TAG C409E2E51BD47751F0EB9DA45801A0E308D7EAA79EA04018F5F157041E6AFAFA
+// LINT_TAG 37B89906D9E23202ED892547020DA288E1018E539FA5908E206B093577574E24
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -739,6 +739,7 @@ public class InterfaceToTipQaDAO {
                     
                     snBomUpper.setLineReplaceableUnit(itemMaster.getLineReplaceableUnit());
                     snBomUpper.setCustomerReportable(itemMaster.getCustomerReportable());
+                    snBomUpper.setDateModified(stgBomUpper.getHostLastModifiedDate());
                     snBomUpper.setWhoModified(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                     applyOverwriteSettings(logId, agentInfo, stgBomUpper, snBomUpper, newRecord,
                             new HashMap<>(), defaultProperties);
