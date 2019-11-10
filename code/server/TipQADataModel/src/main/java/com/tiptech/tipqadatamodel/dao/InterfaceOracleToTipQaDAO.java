@@ -1,4 +1,4 @@
-// LINT_TAG 778F2D62871CBBB4EF0D4261E78809E9A3A95DCB465B24D506A496F406C2EF67
+// LINT_TAG 153A0FB9A45CADC0703A5731667049511D75B3769AF86C7B5BA65DE36E56DD18
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -950,7 +950,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                         
                         woRoutingSql.append("   ) ");
-                        woRoutingSql.append("ORDER BY ORGANIZATION_ID, ROUTE_CODE, WORK_ORDER ");
+                        woRoutingSql.append("ORDER BY LAST_UPDATE_DATE, ORGANIZATION_ID, ROUTE_CODE, WORK_ORDER ");
                         
                         SQLQuery query = session.createSQLQuery(woRoutingSql.toString());
 
@@ -979,6 +979,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             curHeader[0] = organizationId;
                             curHeader[1] = routeCode;
                             curHeader[2] = workOrder;
+
+                            GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), workOrder);
+                            boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
+                            if(!workOrderExists) {
+                                StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
+                                if(isNull(stgWorkOrder)) {
+                                    processAgentWorkOrder(agentInfo, logId, workOrder);
+                                }
+                            }
 
                             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + queryResult[3].toString(), logs);
 
@@ -3068,6 +3077,18 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
         return attachmentCategoryCapitalized;
     }
+    Clob getClauseText(Object shortText,Object longText) throws Exception{
+        Clob clauseTextClob = null;
+        try{
+            String clauseTextStr =  shortText == null ? "" : shortText.toString();
+            clauseTextStr += (longText == null ? "" : longText.toString());
+            StringBuilder clauseText =  new StringBuilder(clauseTextStr);
+            clauseTextClob = (clauseText != null ? new javax.sql.rowset.serial.SerialClob(clauseText.toString().toCharArray()) : null) ;
+        } catch(Exception e){
+            throw e;
+        }
+        return clauseTextClob;
+    }
     public Boolean processAgentPoLine(AgentInfoDTO agentInfo, long logId)
             throws Exception {
 
@@ -3162,12 +3183,13 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgClauseCode.setClauseCode(queryResult[1].toString());
                         agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Clause Code record: " + stgClauseCode.getClauseCode(),logs);
-                        String clauseCodeDes =   concatObject(queryResult[6] ,  queryResult[7]) ;
-                        stgClauseCode.setClauseDesc(clauseCodeDes);
+                        
+                        stgClauseCode.setClauseDesc((String) queryResult[2]);
                         stgClauseCode.setAttachmentFileName((String) queryResult[8]);
                         stgClauseCode.setFileAttachment((Blob) queryResult[9]);
                         stgClauseCode.setTransType("A");
                         stgClauseCode.setrStatus("A");
+                        stgClauseCode.setClauseText(getClauseText(queryResult[6],queryResult[7]));
                         stgClauseCode.setBusinessUnit(agentInfo.getBusinessUnit());
                         stgClauseCode.setHostLastImportDate(dateUtils.getDateTime());
                         hostRecordDate = (Date) queryResult[0];

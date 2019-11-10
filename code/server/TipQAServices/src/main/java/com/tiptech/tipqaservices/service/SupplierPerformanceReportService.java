@@ -1,4 +1,4 @@
-// LINT_TAG 8717D825C310D48F27FF62D1D21FEA9403C0C792C48878F69CA36F99EBA40F97
+// LINT_TAG 34B0606E16BCFA020A28B31BE28EB827500A5283E4925211504D85F84F9E4AFF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -250,18 +250,22 @@ public class SupplierPerformanceReportService {
         String companyDetails = "";
         if (reportSetup.getAddressMtsn() != null) {
             companyDetails = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getAddressMtsn()), businessUnit).getText();
+            companyDetails = StringHelper.filterMemoTextForPdf(companyDetails);
         }
         String introduction = "";
         if (reportSetup.getIntroMtsn() != null) {
             introduction = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getIntroMtsn()), businessUnit).getText();
+            introduction = StringHelper.filterMemoTextForPdf(introduction);
         }
         String closingComment = "";
         if (reportSetup.getCloseMtsn() != null) {
             closingComment = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getCloseMtsn()), businessUnit).getText();
+            closingComment = StringHelper.filterMemoTextForPdf(closingComment);
         }
         String trendsText = "";
         if (reportSetup.getTrendsMtsn() != null) {
             trendsText = memoService.getMemoText(new MemoRequestDTO("SR", "A", reportSetup.getTrendsMtsn()), businessUnit).getText();
+            trendsText = StringHelper.filterMemoTextForPdf(trendsText);
         }
         
 //        for(SupplierSearchDTO vendor : vendorList) {

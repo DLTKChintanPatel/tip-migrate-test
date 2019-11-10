@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqaservices.service;
 
+import com.tiptech.tipqadatamodel.dao.AuditDAO;
 import com.tiptech.tipqadatamodel.dao.CaTypeDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
 import com.tiptech.tipqadatamodel.dao.ChTypeDAO;
@@ -31,6 +32,9 @@ import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
+import com.tiptech.tipqadatamodel.domain.AmRecord;
+import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.AmTypeExt;
 import com.tiptech.tipqadatamodel.domain.TSRMonthlyResultOptions;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
@@ -107,6 +111,9 @@ public class InterfaceCronsService extends InterfaceERPService {
     @Autowired
     private DMTypeDAO dmTypeDAO;
     
+    @Autowired
+    private AuditDAO auditDAO;
+    
     @Override
     Boolean processAgentRiROutings(AgentInfoDTO agentInfo, long logId) throws Exception {
 
@@ -143,6 +150,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             processAgentEscalationForCh(agentInfo);
             processAgentEscalationForCa(agentInfo);
             processAgentEscalationForDm(agentInfo);
+            processAgentEscalationForAm(agentInfo);
         
         } catch (Exception e) {
             interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
@@ -333,6 +341,121 @@ public class InterfaceCronsService extends InterfaceERPService {
                             }
                         }
                     }
+                }
+            }
+        }
+    }
+    
+     private void processAgentEscalationForAm (AgentInfoDTO agentInfo) throws Exception{
+        List<String> amStatusList = new ArrayList<>();
+        amStatusList.add("W");
+        amStatusList.add("S");
+        
+        for(String amStatus : amStatusList){            
+            List<AmRecord> amRecordList = auditDAO.getAmRecordList(amStatus, agentInfo.getBusinessUnit());
+            Date currentDate = dateUtils.getCurrentDBDate();
+
+            if(amRecordList != null && amRecordList.size() > 0){
+                for(AmRecord record : amRecordList){
+                      
+                      AmType amType = auditDAO.getAmType(record.getAuditType(), record.getAuditTypeRev(), record.getBusinessUnit());
+                      AmTypeExt amTypeExt = auditDAO.getAmTypeExt(amType.getAmTypePk());
+                      if(amTypeExt == null){
+                        amTypeExt = new AmTypeExt(); 
+                      }      
+                       
+                      
+                      
+                      if(amStatus == "W"){
+                          
+                          EmailResponseDTO emailResponseAssigned = null;
+                          EmailResponseDTO emailResponseAudited = null;
+                          
+                          Long assigneeDelay = amType.getAssigneeDelay()!= null ? amType.getAssigneeDelay() : 0;                          
+                          Date compareDateAssignedTo = dateUtils.addDay(currentDate, assigneeDelay.intValue());                        
+                          
+                          if (record.getScheduledDate() != null && (record.getScheduledDate().before(compareDateAssignedTo) || record.getScheduledDate().equals(compareDateAssignedTo))) {                              
+                              String templateDescription = amTypeExt.getNotiTempltAssigned();
+                              
+                              try {
+                               
+                                emailResponseAssigned = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
+                                
+                              } catch (Exception ex){
+                                    java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                              }
+                          }
+                          
+                          Long auditedDelay = amType.getAuditedDelay()!= null ? amType.getAuditedDelay() : 0;                          
+                          Date compareDateAuditedTo = dateUtils.addDay(currentDate, auditedDelay.intValue());
+                          
+                          if (record.getScheduledDate() != null && (record.getScheduledDate().before(compareDateAuditedTo) || record.getScheduledDate().equals(compareDateAuditedTo))) {                              
+                              String templateDescription = amTypeExt.getNotiTempltAudited();
+                              
+                              try {
+                               
+                                emailResponseAudited = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false);
+                                
+                              } catch (Exception ex){
+                                    java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                              }
+                          }
+                          
+                      } else {
+                          Long escNotify = amType.getEscNotify()!= null ? amType.getEscNotify() : 0; 
+                          Date compareDateWarnUser = dateUtils.addDay(currentDate, escNotify.intValue());
+
+                          if (record.getDateModified() != null && record.getDateModified().compareTo(compareDateWarnUser) == -1) {
+                               
+                              AmRecord recordEsc = auditDAO.getAmRecordEscalation(record.getAuditType(), record.getAuditStatus(), record.getBusinessUnit(), record.getAmsn());
+                                              
+                              if(recordEsc != null && (recordEsc.getNextEscDate() != null || (recordEsc.getLastEscLoginid() != null && !recordEsc.getLastEscLoginid().isEmpty()))){
+                                  
+                                  AmType amTypeEsc = auditDAO.getAmType(recordEsc.getAuditType(), recordEsc.getAuditTypeRev(), recordEsc.getBusinessUnit());
+                                  AmTypeExt amTypeExtEsc = auditDAO.getAmTypeExt(amTypeEsc.getAmTypePk());
+                                  if(amTypeExtEsc == null){
+                                    amTypeExtEsc = new AmTypeExt(); 
+                                  }   
+                                  
+                                   Long escOverdue = amTypeEsc.getEscOverdue() != null ? amTypeEsc.getEscOverdue() : 0;                          
+                                   Date compareDateEscalation = dateUtils.addDay(currentDate, escOverdue.intValue());
+                                   EmailResponseDTO emailResponseEscalation = null;
+                                          
+                                  if (recordEsc.getNextEscDate() != null && recordEsc.getNextEscDate().compareTo(compareDateEscalation) == -1) {
+                                    String templateDescription = amTypeExtEsc.getNotiTempltEscalation();
+                                    try {
+                                        emailResponseEscalation = notificationTemplateService.writeEmailRecordForAm(recordEsc, templateDescription, null, true, true);
+                                        if(emailResponseEscalation != null && emailResponseEscalation.isSentSuccess()){
+                                            record.setNextEscDate(compareDateEscalation);
+                                            record.setLastEscLoginid(emailResponseEscalation.getLastSuccessfulSentId().getLoginid());
+                                            record.setRevision(record.getRevision() + 1);
+                                            auditDAO.updateAmRecord(record, false);
+                                        }
+                                    } catch (Exception ex) {
+                                        java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                                    }
+                                 }
+                                  
+                              }else{
+                                  
+                                    Long escDate = amType.getEscOverdue() != null ? amType.getEscOverdue() : 0;                          
+                                    Date addDateEscalation = dateUtils.addDay(currentDate, escDate.intValue());
+                                    EmailResponseDTO emailResponseWarnUser = null;
+                                    String templateDescription = amTypeExt.getNotiTempltWarnUser();
+                                    
+                                    try {
+                                        emailResponseWarnUser = notificationTemplateService.writeEmailRecordForAm(record, templateDescription, null, false, false); 
+                                        if(emailResponseWarnUser != null && emailResponseWarnUser.isSentSuccess()){
+                                            record.setNextEscDate(addDateEscalation);
+                                            record.setRevision(record.getRevision() + 1);
+                                            auditDAO.updateAmRecord(record, false);
+                                        }
+                                    } catch (Exception ex) {
+                                        java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                                    }
+                              }
+                          }
+                      }
                 }
             }
         }

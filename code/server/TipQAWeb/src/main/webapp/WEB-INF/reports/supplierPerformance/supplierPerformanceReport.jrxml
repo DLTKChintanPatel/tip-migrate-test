@@ -53,7 +53,7 @@
 			</image>
 			<textField>
 				<reportElement positionType="Float" x="228" y="0" width="327" height="70" uuid="f424cc77-2f84-4874-af3e-22818b7d88ce"/>
-				<textElement>
+				<textElement markup="html">
 					<font size="10"/>
 				</textElement>
 				<textFieldExpression><![CDATA[$P{companyDetails}]]></textFieldExpression>
@@ -144,6 +144,7 @@
 				<reportElement positionType="Float" x="0" y="210" width="555" height="15" uuid="0605464d-a29c-440b-86ad-751559e6f04a">
 					<property name="com.jaspersoft.studio.unit.height" value="px"/>
 				</reportElement>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{closingComment}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
@@ -174,7 +175,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="1" y="50" width="552" height="16" uuid="0bc5cfb6-d803-44ab-b9d9-82062c831ad2"/>
-				<textElement markup="none"/>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{introduction}]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
@@ -186,7 +187,7 @@
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
 				<reportElement positionType="Float" x="0" y="66" width="555" height="16" isRemoveLineWhenBlank="true" uuid="b95f7841-6569-4cd9-b251-c0f02fdffec3"/>
-				<textElement markup="none"/>
+				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{trendsText}]]></textFieldExpression>
 			</textField>
 		</band>

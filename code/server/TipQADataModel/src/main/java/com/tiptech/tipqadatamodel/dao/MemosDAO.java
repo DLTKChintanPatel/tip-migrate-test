@@ -1,4 +1,4 @@
-// LINT_TAG 6695E02E3D81996D370198F205E0564862E17291A8B8FD5D9ABD52FD0D0E2FE2
+// LINT_TAG 226136CAC01D6BEEEB29453C9092D6EF8ECF9C115C591EA14D187B51328665C9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -199,12 +199,12 @@ public class MemosDAO extends BaseDAO {
         return cnt;
     }
 
-    @Transactional
-    private void insertMemo(String moduleType, String businessUnit, String text, long mtsn) {
-        Session session = sessionFactory.getCurrentSession();
-        
-        insertMemo(session, moduleType, businessUnit, text, mtsn);
-    }
+//    @Transactional
+//    private void insertMemo(String moduleType, String businessUnit, String text, long mtsn) {
+//        Session session = sessionFactory.getCurrentSession();
+//        
+//        insertMemo(session, moduleType, businessUnit, text, mtsn);
+//    }
     
     private void insertMemo(Session session, String moduleType, String businessUnit, String text, long mtsn) {
         StringBuilder sb = new StringBuilder(200);
@@ -222,7 +222,7 @@ public class MemosDAO extends BaseDAO {
     public long updateMemo(String moduleType, String text, String businessUnit, long mtsn) {
         //First delete the memo, if there is one
         if(mtsn > 0) {
-            deleteMemo(moduleType, businessUnit, mtsn);
+            deleteMemo(sessionFactory.getCurrentSession(), moduleType, businessUnit, mtsn);
         }
 
         long memoSN = 0;
@@ -231,7 +231,7 @@ public class MemosDAO extends BaseDAO {
             //Get a new memo sequence number
             memoSN = getMemoSN(moduleType, businessUnit);
             //Next insert the memo
-            insertMemo(moduleType, businessUnit, text, memoSN);
+            insertMemo(sessionFactory.getCurrentSession(), moduleType, businessUnit, text, memoSN);
         }
 
         //Based on the specs we don't do anything if the text is empty
