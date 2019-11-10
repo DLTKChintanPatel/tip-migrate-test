@@ -1,4 +1,4 @@
-// LINT_TAG 2121D26CFB48E356872839B94086AA68D9F0D8B8D3CE20E079D56A01384AA84A
+// LINT_TAG 5F9F9A4D14E71F8F64271B294D40095EF5028A3CFA8184F86242B37BF7DF1BEA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -286,31 +286,27 @@ class SpecificInstructionController extends ComponentController {
          && this.domain.reloadOpSteps) {
             this.domain.reloadOpSteps = false;
             if (this.mdManufacturingPlanDomain) {
-                if (this.mdManufacturingPlanDomain.routingData && this.mdManufacturingPlanDomain.routingData.operationSteps) {
-                    this.domain.operationStepsGridData = this.mdManufacturingPlanDomain.routingData.operationSteps;
-                } else {
-                    let params = {
-                        "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
-                        "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
-                        "businessUnit": this.userData.businessUnit
-                    };
-                    if (params.planNumber && params.planRevision && params.businessUnit) {
-                        this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
-                            console.log(data);
-                            if (data.data.message) {
-                                this.warningMessage = data.data.message;
-                                this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
-                            } else {
-                                if (!data.data) {
-                                    data.data = {};
-                                }
-                                this.domain.operationStepsGridData = data.data.operationSteps ? data.data.operationSteps : [];
-                                if (this.domain.operationStepsGridData.length > 0) {
-                                    this.domain.selectedStep = this.domain.operationStepsGridData[0];
-                                }
+                let params = {
+                    "planNumber":   this.mdManufacturingPlanDomain.currentSelectedRecord.planNumber,
+                    "planRevision": this.mdManufacturingPlanDomain.currentSelectedRecord.planRevision,
+                    "businessUnit": this.userData.businessUnit
+                };
+                if (params.planNumber && params.planRevision && params.businessUnit) {
+                    this.dataService.getManufacturingPlanRouteCode(params).then(data=> {
+                        console.log(data);
+                        if (data.data.message) {
+                            this.warningMessage = data.data.message;
+                            this.messageDialogBoxService.show(this.getVariMessage(this.warningMessage), this.enums.MESSAGE_DIALOG_BOX.OK);
+                        } else {
+                            if (!data.data) {
+                                data.data = {};
                             }
-                        });
-                    }
+                            this.domain.operationStepsGridData = data.data.operationSteps ? data.data.operationSteps : [];
+                            if (this.domain.operationStepsGridData.length > 0) {
+                                this.domain.selectedStep = this.domain.operationStepsGridData[0];
+                            }
+                        }
+                    });
                 }
             } else {
                 this.domain.operationStepsGridData = [];
