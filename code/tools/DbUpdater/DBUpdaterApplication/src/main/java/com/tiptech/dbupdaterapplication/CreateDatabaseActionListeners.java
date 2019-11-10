@@ -1,5 +1,9 @@
 package com.tiptech.dbupdaterapplication;
 
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
+
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
@@ -169,7 +173,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
             Log.appendLog("Database Created");
 
-            if("default".equalsIgnoreCase(schemaType)) {
+/*            if("default".equalsIgnoreCase(schemaType)) {
                 DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
             }
             else if("demo".equalsIgnoreCase(schemaType)) {
@@ -178,7 +182,8 @@ public class CreateDatabaseActionListeners implements ActionListener {
             } else {
                 showError("Schema Type "+ schemaType + " Not Implemented");
                 return;
-            }
+            }*/
+
             if(saveConnection) {
                 try {
                     DatabaseConnection.saveConnection(connectionSettings);
@@ -196,6 +201,8 @@ public class CreateDatabaseActionListeners implements ActionListener {
             else Log.appendLog("Connection Error");
         }
         createNewDatabaseGUI.dispose();
+
+        createDatabaseTablesFromHibernateFiles(connectionSettings);
     }
 
     private String userSqlForMsSql(String username, String password) {
@@ -234,5 +241,20 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 errorMessage,
                 "Error",
                 JOptionPane.ERROR_MESSAGE);
+    }
+
+    private void createDatabaseTablesFromHibernateFiles(ConnectionSettings connectionSettings) {
+        try {
+            SessionFactory sessionFactory = DatabaseConnection.getSessionFactoryForConfiguration(connectionSettings);
+            Session session = sessionFactory.openSession();
+            Transaction transaction = session.beginTransaction();
+
+            transaction.commit();
+            Log.appendLog("Database tables created successfully");
+            sessionFactory.close();
+            session.close();
+        } catch (Exception e) {
+            Log.appendLog("Error to creating database tables for hibernate file : "+ e.getMessage());
+        }
     }
 }
