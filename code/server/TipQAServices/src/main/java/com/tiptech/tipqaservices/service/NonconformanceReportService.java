@@ -1913,8 +1913,8 @@ public class NonconformanceReportService {
         DateFormat df = new SimpleDateFormat("dd-MMM-yyyy");
         String dateCreate = df.format(ncRecord.getNcDateCreat());
         ncLabel.setDate(dateCreate);
-
-        ncLabel.setNcQty(ncRecord.getNcQtyNc().toString());
+        
+        ncLabel.setNcQty(ncRecord.getNcQtyNc() != null ? ncRecord.getNcQtyNc().stripTrailingZeros().toString():"0");
         ncLabel.setWoNumber(ncRecord.getWorkOrder());
         ncLabel.setPartNumber(ncRecord.getNcPn());
         ncLabel.setRevision(ncRecord.getNcPnRev());
