@@ -1,4 +1,4 @@
-// LINT_TAG 76CEAB247C79AB7930B18969B6F9AC383EC94173B63403F42F0F7D0FDF2B7B57
+// LINT_TAG 625727A227C521B9D8CBD7F06C1C34BECE8FA9DE972F6A2BFBCD1673C435D41B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -1312,9 +1312,9 @@ class NcIdentificationController extends NonconformanceController {
                     } else {
                         this.clickTracebilityModal = true;
                     }
-                        angular.element('#traceByLot').modal('show');
-                        this.loadTraceBySerialGridData();
-                        this.loadTraceByLotGrid();
+                    angular.element('#traceByLot').modal('show');
+                    this.loadTraceBySerialGridData();
+                    this.loadTraceByLotGrid();
                 } else if (this.isSerialUpdating) {
                     // if (!this.disSerial && this.ncSerialCreateList && this.ncSerialCreateList.length > 0) {
                     //     this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_LETTER;
@@ -2023,7 +2023,9 @@ class NcIdentificationController extends NonconformanceController {
     dataModified() {
         if (this.ncRecord.ncsn && !this.dataLoading) {
             this.domain.isNcUpdating = true;
-            this.ncRecord.ncWhoResp = this.userData.loginId;
+            if (this.ncRecord && !this.ncRecord.ncWhoResp) {
+                this.ncRecord.ncWhoResp = this.userData.loginId;
+            }
             this.domain.ncTypeModified = true;
             //Lock the record
             if (this.domain.lockedNcsn != this.ncRecord.ncsn) {
@@ -2151,7 +2153,7 @@ class NcIdentificationController extends NonconformanceController {
 
         if (this.ncRecord.ncQtyNc && this.ncRecord.ncPnCost) {
             this.ncRecord.partExtendedCost = this.ncRecord.ncPnCost * this.ncRecord.ncQtyNc;
-        } 
+        }
     }
 
     poModified() {
