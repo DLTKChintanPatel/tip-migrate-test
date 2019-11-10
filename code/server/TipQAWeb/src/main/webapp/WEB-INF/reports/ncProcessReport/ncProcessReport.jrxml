@@ -427,7 +427,7 @@
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" isBlankWhenNull="true">
-				<reportElement x="2" y="15" width="552" height="50" uuid="76659cad-67e5-4356-b823-9a44fe2a8e4d">
+				<reportElement x="2" y="15" width="568" height="50" uuid="76659cad-67e5-4356-b823-9a44fe2a8e4d">
 					<printWhenExpression><![CDATA[new Boolean("T".equals($F{addPageFooter}))]]></printWhenExpression>
 				</reportElement>
 				<textElement markup="html"/>

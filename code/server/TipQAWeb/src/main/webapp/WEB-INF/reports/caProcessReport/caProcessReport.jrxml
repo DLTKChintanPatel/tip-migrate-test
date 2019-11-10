@@ -485,7 +485,7 @@
 				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
 			</textField>
 			<textField isStretchWithOverflow="true" pattern="" isBlankWhenNull="true">
-				<reportElement positionType="Float" x="0" y="17" width="555" height="50" isRemoveLineWhenBlank="true" uuid="a35ea8b8-b44d-4b9e-8e6a-b4c358b5d244"/>
+				<reportElement positionType="Float" x="0" y="17" width="570" height="50" isRemoveLineWhenBlank="true" uuid="a35ea8b8-b44d-4b9e-8e6a-b4c358b5d244"/>
 				<textElement markup="html"/>
 				<textFieldExpression><![CDATA[$P{reportFooter}]]></textFieldExpression>
 			</textField>
