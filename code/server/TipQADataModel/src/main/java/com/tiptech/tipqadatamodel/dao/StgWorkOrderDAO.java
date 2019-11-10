@@ -1,4 +1,4 @@
-// LINT_TAG 25D9FA51B1216B94F9BE7F310AEE77862D747DE62D6669FCCE4EE6D609983AEA
+// LINT_TAG A3BFE0384E72B836DAB3724B0D11E88358D38DA11E0B048E5ECBB6129BDB62DF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -83,6 +83,20 @@ public class StgWorkOrderDAO extends BaseDAO{
         List<StgWorkOrder> workOrderResult = cr.list();
         if(workOrderResult != null && !workOrderResult.isEmpty()) {
             return workOrderResult.get(0);
+        }
+        return null;
+    }
+
+    public StgWorkOrder getStgWorkOrder(String businessUnit, String workOrder, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgWorkOrder.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", rStatus));
+        cr.addOrder(Order.desc("hostLastImportDate"));
+        List<StgWorkOrder> stgWorkOrderResult = cr.list();
+        if(stgWorkOrderResult != null && !stgWorkOrderResult.isEmpty()) {
+            return stgWorkOrderResult.get(0);
         }
         return null;
     }

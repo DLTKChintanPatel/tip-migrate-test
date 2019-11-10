@@ -1,4 +1,4 @@
-// LINT_TAG 3B204297D8E7DE940A64E5C9B6F1D6CF463B4E1EB5C7AA71EA4FF3959D120C02
+// LINT_TAG F09D80CFB10D09D51DBAD33A1D48F320EA747D3B236812EBA85FC1F4FED2C7F9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -409,6 +409,9 @@ public class InterfaceToTipQaDAO {
     
     @Autowired
     private GRouteCodeDAO routeCodeDAO;
+
+    @Autowired
+    private GWorkOrderOperationStepsDAO gWorkOrderOperationStepsDAO;
 
     public Boolean woRoutingOperationStepsChanged(StgWorkOrderOperationSteps stgOp, GWorkOrderOperationSteps gOp) {
         if (Objects.isNull(stgOp.getStepOrderDesc()) || Objects.isNull(stgOp.getOperationCode()) || Objects.isNull(stgOp.getDeptCode())) {
@@ -1825,9 +1828,11 @@ public class InterfaceToTipQaDAO {
                         gWorkOrder.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed());
                         gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
                         gWorkOrder.setTemplateRouteNumberUsed(stgWorkOrderRouteHeader.getTemplateRouteNumberUsed());
-                        gWorkOrder.setRouteRev( gWorkOrder.getRouteRev() +1 );
+                        Long routeRev =  gWorkOrder.getRouteRev();
+                        gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
                         try {
                             workOrderDAO.saveGWorkOrders(gWorkOrder);
+                            gWorkOrderOperationStepsDAO.updateRouteRev(gWorkOrder.getWorkOrder(), gWorkOrder.getRouteRev());
                             saveResult = true;
                         } catch (Exception e) {
                             saveResult = false;
@@ -1847,7 +1852,7 @@ public class InterfaceToTipQaDAO {
                         GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(), stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
                         boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
 
-                        if ("D".equals(stgWoOpStep.getTransType()) && !newOpStepsRecord) {
+                        if ("D".equals(stgWoOpStep.getTransType())) {
                             gWoOpSteps.setRStatus("I");
                         }
                         nullPropertyNames = getNullPropertyNames(stgWoOpStep);
@@ -1868,7 +1873,7 @@ public class InterfaceToTipQaDAO {
                             gWoOpSteps.setDateModifiedStep(dateUtils.getCurrentDBDate());
                             gWoOpSteps.setHostMrpType(agentInfo.getMrpType());
 
-                            String[] ignoreProperties = {"stepOrderSub"};
+                            String[] ignoreProperties = {"stepOrderSub", "RStatus"};
                                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(ignoreProperties))
                                         .toArray(String[]::new);
                                     copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
@@ -1879,7 +1884,11 @@ public class InterfaceToTipQaDAO {
                             if (!woRoutingOperationStepsChanged(stgWoOpStep, gWoOpSteps) && !"D".equals(stgWoOpStep.getTransType()) ) {
                                 continue;
                             }
+
                             copyProperties(stgWoOpStep, gWoOpSteps, propertiesToSkip);
+                            if("D".equals(stgWoOpStep.getTransType())) {
+                                gWoOpSteps.setRouteRev(gWoOpSteps.getRouteRev()-1);
+                            }
                         }
 
                         if (null != gWoOpSteps.getAltOperation()) {

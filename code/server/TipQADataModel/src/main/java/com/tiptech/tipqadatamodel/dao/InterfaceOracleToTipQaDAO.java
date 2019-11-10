@@ -1,4 +1,4 @@
-// LINT_TAG 778F2D62871CBBB4EF0D4261E78809E9A3A95DCB465B24D506A496F406C2EF67
+// LINT_TAG C561395753D78FFC8304FA24AF8394BF7FC3DF5AA753E7844FC84ACA28F65D2E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -950,7 +950,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         }
                         
                         woRoutingSql.append("   ) ");
-                        woRoutingSql.append("ORDER BY ORGANIZATION_ID, ROUTE_CODE, WORK_ORDER ");
+                        woRoutingSql.append("ORDER BY LAST_UPDATE_DATE, ORGANIZATION_ID, ROUTE_CODE, WORK_ORDER ");
                         
                         SQLQuery query = session.createSQLQuery(woRoutingSql.toString());
 
@@ -979,6 +979,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             curHeader[0] = organizationId;
                             curHeader[1] = routeCode;
                             curHeader[2] = workOrder;
+
+                            GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(agentInfo.getBusinessUnit(), workOrder);
+                            boolean workOrderExists = gWorkOrder.getGWorkOrdersPk() > 0L;
+                            if(!workOrderExists) {
+                                StgWorkOrder stgWorkOrder = stgWorkOrderDAO.getStgWorkOrder(agentInfo.getBusinessUnit(), workOrder, "A");
+                                if(isNull(stgWorkOrder)) {
+                                    processAgentWorkOrder(agentInfo, logId, workOrder);
+                                }
+                            }
 
                             agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Routing record: " + queryResult[3].toString(), logs);
 
