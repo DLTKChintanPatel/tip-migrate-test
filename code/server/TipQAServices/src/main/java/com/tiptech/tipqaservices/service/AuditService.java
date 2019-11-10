@@ -1,4 +1,4 @@
-// LINT_TAG B556E9884797A9C7962996FB62697DF570A0D0A1A9F28613E329B15331A6D501
+// LINT_TAG 11089108BEDE8E675CBF47059BB47432FEF458EFC20306F55851CF8B25388D1A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1406,7 +1406,13 @@ public class AuditService {
                 amTypeExObj = new AmTypeExt();
             }       
 
-            notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false);           
+            boolean result = notificationTemplateService.writeEmailRecordForAm(amRecord, amTypeExObj.getNotiTempltAssigned(), "", false, "", ""); 
+            if(result &&  "T".equals(amType.getResetEscIfReassign())){
+                 amRecord.setNextEscDate(null);
+                 amRecord.setLastEscLoginid(null);
+                 amRecord.setRevision(amRecord.getRevision() + 1);
+                 auditDAO.updateAmRecord(amRecord, false);
+            }
         }
         
         //
