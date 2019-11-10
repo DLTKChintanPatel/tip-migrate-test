@@ -1,4 +1,4 @@
-// LINT_TAG F09D80CFB10D09D51DBAD33A1D48F320EA747D3B236812EBA85FC1F4FED2C7F9
+// LINT_TAG CD30A6F9A6B0D9FB9B04A60A53051365F2CBBDF205B0858ED80871854A8E95F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1743,7 +1743,6 @@ public class InterfaceToTipQaDAO {
                         workOrder.setRouteReleased("T");
                         workOrder.setTemplateRouteNumberUsed(1L);
                         workOrder.setAdddate(dateUtils.getDate());
-                        workOrder.setRouteRev(1L);
                         workOrder.setOrderQty(stgWorkOrder.getOrderQty());
                     }
 
@@ -1872,6 +1871,7 @@ public class InterfaceToTipQaDAO {
                             gWoOpSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             gWoOpSteps.setDateModifiedStep(dateUtils.getCurrentDBDate());
                             gWoOpSteps.setHostMrpType(agentInfo.getMrpType());
+                            gWoOpSteps.setPlanApprovalStatus("APPROVED");
 
                             String[] ignoreProperties = {"stepOrderSub", "RStatus"};
                                 propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(ignoreProperties))
