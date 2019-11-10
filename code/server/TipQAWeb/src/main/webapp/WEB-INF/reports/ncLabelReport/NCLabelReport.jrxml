@@ -63,7 +63,9 @@
 				<textFieldExpression><![CDATA[$F{woNumber}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement style="Column header" x="6" y="91" width="35" height="15" forecolor="#000000" uuid="bdb270ee-3b2a-47b5-80f0-8d792f618a0f"/>
+				<reportElement style="Column header" x="0" y="91" width="40" height="15" forecolor="#000000" uuid="bdb270ee-3b2a-47b5-80f0-8d792f618a0f">
+					<property name="com.jaspersoft.studio.unit.x" value="px"/>
+				</reportElement>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9" isBold="false"/>
 				</textElement>
@@ -91,14 +93,14 @@
 				<textFieldExpression><![CDATA[$F{date}]]></textFieldExpression>
 			</textField>
 			<staticText>
-				<reportElement style="Column header" x="0" y="111" width="94" height="15" forecolor="#000000" uuid="bdb270ee-3b2a-47b5-80f0-8d792f618a0f"/>
+				<reportElement style="Column header" x="0" y="111" width="74" height="15" forecolor="#000000" uuid="bdb270ee-3b2a-47b5-80f0-8d792f618a0f"/>
 				<textElement textAlignment="Center" verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9" isBold="false"/>
 				</textElement>
 				<text><![CDATA[Defect Location:]]></text>
 			</staticText>
 			<textField isStretchWithOverflow="true">
-				<reportElement style="Detail" x="94" y="110" width="121" height="15" uuid="76679f6e-d241-49e7-ad36-46b71b99996f"/>
+				<reportElement style="Detail" x="78" y="111" width="137" height="15" uuid="76679f6e-d241-49e7-ad36-46b71b99996f"/>
 				<textElement verticalAlignment="Middle">
 					<font fontName="SansSerif" size="9"/>
 				</textElement>

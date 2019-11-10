@@ -1,4 +1,4 @@
-// LINT_TAG E750783FC5D461FEDEECC6E0D7449237D8FBEDC893E32F51BF2F2BD4B0714D68
+// LINT_TAG FB1085163530486BB51FE42DD2505C1ACBED955E52F7D899A96A9EE47158EFE5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.domain.AmResult;
 import com.tiptech.tipqadatamodel.domain.AmResultHist;
 import com.tiptech.tipqadatamodel.domain.AmType;
 import com.tiptech.tipqadatamodel.domain.AmTypeCaTypeRel;
+import com.tiptech.tipqadatamodel.domain.AmTypeExt;
 import com.tiptech.tipqadatamodel.domain.Correct;
 import com.tiptech.tipqadatamodel.domain.GOperationStatus;
 import com.tiptech.tipqadatamodel.domain.GSkillsToEmp;
@@ -229,6 +230,48 @@ public class AuditDAO extends BaseDAO{
         cr.addOrder((Order.desc("typeRev")));
         List<AmType> amTypeRecord = cr.list();
         return amTypeRecord; 
+    }
+    
+    public List<AmRecord> getAmRecordList(String auditStatus, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmRecord.class);
+        cr.add(Restrictions.eq("auditStatus", auditStatus));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        List<AmRecord> amRecordList = cr.list();
+        return amRecordList; 
+    }
+    
+    public AmType getAmType(String amType, long typeRev, String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmType.class);
+        cr.add(Restrictions.eq("auditTypeCode", amType));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("typeRev", typeRev));
+        
+        AmType amTypeRecord = (AmType)cr.uniqueResult();
+        return amTypeRecord; 
+    }
+    
+    public AmTypeExt getAmTypeExt(long amTypePk){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmTypeExt.class);
+        cr.add(Restrictions.eq("amTypePk", amTypePk));
+        
+        AmTypeExt amTypeExt = (AmTypeExt)cr.uniqueResult();
+        return amTypeExt; 
+    }
+    
+    public AmRecord getAmRecordEscalation(String auditType, String auditStatus, String businessUnit, Long amsn){
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(AmRecord.class);
+        cr.add(Restrictions.eq("amsn", amsn));
+        cr.add(Restrictions.eq("auditType", auditType));
+        cr.add(Restrictions.eq("auditStatus", auditStatus));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        AmRecord amRecord = (AmRecord)cr.uniqueResult();
+       
+        return amRecord; 
     }
     
     public List<String> getCaTypesBasedOnAmType(String amType, String businessUnit){
