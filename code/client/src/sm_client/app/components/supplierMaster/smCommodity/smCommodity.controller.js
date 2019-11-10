@@ -1,4 +1,4 @@
-// LINT_TAG 5539ADFD211E5DB2990A75C4212DF74347002F2E995519C382AAF7B367A3F02D
+// LINT_TAG 3C12975EED167FEF950988E977181E4E66BE9CB4AE71797477183D049E1C4CCF
 'use strict';
 import $log from 'hlog';
 import SupplierMasterController from '../supplierMaster.controller';
@@ -374,7 +374,7 @@ class SmCommodityController extends SupplierMasterController {
         let commodityRequestDTO = {
             "businessUnit":             this.domain.supplierBusinessUnit,
             "supplierNumber":           this.domain.currentSupplierNumber,
-            "siteCode":                 this.domain.currentSiteCode,
+            "siteCode":                 this.userData.businessUnitObj.activateSupplierBySiteCode == 'T' ? this.domain.getCurrentSiteCode() : this.userData.businessUnitObj.defaultSiteCode,
             "manageSupplierBySiteCode": this.userData.businessUnitObj.activateSupplierBySiteCode === 'T' ? true : false,
         };
         let self = this;
@@ -518,7 +518,7 @@ class SmCommodityController extends SupplierMasterController {
                                 this.domain.dataEdited = false;
                             }
                         } else {
-                            this.smCommodityGridData = data.data.smRecord;
+                            //this.smCommodityGridData = data.data.smRecord;
                             this.domain.dataEdited = false;
                         }
                     });
