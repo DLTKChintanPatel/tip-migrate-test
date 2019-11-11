@@ -327,6 +327,11 @@ class SupplierMasterController extends ComponentController {
             this.selectSupplierByIndex(this.domain.supplierList.length - 1);
         }
     }
+
+    navToAddressTab(warningMess) {
+        angular.element("#" + warningMess).modal('hide');
+        this.$state.go('app.suppliermaster.smaddress');
+    }
 }
 
 export default SupplierMasterController;
