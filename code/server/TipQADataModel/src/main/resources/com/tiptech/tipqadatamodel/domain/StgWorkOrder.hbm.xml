@@ -121,5 +121,22 @@
         </property>
         
     </class>
+    <database-object>
+        <create>
+            CREATE SEQUENCE STG_WORK_ORDER_SEQ START WITH 1 INCREMENT BY 1 CACHE 20;
+        </create>
+        <drop></drop>
+        <dialect-scope name="org.hibernate.dialect.Oracle9Dialect"/>
+        <dialect-scope name="org.hibernate.dialect.OracleDialect"/>
+    </database-object>
+
+    <database-object>
+        <create>
+            CREATE OR REPLACE TRIGGER STG_WORK_ORDER_SEQ_TR BEFORE INSERT ON STG_WORK_ORDER FOR EACH ROW WHEN ((NEW.WORK_ORDER_ID IS NULL) OR (NEW.WORK_ORDER_ID = 0)) BEGIN :NEW.WORK_ORDER_ID := STG_WORK_ORDER_SEQ.NEXTVAL; END;
+        </create>
+        <drop></drop>
+        <dialect-scope name="org.hibernate.dialect.Oracle9Dialect"/>
+        <dialect-scope name="org.hibernate.dialect.OracleDialect"/>
+    </database-object>
 </hibernate-mapping>
 

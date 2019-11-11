@@ -173,7 +173,9 @@ public class CreateDatabaseActionListeners implements ActionListener {
 
             Log.appendLog("Database Created");
 
-/*            if("default".equalsIgnoreCase(schemaType)) {
+            createDatabaseTablesFromHibernateFiles(connectionSettings);
+
+            if("default".equalsIgnoreCase(schemaType)) {
                 DatabaseConnection.runSQLScripts(connectionSettings,databaseType,"Default");
             }
             else if("demo".equalsIgnoreCase(schemaType)) {
@@ -182,7 +184,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
             } else {
                 showError("Schema Type "+ schemaType + " Not Implemented");
                 return;
-            }*/
+            }
 
             if(saveConnection) {
                 try {
@@ -201,8 +203,6 @@ public class CreateDatabaseActionListeners implements ActionListener {
             else Log.appendLog("Connection Error");
         }
         createNewDatabaseGUI.dispose();
-
-        createDatabaseTablesFromHibernateFiles(connectionSettings);
     }
 
     private String userSqlForMsSql(String username, String password) {
