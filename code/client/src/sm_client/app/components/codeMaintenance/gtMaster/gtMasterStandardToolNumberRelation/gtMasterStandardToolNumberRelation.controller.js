@@ -595,15 +595,15 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 data[i].stdToolNum = angular.copy(data[i].toolNum);
                 data[i].isNew = true;
             }
-            if (data[i].stdToolNum) {
+            if (data[i].stdToolNum || data[i].toolNum) {
                 var exists = false;
                 for (var j = 0; j < this.standardToolNumListGridData.length; j++) {
                     exists = false;
 
-                    if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
+                    if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].toolNum)) {
                         exists = true;
                         break;
-                    } else if (this.multiSelectProgramFindForm && this.standardToolNumListGridData[j].stdToolNum == data[i].stdToolNum) {
+                    } else if (this.multiSelectProgramFindForm && this.standardToolNumListGridData[j].stdToolNum == data[i].toolNum) {
                         exists = true;
                         break;
                     }
@@ -614,7 +614,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                         "toolNumDesc":          data[i].toolNumDesc,
                         "stockRoom":            data[i].stockRoom,
                         "locationCode":         data[i].locationCode,
-                        "stdToolNum":           data[i].stdToolNum,
+                        "stdToolNum":           data[i].toolNum,
                         "whoModified":          this.userData.loginId,
                         "dateModified":         this.getCurrentDate(),
                         "businessUnit":         data[i].businessUnit,
@@ -626,14 +626,14 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                     params.gtStdUsedRequestList.push(gtStandardToolRequest);
                     params.oldRecordKey = this.oldRecord.gtMasterPk ? this.oldRecord.gtMasterPk : 0;
                 } else {
-                    this.warningMessage = this.vari[0].DUPLICATE_STANDARD_TOOL_NUM_EXIST;
+                    this.warningMessage = this.vari[0].DUPLICATE_STANDARD_TOOL_NUM_WARN;
                     angular.element('#gtMasterStandardToolWarningModal').modal('show');
-                    if (data[i].gtMasterPk == 0) {
-                        //this.setParamOnError();
+                    // if (data[i].gtMasterPk == 0) {
+                    //     //this.setParamOnError();
 
-                    } else {
-                        this.multiSelectProgramFindForm = false;
-                    }
+                    // } else {
+                    //     this.multiSelectProgramFindForm = false;
+                    // }
                 }
             } else {
                 // eslint-disable-next-line no-redeclare
@@ -643,7 +643,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 //this.setParamOnError();
             }
         }
-        if (!exists) {
+        if (params.gtStdUsedRequestList.length > 0) {
             this.dataService.saveAndUpdareGtStdUsed(params).then(result => {
                 if (result.data.message) {
                     this.warningMessage = result.data.message;
