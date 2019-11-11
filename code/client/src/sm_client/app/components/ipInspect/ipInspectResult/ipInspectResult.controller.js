@@ -1,4 +1,4 @@
-// LINT_TAG 834D100B6061B15F60454F23A2A7597F1C9671AAD4141F0B8649A67389EFD47
+// LINT_TAG CF6825380CE857D431BBEC374E0B40210903277CE59714E4DC8687C78096DC4F
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -11,8 +11,8 @@ import { openStandaloneSpcPastResultsDetails } from '../../statisticalProcessCon
 import { runClockOff } from '../../common/sfeClock/sfeClock.controller';
 
 class IpInspectResultController extends IpInspectController {
-    constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService, messageDialogBoxService ) {
-        super( 'ipInspectResult', dataService, ipinspectdomain, ipInspectResultService, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( ipInspectResultService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $compile, $location, $timeout, restService, tcDetailService, messageDialogBoxService, notificationService ) {
+        super( 'ipInspectResult', dataService, ipinspectdomain, ipInspectResultService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService );
 
         this.domain = ipinspectdomain;
         this.restService = restService;
@@ -144,11 +144,10 @@ class IpInspectResultController extends IpInspectController {
                 super.cleanup();
                 let goingTo = super.getGoingToState();
                 $log.info( "goingtostate=", goingTo );
-                if ( goingTo != "app.ipinspect.ipinspectinspect" ||
-                    goingTo != "app.ipinspect.ipinspectresult" ||
-                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectinspect" ||
-                    goingTo != "app.shopfloorexecution.sfeipinspect.sfeipinspectresult" ) {
+                if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
                     this.unlockIP( false );
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);  
                 }
                 doLogout = false;
                 break;
@@ -163,6 +162,9 @@ class IpInspectResultController extends IpInspectController {
             case "tip:logout":
                 super.cleanup();
                 this.unlockIP( true );
+                if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
+                    this.notificationService.unsubscribe("IP" + this.inspectionData.ipRec.ipsn + this.userData.businessUnit, this);  
+                }
                 doLogout = false;
                 break;
         }
@@ -388,6 +390,24 @@ class IpInspectResultController extends IpInspectController {
         this.defaultUiFields();
         this.formatDate();
         this.assignViewDataSources( this.traceableRecord );
+        if (this.inspectionData && this.inspectionData.ipRec && this.inspectionData.ipRec.ipsn > 0) {
+            if (this.canEditIP()) {
+                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                this.checkRecordLockStatus(this.inspectionData.ipRec.ipsn).then( data => {
+                    if (data.message) {
+                        this.warningMessage = this.getVariMessage(data.message);
+                        angular.element('#warningMess').modal('show');
+                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                        this.warningMessage = this.generateRecordLockInfoMessage(data);
+                        angular.element('#warningMess').modal('show');
+                        //Only two fields are editable in screen
+                        this.setScreenViewOnly();
+                    } else {
+                        this.subscribeRecordLockUpdate(this.inspectionData.ipRec);
+                    }
+                });
+            }
+        }
     }
     assignViewDataSources ( traceableRecord ) {
         this.combinedArrayofAllSection = [];
@@ -1357,6 +1377,7 @@ class IpInspectResultController extends IpInspectController {
                     "qtyMrbNew":          0
                 };
                 this.domain.setFlagChange( false );
+                this.unlockIP( false );
                 if (this.domain.locus == "SFE") {
                     runClockOff(this.userData.loginId, this.domain.externalDomain, this).then(result => {
                         if ( result.clockedOff ) {
@@ -1431,7 +1452,7 @@ class IpInspectResultController extends IpInspectController {
             this.quantities.qtyAcceptedChanged = 0;
         }
         this.calculateOpenQuantity();
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -1451,7 +1472,7 @@ class IpInspectResultController extends IpInspectController {
             this.quantities.qtyScrapChanged = 0;
         }
         this.calculateOpenQuantity();
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -1471,7 +1492,7 @@ class IpInspectResultController extends IpInspectController {
             this.quantities.qtyMrbChanged = 0;
         }
         this.calculateOpenQuantity();
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -1493,7 +1514,7 @@ class IpInspectResultController extends IpInspectController {
         this.domain.inspectDetails.ipRec.qtyAccepted += qty;
         this.calculateOpenQuantity();
         this.updateButtonStatus( this );
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -1505,7 +1526,7 @@ class IpInspectResultController extends IpInspectController {
         this.domain.inspectDetails.ipRec.qtyMrb += qty;
         this.calculateOpenQuantity();
         this.updateButtonStatus( this );
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -1517,7 +1538,7 @@ class IpInspectResultController extends IpInspectController {
         this.domain.inspectDetails.ipRec.qtyScrap += qty;
         this.calculateOpenQuantity();
         this.updateButtonStatus( this );
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -1538,7 +1559,7 @@ class IpInspectResultController extends IpInspectController {
         selectedRows[0].mrpStatus = "O";
         this.calculateOpenQuantity();
         this.updateButtonStatus( this );
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -1638,6 +1659,7 @@ class IpInspectResultController extends IpInspectController {
                     "qtyMrbNew":          0
                 };
                 this.domain.setFlagChange( false );
+                this.unlockIP( false );
                 this.getData();
             }
         } );
@@ -2995,6 +3017,9 @@ class IpInspectResultController extends IpInspectController {
     }
 
     canEditIP () {
+        if (this.domain.lockedByOther) {
+            return false;
+        }
         if ( this.userData.menuAccessMap.IPfrmIpInspect4.accessType !== 'E' ) {
             return false;
         }
@@ -3016,20 +3041,21 @@ class IpInspectResultController extends IpInspectController {
     }
 
     updateInstructionRemarks() {
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
         this.inspectionData.ipRec.remarksUpdated = true;
     }
 
     saveinspectorRemarksAttachments(attachment) {
         this.inspectionData.ipRec.attachmentGrp = attachment;
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
     }
 
     resetToOrig () {
         $log.info( "resetToOrig" );
         this.setFlagChange( false );
+        this.unlockIP( false );
         this.getData();
     }
 
@@ -3047,7 +3073,7 @@ class IpInspectResultController extends IpInspectController {
             this.currentInspectorRemarks = data;
         }
 
-        this.domain.setFlagChange( true );
+        this.dataModified();
         this.setHasChanged();
     }
 
@@ -3158,6 +3184,17 @@ class IpInspectResultController extends IpInspectController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    dataModified() {
+        this.domain.setFlagChange(true);
+        if (this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.lockedSn != this.domain.inspectDetails.ipRec.ipsn) {
+            super.lockRecord(this.domain.inspectDetails.ipRec.ipsn);
+        }
+    }
+
+    setScreenViewOnly() {
+        super.setScreenViewOnly( this.combinedArrayofAllSection );
     }
 }
 

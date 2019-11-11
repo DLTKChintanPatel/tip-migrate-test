@@ -1,4 +1,4 @@
-// LINT_TAG C992BD59B67613E25A2AD5951E16A506C7D7C8EC28BF18F8205BC7667522667D
+// LINT_TAG EA47BAEA47B3C096AE56F761B7A991C7DC19FC5E01F31E81B5E7DD2919D331EC
 'use strict';
 import $log from 'hlog';
 
@@ -15,6 +15,7 @@ class IpInspectDomain {
         this.ipSelectRow = { };
         this.ipInspectListGridData = [];
         this.flagChange = false;
+        this.lockedSn = 0;
         this.ncPwAdmin = {};
         this.ipSetup = {};
         this.isShopFloorIP = false;
