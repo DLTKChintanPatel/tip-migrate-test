@@ -1,4 +1,4 @@
-// LINT_TAG 10958D96CE04FE757195B249CF70087876C902E52933F5FD876D58725861C5EA
+// LINT_TAG A60142E74B05E55EC54AB9E307443A45E937510723B28D603700947FCC9C69D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -416,25 +416,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             if (!isNull(lastRan)) {
                 sql.append("and (LAST_UPDATE_DATE > :lastRan)");
             }
-            /*  FATAL (0),
-                EXCEPTION (1),
-                ERROR (2),
-                WARNING (3),
-                DETAIL (4),
-                DEBUG (5);*/
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.FATAL, "FATAL");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "EXCEPTION");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ERROR");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "WARNING");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "DETAIL");
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "DEBUG");
-            
-            agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.FATAL, "FATAL2",logs);
-            agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "EXCEPTION2",logs);
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "ERROR2",logs);
-            agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "WARNING2",logs);
-            agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "DETAIL2",logs);
-            agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "DEBUG2",logs);
+
             
             Date hostRecordDate = null;
             Date currentDate = null;
