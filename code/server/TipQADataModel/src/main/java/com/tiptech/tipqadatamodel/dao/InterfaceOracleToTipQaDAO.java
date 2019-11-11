@@ -1,4 +1,4 @@
-// LINT_TAG 153A0FB9A45CADC0703A5731667049511D75B3769AF86C7B5BA65DE36E56DD18
+// LINT_TAG AF0E82587ABE9C73DA765542704B7E4AA8ACA6E00E252D872E5E51173919E253
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4261,43 +4261,25 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             customerSql.append("from TIPQA_RI_PROJECT_V  tpv where TRANSACTION_ID = :hostOrderNumber");
                             SQLQuery customerQuery = session.createSQLQuery(customerSql.toString());
                             customerQuery.setParameter("hostOrderNumber", hostOrderNumber.longValue());
-                            List<Object[]> projCustQry = customerQuery.list();
-                            if(projCustQry.size() > 0) {
-                                Object[] result = projCustQry.get(0);
+                            List<Object[]> customerQueryResilt = customerQuery.list();
+                            if(customerQueryResilt.size() > 0) {
+                                Object[] result = customerQueryResilt.get(0);
                                 customerNumber = (String) result[1];
-                                BigDecimal projectCount = (BigDecimal)  result[3];
-                                BigDecimal taskId = (BigDecimal) result[2];
-                                BigDecimal projectId = (BigDecimal) result[0];
-                                if(projectCount.intValue() > 1) {
-                                    wdsProject = "MULTIPLE";
-                                } 
-                                else {
-                                    mainViewName = "TIPQA_CONTRACT_V";
-                                    mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
-                                    if (!mainViewPresent) {
-                                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
-                                           "Receiver Subagent Error: " + mainViewName + " not found");
-                                        continue;
-                                    }
-                                    StringBuilder projectSQL =  new StringBuilder(1024);
-                                    projectSQL.append("select PROJECT from TIPQA_CONTRACT_V ");
-                                    projectSQL.append("where PROJECT_ID = :projId and ORG_ID in :orgIds ");
-                                    if(!isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
-                                        projectSQL.append(" and TASK_ID = :taskId ");
-                                    }
-                                    projectSQL.append(" ORDER BY PROJECT DESC");
-
-                                    SQLQuery projectQuery = session.createSQLQuery(projectSQL.toString());
-                                    projectQuery.setParameterList("orgIds", orgIds);
-                                    projectQuery.setParameter("projId", projectId);
-                                    if(!isNull(agentOptions.activateReceiverDistributions) && agentOptions.activateReceiverDistributions) {
-                                        projectQuery.setParameter("taskId", taskId);
-                                    }
-                                    List<String> projectResult = projectQuery.list();
-                                    if(projectResult != null && !projectResult.isEmpty()) {
-                                        wdsProject = projectResult.get(0);
-                                    }
-                                }
+                            }
+                            StringBuilder projectSql = new StringBuilder(1024);
+                            projectSql.append("SELECT DISTINCT PROJECT FROM  ");
+                            projectSql.append("TIPQA_RECEIVER_V R JOIN TIPQA_PO_DISTRIBUTIONS_V P ");
+                            projectSql.append("ON R.ORDER_LINE = P.PO_LINE ");
+                            projectSql.append(" AND R.ORDER_NUMBER = P.PO_NUMBER ");
+                            projectSql.append(" AND R.SHIPMENT_NUM = P.SHIPMENT_NUM ");
+                            projectSql.append(" AND R.RECEIVER_NUM LIKE :receiverNum ");
+                            SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
+                            projectQuery.setParameter("receiverNum", stgReceiver.getReceiptNum()+"-%");
+                            List<String> projectQueryResult = projectQuery.list();
+                            if(projectQueryResult.size() > 1) {
+                                wdsProject = "MUlTIPLE";
+                            } else if(!projectQueryResult.isEmpty()){
+                                wdsProject = projectQueryResult.get(0);
                             }
                         }
                     }

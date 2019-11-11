@@ -1,4 +1,4 @@
-// LINT_TAG CD30A6F9A6B0D9FB9B04A60A53051365F2CBBDF205B0858ED80871854A8E95F1
+// LINT_TAG 5F21F1F5135998442DA01B6748DA7310D412DE7955CBFA97B6C60840E97124D1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4474,7 +4474,7 @@ public class InterfaceToTipQaDAO {
             }
             srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
             if(isCombined) {
-                srReceiverDAO.updateSrReceiverRecordWithReiptNum(stgReceiver.getReceiptNum(), stgReceiver.getReceiverNum());
+                srReceiverDAO.updateSrReceiverRecordWithReiptNum(stgReceiver.getReceiptNum(), stgReceiver.getReceiverNum(), businessUnit);
             }
             response = true;
         }
