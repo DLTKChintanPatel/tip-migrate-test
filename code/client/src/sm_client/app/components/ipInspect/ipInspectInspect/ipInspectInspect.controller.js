@@ -1,4 +1,4 @@
-// LINT_TAG 44F85875D87C9B1B97488314BBB017A105451B04D1002D2D5210CD91A6278D27
+// LINT_TAG 95871735E7D935D5FB9F4163BCD9CC5E1E3C57989E4152ACB578B37187B76251
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -3049,6 +3049,10 @@ class IpInspectInspectController extends IpInspectController {
     }
 
     setScreenViewOnly() {
+        let gridInstance = getGridInstance( this.ipInspectInspectionGridContainer );
+        if (gridInstance) {
+            gridInstance.option("editing.allowUpdating", false);
+        }
         this.ipInspectInspectiongridCanEdit = false;
         this.faiAttachSettings.isViewOnly = true;
         this.resultRemarksAttachSettings.isViewOnly = true;

@@ -1,4 +1,4 @@
-// LINT_TAG 50F058AA798238A4B8C6FDCBA1D60F80D2850AA71FD1DA6E8E56E904E6056C6C
+// LINT_TAG 961EA6F165026FF1985452D4CEEBC53851DB8648C457DD31D76410E285907C69
 'use strict';
 import $log from 'hlog';
 
@@ -11,10 +11,10 @@ class TraceableConfigurationDomain {
         this.fullView = false;
         this.showTraceCodes = true;
         this.partNumberList = [];
-        this.snPwadmin = null
+        this.snPwadmin = null;
         this.partList = [];
         this.snUpperLevel = {};
-        
+        this.lockedSn = 0;
     }
 
     clear () {
