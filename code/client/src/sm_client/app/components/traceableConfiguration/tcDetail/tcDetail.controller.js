@@ -1,4 +1,4 @@
-// LINT_TAG 9E9DF18219E8F94C0C8BC8A92BC722BAD185A47D185D8535A91CBC5AADC098E5
+// LINT_TAG 2CE7024BA0E97305399B55A26DFEF222FD498839E8E522B612953B04DE0715D3
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -12,7 +12,7 @@ import { openReceiverFindForm } from '../../common/receiverFindForm/receiverFind
 import { openWorkOrderFindForm } from '../../common/workOrderFindForm/workOrderFindForm.controller';
 
 class TcDetailController extends TraceableConfigurationController {
-    constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, $compile ) {
+    constructor ( tcDetailService, dataService, $state, traceableconfigurationdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, $compile, messageDialogBoxService, notificationService ) {
         super( 'tcDetail', dataService, traceableconfigurationdomain, tcDetailService, $state, $stateParams, $q, $scope, $timeout, $location );
         this.scope = $scope;
         this.location = $location;
@@ -24,6 +24,8 @@ class TcDetailController extends TraceableConfigurationController {
         var self = this;
         this.$compile = $compile;
         this.isTcDetailFromChange = false;
+        this.notificationService = notificationService;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.UlCompleteDefer = [];
         this.haveChangesBeenMade = false;
         this.lowerLevelPartNumberEditingStart = false;
@@ -1308,7 +1310,24 @@ class TcDetailController extends TraceableConfigurationController {
 
             // wait to apply filter so all is prepped before we do
             self.$timeout( self.filterChange, 1000, true, self );
-
+            if (self.snUpperLevel && self.snUpperLevel.ulsn > 0) {
+                if (!self.isScreenViewOnly || self.userCanEditLower) {
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    self.checkRecordLockStatus(self.snUpperLevel.ulsn).then( data => {
+                        if (data.message) {
+                            self.warningMessage = self.getVariMessage(data.message);
+                            angular.element('#warningMessageTcDetail').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != self.userData.loginId) {
+                            self.warningMessage = self.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessageTcDetail').modal('show');
+                            //Only two fields are editable in screen
+                            self.setScreenViewOnly();
+                        } else {
+                            self.subscribeRecordLockUpdate(self.snUpperLevel);
+                        }
+                    });
+                }
+            }
             return "";
         }
     }
@@ -1410,7 +1429,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     isInputFieldDataChange() {
-        this.isTcDetailFromChange = true;
+        this.dataModified();
         // $("#saveSFETcDetailFrom").removeAttr("disabled");
     }
     changeState () {
@@ -1434,6 +1453,11 @@ class TcDetailController extends TraceableConfigurationController {
                     this.warningMessage = this.vari[0].WARN_ON_NAVIGATION;
                     angular.element( '#warnOnUnSavedData' ).modal( 'show' );
                 }
+                if (this.snUpperLevel && this.snUpperLevel.ulsn) {
+                    this.unlockRecord(this.snUpperLevel.ulsn);
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);    
+                }
                 super.cleanup();
                 doLogout = false;
                 break;
@@ -1447,6 +1471,7 @@ class TcDetailController extends TraceableConfigurationController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
+                this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);  
                 doLogout = false;
                 break;
         }
@@ -1776,6 +1801,9 @@ class TcDetailController extends TraceableConfigurationController {
         this.enableApplyChanges = false;
         this.haveChangesBeenMade = false;
         this.isTcDetailFromChange = false;
+        if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
+            this.unlockRecord(this.snUpperLevel.ulsn);
+        }
     }
 
     hasEditData () {
@@ -1876,6 +1904,9 @@ class TcDetailController extends TraceableConfigurationController {
                     this.snUpperLevel.ulRev = data.ulRev;
                     this.haveChangesBeenMade = false;
                     this.getTcLowerLevelList();
+                    if (this.snUpperLevel && this.snUpperLevel.ulsn > 0 && this.domain.lockedSn == this.snUpperLevel.ulsn) {
+                        this.unlockRecord(this.snUpperLevel.ulsn);
+                    }
                 }
             } );
         } else {
@@ -2302,7 +2333,7 @@ class TcDetailController extends TraceableConfigurationController {
             row.llcustText = this.lowerLevelComments;
         }
         //$("#saveSFETcDetailFrom").removeAttr("disabled");
-        this.isTcDetailFromChange = true;
+        this.dataModified();
     }
 
     saveLowerLevelAttachments ( attachmentGrp ) {
@@ -2321,7 +2352,7 @@ class TcDetailController extends TraceableConfigurationController {
         this.isUpperLevelCommentsChange = true;
         console.log( this.snUpperLevel );
         //$("#saveSFETcDetailFrom").removeAttr("disabled");
-        this.isTcDetailFromChange = true;
+        this.dataModified();
     }
     saveUpperLevelAttachments ( attachmentGrp ) {
         this.snUpperLevel.attachmentGrp = attachmentGrp;
@@ -2346,6 +2377,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.lowerEditingStart = false;
                 this.lowerLevelPartNumberEditingStart = false;
                 this.haveChangesBeenMade = true;
+                this.lockIfUnlocked();
                 this.originalCurrentLowerRecord = {};
             }
         });
@@ -3055,6 +3087,7 @@ class TcDetailController extends TraceableConfigurationController {
                 dataGrid.selectRowsByIndexes([ this.tcLowerLevelList.length - 1 ]);
             }, 100);
             this.haveChangesBeenMade = true;
+            this.lockIfUnlocked();
         });
     }
 
@@ -3137,7 +3170,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     isUpperCommentReadOnly() {
-        return this.configurationComplete || this.lockUlConfigCmnt(this.configurationComplete) || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+        return this.configurationComplete || this.lockUlConfigCmnt(this.configurationComplete) || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly;
     }
 
     getEditorConfigForLowerComm() {
@@ -3165,7 +3198,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     isLowerCommentReadOnly() {
-        return this.configurationComplete || !this.allowChangeNontraceFields() || (this.domain.externalDomain == null && this.domain.accessType != 'E');
+        return this.configurationComplete || !this.allowChangeNontraceFields() || (this.domain.externalDomain == null && this.domain.accessType != 'E') || this.isScreenViewOnly;
     }
 
     getEditorConfigForUpperComm1() {
@@ -3217,6 +3250,101 @@ class TcDetailController extends TraceableConfigurationController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    dataModified() {
+        this.isTcDetailFromChange = true;
+        this.lockIfUnlocked();
+    }
+
+    lockIfUnlocked() {
+        if (this.snUpperLevel && this.snUpperLevel.ulsn && this.domain.lockedSn != this.snUpperLevel.ulsn) {
+            this.lockRecord(this.snUpperLevel.ulsn);
+        }
+    }
+
+    subscribeRecordLockUpdate(record) {
+        //GT process is implemented differently than other module. 
+        if (this.notificationService) {
+            if (record && record.ulsn > 0) {
+                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+                this.notificationService.unsubscribe("SN" + record.ulsn + this.userData.businessUnit, this);
+            }
+            this.notificationService.subscribe("SN" + record.ulsn + this.userData.businessUnit, this);
+        }
+    }
+
+    unlockRecord ( ulsn, cleanup, hideLoadPanel ) {
+        if (ulsn != 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       ulsn,
+                "moduleCode":   "SN"
+            };
+            this.dataService.unLockRecord( params, cleanup, hideLoadPanel );
+            this.domain.lockedSn = 0;
+        }
+    }
+
+    lockRecord ( lockSn ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "SN"
+        };
+        this.dataService.lockRecord(params).then( result => {
+            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = false;
+            }
+        });
+        this.domain.lockedSn = lockSn;
+    }
+
+    checkRecordLockStatus(lockSn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "SN"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly();
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
+    }
+
+    setScreenViewOnly() {
+        this.isScreenViewOnly = true;
+        this.gridCanEdit = false;
+        this.userCanEditLower = false;
+        this.upperLevelAttachSettings.isViewOnly = true;
+        this.lowerLevelAttachSettings.isViewOnly = true;
+        let dataGrid = getGridInstance( this.tcLowerLevelGridContainer );
+        if ( dataGrid ) {
+            dataGrid.option("editing.allowUpdating", false);
+        }
     }
 }
 
