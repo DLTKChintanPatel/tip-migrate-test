@@ -1,4 +1,4 @@
-// LINT_TAG 4938660C1297DC7B75BEEE832176B61EAD28C8A279603D44D99DBE786766C0F7
+// LINT_TAG 4CEEEBBA33AA0B9D1C2273A70A8516F194F6D34D9C772DE4655DEF7A28DE1763
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -421,23 +421,23 @@ public class InspectionService {
         boolean lockRecord = isNull( req.getLockRecord() ) || req.getLockRecord(); //If opening the IP in read-only mode do not lock.
         boolean canEdit = !"C".equals( ipRec.getInspStatus() ) || ( ipPwadmin != null && "T".equals( ipPwadmin.getEditClosedInsp() ) && "C".equals( ipRec.getInspStatus() ) );
         if ( lockRecord && canEdit ) {
-            boolean isActivateTimeTrac = false;
-            if("T".equals(ipTypeDBObj.getActivateTimeTrac())){
-                isActivateTimeTrac = true;
-            }
-            RecordLockingResponseDTO recordLockingResponseDTO
-                    = recordLockingService.lockRecord(
-                            ipRec.getIpsn(),
-                            "IP",
-                            userInfo.getLoginId(),
-                            ipRec.getBusinessUnit(), isActivateTimeTrac );
-            
-            boolean recordLockOk = recordLockingResponseDTO.isSuccess();
-            if ( !recordLockOk ) {
-                response.setMessage( recordLockingResponseDTO.getMessage() );
-                response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
-                return response;
-            }
+//            boolean isActivateTimeTrac = false;
+//            if("T".equals(ipTypeDBObj.getActivateTimeTrac())){
+//                isActivateTimeTrac = true;
+//            }
+//            RecordLockingResponseDTO recordLockingResponseDTO
+//                    = recordLockingService.lockRecord(
+//                            ipRec.getIpsn(),
+//                            "IP",
+//                            userInfo.getLoginId(),
+//                            ipRec.getBusinessUnit(), isActivateTimeTrac );
+//            
+//            boolean recordLockOk = recordLockingResponseDTO.isSuccess();
+//            if ( !recordLockOk ) {
+//                response.setMessage( recordLockingResponseDTO.getMessage() );
+//                response.setMessageType( EnumTypes.MESSAGE_TYPE.ERROR );
+//                return response;
+//            }
         }
         
         // Should I comment this out, as this functionality has been added to createIpRecord()? -tab 9/26/2019
