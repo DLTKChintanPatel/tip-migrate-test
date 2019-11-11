@@ -1,4 +1,4 @@
-// LINT_TAG A3BFE0384E72B836DAB3724B0D11E88358D38DA11E0B048E5ECBB6129BDB62DF
+// LINT_TAG C253AD3D925A4A7868F040D3E67443589A8F540094CE913963A13A2B0E030515
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -198,14 +198,14 @@ public class StgWorkOrderDAO extends BaseDAO{
                     session.update(workOrder);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order: " + workOrder.getWorkOrder(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();

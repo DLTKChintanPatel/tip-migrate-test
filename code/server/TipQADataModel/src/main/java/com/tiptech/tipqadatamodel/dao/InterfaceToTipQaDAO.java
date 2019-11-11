@@ -1,4 +1,4 @@
-// LINT_TAG 5F21F1F5135998442DA01B6748DA7310D412DE7955CBFA97B6C60840E97124D1
+// LINT_TAG 4550EA2710FB96D9B5E5AE2743E77D6C934B545857C17F10AD593122F83CD22F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -675,14 +675,14 @@ public class InterfaceToTipQaDAO {
         Boolean lowerBomResponse = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
             Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
 
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             for (StgBomUpper stgBomUpper : stgBomUppers) {
 
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
                 String errorMessage = null;
 
@@ -700,7 +700,7 @@ public class InterfaceToTipQaDAO {
 
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomUpper);
                         errorMessage = setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentBom Exception: ");
 
@@ -729,7 +729,7 @@ public class InterfaceToTipQaDAO {
                             } catch (Exception ex) {
                                 response = false;
                                 errorMessage = ex.getMessage();
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
                                 setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentBom Exception: ");
                                 continue;
@@ -752,7 +752,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception ex) {
                         response = false;
                         errorMessage = ex.getMessage();
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
                         setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentBom Exception: ");
                         continue;
@@ -809,7 +809,7 @@ public class InterfaceToTipQaDAO {
 
                             if (itemMasterForBom == null) {
                                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                                 stgBomlower.setrStatus("E");
                                 ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
 
@@ -817,7 +817,7 @@ public class InterfaceToTipQaDAO {
                                     stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
                                 } catch (Exception e) {
                                     errorMessage = e.getMessage();
-                                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                                 }
 
@@ -851,7 +851,7 @@ public class InterfaceToTipQaDAO {
                             } catch (Exception ex) {
                                 lowerBomResponse = false;
                                 errorMessage = ex.getMessage();
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
                             }
 
@@ -873,7 +873,7 @@ public class InterfaceToTipQaDAO {
                             stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
                         } catch (Exception e) {
                             errorMessage = e.getMessage();
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                         }
                     }
@@ -882,7 +882,7 @@ public class InterfaceToTipQaDAO {
                         updateUlRevForExistingLowerLevelBom(processedLowerBomRecordMap, snBomUpper, previousUlRev, snBomLowerCountMap);
                     } catch (Exception e) {
                         errorMessage = e.getMessage();
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                     }
 
@@ -905,7 +905,7 @@ public class InterfaceToTipQaDAO {
                                             stgBomDAO.saveOrUpdate(newSnBomLower);
                                         } catch (Exception e) {
                                             errorMessage = e.getMessage();
-                                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                                         }
                                     }
@@ -920,7 +920,7 @@ public class InterfaceToTipQaDAO {
                 try {
                     stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
                 } catch (Exception e) {
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                 }
 
@@ -928,7 +928,7 @@ public class InterfaceToTipQaDAO {
             response = true;
 
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -944,7 +944,7 @@ public class InterfaceToTipQaDAO {
             stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
         } catch (Exception ex) {
             errorMessage = ex.getMessage();
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     logExtraMessage + ex.getMessage(), logs);
         }
         return errorMessage;
@@ -956,13 +956,13 @@ public class InterfaceToTipQaDAO {
         Boolean lowerBomResponse = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
             Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
 
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
             for (StgBomUpper stgBomUpper : stgBomUppers) {
 
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
                 String errorMessage = null;
 
                 SnBomUpper snBomUpper = itemDAO.getsnBomUpper(stgBomUpper.getUlPartNumber(), stgBomUpper.getUlPartRev(), stgBomUpper.getWorkOrder(), stgBomUpper.getBomConfigId(), businessUnit);
@@ -979,7 +979,7 @@ public class InterfaceToTipQaDAO {
 
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                         stgBomUpper.setrStatus("E");
                         ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomUpper);
                         try {
@@ -987,7 +987,7 @@ public class InterfaceToTipQaDAO {
                         } catch (Exception ex) {
                             response = false;
                             errorMessage = ex.getMessage();
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
                         }
 
@@ -1019,7 +1019,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception ex) {
                         response = false;
                         errorMessage = ex.getMessage();
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
                     }
 
@@ -1054,7 +1054,7 @@ public class InterfaceToTipQaDAO {
 
                             if (itemMasterForBom == null) {
                                 String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                                 stgBomlower.setrStatus("E");
                                 ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
 
@@ -1062,7 +1062,7 @@ public class InterfaceToTipQaDAO {
                                     stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
                                 } catch (Exception e) {
                                     errorMessage = e.getMessage();
-                                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                                 }
 
@@ -1098,7 +1098,7 @@ public class InterfaceToTipQaDAO {
                             } catch (Exception ex) {
                                 lowerBomResponse = false;
                                 errorMessage = ex.getMessage();
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentBom Exception: " + ex.getMessage(), logs);
                             }
                         }
@@ -1110,7 +1110,7 @@ public class InterfaceToTipQaDAO {
                             stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
                         } catch (Exception e) {
                             errorMessage = e.getMessage();
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                         }
                     }
@@ -1119,7 +1119,7 @@ public class InterfaceToTipQaDAO {
 
                     } catch (Exception e) {
                         errorMessage = e.getMessage();
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                     }
 
@@ -1130,7 +1130,7 @@ public class InterfaceToTipQaDAO {
                 try {
                     stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
                 } catch (Exception e) {
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                             "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
                 }
 
@@ -1138,7 +1138,7 @@ public class InterfaceToTipQaDAO {
             response = true;
 
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -1357,7 +1357,7 @@ public class InterfaceToTipQaDAO {
             List<StgCommCode> stgCommodities = stgCommCodeDAO.getCommodities(businessUnit);
             for (StgCommCode stgCommodity : stgCommodities) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + stgCommodity.getCommRefNum(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: " + stgCommodity.getCommRefNum(), logs);
                 GCommCode commodity = stgCommCodeDAO.getCommodityCode(businessUnit, stgCommodity.getCommRefNum());
                 Boolean newRecord = !(commodity.getGCommCodePk() > 0L);
                 if ("A".equals(commodity.getRStatus())) {
@@ -1396,7 +1396,7 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentCommodity Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -1419,7 +1419,7 @@ public class InterfaceToTipQaDAO {
             for (StgProject stgProject : stgProjects) {
                 String errorMessage = null;
                 boolean errorFound = false;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project record: " + stgProject.getProject(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Project record: " + stgProject.getProject(), logs);
                 GProject project = stgProjectDAO.getProject(businessUnit, stgProject.getProject());
                 Boolean newRecord = !(project.getgProjectPK() > 0L);
                 if ("A".equals(project.getrStatus())) {
@@ -1514,7 +1514,7 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentProject Exception: " + e.getMessage(), logs);
         } finally{
             agentLog.pushAgentLog(logs, true);
@@ -1528,12 +1528,12 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started RepairOrder", logs);
 
             List<StgRepairOrder> stgRepairOrders = stgRepairOrderDAO.getRepairOrders(businessUnit);
             for (StgRepairOrder stgRepairOrder : stgRepairOrders) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "RepairOrder record: " + stgRepairOrder.getRepairNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "RepairOrder record: " + stgRepairOrder.getRepairNumber(), logs);
                 GRepairOrders repairOrder = stgRepairOrderDAO.getRepairOrder(businessUnit, stgRepairOrder.getRepairNumber());
                 Boolean newRecord = !(repairOrder.getGRepairOrdersPk() > 0L);
                 if ("A".equals(repairOrder.getRStatus())) {
@@ -1559,7 +1559,7 @@ public class InterfaceToTipQaDAO {
                     try {
                         saveResult = repairOrderDAO.updateSaveRepairOrder(repairOrder, newRecord);
                     } catch (Exception ex) {
-                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "processAgentRepairOrder Saving Exception: " + ex.getMessage(), logs);
                         errorMessage = ex.getMessage();
                     }
@@ -1571,10 +1571,10 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentRepairOrder Exception: " + e.getMessage(), logs);
         } finally {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RepairOrder", logs);
             agentLog.pushAgentLog(logs, true);
         }
         return response;
@@ -1592,7 +1592,7 @@ public class InterfaceToTipQaDAO {
             List<StgItemMaster> stgItemMasters = stgItemMasterDAO.getItemMasters(businessUnit);
             for (StgItemMaster stgItemMaster : stgItemMasters) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Item Master record: " + stgItemMaster.getPartNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Item Master record: " + stgItemMaster.getPartNumber(), logs);
 
                 Boolean saveResult = true;
 
@@ -1688,7 +1688,7 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentItemMaster Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -1713,7 +1713,7 @@ public class InterfaceToTipQaDAO {
 
             List<StgWorkOrder> stgWorkOrders = stgWorkOrderDAO.getWorkOrders(businessUnit);
             for (StgWorkOrder stgWorkOrder : stgWorkOrders) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrder.getWorkOrder(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order record: " + stgWorkOrder.getWorkOrder(), logs);
 
                 GWorkOrders workOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrder.getWorkOrder());
                 Boolean newRecord = !(workOrder.getGWorkOrdersPk() > 0L);
@@ -1790,7 +1790,7 @@ public class InterfaceToTipQaDAO {
                 }
             }
             response = true;
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders", logs);
 
             // WO Pick List
             if ((agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
@@ -1810,11 +1810,11 @@ public class InterfaceToTipQaDAO {
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue()) ||
                     (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) &&
                     oracleAgentOptions.activateWORouting != null && oracleAgentOptions.activateWORouting == true)) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Routing", logs);
 
                 List<StgWorkOrderRouteHeader> stgWorkOrderRouteHeaders = stgWorkOrderRouteHeaderDAO.getWorkOrderRouteHeader(businessUnit);
                 for (StgWorkOrderRouteHeader stgWorkOrderRouteHeader : stgWorkOrderRouteHeaders) {
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Work Order Routing record: " + stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), logs);
 
                     String[] propertiesToSkip = null;
@@ -1838,7 +1838,7 @@ public class InterfaceToTipQaDAO {
                             ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWorkOrderRouteHeader);
                         }
                     } else {
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order : " +
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Work Order : " +
                                 stgWorkOrderRouteHeader.getWorkOrder() + " Not found int TIPQA", logs);
                     }
 
@@ -1896,7 +1896,7 @@ public class InterfaceToTipQaDAO {
                         }
 
                         try {
-                            saveResult = stgWorkOrderOperationStepsDAO.saveOrUpdateGWOOperationSteps(gWoOpSteps, newOpStepsRecord, logId, logs);
+                            saveResult = stgWorkOrderOperationStepsDAO.saveOrUpdateGWOOperationSteps(agentInfo,gWoOpSteps, newOpStepsRecord, logId, logs);
                         } catch (Exception e) {
                             saveResult = false;
                             ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), stgWoOpStep);
@@ -1907,7 +1907,7 @@ public class InterfaceToTipQaDAO {
 
                 }
                 response = true;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders Routing", logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Orders Routing", logs);
             }
 
             /*Work Order BOM*/
@@ -1926,7 +1926,7 @@ public class InterfaceToTipQaDAO {
 
         } catch (Exception e) {
             e.printStackTrace();
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrder Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -1940,13 +1940,13 @@ public class InterfaceToTipQaDAO {
 
         Boolean response = false;
         try {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Picklist", logs);
             String businessUnit = gBusinessUnit.getBusinessUnit();
             boolean createConfig = "T".equals(gBusinessUnit.getUsePickListCreateConfig());
             boolean referentialTraceability = "T".equals(gBusinessUnit.getReferentialTraceability());
             List<StgWoPickList> stgWoPickLists = stgWoPickListDAO.getWoPickList(businessUnit);
             for (StgWoPickList stgWoPickList : stgWoPickLists) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Work Order Picklist record: " + stgWoPickList.getWoPickListId(), logs);
 
                 String[] propertiesToSkip = null;
@@ -1999,7 +1999,7 @@ public class InterfaceToTipQaDAO {
                     }
                 }
                 if (createConfig) {
-                    updateTraceableConfiguration(gWoPickList, businessUnit, logId, logs);
+                    updateTraceableConfiguration(agentInfo, gWoPickList, businessUnit, logId, logs);
                 }
                 try {
                     if(countReceiverRecord == 1  && !heatCodes.isEmpty()) {
@@ -2033,7 +2033,7 @@ public class InterfaceToTipQaDAO {
 
             }
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentPicList Exception: " + e.getMessage(), logs);
         }
         return response;
@@ -2149,7 +2149,7 @@ public class InterfaceToTipQaDAO {
 
     private void updateLowerRevisions(List<Object[]> upperConfigs, List<Object[]>lowerConfigs,String workOrder, String busninessUnit, Long logId, List<AgentLogDTO> logs  )  throws  Exception{
 
-        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+        agentLog.addAgentLogDetails( logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Before applying PickList records to configurations for Work Order, "+ workOrder, logs);
 
         for(Object[] upper : upperConfigs) {
@@ -2166,14 +2166,14 @@ public class InterfaceToTipQaDAO {
             }
         }
 
-        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+        agentLog.addAgentLogDetails( logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "After applying PickList records to configurations for Work Order, "+ workOrder, logs);
     }
 
-    private void updateTraceableConfiguration(GWorkOrdersPickList gWorkOrdersPickList, String businessUnit, Long logId, List<AgentLogDTO> logs) throws Exception {
+    private void updateTraceableConfiguration(AgentInfoDTO agentInfo, GWorkOrdersPickList gWorkOrdersPickList, String businessUnit, Long logId, List<AgentLogDTO> logs) throws Exception {
         List<GWorkOrdersPickList> gWoPickListsResult = stgWoPickListDAO.getGWoPickLists(gWorkOrdersPickList.getWorkOrder(), businessUnit);
         if(gWoPickListsResult.isEmpty()) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "G Work Orders Picklist Is Empty", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "G Work Orders Picklist Is Empty", logs);
             return;
         }
 
@@ -2187,7 +2187,7 @@ public class InterfaceToTipQaDAO {
                             " Number of serial numbers allocated for work order is %s\n" +
                             " Number of configurations created is %s", gWorkOrdersPickList.getWorkOrder(), String.valueOf(orderQty),
                     String.valueOf(qtyAllocatedSerial), String.valueOf(qtyConfigurations));
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
             return;
         }
 
@@ -2205,7 +2205,7 @@ public class InterfaceToTipQaDAO {
                 if(filteredList.isEmpty()) {
                     String logMessage = String.format("Could not find component config ID %s in any open configurations for Work Order %s",
                             String.valueOf(pickList.getLlComponentBomConfigId()),String.valueOf(pickList.getWorkOrder()));
-                    agentLog.addAgentLogDetails(logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs );
+                    agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, logMessage, logs );
                     continue;
                 }
             }
@@ -2220,7 +2220,7 @@ public class InterfaceToTipQaDAO {
                 } else {
                     qtyAllocated = qtyAllocated.add(qtyPerLine);
                 }
-                boolean canUpdateTrace = canUpdateTraceability(gWorkOrdersPickList, totalQtyIssued, filteredList.get(i),
+                boolean canUpdateTrace = canUpdateTraceability(agentInfo, gWorkOrdersPickList, totalQtyIssued, filteredList.get(i),
                         upperConfigurations, qtyConfigurations, qtyPerLine, logId, logs);
 
                 boolean fullyPicked = Objects.equals(totalQtyIssued, gWorkOrdersPickList.getQtyRequired());
@@ -2239,12 +2239,12 @@ public class InterfaceToTipQaDAO {
                     }
                     if(canAdd) {
                         if( llQuantity != null && llQuantity.compareTo(totalQtyIssued) < 0) {
-                            explodePicklist(filteredList.get(i),upperConfigurations, qtyPerLine, businessUnit, gWorkOrdersPickList, logId, logs);
+                            explodePicklist(agentInfo, filteredList.get(i),upperConfigurations, qtyPerLine, businessUnit, gWorkOrdersPickList, logId, logs);
                         } else {
-                            addTracebility(filteredList.get(i), gWorkOrdersPickList, businessUnit, logId, logs);
+                            addTracebility(agentInfo, filteredList.get(i), gWorkOrdersPickList, businessUnit, logId, logs);
                         }
                     } else {
-                        clearTracebility(filteredList.get(i), gWorkOrdersPickList, businessUnit, logId, logs);
+                        clearTracebility(agentInfo, filteredList.get(i), gWorkOrdersPickList, businessUnit, logId, logs);
                     }
                 }
                 else {
@@ -2255,7 +2255,7 @@ public class InterfaceToTipQaDAO {
         updateLowerRevisions(upperConfigurations, lowerConfigurations, gWorkOrdersPickList.getWorkOrder(), businessUnit, logId, logs);
     }
 
-    private void explodePicklist(Object[] lowerConfig, List<Object[]> upperConfigurations, BigDecimal qtyPerLine,
+    private void explodePicklist(AgentInfoDTO agentInfo, Object[] lowerConfig, List<Object[]> upperConfigurations, BigDecimal qtyPerLine,
                        String businessUnit, GWorkOrdersPickList gWorkOrdersPickList, long logId, List<AgentLogDTO> logs) throws Exception {
         Object[] copyOfFlc = (Object[]) SerializationUtils.clone(lowerConfig);
         BigDecimal llUlsn = (BigDecimal) copyOfFlc[3];
@@ -2293,11 +2293,11 @@ public class InterfaceToTipQaDAO {
         String logMessage = String.format("Exploded traceability from picklist item %s for work order %s, upper level configuration, %s, " +
                 "part, %s", String.valueOf(gWorkOrdersPickList.getPicklistSeqNo()), gWorkOrdersPickList.getWorkOrder(),String.valueOf(llUlsn), String.valueOf(lowerConfig[5]));
 
-        agentLog.addAgentLogDetails(logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
-        addTracebility(lowerConfig, gWorkOrdersPickList, businessUnit, logId, logs);
+        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+        addTracebility(agentInfo, lowerConfig, gWorkOrdersPickList, businessUnit, logId, logs);
     }
 
-    private void addTracebility(Object[] lowerConfig, GWorkOrdersPickList gWorkOrdersPickList,String businessUnit, Long logId,  List<AgentLogDTO> logs) throws  Exception{
+    private void addTracebility(AgentInfoDTO agentInfo, Object[] lowerConfig, GWorkOrdersPickList gWorkOrdersPickList,String businessUnit, Long logId,  List<AgentLogDTO> logs) throws  Exception{
         lowerConfig[6] = gWorkOrdersPickList.getSerialNumber();
         lowerConfig[7] = gWorkOrdersPickList.getBatchLotCode();
         lowerConfig[8] = gWorkOrdersPickList.getHeatCode();
@@ -2308,7 +2308,7 @@ public class InterfaceToTipQaDAO {
         String logMessage = String.format("Exploded traceability from picklist item %s for work order %s, upper level configuration, %s, " +
                 "part, %s", String.valueOf(gWorkOrdersPickList.getPicklistSeqNo()), gWorkOrdersPickList.getWorkOrder(),String.valueOf(lowerConfig[3]), String.valueOf(lowerConfig[5]));
 
-        agentLog.addAgentLogDetails(logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
     }
 
     private void updateOrSaveLoweTracebility(Object[] lowerObject , String businessUnit,  boolean newRecord) throws Exception {
@@ -2333,7 +2333,7 @@ public class InterfaceToTipQaDAO {
         itemDAO.saveSnLowerLevel(snLowerLevel);
     }
 
-    private void clearTracebility(Object[] lowerConfig, GWorkOrdersPickList gWorkOrdersPickList,String businessUnit, Long logId,  List<AgentLogDTO> logs) throws Exception {
+    private void clearTracebility(AgentInfoDTO agentInfo, Object[] lowerConfig, GWorkOrdersPickList gWorkOrdersPickList,String businessUnit, Long logId,  List<AgentLogDTO> logs) throws Exception {
         lowerConfig[6] = null;
         lowerConfig[7] = null;
         lowerConfig[8] = null;
@@ -2342,10 +2342,10 @@ public class InterfaceToTipQaDAO {
         String logMessage = String.format("Exploded traceability from picklist item %s for work order %s, upper level configuration, %s, " +
                 "part, %s", String.valueOf(gWorkOrdersPickList.getPicklistSeqNo()), gWorkOrdersPickList.getWorkOrder(),String.valueOf(lowerConfig[3]), String.valueOf(lowerConfig[5]));
         updateOrSaveLoweTracebility(lowerConfig,businessUnit, false);
-        agentLog.addAgentLogDetails(logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+        agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
     }
 
-    private boolean canUpdateTraceability(GWorkOrdersPickList gWorkOrdersPickList, BigDecimal totalQtyIssued, Object[] lowerConfigObject,
+    private boolean canUpdateTraceability(AgentInfoDTO agentInfo, GWorkOrdersPickList gWorkOrdersPickList, BigDecimal totalQtyIssued, Object[] lowerConfigObject,
                                           List<Object[]> upperConfig,BigDecimal qtyConfigurations, BigDecimal qtyPerLine,  Long logId, List<AgentLogDTO> logs ) {
         boolean result = false;
         boolean isSerialized = gWorkOrdersPickList.getSerialNumber() !=null && !gWorkOrdersPickList.getSerialNumber().isEmpty();
@@ -2354,7 +2354,7 @@ public class InterfaceToTipQaDAO {
         boolean hasReferenceDesignator = llRegDesignator!=null && !llRegDesignator.isEmpty();
         boolean fullyPicked = Objects.equals(totalQtyIssued, gWorkOrdersPickList.getQtyRequired());
         boolean canAdd = fullyPicked && gWorkOrdersPickList.getRStatus().equals("A");
-        boolean isPickListAlreadyApplier = checkAlreadyPickListApplied(gWorkOrdersPickList, lowerConfigObject, upperConfig, totalQtyIssued, logId, logs);
+        boolean isPickListAlreadyApplier = checkAlreadyPickListApplied(agentInfo, gWorkOrdersPickList, lowerConfigObject, upperConfig, totalQtyIssued, logId, logs);
         if(!fullyPicked && isPickListAlreadyApplier) {
             return true;
         }
@@ -2369,7 +2369,7 @@ public class InterfaceToTipQaDAO {
         return  result && !(isPickListAlreadyApplier && canAdd);
     }
 
-    private boolean checkAlreadyPickListApplied(GWorkOrdersPickList gWorkOrdersPickList,  Object[] lowerConfigObject, List<Object[]> upperConfig, BigDecimal totalQtyIssued, Long logId, List<AgentLogDTO> logs) {
+    private boolean checkAlreadyPickListApplied(AgentInfoDTO agentInfo, GWorkOrdersPickList gWorkOrdersPickList,  Object[] lowerConfigObject, List<Object[]> upperConfig, BigDecimal totalQtyIssued, Long logId, List<AgentLogDTO> logs) {
         boolean result = false;
         List<String> locateValues = new ArrayList<>();
         Object[] copyOfFlc =  (Object[]) SerializationUtils.clone(lowerConfigObject);
@@ -2416,7 +2416,7 @@ public class InterfaceToTipQaDAO {
                         "Lower Lot Code %s\n" +
                         "Pick List not updated.", gWorkOrdersPickList.getWorkOrder(), String.valueOf(upperObject[1]),
                         String.valueOf(upperObject[2]), gWorkOrdersPickList.getSerialNumber(),gWorkOrdersPickList.getBatchLotCode() );
-                agentLog.addAgentLogDetails(logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
+                agentLog.addAgentLogDetails(agentInfo, logId,  EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, logMessage, logs);
             }
         }
         return result;
@@ -2436,14 +2436,14 @@ public class InterfaceToTipQaDAO {
     public Boolean processAgentWorkOrderBom(String businessUnit, AgentInfoDTO agentInfo, long logId, OracleToQAOptions agentOptions, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
         try {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Bom", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Bom", logs);
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
             Boolean lowerBomResponse = false;
             Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
 
             for (StgBomUpper stgBomUpper : stgBomUppers) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
                 String[] propertiesToSkip = null;
 
@@ -2464,7 +2464,7 @@ public class InterfaceToTipQaDAO {
 
                     if (itemMaster == null) {
                         String missingPartNumber = "Part Number " + stgBomUpper.getUlPartNumber() + " is missing";
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
                         ErrorHandler.handleError(ErrorHandler.getStat(false), missingPartNumber, stgBomUpper);
                         setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: ");
                         continue;
@@ -2491,7 +2491,7 @@ public class InterfaceToTipQaDAO {
                             } catch (Exception ex) {
                                 errorMessage = ex.getMessage();
                                 
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                                 setErrorStatusInStgBomUpper(logId, logs, stgBomUpper, agentInfo, "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: ");
                                 continue;
@@ -2567,7 +2567,7 @@ public class InterfaceToTipQaDAO {
                                         stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
                                     } catch (Exception ex) {
                                         errorMessage = ex.getMessage();
-                                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                                     }
                                     continue;
@@ -2602,7 +2602,7 @@ public class InterfaceToTipQaDAO {
                                     lowerBomResponse = itemDAO.updateOrSaveObject(snBomLower);  /// nned to change
                                 } catch (Exception ex) {
                                     lowerBomErrorMessage = ex.getMessage();
-                                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                                     lowerBomResponse = false;
                                 }
@@ -2624,7 +2624,7 @@ public class InterfaceToTipQaDAO {
                                 stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
                             } catch (Exception ex) {
                                 errorMessage = ex.getMessage();
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                             "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                             }
                         }
@@ -2633,7 +2633,7 @@ public class InterfaceToTipQaDAO {
                             updateUlRevForExistingLowerLevelBom(processedLowerBomRecordMap, snBomUpper, previousUlRev, snBomLowerCountMap);
                         } catch (Exception e) {
                             errorMessage = e.getMessage();
-                            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                     "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs);
                         }
 
@@ -2659,7 +2659,7 @@ public class InterfaceToTipQaDAO {
                                                 itemDAO.updateOrSaveObject(newSnBomLower); 
                                             } catch (Exception ex) {
                                                 errorMessage = ex.getMessage();
-                                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                                         "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                                             }
                                         }
@@ -2677,7 +2677,7 @@ public class InterfaceToTipQaDAO {
                         itemDAO.updateOrSaveObject(snBomUpper);
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                               "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                         response = false;
                     }
@@ -2687,7 +2687,7 @@ public class InterfaceToTipQaDAO {
                     try {
                         stgBomDAO.saveBomUpper(stgBomUpper, false, logId, agentInfo, logs);
                     } catch (Exception ex) {
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                 "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
                     }
                 }
@@ -2695,10 +2695,10 @@ public class InterfaceToTipQaDAO {
             response = true;
         } catch(Exception e) {
             e.printStackTrace();
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + e.getMessage(), logs);
         } finally {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Bom", logs);
         }
         return response;
     }
@@ -2853,7 +2853,7 @@ public class InterfaceToTipQaDAO {
             try {
                 List<StgVendor> stgVendors = stgVendorDAO.getVendors(businessUnit);
                 for (StgVendor stgVendor : stgVendors) {
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Vendor record: " + stgVendor.getvNumber(), logs);
                     GVendor gVendor = stgVendorDAO.getGVendor(businessUnit, stgVendor.getvNumber());
                     Boolean newRecord = !(gVendor.getGVendorPk() > 0L);
@@ -2927,7 +2927,7 @@ public class InterfaceToTipQaDAO {
                 List<StgVendorSites> stgVendorSites = stgVendorDAO.getVendorSites(businessUnit);
                 for (StgVendorSites stgSites : stgVendorSites) {
                     String errorMessage = null;
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "VendorSites record: " + stgSites.getvNumber(), logs);
 
                     GVendorSites vendorSites = stgVendorDAO.getGVendorSites(businessUnit, stgSites.getvNumber(), stgSites.getSiteCode(), false);
@@ -3089,7 +3089,7 @@ public class InterfaceToTipQaDAO {
         List<AgentLogDTO> logs = new ArrayList<>();
         Boolean saveResult = false;
         try {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent ASL", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Agent ASL", logs);
             for (StgAsl asl : stgASL) {
                 String errorMessage = null;
                 try {
@@ -3147,29 +3147,29 @@ public class InterfaceToTipQaDAO {
                     }
 
                     asl.setrStatus(saveResult ? "C": "E");
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, asl);
                 } catch (Exception ex) {
                     asl.setrStatus("E");
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error Saving ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error Saving ASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
                     ErrorHandler.handleError(ErrorHandler.getStat(false), ex.getMessage(), asl);
                 }
                 try {
                     stgAslDAO.saveASL(asl, false, logId, agentInfo, logs);
                 } catch (Exception e) {
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error Saving StgASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error Saving StgASL: " + asl.getCommodityCode() + " " + asl.getPartNumber() + " " + asl.getSupplierNumber(), logs);
                     ErrorHandler.handleError(ErrorHandler.getStat(false), e.getMessage(), asl);
                 }
             }
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentASLException: " + e.getMessage(), logs);
         } finally {
             if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue())) {
                 processAgentASLStatus(businessUnit, agentInfo, logId, logs);
             }
 
-            agentLog.addAgentLogDetails(logId,
+            agentLog.addAgentLogDetails(agentInfo, logId,
                     EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL", logs);
             agentLog.pushAgentLog(logs, true);
         }
@@ -3179,13 +3179,13 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
 
         try {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Status", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ASL Status", logs);
 
             List<StgAslStatus> stgAslStatusList = stgAslStatusDAO.getList(businessUnit);
           //  Session session = sessionFactory.getCurrentSession();
 
             for (StgAslStatus stgAslStatus : stgAslStatusList) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ASL Status record: " +
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "ASL Status record: " +
                         stgAslStatus.getSupplierStatus(), logs);
                 SrValidStatus validStatus = stgAslStatusDAO.getSrValidStatus(stgAslStatus.getStatusCode(), stgAslStatus.getSupplierStatus(), businessUnit);
                 Boolean newRecord = !(validStatus.getSrValidStatusPk()> 0L);
@@ -3219,9 +3219,9 @@ public class InterfaceToTipQaDAO {
                 }
             }
             response = true;
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ASL Status", logs);
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentASLStatus Exception: " + e.getMessage(), logs);
         }
         return response;
@@ -3253,7 +3253,7 @@ public class InterfaceToTipQaDAO {
             List<StgCustomer> stgCustomers = stgCustomerDAO.getCustomers(businessUnit);
             for (StgCustomer stgCustomer : stgCustomers) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer record: " + stgCustomer.getCustomerId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Customer record: " + stgCustomer.getCustomerId(), logs);
                 GCustomer gCustomer = stgCustomerDAO.getGCustomer(businessUnit, stgCustomer.getCustomerNumber());
                 Boolean newRecord = !(gCustomer.getGCustomerPk() > 0L);
 
@@ -3293,12 +3293,12 @@ public class InterfaceToTipQaDAO {
                 }
             }
             // SITES
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site", logs);
             List<StgCustomerSites> stgCustomerSites = stgCustomerDAO.getCustomerSites(businessUnit);
             for (StgCustomerSites stgSites : stgCustomerSites) {
                 propertiesToSkip = null;
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSites record: " + stgSites.getCustomerSitesId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSites record: " + stgSites.getCustomerSitesId(), logs);
                 GCustomerSites gCustomerSites = stgCustomerDAO.getGCustomerSites(businessUnit, stgSites.getCustomerNumber(), stgSites.getHostAddressId());
                 Boolean newRecord = !(gCustomerSites.getGCustomerSitesPk() > 0L);
                 if ("A".equals(gCustomerSites.getRStatus())) {
@@ -3332,14 +3332,14 @@ public class InterfaceToTipQaDAO {
                     stgCustomerDAO.saveCustomerSites(stgSites, false, logId, agentInfo, logs);
                 }
             }
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site", logs);
 
             // SITE CONTACTS
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contacts", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Customer Site Contacts", logs);
             List<StgCustomerSiteContacts> stgCustomerSiteContacts = stgCustomerDAO.getCustomerSiteContacts(businessUnit);
             for (StgCustomerSiteContacts stgSiteContacts : stgCustomerSiteContacts) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSiteContacts record: " + stgSiteContacts.getCustomerSiteContactsId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "CustomerSiteContacts record: " + stgSiteContacts.getCustomerSiteContactsId(), logs);
                 GCustomerSiteContacts gCustomerSiteContacts = stgCustomerDAO.getGCustomerSiteContacts(businessUnit, stgSiteContacts.getCustomerNumber(), stgSiteContacts.getHostAddressId(), stgSiteContacts.getHostContactId());
                 Boolean newRecord = !(gCustomerSiteContacts.getGCustomerSiteContactsPk() > 0L);
                 if ("A".equals(gCustomerSiteContacts.getRStatus())) {
@@ -3373,11 +3373,11 @@ public class InterfaceToTipQaDAO {
                     stgCustomerDAO.saveCustomerSiteContacts(stgSiteContacts, false, logId, agentInfo, logs);
                 }
             }
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contacts", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Customer Site Contacts", logs);
             response = true;
 
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentCustomer Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -3396,7 +3396,7 @@ public class InterfaceToTipQaDAO {
             try {
                 for (StgClauseCode stgClauseCode : stgClauseCodes) {
                     String errorMessage = null;
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "Stg Clause Code record: " + stgClauseCode.getClauseCode(), logs);
 
                     GClauseCode gClauseCode = stgPoLineDAO.getClauseCode(businessUnit, stgClauseCode.getClauseCode());
@@ -3424,7 +3424,7 @@ public class InterfaceToTipQaDAO {
                         if (!Objects.isNull(attachment)) {
                             //getting attachment group
                             if (attachment.length() > 2000 * 1024) {
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
                                         "The Attachment File " + stgClauseCode.getAttachmentFileName() +
                                                 " not imported. The Attachment Size" + ((int) (attachment.length() / 1024)) +
                                                 " exceeds the Maximum Attachment Size allowed 2000 mb in Access " +
@@ -3474,7 +3474,7 @@ public class InterfaceToTipQaDAO {
             try {
                 for (StgPoLineItem stgPoLineItem : stgPoLineItems) {
                     String errorMessage = null;
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line record: Po Line"
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Po Line record: Po Line"
                             + stgPoLineItem.getPoLine() + " Po Number " + stgPoLineItem.getPoNumber(), logs);
 
                     RiPoLineItem riPoLineItem = stgPoLineDAO.getPoLine(businessUnit, stgPoLineItem.getPoNumber(),
@@ -3552,7 +3552,7 @@ public class InterfaceToTipQaDAO {
             try {
                 for (StgPoLineItemClause stgPoLineItemClause : stgPoLineItemClauses) {
                     String errorMessage = null;
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             "PoLineItemClause record: ID  " + stgPoLineItemClause.getPoLineItemClauseId(), logs);
                     RiPoLineItemClause riPoLineItemClause = stgPoLineDAO.getPolineItemClause(businessUnit,
                             stgPoLineItemClause.getPoNumber(), stgPoLineItemClause.getPoLine(), stgPoLineItemClause.getClauseCode());
@@ -3635,7 +3635,7 @@ public class InterfaceToTipQaDAO {
                 long newRouteRevision = 0;
                 long prevRouteRevision = 0;
                 
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getRouteCodeId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Routing record: " + stgRouting.getRouteCodeId(), logs);
                 GRouteCode gRouting = stgRoutingDAO.getGRouting(stgRouting.getRouteCode(), stgRouting.getRoutingSequenceId(), 1L, businessUnit );
                 List<GRouteOperationSteps> gRouteOperationStepsList = stgRoutingDAO.getRouteOperationStepsList(stgRouting.getRouteCode(), 1L, stgRouting.getStepOrder(), 1L, 0L, stgRouting.getRoutingSequenceId(), businessUnit);
 
@@ -3758,7 +3758,7 @@ public class InterfaceToTipQaDAO {
                             try {
                                 stgRoutingDAO.saveOrUpdateObject(op);
                             } catch (Exception ex) {
-                                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                                         "InterfaceToTipQaDAO.processAgentOperation Exception: " + ex.getMessage(), logs);
                             }
                         }
@@ -3821,7 +3821,7 @@ public class InterfaceToTipQaDAO {
 
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentRouting Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -3837,7 +3837,7 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation");
             response = processSubAgentOperations(businessUnit, agentInfo, logId, logs);
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentOperation Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -3850,11 +3850,11 @@ public class InterfaceToTipQaDAO {
         String[] propertiesToSkip = null;
         boolean response = false;
         try {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation Subagent", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Operation Subagent", logs);
             List<StgOperation> stgOperationList = stgOperationDAO.getOperationList(businessUnit);
             for (StgOperation stgOperation : stgOperationList) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Operation record: " + stgOperation.getOperationId(), logs);
                 GOperation gOperation = stgOperationDAO.getGOperation( stgOperation.getOperationCode(), businessUnit);
                 Boolean newRecord = !(gOperation.getGOperationPk() > 0L);
                 if ("A".equals(gOperation.getRStatus())) {
@@ -3936,19 +3936,19 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentOperation Exception: " + e.getMessage());
         } finally {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation Subagent", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Operation Subagent", logs);
         }
         return response;
     }
 
     private boolean processWorkOrderCustomerAgent(String businessUnit, AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs) throws Exception {
         try {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Customer", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Customer", logs);
 
             List<StgWoCustomer> stgWoCustomers = stgWoCustomerDAO.getWoCustomer(businessUnit);
             for (StgWoCustomer stgWoCustomer : stgWoCustomers) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Customer record: " + stgWoCustomer.getCustomerId(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Work Order Customer record: " + stgWoCustomer.getCustomerId(), logs);
 
                 GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWoCustomer.getWorkOrder());
 
@@ -3968,7 +3968,7 @@ public class InterfaceToTipQaDAO {
                     boolean isSuccess = true;
                     try {
                         gWorkOrderDAO.updaetGWorkOrder(gWorkOrder, logId, agentInfo, logs);
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Work Order Customer Record: Work Order :" + gWorkOrder.getWorkOrder(), logs);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Work Order Customer Record: Work Order :" + gWorkOrder.getWorkOrder(), logs);
 
                     } catch (Exception ex) {
                         errorMessage = ex.getMessage();
@@ -3978,15 +3978,15 @@ public class InterfaceToTipQaDAO {
                     ErrorHandler.handleError(ErrorHandler.getStat(isSuccess), errorMessage, stgWoCustomer);
                     stgWoCustomerDAO.saveWoCustomer(stgWoCustomer, false, logId, agentInfo, logs);
                 } else {
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Skipping Work Order Customer Record for new Work Order:  ", logs);
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Skipping Work Order Customer Record for new Work Order:  ", logs);
                 }
             }
             return  true;
         } catch (Exception ex) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error in Work Orders Customer: " + ex.getMessage(), logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error in Work Orders Customer: " + ex.getMessage(), logs);
             return  false;
         } finally {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Customer", logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Work Order Customer", logs);
         }
     }
 
@@ -4013,7 +4013,7 @@ public class InterfaceToTipQaDAO {
         List<StgLocationCodes> stgLocationCodes = stgLocationCodesDAO.getLocationCodes(businessUnit);
         for (StgLocationCodes stgLocationCode : stgLocationCodes) {
             String errorMessage = null;
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Location record: " + stgLocationCode.getLocationCode(), logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Location record: " + stgLocationCode.getLocationCode(), logs);
             List<String> businsessUnits = new ArrayList<>();
             businsessUnits.add(businessUnit);
             GLocationCodes gLocationCodes = gLocationCodeDAO.getLocationCode(stgLocationCode.getLocationCode(), businsessUnits);
@@ -4077,15 +4077,15 @@ public class InterfaceToTipQaDAO {
         try {
             List<StgReceiver> stgReceivers = stgReceiverDAO.getReceiverList(businessUnit);
             for (StgReceiver stgReceiver : stgReceivers) {
-                agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver record: Receiver Num : "
+                agentLog.addAgentLogDetails(agentInfo, logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Receiver record: Receiver Num : "
                         + stgReceiver.getReceiverNum()+ "Transaction Type : " + stgReceiver.getTransactionType() , logs);
                 Boolean saveResult = true;
                 String errorMessage = null;
                 try{
                     if ("CORRECT".equals(stgReceiver.getTransactionType())) {
-                        processTransactionTypeCorrect(stgReceiver, businessUnit, logId, logs);
+                        processTransactionTypeCorrect(agentInfo, stgReceiver, businessUnit, logId, logs);
                     } else if ("TRANSFER".equals(stgReceiver.getTransactionType())) {
-                        processTransactionTypeTransfer(stgReceiver, businessUnit, logId, logs);
+                        processTransactionTypeTransfer(agentInfo, stgReceiver, businessUnit, logId, logs);
                     } else if ("RECEIVE".equals(stgReceiver.getTransactionType())) {
                         Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId, logs);
                         if (response) {
@@ -4106,7 +4106,7 @@ public class InterfaceToTipQaDAO {
         }
     }
 
-    private void processTransactionTypeCorrect(StgReceiver stgReceiver,String businessUnit,
+    private void processTransactionTypeCorrect(AgentInfoDTO agentInfo, StgReceiver stgReceiver,String businessUnit,
                                              long logId, List<AgentLogDTO> logs) throws Exception {
 
         StringBuilder sql = new StringBuilder(1024);
@@ -4124,7 +4124,7 @@ public class InterfaceToTipQaDAO {
             query.setParameter("hostOraganization", stgReceiver.getHostOrganization());
             List<Object[]> records = query.list();
             if (records.isEmpty()) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Correction sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", PARENT_TRANSACTION_ID: " +
                                 stgReceiver.getParentTransactionId() + ", no matching SR_RECEIVER found. Possible cause is CORRECT " +
                                 "to a TRANSFER (unsupported)", logs);
@@ -4133,14 +4133,14 @@ public class InterfaceToTipQaDAO {
             }
             Object[] queryResult = records.get(0);
             if (!Objects.equals("A", queryResult[22]) || !Objects.equals("A", queryResult[5])) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Correction sent for HOST_ORDER_NUMBER: "+stgReceiver.getHostOrderNumber()+"," +
                                 " PARENT_TRANSACTION_ID: "+stgReceiver.getParentTransactionId()+", " +
                                 "SR_RECEIVER or RI_RECORD record not (A)ctive", logs);
                 return;
             }
             if(!Objects.equals("W",queryResult[21])) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "Correction sent for HOST_ORDER_NUMBER: "+stgReceiver.getHostOrderNumber()+", " +
                                 "PARENT_TRANSACTION_ID: "+stgReceiver.getParentTransactionId()+", " +
                                 "cannot process, Receiving Inspection has been started", logs);
@@ -4177,14 +4177,14 @@ public class InterfaceToTipQaDAO {
     }
 
 
-    private void processTransactionTypeTransfer(StgReceiver stgReceiver,String businessUnit,
+    private void processTransactionTypeTransfer(AgentInfoDTO agentInfo, StgReceiver stgReceiver,String businessUnit,
                                                 long logId, List<AgentLogDTO> logs) throws Exception {
         Session session = sessionFactory.openSession();
         Transaction tx = session.beginTransaction();
         try {
             List<SrReceiver> srReceivers = srReceiverDAO.getSrReceiverByHostOrderNumber(stgReceiver.getParentTransactionId(), businessUnit);
             if (srReceivers.isEmpty()) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                         "TRANSFER request sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
                                 "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ", " +
                                 "no matching SR_RECEIVER found", logs);
@@ -4193,7 +4193,7 @@ public class InterfaceToTipQaDAO {
 
             for (SrReceiver srReceiver : srReceivers) {
                 if( !Objects.isNull(srReceiver.getLotQty()) &&  srReceiver.getLotQty().compareTo(stgReceiver.getLotQty()) != 0) {
-                    agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
                             "TRANSFER request sent for HOST_ORDER_NUMBER: " + stgReceiver.getHostOrderNumber() + ", " +
                                     "PARENT_TRANSACTION_ID: " + stgReceiver.getParentTransactionId() + ", " +
                                     "partial quantity transfers are unsupported functionality", logs);
@@ -4282,7 +4282,7 @@ public class InterfaceToTipQaDAO {
             businessUnits.add(gBusinessUnit.getParentBu());
 
 
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "The Receipt is " + (isCombined ? "combined" : "not combined") + " with" +
                             " INSP_REQUIRED : " + stgReceiver.getInspRequired() +
                             " PO_NUMBER : " + stgReceiver.getPoNumber() +
@@ -4487,7 +4487,7 @@ public class InterfaceToTipQaDAO {
         List<StgSerialNum> stgSerialNums = stgSerialNumDAO.getSerialNumList(receiver.getReceiverNum(), businessUnit);
         for (StgSerialNum stgSerialNum : stgSerialNums) {
             RiSerial riSerial = stgSerialNumDAO.getRiSerial(stgSerialNum.getReceiverNum(), businessUnit);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Serial Number Record. Receiver Num: " + stgSerialNum.getReceiverNum(),logs);
             Boolean isNewRecord = false;
             if (Objects.isNull(riSerial)) {
@@ -4676,7 +4676,7 @@ public class InterfaceToTipQaDAO {
             List<StgDepartment> stgDepartments = stgDepartmentDAO.getStgDepartmentList(businessUnit);
             for (StgDepartment stgDepartment : stgDepartments) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Department record: " + stgDepartment.getDeptNumber(), logs);
 
                 GDepartments gDepartment = stgDepartmentDAO.getGDepartment(stgDepartment.getDeptNumber(), businessUnit);
@@ -4701,7 +4701,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
                     }
                     stgDepartment.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgDepartment);
@@ -4711,7 +4711,7 @@ public class InterfaceToTipQaDAO {
             response = true;
 
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentDepartment Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -4729,7 +4729,7 @@ public class InterfaceToTipQaDAO {
             List<StgWorkCenter> stgWorkCenterList = stgWorkCenterDAO.getStgWorkCenterList(businessUnit);
             for (StgWorkCenter stgWorkCenter : stgWorkCenterList) {
                 String errorMessage = null;
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Work Center record: " + stgWorkCenter.getWorkCenter(), logs);
 
                 GWorkCenter gWorkCenter = stgWorkCenterDAO.getGWorkCenter(stgWorkCenter.getWorkCenter(), businessUnit);
@@ -4750,7 +4750,7 @@ public class InterfaceToTipQaDAO {
                     } catch (Exception e) {
                         saveResult = false;
                         errorMessage = e.getMessage();
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
                     }
                     stgWorkCenter.setrStatus(saveResult ? "C" : "E");
                     ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgWorkCenter);
@@ -4760,7 +4760,7 @@ public class InterfaceToTipQaDAO {
             response = true;
 
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentWorkCenter Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -4777,7 +4777,7 @@ public class InterfaceToTipQaDAO {
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Personnel");
             List<StgPersonnel> stgPersonnelList = stgPersonnelDAO.getStgPersonnelList(businessUnit);
             for (StgPersonnel stgPersonnel : stgPersonnelList) {
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Personnel record: " + stgPersonnel.getWorkCenter(), logs);
 
                 TmPersonnel tmPersonnel = stgPersonnelDAO.getTmPersonnel(stgPersonnel.getLoginid(), stgPersonnel.getPersonnelId());
@@ -4817,15 +4817,15 @@ public class InterfaceToTipQaDAO {
                         acIdsAuditDAO.saveOrUpdateAcIdsAudit(acIdsAudit, true, agentInfo, logId, logs);
                     }
 
-                    StgPersonnelBum stgPersonnelBum = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelId(stgPersonnel.getPersonnelId(), businessUnit, logId, logs);
+                    StgPersonnelBum stgPersonnelBum = tmPersonnelBumDAO.getStgPersonnelBumByPersonnelId(agentInfo, stgPersonnel.getPersonnelId(), businessUnit, logId, logs);
 
                     if (stgPersonnelBum == null) {
-                        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         "Personnel record: " + stgPersonnel.getWorkCenter() + " No PersonnelBum Record found", logs);
                         continue;
                     }
 
-                    TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(tmPersonnel.getPisn(), businessUnit, logId, logs);
+                    TmPersonnelBum tmPersonnelBum = tmPersonnelBumDAO.getTmPersonnelBumByPersonnelId(agentInfo,tmPersonnel.getPisn(), businessUnit, logId, logs);
                     Boolean bumNewRecord = !(tmPersonnelBum.getTmPersonnelBumPk() > 0);
 
 
@@ -4884,7 +4884,7 @@ public class InterfaceToTipQaDAO {
             response = true;
 
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processAgentPersonnel Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -4907,7 +4907,7 @@ public class InterfaceToTipQaDAO {
         } catch (Exception e) {
             saveResult = false;
             errorMessage = e.getMessage();
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, errorMessage, logs);
         }
         ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPersonnel);
         return saveResult;
@@ -4932,7 +4932,7 @@ public class InterfaceToTipQaDAO {
                                 "Lot Code: %s, Warehouse: %s, " +
                                 "Subinventory: %s", snTransactions.getPartNumber(), snTransactions.getTransactionQuantity(),snTransactions.getSerialnum(),
                         snTransactions.getWarehouse(), snTransactions.getSubinventory());
-                agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
+                agentLog.addAgentLogDetails(agentInfo, logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
                 GSnTransactions gSnTransactions = gSnTransactionsDAO.getGSnTransactionFromStg(snTransactions);
                 Boolean newRecord = !(gSnTransactions.getgSnTransactionsPk() > 0L);
                 if("A".equals(gSnTransactions.getrStatus())) {
@@ -4959,7 +4959,7 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processSnTransaction Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -4982,7 +4982,7 @@ public class InterfaceToTipQaDAO {
                                 "Subinventory: %s", lotTransactions.getPartNumber(), lotTransactions.getTransactionQuantity(),lotTransactions.getLotNumber(),
                         String.valueOf(lotTransactions.getExpirationDate()), lotTransactions.getWarehouse(), lotTransactions.getSubinventory());
 
-                agentLog.addAgentLogDetails(logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
+                agentLog.addAgentLogDetails(agentInfo, logId,EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, logMessage, logs);
                 GLotTransactions gLotTransactions = gLotTransactionsDAO.getGLotTransactionFromStg(lotTransactions);
                 Boolean newRecord = !(gLotTransactions.getgLotTransactionsPk() > 0L);
                 if("A".equals(gLotTransactions.getrStatus())) {
@@ -5009,7 +5009,7 @@ public class InterfaceToTipQaDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "InterfaceToTipQaDAO.processLotTransaction Exception: " + e.getMessage(), logs);
         } finally {
             agentLog.pushAgentLog(logs, true);

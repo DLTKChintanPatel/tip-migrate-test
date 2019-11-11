@@ -1,4 +1,4 @@
-// LINT_TAG 34BB6A981A08235AB3B0913015AFCE0A7E4EC85CB1AE32DE429C127674B79DED
+// LINT_TAG 814B30B7E5BE0145434E1FB9596B9A0B8FD657E982C251695C5094C73076B43A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.RiSerial;
@@ -57,13 +57,13 @@ public class StgSerialNumDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Serial Num: Receiver Num " + serialNum.getReceiverNum(),logs);
             }
             response = true;
         } catch (Exception e) {
             serialNum.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Serial Num: Receiver Num " + serialNum.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
             if (tx != null) {
                 tx.rollback();

@@ -1,4 +1,4 @@
-// LINT_TAG 69705FB9EB8E0B24FAF269E6579085192C457BD0574F8BFBE5D6DD5152D204AD
+// LINT_TAG DA849799857D3D71A460685CF6E4F3E3EB3F6C822B490C496A7C02285B1DA931
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsAudit;
@@ -36,7 +36,7 @@ public class AcIdsAuditDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "saveOrUpdateAcIds record: Exception " + e.getMessage(), logs);
         } finally {
             session.close();

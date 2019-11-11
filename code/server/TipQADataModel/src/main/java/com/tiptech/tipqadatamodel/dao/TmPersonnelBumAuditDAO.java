@@ -1,4 +1,4 @@
-// LINT_TAG 2462794C4BD5F851E739A5F9DD4499BD9B05BBADFB4135915D772129A6947BF1
+// LINT_TAG 7CDFFA9992180BB0ED8FA086F918FAAF77CFF20FC1902D2BCE95C8AB53DED9CE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TmPersonnelBumAudit;
@@ -38,7 +38,7 @@ public class TmPersonnelBumAuditDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved TmPersonnelBumAudit record Dept num : " + tmPersonnelBumAudit.getDeptNum() + " Exception " + e.getMessage(), logs);
         } finally {
             session.close();

@@ -1,4 +1,4 @@
-// LINT_TAG 5AA44CC777728E115B48AF8F6B59D31EB0052E55506E8E657FE7DE0D6ECA049
+// LINT_TAG 154195AF11E8D76C2F5FB161C6FCEC7BA42006528CAB45B9DB91B0C0B1DF03CF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -115,14 +115,14 @@ public class StgRepairOrderDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved repairOrder: " + repairOrder.getRepairNumber(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             repairOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved repairOrder: " + repairOrder.getRepairNumber() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();

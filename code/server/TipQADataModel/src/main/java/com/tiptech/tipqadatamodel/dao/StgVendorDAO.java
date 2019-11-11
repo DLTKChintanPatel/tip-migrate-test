@@ -1,4 +1,4 @@
-// LINT_TAG CFBC99537788DDF7F6CC01D8AF68FA37A84607AD64BE1DEB73C5EC04077270C2
+// LINT_TAG 453A6993B4146427381663F7BCAE1DC20158ECEC55CD45A81D30F135294510CE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GVendor;
@@ -69,14 +69,14 @@ public class StgVendorDAO {
                     session.update(stgVendor);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Vendor: " + stgVendor.getvNumber(),logs);
             }
             response = true;
         }
         catch (Exception e) {
             stgVendor.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Vendor: " + stgVendor.getvNumber() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -146,7 +146,7 @@ public class StgVendorDAO {
                     session.update(stgVendorSites);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: "
                                 + stgVendorSites.getSiteCode(),logs);
             }
@@ -154,7 +154,7 @@ public class StgVendorDAO {
         }
         catch (Exception e) {
             stgVendorSites.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved VendorSites: " + stgVendorSites.getvNumber() + "; Site Code: " +
                             stgVendorSites.getSiteCode() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {

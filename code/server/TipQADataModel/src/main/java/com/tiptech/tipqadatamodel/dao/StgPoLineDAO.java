@@ -1,4 +1,4 @@
-// LINT_TAG 1AF23BEA60980F42272A3E52170F50E67C03A6CB36F153F080D976DE8CFF294D
+// LINT_TAG 7A5DA0C020ECE48A4D5547872FBD2B2DC20AA48130619C825E0F2E53EB1BFC36
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
@@ -71,7 +71,7 @@ public class StgPoLineDAO {
                     session.update(poLine);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Po Line: "
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Po Line: "
                 + poLine.getPoLine() + " Po Number" + poLine.getPoNumber(), logs);
 
             }
@@ -79,7 +79,7 @@ public class StgPoLineDAO {
         }
         catch (Exception e) {
             poLine.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Po Line: "
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Po Line: "
                     + poLine.getPoLine() + " Po Number" + poLine.getPoNumber(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -144,13 +144,13 @@ public class StgPoLineDAO {
                     session.update(stgClauseCode);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved StgClauseCode" + stgClauseCode.getClauseCode(), logs);
             }
             response = true;
         }
         catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved StgClauseCode"
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved StgClauseCode"
                     + stgClauseCode.getClauseCode() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -181,14 +181,14 @@ public class StgPoLineDAO {
                     session.update(stgPoLineItemClause);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Stg Po Line Item Clause Code: " + stgPoLineItemClause.getPoLineItemClauseId(),logs);
             }
             response = true;
         }
         catch (Exception e) {
             stgPoLineItemClause.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Stg Po Line Item Clause Code: "
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved Stg Po Line Item Clause Code: "
                     + stgPoLineItemClause.getPoLineItemClauseId() + "; Exception: " + e.getMessage(),logs);
             if (tx != null) {
                 tx.rollback();
