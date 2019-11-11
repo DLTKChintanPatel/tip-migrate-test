@@ -1,4 +1,4 @@
-// LINT_TAG 91205FAAC2B382ABE4D2F17E41C31D0CCB4145AED969C5FF2080D056FD5A8AB6
+// LINT_TAG C1CF0B0BC7007622A904784830E4C01746EC6F755CB6F4D9634443E8A79E7D17
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -290,8 +290,8 @@ public class MemoService {
     }
 
     public long saveMemo(String moduleType, String businessUnit, String text, Long mtsn) {
-        mtsn = memosDAO.updateMemo(moduleType, text, businessUnit, (mtsn !=null ? mtsn:0L));
-        return mtsn;
+        long mtsn1 = memosDAO.updateMemo(moduleType, text, businessUnit, (mtsn !=null ? mtsn:0L));
+        return mtsn1;
     }
     
     public long saveMemoHist(String moduleType, String businessUnit, String text) {

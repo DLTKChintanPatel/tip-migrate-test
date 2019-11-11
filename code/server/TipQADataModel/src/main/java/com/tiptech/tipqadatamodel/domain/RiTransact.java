@@ -1,4 +1,4 @@
-// LINT_TAG B5EFC330AD3C4EAEC565E68C091DC84693E4F76E9355C0EE4DC9E2EE09A891A4
+// LINT_TAG 1CD1885F3ED66AA1505986BC71A79F28F6DF2E042904729F63E9AF9124841C54
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -50,6 +50,7 @@ public class RiTransact  extends DomainBase {
      private String systemLot;
      private String hostOrderNumber;
      private Date shelfLifeExpire;
+     private String inventoryItemNumber;
      
     public RiTransact() {
         super();
@@ -301,6 +302,15 @@ public class RiTransact  extends DomainBase {
     public void setShelfLifeExpire(Date shelfLifeExpire) {
         this.shelfLifeExpire = shelfLifeExpire;
     }
+
+    public String getInventoryItemNumber() {
+        return inventoryItemNumber;
+    }
+
+    public void setInventoryItemNumber(String inventoryItemNumber) {
+        this.inventoryItemNumber = inventoryItemNumber;
+    }
+    
 
     @Override
     public boolean equals(Object obj) {

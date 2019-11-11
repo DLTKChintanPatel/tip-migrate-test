@@ -160,5 +160,8 @@
         <comment>Date Shelf Life Expiration: The date, according to the Shelf Life Expiration in Days, a product will expire.</comment>
       </column>
     </property>
+    <property name="inventoryItemNumber" type="string">
+      <column name="INVENTORY_ITEM_NUMBER" length="60"/>
+    </property>
   </class>
 </hibernate-mapping>
