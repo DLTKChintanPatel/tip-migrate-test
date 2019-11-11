@@ -1,4 +1,4 @@
-// LINT_TAG F687DEC0B4E3935AAB0696A58334188803AFAA630452EEE25D67CD4B9DAE1872
+// LINT_TAG D0E05406EE50DE8B34C730D0B8F9A047A9768E5D4DBBE1BBDDBFCCB94E494F4E
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5261,17 +5261,19 @@ public class ReceivingInspectionService {
     public void updateInventoryOnInspectionComplete(RiRecord ri, List<RiTransact> transactList, String businessUnit) {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
         List<TcmInventory> inventoryList = new ArrayList<>();
-        for(RiTransact transact: transactList) {
-            TcmInventory inventory = tcmInventoryDAO.getAssociatedInventoryForTransact(transact.getRiTransactPk(), businessUnitList);
-            if(inventory != null) {
-                inventory.setInspectedBy(ri.getInspBy());
-                inventory.setDateReceiverCompleted(ri.getDateCompleted());
-                inventory.setInspectedBy(ri.getInspBy());
-                inventory.setReceiverDisposition(transact.getAction());
-                inventoryList.add(inventory);
+        if(transactList != null) {
+            for(RiTransact transact: transactList) {
+                TcmInventory inventory = tcmInventoryDAO.getAssociatedInventoryForTransact(transact.getRiTransactPk(), businessUnitList);
+                if(inventory != null) {
+                    inventory.setInspectedBy(ri.getInspBy());
+                    inventory.setDateReceiverCompleted(ri.getDateCompleted());
+                    inventory.setInspectedBy(ri.getInspBy());
+                    inventory.setReceiverDisposition(transact.getAction());
+                    inventoryList.add(inventory);
+                }
             }
+            tcmInventoryDAO.saveOrUpdateObjects(inventoryList);
         }
-        tcmInventoryDAO.saveOrUpdateObjects(inventoryList);
     }
     
     public AssociatedInventoryResponseDTO validateInspectionCompleteForInventoryList(RiResultSaveRequestDTO req) {
