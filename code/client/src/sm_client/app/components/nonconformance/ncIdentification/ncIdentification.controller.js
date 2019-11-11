@@ -3800,8 +3800,8 @@ class NcIdentificationController extends NonconformanceController {
                     this.columnValueChanged(e, 'dateCode');
                 }
             }
-            let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.key);
-            e.component.selectRowsByIndexes(currentRow);
+            //let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.key);
+            //e.component.selectRowsByIndexes(currentRow);
         };
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
@@ -3809,7 +3809,7 @@ class NcIdentificationController extends NonconformanceController {
             if (e.selectedRowsData.length > 0) {
                 let currentRow = gridGetRowIndexByKey(this.traceByLotGridContainer, e.selectedRowsData[0]);
                 if (this.selectedRowIndex !== currentRow && this.traceByLotGridData[this.selectedRowIndex].quantity != null) {
-                    gridSaveEditData(this.traceByLotGridContainer);
+                    //gridSaveEditData(this.traceByLotGridContainer);
                     // this.saveTaskPlans(true);
                     // this.updateMemoText(e.selectedRowsData[0]);
                     // this.capaAttachSettings.attachmentGrp =   e.selectedRowsData[0].attachGrpTaskPlan;
@@ -3830,6 +3830,8 @@ class NcIdentificationController extends NonconformanceController {
             var index = self.traceByLotGridData.indexOf(e.data);
             if (index != this.selectedRowIndex && this.traceByLotGridData[this.selectedRowIndex].quantity == null) {
                 e.component.selectRowsByIndexes(this.selectedRowIndex);
+            } else {
+                e.component.selectRowsByIndexes(index);
             }
         };
         gridConfig.onRowClick = (e) => {

@@ -1,4 +1,4 @@
-// LINT_TAG FE5D7AD4BC70D98CE3488B8F793D555E2D99CF871B53D2664D22E06321CBF8A3
+// LINT_TAG 681B3086B1B64F2D9E723FC3A175581015336E0640FE34D5128AFC3AB0DB689E
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -155,7 +155,7 @@ class WorkOrderController extends MasterDataController {
                     data.typeList.forEach( function(item) {
                         let obj = {};
                         obj.id = item.workOrderType;
-                        obj.name = (item.workOrderTypeDesc ? item.workOrderTypeDesc : item.workOrderType);
+                        obj.name = item.workOrderType + (item.workOrderTypeDesc ? " - " + item.workOrderTypeDesc : "");
                         tempList.push(obj);
                     });
                     this.typeList = tempList;

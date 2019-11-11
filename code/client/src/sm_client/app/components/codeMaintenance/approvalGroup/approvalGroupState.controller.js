@@ -4,8 +4,8 @@ import $log from 'hlog';
 import ApprovalGroupController from './ApprovalGroup.controller';
 
 class ApprovalGroupStateController extends ApprovalGroupController{
-      constructor(dataService, approvalgroupdomain, approvalgroupservice, $state, $stateParams, $q, $scope, $timeout){
-        super('approvalgroup', dataService, approvalgroupdomain, approvalgroupservice, $state, $stateParams, $q, $scope, $timeout);
+      constructor(dataService, approvalgroupdomain, approvalgroupservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService){
+        super('approvalgroup', dataService, approvalgroupdomain, approvalgroupservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
         this.scope = $scope;
         this.activate();
         this.domain.viewOnly = true;

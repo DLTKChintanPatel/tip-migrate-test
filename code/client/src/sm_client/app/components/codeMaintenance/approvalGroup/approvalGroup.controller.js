@@ -1,4 +1,4 @@
-// LINT_TAG F2E393484F11470FF451337E3F91F179ECF4842BAF2CCF19A00388B9A1DDF8FA
+// LINT_TAG 58A1CF839BF8C9330779F2A7F693F533093A9311244C54D66DAE01F1AD163474
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -6,7 +6,7 @@ import GridController from './../../grid/grid.controller';
 import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClick } from './../../grid/grid.controller';
 
 class ApprovalGroupController extends ComponentController {
-    constructor ( name, dataService, approvalgroupdomain, approvalgroupservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, approvalgroupdomain, approvalgroupservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService ) {
         super( name, dataService, $state, $q, $scope );
         this.domain = approvalgroupdomain;
         this.Scope = $scope.vm;
@@ -14,6 +14,7 @@ class ApprovalGroupController extends ComponentController {
         this.timeout = $timeout;
         this.$state = $state;
         // this.$stateParams = $stateParams;
+        this.messageDialogBoxService = messageDialogBoxService;
         this.dataService = dataService;
         this.userData = this.dataService.getUser().getUserData();
         this.approvalGroupService = approvalgroupservice;
@@ -135,8 +136,14 @@ class ApprovalGroupController extends ComponentController {
     }
 
     deleteRecord() {
-        this.updateRecord(this.domain.currentSelectedRecord, "I");
         // this.scope.$broadcast('DELETE_RECORD');
+        let warningMessage = this.vari[0].DELETE_REC_YES_NO;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO)
+            .then(response => {
+                if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                    this.updateRecord(this.domain.currentSelectedRecord, "I");
+                }
+            });
     }
 
     reactivate() {
