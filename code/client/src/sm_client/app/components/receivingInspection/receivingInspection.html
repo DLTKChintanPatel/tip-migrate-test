@@ -31,10 +31,10 @@
         <button class="btn btn-primary" type="button" ng-click="vm.openPurchasingDetail()" ng-attr-title="{{vm.vari[0].PURCHASING_DETAIL}}" ng-disabled="!vm.canViewPurchasingDetails()" style="width: 140px;">{{vm.vari[0].PURCHASING_DETAIL}}</button>
     </div>
     <div id="modifyKeyData">
-        <button class="btn btn-primary" type="button" ng-click="vm.showModifyKeyData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordIsEdited || !vm.domain.currentSelectedRI.risn || vm.domain.riPwAdmin.allowEditKeyData != 'T'" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}" style="width: 140px;">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
+        <button class="btn btn-primary" type="button" ng-click="vm.showModifyKeyData()" ng-disabled="vm.domain.isScreenReadOnly || vm.domain.recordIsEdited || !vm.domain.currentSelectedRI.risn || vm.domain.riPwAdmin.allowEditKeyData != 'T' || vm.domain.lockedByOther" ng-attr-title="{{vm.vari[0].MODIFY_KEY_DATA}}" style="width: 140px;">{{vm.vari[0].MODIFY_KEY_DATA}}</button>
     </div>
     <div id="reverseButton">
-        <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canReverse()" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
+        <button class="btn btn-primary" type="button" ng-click="vm.clickReverseButton()" ng-attr-title="{{vm.vari[0].REVERSE}}" ng-disabled="!vm.canReverse() || vm.domain.lockedByOther" style="width: 80px;">{{vm.vari[0].REVERSE}}</button>
     </div>
     <div id="previewCriteriaButtton">
         <button class="btn btn-primary" type="button" ng-click="vm.openPreviewCriteriaModal()" ng-disabled="vm.domain.recordIsEdited || vm.getInspStatus() != 'W'" ng-attr-title="{{vm.vari[0].PREVIEW_CRITERIA}}" style="width: 140px;">{{vm.vari[0].PREVIEW_CRITERIA}}</button>
@@ -42,7 +42,7 @@
 
     <div class="pull-right">
         <button class="btn btn-primary" type="button" title="{{vm.vari[0].INITIATE }}" ng-attr-title="{{vm.vari[0].INITIATE }}"
-            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.getInspStatus() != 'W' || vm.domain.riIdentRec.riRecord.inspOrigin != 'R'"
+            ng-disabled= "vm.domain.isScreenReadOnly || vm.domain.isIdentificationTabEdited || vm.getInspStatus() != 'W' || vm.domain.riIdentRec.riRecord.inspOrigin != 'R' || vm.domain.lockedByOther"
             ng-click="vm.openInitiationModal()">
             <div class="fixed-length" style="width: 100px;">{{vm.vari[0].INITIATE }}</div>
         </button>
@@ -50,6 +50,8 @@
             ng-disabled= "vm.domain.isScreenReadOnly" ng-hide="!vm.canCreateSiModule || !vm.canCreateSiSetup" ng-click="vm.openSourceCreateModal()">
             <div class="fixed-length">{{vm.vari[0].RECORD_SOURCE_INSPECTION }}</div>
         </button>
+        <button class="btn btn-primary" ng-attr-title="{{vm.domain.recordLockStatusMessage}}" ng-click="" ng-hide="vm.domain.lockedSn == 0 && !vm.domain.lockedByOther"><i class="fa fa-lock fa-lg"></i></button>
+        <button class="btn" ng-attr-title="{{vm.vari[0].RECORD_IS_NOT_LOCKED}}" ng-click="" ng-hide="vm.domain.lockedSn != 0 || vm.domain.lockedByOther"><i class="fa fa-unlock fa-lg"></i></button>
         <button class="btn" title="Beginning" ng-disabled="!vm.allowFirst()" ng-click="vm.firstRecord()"><i class="glyphicon glyphicon-step-backward noMargin"></i></button>
         <button class="btn" title="Back" ng-disabled="!vm.allowPrev()" ng-click="vm.prevRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
         <button class="btn" title="Forward" ng-disabled="!vm.allowNext()" ng-click="vm.nextRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>

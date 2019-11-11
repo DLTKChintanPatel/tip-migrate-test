@@ -39,20 +39,20 @@
     </div>
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
         <div class="col-md-12">
-            <button type="button" class="btn btn-primary" style="margin: 1px; width:10em" ng-disabled="vm.getInspStatus() != 'S'" ng-click="vm.openStandardRemarks()"> {{vm.vari[0].STANDARD_REMARK}} </button>
+            <button type="button" class="btn btn-primary" style="margin: 1px; width:10em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.openStandardRemarks()"> {{vm.vari[0].STANDARD_REMARK}} </button>
             <!-- <button type="button" class="btn btn-primary" style="margin: 1px; width:10em" ng-click=""> {{vm.vari[0].SUPPLIER_SN_ENTRY}} </button> -->
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled=" !vm.domain.riSetup.dispRiNcBthHst || vm.objectIsEmpty(vm.domain.modifiedRiIdentRec) || vm.domain.riSetup.dispRiNcBthHst == 'N'" ng-click="vm.openRiNcHistoryModal()"> {{vm.vari[0].RI_NC_HISTORY}} </button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width:11.5em" ng-disabled="vm.getInspStatus() != 'S' " ng-click="vm.inspectionComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" style="margin: 1px; width:11.5em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.inspectionComplete()"> {{vm.vari[0].INSPECTION_COMPLETE}} </button>
             <!-- <button type="button" class="btn btn-primary" style="margin: 1px;" ng-click=""> {{vm.vari[0].UID}} </button> -->
-            <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S'" ng-click="vm.openRITraceabilityModal()"> {{vm.vari[0].DEFAULT_ALL}} </button>
+            <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.openRITraceabilityModal()"> {{vm.vari[0].DEFAULT_ALL}} </button>
         </div>
     </div>
     <div class="row" style="margin-top:5px; margin-bottom:5px;">
         <div class="col-md-6">
             <!-- <button type="button" class="btn btn-primary" style="margin: 1px;" ng-click=""> {{vm.vari[0].PRINT_LABELS}} </button> -->
-            <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="!vm.allowGenerateNc()" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
+            <button type="button" class="btn btn-primary" style="margin: 1px;" ng-disabled="!vm.allowGenerateNc() || vm.fieldReadOnly" ng-click="vm.generateNc()"> {{vm.vari[0].GENERATE_NC}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION}}" ng-disabled="(vm.getInspStatus() != 'S' && !(vm.getInspStatus() == 'C' && vm.domain.riPwAdmin.editClosedInsp == 'T')) || this.fieldReadOnly || !vm.canCreateConfig" ng-click="vm.clickConfiguration()">{{vm.vari[0].CONFIGURATION}}</button>
-            <button type="button" class="btn btn-primary" style="margin: 1px; width: 15em" ng-disabled="vm.getInspStatus() != 'S' " ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
+            <button type="button" class="btn btn-primary" style="margin: 1px; width: 15em" ng-disabled="vm.getInspStatus() != 'S' || vm.fieldReadOnly" ng-click="vm.acceptAllOpenComplete()"> {{vm.vari[0].ACCEPT_ALL_OPEN_COMPLETE}} </button>
             <button type="button" class="btn btn-primary" style="margin: 1px;" ng-click="vm.viewAuditTrail()"> {{vm.vari[0].AUDIT_TRAIL}} </button>
         </div>
         <div class="col-md-6 text-right">
@@ -60,12 +60,12 @@
             <button type="button" class="btn" title="Back" ng-disabled="vm.domain.currentRITraceableResultResults.length==0 || vm.domain.currentRITraceableResultIndex == 0" ng-click="vm.prevTraceRecord()"><i class="glyphicon glyphicon-backward noMargin"></i></button>
             <button type="button" class="btn" title="Forward" ng-disabled="vm.domain.currentRITraceableResultResults.length==0 || vm.domain.currentRITraceableResultIndex == vm.domain.currentRITraceableResultResults.length -1 " ng-click="vm.nextTraceRecord()"><i class="glyphicon glyphicon-forward noMargin"></i></button>
             <button type="button" class="btn" title="End" ng-disabled="vm.domain.currentRITraceableResultResults.length==0 || vm.domain.currentRITraceableResultIndex == vm.domain.currentRITraceableResultResults.length -1" ng-click="vm.lastTraceRecord()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed()" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('A','qtyAccepted')"> {{vm.vari[0].SHORT_FORM_ACC}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowRtv != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('R', 'qtyRejected')"> {{vm.vari[0].RTV}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowNcr != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('N', 'qtyMrb')"> {{vm.vari[0].NCR}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowScrap != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('S', 'qtyScrap')"> {{vm.vari[0].SHORT_FORM_SCR}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowDestroy != 'T'" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('D', 'qtyDestroyed')"> {{vm.vari[0].SHORT_FORM_DIT}} </button>
-            <button type="button" class="btn btn-primary" ng-disabled="!vm.openAllowed()" style="margin: 1px; width:4.5em" ng-click="vm.openTraceable()"> {{vm.vari[0].SHORT_FORM_OPEN}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.fieldReadOnly" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('A','qtyAccepted')"> {{vm.vari[0].SHORT_FORM_ACC}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowRtv != 'T' || vm.fieldReadOnly" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('R', 'qtyRejected')"> {{vm.vari[0].RTV}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowNcr != 'T' || vm.fieldReadOnly" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('N', 'qtyMrb')"> {{vm.vari[0].NCR}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowScrap != 'T' || vm.fieldReadOnly" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('S', 'qtyScrap')"> {{vm.vari[0].SHORT_FORM_SCR}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.nonOpenAllowed() || vm.domain.riPwAdmin.allowDestroy != 'T' || vm.fieldReadOnly" style="margin: 1px; width:4em" ng-click="vm.actionOnTraceable('D', 'qtyDestroyed')"> {{vm.vari[0].SHORT_FORM_DIT}} </button>
+            <button type="button" class="btn btn-primary" ng-disabled="!vm.openAllowed() || vm.fieldReadOnly" style="margin: 1px; width:4.5em" ng-click="vm.openTraceable()"> {{vm.vari[0].SHORT_FORM_OPEN}} </button>
             <button type="button" class="btn btn-primary" ng-attr-title="{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}" ng-click="vm.viewSpcPastResults()"><div class="fixed-length" style="width: 150px;" style="font-size:12px">{{vm.vari[0].VIEW_SPC_PAST_RESULTS}}</div></button>
         </div>
     </div>
@@ -79,7 +79,7 @@
             </tipgrid>
         </div>
         <div class="col-xs-12" ng-if="vm.domain.currentSelectedRI.isSerialized != 'T'">
-            <button class="btn btn-primary" type="button" ng-disabled="!vm.canSplit()" ng-click="vm.openSplit()">{{vm.vari[0].SPLIT}}</button>
+            <button class="btn btn-primary" type="button" ng-disabled="!vm.canSplit() || vm.fieldReadOnly" ng-click="vm.openSplit()">{{vm.vari[0].SPLIT}}</button>
         </div>   
     </div>
 </div>

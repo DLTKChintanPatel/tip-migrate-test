@@ -1,4 +1,4 @@
-// LINT_TAG 43B59DD6B8B0838E1B5A4653FCD7CE74D2B98747F103F5C4CF7075419B938A27
+// LINT_TAG 77DB5471DCE285DAA742ED3BDA5C45A04105199F189F2E1468C3637AD02A82D0
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -13,8 +13,8 @@ import {
 } from '../../grid/grid.controller';
 
 class ReceivingInspectionListController extends ReceivingInspectionController {
-    constructor(receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("receivingInspectionList", receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, notificationService) {
+        super("receivingInspectionList", receivingInspectionListService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, true, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;

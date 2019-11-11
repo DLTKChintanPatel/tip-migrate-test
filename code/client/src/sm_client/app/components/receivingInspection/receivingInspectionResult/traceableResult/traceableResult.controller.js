@@ -1,4 +1,4 @@
-// LINT_TAG 7CBC55E6494DD18A83302E5A1E2D36B3A6519C7CD3DE7DA21D66CBE590D20D74
+// LINT_TAG 230985ADD8FA0D33A5EDBF2047A9C70894FFE7C68FFB740AE8FCDA171B110015
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -16,8 +16,8 @@ import { openRiAuditTrailModal } from '../../receivingInspectionModals/RiAuditTr
 import { openOperationFindForm } from '../../../common/operationFindForm/operationFindForm.controller';
 
 class TraceableResultController extends RIResultController {
-    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile) {
-        super("traceableResultRI", traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService);
+    constructor(traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
+        super("traceableResultRI", traceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -1240,6 +1240,14 @@ class TraceableResultController extends RIResultController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setScreenViewOnly() {
+        this.fieldReadOnly = true;
+        let uiView = this.getUILayoutView();
+        super.setScreenViewOnly(uiView);
+        this.inspectorsRemarksSettings.isViewOnly = true;
+        this.faiScopeSettings.isViewOnly = true;
     }
 }
 

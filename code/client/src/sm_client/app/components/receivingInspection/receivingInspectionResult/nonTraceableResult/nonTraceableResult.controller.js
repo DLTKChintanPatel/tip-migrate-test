@@ -1,4 +1,4 @@
-// LINT_TAG D10CDB066D5E8E131A8DDCBE497C191AF4CF8A8EEAA4F0215C517172A11C1B4C
+// LINT_TAG 4CB410B207C4ACAD048A5E1B5F56D07010503FAA4F7D774172838415186548D9
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -16,8 +16,8 @@ import { openRIAssociatedSubTierSuppliersListingModal } from './../../receivingI
 import lodash from 'lodash';
 
 class NonTraceableResultController extends RIResultController {
-    constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile) {
-        super("nonTraceableResultRI", nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService);
+    constructor(nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, $compile, notificationService) {
+        super("nonTraceableResultRI", nonTraceableResultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -776,6 +776,14 @@ class NonTraceableResultController extends RIResultController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    setScreenViewOnly() {
+        this.fieldReadOnly = true;
+        let uiView = this.getUILayoutView();
+        super.setScreenViewOnly(uiView);
+        this.inspectorsRemarksSettings.isViewOnly = true;
+        this.faiScopeSettings.isViewOnly = true;
     }
 }
 

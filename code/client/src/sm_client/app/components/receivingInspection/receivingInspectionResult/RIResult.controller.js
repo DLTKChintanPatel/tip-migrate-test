@@ -1,4 +1,4 @@
-// LINT_TAG C43A0B407E04A9848C4554BEFE5BF0CB9A1D6A9240C553E949185DCFF7F7BDA3
+// LINT_TAG 6A3F1BEEB0E0B90EFD6C1ACC79FC77132A82CEA66FD8D9216B51DD7D8401A4E7
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -19,8 +19,8 @@ import moment from 'moment';
 
 // For handling the common functionality
 class RIResultController extends ReceivingInspectionController {
-    constructor(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService) {
-        super(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, receivingInspectionService, notificationService) {
+        super(name, resultService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, true, notificationService);
         this.scope = $scope;
         this.$state = $state;
         this.fromState = $stateParams.fromState;
@@ -156,6 +156,23 @@ class RIResultController extends ReceivingInspectionController {
         if (!this.objectIsEmpty(this.domain.currentSelectedRI)) {
             uiView.forEach(view => {
                 this.assignUILayoutDataSources(view);
+                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                    if (!this.fieldReadOnly) {
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#riresultwarningmodal').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#riresultwarningmodal').modal('show');
+                                this.setScreenViewOnly();
+                            } else {
+                                this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                            }
+                        });
+                    }
+                }
             });
         }
     }
@@ -1369,6 +1386,13 @@ class RIResultController extends ReceivingInspectionController {
         this.setupAttachBars(this.inspectorsRemarksSettings);
         this.domain.modifiedRiIdentRec.riRecord.attachmentGrp = attachmentGrp;
         this.valueChanged();
+    }
+
+    valueChanged() {
+        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
+            super.lockRecord(this.domain.currentSelectedRI.risn);
+        }
+        super.valueChanged();
     }
 
     initializeRiIdentificationFields() {

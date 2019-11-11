@@ -1,11 +1,11 @@
-// LINT_TAG 6FB9FB98F09D7D5A6BF66A2CE1CEA63540D5DEDDBFA14050001F5BE0C2AF576B
+// LINT_TAG 3855C1824163C79EBA09BDAE159696F48DC50512DDCE945EF716ED4A5466248F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
 import { openDataSegmentFindForm } from './../common/dataSegmentFindForm/dataSegmentFindForm.controller';
 
 class ReceivingInspectionController extends ComponentController {
-    constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, loadRiSetupData = true) {
+    constructor(name, receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, loadRiSetupData = true, notificationService) {
         super(name, dataService, $state, $q, $scope, receivingInspectionDomain);
         this.domain = receivingInspectionDomain;
         if (!this.domain.startMs) {
@@ -18,6 +18,7 @@ class ReceivingInspectionController extends ComponentController {
         this.receivingInspectionService = receivingInspectionService;
         this.vari = this.dataService.returnLanguage();
         this.timeout = $timeout;
+        this.notificationService = notificationService;
         if (!this.vari) {
             this.initLanguage($timeout);
         }
@@ -487,6 +488,78 @@ class ReceivingInspectionController extends ComponentController {
         return false;
     }
 
+    subscribeRecordLockUpdate(record) {
+        //GT process is implemented differently than other module. 
+        if (this.notificationService) {
+            if (record && record.risn > 0) {
+                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+                this.notificationService.unsubscribe("RI" + record.risn + this.userData.businessUnit, this);
+            }
+            this.notificationService.subscribe("RI" + record.risn + this.userData.businessUnit, this);
+        }
+    }
+
+    unlockRecord ( risn, cleanup, hideLoadPanel ) {
+        if (risn != 0) {
+            let params = {
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       risn,
+                "moduleCode":   "RI"
+            };
+            this.dataService.unLockRecord( params, cleanup, hideLoadPanel );
+            this.domain.lockedSn = 0;
+        }
+    }
+
+    lockRecord ( lockSn ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "RI"
+        };
+        this.dataService.lockRecord(params).then( result => {
+            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = false;
+            }
+        });
+        this.domain.lockedSn = lockSn;
+    }
+
+    checkRecordLockStatus(lockSn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "RI"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
+    }
+
     openSaveCancelWarningModal() {
         this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
         this.messageDialogBoxService.show(this.warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -509,6 +582,12 @@ class ReceivingInspectionController extends ComponentController {
                     event.preventDefault();
                     this.warningMessage = this.vari[0].SAVE_DATA_WARNING;
                     this.openSaveCancelWarningModal();
+                } else {
+                    if (this.name != 'receivingInspection') {
+                        this.unlockRecord(this.domain.currentSelectedRI.risn);
+                        this.domain.lockedByOther = false;
+                        this.notificationService.unsubscribe("RI" + this.domain.currentSelectedRI.risn + this.userData.businessUnit, this);    
+                    }
                 }
                 doLogout = false;
                 break;
