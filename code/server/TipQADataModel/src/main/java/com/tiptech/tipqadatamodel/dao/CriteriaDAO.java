@@ -480,7 +480,7 @@ public class CriteriaDAO extends BaseDAO{
                         " WHERE AM_COMM_CRIT.R_STATUS = 'A' \n" +
                         " AND AM_COMM_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
                         " AND AM_COMM_TO_CRIT.COMM_REF_NUM = :commRef" +
-                        " ORDER BY CRIT_CODE_ORDER,CRIT_CODE ");
+                        " ORDER BY AM_COMM_TO_CRIT.CRIT_CODE_ORDER,AM_COMM_TO_CRIT.CRIT_CODE ");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -666,7 +666,7 @@ public class CriteriaDAO extends BaseDAO{
                        // " AND AM_PROCESS_TO_CRIT.R_STATUS = :rStatus \n" +
                         " AND AM_PROCESS_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
                         " AND AM_PROCESS_TO_CRIT.PROCESS_CODE = :processCode" +
-                        " ORDER BY CRIT_CODE_ORDER,CRIT_CODE ");
+                        " ORDER BY AM_PROCESS_TO_CRIT.CRIT_CODE_ORDER,AM_PROCESS_TO_CRIT.CRIT_CODE ");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -755,7 +755,7 @@ public class CriteriaDAO extends BaseDAO{
                     " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
                     " AND AM_AUDIT_TO_CRIT.BUSINESS_UNIT IN (:businessUnits) \n" +
                     " AND AM_AUDIT_TO_CRIT.AUDIT_TYPE_CODE = :auditTypeCode" +
-                    " ORDER BY CRIT_CODE_ORDER,CRIT_CODE ");
+                    " ORDER BY AM_AUDIT_TO_CRIT.CRIT_CODE_ORDER,AM_AUDIT_TO_CRIT.CRIT_CODE ");
             
         //Get current session and create query:
         Session session = sessionFactory.getCurrentSession();
@@ -850,7 +850,7 @@ public class CriteriaDAO extends BaseDAO{
                         " WHERE AM_COMM_CRIT.R_STATUS        = 'A' \n" +
                         " AND AM_PGRP_TO_CRIT.BUSINESS_UNIT IN (:businessUnitList) \n" +
                         " AND AM_PGRP_TO_CRIT.PART_GROUP = :partGroup"  +
-                        " ORDER BY CRIT_CODE_ORDER,CRIT_CODE "
+                        " ORDER BY AM_PGRP_TO_CRIT.CRIT_CODE_ORDER,AM_PGRP_TO_CRIT.CRIT_CODE "
                         );
             
         //Get current session and create query:
