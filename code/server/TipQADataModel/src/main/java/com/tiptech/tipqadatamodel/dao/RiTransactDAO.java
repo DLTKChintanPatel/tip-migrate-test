@@ -1,4 +1,4 @@
-// LINT_TAG FD9CA8C376BF8233103BD9FED367A1B02EE4DA8DE95A4801B96B9AE9D4365D93
+// LINT_TAG 6D9CEDD63DD1BEDE9BD5AF78C79C3035AF72A3EF1FD9F8076750E354E8302A5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -153,10 +153,7 @@ public class RiTransactDAO extends BaseDAO {
                 + " AND RI_TRANSACT.R_STATUS = 'A' \n"
                 + " AND RI_TRANSACT.LOT_CODE = :lotCode \n"
                 + " AND RI_TRANSACT.RECEIVER_NUM = :receiverNum \n"
-                + " AND RI_TRANSACT_PK NOT IN \n"
-                + " (SELECT RI_TRANSACT_PK \n"
-                + " FROM RI_TRANSACT_EXT \n"
-                + " WHERE RI_TRANSACT_EXT.BUSINESS_UNIT = :busUnit) \n");
+                + " AND RI_TRANSACT.INVENTORY_ITEM_NUMBER IS NULL \n");
 
 
         // Session session = sessionFactory.openSession();
@@ -331,9 +328,8 @@ public class RiTransactDAO extends BaseDAO {
         sql.append("RI_TRANSACT.USED_IN_RECEIPT, \n");
         sql.append("RI_TRANSACT.WHO_CONFIRMED, \n");
         sql.append("RI_TRANSACT.WHO_RESP, \n");
-        sql.append("RI_TRANSACT_EXT.INVENTORY_ITEM_NUMBER \n");
+        sql.append("RI_TRANSACT.INVENTORY_ITEM_NUMBER \n");
         sql.append("FROM RI_TRANSACT \n");
-        sql.append("LEFT JOIN RI_TRANSACT_EXT ON RI_TRANSACT_EXT.RI_TRANSACT_PK = RI_TRANSACT.RI_TRANSACT_PK \n");
         sql.append("WHERE RI_TRANSACT.BUSINESS_UNIT = :busUnit \n");
         sql.append("  AND RI_TRANSACT.RECEIVER_NUM = :receiverNum ");
         
