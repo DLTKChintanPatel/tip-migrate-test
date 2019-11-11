@@ -331,25 +331,25 @@
                             <legend class="scheduler-border">{{vm.vari[0].REPORT_OPTION}}</legend>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.toggleReport()" ng-model="vm.processReport.reportOption" value="selectedCurCa"/>
+                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="selectedCurCa"/>
                                     <label>{{vm.vari[0].PRINT_CURRENTLY_SELECTED_CORRECTIVE_ACTION}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.toggleReport()" ng-model="vm.processReport.reportOption" value="listOfAllCa"/>
+                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="listOfAllCa"/>
                                     <label>{{vm.vari[0].PRINT_LIST_OF_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.toggleReport()" ng-model="vm.processReport.reportOption" value="allCaInCq"/>
+                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="allCaInCq"/>
                                     <label>{{vm.vari[0].PRINT_ALL_CORRECTIVE_ACTIONS_IN_CURRENT_QUERY}}</label>
                                 </div>
                             </div>
                             <div class="row">
                                 <div class="col-sm-12">
-                                    <input type="radio" ng-change="vm.toggleReport()" ng-model="vm.processReport.reportOption" value="selectedCa"/>
+                                    <input type="radio" ng-change="vm.caReportOptionChanged()" ng-model="vm.processReport.reportOption" value="selectedCa"/>
                                     <label>{{vm.vari[0].PRINT_SELECTED_CORRECTIVE_ACTIONS}}</label>
                                 </div>
                             </div>
@@ -362,7 +362,7 @@
                                     <label>{{vm.vari[0].REPORT_SETUP_TYPE}}</label>
                                 </div>
                                 <div class="col-sm-7">
-                                    <select ng-disabled="vm.processReport.reportOption  == 'listOfAllCa'" class="form-control" ng-model="vm.processReport.reportType" ng-options="x for x in vm.reportTypeList"></select>
+                                    <select ng-disabled="vm.reportTypeDisable" class="form-control" ng-model="vm.processReport.reportType" ng-options="x for x in vm.reportTypeList" ng-change="vm.caProcessReportTypeChanged()"></select>
                                 </div>
                             </div>
                             <!-- <div class="row">
