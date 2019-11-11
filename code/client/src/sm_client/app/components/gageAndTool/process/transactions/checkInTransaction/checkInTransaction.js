@@ -1,4 +1,4 @@
-// LINT_TAG 531069C806D10BDA4917A6334B44C5997E2D4C54B818AEE2961D7DE64E8529CD
+// LINT_TAG 5FB23179BF6DD36DFEFD5C6B151076DE9F7D0FE77D438FF040D96DF33EB13C1E
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -19,29 +19,29 @@ import assetNumberFindForm from '../../../../common/assetNumberFindForm/assetNum
 import maintenanceDetails from '../../../common/maintenanceDetails/maintenanceDetails';
 
 let checkInTransaction = angular.module('gtcheckintransaction', [
-        'ui.router',
-        'ui.bootstrap',
-        messageDialogBox.name,
-        treeList.name,
-        fromCustomer.name,
-        fromSupplier.name,
-        byEmployee.name,
-        transferIn.name,
-        loginIdFindForm.name,
-        assetNumberFindForm.name,
-        maintenanceDetails.name
-    ])
+    'ui.router',
+    'ui.bootstrap',
+    messageDialogBox.name,
+    treeList.name,
+    fromCustomer.name,
+    fromSupplier.name,
+    byEmployee.name,
+    transferIn.name,
+    loginIdFindForm.name,
+    assetNumberFindForm.name,
+    maintenanceDetails.name
+])
     .config(($stateProvider, $urlRouterProvider) => {
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.gtcheckintransaction', {
-                abstract: false,
-                url: '/gtcheckintransaction',
-                template: '<gtcheckintransaction></gtcheckintransaction>'
+                "abstract": false,
+                "url":      '/gtcheckintransaction',
+                "template": '<gtcheckintransaction></gtcheckintransaction>'
             });
     })
     .directive('gtcheckintransaction', checkInTransactionComponent)
     .factory('checkInTransactionDomain', checkInTransactionDomain.factory)
-    .factory('checkInTransactionService', checkInTransactionService.factory)
+    .factory('checkInTransactionService', checkInTransactionService.factory);
 export default checkInTransaction;

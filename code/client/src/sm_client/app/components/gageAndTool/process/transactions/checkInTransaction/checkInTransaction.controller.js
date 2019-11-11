@@ -1,4 +1,4 @@
-// LINT_TAG A111F02958F305AEA1523842F0C9EA130748405D7F289DC4DCE20946A98D988D
+// LINT_TAG EB28B74BD47D50FF8C4CEE58CF3D19CC5F67D5F8EBFF24B78AE1F94544DA2B4C
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -178,9 +178,9 @@ class CheckInTransactionController extends ComponentController {
     getRequestEmployee() {
         if (this.domain.stateChanging) {
             return;
-        } else if (this.domain.header.loginId == null || this.domain.header.loginId == "") {
-            this.domain.requestingEmployee = {};
-            this.validateEmployee();
+        // } else if (this.domain.header.loginId == null || this.domain.header.loginId == "") {
+        //     this.domain.requestingEmployee = {};
+        //     this.validateEmployee();
         } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
             this.domain.header = {
                 ...this.domain.requestingEmployee
@@ -672,34 +672,42 @@ class CheckInTransactionController extends ComponentController {
     }
 
     checkInTransactionData(warningAccepted = []) {
-        // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
-        let commentsText = this.commentsInMemoText;
-        this.domain.selectedRows = this.domain.selectedRows.map(item => {
-            item.commentInText = commentsText;
-            item.inDate = this.transactionDate;
-            return item;
-        });
-        let params = {
-            "transactionList": [ ...this.domain.selectedRows ],
-            "gtType":          this.userData.gtData.gtype,
-            "stockRoom":       this.userData.gtData.stockRoom,
-            "employee":        this.domain.header.loginId,
-            "warningAccepted": warningAccepted,
-            "businessUnit":    this.userData.businessUnit
-        };
-
-        let response = this.checkInTransactionDataResponse(params);
-        if (response) {
-            response.then(data => {
-                if (data.message) {
-                    this.showWarningMessage(data.message);
-                } else if (!this.objectIsEmpty(data.failsList)) {
-                    this.validateCheckInServerSide(data.failsList);
-                } else {
-                    this.removeTransactionFromCheckIn();
-                    this.resetScreenData();
-                }
+        if (this.domain.header.loginId == null || this.domain.header.loginId == undefined) {
+            this.showWarningMessage('ENTER_VALID_LOGINID').then(res => {
+                this.invalidHeader();
+            }).catch(err => {
+                this.invalidHeader();
             });
+        } else {
+            // TODO: Client side validation needed for requirement WR-VII-JW-0095.05 - 06
+            let commentsText = this.commentsInMemoText;
+            this.domain.selectedRows = this.domain.selectedRows.map(item => {
+                item.commentInText = commentsText;
+                item.inDate = this.transactionDate;
+                return item;
+            });
+            let params = {
+                "transactionList": [ ...this.domain.selectedRows ],
+                "gtType":          this.userData.gtData.gtype,
+                "stockRoom":       this.userData.gtData.stockRoom,
+                "employee":        this.domain.header.loginId,
+                "warningAccepted": warningAccepted,
+                "businessUnit":    this.userData.businessUnit
+            };
+
+            let response = this.checkInTransactionDataResponse(params);
+            if (response) {
+                response.then(data => {
+                    if (data.message) {
+                        this.showWarningMessage(data.message);
+                    } else if (!this.objectIsEmpty(data.failsList)) {
+                        this.validateCheckInServerSide(data.failsList);
+                    } else {
+                        this.removeTransactionFromCheckIn();
+                        this.resetScreenData();
+                    }
+                });
+            }
         }
     }
 
