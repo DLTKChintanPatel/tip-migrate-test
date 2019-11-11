@@ -1,4 +1,4 @@
-// LINT_TAG C003301FC67EA8FE09E6B227742F2349DDA501E6B37F0C2E210E1BC64B13D884
+// LINT_TAG 715C2DCE6F4D61E247024F9B13F6FCADDBD6FE67513460788315387CAF22218C
 //Matthew P. Menze, Saturn Systems - 2016
 package com.tiptech.tipqaservices.service;
 
@@ -85,7 +85,7 @@ public class OperationCodeService {
     private GRouteCodeDAO gRouteCodeDAO;
     
     public OperationCodeResponseDTO getOperationCode(String operationCode, String businessUnit) throws Exception{
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
         
         GOperation operation = operationDAO.getOperation(operationCode, businessUnits);
         if(isNull(operation)){
@@ -100,7 +100,7 @@ public class OperationCodeService {
         if(request.getAllowQueryLbuCodeMaint() != null){
             businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         }else{
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         }
         response = operationDAO.getOperationCodeQueryResult(request, businessUnits);
         return response;
@@ -108,14 +108,14 @@ public class OperationCodeService {
     
     public OperationSkillRelationListResponseDTO getOperationSkillRelationListResult(OperationSkillAndDefectRelationRequestDTO request){
         OperationSkillRelationListResponseDTO response = null;
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         response = operationDAO.getOperationSkillRelationList(request.getOperationCode(), request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         return response;
     }
     
     public OperationDefectRelationListResponseDTO getOperationDefectRelationListResult(OperationSkillAndDefectRelationRequestDTO request){
         OperationDefectRelationListResponseDTO response = null;
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         response = operationDAO.getOperationDefectRelationList(request.getOperationCode(), request.getPlanNumber(), request.getPlanRevision(), businessUnits);
         return response;
     }
@@ -131,7 +131,7 @@ public class OperationCodeService {
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
         Date dateModified = dateUtils.getCurrentDBDate();
         if(!isNull(request)){
-            List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getOperationRecord().getBusinessUnit());
+            List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getOperationRecord().getBusinessUnit());
             if(request.isIsOperationCodeDetailUpdated()){
                 ManufacturingPlanDTO existingManufacturingPlanDto = new ManufacturingPlanDTO();
                 if(request.getOperationRecord().getPlanNumber() != 0){
@@ -405,7 +405,7 @@ public class OperationCodeService {
     
     public SaveOperationCodeResponseDTO copyOperationCodeData(CopyOperationCodeRequestDTO request) throws SQLException{
         SaveOperationCodeResponseDTO response = new SaveOperationCodeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         
         GOperation existingOpCodeRecord = operationDAO.getOperation(request.getNewOperationCode(), null, null, businessUnitList); //According to requirement WR-2019-PLAN-MISC-0003.13 New Plan Number is Read Only with a default of blank 
         if(!isNull(existingOpCodeRecord)){
@@ -493,7 +493,7 @@ public class OperationCodeService {
     }
     public OperationCodeToCommonCriteriaResponseDTO getOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         OperationCodeToCommonCriteriaResponseDTO response = new OperationCodeToCommonCriteriaResponseDTO();
         IpOperationToCrit ipOpToCrit = criteriaDAO.getOperationCodeToCommonCriteria(request.getOperationCode(), request.getCriteriaCode(), businessUnits);
         response.setCriteriaCode(ipOpToCrit.getCritCode());
@@ -510,7 +510,7 @@ public class OperationCodeService {
     
     public OperationCodeToCommonCriteriaResponseListDTO getOperationToCommonCriteriaList(OperationCodeRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         OperationCodeToCommonCriteriaResponseListDTO response = criteriaDAO.getOperationToCommonCriteriaList(request.getOperation(), businessUnits);
         
         return response;
@@ -522,7 +522,7 @@ public class OperationCodeService {
     
     public BaseDTO createOrUpdateOperationCodeToCommonCriteria(OperationToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
@@ -544,7 +544,7 @@ public class OperationCodeService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
         for(OperationToCommonCriteriaRequestDTO opToComCrit : request.getOpToCritList()){
-            businessUnitList = businessUnitService.getBusinessUnitList(opToComCrit.getBusinessUnit());
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(opToComCrit.getBusinessUnit());
             criteriaDAO.createOrUpdateOperationCodeToCommonCriteria(opToComCrit, businessUnitList);
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 183F18C61A772E8F2F428B4921C6D41B52E67CFB5FE6C924C83015053AFE4749
+// LINT_TAG A60997905E76BB69F7B66EEBC00D772FDE6D3469E0420E2B363A80688B84F9BC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,7 +64,7 @@ public class NcPopupService {
     public NcPopup75ResponseDTO getNcPopup75Data(NcBaseDTO request) throws SQLException{
         NcPopup75ResponseDTO response = new NcPopup75ResponseDTO();
         Popup75InfoObjDTO popup75info =  new Popup75InfoObjDTO();
-        List<String> buList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> buList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         Nonconform ncRecord = nonconformanceDAO.getNonconformance(request.getNcsn(), request.getBusinessUnit());
         GDllForms gDllForms = gDllFormsDAO.getGDllFromsRecord(75, request.getBusinessUnit(), "NC");
         NcTracePopupHeader ncTracePopupHeader = ncTracePopupDAO.getNcTracePopupHeader(request.getNcsn(), request.getBusinessUnit());
@@ -96,7 +96,7 @@ public class NcPopupService {
     
     public NcPopup75DetailDataSaveResponseDTO saveUpdateNcPopup75DetailData(NcPopup75DetailDataSaveRequestDTO request) throws Exception {
         NcPopup75DetailDataSaveResponseDTO response = new NcPopup75DetailDataSaveResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         for (int i = 0; i < request.getNcTracePopupDetailInfo().size(); i++) {
             if(!request.isIsDeleting()) {
                 GItemMaster itemMaster = itemDAO.getItemMaster(request.getNcTracePopupDetailInfo().get(i).getPartNumber(), businessUnits);

@@ -1,4 +1,4 @@
-// LINT_TAG 3A45AE666A0AC1DD50D4A9E5E6870F1F861EB227AF5838EBBAF5458142A64FD2
+// LINT_TAG 7F225B7F77684797EC5790AF1A8555AB8E33618965EA123A39B9A6E40DF13262
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -116,6 +116,38 @@ public class BusinessUnitService {
     public List<String> getBusinessUnitList(String childBusinessUnit){
         Session session = sessionFactory.getCurrentSession();
         return getBusinessUnitList(session, childBusinessUnit);
+    }
+    
+    @Transactional
+    public List<String> getChildParentBusinessUnitList(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getChildParentBusinessUnitList(session, businessUnit);
+    }
+    
+    public List<String> getChildParentBusinessUnitList(Session session, String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
+        List<String> businessUnitList = new ArrayList<>();
+        
+        businessUnitList.add(gBusinessUnit.getBusinessUnit());
+        
+        if (gBusinessUnit != null) {
+            String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+            if (gBusinessUnit.getParentBu() != null) {
+                if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                    if ("T".equals(allowQueryLbuCodeMaint)) {
+                        List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                        for (GBusinessUnit bu : childBusinessUnits) {
+                            if(!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
+                                businessUnitList.add(bu.getBusinessUnit());
+                            }
+                        }
+                    }
+                } else {
+                    businessUnitList.add(gBusinessUnit.getParentBu());
+                }
+            }
+        }
+        return businessUnitList;
     }
     
     public List<String> getBusinessUnitList(Session session, String childBusinessUnit){
