@@ -1,4 +1,4 @@
-// LINT_TAG B275368E1719FBE5C1058E9E3BE1C2707F651F812C45ACFEFEF14BAD5259F5F5
+// LINT_TAG C2C3551A70E2594D31D0D079ECCA22AE3EE760F33821156E957A212381882C32
 import * as dx from 'DevExpress';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../common/loginIdFindForm/loginIdFindForm.controller';
@@ -36,7 +36,7 @@ class CorrectiveActionController extends ComponentController {
         this.caSubscriptionSavedRow = null;
         this.caTypeListGridData = [];
         this.okAction = () => {
-            angular.element('#warningMessNc').modal('hide');
+            angular.element('#warningMessCa').modal('hide');
         };
         this.processReport = {
             "reportOption":            "selectedCurCa",
@@ -234,8 +234,8 @@ class CorrectiveActionController extends ComponentController {
 
     useSupEmailDisable() {
         let result = true;
-        if (this.domain.pwAdmin && this.domain.pwAdmin.allowMassEmail === 'T' &&
-                this.caProcessReport && this.caProcessReport.ncEnableSupEmailDest === 'T' &&
+        if (this.domain.caPwadmin && this.domain.caPwadmin.allowMassEmail === 'T' &&
+                this.caProcessReport && this.caProcessReport.caEnableSupEmailDest === 'T' &&
                 this.processReport && this.processReport.reportOption === "selectedCa")  {
             result = false;
         } else {
@@ -1008,7 +1008,7 @@ class CorrectiveActionController extends ComponentController {
         this.addFieldsToDownloadForm( form );
 
         document.body.appendChild( form );
-        this.processReport.reportOption = "selectedCurCa";
+        //this.processReport.reportOption = "selectedCurCa";
         return form;
     }
 
@@ -2305,32 +2305,93 @@ class CorrectiveActionController extends ComponentController {
         return editorConfig;
     }
 
-    toggleReport() {
-        if (this.processReport.reportOption != "listOfAllCa") {
-            let params = {
-                "caList":       [],
-                "loginId":      this.userData.loginId,
-                "businessUnit": this.userData.businessUnit
-            };
-            if (this.processReport.reportOption == "selectedCurCa") {
-                params.caList.push(this.domain.selectedListRow.caType);
-            } else {
-                angular.forEach(this.domain.allSelectedListRows, function (value) {
-                    params.caList.push(value.caType);
-                });
-            }
-            this.dataService.getCaProcessReportSetup(params).then( data => {
-                data = data.data;
-                if (data.message) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessCa').modal('show');
-                } else {
-                    this.processReport.reportType = data.reportTypeList[0];
-                    this.reportTypeList = data.reportTypeList;
-                    angular.element( '#processReport' ).modal( 'show' );
-                }
-            } );
+    caReportOptionChanged() {
+        console.log("caReportOptionChanged");
+        this.reportTypeList = [];
+        this.processReport.reportType = '';
+        if (this.processReport.reportOption == "listOfAllCa") {
+            this.reportTypeDisable = true;
+        } else if (this.processReport.reportOption == "selectedCurCa") {
+            this.reportTypeDisable = false;
+            this.setCaTypeToCaProcessReportType();
+        } else if (this.processReport.reportOption == "allCaInCq") {
+            this.reportTypeDisable = false;
+            this.setCaTypeToCaProcessReportType();
+        } else if (this.processReport.reportOption == "selectedCa") {
+            this.reportTypeDisable = false;
+            this.setCaTypeToCaProcessReportType();
         }
+    }
+
+    setCaTypeToCaProcessReportType() {
+        $log.info("setCaTypeToCaProcessReportType");
+        let params = {
+            "businessUnit": this.userData.businessUnit
+        };
+        if (this.domain.caProcessTypeList == null || this.domain.caProcessTypeList.length < 1) {
+            this.dataService.getCaProcessReportList(params).then(data => {
+                console.log(data);
+                if (data.data.message) {
+                    this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                } else {
+                    let tempCaProcessTypeList = [];
+                    if (data.data.caProcessReportList) {
+                        tempCaProcessTypeList = data.data.caProcessReportList.sort((a, b) => a.caRptTypeOrder - b.caRptTypeOrder);
+                    }
+                    this.domain.caProcessTypeList = tempCaProcessTypeList;
+                    if (this.domain.caTypeToCaProcessReportList == null || this.domain.caTypeToCaProcessReportList.length < 1) {
+                        this.dataService.getCaTypeReportTypeRelList(params).then(data => {
+                            console.log(data);
+                            if (data.data.message) {
+                                this.messageDialogBoxService.show(data.data.message, this.enums.MESSAGE_DIALOG_BOX.OK);
+                            } else {
+                                this.domain.caTypeToCaProcessReportList = data.data.caTypeReportTypeRelList;
+                                this.filterReportSetup();
+                            }
+                        });
+                    }
+                }
+            });
+        } else {
+            this.filterReportSetup();
+        }
+    }
+
+    filterReportSetup() {
+        let selectedCaType = [];
+        if (this.processReport.reportOption == "selectedCurCa") {
+            selectedCaType.push(this.domain.caData.caType);
+        } else if (this.processReport.reportOption == "selectedCa") {
+            selectedCaType = this.domain.allSelectedListRows.map(item => item.caType);
+        } else {
+            selectedCaType = this.domain.caResults.map(item => item.caType);
+        }
+
+        let reportTypeRelList = this.domain.caTypeToCaProcessReportList
+            .filter(item => selectedCaType.includes(item.caType))
+            .map(item => item.caRptType);
+
+        this.reportTypeList = this.domain.caProcessTypeList.map(item => item.caRptType);
+        if (reportTypeRelList != null && reportTypeRelList.length > 0) {
+            this.reportTypeList = this.reportTypeList.filter(item => reportTypeRelList.includes(item));
+        }
+
+        if (this.reportTypeList != null && this.reportTypeList.length > 0) {
+            this.processReport.reportType = this.reportTypeList[0];
+        }
+        this.caProcessReportTypeChanged();
+    }
+
+    caProcessReportTypeChanged() {
+        console.log('CA Process Setup Changed');
+        let processReportSetup = this.domain.caProcessTypeList.find(item => item.caRptType == this.processReport.reportType);
+        this.caProcessReport = processReportSetup ? processReportSetup : {};
+        this.processReport.includePopUpInformation = processReportSetup ? processReportSetup.defaultPopupCheckbox == 'T' : false;
+    }
+
+    toggleReport() {
+        this.setCaTypeToCaProcessReportType();
+        angular.element( '#processReport' ).modal( 'show' );
     }
 
     downloadProcessReport() {
