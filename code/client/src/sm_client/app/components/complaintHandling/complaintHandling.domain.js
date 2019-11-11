@@ -1,4 +1,4 @@
-// LINT_TAG 264E6CD460A4CB9731A3C53DC5745A639B96888D533FA60B5BD2562BF06FD98F
+// LINT_TAG 66A4F04E5201B9B47D75DCF7C662CACB0D2709EECB10BB6B802AAE260FD3A0FB
 'use strict';
 import $log from 'hlog';
 
@@ -16,7 +16,6 @@ class ComplaintHandlingDomain {
         this.isChSerialized = false;
         this.highestLetter = '';
         this.isStateFromChUIConfig = false;
-        
         this.currentChRecordIndex = 0;
         this.currentGridResults = [];
         this.selectedListRow = null;

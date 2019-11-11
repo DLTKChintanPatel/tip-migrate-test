@@ -1,4 +1,4 @@
-// LINT_TAG DDD5E1A0D10213EC65F05948251ABA9682B0121FB570E2AFCC7FF836D26DBEB5
+// LINT_TAG 1724EFE54271E0D00943847F288BC69086FBE9C59CF42D8EF68B71F0C56F5E7D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -25,7 +25,7 @@ import { gridGetSelectedRowKeys, getGridInstance, gridGetRowIndexByKey, gridDele
 class IpInspectController extends ComponentController {
     // constructor(name, dataService, $state, $stateParams, $q, doSync, $scope) {
     //     super(name, dataService, $state, $q, $scope);
-    constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout ) {
+    constructor ( name, dataService, ipinspectdomain, ipinspectservice, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService ) {
         super( name, dataService, $state, $q, $scope, ipinspectdomain );
         this.name = "ipInspect";
         this.dataService = dataService;
@@ -36,6 +36,8 @@ class IpInspectController extends ComponentController {
         this.vari = this.dataService.returnLanguage();
         this.userData = this.dataService.getUser().getUserData();
         this.performNextOperation = null;
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.notificationService = notificationService;
         this.inspectionProcessCodeGridContainer = "inspectionProcessCodeGridContainer";
         this.traceBySerialGridContainer = 'traceBySerialGridContainer';
         this.inspectionProcessCodeGridData = [];
@@ -1369,6 +1371,78 @@ class IpInspectController extends ComponentController {
         return true;
     }
 
+    subscribeRecordLockUpdate(record) {
+        //GT process is implemented differently than other module. 
+        if (this.notificationService) {
+            if (record && record.ipsn > 0) {
+                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+                this.notificationService.unsubscribe("IP" + record.ipsn + this.userData.businessUnit, this);
+            }
+            this.notificationService.subscribe("IP" + record.ipsn + this.userData.businessUnit, this);
+        }
+    }
+
+    unlockIP ( cleanup ) {
+        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
+            let params = {
+                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit,
+                "loginId":      this.userData.loginId,
+                "lockSN":       this.domain.inspectDetails.ipRec.ipsn,
+                "moduleCode":   "IP"
+            };
+            this.dataService.unlockIP( params, cleanup );
+            this.domain.lockedSn = 0;
+        }
+    }
+
+    lockRecord ( lockSn ) {
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "IP"
+        };
+        this.dataService.lockRecord(params).then( result => {
+            if ( result && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = false;
+            }
+        });
+        this.domain.lockedSn = lockSn;
+    }
+
+    checkRecordLockStatus(lockSn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       lockSn,
+            "moduleCode":   "IP"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
+    }
+
     doTraceableCheckWarn ( field, etype ) {
         for ( let i = 0; i < this.domain.ipDto.serialList.length; i++ ) {
             if ( this.domain.ipDto.serialList[i][field] ) {
@@ -2466,6 +2540,9 @@ class IpInspectController extends ComponentController {
     }
 
     canEditIP () {
+        if (this.domain.lockedByOther) {
+            return false;
+        }
         if ( this.domain.IPAccess != 'E' ) {
             return false;
         }
@@ -2883,17 +2960,6 @@ class IpInspectController extends ComponentController {
     }
     setTpTrans ( val ) {
         this.tpTrans = val;
-    }
-
-    unlockIP ( cleanup ) {
-        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn ) {
-            let params = {
-                "ipsn":         this.domain.inspectDetails.ipRec.ipsn,
-                "businessUnit": this.domain.inspectDetails.ipRec.businessUnit
-            };
-            $log.info( 'params: ' + params );
-            this.dataService.unlockIP( params, cleanup );
-        }
     }
 
     // Ip Type save

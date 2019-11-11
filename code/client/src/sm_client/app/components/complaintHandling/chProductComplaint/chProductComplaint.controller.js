@@ -1,4 +1,4 @@
-// LINT_TAG 96D4331815F86F67B7B77189450429A26B27832FE3BD29D0814C32338159C0D2
+// LINT_TAG 23A0687F99769A8D9E57F160E60841212174832E30F9A2330DA6A3A75BA56C3E
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -19,8 +19,8 @@ import { openStandardTextFindForm } from '../../common/standardTextFindForm/stan
 import { openManufacturerFindForm } from '../../common/manufacturerFindForm/manufacturerFindForm.controller';
 
 class ChProductComplaintController extends ComplaintHandlingController {
-    constructor ( chProductComplaintService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain) {
-        super( 'chProductComplaint', dataService, complainthandlingdomain, chProductComplaintService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( chProductComplaintService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService) {
+        super( 'chProductComplaint', dataService, complainthandlingdomain, chProductComplaintService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = complainthandlingdomain;
@@ -421,6 +421,10 @@ class ChProductComplaintController extends ComplaintHandlingController {
     dataModified () {
         if ( this.chRecord.chsn && !this.dataLoading ) {
             this.domain.isChUpdating = true;
+            //Lock the record
+            if (this.domain.lockedChsn != this.chRecord.chsn) {
+                super.lockCh(this.chRecord.chsn);
+            }
         }
     }
 
@@ -2497,6 +2501,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
     /**Set screen in view only mode */
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
+        $('#commentsText').attr('contenteditable', false);
+        $('#eventProblemDescription').attr('contenteditable', false);
         this.commentAttachSettings.isViewOnly = true;
         this.standardDispoAttachSettings.isViewOnly = true;
         this.problemAttachSettings.isViewOnly = true;
@@ -2598,7 +2604,18 @@ class ChProductComplaintController extends ComplaintHandlingController {
                 $('#eventProblemDescription').attr('contenteditable', !this.lookUpUIElementById["eventProblemDescription"].isReadOnly);
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockCh(this.chRecord.chsn);
+                        this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessChDiscrep').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessChDiscrep').modal('show');
+                                this.setScreenViewOnly();
+                            } else {
+                                this.subscribeRecordLockUpdate(this.chRecord);
+                            }
+                        });
                     }
                 }
                 if ( this.isFromChUIConfig ) {
@@ -3102,6 +3119,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     } else {
                         // this.updateMemosTextForLetter();
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -3119,6 +3138,8 @@ class ChProductComplaintController extends ComplaintHandlingController {
                     if ( this.chRecord && this.chRecord.chsn > 0 ) {
                         this.saveData( true );
                         super.unlockCh( this.chRecord.chsn );
+                        this.domain.lockedByOther = false;
+                        this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     //}, () => {
@@ -3487,7 +3508,6 @@ class ChProductComplaintController extends ComplaintHandlingController {
         };
         return editorConfig;
     }
-
 }
 
 export default ChProductComplaintController;

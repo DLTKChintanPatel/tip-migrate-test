@@ -1,4 +1,4 @@
-// LINT_TAG D26C4E359EE664C4D212814D49801707EB520B0B9FC25DB820FAB8B7F2595C7B
+// LINT_TAG 7EB73943F7721CE1677B03C4B810D0DBEACCE6F0A44B8BB06F2F100939D15BD5
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -7,8 +7,8 @@ import { getGridInstance, getToolBarConfig, initGridStateStoring, gridDoubleClic
 import { checkItemMasterControl } from '../../common/itemMasterControlForm/itemMasterControlForm.controller';
 
 class IpInspectListController extends IpInspectController {
-    constructor ( ipInspectListService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, messageDialogBoxService ) {
-        super( 'ipInspectList', dataService, ipinspectdomain, ipInspectListService, $state, $stateParams, $q, $scope, $timeout );
+    constructor ( ipInspectListService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $location, $timeout, shopfloorexecutiondomain, messageDialogBoxService, notificationService ) {
+        super( 'ipInspectList', dataService, ipinspectdomain, ipInspectListService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService );
 
         this.$stateParams = $stateParams;
         $log.info( "IPInspect Constructor for[", name, "]" );

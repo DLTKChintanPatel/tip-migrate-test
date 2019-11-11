@@ -1,4 +1,4 @@
-// LINT_TAG 835C9355729E2D205C7E0116C171359A1597137C5B8CB9ED6F1B3D0EB8A96330
+// LINT_TAG C8ECB1BD7C762EFB7C73BEEC7EF295419DC59973484B7A085B483BAFAD341559
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -15,7 +15,7 @@ import { openLinkedCaCreationPrompt } from './../common/linkedCaCreationPrompt/l
 import { openLinkedNcCreationPrompt } from './../common/linkedNcCreationPrompt/linkedNcCreationPrompt.controller';
 
 class ComplaintHandlingController extends ComponentController {
-    constructor(name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout) {
+    constructor(name, dataService, complainthandlingdomain, complainthandlingservice, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService ) {
         super(name, dataService, $state, $q, $scope, complainthandlingdomain);
         this.domain = complainthandlingdomain;
         if (!this.domain.startMs) {
@@ -38,6 +38,8 @@ class ComplaintHandlingController extends ComponentController {
         this.getPwadmin();
         this.getCaPwadmin();
         this.getNcPwadmin();
+        this.messageDialogBoxService = messageDialogBoxService;
+        this.notificationService = notificationService;
         this.chTypeListGridContainer = this.enums.CH_TYPE_LIST_GRID_CONTAINER;
         this.chTypeListGenericName = this.enums.CH_TYPE_LIST_GRID_GENERIC_NAME;
         this.chTypeListGridData = [];
@@ -323,9 +325,55 @@ class ComplaintHandlingController extends ComponentController {
             "loginId":      this.userData.loginId,
             "chsn":         chsn,
         };
-
-        this.dataService.complaintHandlingLock(params);
+        this.dataService.complaintHandlingLock(params).then( result => {
+            if ( result.data && result.data && result.data.lockStatus && result.data.lockStatus.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data.lockStatus);
+                this.domain.lockedByOther = false;
+            }
+        });
         this.domain.lockedChsn = chsn;
+    }
+
+    checkRecordLockStatus(chsn) {
+        this.domain.lockedByOther = false;
+        this.domain.recordLockStatusMessage = "";
+        let params = {
+            "businessUnit": this.userData.businessUnit,
+            "loginId":      this.userData.loginId,
+            "lockSN":       chsn,
+            "moduleCode":   "CH"
+        };
+        return this.dataService.recordLockStatus(params).then( result => {
+            if ( result.data.isLocked && result.data.lockedBy != this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = true;
+            } else if ( result.data.isLocked && result.data.lockedBy == this.userData.loginId) {
+                this.domain.recordLockStatusMessage = this.generateRecordLockInfoMessage(result.data);
+                this.domain.lockedByOther = false;
+            }
+            return result.data;
+        });
+    }
+
+    onNotificationArrived(data) {
+        if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+            this.setScreenViewOnly(true);
+            let message = this.generateRecordLockInfoMessage(data);
+            this.domain.recordLockStatusMessage = angular.copy(message);
+            this.domain.lockedByOther = true;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+            });
+        }
+    }
+
+    subscribeRecordLockUpdate(record) {
+        if (this.notificationService) {
+            if (record && record.chsn > 0) {
+                //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
+                this.notificationService.unsubscribe("CH" + record.chsn + this.userData.businessUnit, this);
+            }
+            this.notificationService.subscribe("CH" + record.chsn + this.userData.businessUnit, this);
+        }
     }
 
     saveAndCleanup(request, cleanup) {
@@ -507,6 +555,9 @@ class ComplaintHandlingController extends ComponentController {
             this.domain.isChUpdating = false;
             this.domain.isChCreating = false;
             this.setRecord(this.domain.currentGridResults[this.domain.currentChRecordIndex], this.Scope);
+            if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
+                this.unlockCh(this.domain.chData.chRecord.chsn);
+            }
             this.scope.$broadcast('CH_RECORD_CHANGED');
         } else {
             this.domain.clear();
@@ -970,6 +1021,9 @@ class ComplaintHandlingController extends ComponentController {
     chDataWasSaved() {
         this.domain.isChCreating = false;
         this.domain.isChUpdating = false;
+        if (this.domain.chData && this.domain.chData.chRecord && this.domain.chData.chRecord.chsn) {
+            this.unlockCh(this.domain.chData.chRecord.chsn);
+        }
         if (this.domain.externalDomain) {
             this.domain.externalDomain.refreshData = true;
         }

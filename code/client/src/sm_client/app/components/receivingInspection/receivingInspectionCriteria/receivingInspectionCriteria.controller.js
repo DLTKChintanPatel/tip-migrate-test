@@ -1,4 +1,4 @@
-// LINT_TAG 5807C06A46016C305BA79B03AF2328C03122F4889EEF3BC0FCDB7E8A6E1B5CFD
+// LINT_TAG AD6D7746B7B236751CF9EC3F28D19C0C20065118D523F3B71CFD750B00EF259A
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -13,8 +13,8 @@ import ReceivingInspectionController from '../receivingInspection.controller';
 var inputElem = null;
 
 class ReceivingInspectionCriteriaController extends ReceivingInspectionController {
-    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, $compile, receivingInspectionService, messageDialogBoxService) {
-        super("receivingInspectionCriteria", receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, $compile, receivingInspectionService, messageDialogBoxService, notificationService) {
+        super("receivingInspectionCriteria", receivingInspectionCriteriaService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, true, notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -134,7 +134,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             });
         });
         $scope.$on('CANCEL_RECEIVING_INSPECTION_CHANGES', function () {
-            self.domain.setFlagChange(false);
+            self.dataModified();
             self.domain.RICriteriaListData = angular.copy(self.domain.actualCriteriaGridData);
             self.domain.currentSelectedRICriteria = self.domain.RICriteriaListData[0];
             self.domain.currentRICriteriaIndex = 0;
@@ -307,6 +307,24 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 this.loadAuxillaryData().then(() => {
                     setTimeout(() => {
                         this.loading = false;
+                        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                            if (!this.fieldReadOnly) {
+                                //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                                this.checkRecordLockStatus(this.domain.currentSelectedRI.risn).then( data => {
+                                    if (data.message) {
+                                        this.ipInspectInspectMessage = this.getVariMessage(data.message);
+                                        angular.element('#riInspectInspectWarn').modal('show');
+                                    } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                        this.ipInspectInspectMessage = this.generateRecordLockInfoMessage(data);
+                                        angular.element('#riInspectInspectWarn').modal('show');
+                                        //Only two fields are editable in screen
+                                        this.setScreenViewOnly();
+                                    } else {
+                                        this.subscribeRecordLockUpdate(this.domain.currentSelectedRI);
+                                    }
+                                });
+                            }
+                        }
                     }, 300);
                 });
                 this.loadFirstArticle();
@@ -603,7 +621,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
                             var selKey = e.component.getSelectedRowKeys();
                             e.row.data.measure = args.event.target.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                             self.calculatePassFailQty(e.row.data);
                             // e.setValue(args.event.target.value);
                             e.component.saveEditData().done(() => {
@@ -637,19 +655,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         if (e.dataField == "serialNum") {
                             $log.info('onValueChanged', args);
                             e.row.data.serialNum = args.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                         }
 
                         if (e.dataField == "piece") {
                             $log.info('onValueChanged', args);
                             e.row.data.piece = args.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                         }
 
                         if (e.dataField == "faiComplete") {
                             $log.info('onValueChanged', args);
                             e.row.data.faiComplete = args.value ? 'T' : 'F';
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                             self.processRIResultFields('faiComplete', e.row.data.faiComplete, e);
                         }
 
@@ -659,7 +677,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 e.cancel = true;
                             }
                             e.row.data.measure = args.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                             self.calculatePassFailQty(e.row.data);
                         }
 
@@ -670,7 +688,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             }
                             e.row.data.attribute = args.value;
                             if (args.value != args.previousValue) {
-                                self.domain.setFlagChange(true);
+                                self.dataModified();
                             }
                             self.calculatePassFailQty(e.row.data);
                         }
@@ -678,36 +696,36 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                         if (e.dataField == "passQty") {
                             $log.info('onValueChanged', args);
                             e.row.data.passQty = args.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                             self.processRIResultFields('passQty', args.value, e);
                         }
                         if (e.dataField == "failQty") {
                             $log.info('onValueChanged', args);
                             e.row.data.failQty = args.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                             self.processRIResultFields('failQty', args.value, e);
                         }
                         if (e.dataField == "operationStatus") {
                             $log.info('onValueChanged', args);
                             e.row.data.operationStatus = args.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                             self.processRIResultFields('operationStatus', args.value, e);
                         }
                         if (e.dataField == "defectCode") {
                             $log.info('onValueChanged', args);
                             e.row.data.defectCode = args.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                             self.processRIResultFields('defectCode', args.value, e);
                         }
                         if (e.dataField == "actionCode") {
                             $log.info('onValueChanged', args);
                             e.row.data.actionCode = args.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                         }
                         if (e.dataField == "findingCode") {
                             $log.info('onValueChanged', args);
                             e.row.data.findingCode = args.value;
-                            self.domain.setFlagChange(true);
+                            self.dataModified();
                         }
                     } else {
                         // e.component.cancelEditData();
@@ -1221,6 +1239,9 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     }
                 }
                 this.domain.setFlagChange(false);
+                if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                    this.unlockRecord(this.domain.currentSelectedRI.risn);
+                }
                 this.isInAutoAcceptMode = false;
                 // this.resetSaveChecks();
                 deferred.resolve(true);
@@ -1249,7 +1270,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex].resultAttachmentGrp = attachmentGrp;
         this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex]);
         this.processResultsAttachment(this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex]);
-        this.domain.setFlagChange(true);
+        this.dataModified();
         this.getAttachmentSettings();
     }
 
@@ -1712,7 +1733,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         $log.info( angular.element( input ).val() );
         this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex].resultText = input.value || '';
         this.processResultsRemarks( this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex]);
-        this.domain.setFlagChange( true );
+        this.dataModified();
     }
 
     // FAI Details
@@ -1751,13 +1772,20 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     // memo
     changedMemotext() {
-        this.domain.setFlagChange(true);
+        this.dataModified();
         this.processResultsRemarks(this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex]);
     }
 
     changedInstructionsMemotext() {
-        this.domain.setFlagChange(true);
+        this.dataModified();
         this.processInstructionsRemarks(this.domain.RICriteriaListData[this.domain.currentRICriteriaIndex]);
+    }
+
+    dataModified() {
+        this.domain.setFlagChange(true);
+        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn && this.domain.lockedSn != this.domain.currentSelectedRI.risn) {
+            super.lockRecord(this.domain.currentSelectedRI.risn);
+        }
     }
 
     processResultsRemarks(rowData) {
@@ -1878,7 +1906,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     saveResultRemarksAttachments(attachmentGrp) {
-        this.domain.setFlagChange(true);
+        this.dataModified();
         this.domain.currentSelectedRICriteria.resultAttachmentGrp = attachmentGrp;
         this.processResultsAttachment(this.domain.currentSelectedRICriteria);
         this.processResultsAttachment(this.domain.currentSelectedRICriteria);
@@ -1894,7 +1922,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
     }
 
     saveInstructionsAttachments(attachmentGrp) {
-        this.domain.setFlagChange(true);
+        this.dataModified();
         this.domain.currentSelectedRICriteria.instAttachmentGrp = attachmentGrp;
         this.insertCriteriaObj.attachmentGrp = attachmentGrp;
     }
@@ -2805,7 +2833,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
             let prevMeasure = rows[0].measure;
             rows[0].measure = finalRow && finalRow.measure ? finalRow.measure : rows[0].measure;
             if (rows[0].measure && rows[0].measure != prevMeasure) {
-                this.domain.setFlagChange(true);
+                this.dataModified();
                 this.calculatePassFailQty(rows[0]);
             }
             angular.element('#riCustomModal').modal('hide');
@@ -3093,7 +3121,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                             if (this.customDataMachineFunctioning) {
                                 this.editCustomDataRow = true;
                             } else {
-                                this.domain.setFlagChange(true);
+                                this.dataModified();
                             }
                         }
                     }
@@ -3127,7 +3155,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         if (this.customDataMachineFunctioning) {
             this.editCustomDataRow = true;
         } else {
-            this.domain.setFlagChange(true);
+            this.dataModified();
         }
     }
 
@@ -3185,6 +3213,14 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     getInsTextEditingState() {
         return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly;
+    }
+
+    setScreenViewOnly() {
+        this.fieldReadOnly = true;
+        $('#instructionsContainer').attr('contenteditable', false);
+        $('#resultRemarksContainer').attr('contenteditable', false);
+        this.resultAttachSettings.isViewOnly = true;
+        this.instructionEditAttachSettings.isViewOnly = true;
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 1471C7ED8B2F2BEEE39853D62D8E4823926BCA459DDE83DE595A0816DC3A7EB6
+// LINT_TAG BAF695871AA3FE5FEF81378B615A6C53AA90ADFCD452EC2C4FFD43238F9A1CDC
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './receivingInspection.controller';
@@ -40,8 +40,8 @@ import moment from 'moment';
 import _ from 'lodash';
 
 class ReceivingInspectionStateController extends ReceivingInspectionController {
-    constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile) {
-        super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService);
+    constructor(dataService, receivingInspectionDomain, receivingInspectionService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, $compile, notificationService) {
+        super('receivingInspection', receivingInspectionService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, true, notificationService);
         this.scope = $scope;
         this.timeout = $timeout;
         this.$compile = $compile;
@@ -150,6 +150,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
 
     cancelChanges() {
         this.domain.cancelChanges();
+        if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+            this.unlockRecord(this.domain.currentSelectedRI.risn);
+        }
         this.segmentScope.$broadcast('CANCEL_RECEIVING_INSPECTION_CHANGES');
     }
 
@@ -170,6 +173,9 @@ class ReceivingInspectionStateController extends ReceivingInspectionController {
                         this.saveCustomElementsData().then(() => {
                             this.domain.riIdentRec = angular.copy(this.domain.modifiedRiIdentRec);
                             this.domain.recordIsEdited = false;
+                            if (this.domain.currentSelectedRI && this.domain.currentSelectedRI.risn > 0) {
+                                this.unlockRecord(this.domain.currentSelectedRI.risn);
+                            }
                             this.domain.clearIdentificationTab();
                             resolve([]);
                         });

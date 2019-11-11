@@ -1,4 +1,4 @@
-// LINT_TAG 1F97B6F5347BBD439269EA8B863348E03A5B1CA40660FAEF1CEDB910DEE6BBB3
+// LINT_TAG A2D13825D4C7DD3FC863FC44E7EA42D028EF74ABC91677FAD08837522EB137
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../receivingInspection.controller';
@@ -40,8 +40,8 @@ import { openRISerialNumberModal } from '../receivingInspectionModals/RISerialNu
 import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
 class ReceivingInspectionIdentificationController extends ReceivingInspectionController {
-    constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, riParametersDomain) {
-        super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, !$state.current.name.includes('uiconfiguration'));
+    constructor(receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService, riParametersDomain, notificationService) {
+        super("receivingInspectionIdentification", receivingInspectionIdentificationService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, !$state.current.name.includes('uiconfiguration'), notificationService);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -139,6 +139,24 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
             let combinedArrayOfAllSection = [ this.RIDrawerView, this.criticalView, this.revisionView ];
             this.domain.lookUpUIElementById = super.createAndLoadLookUpMap(combinedArrayOfAllSection);
             this.loadCustomElementsData();
+            if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn > 0) {
+                if (!this.isFieldsReadOnly) {
+                    //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                    this.checkRecordLockStatus(this.domain.modifiedRiIdentRec.riRecord.risn).then( data => {
+                        if (data.message) {
+                            this.warningMessage = this.getVariMessage(data.message);
+                            angular.element('#warningMessRiIdent').modal('show');
+                        } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                            this.warningMessage = this.generateRecordLockInfoMessage(data);
+                            angular.element('#warningMessRiIdent').modal('show');
+                            //Only two fields are editable in screen
+                            this.setScreenViewOnly();
+                        } else {
+                            this.subscribeRecordLockUpdate(this.domain.modifiedRiIdentRec.riRecord);
+                        }
+                    });
+                }
+            }
             if (this.isFromRiUIConfig) {
                 this.uiConfigSetup(); //Only for Ri Setup
             }
@@ -1661,6 +1679,9 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
 
     valueChanged() {
         this.domain.isIdentificationTabEdited = true;
+        if (this.domain.modifiedRiIdentRec.riRecord && this.domain.modifiedRiIdentRec.riRecord.risn && this.domain.lockedSn != this.domain.modifiedRiIdentRec.riRecord.risn) {
+            super.lockRecord(this.domain.modifiedRiIdentRec.riRecord.risn);
+        }
         super.valueChanged();
     }
 
@@ -1920,6 +1941,12 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 openRiAuditTrailModal(params);
             }, 0);
         }
+    }
+
+    setScreenViewOnly() {
+        this.isFieldsReadOnly = true;
+        let combinedArrayOfAllSection = [ this.RIDrawerView, this.criticalView, this.revisionView ];
+        super.setScreenViewOnly(combinedArrayOfAllSection);
     }
 }
 

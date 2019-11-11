@@ -1,4 +1,4 @@
-// LINT_TAG E676C94F74331E7FD5A975DE5848FAF7865E645859464AD2B7DF2555618B354A
+// LINT_TAG 9D6D99B5CF671A68BF104E6EE86B319A5A8FECC3C19BCE7A24C1EF45CA77D9EA
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -10,8 +10,8 @@ import { openStandardTextFindForm } from '../../common/standardTextFindForm/stan
 import { openDefectCodeFindForm } from '../../common/defectCodeFindForm/defectCodeFindForm.controller';
 
 class ChEvaluationController extends ComplaintHandlingController {
-    constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain ) {
-        super( 'chEvaluation', dataService, complainthandlingdomain, chEvaluationService, $state, $stateParams, $q, $scope, $compile, $timeout, $location );
+    constructor ( chEvaluationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService ) {
+        super( 'chEvaluation', dataService, complainthandlingdomain, chEvaluationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService );
         this.stateName = $state.current.name;
         this.$stateParams = $stateParams;
         this.domain = complainthandlingdomain;
@@ -347,6 +347,10 @@ class ChEvaluationController extends ComplaintHandlingController {
     dataModified () {
         if ( this.chRecord.chsn && !this.dataLoading ) {
             this.domain.isChUpdating = true;
+            //Lock the record
+            if (this.domain.lockedChsn != this.chRecord.chsn) {
+                super.lockCh(this.chRecord.chsn);
+            }
         }
     }
 
@@ -1499,6 +1503,7 @@ class ChEvaluationController extends ComplaintHandlingController {
     setScreenViewOnly () {
         this.setIsStatusViewOnly( true );
         this.commentAttachSettings.isViewOnly = true;
+        $('#commentsText').attr('contenteditable', false);
         let combinedArrayOfAllSection = [ this.generalView, this.standardView, this.commentView, this.CHDrawerView ];
         super.setScreenViewOnly( combinedArrayOfAllSection );
     }
@@ -1587,7 +1592,18 @@ class ChEvaluationController extends ComplaintHandlingController {
                 $('#commentsText').attr('contenteditable', !this.lookUpUIElementById["commentsText"].isReadOnly);
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockCh(this.chRecord.chsn);
+                        this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessChDiscrep').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessChDiscrep').modal('show');
+                                this.setScreenViewOnly();
+                            } else {
+                                this.subscribeRecordLockUpdate(this.chRecord);
+                            }
+                        });
                     }
                 }
                 if ( this.isFromChUIConfig ) {
@@ -1801,6 +1817,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                     } else {
                         // this.updateMemosTextForLetter();
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -1816,6 +1834,8 @@ class ChEvaluationController extends ComplaintHandlingController {
                     if ( this.chRecord && this.chRecord.chsn > 0 ) {
                         this.saveData( true );
                         super.unlockCh( this.chRecord.chsn );
+                        this.domain.lockedByOther = false;
+                        this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     //}, () => {
@@ -1977,7 +1997,6 @@ class ChEvaluationController extends ComplaintHandlingController {
         }
     }
 
-    
     getEditorConfigForStandardDisp() {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();

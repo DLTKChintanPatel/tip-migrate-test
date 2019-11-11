@@ -1,4 +1,4 @@
-// LINT_TAG E1F12C4A36E190C791883DD4A2540D1C7FC0271279E2DB3608ED095472732B93
+// LINT_TAG 7FD9647417B989507621DA03723E37509863C44BBB728592FB491910A2E9601F
 'use strict';
 import $log from 'hlog';
 import { openCustomerFindForm } from '../../common/customerFindForm/customerFindForm.controller';
@@ -8,8 +8,8 @@ import GridController, { getGridInstance, gridDeleteRow, gridGetRowIndexByKey, g
 import ComplaintHandlingController from '../complaintHandling.controller';
 
 class ChIdentificationController extends ComplaintHandlingController {
-    constructor(chIdentificationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain) {
-        super('chIdentification', dataService, complainthandlingdomain, chIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, $location);
+    constructor(chIdentificationService, dataService, $state, complainthandlingdomain, $stateParams, $q, $scope, $compile, $location, $timeout, chTypeDomain, messageDialogBoxService, notificationService) {
+        super('chIdentification', dataService, complainthandlingdomain, chIdentificationService, $state, $stateParams, $q, $scope, $compile, $timeout, messageDialogBoxService, notificationService);
         this.stateName = $state.current.name;
         this.$state = $state;
         this.$scope = $scope;
@@ -1098,7 +1098,19 @@ class ChIdentificationController extends ComplaintHandlingController {
                 this.enableDisableFields();
                 if (this.chRecord && this.chRecord.chsn > 0) {
                     if (!this.getIsStatusViewOnly()) {
-                        super.lockCh(this.chRecord.chsn);
+                        //Check the lock status, Subscribe to lock status update if record is unlock, make screen ready only if locked
+                        this.checkRecordLockStatus(this.chRecord.chsn).then( data => {
+                            if (data.message) {
+                                this.warningMessage = this.getVariMessage(data.message);
+                                angular.element('#warningMessChIdent').modal('show');
+                            } else if ( data.isLocked && data.lockedBy != this.userData.loginId) {
+                                this.warningMessage = this.generateRecordLockInfoMessage(data);
+                                angular.element('#warningMessChIdent').modal('show');
+                                this.setScreenViewOnly();
+                            } else {
+                                this.subscribeRecordLockUpdate(this.chRecord);
+                            }
+                        });
                     }
                 }
                 if (this.isFromChUIConfig) {
@@ -1242,6 +1254,10 @@ class ChIdentificationController extends ComplaintHandlingController {
     dataModified() {
         if (this.chRecord.chsn && !this.dataLoading) {
             this.domain.isChUpdating = true;
+            //Lock the record
+            if (this.domain.lockedChsn != this.chRecord.chsn) {
+                super.lockCh(this.chRecord.chsn);
+            }
         }
     }
 
@@ -2224,6 +2240,8 @@ class ChIdentificationController extends ComplaintHandlingController {
                         super.unlockCh(this.chRecord.chsn);
                         this.domain.stateToReturn = null;
                     }
+                    this.domain.lockedByOther = false;
+                    this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -2236,6 +2254,7 @@ class ChIdentificationController extends ComplaintHandlingController {
                     if (this.chRecord && this.chRecord.chsn > 0) {
                         this.saveChDataToDb(true);
                         super.unlockCh(this.chRecord.chsn);
+                        this.notificationService.unsubscribe("CH" + this.chRecord.chsn + this.userData.businessUnit, this);
                     }
                     doLogout = false;
                     break;

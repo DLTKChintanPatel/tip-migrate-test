@@ -1,4 +1,4 @@
-// LINT_TAG 6394113740E8B68DEE0CE9322278BDD7C967227BAEE53D823AF829A342A275F7
+// LINT_TAG 9F4CF81012FF1AA630A4F823A7379F87048B435E27E88BB79D3ED138C669397B
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -266,7 +266,6 @@ export function openWorkOrderTypeFindForm ( pageScope, multipleSelection) {
     };
     multiSelect = multipleSelection;
     woff.setup();
-    woff.context = context;
     angular.element( '#WorkOrderTypeFind' ).modal('show');
     angular.element( '#fwoTypeQueryTab' ).trigger( 'click' );
 }

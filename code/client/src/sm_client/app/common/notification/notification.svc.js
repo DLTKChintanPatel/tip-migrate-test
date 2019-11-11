@@ -1,4 +1,4 @@
-// LINT_TAG FF4635F3CD936768FD91E876F2DD53D1C1363EE673CA88D22DD963A701B1DA59
+// LINT_TAG 3167E4E0EA868A883C1C9EB3908681796ACABE60355931911190C2B5FABBA7F2
 export var protocol = 'ws';
 // export const baseURL = 'localhost:8080/TipQAWeb/connect';
 import Stomp from 'stompjs';
@@ -37,10 +37,18 @@ export class NotificationService {
         });
     }
 
+    isOpen() { 
+        return this.ws.ws.readyState === this.ws.ws.OPEN;
+    }
+
     subscribe(topic, scope) {
         this.TopicSubscibers.push({ "topic": topic, "scope": scope });
-        if (this.connected) {
+        if (this.connected && this.isOpen()) {
             this.topicSubscribe(topic, scope);
+        } else {
+            this.ws.connect({}, () => {
+                this.topicSubscribe(topic, scope);
+            });
         }
     }
 
