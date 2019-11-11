@@ -1,4 +1,4 @@
-// LINT_TAG 570B97672EFD8C3EF53566D43CC69A98A8D431127548CE5F9BF56583FA97D200
+// LINT_TAG 51D568700994904D82B526664D0CF78E7C4A72295F6D5DD4514EFB0957EAC275
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -150,9 +150,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
 
     initAttachmentBars () {
         this.dmTemplateAttachmentSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          true,
             "moduleType":          "RI",
-            "canInsertAttachment": true,
+            "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -163,9 +163,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         };
 
         this.visibleAttachmentSettings = {
-            "isViewOnly":             false,
+            "isViewOnly":             true,
             "moduleType":             "RI",
-            "canInsertAttachment":    false,
+            "canInsertAttachment":    true,
             "maxAttachmentSize":      0,
             "allowProprietary":       false,
             "canShowProprietary":     false,
@@ -178,9 +178,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         };
 
         this.instructionAttachSettings = {
-            "isViewOnly":          false,
+            "isViewOnly":          true,
             "moduleType":          "RI",
-            "canInsertAttachment": false,
+            "canInsertAttachment": true,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
             "canShowProprietary":  false,
@@ -249,9 +249,6 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
         this.rispecificcriteriadomain.saveDataDisable = this.rispecificcriteriadomain.modifiedCritRecord ? false : true;
         if ( !this.critRecord || this.rispecificcriteriadomain.accessType != "E" || ( this.critRecord && this.critRecord.businessUnit != this.userData.businessUnit ) ) {
             this.isScreenReadOnly = true;
-            this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
-            this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
             this.rispecificcriteriadomain.deleteDisable = true;
             if (this.rispecificcriteriadomain.accessType != "E") {
                 this.rispecificcriteriadomain.createNewDisable = true;
@@ -261,6 +258,9 @@ class SpecificCriteriaDetailController extends SpecificCriteriaController {
             this.rispecificcriteriadomain.createNewDisable = true;
             this.rispecificcriteriadomain.deleteDisable = true;
         }
+        this.dmTemplateAttachmentSettings.isViewOnly = this.isScreenReadOnly;
+        this.visibleAttachmentSettings.isViewOnly = this.isScreenReadOnly;
+        this.instructionAttachSettings.isViewOnly = this.isScreenReadOnly;
     }
 
     convertStringToBoolean ( property ) {
