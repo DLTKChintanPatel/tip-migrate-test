@@ -187,6 +187,9 @@ class SmStatusUpdateController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
+                    if (data.message == "MANAGE_BY_SITE_ERR") {
+                        this.performClickOk = this.navToAddressTab;
+                    }
                     //this.$state.go('error', { "data": this.warningMessage });
                     angular.element('#warningMess').modal('show');
                 } else {
@@ -207,6 +210,17 @@ class SmStatusUpdateController extends SupplierMasterController {
                 this.statusCodes = data.supplierStatusCodes;
             });
     }
+
+    clickedOk() {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        }
+    }
+
+    // navToAddressTab() {
+    //     angular.element("#warningMess").modal('hide');
+    //     this.$state.go('app.suppliermaster.smaddress');
+    // }
 
     saveSupplierStatus(rowData) {
         $log.info("rowData: " + rowData);

@@ -419,7 +419,7 @@ class SmPartStatusController extends SupplierMasterController {
                     if (this.buRecord.hostOrganizationAslDefault) {
                         this.hostOrganizationList.push({ "name": this.buRecord.hostOrganizationAslDefault });
                     }
-                    if (this.buRecord.hostOrganizationAslEnabled == 'T') {
+                    if (this.buRecord.hostOrganizationAslEnabled == 'T' && this.buRecord.hostOrganizationAslList) {
                         let secondary = this.buRecord.hostOrganizationAslList.split(";");
                         var new_arr = [];
                         let i = 0;
@@ -450,6 +450,9 @@ class SmPartStatusController extends SupplierMasterController {
                 $log.info('Received: ', data);
                 if (data.data.message) {
                     this.warningMessage = self.vari[0][data.data.message];
+                    if (data.data.message == "MANAGE_BY_SITE_ERR") {
+                        this.performClickOk = this.navToAddressTab;
+                    }
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.smPartStatusGridData = data.data.partStatusResponseDTO;
@@ -457,6 +460,12 @@ class SmPartStatusController extends SupplierMasterController {
                     this.smDomainData.smLine = this.smPartStatusGridData;
                 }
             });
+    }
+
+    clickedOk() {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        }
     }
 
     //**Get all the data to process CA and store into domain for use in another tabs*/

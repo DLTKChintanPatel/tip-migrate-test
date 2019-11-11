@@ -112,6 +112,9 @@ class SmSurveyResultsController extends SupplierMasterController {
                         } else {
                             this.warningMessage = this.vari[0][data.data.message];
                         }
+                        if (data.data.message == "MANAGE_BY_SITE_ERR") {
+                            this.performClickOk = this.navToAddressTab;
+                        }
                         angular.element('#warningMess').modal('show');
                     } else {
                         this.smRecord = data.data;
@@ -137,6 +140,12 @@ class SmSurveyResultsController extends SupplierMasterController {
             this.smRecord.isSmUpdating = "F";
             this.smRecord.isSmCreating = "T";
             this.emptySiteInfo();
+        }
+    }
+
+    clickedOk() {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
         }
     }
 

@@ -111,6 +111,9 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 } else {
                     this.warningMessage = this.vari[0][data.message];
                 }
+                if (data.message == "MANAGE_BY_SITE_ERR") {
+                    this.performClickOk = this.navToAddressTab;
+                }
                 angular.element('#warningMess').modal('show');
             } else {
                 let result = this.calculateIndividualScore(data);
@@ -119,6 +122,12 @@ class SmQualitativeAnalysisController extends SupplierMasterController {
                 this.calculateTotalWeight();
             }
         });
+    }
+
+    clickedOk() {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        }
     }
 
     getListGridConfig() {
