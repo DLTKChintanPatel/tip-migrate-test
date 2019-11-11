@@ -58,6 +58,22 @@ public class GtStatus  extends DomainBase {
         this.RStatus = RStatus;
         this.preventToolsFromReport = preventToolsFromReport;
     }
+    
+    public GtStatus(long gtStatusPk, String gtStatusCode, String statusDesc, String preventModUsage, String businessUnit, String preventTransChkOut, String recalcCalDueChkOutEmp, String recalcCalDueChkOutSup, String recalcCalDueTransOut, String RStatus, String preventToolsFromReport, String revisedBy, Date dateRevised) {
+       this.gtStatusPk = gtStatusPk;
+       this.gtStatusCode = gtStatusCode;
+       this.statusDesc = statusDesc;
+       this.preventModUsage = preventModUsage;
+       this.businessUnit = businessUnit;
+       this.preventTransChkOut = preventTransChkOut;
+       this.recalcCalDueChkOutEmp = recalcCalDueChkOutEmp;
+       this.recalcCalDueChkOutSup = recalcCalDueChkOutSup;
+       this.recalcCalDueTransOut = recalcCalDueTransOut;
+       this.RStatus = RStatus;
+       this.preventToolsFromReport = preventToolsFromReport;
+       this.revisedBy = revisedBy;
+       this.dateRevised = dateRevised;
+    }
 
     public String getRevisedBy() {
         return revisedBy;

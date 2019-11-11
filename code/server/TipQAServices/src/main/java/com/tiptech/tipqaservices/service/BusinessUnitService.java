@@ -25,6 +25,7 @@ import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
 import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
+import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
@@ -52,6 +53,7 @@ import java.net.UnknownHostException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -587,11 +589,34 @@ public class BusinessUnitService {
     
     private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         if(isNullorEmpty(businessUnitObj.getParentBu()) || "T".equals(businessUnitObj.getBuIsMasterBu())){
+            Date currDate =  dateUtils.getCurrentDBDate();
+            GtStatus gtStatus1 = new GtStatus(0, "I", "Inactive Tool", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus2 = new GtStatus(0, "IC", "Checked In from Customer", "F",businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus3 = new GtStatus(0, "IE", "Checked in by Employee", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus4 = new GtStatus(0, "IS", "Checked in from Supplier", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus5 = new GtStatus(0, "L", "Lost Equipment", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus6 = new GtStatus(0, "NEW", "New Tool", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus7 = new GtStatus(0, "OC", "Checked Out To Customer", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus8 = new GtStatus(0, "OE", "Checked out by Employee", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus9 = new GtStatus(0, "OS", "Checked out to Supplier", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus10 = new GtStatus(0, "TI", "Transferred In", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus11 = new GtStatus(0, "TO", "Transferred Out", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
             String businessUnit = businessUnitObj.getBusinessUnit();
             ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
             GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", new Long(0), new Long(1), new Long(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", new Long(0), "F", "F", "F");
     //        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
             businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus1, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus2, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus3, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus4, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus5, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus6, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus7, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus8, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus9, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus10, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus11, session);
             businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
         }
     }
