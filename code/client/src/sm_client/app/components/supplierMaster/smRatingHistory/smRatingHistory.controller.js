@@ -146,6 +146,9 @@ class SmRatingHistoryController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
+                    if (data.message == "MANAGE_BY_SITE_ERR") {
+                        this.performClickOk = this.navToAddressTab;
+                    }
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.smRatingHistoryGridData = data.supplierRatingList;
@@ -154,6 +157,12 @@ class SmRatingHistoryController extends SupplierMasterController {
                     // this.domain.setCAList(this.caListGridData);
                 }
             });
+    }
+
+    clickedOk() {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        }
     }
 
     switchDetailView() {

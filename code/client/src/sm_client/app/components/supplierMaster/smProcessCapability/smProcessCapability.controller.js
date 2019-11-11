@@ -259,11 +259,20 @@ class SmProcessCapabilityController extends SupplierMasterController {
                 if (data.message) {
                     //this.$state.go('error', { "data": data.message });
                     this.warningMessage = self.vari[0][data.message];
+                    if (data.message == "MANAGE_BY_SITE_ERR") {
+                        this.performClickOk = this.navToAddressTab;
+                    }
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.smProcessCapabilityGridData = data.supplierProcessCapability;
                 }
             });
+    }
+
+    clickedOk() {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        }
     }
 
     loadCapabilityList() {

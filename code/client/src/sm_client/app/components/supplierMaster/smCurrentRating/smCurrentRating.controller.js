@@ -402,6 +402,9 @@ class SmCurrentRatingController extends SupplierMasterController {
                     } else {
                         this.warningMessage = this.vari[0][data.message];
                     }
+                    if (data.message == "MANAGE_BY_SITE_ERR") {
+                        this.performClickOk = this.navToAddressTab;
+                    }
                     angular.element("#warningMess").modal("show");
                 } else {
                     this.currentRating = data;
@@ -409,6 +412,12 @@ class SmCurrentRatingController extends SupplierMasterController {
                     this.loadGVendor();
                 }
             });
+    }
+
+    clickedOk() {
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        }
     }
 
     applyMenuItemAccess() {
