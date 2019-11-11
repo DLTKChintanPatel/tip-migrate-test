@@ -600,10 +600,10 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                 for (var j = 0; j < this.standardToolNumListGridData.length; j++) {
                     exists = false;
 
-                    if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].toolNum)) {
+                    if (!this.multiSelectProgramFindForm && data[i].isToolNumberUpdated && this.gridDataCopyBeforeInserting[j].stdToolNum && (this.gridDataCopyBeforeInserting[j].stdToolNum == data[i].stdToolNum)) {
                         exists = true;
                         break;
-                    } else if (this.multiSelectProgramFindForm && this.standardToolNumListGridData[j].stdToolNum == data[i].toolNum) {
+                    } else if (this.multiSelectProgramFindForm && this.standardToolNumListGridData[j].stdToolNum == data[i].stdToolNum) {
                         exists = true;
                         break;
                     }
@@ -614,7 +614,7 @@ class GTMasterStandardToolNumberRelationController extends GTMasterController {
                         "toolNumDesc":          data[i].toolNumDesc,
                         "stockRoom":            data[i].stockRoom,
                         "locationCode":         data[i].locationCode,
-                        "stdToolNum":           data[i].toolNum,
+                        "stdToolNum":           data[i].stdToolNum,
                         "whoModified":          this.userData.loginId,
                         "dateModified":         this.getCurrentDate(),
                         "businessUnit":         data[i].businessUnit,
