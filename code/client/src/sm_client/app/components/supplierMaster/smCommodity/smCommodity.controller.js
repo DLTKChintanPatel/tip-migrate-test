@@ -383,6 +383,9 @@ class SmCommodityController extends SupplierMasterController {
                 $log.info('Received: ', data);
                 if (data.data.message) {
                     this.warningMessage = self.vari[0][data.data.message];
+                    if (data.data.message == "MANAGE_BY_SITE_ERR") {
+                        this.performClickOk = this.navToAddressTab;
+                    }
                     angular.element('#warningMess').modal('show');
                 } else {
                     this.smCommodityGridData = data.data.commodityStatusResponseDTO;
@@ -649,6 +652,9 @@ class SmCommodityController extends SupplierMasterController {
 
     clickHideWarning() {
         angular.element('#warningMess').modal('hide');
+        if (this.performClickOk) {
+            this.performClickOk("warningMess");
+        }
     }
 
     clickCancel() {

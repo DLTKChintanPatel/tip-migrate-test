@@ -435,8 +435,8 @@ class procedureToCommonRelationFormViewController extends procedureToCommonRelat
         let dataToSave = [];
         let exist = false;
         for (let i = 0; i < data.length; i++) {
-            for (let j = 0; j < this.domain.selectedProgram.length; j++) {
-                if (data[i].critCode === this.domain.selectedProgram[j].critCode) {
+            for (let j = 0; j < this.procedureToCommonRelationGridData.length; j++) {
+                if (data[i].critCode === this.procedureToCommonRelationGridData[j].critCode) {
                     exist = true;
                     break;
                 } else {
