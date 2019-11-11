@@ -1,4 +1,4 @@
-// LINT_TAG BCEFE466D859ABB1D01AF400750279DC31BC187BA90EA2229F6789347A984876
+// LINT_TAG AE13F5CC823445897F036B0FC2BE4677056BF9FBB51335D11E6110D089335C4F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1353,8 +1353,13 @@ public class CaTypeDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         Criteria ca = session.createCriteria(CaTypeRptTypeRel.class);
         ca.add(Restrictions.in("businessUnit", businessUnitList));
-        ca.add(Restrictions.in("caType", caTypes));
+        if (caTypes != null && !caTypes.isEmpty()) {
+            ca.add(Restrictions.in("caType", caTypes));
+        }
         List<CaTypeRptTypeRel> caTypeRptTypeRel =  ca.list();
+        if (caTypeRptTypeRel == null) {
+            caTypeRptTypeRel = new ArrayList<>();
+        }
         return caTypeRptTypeRel;
     }
     

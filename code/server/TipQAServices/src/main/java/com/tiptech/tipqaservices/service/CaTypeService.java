@@ -1,4 +1,4 @@
-// LINT_TAG 7B0174DB30C28EC9C5664034A0E258902094BD4E024EEE97A5272AEEBB0531F1
+// LINT_TAG 530C644C4BC65EC0DFE08DB4B800B9897E45D9D5550F547257E48B97815CA005
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,6 +81,7 @@ import com.tiptech.tipqaservices.dto.CaTypeUpdateSaveResponseDTO;
 import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.springframework.beans.BeanUtils;
@@ -644,7 +645,9 @@ public class CaTypeService {
         CaReportTypeRelResponseDTO response = new CaReportTypeRelResponseDTO();
         List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         List<String> typeList = new ArrayList<>();
-        typeList.add(request.getType());
+        if(StringUtils.isNotBlank(request.getType())) {
+            typeList.add(request.getType());
+        }
         response.setCaTypeReportTypeRelList(caTypeDAO.getCaReportTypeList(businessUnits, typeList));
         return response;
     }

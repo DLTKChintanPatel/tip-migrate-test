@@ -1,4 +1,4 @@
-// LINT_TAG F800CFEEBB10816EDB8BE82E99AA73BE9DA842120EC87C4726A9FF8950F917E1
+// LINT_TAG 30A7BD1D66587974DC0E0CF98448BCEFC79483473F59B752DB80CBFB15EC92E
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -206,9 +206,14 @@ public class AttachmentsDAO extends BaseDAO {
         });
         return responseList;
     }
-
+    
     @Transactional
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getAttachment(session, aRequest);
+    }
+
+    public AttachmentResponseDTO getAttachment(Session session, AttachmentRequestDTO aRequest) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
             throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
@@ -227,8 +232,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("  and (AT_REV = :AT_REV) ");
         sql.append("  and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("AT_SN", aRequest.getAtSn());
         query.setParameter("AT_REV", aRequest.getAtRev());
@@ -462,6 +466,12 @@ public class AttachmentsDAO extends BaseDAO {
     
     @Transactional
     public AttachmentResponseDTO getDMDocumentFileByRev(long dmsn, String docRev, String businessUnit, boolean useDmDocument) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getDMDocumentFileByRev(session, dmsn, docRev, businessUnit, useDmDocument);
+    }
+    
+    @Transactional
+    public AttachmentResponseDTO getDMDocumentFileByRev(Session session, long dmsn, String docRev, String businessUnit, boolean useDmDocument) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         
         sql.append("select * ");
@@ -478,8 +488,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(DmRepository.class);
         query.setParameter("DMSN", dmsn);
         

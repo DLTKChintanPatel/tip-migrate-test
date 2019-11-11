@@ -1,4 +1,4 @@
-// LINT_TAG 7F9E640469E0F25862EE2421F255D3FBD19C0E099C949F16360C22671E575623
+// LINT_TAG 8D1F9DBA9F39A569161D93B94591712964ECA5C384183CA3A0419E78AA27ACBF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1245,6 +1245,10 @@ public class CorrectiveActionDAO extends BaseDAO {
     
     public List<CaAging> getCaActionHistoryList(long casn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
+        return getCaActionHistoryList(session, casn, businessUnit);
+    }
+    
+    public List<CaAging> getCaActionHistoryList(Session session, long casn, String businessUnit){
         Criteria cr = session.createCriteria(CaAging.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("casn", casn));
@@ -1320,11 +1324,15 @@ public class CorrectiveActionDAO extends BaseDAO {
         List<CaApprovals> caApprovals = (List<CaApprovals>) cr.list();
         return caApprovals;
     }
-
-    public List<CaAppr> getCaApprovals(long casn, String businessUnits){
+    
+    public List<CaAppr> getCaApprovals(long casn, String businessUnit){
         Session session = sessionFactory.getCurrentSession();
+        return getCaApprovals(session, casn, businessUnit);
+    }
+
+    public List<CaAppr> getCaApprovals(Session session, long casn, String businessUnit){
         Criteria cr = session.createCriteria(CaAppr.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnits));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("casn", casn));
         cr.addOrder(Order.asc("asmntOrder"));
         cr.addOrder(Order.asc("revision"));
@@ -1463,6 +1471,10 @@ public class CorrectiveActionDAO extends BaseDAO {
     
     public CaProcessReportFullDTO getCaProcessReport(String caRptType, List<String> businessUnitList) {
         Session session = sessionFactory.getCurrentSession();
+        return getCaProcessReport(session, caRptType, businessUnitList);
+    }
+    
+    public CaProcessReportFullDTO getCaProcessReport(Session session, String caRptType, List<String> businessUnitList) {
         CriteriaBuilder builder = session.getCriteriaBuilder();
         CriteriaQuery<CaProcessReport> criteria = builder.createQuery(CaProcessReport.class);
         Root<CaProcessReport> root = criteria.from(CaProcessReport.class);
@@ -3577,6 +3589,13 @@ public class CorrectiveActionDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.IN, "casn", caSnList));
         return queryList(Correct.class, conditions);
+    }
+    
+    public List<Correct> getCorrectiveActionList(Session session, List<Long> caSnList, List<String> businessUnitList){
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "casn", caSnList));
+        return queryList(Correct.class, conditions, session);
     }
 
     public List<CaResponsePendingResponseDTO> getCaResponsePending(CAResponsePendingRequestDTO req) throws Exception {
