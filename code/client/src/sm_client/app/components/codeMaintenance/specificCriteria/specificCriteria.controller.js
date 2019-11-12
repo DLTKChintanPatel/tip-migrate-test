@@ -300,25 +300,38 @@ class SpecificCriteriaController extends ComponentController {
                     this.warningMessage = this.vari[0].ENTER_CRIT_CODE_BEFORE_CONTINUING;
                     angular.element( "#specCriteriaParentWarningModal" ).modal( "show" );
                     return;
+                } else if (this.checkIfNoMethodSpecified()) {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
+                    return;
+                } else if (this.checkIfNoQuantityOrPercentageSpecified()) {
+                    if (this.domain.modifiedCritRecord.planCode == 'F') {
+                        this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                    } else {
+                        this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                    }
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
+                    return;
                 } else if ( this.checkIfHeaderValuesEmpty() ) {
                     this.warningYesNoMessage = this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION;
                     angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "show" );
                     return;
                 }
-            }
-            if (this.checkIfNoMethodSpecified()) {
-                this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
-                angular.element("#specCriteriaParentWarningModal").modal("show");
-                return;
-            }
-            if (this.checkIfNoQuantityOrPercentageSpecified()) {
-                if (this.domain.modifiedCritRecord.planCode == 'F') {
-                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
-                } else {
-                    this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+            } else {
+                if (this.checkIfNoMethodSpecified()) {
+                    this.warningMessage = this.vari[0].PLEASE_ENTER_A_VALID_SAMPLE_METHOD_BEFORE_CONTINUING;
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
+                    return;
                 }
-                angular.element("#specCriteriaParentWarningModal").modal("show");
-                return;
+                if (this.checkIfNoQuantityOrPercentageSpecified()) {
+                    if (this.domain.modifiedCritRecord.planCode == 'F') {
+                        this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_QUANTITY;
+                    } else {
+                        this.warningMessage = this.vari[0].SPECIFY_A_VALID_SAMPLING_PERCENTAGE;
+                    }
+                    angular.element("#specCriteriaParentWarningModal").modal("show");
+                    return;
+                }
             }
             this.domain.userAcceptedWarnings = [];
             return this.saveDataToDb();
@@ -485,12 +498,16 @@ class SpecificCriteriaController extends ComponentController {
     softWarningMessageClickYes () {
         switch ( this.warningYesNoMessage ) {
             case this.vari[0].NO_CRITERIA_LIMITATIONS_HAVE_BEEN_PROVIDED_WILL_APPLY_TO_ALL_INSPECTION:
+                angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "hide" );
+                this.domain.userAcceptedWarnings = [];
                 this.saveDataToDb();
                 break;
             case this.vari[0].DO_YOU_WANT_TO_SAVE_THIS_NEW_SET_CRITERIA:
+                angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "hide" );
                 this.createCritFromWizard();
                 break;
             case this.vari[0].ARE_YOU_SURE_YOU_WANT_TO_CLOSE_WITHOUT_SAVING_THE_NEW_CRITERIA:
+                    angular.element( "#specCriteriaYesNoParentWarningModal" ).modal( "hide" );
                 angular.element( '#copyWizardModal' ).modal( 'hide' );
                 break;
             default:
@@ -601,6 +618,7 @@ class SpecificCriteriaController extends ComponentController {
             angular.element( '#specCriteriaYesNoParentWarningModal' ).modal( 'show' );
             return false;
         } else {
+            // angular.element( '#specCriteriaYesNoParentWarningModal' ).modal( 'hide' );
             $log.info( "showNextWarn-save: ", this.domain.ipDto );
             this.saveFunc();
             return true;
@@ -627,8 +645,10 @@ class SpecificCriteriaController extends ComponentController {
     */
     doFocus () {
         if ( this.domain.focusId ) { //set focus for validation.
-            $( '#' + this.domain.focusId ).focus();
-            this.domain.focusId = "";
+            setTimeout(()=>{
+                $( '#' + this.domain.focusId ).focus();
+                this.domain.focusId = "";
+            }, 0);
         }
     }
     /*eslint-disable */
