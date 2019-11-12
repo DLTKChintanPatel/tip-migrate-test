@@ -1,4 +1,4 @@
-// LINT_TAG EC4B3C1E9AC2A5DCB72D5CAEF4C3E2B9CF890917D380DCB0666152985E2FC9A0
+// LINT_TAG C0F3298373B933E7EABB25D0DDD457399B88B50F474FF648BFA1FEB9F98A349F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1288,7 +1288,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             sql.append(" W.LOCATION_ACCEPT_BIN, W.LOCATION_REJECT_BIN, W.LOCATION_SCRAP_BIN, W.LOCATION_MRB_BIN, W.LOCATION_DIT_BIN ");
             sql.append(" FROM  G_WAREHOUSE W , G_HOST_TRANS G ");
             sql.append(" WHERE W.BUSINESS_UNIT = :businessUnit ");
-            addSqlAnd(sql, "W.WAREHOUSE", gHostTrans.getHostOrganization());
+            addSqlAnd(sql, "W.WAREHOUSE", gHostTrans.getWarehouse());
             addSqlAnd(sql, "G.HOST_ORDER_NUMBER", gHostTrans.getHostOrderNumber());
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
