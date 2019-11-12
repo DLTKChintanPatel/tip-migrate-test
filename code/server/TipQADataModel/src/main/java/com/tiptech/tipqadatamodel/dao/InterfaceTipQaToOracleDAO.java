@@ -1,4 +1,4 @@
-// LINT_TAG B59CCD6CB00CD0F0E9E2616B8FAE413773FE85C513FBCBB310D6E761C9202F57
+// LINT_TAG 1C630A72C224A98EB2D969F082FC8D6685C0A32173613F2A22B64273AB55A426
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1293,7 +1293,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return gWarehouse;        
     }
 
-    public List<Object[]> getGWareHouseRecord(GHostTrans gHostTrans, Long logId, List<AgentLogDTO> logs) throws Exception {
+    public List<Object[]> getGWareHouseRecord(AgentInfoDTO agentInfo, GHostTrans gHostTrans, Long logId, List<AgentLogDTO> logs) throws Exception {
         List<Object[]> response = new ArrayList<>();
         Session session = null;
         try {
