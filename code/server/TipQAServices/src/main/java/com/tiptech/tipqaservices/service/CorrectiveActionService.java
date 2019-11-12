@@ -2388,6 +2388,16 @@ public class CorrectiveActionService extends BaseDAO {
     public CorrectiveActionResponseDTO createLinkedCA(CreateLinkedCAFromAMRequestDTO request) throws Exception {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         CaCreateOrUpdateResponseDTO createdCaInfo = createOrUpdate(request.getCaRecordDataInfo());
+        if(!isNullorEmpty(createdCaInfo.getCaRecord().getModLinkFrom()) && createdCaInfo.getCaRecord().getModLinkSn() != null){
+            CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
+            linkedDocument.setBusinessUnit(createdCaInfo.getCaRecord().getBusinessUnit());
+            linkedDocument.setModLinkSn(createdCaInfo.getCaRecord().getModLinkSn());
+            linkedDocument.setModLinkFrom(createdCaInfo.getCaRecord().getModLinkFrom());
+            linkedDocument.setModLinkNum(String.valueOf(createdCaInfo.getCaRecord().getModLinkSn()));
+            linkedDocument.setCasn(createdCaInfo.getCaRecord().getCasn());
+            linkedDocument.setIsmaster("T");
+            correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+        }
         if (createdCaInfo != null && createdCaInfo.isIsSuccess()) {
             CalineDListDTO calineDListDTO = new CalineDListDTO();
             calineDListDTO.setCasn(createdCaInfo.getCaRecord().getCasn());
