@@ -1,4 +1,4 @@
-// LINT_TAG AF0E82587ABE9C73DA765542704B7E4AA8ACA6E00E252D872E5E51173919E253
+// LINT_TAG EA311F6C731164107F0FE03BB8FCE6C563CF937CF79905C49397A05FDB510E53
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4117,9 +4117,9 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if(!isNull(lastRan)) {
             sql.append("and (LAST_UPDATE_DATE > :lastRan) ");
         }
-
         Date hostRecordDate = null;
         Date currentDate = null;
+        Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
         if(!isNull(sessionFactoryORA)) {
             Session session = sessionFactoryORA.openSession();
             try {
@@ -4168,11 +4168,10 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         stgReceiver.setInspOrigin("I");
                         stgReceiver.setStepOrder(BigDecimal.ZERO.longValue());
                     }
+
                     stgReceiver.setReceiptNum((String) queryResult[1]);
                     String receiverNum = (String) queryResult[2];
-                    if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver) {
-                        receiverNum = String.valueOf(orgIds.get(0))+ "-"+receiverNum;
-                    }
+
                     if(isSalesOrder) {
                         salesOrderIndex = 1;
                     } else {
@@ -4180,14 +4179,19 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     }
                     BigDecimal parentTransactionId = (BigDecimal) queryResult[9-salesOrderIndex];
                     stgReceiver.setParentTransactionId(isNull(parentTransactionId) ? null :  parentTransactionId.toString());
-                    stgReceiver.setReceiverNum(receiverNum);
+
                     BigDecimal hostOrderNumber = (BigDecimal) queryResult[8 - salesOrderIndex];
                     stgReceiver.setHostOrderNumber(isNull(hostOrderNumber) ? null : hostOrderNumber.toString());
 
                     String hostOrganizationID =  queryResult[12 - salesOrderIndex].toString();
                     agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
-
-                    stgReceiver.setHostOrganization(hostOrganizationID);
+                    String wareHouse = orgIdCodeMap.get(hostOrganizationID);
+                    if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver) {
+                        receiverNum = wareHouse + "-" + receiverNum;
+                    }
+                    stgReceiver.setReceiverNum(receiverNum);
+                    stgReceiver.setHostOrganization(wareHouse);
+                    stgReceiver.setWarehouse(wareHouse);
 
                     String location = null;
                     String transactionType = (String) queryResult[11-salesOrderIndex];
@@ -4276,7 +4280,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             SQLQuery projectQuery = session.createSQLQuery(projectSql.toString());
                             projectQuery.setParameter("receiverNum", stgReceiver.getReceiptNum()+"-%");
                             List<String> projectQueryResult = projectQuery.list();
-                            if(projectQueryResult.size() > 1) {
+                            if(projectQueryResult.size() > 1 && !isSalesOrder) {
                                 wdsProject = "MUlTIPLE";
                             } else if(!projectQueryResult.isEmpty()){
                                 wdsProject = projectQueryResult.get(0);
@@ -4319,7 +4323,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgReceiver.setHostLastImportDate(dateUtils.getDateTime());
                     stgReceiver.setHostLastModifiedDate(hostRecordDate);
-                    stgReceiver.setHostOrganization(hostOrganizationID);
+//                    stgReceiver.setHostOrganization(hostOrganizationID);
                     stgReceiver.setHostMrpType(agentInfo.getMrpType());
                     stgReceiver.setAttachmentGrp(0);
                     stgReceiver.setAttachmentOnlyUpdate("F");

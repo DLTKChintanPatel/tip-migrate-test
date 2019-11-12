@@ -1,4 +1,4 @@
-// LINT_TAG 682897F53BACB872C56610229FF4D443A477ABDB56B44F44B7BC7D178A138AB4
+// LINT_TAG 370E2916E31B678165983855B5C4927A575A069397C0ADA1F8157D8774DC8936
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -172,10 +172,14 @@ public class StgReceiverDAO {
         return isSuccess;
     }
 
-    public RiRecord getCombineRecord(StgReceiver stgReceiver) {
+    public RiRecord getCombineRecord(StgReceiver stgReceiver, boolean prefixReceiver) {
+        String receiptNumQueryParam = stgReceiver.getReceiptNum() + "-%";
+        if(prefixReceiver) {
+            receiptNumQueryParam = stgReceiver.getWarehouse()+"-"+receiptNumQueryParam;
+        }
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
-        cr.add(Restrictions.like("receiverNum", stgReceiver.getReceiptNum()+"-%"));
+        cr.add(Restrictions.like("receiverNum", receiptNumQueryParam));
         if(StringHelper.isNullorEmpty(stgReceiver.getPoNumber())) {
             cr.add(Restrictions.isNull("poNumber"));
         } else{

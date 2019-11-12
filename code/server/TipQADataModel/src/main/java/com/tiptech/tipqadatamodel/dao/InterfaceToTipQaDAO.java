@@ -1,4 +1,4 @@
-// LINT_TAG CD89BA68507B246CA53EF8C967419BB0AB3B90353424B645031D3E00EFFB8830
+// LINT_TAG D76CB90254938F811A4CE3D70668024DCCD6A069A3EA8143188C13547098EF03
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4301,15 +4301,18 @@ public class InterfaceToTipQaDAO {
         Boolean response = false;
         Boolean newRecord = false;
         boolean isCombined = !"I".equals(stgReceiver.getInspOrigin()) && "T".equals(stgReceiver.getInspRequired());
-
+        boolean prefixReceiver = false;
         if ("ORACLE".equals(agentInfo.getMrpType())) {
             OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
             isCombined = isCombined && !Objects.isNull(agentOptions.CombineReceivers) && agentOptions.CombineReceivers;
+            if(agentOptions.prefixReceiver != null && agentOptions.prefixReceiver) {
+                prefixReceiver = true;
+            }
         }
 
         RiRecord riRecord = null;
         if(isCombined) {
-            riRecord = stgReceiverDAO.getCombineRecord(stgReceiver);
+            riRecord = stgReceiverDAO.getCombineRecord(stgReceiver, prefixReceiver);
             isCombined = riRecord != null;
         }
 
@@ -4340,7 +4343,7 @@ public class InterfaceToTipQaDAO {
                             " LOCATION : " + stgReceiver.getLocation() +
                             " PART_NUMBER : " + stgReceiver.getPartNumber() +
                             " PART_REVISION : " + stgReceiver.getPartRevision(),logs);
-
+            BigDecimal totalLot = riRecord.getLotQty();
             String [] propertiesToSkip = { "hostOrderNumber", "lotQty", "qtyOpen", "partNumber", "factoryCode", "commRefNum", "partBuyer" , "unitOfMeasure" };
 
             applyOverwriteSettings(logId, agentInfo, stgReceiver, riRecord, newRecord,
@@ -4370,10 +4373,10 @@ public class InterfaceToTipQaDAO {
 
             } else {
                 BigDecimal lotQty =  stgReceiver.getLotQty();
-                if(isCombined && riRecord.getLotQty() != null) {
-                    lotQty = lotQty.add(riRecord.getLotQty());
+                if(isCombined && lotQty != null) {
+                    totalLot = totalLot.add(lotQty);
                 }
-                riRecord.setLotQty(lotQty);
+                riRecord.setLotQty(totalLot);
                 BigDecimal qtyOpen = Objects.isNull(lotQty) ? null :
                         lotQty.subtract(Objects.isNull(riRecord.getQtyAccepted()) ? BigDecimal.ZERO : riRecord.getQtyAccepted())
                         .subtract(Objects.isNull(riRecord.getQtyRejected()) ? BigDecimal.ZERO : riRecord.getQtyRejected())
@@ -4523,7 +4526,11 @@ public class InterfaceToTipQaDAO {
             }
             srReceiverDAO.updateSaveSrReceiver(srReceiver, isNewSrReceiberRecord);
             if(isCombined) {
-                srReceiverDAO.updateSrReceiverRecordWithReiptNum(stgReceiver.getReceiptNum(), stgReceiver.getReceiverNum(), businessUnit);
+                String receiptNumParam = stgReceiver.getReceiptNum();
+                if(prefixReceiver) {
+                    receiptNumParam = stgReceiver.getWarehouse()+"-"+receiptNumParam;
+                }
+                srReceiverDAO.updateSrReceiverRecordWithReiptNum(receiptNumParam, stgReceiver.getReceiverNum(), businessUnit);
             }
             response = true;
         }
