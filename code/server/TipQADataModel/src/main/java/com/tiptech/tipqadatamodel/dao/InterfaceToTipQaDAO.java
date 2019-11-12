@@ -1,4 +1,4 @@
-// LINT_TAG AE964FE14A50926C7FF74A749C94305028A3E5C7EE45D90B15B4CC038E8511E0
+// LINT_TAG CD89BA68507B246CA53EF8C967419BB0AB3B90353424B645031D3E00EFFB8830
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1874,11 +1874,9 @@ public class InterfaceToTipQaDAO {
                             gWoOpSteps.setOperationStatus("");
                             gWoOpSteps.setHostItemid(0L);
                             gWoOpSteps.setStepOrderSub(1L);
-                            gWoOpSteps.setFromHost("F");
-                            gWoOpSteps.setReworkStep("F");
+                            gWoOpSteps.setFromHost("T");
                             gWoOpSteps.setStepOrderMtsn(0L);
                             gWoOpSteps.setStepOrderAttachmentGrp(0L);
-                            gWoOpSteps.setOpcodeRevision(1L);
                             gWoOpSteps.setWhoModifiedStep(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
                             gWoOpSteps.setDateModifiedStep(dateUtils.getCurrentDBDate());
                             gWoOpSteps.setHostMrpType(agentInfo.getMrpType());
@@ -1904,6 +1902,24 @@ public class InterfaceToTipQaDAO {
 
                         if (null != gWoOpSteps.getAltOperation()) {
                             gWoOpSteps.setOperationStatus(("Y".equals(gWoOpSteps.getAltOperation())) ? "A" : "W");
+                        }
+                        
+                        GOperation gOperation = stgOperationDAO.getGOperation(gWoOpSteps.getOperationCode(), businessUnit);
+
+                        if (gOperation != null && gOperation.getGOperationPk() > 0L) {
+                            gWoOpSteps.setLaunchExternalType(gOperation.getLaunchExternalType());
+                            gWoOpSteps.setOpcodeRevision(gOperation.getRevision());
+                            gWoOpSteps.setReworkStep(gOperation.getReworkStep());
+                            gWoOpSteps.setOpControlInspection(gOperation.getOpControlInspection());
+                            gWoOpSteps.setOpControlManufacturing(gOperation.getOpControlManufacturing());
+                            gWoOpSteps.setOpControlOsp(gOperation.getOpControlOsp());
+                        } else {
+                            gWoOpSteps.setLaunchExternalType("N");
+                            gWoOpSteps.setOpcodeRevision(1L);
+                            gWoOpSteps.setReworkStep("F");
+                            gWoOpSteps.setOpControlInspection("F");
+                            gWoOpSteps.setOpControlManufacturing("F");
+                            gWoOpSteps.setOpControlOsp("F");
                         }
 
                         try {
