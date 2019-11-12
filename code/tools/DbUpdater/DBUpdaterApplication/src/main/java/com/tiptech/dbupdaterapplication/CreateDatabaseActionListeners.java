@@ -309,7 +309,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 tableNameList.add(tableName);
             }
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            e.printStackTrace();
         }
 
         return tableNameList;
@@ -405,14 +405,14 @@ public class CreateDatabaseActionListeners implements ActionListener {
                     String tableName = classNode.getAttribute("table");
                     hibernetTableNameList.add(tableName);
                 }catch (Exception e){
-                    System.out.println(e.getMessage());
+                    e.printStackTrace();
                 }
             }).count();
 
             System.out.println("Total Script done: " + totalScriptDone);
 
         }catch (Exception e){
-            System.out.println(e.getMessage());
+            e.printStackTrace();
         }
 
         return hibernetTableNameList;
@@ -434,7 +434,7 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 url = dirURL.getPath().substring(5, dirURL.getPath().indexOf("!")); //strip out only the JAR file
             }
         }catch (Exception e){
-            System.out.println(e);
+            e.printStackTrace();
         }
 
         return url;
