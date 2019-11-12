@@ -268,13 +268,6 @@
         <comment>SN Pattern Format: The serialized pattern format position, alpha</comment>
       </column>
     </property>
-    <property name="serialNumberUniqueness" type="string">
-      <column length="1" name="SERIAL_NUMBER_UNIQUENESS" not-null="true">
-        <comment>Values are (S)erial Number Unique, (P)art/Serial Number Unique and Part (F)amily Unique.(S) means the SN is unique for all Part Numbers with Uniquness set
-                to 'S' within the Business Unit.(P) means the SN is unique for that Part Number within the Business Unit.(F) means the SN is unique within the Part Family within
-                the Business Unit.</comment>
-      </column>
-    </property>
     <property name="startingSerialNumber" type="string">
       <column length="40" name="STARTING_SERIAL_NUMBER">
         <comment>The first Serial Number to be used along with the SN Pattern Format and Quantity to Auto-Assign serial numbers.</comment>

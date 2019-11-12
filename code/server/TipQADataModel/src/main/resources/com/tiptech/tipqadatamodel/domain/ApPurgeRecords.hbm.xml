@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.ApPurgeRecords" optimistic-lock="version" table="AP_PURGE_RECORDS">
+        <id name="apPurgeRecordsPk" type="long">
+            <column name="AP_PURGE_RECORDS_PK" precision="10" scale="0"/>
+            <generator class="native">
+                <param name="sequence">AP_PURGE_RECORDS_SEQ</param>
+            </generator>
+        </id>
+        <property name="apsn" type="long">
+            <column name="APSN" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="businessUnit" type="string">
+            <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+        </property>
+        <property name="dateApproved" type="timestamp">
+            <column length="7" name="DATE_APPROVED"/>
+        </property>
+        <property name="dateDestroy" type="timestamp">
+            <column length="7" name="DATE_DESTROY"/>
+        </property>
+        <property name="dateModified" type="timestamp">
+            <column length="7" name="DATE_MODIFIED"/>
+        </property>
+        <property name="dateScheduled" type="timestamp">
+            <column length="7" name="DATE_SCHEDULED"/>
+        </property>
+        <property name="module" type="string">
+            <column length="3" name="MODULE" not-null="true"/>
+        </property>
+        <property name="rStatus" type="string">
+            <column length="1" name="R_STATUS" not-null="true"/>
+        </property>
+        <property name="referenceDoc" type="string">
+            <column length="30" name="REFERENCE_DOC"/>
+        </property>
+        <property name="referenceSn" type="java.lang.Long">
+            <column name="REFERENCE_SN" precision="10" scale="0"/>
+        </property>
+        <property name="referenceType" type="long">
+            <column name="REFERENCE_TYPE" not-null="true" precision="10" scale="0"/>
+        </property>
+        <property name="systemMsg" type="string">
+            <column length="150" name="SYSTEM_MSG"/>
+        </property>
+        <property name="whoApproved" type="string">
+            <column length="8" name="WHO_APPROVED"/>
+        </property>
+        <property name="whoModified" type="string">
+            <column length="8" name="WHO_MODIFIED"/>
+        </property>
+        <property name="whoScheduled" type="string">
+            <column length="8" name="WHO_SCHEDULED"/>
+        </property>
+    </class>
+</hibernate-mapping>

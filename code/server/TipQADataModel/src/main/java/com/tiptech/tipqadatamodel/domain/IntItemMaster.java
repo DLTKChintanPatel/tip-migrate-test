@@ -1,4 +1,4 @@
-// LINT_TAG 4F7AADDBB11708590D1997453BAABFB12CF155534EF2093465A3815BEDB40CD9
+// LINT_TAG BC9D55ABF691F67CD74DA78F8AE270E87EB6F909540D3E8237C0AF610300A83C
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -72,7 +72,6 @@ public class IntItemMaster  extends DomainBase {
      private String endingSerialNumber;
      private String lastSerialNumberUsed;
      private String patternNumber;
-     private String serialNumberUniqueness;
      private String startingSerialNumber;
      private String mslLevel;
      private String productSubgroup;
@@ -504,13 +503,6 @@ public class IntItemMaster  extends DomainBase {
     
     public void setPatternNumber(String patternNumber) {
         this.patternNumber = patternNumber;
-    }
-    public String getSerialNumberUniqueness() {
-        return this.serialNumberUniqueness;
-    }
-    
-    public void setSerialNumberUniqueness(String serialNumberUniqueness) {
-        this.serialNumberUniqueness = serialNumberUniqueness;
     }
     public String getStartingSerialNumber() {
         return this.startingSerialNumber;

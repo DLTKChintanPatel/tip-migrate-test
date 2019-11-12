@@ -1,4 +1,4 @@
-// LINT_TAG 3F7CADBCE07C025EEEE1EEED6E27041CB2B20BE51035A06DF74AC1FEEE8ECC1F
+// LINT_TAG 69F1FBCADC83F38FEF4C5AE5739A06E6345820C15F2EC40F3E86CA4DD68B2D36
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -93,7 +93,7 @@ public class BusinessUnitDTO{
      private String reasonCdDestroy;
      private String activateOutboundPoRouting;
      private String activateClassKLevelQa;
-     private boolean dfltItemMasterDefectLimit;
+     private long dfltItemMasterDefectLimit;
      private String attachmentObtainTemplate;
      private String allowAttachLinkTemplate;
      private byte[] reportHeaderImage;
@@ -110,8 +110,8 @@ public class BusinessUnitDTO{
      private String prvntWoCloseRoutedQty;
      private String activateExcessiveRework;
      private String activateExcessiveDelidding;
-     private boolean dfltItemMasterReworkLimit;
-     private boolean dfltItemMasterDelidLimit;
+     private long dfltItemMasterReworkLimit;
+     private long dfltItemMasterDelidLimit;
      private String allowAdhocMeasurements;
      private String includeChildSuppliers;
      private String autoProcessRiCertNotPnF;
@@ -758,11 +758,11 @@ public class BusinessUnitDTO{
         this.activateClassKLevelQa = activateClassKLevelQa;
     }
 
-    public boolean isDfltItemMasterDefectLimit() {
+    public long getDfltItemMasterDefectLimit() {
         return dfltItemMasterDefectLimit;
     }
 
-    public void setDfltItemMasterDefectLimit(boolean dfltItemMasterDefectLimit) {
+    public void setDfltItemMasterDefectLimit(long dfltItemMasterDefectLimit) {
         this.dfltItemMasterDefectLimit = dfltItemMasterDefectLimit;
     }
 
@@ -906,19 +906,19 @@ public class BusinessUnitDTO{
         this.activateExcessiveDelidding = activateExcessiveDelidding;
     }
 
-    public boolean isDfltItemMasterReworkLimit() {
+    public long getDfltItemMasterReworkLimit() {
         return dfltItemMasterReworkLimit;
     }
 
-    public void setDfltItemMasterReworkLimit(boolean dfltItemMasterReworkLimit) {
+    public void setDfltItemMasterReworkLimit(long dfltItemMasterReworkLimit) {
         this.dfltItemMasterReworkLimit = dfltItemMasterReworkLimit;
     }
 
-    public boolean isDfltItemMasterDelidLimit() {
+    public long getDfltItemMasterDelidLimit() {
         return dfltItemMasterDelidLimit;
     }
 
-    public void setDfltItemMasterDelidLimit(boolean dfltItemMasterDelidLimit) {
+    public void setDfltItemMasterDelidLimit(long dfltItemMasterDelidLimit) {
         this.dfltItemMasterDelidLimit = dfltItemMasterDelidLimit;
     }
 

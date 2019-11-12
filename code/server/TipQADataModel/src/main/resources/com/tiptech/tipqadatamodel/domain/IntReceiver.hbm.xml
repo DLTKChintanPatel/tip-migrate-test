@@ -91,11 +91,6 @@
         <comment>Date Due: The date scheduled for this field / item to be completed or returned.</comment>
       </column>
     </property>
-    <property name="shelfLifeExpire" type="timestamp">
-      <column length="7" name="SHELF_LIFE_EXPIRE">
-        <comment>Date Shelf Life Expiration: The date, according to the Shelf Life Expiration in Days, a product will expire.</comment>
-      </column>
-    </property>
     <property name="purchPrice" type="big_decimal">
       <column name="PURCH_PRICE" precision="15" scale="4">
         <comment>Part Standard Cost: The standard cost of the part - generally derived from the host system if interfaced. Otherwise, can be assigned by the user at the
@@ -109,11 +104,6 @@
       <column length="20" name="LOCATION">
         <comment>Location Code: An alpha numeric user-defined field for the purpose of providing visibility as to where material is located, transferred and/or stored.
                 (This is not a required field within the system.)</comment>
-      </column>
-    </property>
-    <property name="isSerialized" type="string">
-      <column length="1" name="IS_SERIALIZED" not-null="true">
-        <comment>Serialized Receipt.</comment>
       </column>
     </property>
     <property name="transType" type="string">
@@ -143,12 +133,6 @@
     <property name="hostPoKey" type="java.lang.Long">
       <column name="HOST_PO_KEY" precision="10" scale="0">
         <comment>Receiver PO Key from the Deltek Interface.</comment>
-      </column>
-    </property>
-    <property name="isLotControlled" type="string">
-      <column length="1" name="IS_LOT_CONTROLLED" not-null="true">
-        <comment>A Receipt which contains Lot, Date or Heat Codes. When this field is set (T)rue it indicates the reciever has at least one row containing Lot, Date, or
-                Heat codes.</comment>
       </column>
     </property>
     <property name="siteCode" type="string">

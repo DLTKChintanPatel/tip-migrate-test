@@ -30,5 +30,8 @@
     <property name="RStatus" type="string">
       <column length="1" name="R_STATUS" not-null="true"/>
     </property>
+    <property name="hostLastImportDate" type="timestamp">
+        <column length="7" name="HOST_LAST_IMPORT_DATE"></column>
+    </property>
   </class>
 </hibernate-mapping>
