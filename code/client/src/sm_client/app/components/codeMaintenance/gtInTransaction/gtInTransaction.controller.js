@@ -1,4 +1,4 @@
-// LINT_TAG 2B20499A08C51FE3D6890EC79FD06BA2688C766857EBD0ADB513E44AC5AE3FF7
+// LINT_TAG 9C493B581CBE40CC2BF0A03A158C970AAD5AE1E62EE19FC3AB31490B84892E71
 'use strict';
 import $log from 'hlog';
 import CodeMaintenanceController from '../codeMaintenance.controller';
@@ -41,7 +41,6 @@ class GTInTransactionController extends CodeMaintenanceController {
                 this.springlogout();
             }
         });
-
     }
 
     triggerSave() {
@@ -49,15 +48,14 @@ class GTInTransactionController extends CodeMaintenanceController {
     }
 
     saveData(record) {
-
         let params = {
-            isNew: this.domain.newRecord,
-            businessUnit: this.userData.businessUnit,
-            category: record.category,
-            categoryDesc: record.categoryDesc,
-            status: "A"
-        }
-            this.saveUpdateGTInTransaction(params)
+            "isNew":        this.domain.newRecord,
+            "businessUnit": this.userData.businessUnit,
+            "category":     record.category,
+            "categoryDesc": record.categoryDesc,
+            "status":       "A"
+        };
+        this.saveUpdateGTInTransaction(params)
             .then(data => {
                 $log.info('saveUpdateGTInTransaction: ', data);
                 if (data.message) {
@@ -75,13 +73,11 @@ class GTInTransactionController extends CodeMaintenanceController {
                     }
                     this.domain.currentSelectedRecord.category = data.category;
                     this.domain.currentSelectedRecord.categoryDesc = data.categoryDesc;
-                     //this.domain.viewOnly = true;
+                    //this.domain.viewOnly = true;
                     this.domain.saveCancel();
                     this.segmentScope.$broadcast('RECORD_CHANGED');
                 }
-
             });
-
     }
 
     cancelData() {
@@ -97,7 +93,6 @@ class GTInTransactionController extends CodeMaintenanceController {
             this.domain.saveCancel();
             this.segmentScope.$broadcast('CANCEL_DATA');
         }
-
     }
 
     createNewSegment() {
@@ -112,14 +107,13 @@ class GTInTransactionController extends CodeMaintenanceController {
     }
 
     deleteSegment() {
-
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            category: this.domain.currentSelectedRecord.category,
-            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
-            status: "I"
-        }
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
+            "category":     this.domain.currentSelectedRecord.category,
+            "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
+            "status":       "I"
+        };
 
         this.deleteGTInTransaction(params)
             .then(data => {
@@ -148,14 +142,13 @@ class GTInTransactionController extends CodeMaintenanceController {
     }
 
     reactivateSegment() {
-
         let params = {
-            isNew: false,
-            businessUnit: this.userData.businessUnit,
-            category: this.domain.currentSelectedRecord.category,
-            categoryDesc: this.domain.currentSelectedRecord.categoryDesc,
-            status: "A"
-        }
+            "isNew":        false,
+            "businessUnit": this.userData.businessUnit,
+            "category":     this.domain.currentSelectedRecord.category,
+            "categoryDesc": this.domain.currentSelectedRecord.categoryDesc,
+            "status":       "A"
+        };
         this.deleteGTInTransaction(params)
             .then(data => {
                 $log.info('deleteGTInTransaction: ', data);

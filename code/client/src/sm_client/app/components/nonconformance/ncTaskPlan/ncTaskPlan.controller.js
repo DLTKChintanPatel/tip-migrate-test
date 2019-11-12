@@ -1,4 +1,4 @@
-// LINT_TAG 2817E2D602E20A21C116C46EE261299E46F67AF3F4B0843C77A55B8FCE74477E
+// LINT_TAG B72BC621551A85EBE13A1445F31AE0901B1E60D326DCC5D2823BB37076587188
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -258,7 +258,7 @@ class NcTaskPlanController extends NonconformanceController {
             superOnContentReady(e);
             var dataGrid = getGridInstance( this.ncTaskPlanGridContainer );
             var keys = dataGrid.getSelectedRowKeys();
-            if ( keys.length == 0 ) {
+            if ( keys.length == 0 || (keys.length == 1 && keys[0] == 0)) {
                 e.component.selectRowsByIndexes( 0 );
                 // this.ncRowData = e.component.getSelectedRowsData(0)[0];
             }
@@ -1336,11 +1336,11 @@ class NcTaskPlanController extends NonconformanceController {
                 $log.info( "goingtostate=", super.getGoingToState() );
                 // this.saveData();
                 if ( ( !super.getGoingToState().includes( "app.nonconformance" ) || super.getGoingToState().includes( "app.nonconformance.nclist" ) ) && this.ncRecord && this.ncRecord.ncsn > 0 ) {
-                    super.unlockNc(this.ncRecord.ncsn, true);
                     this.domain.stateToReturn = null;
                     this.domain.previousState = null;
                 }
                 if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
+                    super.unlockNc(this.ncRecord.ncsn, true);
                     this.saveTaskPlans( true, false, true, true );
                 }
                 this.domain.lockedByOther = false;
