@@ -1,4 +1,4 @@
-// LINT_TAG 4CB410B207C4ACAD048A5E1B5F56D07010503FAA4F7D774172838415186548D9
+// LINT_TAG E6B51BBB90AD367F031FFDF59F529842ACEB778D13C9640088986BFEE68EB7D8
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -674,8 +674,7 @@ class NonTraceableResultController extends RIResultController {
             .then(data => {
                 $log.info('Received: ', data);
                 if (data.data.message) {
-                    this.warningMessage = data.data.message;
-                    angular.element('#warningMess').modal('show');
+                    this.showWarningMessage(this.getVariMessage(data.data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                 // this.smPartStatusGridData = data.data;
                     this.smPartStatusData = data.data;

@@ -68,10 +68,14 @@
 
 <!-- Insert Task Model -->
 <div class="modal" id="NcTaskCodeSelect" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_CODES_FOR_NC}}</h5>
+                <div class="pull-right">
+                    <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTaskByNcTaskCodes()">Insert</button>
+                </div>
             </div>
             <div class="modal-body">
                 <div class="row">
@@ -88,16 +92,12 @@
                     </div>
                 </div>
             </div>
-            <div class="modal-footer">
-                <button type="button" class="btn-sm" data-dismiss="modal">Cancel</button>
-                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.insertTaskByNcTaskCodes()">Insert</button>
-            </div>
         </div>
     </div>
 </div>
 <!-- Task plan templates model -->
 <div class="modal" id="taskPlanTemplateSelect" tabindex="-1" role="dialog" data-backdrop="static">
-    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+    <div class="modal-dialog" role="document" style="margin-top: 50px !important; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-header">
                 <h5 class="modal-title text-center">{{vm.vari[0].PLEASE_SELECT_TASK_PLAN_TEMPLATE}}</h5>
