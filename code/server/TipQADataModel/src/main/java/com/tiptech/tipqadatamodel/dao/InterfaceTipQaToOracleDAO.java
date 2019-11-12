@@ -1,4 +1,4 @@
-// LINT_TAG FC39BFDADBD6930037C817A48183F171F1FB7FBA56099360D910EA26997B90C0
+// LINT_TAG B59CCD6CB00CD0F0E9E2616B8FAE413773FE85C513FBCBB310D6E761C9202F57
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1257,16 +1257,9 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             
             QAToOracleOptions agentOptions = agentInfo.getInterfaceOptions().qaToOracleOptions;
-            String[] tokens = agentOptions.organizationID.split(";");
-            String orgCodes = " (";
-            for(int i = 0;i<tokens.length; i++){
-                orgCodes += "'" + tokens[i] + "'";
-                if(i != tokens.length - 1){
-                    orgCodes += ",";
-                }
-            }
-            orgCodes += ") ";
-            sqlQuery.setParameter("organizationCodes", orgCodes);
+            String[] orgCodes = agentOptions.organizationID.split(";");
+            
+            sqlQuery.setParameterList("organizationCodes", orgCodes);           
             
             response = sqlQuery.list();
         } catch (Exception e) {
@@ -1277,8 +1270,30 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         }
         return response;
     }
+    
+     public GWarehouse getWarehouse(GHostTrans gHostTrans, Long logId, List<AgentLogDTO> logs) {
 
-    public List<Object[]> getGWareHouseRecord(AgentInfoDTO agentInfo, GHostTrans gHostTrans, Long logId, List<AgentLogDTO> logs) throws Exception {
+        GWarehouse gWarehouse =null;
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWarehouse.class);
+        cr.add(Restrictions.eq("businessUnit",  gHostTrans.getBusinessUnit()));
+        if(gHostTrans.getWarehouse() != null && !gHostTrans.getWarehouse().isEmpty()){
+            cr.add(Restrictions.eq("warehouse",  gHostTrans.getWarehouse()));
+        } else {
+            gWarehouse = new GWarehouse();
+            return gWarehouse;
+        }
+
+        gWarehouse = (GWarehouse) cr.uniqueResult();
+        
+        if(gWarehouse == null){
+            gWarehouse = new GWarehouse();
+        }
+        
+        return gWarehouse;        
+    }
+
+    public List<Object[]> getGWareHouseRecord(GHostTrans gHostTrans, Long logId, List<AgentLogDTO> logs) throws Exception {
         List<Object[]> response = new ArrayList<>();
         Session session = null;
         try {
@@ -1422,8 +1437,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         try {
             session = sessionFactoryORA.openSession();
             tx = session.beginTransaction();
-            queryResult = getGWareHouseRecord(agentInfo, record, logId, logs);
-            gWarehouse = convertToGWareHouse(agentInfo, queryResult, logId, logs);
+            gWarehouse = getWarehouse(record, logId, logs);
+            //gWarehouse = convertToGWareHouse(queryResult, logId, logs);
             if(gWarehouse.getGWarehousePk() <= 0L){
                 record.setTranstat("E");
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);
