@@ -89,6 +89,8 @@ public class AmRecord  extends DomainBase {
     private String toBeAuditedFullName;
     private String objCommentText;
     private boolean isAuditViewOnly;
+    private String auditRemarksText;
+    private String isAuditRemarkTextRevised;
     
     public AmRecord() {
     }
@@ -568,6 +570,24 @@ public class AmRecord  extends DomainBase {
     public void setIsAuditViewOnly(boolean isAuditViewOnly) {
         this.isAuditViewOnly = isAuditViewOnly;
     }
+
+    public String getAuditRemarksText() {
+        return auditRemarksText;
+    }
+
+    public void setAuditRemarksText(String auditRemarksText) {
+        this.auditRemarksText = auditRemarksText;
+    }
+
+    public String getIsAuditRemarkTextRevised() {
+        return isAuditRemarkTextRevised;
+    }
+
+    public void setIsAuditRemarkTextRevised(String isAuditRemarkTextRevised) {
+        this.isAuditRemarkTextRevised = isAuditRemarkTextRevised;
+    }
+    
+    
 
     @Override
     public String toString() {
