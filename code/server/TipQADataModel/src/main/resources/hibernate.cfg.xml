@@ -751,12 +751,10 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderPriority.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeRptTypeRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmTypeExt.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/Ca5WhyPopupAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CfgWorkOrdersExclusion.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ApPurgeRecords.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/Nc5WhyPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/Ch5WhyPopup.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/Ca5WhyPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/Ch5WhyPopupAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/Nc5WhyPopupAudit.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/PsPwadmin.hbm.xml"/>
