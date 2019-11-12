@@ -1,4 +1,4 @@
-// LINT_TAG 1AF833C04D2295F407855E979B8FDE7FBEA745E62F1120EFA795F16D0398DC4E
+// LINT_TAG 4DCBB44639A11A8FDED443924250AEEF9C171451C6CDB94CF38234E616790C23
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +55,7 @@ public class InterfaceERPService extends BaseBackgroundService {
     
     @Autowired
     private ServletContext context;
+    
 
     final static Logger logger = LogManager.getLogger(InterfaceERPService.class);
 
@@ -272,7 +273,7 @@ public class InterfaceERPService extends BaseBackgroundService {
         }
         return false;
     }
-
+    
     private Boolean processAgent(AgentInfoDTO agentInfo) throws Exception {
 
         Boolean response = false;
@@ -283,7 +284,8 @@ public class InterfaceERPService extends BaseBackgroundService {
         try {
             
             String startingLog = AgentUtil.getStartingLog(agentInfo); 
-            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, startingLog);
+           
+            logId = agentLog.pushAgentLogHeader(agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, startingLog,true);
             switch (EnumTypes.BACKGROUND_AGENT.getType(agentType)) {
                 case ASL:
                 case ASL_OUT:
@@ -370,7 +372,7 @@ public class InterfaceERPService extends BaseBackgroundService {
 
             
             String completionLog = AgentUtil.getCompletionLog (agentInfo);
-            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, completionLog);
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, completionLog,true);
 
         } catch (Exception e) {
             String exceptionMessage = AgentUtil.getErrorLog(agentInfo) ;

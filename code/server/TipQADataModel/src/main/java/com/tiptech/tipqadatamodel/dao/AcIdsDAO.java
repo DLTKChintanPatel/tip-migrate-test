@@ -1,4 +1,4 @@
-// LINT_TAG F4FA4F3928C3C2D4CD37851893728F0ED4594746FED922ABD6E4C17AC33CD357
+// LINT_TAG DC1E0EB18EC70AF8D49FC579037E9BAB452F6756DA8E7F94D398CEBF7E360503
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -36,7 +36,7 @@ public class AcIdsDAO {
             acIds = (AcIds) cr.uniqueResult();
             session.close();
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "getAcIdsByPersonnelId record: Exception " + e.getMessage(), logs);
         } finally {
             session.close();
@@ -56,7 +56,7 @@ public class AcIdsDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "saveOrUpdateAcIds record: Exception " + e.getMessage(), logs);
         } finally {
             session.close();

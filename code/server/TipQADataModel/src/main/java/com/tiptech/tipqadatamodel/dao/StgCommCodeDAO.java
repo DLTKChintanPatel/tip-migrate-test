@@ -1,4 +1,4 @@
-// LINT_TAG D7ED0E97F2D2D9B63C8521814AF4337D23B82F97C50385B495DD419618ADFDE
+// LINT_TAG 23DF103D805692F5C4E36C3CFC2100681E2C5B876F91F00CBE2E6D84D190017C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -92,13 +92,13 @@ public class StgCommCodeDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved commodity: " + commCode.getCommRefNum(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved commodity: " + commCode.getCommRefNum(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             commCode.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved commodity: " + commCode.getCommRefNum() + "; Exception: " + e.getMessage(), logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved commodity: " + commCode.getCommRefNum() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
             }

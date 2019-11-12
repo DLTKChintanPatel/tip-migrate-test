@@ -1,4 +1,4 @@
-// LINT_TAG 89CB52B8DEA16021A08B9648E0E27DDD2527CE821E4B5B0F955EF39748695474
+// LINT_TAG F4D72D1875DE864F14044FF6799B48918FED6A34764C510FC60F1B250A48AD48
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPersonnelBum;
@@ -41,7 +41,7 @@ public class TmPersonnelBumDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved TmPersonnelBum record Dept num : " + tmPersonnelBum.getDeptNum() + " Exception " + e.getMessage(), logs);
         } finally {
             session.close();
@@ -49,7 +49,7 @@ public class TmPersonnelBumDAO {
         return response;
     }
 
-    public TmPersonnelBum getTmPersonnelBumByPersonnelId(Long Pisn, String businessUnit, long logId, List<AgentLogDTO> logs) {
+    public TmPersonnelBum getTmPersonnelBumByPersonnelId(AgentInfoDTO agentInfo,Long Pisn, String businessUnit, long logId, List<AgentLogDTO> logs) {
         TmPersonnelBum tmPersonnelBum = null;
         Session session = null;
         try {
@@ -66,14 +66,14 @@ public class TmPersonnelBumDAO {
             }
             
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs);
         } finally {
             session.close();
         }
         return tmPersonnelBum;
     }
     
-    public StgPersonnelBum getStgPersonnelBumByPersonnelId(String personnelId, String businessUnit, long logId, List<AgentLogDTO> logs) {
+    public StgPersonnelBum getStgPersonnelBumByPersonnelId(AgentInfoDTO agentInfo, String personnelId, String businessUnit, long logId, List<AgentLogDTO> logs) {
         StgPersonnelBum stgPersonnelBum = null;
         try {
             Session session = sessionFactory.getCurrentSession();
@@ -84,7 +84,7 @@ public class TmPersonnelBumDAO {
             stgPersonnelBum = (StgPersonnelBum) cr.uniqueResult();
                        
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs);
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, " Exception " + e.getMessage(), logs);
         }
         return stgPersonnelBum;
     }

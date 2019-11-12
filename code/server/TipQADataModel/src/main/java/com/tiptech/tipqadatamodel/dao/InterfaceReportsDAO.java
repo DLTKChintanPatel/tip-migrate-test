@@ -1,4 +1,4 @@
-// LINT_TAG 1FB5B00B923EE2D77B1ECB2946B9F0FB710FF3F632776D3C0B343AC4A12C193D
+// LINT_TAG 90CCAC2CDA1CEADEC93A18A34DCCD7A196C7D7D9D2009DB625EEE75199D1FCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -63,8 +63,8 @@ public class InterfaceReportsDAO extends InterfaceERPToTipQaDAO {
         agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started " + agentName);
     }
 
-    public void pushExceptionLog(List<AgentLogDTO> logs, long logId, String agentName, Exception e) {
-        agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceReportsDAO.processAgent" + agentName + " Exception: " + e.getMessage(), logs);
+    public void pushExceptionLog(AgentInfoDTO agentInfo, List<AgentLogDTO> logs, long logId, String agentName, Exception e) {
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "InterfaceReportsDAO.processAgent" + agentName + " Exception: " + e.getMessage(), logs);
     }
 
     public Boolean processAgentRiWarning(AgentInfoDTO agentInfo, long logId, List<AgentLogDTO> logs, String agentName) throws Exception {

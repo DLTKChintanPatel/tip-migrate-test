@@ -1,4 +1,4 @@
-// LINT_TAG 970AD7EB97E0685BC3357E0747F8B4C015F878CE6B5554B39E7516FE5A86FF45
+// LINT_TAG AF8FD00BF217D53D3CBE395D9421240D79695C555E89F94CDE25680CAD95B0EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -149,7 +149,7 @@ public class GApprGroupsToLoginRelDAO extends BaseDAO {
             session.delete(records);
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "deleteGApprGroupsToLoginRelByLoginId: Exception " + e.getMessage(), logs);
         } finally {
             session.close();
