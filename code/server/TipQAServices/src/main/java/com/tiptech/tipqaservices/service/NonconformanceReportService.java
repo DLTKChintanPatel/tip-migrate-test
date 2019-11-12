@@ -1,4 +1,4 @@
-// LINT_TAG AD529176C0C64E79E95B6ACCEFDCE38FDAFF0B122F24826DFD10C9D0AE7BAE6E
+// LINT_TAG CAAC6692A525A02A3054709A1237DF4C90E5558C9029D0536688E76739C29993
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1348,7 +1348,7 @@ public class NonconformanceReportService {
         businessUnits.add(request.getBusinessUnit());
         
         Map<String, String> groupMap = getNcAgingGroupBy(request.getGroupBy());
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         
         List<NcagingGroupDTO> ncAgingGroupData = nonconformanceDAO.getNcAging(request, businessUnits, groupMap);
         JRBeanCollectionDataSource ncAgingGroupDataSource = new JRBeanCollectionDataSource(ncAgingGroupData);
@@ -2167,7 +2167,7 @@ public class NonconformanceReportService {
 
     public NcTypesForReportResponseDTO getNcTypesForReport(BaseRequestDTO request) {
         NcTypesForReportResponseDTO response = new NcTypesForReportResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypeExtDTO> activeNcTypeRecords = ncTypeDAO.getNcTypeList(businessUnitList);
         List<String> activeNcTypes = activeNcTypeRecords.stream().map(NcTypeExtDTO::getTypeCode).distinct().sorted().collect(Collectors.toList());
         response.setActiveNcTypes(activeNcTypes);

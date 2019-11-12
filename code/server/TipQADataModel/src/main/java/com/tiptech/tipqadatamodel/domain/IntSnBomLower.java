@@ -1,8 +1,12 @@
-// LINT_TAG 265DC0FAE81A8278DC51B8249A2EE5382C04046E3E48D25BE68D29EF0EDBA89
+// LINT_TAG 618AC7EBE86FB449BFB5619D2929A0C99A0B1315DE14E4A2392553925082381A
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.sql.Clob;
 import java.util.Date;
@@ -54,6 +58,9 @@ public class IntSnBomLower  extends DomainBase {
      private long attachmentGrp;
      private Boolean errorCode;
      private Clob errorMsg;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
+     private Date hostLastImportDate;
 
     public IntSnBomLower() {
         super();
@@ -349,7 +356,13 @@ public class IntSnBomLower  extends DomainBase {
         this.errorMsg = errorMsg;
     }
 
+    public Date getHostLastImportDate() {
+        return hostLastImportDate;
+    }
 
+    public void setHostLastImportDate(Date hostLastImportDate) {
+        this.hostLastImportDate = hostLastImportDate;
+    }
 
 
 }

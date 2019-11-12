@@ -1,4 +1,4 @@
-// LINT_TAG 77033698F709F3AC8166FF99BBB4EBC448B1AEB0EB983E632979CB486C92FDB3
+// LINT_TAG 27504F31A1D138A9501F023730572521CF08B6C761F99BCBD8952241B637644D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -36,8 +36,12 @@ import org.springframework.beans.BeanUtils;
 @Transactional
 public class CaTaskPlanDAO extends BaseDAO{
     
-     public List<CaTaskPlan> getCaTaskPlans(String businessUnit, Long casn,List<String> letters ){
+    public List<CaTaskPlan> getCaTaskPlans(String businessUnit, Long casn,List<String> letters ){
         Session session = sessionFactory.getCurrentSession();
+        return getCaTaskPlans(session, businessUnit, casn, letters);
+    }
+    
+    public List<CaTaskPlan> getCaTaskPlans(Session session, String businessUnit, Long casn,List<String> letters ){
         Criteria ca = session.createCriteria(CaTaskPlan.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("casn", casn));

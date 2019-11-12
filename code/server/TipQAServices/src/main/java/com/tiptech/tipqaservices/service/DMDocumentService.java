@@ -1,5 +1,5 @@
-// LINT_TAG D9B6D85B30256EF8D5FD54BEDC407AF3270C0A878404F4C0339C8D1EC29CBC35
-// LINT_TAG 30FB4049421FA403601C25E68534F43BAFB975F686811DA76197773973A68689
+// LINT_TAG 9A3B213D4C7F41F63439EEC82B642073D84418D4CE286B75E1061F398237D274
+// LINT_TAG D2BD558C38E2B6AC286CA8CC9344EAC6F1E9442AB9ED7BAF1B44076C5B94E508
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -663,10 +663,12 @@ public class DMDocumentService {
                 if(!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())){
                     dmType2.setDmTypePk(0l);
                 }
-                dmType2.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType != null ? dmType.getCommentsMtsn() : 0));
+                Long commentsMtsnToSave = ((dmType != null && dmType.getCommentsMtsn() != null) ? dmType.getCommentsMtsn() : 0L);
+                long savedComments = memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), commentsMtsnToSave);
+                dmType2.setCommentsMtsn(savedComments);
                 DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
-               dmType1.setDmType(dmType3);
-               dmType1.getDmType().setDmTypeExt(dmTypeExt2);
+                dmType1.setDmType(dmType3);
+                dmType1.getDmType().setDmTypeExt(dmTypeExt2);
             }
              success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
             response.setMessage(success);

@@ -1,4 +1,4 @@
-// LINT_TAG 280B24A647DF68570D17061940D22D8C7D1215C8E108F54FF7CD17D7272229C
+// LINT_TAG F0483413E2C04440F1CDD016028297C91BA76BD5CA4B2B980863F605DAA55137
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,7 +45,7 @@ public class ProcessCodeService {
 
     public ProcessCodeListDTO getProcessCodeList(){
         
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
         ProcessCodeListDTO response = new ProcessCodeListDTO();
         response.setProcessCodesList(gprocessCodesDAO.getProcessCodesForAM(businessUnitList));
         return response;
@@ -53,7 +53,7 @@ public class ProcessCodeService {
     //returns list of response object
     public IpProcessToCommonCriteriaListResponseDTO getIpProcessToCommonCriteriaList(IpProcessToCommonCriteriaRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         IpProcessToCommonCriteriaListResponseDTO response = criteriaDAO.getIpProcessToCommonCriteriaList(request.getProcessCode(), businessUnits);
 
         return response;
@@ -61,7 +61,7 @@ public class ProcessCodeService {
     //get singular object and sets to response
     public IpProcessToCommonCriteriaResponseDTO getIpProcessToCommonCriteria(IpProcessToCommonCriteriaRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         IpProcessToCommonCriteriaResponseDTO response = new IpProcessToCommonCriteriaResponseDTO();
         IpProcessToCrit ipProcessToCrit = criteriaDAO.getIpProcessToCommonCriteria(request.getProcessCode(), request.getCriteriaCode(), businessUnits);
         response.setCriteriaCode(ipProcessToCrit.getCritCode());
@@ -77,7 +77,7 @@ public class ProcessCodeService {
     
     public BaseDTO createOrUpdateIpProcessToCommonCriteria(IpProcessToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
@@ -99,7 +99,7 @@ public class ProcessCodeService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
         for(IpProcessToCommonCriteriaRequestDTO pgToCrit : request.getProcessToCritList()){
-            businessUnitList = businessUnitService.getBusinessUnitList(pgToCrit.getBusinessUnit());
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(pgToCrit.getBusinessUnit());
             criteriaDAO.createOrUpdateIpProcessToCommonCriteria(pgToCrit, businessUnitList);
         }
 

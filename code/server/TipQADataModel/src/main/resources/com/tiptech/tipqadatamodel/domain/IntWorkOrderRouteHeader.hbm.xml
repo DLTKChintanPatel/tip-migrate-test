@@ -40,5 +40,20 @@
     <property name="errorMsg" type="clob">
       <column name="ERROR_MSG"/>
     </property>
+    <property name="workOrderStatus" type="string">
+        <column length="3" name="WORK_ORDER_STATUS" not-null="true"/>
+    </property>
+    <property name="hostLastImportDate" type="timestamp">
+        <column length="23" name="HOST_LAST_IMPORT_DATE"/>
+    </property>
+     <property name="templateRouteRevUsed" type="java.lang.Long">
+        <column name="TEMPLATE_ROUTE_REV_USED" precision="10" scale="0"/>
+    </property>
+    <property name="templateRouteNumberUsed" type="long">
+        <column name="TEMPLATE_ROUTE_NUMBER_USED" not-null="true" precision="10" scale="0"/>
+    </property>
+    <property name="templateRouteCodeUsed" type="string">
+      <column length="32" name="TEMPLATE_ROUTE_CODE_USED"/>
+    </property>
   </class>
 </hibernate-mapping>

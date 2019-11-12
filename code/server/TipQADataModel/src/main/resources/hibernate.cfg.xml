@@ -249,6 +249,7 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTrans.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTransactStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTransDisp.hbm.xml"/>
+    <mapping resource="com/tiptech/tipqadatamodel/domain/GHostTransDeliver.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorCommodityStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorPartStatus.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GHostVendorPncert.hbm.xml"/>
@@ -651,7 +652,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDllForms.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcDisPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/PopupMigrationStatus.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/RiTransactExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalResult.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalStdUsed.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GtCalStdUsedHist.hbm.xml"/>

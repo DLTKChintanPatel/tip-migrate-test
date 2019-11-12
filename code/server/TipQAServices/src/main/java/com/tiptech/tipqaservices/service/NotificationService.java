@@ -1,4 +1,4 @@
-// LINT_TAG A1A4FDF1474415EA107C3AFD9DAD2889894AD1F0560EE468EC1605D87A8C9471
+// LINT_TAG FA64A8CDA91AF82DCC999C255A20B9E6201E1C9943974036727B508561F00397
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -331,7 +331,7 @@ public class NotificationService {
         msg.setRecipients(Message.RecipientType.TO, addresses);
         
         BodyPart messageBodyPart1 = new MimeBodyPart();
-        messageBodyPart1.setText(body);
+        messageBodyPart1.setContent(body, "text/html");
         
         MimeBodyPart messageBodyPart2 = new MimeBodyPart();
         messageBodyPart2.setDataHandler(new DataHandler(source));
@@ -342,6 +342,8 @@ public class NotificationService {
         multipart.addBodyPart(messageBodyPart2);
 
         msg.setContent(multipart);
+        
+        msg.saveChanges();
         
         Transport.send(msg);
     }

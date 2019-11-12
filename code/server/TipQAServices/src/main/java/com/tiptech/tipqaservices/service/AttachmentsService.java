@@ -1,4 +1,4 @@
-// LINT_TAG 481FFB7EE3BAC524A0F4E30E06CF54E0C9F3A01B9E19F73B19090CBCE41125DA
+// LINT_TAG 85B8D8909927AFB99C9485DB0FAF358DCC9D055B8CFE89B144A4F094FD1C4E25
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AttachmentsDAO;
@@ -24,6 +24,7 @@ import java.util.Set;
 import javax.servlet.ServletContext;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -64,6 +65,24 @@ public class AttachmentsService {
         }
         return response;
     }
+    
+    public List<AttachmentResponseDTO> getAttachmentList(Session session, AttachmentRequestDTO aRequest) throws SQLException {
+        List<AttachmentResponseDTO> response = new ArrayList<>();
+        if(aRequest.getAttachmentGrp() > 0){
+            response = attachmentsDAO.getAttachmentList(session, aRequest);
+        }
+        else if (aRequest.getAttachmentGrpList() != null && aRequest.getAttachmentGrpList().size() > 0){
+            List<Long> grpList = aRequest.getAttachmentGrpList();
+            Set<AttachmentResponseDTO> tempResponse = new LinkedHashSet<>();
+            for(Long grp : grpList){
+                AttachmentRequestDTO tempReq = aRequest;
+                tempReq.setAttachmentGrp(grp);
+                tempResponse.addAll(attachmentsDAO.getAttachmentList(session, tempReq));
+            }
+            response = new ArrayList<>(tempResponse);
+        }
+        return response;
+    }
 
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
         AttachmentResponseDTO response = null;
@@ -90,6 +109,36 @@ public class AttachmentsService {
                 tempRequest.setrStatus(aRequest.getrStatus());
                 
                 response = attachmentsDAO.getAttachment(tempRequest);
+            } 
+        }        
+        return response;
+    }
+    
+    public AttachmentResponseDTO getAttachment(Session session, AttachmentRequestDTO aRequest) throws SQLException {
+        AttachmentResponseDTO response = null;
+        if(aRequest.getDmsn() !=0 && aRequest.getDocRev() != null && aRequest.getDmsnBusinessUnit() != null) {
+            response = attachmentsDAO.getDMDocumentFileByRev(session, aRequest.getDmsn(), aRequest.getDocRev(), aRequest.getDmsnBusinessUnit(), false);
+            response.setFilename("Rev_"+aRequest.getDocRev()+ response.getFilename());
+        } else {
+            response = attachmentsDAO.getAttachment(session, aRequest);
+        }
+        //lgh: kind of a way to get one attachment in an adhoc manner. implemented for the ip result image that displays inline.
+        if (aRequest.getAtSn() == 0 && aRequest.getAttachmentGrp() > 0) {
+            List<AttachmentResponseDTO> responses = attachmentsDAO.getAttachmentList(session, aRequest);
+            
+            if (responses != null && responses.size() > 0) {
+                AttachmentResponseDTO attachmentDTO = responses.get(0);
+                AttachmentRequestDTO tempRequest = new AttachmentRequestDTO();
+                
+                tempRequest.setAtSn(attachmentDTO.getAtSn());
+                tempRequest.setAtRev(attachmentDTO.getAtRev());
+                tempRequest.setAttachmentGrp(attachmentDTO.getAttachmentGrp());
+                tempRequest.setBusinessUnit(attachmentDTO.getBusinessUnit());
+                
+                tempRequest.setModuleType(aRequest.getModuleType());
+                tempRequest.setrStatus(aRequest.getrStatus());
+                
+                response = attachmentsDAO.getAttachment(session, tempRequest);
             } 
         }        
         return response;

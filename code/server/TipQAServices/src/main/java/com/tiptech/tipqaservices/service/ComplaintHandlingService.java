@@ -1,4 +1,4 @@
-// LINT_TAG 4AB3924F5750E4B0E4B2E5AED2567659352A9D383FEB1163F80B086890E9319
+// LINT_TAG 84AFC1961BE2DF95C197092D9DCC4F01C8BBD93A241AB688CDC20E699BE418E6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -208,7 +208,6 @@ import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.ReassignChRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignChResponseDTO;
-import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.SaveOrUpdateChLetterTypeResponseDTO;
 import com.tiptech.tipqaservices.dto.ValidationResponse;
@@ -310,9 +309,6 @@ public class ComplaintHandlingService {
     
     @Autowired
     private QueryService queryService;
-    
-    @Autowired
-    private RecordLockingService recordLockingService;
     
     @Autowired
     private SecurityDAO securityDao;
@@ -741,16 +737,16 @@ public class ComplaintHandlingService {
         chResponse.setCauseCodes(causeCodes);
         chResponse.setCorrectiveActionCodes(correctiveActionCodes);
         
-        if(!aRequest.isIsChViewOnly()){
-            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(chRecord.getChsn(), "CH", aRequest.getLoginId(), chRecord.getBusinessUnit(), false);
-            if (!lockResponse.isSuccess()) {
-                chResponse.setRecordAlreadyLocked(true);
-                chResponse.setMessage(lockResponse.getMessage());
-                chResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
-            }else{
-                chResponse.setRecordAlreadyLocked(false);
-            }
-        }
+//        if(!aRequest.isIsChViewOnly()){
+//            RecordLockingResponseDTO lockResponse = recordLockingService.lockRecord(chRecord.getChsn(), "CH", aRequest.getLoginId(), chRecord.getBusinessUnit(), false);
+//            if (!lockResponse.isSuccess()) {
+//                chResponse.setRecordAlreadyLocked(true);
+//                chResponse.setMessage(lockResponse.getMessage());
+//                chResponse.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+//            }else{
+//                chResponse.setRecordAlreadyLocked(false);
+//            }
+//        }
 
         return chResponse;
     }
