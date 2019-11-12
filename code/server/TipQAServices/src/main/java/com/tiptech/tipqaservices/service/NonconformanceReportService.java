@@ -258,22 +258,7 @@ public class NonconformanceReportService {
             
             DataSource source = new ByteArrayDataSource(pdf.getAttachment(), "application/pdf");
             
-            long mtsn = pr.getPageHeaderMtsn();
-            String body = null;
-            if (mtsn > 0) {
-                MemoRequestDTO req = new MemoRequestDTO();
-                req.setModuleType("NC");
-                req.setBusinessUnit(busUnit);
-                req.setMtsn(mtsn);
-                req.setrStatus("A");
-                        
-                MemoResponseDTO memo = memoService.getMemoText(session, req, busUnit, false);
-                body = memo.getMemoHtml();
-            }
-            
-            if (StringUtils.isBlank(body)) {
-                body = pr.getNcHeaderMessage();
-            }
+            String body = pr.getNcHeaderMessage();
             
             Date today = new Date();
 
