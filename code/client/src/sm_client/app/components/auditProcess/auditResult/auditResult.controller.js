@@ -318,7 +318,7 @@ class AuditResultController extends AuditProcessController {
                             container.append(`${""} `);
                         }
                         if (options.data.amResult.caNumber && options.data.amResult.caNumber != null && options.data.amResult.caNumber != undefined) {
-                            container.append(self.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="padding-right: 15px" ng-click="vm.goToCA(${options.rowIndex})"></i>`)(self1.$scope));
+                            container.append(self1.$compile(`<i class="glyphicon glyphicon-info-sign pull-right" style="padding-right: 15px" ng-click="vm.goToCA(${options.rowIndex})"></i>`)(self1.$scope));
                             //container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right" ng-click="vm.openGridCategoryCodeFindForm(${options.rowIndex})"></i>`)(self.scope));
                         }
                     };
@@ -339,13 +339,13 @@ class AuditResultController extends AuditProcessController {
                             template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
                             style="pointer-events: auto;cursor: pointer;margin-top: 5px; width:10px;" ng-click = "vm.goToCA(${options.rowIndex})">`;
                             template += `</i>`;
-                            cellElement.append(self.$compile(template)(self.scope));
+                            cellElement.append(self1.$compile(template)(self1.scope));
                         }
                     };
                     col.validationRules = [
                         {
                             "type":    "required",
-                            "message": self.vari[0].ENTER_VALID_CATEGORY_CODE
+                            "message": self1.vari[0].ENTER_VALID_CATEGORY_CODE
                         },
                     ];
                 }
@@ -689,7 +689,7 @@ class AuditResultController extends AuditProcessController {
         let result = true;
         this.checkForCaRequired();
         //If user do not have required skill to pass/fail criteria then allow row change without saving
-        if (!this.domain.isAuditReadOnly && this.hasRequiredSkill) {
+        if (!this.domain.isAuditReadOnly  && this.hasRequiredSkill) {
             let params = {
                 "amsn":                rowData.amsn,
                 "critSn":              rowData.critSn,
@@ -762,11 +762,18 @@ class AuditResultController extends AuditProcessController {
 
     doSave(rowDataToSave, key, hideLoadPanel) {
         this.clearRecordChanged();
+
         let params1 = {
             "amRecord":        angular.copy(this.domain.amRecord),
             "isAuditCreating": false,
             "isAuditUpdating": true
         };
+        params1.amRecord.attachmentGrp = this.auditorsRemarksAttachSettings.attachmentGrp || 0;
+        params1.amRecord.isAuditRemarkTextRevised = "F";
+        if (this.auditorsRemarksText != this.uiDataSource.auditorsRemarks) {
+            params1.amRecord.auditRemarksText = this.uiDataSource.auditorsRemarks;
+            params1.amRecord.isAuditRemarkTextRevised = "T";
+        }
         this.updateAmRecordOnSave(params1.amRecord);
         this.dataService.createOrUpdateAudit(params1).then(response1 => {
             let data1 = response1.data;
@@ -779,24 +786,29 @@ class AuditResultController extends AuditProcessController {
             this.domain.selectedListRow = this.domain.amRecord;
             this.setHeaderInfo(this.domain.amRecord, this.parentScope);
             this.updateResultSection(this.domain.amRecord);
-            this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
-                .then(data => {
-                    if (data.message) {
-                        this.warningMessage = data.message;
-                        angular.element('#warningMess').modal('show');
-                    } else {
-                        if (data.isSuccess) {
-                            angular.merge(key.amResult, data.amResult);
-                            key.amResult.isTextRevised = 'F';
-                            this.dataChanged = false;
-                            this.resultText = this.uiDataSource.resultText;
-                            this.uiDataSource.attachmentUpdated = false;
-                            this.unlockAudit();
-                        }
-                    }
-                });
+            this.saveCriteriaRowData(rowDataToSave, hideLoadPanel, key);
         });
     }
+
+    saveCriteriaRowData(rowDataToSave, hideLoadPanel, key) {
+        this.auditResultService.saveCriteriaRow(rowDataToSave, hideLoadPanel)
+            .then(data => {
+                if (data.message) {
+                    this.warningMessage = data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    if (data.isSuccess) {
+                        angular.merge(key.amResult, data.amResult);
+                        key.amResult.isTextRevised = 'F';
+                        this.dataChanged = false;
+                        this.resultText = this.uiDataSource.resultText;
+                        this.uiDataSource.attachmentUpdated = false;
+                        this.unlockAudit();
+                    }
+                }
+            });
+    }
+
     loadUILayout(auditType, revision) {
         this.defaultUiFields();
         let loadCustomElementPromise = this.loadCustomElements();
@@ -885,8 +897,7 @@ class AuditResultController extends AuditProcessController {
 
     saveAuditorRemarksAttachments(attachmentGrp) {
         this.auditorsRemarksAttachSettings.attachmentGrp = attachmentGrp;
-        //Save the audit record.
-        this.saveAudit();
+        this.recChanged();
     }
 
     saveAudit(cleanup) {

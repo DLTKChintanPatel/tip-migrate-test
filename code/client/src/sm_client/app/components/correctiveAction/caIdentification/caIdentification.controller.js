@@ -208,6 +208,7 @@ class CaIdentificationController extends CorrectiveActionController {
         if (this.state.previousState.name == "app.auditprocess.auditresult" && !this.stateParams.casn) {    //Do not go inside if we have casn already
             console.log("Generated Ca Info:", this.stateParams);
             super.updateDomainData(this.stateParams.caParams, this.parentScope);
+            this.insertAssociateDocRec("AM", this.stateParams.caParams.caResults.modLinkSn);
             this.domain.isCAFromAM = true;
         } else if (this.state.previousState.name.includes('app.statisticalprocesscontrol') && this.stateParams.caParams) {
             this.domain.setCaReturnState(this.stateParams.caReturnState);
@@ -3017,6 +3018,18 @@ class CaIdentificationController extends CorrectiveActionController {
                 dataGrid.selectRows(dataGrid.getKeyByRowIndex(this.getFilteredCaLinkedDocumentData().length - 1), false);
             }, 0);
         }
+    }
+
+    insertAssociateDocRec(module, moduleLinkSn, businessUnit) {
+        let caLinkedDocument = {
+            "casn":         0,
+            "modLinkFrom":  module,
+            "modLinkSn":    moduleLinkSn,
+            "modLinkNum":   null,
+            "ismaster":     'T',
+            "businessUnit": businessUnit
+        };
+        this.caLinkedDocumentGridData.push(caLinkedDocument);
     }
 
     deleteCaLinkedDocument () {
