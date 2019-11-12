@@ -1,4 +1,4 @@
-// LINT_TAG 9832A91F74EA4BBEBAB319BDD08A7F32D35E4286C8C634688BEDA8FC86B3F02D
+// LINT_TAG 16CF17B68709AB4BEC710301BBD1A06FCE764E468F145AD099B2B8DEFF98EED
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,14 +68,14 @@ public class StgWorkOrderOperationStepsDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order Operation Steps: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             stgWorkOrderOperationSteps.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + stgWorkOrderOperationSteps.getWorkOrderOperationStepsId() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -159,7 +159,7 @@ public class StgWorkOrderOperationStepsDAO {
         stgWorkOrderOperationSteps.setOpControlOsp(stgWorkOrderOperationSteps.validate("OP_CONTROL_OSP", stgWorkOrderOperationSteps.getOpControlOsp(), 1, false, logId, agentInfo, agentLog, currentTime, logs));
     }
 
-    public Boolean saveOrUpdateGWOOperationSteps(GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew, long logId, List<AgentLogDTO> logs) {
+    public Boolean saveOrUpdateGWOOperationSteps(AgentInfoDTO agentInfo, GWorkOrderOperationSteps gWorkOrderOperationSteps, boolean isNew, long logId, List<AgentLogDTO> logs) {
         Transaction tx = null;
         Session session = sessionFactory.openSession();
         Boolean result = false;
@@ -174,7 +174,7 @@ public class StgWorkOrderOperationStepsDAO {
             if (tx != null) {
                 tx.rollback();
             }
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Failed to save work order operation steps: " + gWorkOrderOperationSteps.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
         } finally {
             session.close();

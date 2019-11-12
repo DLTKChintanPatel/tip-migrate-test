@@ -1,4 +1,4 @@
-// LINT_TAG C49FE7E2E3FF59431737DB6F7FA59CD347ED8BDCBA17D6A481302B984C9DFCBE
+// LINT_TAG 73FEF30FFFD445ABE13DF4A08A2CE3E363E02418335ADED707ED7B398F5557B3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,7 +46,7 @@ public class InterfaceReportsService extends InterfaceERPService {
             response = interfaceReportsDAO.processAgentRiWarning(agentInfo, logId, logs, agentName);
 
         } catch (Exception e) {
-            interfaceReportsDAO.pushExceptionLog(logs, logId, agentName, e);
+            interfaceReportsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed RI Warning");

@@ -1,4 +1,4 @@
-// LINT_TAG 3EEEFEC43F0832D171CD6127163E57D161ECA4D8A7FAF2BBE7771831BCFFFCE8
+// LINT_TAG 97683F96EC273C4AD03F7D9C84F4ED2815C9CC3146F36D3358A17FDF76526AD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -73,14 +73,14 @@ public class StgWorkOrderRouteHeaderDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order Route Header: " + stgWorkOrderRouteHeader.getWorkOrder(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             stgWorkOrderRouteHeader.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Work order: " + stgWorkOrderRouteHeader.getWorkOrder()+ "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
