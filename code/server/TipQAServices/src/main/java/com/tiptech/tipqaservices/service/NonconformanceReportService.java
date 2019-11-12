@@ -2107,6 +2107,8 @@ public class NonconformanceReportService {
         ArrayList<NcHistoryReportPrintDTO> ncHistoryList = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ncHistoryList.addAll(nonconformanceDAO.ncHistoryListForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits));
+        Boolean ipg = "partNumber".equals(request.getGroupBy());
+        ncHistoryList.stream().forEach( e -> e.setPartGroup(ipg) );
         JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(ncHistoryList);
         String sqlString = nonconformanceDAO.getNcHistoryReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");

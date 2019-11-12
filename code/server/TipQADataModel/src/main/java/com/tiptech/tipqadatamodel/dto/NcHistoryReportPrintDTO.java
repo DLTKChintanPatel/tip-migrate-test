@@ -15,6 +15,8 @@ public class NcHistoryReportPrintDTO {
     private String ncStatus;
     private Date dueDate;
     private String groupByValue;
+    private String ncSupplier;
+    private Boolean partGroup;
 
     public String getNcnumber() {
         return ncnumber;
@@ -87,5 +89,20 @@ public class NcHistoryReportPrintDTO {
     public void setGroupByValue(String groupByValue) {
         this.groupByValue = groupByValue;
     }
-    
+
+    public String getNcSupplier() {
+        return ncSupplier;
+    }
+
+    public void setNcSupplier(String ncSupplier) {
+        this.ncSupplier = ncSupplier;
+    }
+
+    public Boolean getPartGroup() {
+        return partGroup;
+    }
+
+    public void setPartGroup(Boolean partGroup) {
+        this.partGroup = partGroup;
+    }
 }
