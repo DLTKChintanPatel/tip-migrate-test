@@ -1,3 +1,4 @@
+// LINT_TAG BC202DE00268545643C4FA3DE0BAD2F0410E4E64F5FE19FD02CE1C91566D96AA
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -18,6 +19,6 @@ let partCriticalityFindFormModule = angular.module('partcriticalityfindform', [
     'attachmentBar',
     'documentBar',
 ])
-.directive('tippartcriticalityfindform', partCriticalityFindFormComponent);
+    .directive('tippartcriticalityfindform', partCriticalityFindFormComponent);
 
 export default partCriticalityFindFormModule;
