@@ -1,4 +1,4 @@
-// LINT_TAG DA925FC5D7E107387179A4A406EF6F99AB85451FB19203919BB6A022D0C04AE0
+// LINT_TAG E99A9D21539287D7273AEDFC2EB61CAA565995E83389922E3987DC935A652E98
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -364,9 +364,12 @@ class WOOpStepRelController extends WorkInstructionController {
             "textEdited":             false,
 
         };
-        this.opStepListGridData.push(params);
-        this.selectedStepIndex = this.opStepListGridData.length - 1;
-        this.selectedStep = this.opStepListGridData[this.selectedStepIndex];
+        this.selectedStepIndex = this.selectedStepIndex != null ? this.selectedStepIndex + 1 : this.opStepListGridData.length;
+        if (this.selectedStepIndex > this.opStepListGridData.length) {
+            this.selectedStepIndex = this.opStepListGridData.length;
+        }
+        this.opStepListGridData.splice(this.selectedStepIndex, 0, params);
+        this.selectedStep = params;
         this.newRec = this.selectedStepIndex;
         let dataGrid = getGridInstance(this.workOrderStepGridContainer);
         dataGrid.selectRowsByIndexes(this.selectedStepIndex);
@@ -615,8 +618,10 @@ class WOOpStepRelController extends WorkInstructionController {
             if (self.opRecordedEdited == false) {
                 self.selectedStepIndex = self.opStepListGridData.indexOf(e.selectedRowsData[0]);
                 self.selectedStep = self.opStepListGridData[self.selectedStepIndex];
-                self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
-                this.getSpecificInstructionList(self.selectedStep, false);
+                if (!self.objectIsEmpty(self.opStepListGridData)) {
+                    self.getOperationNotesData(self.opStepListGridData[self.selectedStepIndex]);
+                    this.getSpecificInstructionList(self.selectedStep, false);
+                }
             } else {
                 e.component.selectRowsByIndexes(self.selectedStepIndex);
             }
