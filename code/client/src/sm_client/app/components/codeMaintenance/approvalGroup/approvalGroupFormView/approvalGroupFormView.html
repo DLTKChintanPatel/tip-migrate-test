@@ -31,6 +31,9 @@
                 <input type="checkbox" ng-disabled="vm.screenIsViewOnly" ng-model="vm.segmentRecord.sendReminderEmail" ng-true-value="'T'" ng-false-value="'F'" ng-change="vm.dataModified();">    
                 <label class="wrap-lablel" style="width:170px;" ng-attr-title="{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}">{{vm.vari[0].SEND_REMINDER_TO_LAST_ACTION}}</label>
             </div>
+            <div class="equal-margin">
+                <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].APPROVAL_GROUP_EMAIL_RELATIONS}}">{{vm.vari[0].APPROVAL_GROUP_EMAIL_RELATIONS}}</label>
+            </div>
         </div>
     </div>
     <div class="Header-drawable-wrapper">
