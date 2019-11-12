@@ -752,6 +752,5 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeRptTypeRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmTypeExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CfgWorkOrdersExclusion.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/PsPwadmin.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
