@@ -9385,3 +9385,4 @@ DMCATEGORY_IS_NOT_VALID = DM Category is not valid
 DUPLICATE_PROCEDURE_CODE_EXIST = A duplicate Common Calibration Criteria Relation already exists. Please re-enter.
 DUPLICATE_REPORT_TYPE_RELATION = Duplicate Report Type Relation
 INVALID_PROCESS_REPORT_TYPE = invalid Process Report Type
+FIND_REPAIR_ORDER = Find Repair Order
