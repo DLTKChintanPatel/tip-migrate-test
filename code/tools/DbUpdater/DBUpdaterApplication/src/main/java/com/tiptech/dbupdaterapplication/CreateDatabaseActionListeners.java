@@ -3,15 +3,29 @@ package com.tiptech.dbupdaterapplication;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
 
 import javax.swing.JButton;
 import javax.swing.JOptionPane;
 import javax.swing.JTabbedPane;
 import javax.swing.JTextArea;
+import javax.xml.parsers.DocumentBuilder;
+import javax.xml.parsers.DocumentBuilderFactory;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.InputStream;
 import java.sql.Connection;
+import java.sql.DatabaseMetaData;
+import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Enumeration;
+import java.util.List;
+import java.util.jar.JarEntry;
+import java.util.jar.JarFile;
 
 public class CreateDatabaseActionListeners implements ActionListener {
     private CreateNewDatabase createNewDatabaseGUI;
@@ -186,6 +200,8 @@ public class CreateDatabaseActionListeners implements ActionListener {
                 return;
             }
 
+            getDatabaseCreateSummary(connectionSettings);
+
             if(saveConnection) {
                 try {
                     DatabaseConnection.saveConnection(connectionSettings);
@@ -246,15 +262,171 @@ public class CreateDatabaseActionListeners implements ActionListener {
     private void createDatabaseTablesFromHibernateFiles(ConnectionSettings connectionSettings) {
         try {
             SessionFactory sessionFactory = DatabaseConnection.getSessionFactoryForConfiguration(connectionSettings);
-            Session session = sessionFactory.openSession();
-            Transaction transaction = session.beginTransaction();
-
-            transaction.commit();
-            Log.appendLog("Database tables created successfully");
             sessionFactory.close();
-            session.close();
+            Log.appendLog("Database tables created successfully");
         } catch (Exception e) {
             Log.appendLog("Error to creating database tables for hibernate file : "+ e.getMessage());
+        }
+    }
+
+    private void getDatabaseCreateSummary(ConnectionSettings connectionSettings){
+        try {
+            Log.appendLog("\n\nGenerating table create summary from hibernet file... \n");
+            List<String> databaseTableNameList = getDatabaseTableList(connectionSettings);
+            List<String> hibernetTableNameList = getDatabaseTablesFromHibernetFiles();
+
+            Log.appendLog("Table create summary from hibernet file: \n");
+            Log.appendLog("Total hibernet file to create database table: "+hibernetTableNameList.size()+" \n");
+            Log.appendLog("Total created table from hibernet file: "+databaseTableNameList.size()+" \n");
+            Log.appendLog("----------------------------------------------------------------------------------------- \n");
+            Log.appendLog("The following tables are created successfully from hibernet files:");
+            printList(databaseTableNameList);
+
+            Log.appendLog("\n\n\nThe following tables are failed to create from hibernet files:");
+            hibernetTableNameList.removeAll( databaseTableNameList );
+            printList(hibernetTableNameList);
+
+        }catch (Exception e){
+            Log.appendLog("Error to generate database creating summary from hibernate file : "+ e.getMessage());
+        }
+    }
+
+    private List<String> getDatabaseTableList (ConnectionSettings connectionSettings) throws Exception{
+        if(connectionSettings == null) throw new Exception("no connection");
+
+        List<String> tableNameList = new ArrayList<>();
+
+        try {
+            Connection connection = DatabaseConnection.makeConnection(connectionSettings);
+            DatabaseMetaData metadata = connection.getMetaData();
+            String[] types = {"TABLE"};
+            String schemaName = connection.getSchema();
+            String catalogName = connection.getCatalog();
+            ResultSet tableResults = metadata.getTables(catalogName, schemaName, null, types);
+
+            while (tableResults.next()) {
+                String tableName =  tableResults.getString(3);
+                tableNameList.add(tableName);
+            }
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
+
+        return tableNameList;
+    }
+
+    private List<String>  getDatabaseTablesFromHibernetFiles(){
+        List<String> hibernetTableNameList = new ArrayList<>();
+        List<File> list = new ArrayList<>();
+
+        try {
+            String folderPath = Settings.directory + "\\WEB-INF\\lib";
+            if (Settings.os.contains("linux")) {
+                folderPath = folderPath.replaceAll("\\\\", "/");
+            }
+            File libFolder = new File(folderPath);
+            if (!libFolder.exists()) {
+                showError(folderPath + "Directory Not Found");
+                return hibernetTableNameList;
+            }
+            File[] listOfFiles = libFolder.listFiles();
+            if (listOfFiles == null) {
+                showError("No Files in Directory");
+                return hibernetTableNameList;
+            }
+
+            String xmlFolderPath = null;
+            final String domainPath = "com/tiptech/tipqadatamodel/domain";
+
+            for (File file : listOfFiles) {
+                if (file.getName().toLowerCase().contains("tipqadatamodel")) {
+                    xmlFolderPath = Settings.directory + "\\WEB-INF\\domainXmlFiles";
+                    if (Settings.os.contains("linux")) {
+                        xmlFolderPath = xmlFolderPath.replaceAll("\\\\", "/");
+                    }
+                    File createDir = new File(xmlFolderPath);
+                    createDir.mkdirs();
+                    final JarFile jar = new JarFile(file);
+                    final Enumeration<JarEntry> entries = jar.entries();
+                    while (entries.hasMoreElements()) {
+                        JarEntry entry = entries.nextElement();
+                        final String name = entry.getName();
+                        final String pathName = name.replaceAll("/", "\\\\");
+                        final String fileName = pathName.substring(pathName.lastIndexOf("\\") + 1);
+                        String xmlFilePath = xmlFolderPath + File.separator + fileName;
+                        if (Settings.os.contains("linux")) {
+                            xmlFilePath = xmlFilePath.replaceAll("\\\\", "/");
+                        }
+                        if ((name.startsWith(domainPath + "/")) && (name.endsWith("xml"))) { //filter according to the path
+                            System.out.println(name);
+                            try (InputStream inputStream = jar.getInputStream(entry);
+                                 FileOutputStream outputStream = new FileOutputStream(xmlFilePath);) {
+                                int fileData = inputStream.read();
+                                while (fileData != -1) {
+                                    outputStream.write(fileData);
+                                    fileData = inputStream.read();
+                                }
+                            }
+                        }
+                    }
+                    jar.close();
+                    break;
+                }
+            }
+            if (xmlFolderPath == null) {
+                showError("TipQaDataModel.jar Not Found");
+                return hibernetTableNameList;
+            }
+            File domainFolder = new File(xmlFolderPath);
+            if (!domainFolder.exists()) {
+                showError("Directory Not Found: " + domainFolder);
+            }
+
+            File[] listofHbmFiles = domainFolder.listFiles();
+            if (listofHbmFiles == null) {
+                showError("No Files to Compare");
+                return hibernetTableNameList;
+            }
+            for (File hbmFile : listofHbmFiles) {
+                if (hbmFile.isFile()) {
+                    String[] fileExtension = hbmFile.getName().split("\\.");
+                    if (fileExtension[fileExtension.length - 1].equals("xml") &&
+                            !("DmTaskCode.hbm.xml".equals(hbmFile.getName())) && //This file is being compared as GTaskCode
+                            !("GEscalationDocument.hbm.xml".equals(hbmFile.getName())) && //This file is being compared as DmDocument
+                            !("GEscalationDocumentHist.hbm.xml".equals(hbmFile.getName())) && //This file is being compared as DmDocumentHist
+                            !("GEscalationDocumentToKeyword.hbm.xml".equals(hbmFile.getName()))) { //This files is being compared as DmDocumentToKeyword
+
+                        list.add(hbmFile);
+                    }
+                }
+            }
+
+            long totalScriptDone = list.parallelStream().peek( hbmFile ->{
+                try{
+                    DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+                    DocumentBuilder builder = factory.newDocumentBuilder();
+                    Document doc = builder.parse(hbmFile);
+                    doc.getDocumentElement().normalize();
+                    Element classNode = (Element) doc.getElementsByTagName("class").item(0);
+                    String tableName = classNode.getAttribute("table");
+                    hibernetTableNameList.add(tableName);
+                }catch (Exception e){
+                    System.out.println(e.getMessage());
+                }
+            }).count();
+
+            System.out.println("Total Script done: " + totalScriptDone);
+
+        }catch (Exception e){
+            System.out.println(e.getMessage());
+        }
+
+        return hibernetTableNameList;
+    }
+
+    private void printList(List<String> list){
+        for(String element : list){
+            Log.appendLog(element);
         }
     }
 }
