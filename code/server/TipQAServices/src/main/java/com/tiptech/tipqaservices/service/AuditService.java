@@ -486,6 +486,9 @@ public class AuditService {
                     if(!isNullorEmpty(amRecord.getIsTextRevised()) && amRecord.getIsTextRevised().equalsIgnoreCase("T")){
                         amRecord.setObjCommentMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getObjCommentText(), amRecord.getObjCommentMtsn()));  
                     }
+                    if(!isNullorEmpty(amRecord.getIsAuditRemarkTextRevised()) && amRecord.getIsAuditRemarkTextRevised().equalsIgnoreCase("T")){
+                        amRecord.setInspMtsn(memoService.saveMemo("AM", amRecord.getBusinessUnit(), amRecord.getAuditRemarksText(), amRecord.getInspMtsn()));  
+                    }
                     amRecord.setIsTextRevised("F");
                     if(request.isIsAuditCreating()){
                         this.initializeAuditRecord(req, amRecord);

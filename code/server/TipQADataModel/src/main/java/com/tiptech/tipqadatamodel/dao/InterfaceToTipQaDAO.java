@@ -1,4 +1,4 @@
-// LINT_TAG 576D21EB5D6F723DB3DB56ABC13DD80FCC0AB0DEAFDDE3533BADE546B537410B
+// LINT_TAG CAB003FF38E0F126E18B9167946B4F083F99D14E2EC26202A1F6CFF54DD57904
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2888,6 +2888,9 @@ public class InterfaceToTipQaDAO {
         gVendorSites.setIacEanUcc7("F");
         gVendorSites.setIacEanUcc8("F");
         gVendorSites.setIacEanUcc9("F");
+        gVendorSites.setBypassFaiEngineering("F");
+        gVendorSites.setBypassFaiManufacturing("F");
+        gVendorSites.setBypassFaiRepair("F");
         return gVendorSites;
     }
 
@@ -3035,6 +3038,9 @@ public class InterfaceToTipQaDAO {
                             vendorSites.setIacEanUcc8("F");
                             vendorSites.setIacEanUcc9("F");
                             vendorSites.setCodeUsedForUid("C");
+                            vendorSites.setBypassFaiEngineering("F");
+                            vendorSites.setBypassFaiManufacturing("F");
+                            vendorSites.setBypassFaiRepair("F");
                         } else {
                             String[] defaultProperties = {"setSubtierType"};
                             propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))

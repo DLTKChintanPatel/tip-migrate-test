@@ -1,4 +1,4 @@
-// LINT_TAG 2EC7885313D709B8F5075FE5B9C5292F3CE4E1E36EDB2D5AB6172E4B5C5AE9C
+// LINT_TAG 2D00873E505EA439876BD4930935394C18048769CDC242110395094E6AFFECE7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -651,6 +651,9 @@ public class SupplierMasterService {
         siteCreateReq.setIacEanUcc8( "F" );
         siteCreateReq.setIacEanUcc9( "F" );
         siteCreateReq.setCodeUsedForUid( "F" );
+        siteCreateReq.setBypassFaiEngineering( "F" );
+        siteCreateReq.setBypassFaiManufacturing( "F" );
+        siteCreateReq.setBypassFaiRepair( "F" );
         SiteDetailsCreateOrUpdateResponseDTO result = this.createOrUpdateSiteDetails( siteCreateReq );
         if ( !isNullorEmpty( result.getMessage() ) ) {
             response.setMessage( result.getMessage() );
