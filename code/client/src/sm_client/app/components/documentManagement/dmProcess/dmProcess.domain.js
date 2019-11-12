@@ -1,4 +1,4 @@
-// LINT_TAG CC9A54A7748DA1F2C4F6549AA4C3478F9CF638589899D81E45FF61CA65ED4A7E
+// LINT_TAG 90972A5D13BA7C3498572DDC18748E1278781853C4ED26E817B1BC1044496E94
 'use strict';
 import $log from 'hlog';
 
@@ -72,7 +72,7 @@ class DmProcessDomain {
             "filename":                    filename,
             "isApprovalAttachmentRevised": "F",
             "isApprovalTextRevised":       "F",
-            "isFillInTemplate":            "F",
+            "isFillInTemplate":            dmType.type.useAsFillInTemplate == 'T' ? "T" : "F",
             "isVerified":                  "F",
             "parentDocument":              "F",
             "revision":                    1,
