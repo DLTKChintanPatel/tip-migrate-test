@@ -1,4 +1,4 @@
-// LINT_TAG EE2D6EA8C6458563B58A38939DFDC70A3108B32B3EE59576FD4F76E8FD40954B
+// LINT_TAG A577DA01BA8B0942AD03624D82C68DE130A7E2195F90728206A0DE834F4B461B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TmPersonnelAudit;
@@ -32,7 +32,7 @@ public class TmPersonnelAuditDAO {
             session.saveOrUpdate(tmPersonnelAudit);
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "saveOrUpdate TmPersonnelAudit record: Exception " + e.getMessage(), logs);
         } finally {
             session.close();

@@ -1,4 +1,4 @@
-// LINT_TAG CE13FDE887A72D743BA3341111F5CD326124A4642324BBFBDAFB54190E5D534D
+// LINT_TAG 389E3B3BC16E6D08AA1565227A2D329257046057A9BF713166E4CD48EDFCA018
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,7 +127,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             response = interfaceCronsDAO.processAgentRiRoutings(agentInfo, logId, logs, agentName);
 
         } catch (Exception e) {
-            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Ri Routings");
@@ -153,7 +153,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             processAgentEscalationForAm(agentInfo);
         
         } catch (Exception e) {
-            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
             response = false;
         } finally {
             agentLog.pushAgentLog(logs, true);
@@ -823,11 +823,11 @@ public class InterfaceCronsService extends InterfaceERPService {
             interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
             if (req != null && req.validate()) {
                 supplierPerformanceService.calculateSupplierRating(req);
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Supplier Performance Calculated.", logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Supplier Performance Calculated.", logs);
                 response = true;
             }
         } catch (Exception e) {
-            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed SR Monthly Result");
@@ -849,7 +849,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             response = interfaceCronsDAO.processAgentDpmResult(agentInfo, logId, logs, agentName);
 
         } catch (Exception e) {
-            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed DPM Results");
@@ -871,7 +871,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             response = interfaceCronsDAO.processAgentPODetail(agentInfo, logId, logs, agentName);
 
         } catch (Exception e) {
-            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed PO Detail");
@@ -893,7 +893,7 @@ public class InterfaceCronsService extends InterfaceERPService {
             response = interfaceCronsDAO.processAgentAutoSamp(agentInfo, logId, logs, agentName);
 
         } catch (Exception e) {
-            interfaceCronsDAO.pushExceptionLog(logs, logId, agentName, e);
+            interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Auto Sampling");

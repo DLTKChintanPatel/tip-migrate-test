@@ -1,4 +1,4 @@
-// LINT_TAG 7D5383940E0E403C37B4354C8295C2BD85ACF3F68958E1D56616545D77952A11
+// LINT_TAG 878B39BB8C10FB30D580412B7CA0811F3B9F34696BEA0F0FAC1F9612D463E79C
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;
@@ -49,7 +49,7 @@ public class StgPersonnelDAO {
             }
             response = true;
         } catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Personnel record: " + personnel.getFirstname() + "; Exception: " + e.getMessage(), logs);
         } finally {
             session.close();

@@ -376,7 +376,7 @@
                 <comment>When set (T)rue, activate MIL-PRF-38534F Class</comment>
             </column>
         </property>
-        <property name="dfltItemMasterDefectLimit" type="boolean">
+        <property name="dfltItemMasterDefectLimit" type="long">
             <column name="DFLT_ITEM_MASTER_DEFECT_LIMIT" not-null="true" precision="1" scale="0">
                 <comment>Default Item Master Defect limit for MIL-PRF-38534F Class Assurance.</comment>
             </column>
@@ -439,10 +439,10 @@
         <property name="activateExcessiveDelidding" type="string">
             <column length="1" name="ACTIVATE_EXCESSIVE_DELIDDING" not-null="true"/>
         </property>
-        <property name="dfltItemMasterReworkLimit" type="boolean">
+        <property name="dfltItemMasterReworkLimit" type="long">
             <column name="DFLT_ITEM_MASTER_REWORK_LIMIT" not-null="true" precision="1" scale="0"/>
         </property>
-        <property name="dfltItemMasterDelidLimit" type="boolean">
+        <property name="dfltItemMasterDelidLimit" type="long">
             <column name="DFLT_ITEM_MASTER_DELID_LIMIT" not-null="true" precision="1" scale="0"/>
         </property>
         <property name="allowAdhocMeasurements" type="string">
@@ -659,6 +659,12 @@
         </property>
         <property name="allowMultiTime" type="string">
             <column length="1" name="ALLOW_MULTI_TIME"/>
+        </property>
+        <property name="serialNum" type="string">
+            <column length="40" name="SERIAL_NUM"></column>
+        </property>
+        <property name="portalHelpFile" type="string">
+            <column length="255" name="PORTAL_HELP_FILE"></column>
         </property>
     </class>
 </hibernate-mapping>
