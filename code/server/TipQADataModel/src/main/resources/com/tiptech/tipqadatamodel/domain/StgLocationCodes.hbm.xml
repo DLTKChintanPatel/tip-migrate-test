@@ -32,7 +32,7 @@
           <column name="APPLIES_TO_RI" length="1" not-null="true"/>
         </property>
         <property name="hostLastModifiedDate" type="timestamp">
-          <column name="HOST_LAST_MODIFIED_DATE" length="8"/>
+          <column name="HOST_LAST_MODIFIED_DATE" length="7"/>
         </property>
         <property name="hostLastImportDate" type="timestamp">
           <column name="HOST_LAST_IMPORT_DATE" length="8" not-null="true"/>

@@ -1,4 +1,4 @@
-// LINT_TAG D6632D2B98BA62E3DDCDC04A2A2FA599C5A1E039B8829F005B677C9C37BE429E
+// LINT_TAG FC11510FD68843AD05A35EB1B391ED57817CBE960D114EB5C1FF25F616A3C54F
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -34,18 +34,15 @@ public class IntReceiver  extends DomainBase {
      private BigDecimal lotQty;
      private Date dateRec;
      private Date dueDate;
-     private Date shelfLifeExpire;
      private BigDecimal purchPrice;
      private String factoryCode;
      private String location;
-     private String isSerialized;
      private String transType;
      private String RStatus;
      private String warehouse;
      private Date dateCompleted;
      private String partBuyer;
      private Long hostPoKey;
-     private String isLotControlled;
      private String siteCode;
      private String unitOfMeasure;
      private String inspPriority;
@@ -66,17 +63,15 @@ public class IntReceiver  extends DomainBase {
     }
 
 	
-    public IntReceiver(long intReceiverPk, long intReceiverSn, String receiverNum, String businessUnit, String isSerialized, String transType, String RStatus, String isLotControlled) {
+    public IntReceiver(long intReceiverPk, long intReceiverSn, String receiverNum, String businessUnit, String transType, String RStatus) {
         this.intReceiverPk = intReceiverPk;
         this.intReceiverSn = intReceiverSn;
         this.receiverNum = receiverNum;
         this.businessUnit = businessUnit;
-        this.isSerialized = isSerialized;
         this.transType = transType;
         this.RStatus = RStatus;
-        this.isLotControlled = isLotControlled;
     }
-    public IntReceiver(long intReceiverPk, long intReceiverSn, String receiverNum, String businessUnit, String partNumber, String partRevision, String supplier, String manufacturer, String project, String poNumber, Long lineNumber, String commRefNum, String hostOrderNumber, String inspRequired, BigDecimal lotQty, Date dateRec, Date dueDate, Date shelfLifeExpire, BigDecimal purchPrice, String factoryCode, String location, String isSerialized, String transType, String RStatus, String warehouse, Date dateCompleted, String partBuyer, Long hostPoKey, String isLotControlled, String siteCode, String unitOfMeasure, String inspPriority, Boolean errorCode, Clob errorMsg, String mfgPartNumber, String supplierPartNumber, Long receiptLine) {
+    public IntReceiver(long intReceiverPk, long intReceiverSn, String receiverNum, String businessUnit, String partNumber, String partRevision, String supplier, String manufacturer, String project, String poNumber, Long lineNumber, String commRefNum, String hostOrderNumber, String inspRequired, BigDecimal lotQty, Date dateRec, Date dueDate, BigDecimal purchPrice, String factoryCode, String location, String transType, String RStatus, String warehouse, Date dateCompleted, String partBuyer, Long hostPoKey, String siteCode, String unitOfMeasure, String inspPriority, Boolean errorCode, Clob errorMsg, String mfgPartNumber, String supplierPartNumber, Long receiptLine) {
        this.intReceiverPk = intReceiverPk;
        this.intReceiverSn = intReceiverSn;
        this.receiverNum = receiverNum;
@@ -94,18 +89,15 @@ public class IntReceiver  extends DomainBase {
        this.lotQty = lotQty;
        this.dateRec = dateRec;
        this.dueDate = dueDate;
-       this.shelfLifeExpire = shelfLifeExpire;
        this.purchPrice = purchPrice;
        this.factoryCode = factoryCode;
        this.location = location;
-       this.isSerialized = isSerialized;
        this.transType = transType;
        this.RStatus = RStatus;
        this.warehouse = warehouse;
        this.dateCompleted = dateCompleted;
        this.partBuyer = partBuyer;
        this.hostPoKey = hostPoKey;
-       this.isLotControlled = isLotControlled;
        this.siteCode = siteCode;
        this.unitOfMeasure = unitOfMeasure;
        this.inspPriority = inspPriority;
@@ -275,13 +267,7 @@ public class IntReceiver  extends DomainBase {
     public void setDueDate(Date dueDate) {
         this.dueDate = dueDate;
     }
-    public Date getShelfLifeExpire() {
-        return this.shelfLifeExpire;
-    }
     
-    public void setShelfLifeExpire(Date shelfLifeExpire) {
-        this.shelfLifeExpire = shelfLifeExpire;
-    }
     public BigDecimal getPurchPrice() {
         return this.purchPrice;
     }
@@ -303,13 +289,7 @@ public class IntReceiver  extends DomainBase {
     public void setLocation(String location) {
         this.location = location;
     }
-    public String getIsSerialized() {
-        return this.isSerialized;
-    }
     
-    public void setIsSerialized(String isSerialized) {
-        this.isSerialized = isSerialized;
-    }
     public String getTransType() {
         return this.transType;
     }
@@ -352,13 +332,7 @@ public class IntReceiver  extends DomainBase {
     public void setHostPoKey(Long hostPoKey) {
         this.hostPoKey = hostPoKey;
     }
-    public String getIsLotControlled() {
-        return this.isLotControlled;
-    }
     
-    public void setIsLotControlled(String isLotControlled) {
-        this.isLotControlled = isLotControlled;
-    }
     public String getSiteCode() {
         return this.siteCode;
     }
