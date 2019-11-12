@@ -1,4 +1,4 @@
-// LINT_TAG 8E8E391D34EA99CDC6B680343454D621843E74F507DCA1D4E7F3C71C31B1239C
+// LINT_TAG 1F0E79BE2970163D78DAEFA2C4FF41455B4103F6BAB8DEC6C6A47CF87A84A2F3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -198,7 +198,7 @@ public class AgentLog {
                     break;
                 default: break;
             }
-        } else {
+        } else if (agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.ORACLE.getValue()) || agentInfo.getMrpType().equals(EnumTypes.MRP_TYPE.DELTEK.getValue())){
             logOption = BACKGROUND_AGENT_LOG_OPTION.getType(agentInfo.getAgentOptions().interfaceAgentOptions.errorLoggingName);
         }
 

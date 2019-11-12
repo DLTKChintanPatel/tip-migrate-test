@@ -1,4 +1,4 @@
-// LINT_TAG CD0E61BE61BF88B590CF06DA33C664416A7BA8092D489951837EDB700396CA68
+// LINT_TAG 55861ED28F415944F5D2530068E86E4B72EC4278820958B16D98394B9DE22775
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -49,8 +49,7 @@ public class InterfaceSAPToTipQaDAO {
 
             if (!isNull(commodity)) {
                 try {
-                    logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(), "Commodity record: " + commodity.getCommRefNum()));
-
+                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Commodity record: "+ commodity.getCommRefNum());
                     commodity.setTransType("A");
                     commodity.setrStatus("A");  //MSGFN
                     commodity.setBusinessUnit(agentInfo.getBusinessUnit());

@@ -1,4 +1,4 @@
-// LINT_TAG 4550EA2710FB96D9B5E5AE2743E77D6C934B545857C17F10AD593122F83CD22F
+// LINT_TAG 576D21EB5D6F723DB3DB56ABC13DD80FCC0AB0DEAFDDE3533BADE546B537410B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2147,9 +2147,9 @@ public class InterfaceToTipQaDAO {
         }
     }
 
-    private void updateLowerRevisions(List<Object[]> upperConfigs, List<Object[]>lowerConfigs,String workOrder, String busninessUnit, Long logId, List<AgentLogDTO> logs  )  throws  Exception{
+    private void updateLowerRevisions(AgentInfoDTO agentInfo, List<Object[]> upperConfigs, List<Object[]>lowerConfigs,String workOrder, String busninessUnit, Long logId, List<AgentLogDTO> logs  )  throws  Exception{
 
-        agentLog.addAgentLogDetails( logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "Before applying PickList records to configurations for Work Order, "+ workOrder, logs);
 
         for(Object[] upper : upperConfigs) {
@@ -2166,7 +2166,7 @@ public class InterfaceToTipQaDAO {
             }
         }
 
-        agentLog.addAgentLogDetails( logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                 "After applying PickList records to configurations for Work Order, "+ workOrder, logs);
     }
 
@@ -2252,7 +2252,7 @@ public class InterfaceToTipQaDAO {
                 }
             }
         }
-        updateLowerRevisions(upperConfigurations, lowerConfigurations, gWorkOrdersPickList.getWorkOrder(), businessUnit, logId, logs);
+        updateLowerRevisions(agentInfo, upperConfigurations, lowerConfigurations, gWorkOrdersPickList.getWorkOrder(), businessUnit, logId, logs);
     }
 
     private void explodePicklist(AgentInfoDTO agentInfo, Object[] lowerConfig, List<Object[]> upperConfigurations, BigDecimal qtyPerLine,
