@@ -1,4 +1,4 @@
-// LINT_TAG EB28B74BD47D50FF8C4CEE58CF3D19CC5F67D5F8EBFF24B78AE1F94544DA2B4C
+// LINT_TAG B5DA56B731BA551E669BB1FDDB33D5E4E27661E7A243B348B6998AF2F9BE6DE9
 'use strict';
 import $log from 'hlog';
 import { openLoginIdFindForm } from '../../../../common/loginIdFindForm/loginIdFindForm.controller';
@@ -178,9 +178,10 @@ class CheckInTransactionController extends ComponentController {
     getRequestEmployee() {
         if (this.domain.stateChanging) {
             return;
-        // } else if (this.domain.header.loginId == null || this.domain.header.loginId == "") {
-        //     this.domain.requestingEmployee = {};
-        //     this.validateEmployee();
+        } else if (this.domain.header.loginId == null || this.domain.header.loginId == "" || this.domain.header.loginId == undefined) {
+            //nothing user should beable to nav if no login id exists and should bebale to use screen
+            // this.domain.requestingEmployee = {};
+            // this.validateEmployee();
         } else if (this.domain.requestingEmployee.loginId == this.domain.header.loginId) {
             this.domain.header = {
                 ...this.domain.requestingEmployee
