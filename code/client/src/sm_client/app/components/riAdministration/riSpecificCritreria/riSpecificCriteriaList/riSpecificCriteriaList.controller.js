@@ -1,4 +1,4 @@
-// LINT_TAG 15AA29C6417EE2B58F5E7CEA4B03008BA9A6654B4FF589A604CF9DBB2B68A806
+// LINT_TAG 2AFC41431AB3047F727514531EED558C38D23BFD8A780795F9FB6738B25A2EC2
 'use strict';
 import $log from 'hlog';
 import SpecificCriteriaController from '../riSpecificCriteria.controller';
@@ -176,7 +176,7 @@ class SpecificCriteriaListController extends SpecificCriteriaController {
         gridConfig.onInitNewRow = ( e ) => {
             $log.info( 'onInitNewRow', e );
         };
-        gridConfig.stateStoring = initGridStateStoring( self, self.riSpecificCriteriaListGridContainer, self.riSpecificCriteriaListGenericName );
+        // gridConfig.stateStoring = initGridStateStoring( self, self.riSpecificCriteriaListGridContainer, self.riSpecificCriteriaListGenericName );
         gridConfig.onToolbarPreparing = ( e ) => {
             getToolBarConfig( e, self, self.riSpecificCriteriaListGridContainer, self.riSpecificCriteriaListGenericName, self.gridConfigList, self.vari[0], self.qyeryButton );
             //Add pivot grid button
