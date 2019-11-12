@@ -1,8 +1,7 @@
 package com.tiptech.dbupdaterapplication;
 
-import org.hibernate.Session;
+import com.tiptech.tipqadatamodel.domain.DomainBase;
 import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
@@ -17,6 +16,7 @@ import java.awt.event.ActionListener;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.InputStream;
+import java.net.URL;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.ResultSet;
@@ -320,58 +320,52 @@ public class CreateDatabaseActionListeners implements ActionListener {
         List<File> list = new ArrayList<>();
 
         try {
-            String folderPath = Settings.directory + "\\WEB-INF\\lib";
+            //finding TipQADataModel-x.x.x.jar file on behalf of DomainBase class
+            String folderPath = getJarFilePath(DomainBase.class);
+
             if (Settings.os.contains("linux")) {
                 folderPath = folderPath.replaceAll("\\\\", "/");
             }
-            File libFolder = new File(folderPath);
-            if (!libFolder.exists()) {
+            File file = new File(folderPath);
+            if (!file.exists()) {
                 showError(folderPath + "Directory Not Found");
-                return hibernetTableNameList;
-            }
-            File[] listOfFiles = libFolder.listFiles();
-            if (listOfFiles == null) {
-                showError("No Files in Directory");
                 return hibernetTableNameList;
             }
 
             String xmlFolderPath = null;
             final String domainPath = "com/tiptech/tipqadatamodel/domain";
 
-            for (File file : listOfFiles) {
-                if (file.getName().toLowerCase().contains("tipqadatamodel")) {
-                    xmlFolderPath = Settings.directory + "\\WEB-INF\\domainXmlFiles";
+            if (file.getName().toLowerCase().contains("tipqadatamodel")) {
+                xmlFolderPath = Settings.directory + "\\WEB-INF\\domainXmlFiles";
+                if (Settings.os.contains("linux")) {
+                    xmlFolderPath = xmlFolderPath.replaceAll("\\\\", "/");
+                }
+                File createDir = new File(xmlFolderPath);
+                createDir.mkdirs();
+                final JarFile jar = new JarFile(file);
+                final Enumeration<JarEntry> entries = jar.entries();
+                while (entries.hasMoreElements()) {
+                    JarEntry entry = entries.nextElement();
+                    final String name = entry.getName();
+                    final String pathName = name.replaceAll("/", "\\\\");
+                    final String fileName = pathName.substring(pathName.lastIndexOf("\\") + 1);
+                    String xmlFilePath = xmlFolderPath + File.separator + fileName;
                     if (Settings.os.contains("linux")) {
-                        xmlFolderPath = xmlFolderPath.replaceAll("\\\\", "/");
+                        xmlFilePath = xmlFilePath.replaceAll("\\\\", "/");
                     }
-                    File createDir = new File(xmlFolderPath);
-                    createDir.mkdirs();
-                    final JarFile jar = new JarFile(file);
-                    final Enumeration<JarEntry> entries = jar.entries();
-                    while (entries.hasMoreElements()) {
-                        JarEntry entry = entries.nextElement();
-                        final String name = entry.getName();
-                        final String pathName = name.replaceAll("/", "\\\\");
-                        final String fileName = pathName.substring(pathName.lastIndexOf("\\") + 1);
-                        String xmlFilePath = xmlFolderPath + File.separator + fileName;
-                        if (Settings.os.contains("linux")) {
-                            xmlFilePath = xmlFilePath.replaceAll("\\\\", "/");
-                        }
-                        if ((name.startsWith(domainPath + "/")) && (name.endsWith("xml"))) { //filter according to the path
-                            System.out.println(name);
-                            try (InputStream inputStream = jar.getInputStream(entry);
-                                 FileOutputStream outputStream = new FileOutputStream(xmlFilePath);) {
-                                int fileData = inputStream.read();
-                                while (fileData != -1) {
-                                    outputStream.write(fileData);
-                                    fileData = inputStream.read();
-                                }
+                    if ((name.startsWith(domainPath + "/")) && (name.endsWith("xml"))) { //filter according to the path
+                        System.out.println(name);
+                        try (InputStream inputStream = jar.getInputStream(entry);
+                             FileOutputStream outputStream = new FileOutputStream(xmlFilePath);) {
+                            int fileData = inputStream.read();
+                            while (fileData != -1) {
+                                outputStream.write(fileData);
+                                fileData = inputStream.read();
                             }
                         }
                     }
-                    jar.close();
-                    break;
                 }
+                jar.close();
             }
             if (xmlFolderPath == null) {
                 showError("TipQaDataModel.jar Not Found");
@@ -428,5 +422,21 @@ public class CreateDatabaseActionListeners implements ActionListener {
         for(String element : list){
             Log.appendLog(element);
         }
+    }
+
+    private String getJarFilePath(Class clazz) {
+        String url = "";
+        try{
+            String me = clazz.getName().replace(".", "/")+".class";
+            URL dirURL = clazz.getClassLoader().getResource(me);
+
+            if (dirURL.getProtocol().equals("jar")) {
+                url = dirURL.getPath().substring(5, dirURL.getPath().indexOf("!")); //strip out only the JAR file
+            }
+        }catch (Exception e){
+            System.out.println(e);
+        }
+
+        return url;
     }
 }
