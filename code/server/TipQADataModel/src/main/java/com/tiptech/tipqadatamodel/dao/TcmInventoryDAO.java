@@ -1,9 +1,9 @@
-// LINT_TAG C8B0A7788686780E892D3C27AE89EAA2EAB643E7B2A7863BF994FDF90F72AB15
+// LINT_TAG 14208260A4356728C8BB7F2A506ED0A50E16557ACD1C3F69F7ED860212FFB690
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
-import com.tiptech.tipqadatamodel.domain.RiTransactExt;
+import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
@@ -1091,7 +1091,7 @@ public class TcmInventoryDAO extends BaseDAO{
         if (!isNull(req.getLotCodeList()) && req.getLotCodeList().size() > 0) { 
             sql.append(" and TCM_INVENTORY.LOT_CODE in (:lotCodeList)\n");
         }
-        sql.append(" and TCM_INVENTORY.INVENTORY_ITEM_NUMBER NOT IN (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT_EXT) \n");
+        sql.append(" and TCM_INVENTORY.INVENTORY_ITEM_NUMBER NOT IN (SELECT INVENTORY_ITEM_NUMBER FROM RI_TRANSACT WHERE INVENTORY_ITEM_NUMBER IS NOT NULL) \n");
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
@@ -1156,9 +1156,9 @@ public class TcmInventoryDAO extends BaseDAO{
     @Transactional
     public TcmInventory getAssociatedInventoryForTransact(long riTransactPk, List<String> businessUnitList) {
         TcmInventory response = null;
-        List<RiTransactExt> riTransact = getRiTransactExt(riTransactPk);
-        if(riTransact!=null && !riTransact.isEmpty()) {
-            List<TcmInventory> inventoryList = getAssociatedInvetoryForTransact(riTransact.get(0).getInventoryItemNumber(), businessUnitList);
+        RiTransact riTransact = getRiTransact(riTransactPk);
+        if(riTransact != null) {
+            List<TcmInventory> inventoryList = getAssociatedInvetoryForTransact(riTransact.getInventoryItemNumber(), businessUnitList);
             if(inventoryList != null && !inventoryList.isEmpty()) {
                 response = inventoryList.get(0);
             }
@@ -1167,17 +1167,10 @@ public class TcmInventoryDAO extends BaseDAO{
     }
     
     @Transactional
-    public List<RiTransactExt> getRiTransactExt(long riTransactPk) {
-        Session session = sessionFactory.getCurrentSession();
-        CriteriaBuilder builder = session.getCriteriaBuilder();
-        CriteriaQuery<RiTransactExt> criteria = builder.createQuery(RiTransactExt.class);
-        Root<RiTransactExt> root = criteria.from(RiTransactExt.class);
-        final List<Predicate> predicates = new ArrayList<>();
-        predicates.add(builder.equal(root.get("riTransactPk"), riTransactPk));
-        criteria.select(root).where(builder.and(predicates.toArray(new Predicate[predicates.size()])));
-        List<RiTransactExt> queryResult = null;
-        queryResult = session.createQuery(criteria).getResultList();
-        return queryResult;
+    public RiTransact getRiTransact(long riTransactPk) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "riTransactPk", riTransactPk));
+        return querySingle(RiTransact.class, conditions);
     }
     
     @Transactional

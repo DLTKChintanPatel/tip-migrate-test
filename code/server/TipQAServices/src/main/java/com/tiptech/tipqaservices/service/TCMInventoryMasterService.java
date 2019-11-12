@@ -1,4 +1,4 @@
-// LINT_TAG AF5CF469B2E1367A12D3D155DC044BC77776D19F0402F53B40F7066049989504
+// LINT_TAG E07C01F74EDD59D1CAC2A3BDF883269E283A629CFCC75E512C139B3A45F9E8D3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -38,7 +38,6 @@ import com.tiptech.tipqadatamodel.domain.ImSetup;
 import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
-import com.tiptech.tipqadatamodel.domain.RiTransactExt;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
@@ -407,9 +406,9 @@ public class TCMInventoryMasterService {
                      else{
                          int res = rTrans.getQtySn().compareTo(BigDecimal.ONE);
                          if(res == 0){
-                            RiTransactExt riTransactExt = new RiTransactExt(rTrans.getRiTransactPk(), tcmInventory.getInventoryItemNumber(), rTrans.getBusinessUnit());                            
-                            riTransactDAO.saveObject(riTransactExt);
-                            riTransactDAO.updateHistForTransactExt(tcmInventory.getInventoryItemNumber(), rTrans.getRiTransactPk());
+                             rTrans.setRevision(rTrans.getRevision() + 1);
+                             rTrans.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
+                             riTransactDAO.saveRiTransactRec(rTrans);
                             this.updateTcmInventoryRecDis(tcmInventory, rTrans);
                          }
                          else if(res == 1){
@@ -421,10 +420,8 @@ public class TCMInventoryMasterService {
                             rTransNew.setQtySn(BigDecimal.ONE);
                             rTransNew.setDateTransact(dateUtils.getCurrentDBDate());
                             rTransNew.setRevision(1);
+                            rTransNew.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
                             rTransNew = riTransactDAO.saveRiTransactRec(rTransNew);
-                            RiTransactExt riTransactExt = new RiTransactExt(rTransNew.getRiTransactPk(), tcmInventory.getInventoryItemNumber(), rTransNew.getBusinessUnit());
-                            riTransactDAO.saveObject(riTransactExt);
-                            riTransactDAO.updateHistForTransactExt(tcmInventory.getInventoryItemNumber(), rTransNew.getRiTransactPk());
                             BigDecimal newQty =  rTrans.getQtySn().subtract(BigDecimal.ONE);
                             rTrans.setQtySn(newQty);
                             riTransactDAO.saveRiTransactRec(rTrans);
@@ -451,10 +448,8 @@ public class TCMInventoryMasterService {
         riTransact.setQtySn(BigDecimal.ONE);
         riTransact.setDateTransact(dateUtils.getCurrentDBDate());
         riTransact.setShelfLifeExpire(tcmInventory.getShelfLifeExpirationDate());
+        riTransact.setInventoryItemNumber(tcmInventory.getInventoryItemNumber());
         riTransact = riTransactDAO.saveRiTransactRec(riTransact);
-        RiTransactExt riTransactExt = new RiTransactExt(riTransact.getRiTransactPk(), tcmInventory.getInventoryItemNumber(), riTransact.getBusinessUnit());
-        riTransactDAO.saveObject(riTransactExt);
-        riTransactDAO.updateHistForTransactExt(tcmInventory.getInventoryItemNumber(), riTransact.getRiTransactPk());
         riRecord.setIsLotSerial("T");
         riRecord.setWhoModified(userInfo.getLoginId());
         riRecord.setDateModified(dateUtils.getCurrentDBDate());
