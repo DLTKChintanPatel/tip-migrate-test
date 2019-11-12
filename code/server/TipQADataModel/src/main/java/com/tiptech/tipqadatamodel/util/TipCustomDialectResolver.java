@@ -1,3 +1,4 @@
+// LINT_TAG 25D4FCF680B8CD3256A453D46DAB4FB1502B8D2B7C97A7562D60E6FA8E0958D8
 
 package com.tiptech.tipqadatamodel.util;
 
@@ -19,6 +20,8 @@ public class TipCustomDialectResolver implements DialectResolver {
         System.out.println("TIPQA database type is : "+databaseName + " and its major version is :"+databaseMajorVersion);
         if ( databaseName.startsWith( "Microsoft SQL Server" ) ) {
             dialetc = new TipSqlServerDialect();
+        } else if(databaseName.startsWith("Oracle")) {
+            dialetc = new TipOracleDialect();
         }
         return dialetc;
     }
