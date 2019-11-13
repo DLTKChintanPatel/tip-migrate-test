@@ -2926,6 +2926,8 @@ class IpInspectController extends ComponentController {
             "stepOrder":         inspectionData.ipRec.stepOrder,
             "stepOrderSub":      inspectionData.ipRec.stepOrderSub,
             "workOrder":         inspectionData.ipRec.workOrder,
+            "ncPn":              inspectionData.ipRec.partNumber,
+            "ncPnRev":           inspectionData.ipRec.partRevision,
             "ncType":            selectedNcType.typeCode,
             "ncTypeRev":         selectedNcType.typeRev,
             "ncQtyInsp":         ncInspQty,
