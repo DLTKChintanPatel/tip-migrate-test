@@ -792,7 +792,7 @@ class GtProcessPmResultsController extends GtResultController {
         this.saveOrCompleteCalibration(true);
     }
 
-    saveOrCompleteCalibration(isComplete) {
+    saveOrCompleteCalibration(isComplete, isNavToNC = false) {
         if (this.domain.gtSelectRow.gtsn && this.currentPrevMaintRec.gtsn) {
             this.covertDateFieldsForDB();
             this.currentPrevMaintRec.remarkText = this.removeHeadAndBodyTagsFromHTML(this.currentPrevMaintRec.remarkText);
@@ -827,7 +827,11 @@ class GtProcessPmResultsController extends GtResultController {
                     if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                         this.unlockRecord(this.domain.gtSelectRow.gtsn);
                     }
-                    this.loadData();
+                    if (isNavToNC) {
+                        this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.currentPrevMaintRec.ncsn, "stateToReturn": this.$state.current.name });
+                    } else {
+                        this.loadData();
+                    }
                 }
             });
         }
@@ -1126,8 +1130,8 @@ class GtProcessPmResultsController extends GtResultController {
         this.currentPrevMaintRec.ncnumer = ncRecord.ncnumber;
         this.currentPrevMaintRec.ncStatus = ncRecord.ncStatus;
 
-        this.saveOrCompleteCalibration(false);
-        this.loadData();
+        this.saveOrCompleteCalibration(false, true);
+        // this.loadData();
     }
 
     openAssetNumberFindFormModal(index) {
