@@ -372,6 +372,7 @@ class GtProcessController extends ComponentController {
         if (!this.objectIsEmpty(this.domain.gtSelectRow)) {
             if (this.domain.processChoice == 'C') { //Calibration
                 this.isInit = false;
+                this.assetNumber = this.domain.gtSelectRow.toolNum;
                 this.dynamicPrefixType = this.calibrationTypeList.find(x => x.id === 'I');
                 this.initModalLabel = this.vari[0].SET_DYNAMIC_PARAMETERS.replace( "%1%", this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc : "" );
                 this.typeLabel = (this.domain.gtType.calScreenDesc ? this.domain.gtType.calScreenDesc + " " : "") + this.vari[0].TYPE;
