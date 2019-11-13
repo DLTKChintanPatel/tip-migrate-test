@@ -1888,6 +1888,7 @@ class IpInspectController extends ComponentController {
     openCreateIpModalForStandaloneIP() {
         this.setDataForNewRecord();
         this.loadHeaderAndLayout();
+        this.getSerialNumbersData();
     }
 
     reinspectChanged () {
