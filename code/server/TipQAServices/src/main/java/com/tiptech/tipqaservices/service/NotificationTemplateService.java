@@ -1,5 +1,5 @@
 
-// LINT_TAG 6329A5A3567BD624ADD212D8DF9C5EB760D3C36FDDCD5BB6916E87B9C5AE3851
+// LINT_TAG F19C44DAF73417D62A386BAE0E131D3ACF24522C2321233189B30CD48FB889E0
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -298,6 +298,8 @@ public class NotificationTemplateService {
             emailMsg.setSentDate(today);
             String errorMessage = "";
             if ("INVALID_EMAIL_ADDRESS".equals(ex.getMessage())) {
+                errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>", sanitizeString(emailMsg.getRecipientCode()));
+            } else if ("Illegal address".equals(ex.getMessage())) {
                 errorMessage = "User <USER> does not have an valid Email Address".replace("<USER>", sanitizeString(emailMsg.getRecipientCode()));
             } else {
                 errorMessage = ex.getMessage();
@@ -681,8 +683,15 @@ public class NotificationTemplateService {
             }
             List<String> businessUnitList = new ArrayList<>();
             businessUnitList.add(caRecord.getBusinessUnit());
-            GNotificationTemplate notificationTemplate = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "CA", businessUnitList);
             
+            GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "CA", businessUnitList);
+            GNotificationTemplate notificationTemplate = new GNotificationTemplate();
+            if(notificationTemplateDb != null) {
+                BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
+            } else {
+                notificationTemplate = null;
+            }
+                        
             Map<String, String> emailByLogin = new HashMap<>();
             Map<String, String> nameByLogin = new HashMap<>();
             Set<String> primaryLogins = new HashSet<>();

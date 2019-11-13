@@ -1,4 +1,4 @@
-// LINT_TAG 2CB8735FAF5D6B68EE5C35FDC09A8C61923F02FF94F41737FD776F346888D613
+// LINT_TAG C78A183FC71778A886283F9CEFD461628341FCB6A022CA6212012737E178213B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -26,6 +26,8 @@ public class TipSqlServerDialect extends SQLServer2012Dialect {
         registerColumnType(Types.BLOB, "varbinary");
         registerColumnType(Types.CLOB, "nvarchar(MAX)");
         registerColumnType(Types.INTEGER, "numeric($p,$s)");
+        registerColumnType(Types.SMALLINT, "numeric($p,$s)");
+        registerColumnType(Types.TINYINT, "numeric($p,$s)");
         registerColumnType(Types.BIGINT, "numeric($p,$s)");
         registerColumnType(Types.DECIMAL, "numeric($p,$s)");
         registerColumnType(Types.DOUBLE, "numeric($p,$s)");

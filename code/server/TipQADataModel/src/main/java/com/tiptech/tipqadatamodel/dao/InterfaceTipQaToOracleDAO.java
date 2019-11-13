@@ -1,4 +1,4 @@
-// LINT_TAG 1C630A72C224A98EB2D969F082FC8D6685C0A32173613F2A22B64273AB55A426
+// LINT_TAG AA64A1B19CECC53A8A5677A3740770C44C7A32AA182B7B32A9C34593731132DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1130,20 +1130,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         Session session = null;
         Transaction tx = null;
         try {
-            session = sessionFactoryORA.openSession();
+            session = sessionFactory.openSession();
             tx = session.beginTransaction();
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT DISTINCT RI.TRACE_FROM_HOST ");
-            sql.append(" FROM SR_RECEIVER SR ");
-            sql.append(" LEFT JOIN RI_RECORD RI ON RI.RECEIVER_NUM = SR.RECEIVER_NUM AND SR.BUSINESS_UNIT = RI.BUSINESS_UNIT ");
-            sql.append(" WHERE SR.BUSINESS_UNIT = :businessUnit ");
-            sql.append(" AND  SR.RECEIVER_NUM = :receiverNum ");
+            sql.append(" SELECT DISTINCT RI.TRACE_FROM_HOST");
+            sql.append(" FROM SR_RECEIVER SR");
+            sql.append(" LEFT JOIN RI_RECORD RI ON RI.RECEIVER_NUM = SR.RECEIVER_NUM AND SR.BUSINESS_UNIT = RI.BUSINESS_UNIT");
+            sql.append(" WHERE SR.BUSINESS_UNIT = :businessUnit");
+            sql.append(" AND SR.RECEIVER_NUM = :receiverNum");
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             sqlQuery.setParameter("businessUnit", record.getBusinessUnit());
             sqlQuery.setParameter("receiverNum", record.getQaOrderNumber());
             List<Object[]> queryResult = sqlQuery.list();
             if (queryResult.size() > 0) {
-                response = ((String) queryResult.get(0)[0]);
+                response = (queryResult.get(0) != null) ? ((String) queryResult.get(0)[0]) : null;
             }
             tx.commit();
         } catch (Exception e) {
@@ -1223,26 +1223,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         return response;
     }
 
-    public Long getOrgIdFromMap(List<Object[]> map, AgentInfoDTO agentInfo, Long logId,
+    public Long getOrgIdFromMap(List<Object[]> map, AgentInfoDTO agentInfo, String hostOrganization, Long logId,
                                 List<AgentLogDTO> logs) throws Exception {
         Long response = 0L;
-        String orgCode = "";
-        orgCode = (agentInfo.getInterfaceOptions().qaToOracleOptions.organizationID);
-        try {
-            if (notNull(orgCode)) {
-                if (orgCode.charAt(orgCode.length() - 1) == ';') {
-                    orgCode = orgCode.substring(0, orgCode.length() - 1);
-                }
-                for (Object[] result: map) {
-                    if ((result[0]).equals(orgCode)) {
-                        response = ((BigDecimal)result[1]).longValue();
-                        break;
-                    }
+        if (notNull(hostOrganization)) {
+            for (Object[] result: map) {
+                if ((result[0]).equals(hostOrganization)) {
+                    response = ((BigDecimal)result[1]).longValue();
+                    break;
                 }
             }
-        } catch (Exception e) {
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                    "Exception in receiverOut: " + e.getMessage(), logs);
         }
         return response;
     }
@@ -1397,23 +1387,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
         try {
             session = sessionFactoryORA.openSession();
             StringBuilder sql = new StringBuilder(1024);
-            sql.append(" SELECT INVENTORY_LOCATION_ID ");
-            sql.append(" FROM INV.MTL_ITEM_LOCATIONS ");
-            sql.append(" WHERE ORGANIZATION_ID = " + orgId + " ");
-            sql.append(" AND SUBINVENTORY_CODE = " + status + " ");
+            sql.append("SELECT INVENTORY_LOCATION_ID ");
+            sql.append("FROM INV.MTL_ITEM_LOCATIONS ");
+            sql.append("WHERE ORGANIZATION_ID = " + orgId + " ");
             addSqlAnd(sql, "SUBINVENTORY_CODE", location);
-            addSqlAnd(sql, "SEGMENT1", locationBin);
-            addSqlAnd(sql, "SEGMENT2", locationBin);
-            addSqlAnd(sql, "SEGMENT3", locationBin);
+            String [] locationBins = locationBin.split(";");
+            addSqlAnd(sql, "SEGMENT1", locationBins[0]);
+            addSqlAnd(sql, "SEGMENT2", locationBins[1]);
+            addSqlAnd(sql, "SEGMENT3", locationBins[2]);
             addSqlAnd(sql, "PROJECT_ID", riPoDistributions.getProjectId());
             addSqlAnd(sql, "TASK_ID", riPoDistributions.getTaskId());
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            List<Object[]> queryResult = sqlQuery.list();
-            if (queryResult.size() > 0) {
-                Object[] result = queryResult.get(0);
-                response = ((BigDecimal) result[0]).longValue();
-            }
+            response = sqlQuery.uniqueResult() != null ? ((BigDecimal) sqlQuery.uniqueResult()).longValue(): 0L;
+            
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs);
@@ -1438,19 +1425,18 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             session = sessionFactoryORA.openSession();
             tx = session.beginTransaction();
             gWarehouse = getWarehouse(record, logId, logs);
-            //gWarehouse = convertToGWareHouse(queryResult, logId, logs);
-            if(gWarehouse.getGWarehousePk() <= 0L){
+            if(!checkWarehouseValidity(gWarehouse)){
                 record.setTranstat("E");
                 gHostTransDAO.saveOrUpdateGHostTrans(record, false);
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                     "Warehouse " + record.getWarehouse() + " is not configured for Delivery Transactions. Please configure Warehouse " + record.getWarehouse(), logs);
             }
             else{   
-                String[] gWareHouseLocation = {gWarehouse.getLocationAccept(), gWarehouse.getLocationReject(),
-                    gWarehouse.getLocationMrb(), gWarehouse.getLocationScrap(), gWarehouse.getLocationDit()};
+                String[] gWareHouseLocation = {gWarehouse.getLocationAccept(), gWarehouse.getLocationReject(), gWarehouse.getLocationScrap(),
+                    gWarehouse.getLocationMrb(), gWarehouse.getLocationDit()};
 
-                String[] gWareHouseLocationBin = {gWarehouse.getLocationAcceptBin(), gWarehouse.getLocationRejectBin(),
-                    gWarehouse.getLocationMrbBin(), gWarehouse.getLocationScrapBin(), gWarehouse.getLocationDitBin()};
+                String[] gWareHouseLocationBin = {gWarehouse.getLocationAcceptBin(), gWarehouse.getLocationRejectBin(), gWarehouse.getLocationScrapBin(),
+                    gWarehouse.getLocationMrbBin(), gWarehouse.getLocationDitBin()};
 
             queryResult = getRiPoDistributions(agentInfo, record, logId, logs);
             riPoDistributions = convertToRiPoDistributions(agentInfo, queryResult, logId, logs);
@@ -1583,7 +1569,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 poLineId, poLocationId, orgId, interfaceTransId, sessionFactoryORA, logId, logs);
                         enableOkay &= (notNull(interfaceTransIdForLotCode));
                         if (lotCodeProcess) {
-                            processLotSnTraceableDeliveryEnabled(agentInfo, record, orgId, interfaceTransIdForLotCode, sessionFactoryORA, logId, logs);
+                            enableOkay &= processLotSnTraceableDeliveryEnabled(agentInfo, record, orgId, interfaceTransIdForLotCode, sessionFactoryORA, logId, logs);
                         }
                     }
                 }
@@ -1641,9 +1627,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             for (GHostTrans record: gHostTrans) {
                 insertIntoRcvTransInterface(agentInfo, record, orgId, sessionFactoryORA, acceptReject, true, false, logId, logs);
             }
-
-            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                    "ReceiverOut Agent, Successfull insertion on PO.RCV_TRANSACTIONS_INTERFACE", logs);
             response = true;
             tx.commit();
         } catch (Exception e) {
@@ -1699,7 +1682,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
             List<Object[]> queryResult = sqlQuery.list();
             if (queryResult.size() > 0) {
-                response = queryResult.get(0)[0];
+                response = queryResult.get(0);
             }
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
@@ -1800,14 +1783,14 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(gHostTrans.getBusinessUnit());
 
             String traceFromHost = getRiRecordTraceFromHost(agentInfo, gHostTrans, orgId, sessionFactoryORA, logId, logs);
-            String sendReceiverNumberAsLotCode = gBusinessUnit.getOraMaterialLotTransaction();
+            String sendReceiverNumberAsLotCode = gBusinessUnit.getReceiverAsLotCode();
 
             if ("LOT".equals(traceFromHost) && "F".equals(sendReceiverNumberAsLotCode)) {
                 return response;
             }
 
             if (("T").equals(sendReceiverNumberAsLotCode)) {
-                lotCode = gBusinessUnit.getReceiverAsLotCode();
+                lotCode = gHostTransDisp.getQaOrderNumber();
             }
 
             tx = session.beginTransaction();
@@ -1867,6 +1850,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
     public Boolean processLotSnTraceableDeliveryEnabled(AgentInfoDTO agentInfo, GHostTrans gHostTrans, Long orgId, Long interfaceTransactionId, SessionFactory sessionFactoryORA,
                                                         Long logId, List<AgentLogDTO> logs) throws Exception {
         Boolean response = false;
+        Boolean gHostTransDispSuccess = true;
         Session session = null;
         GHostTransDisp gHostTransDisp = getGHostTransDispByGHostTrans(agentInfo, gHostTrans, logId, logs);
         if(gHostTransDisp == null) {
@@ -1895,6 +1879,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                             gHostTrans.getPartNumber() + " is not Serialized in Oracle Inventory Organization " + gHostTrans.getWarehouse()
                             + ". Serial Number " + gHostTransDisp.getSerialNum() + " supressed", logs);
+                    gHostTransDispSuccess = false;
                 }
             }
 
@@ -1920,7 +1905,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             String traceByLotCode = null;
 
             if (useReceiverNumberAsLotCode) {
-                traceByLotCode = (notNull(gHostTransDisp.getQaOrderNumber())) ? ((String) "") : null;
+                traceByLotCode = (notNull(gHostTransDisp.getQaOrderNumber())) ? (gHostTransDisp.getQaOrderNumber()) : null;
             } else {
                 if (containsLotCode) {
                     Object resultField = getFieldFromTipQaItemMasterVByGHostTrans(agentInfo, "TRACE_BY_LOT_CODE", gHostTrans, orgId,
@@ -1933,12 +1918,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                         gHostTrans.getPartNumber() + " is not Lot Code Traceable in Oracle Inventory Organization " + gHostTrans.getWarehouse()
                         + ". Lot Code supressed for " + gHostTransDisp.getQaOrderNumber(), logs);
+                gHostTransDispSuccess = false;
             }
             
             if(insertLotNumber){
-                performLotCodeDeliverTransaction(agentInfo, insertLotNumber, insertLotExpirationDate, gHostTrans, orgId,
-                                transactionInterfaceId, interfaceTransactionId, sessionFactoryORA, logId, logs);
+                gHostTransDispSuccess &= performLotCodeDeliverTransaction(agentInfo, insertLotNumber, insertLotExpirationDate, gHostTrans, orgId,
+                                (containsLotCode && containsSerialNumber && transactionInterfaceId != 0L) ? transactionInterfaceId : null,
+                                interfaceTransactionId, sessionFactoryORA, logId, logs);
             }
+            response = true;
         } catch (Exception e) {
             gHostTransDisp.setTranstat("E");
             gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
@@ -1953,7 +1941,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 session.close();
             }
         }
-        gHostTransDisp.setTranstat("C");
+        gHostTransDisp.setTranstat(gHostTransDispSuccess ? "C" : "E");
         gHostTransDispDAO.saveOrUpdateGHostTrans(gHostTransDisp, false);
         return response;
     }
@@ -2465,37 +2453,43 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started ReceiverOut Agent", logs);
 
             List<Object[]> orgCodeToOrgIdMap = getOrgCodeToOrgIdMap(agentInfo, session, logId, logs);
-            Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, logId, logs);
             
             GBusinessUnit gBusinessUnit = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
             gHostTrans = getGHostTransRecordsForReceiverOut(agentInfo, "RI", "R", logId, logs, agentInfo.getBusinessUnit());
             List<GHostTrans> gHostTransCurrentItem = new ArrayList<>();
             
             for (GHostTrans gHostTransItem : gHostTrans) {
+                Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
                 gHostTransCurrentItem.add(gHostTransItem);
                 if ((transactionOption == 0 || transactionOption == 1)) {
-                    if (!anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs) && 
-                            gBusinessUnit.getOraMaterialLotTransaction().equals("F") && 
-                            gBusinessUnit.getOraRiSerialTrans().equals("F")) {
-                        processDeliveryDisable(gHostTransCurrentItem, orgId, sessionFactoryORA, logId, true, agentInfo, logs);
-                    } else {
+                    if("F".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "F".equals(gBusinessUnit.getOraRiSerialTrans())){
+                        if (!anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)) {
+                            processDeliveryDisable(gHostTransCurrentItem, orgId, sessionFactoryORA, logId, true, agentInfo, logs);
+                        } else {
+                            processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs);
+                        }
+                    }
+                    else{
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
+                        gHostTransItem.setTranstat("C");
+                        gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
                         processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs);
                     }
+                    
                 } else if ((transactionOption == 2)) {
-                    if (!gBusinessUnit.getOraMaterialLotTransaction().equals("F") || !gBusinessUnit.getOraRiSerialTrans().equals("F")) {
+                    if ("F".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "F".equals(gBusinessUnit.getOraRiSerialTrans())) {
                         processDeliveryEnable(gHostTransCurrentItem, orgId, false, sessionFactoryORA, logId, agentInfo, logs);
-                    } else if (!gBusinessUnit.getOraMaterialLotTransaction().equals("T") || !gBusinessUnit.getOraRiSerialTrans().equals("T")) {
+                    } else if ("T".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "T".equals(gBusinessUnit.getOraRiSerialTrans())) {
                         processDeliveryEnable(gHostTransCurrentItem, orgId, true, sessionFactoryORA, logId, agentInfo, logs);
                     }
+                    else{
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
+                        gHostTransItem.setTranstat("C");
+                        gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
+                    }
                 }
-                gHostTransCurrentItem.clear();
-            }
-            
-            gHostTrans = getGHostTransRecordsForReceiverOut(agentInfo, "RI", "R", logId, logs, agentInfo.getBusinessUnit());
-            gHostTrans.addAll(getGHostTransRecordsForReceiverOut(agentInfo, "RI", "P", logId, logs, agentInfo.getBusinessUnit()));
-            for (GHostTrans gHostTransForCorrection : gHostTrans) {
-                gHostTransCurrentItem.add(gHostTransForCorrection);
-                processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs);
                 gHostTransCurrentItem.clear();
             }
 
@@ -2679,5 +2673,20 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
 
         }
         return gHostTrans;
+    }
+    
+    private boolean checkWarehouseValidity(GWarehouse gWareHouse){
+        boolean response = true;
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationAccept());
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationAcceptBin());
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationReject());
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationRejectBin());
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationMrb());
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationMrbBin());
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationDit());
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationDitBin());
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationScrap());
+        response &= !StringHelper.isNullorEmpty(gWareHouse.getLocationScrapBin());
+        return response;
     }
 }

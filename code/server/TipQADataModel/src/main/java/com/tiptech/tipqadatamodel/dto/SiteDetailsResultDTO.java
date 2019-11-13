@@ -1,4 +1,4 @@
-// LINT_TAG B971DC050B773B481425BCA065868913DAAD483A26F6AE539B98088B923331D8
+// LINT_TAG 47F7E7C8A750B77AB9850E276DB41D8544061A524AE565E1BA4EE2EDCB4C4B41
 package com.tiptech.tipqadatamodel.dto;
 
 public class SiteDetailsResultDTO extends BaseDTO {
@@ -64,6 +64,10 @@ public class SiteDetailsResultDTO extends BaseDTO {
      private String codeUsedForUid;
      private String defaultInternalContact1;
      private String defaultInternalContact2;
+     private String bypassFaiEngineering;
+     private String bypassFaiManufacturing;
+     private String bypassFaiRepair;
+
      private boolean isOnlySiteCode;
      private boolean listHasAddress;
      
@@ -516,6 +520,31 @@ public class SiteDetailsResultDTO extends BaseDTO {
         this.defaultInternalContact2 = defaultInternalContact2;
     }
 
+    public String getBypassFaiEngineering() {
+        return bypassFaiEngineering;
+    }
+
+    public void setBypassFaiEngineering(String bypassFaiEngineering) {
+        this.bypassFaiEngineering = bypassFaiEngineering;
+    }
+
+    public String getBypassFaiManufacturing() {
+        return bypassFaiManufacturing;
+    }
+
+    public void setBypassFaiManufacturing(String bypassFaiManufacturing) {
+        this.bypassFaiManufacturing = bypassFaiManufacturing;
+    }
+
+    public String getBypassFaiRepair() {
+        return bypassFaiRepair;
+    }
+
+    public void setBypassFaiRepair(String bypassFaiRepair) {
+        this.bypassFaiRepair = bypassFaiRepair;
+    }
+
+    
     public boolean getIsOnlySiteCode() {
         return isOnlySiteCode;
     }

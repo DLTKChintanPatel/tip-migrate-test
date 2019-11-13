@@ -1,4 +1,4 @@
-// LINT_TAG 16CB008F8E0E500F535309229C5C32F6E117464F1CED73D9DE1B0F5C59A5C13A
+// LINT_TAG 2DB8A230C077D9932A7DED82F8E68049C265476714881D6FE673862FAACADAF5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2174,21 +2174,21 @@ public class ItemDAO extends BaseDAO {
         if(!isNullorEmpty(request.getSerialNumUniqnessPn()) || !isNullorEmpty(request.getSerialNumUniqnessSn()) || !isNullorEmpty(request.getSerialNumUniqnessFamily())){
             sql.append(" AND (");
             if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
-                sql.append(" (SERIAL_NUMBER_UNIQUENESS = :serialNumUniqnessPn) ");
+                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'P') ");
             }
             
             if(!isNullorEmpty(request.getSerialNumUniqnessSn())){
                 if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
                     sql.append(" OR ");
                 }
-                sql.append(" (SERIAL_NUMBER_UNIQUENESS = :serialNumUniqnessSn) ");
+                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'S') ");
             }   
             
             if(!isNullorEmpty(request.getSerialNumUniqnessFamily())){
                 if(!isNullorEmpty(request.getSerialNumUniqnessPn()) || !isNullorEmpty(request.getSerialNumUniqnessSn())){
                     sql.append(" OR ");
                 }
-                sql.append(" (SERIAL_NUMBER_UNIQUENESS = :serialNumUniqnessFamily) ");
+                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'F') ");
             }
             sql.append(" ) ");
         }
@@ -2544,15 +2544,6 @@ public class ItemDAO extends BaseDAO {
         }
         if(!isNull(request.getReceivingOpportunityCount())){
             query.setParameter("receivingOpportunityCount", request.getReceivingOpportunityCount());
-        }
-        if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
-            query.setParameter("serialNumUniquessPn", request.getSerialNumUniqnessPn());
-        }
-        if(!isNullorEmpty(request.getSerialNumUniqnessSn())){
-            query.setParameter("serialNumUniquessSn", request.getSerialNumUniqnessSn());
-        }
-        if(!isNullorEmpty(request.getSerialNumUniqnessFamily())){
-            query.setParameter("serialNumUniquessFamily", request.getSerialNumUniqnessFamily());
         }
         if(!isNullorEmpty(request.getAutoGenSnInterface())){
             query.setParameter("autoGenSnInterface", request.getAutoGenSnInterface());

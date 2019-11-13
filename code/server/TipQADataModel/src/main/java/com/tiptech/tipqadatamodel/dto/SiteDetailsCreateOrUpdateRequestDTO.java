@@ -1,4 +1,4 @@
-// LINT_TAG 51A917BC950A88C7CCC145A4301B1C537A563FDFD64DAD03A7E489CB6F88E51
+// LINT_TAG AE5D0143FA4399C807A5EA285CC7ED360CEEFA1985F6249AF8585EDD84A7CFF0
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -67,6 +67,10 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
      private String codeUsedForUid;
      private String defaultInternalContact1;
      private String defaultInternalContact2;     
+     private String bypassFaiEngineering;
+     private String bypassFaiManufacturing;
+     private String bypassFaiRepair;
+
      @JsonProperty("isSmCreating")
      private String isSmCreating;
      @JsonProperty("isSmUpdating")
@@ -498,6 +502,31 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
         this.codeUsedForUid = codeUsedForUid;
     }
 
+    public String getBypassFaiEngineering() {
+        return bypassFaiEngineering;
+    }
+
+    public void setBypassFaiEngineering(String bypassFaiEngineering) {
+        this.bypassFaiEngineering = bypassFaiEngineering;
+    }
+
+    public String getBypassFaiManufacturing() {
+        return bypassFaiManufacturing;
+    }
+
+    public void setBypassFaiManufacturing(String bypassFaiManufacturing) {
+        this.bypassFaiManufacturing = bypassFaiManufacturing;
+    }
+
+    public String getBypassFaiRepair() {
+        return bypassFaiRepair;
+    }
+
+    public void setBypassFaiRepair(String bypassFaiRepair) {
+        this.bypassFaiRepair = bypassFaiRepair;
+    }
+
+ 
     public String getIsSmCreating() {
         return isSmCreating;
     }
@@ -587,8 +616,7 @@ public class SiteDetailsCreateOrUpdateRequestDTO {
 
     @Override
     public String toString() {
-        return "SiteDetailsCreateOrUpdateRequestDTO{" + "GVendorSitesPk=" + GVendorSitesPk + ", VNumber=" + VNumber + ", siteCode=" + siteCode + ", businessUnit=" + businessUnit + ", add1=" + add1 + ", add2=" + add2 + ", add3=" + add3 + ", city=" + city + ", state=" + state + ", zip=" + zip + ", province=" + province + ", county=" + county + ", country=" + country + ", phone=" + phone + ", fax=" + fax + ", www=" + www + ", contact1=" + contact1 + ", contact1Phone=" + contact1Phone + ", contact1Email=" + contact1Email + ", contact2=" + contact2 + ", contact2Phone=" + contact2Phone + ", contact2Email=" + contact2Email + ", RStatus=" + RStatus + ", add4=" + add4 + ", add5=" + add5 + ", add6=" + add6 + ", hostSiteId=" + hostSiteId + ", iacDCageCode=" + iacDCageCode + ", iacLdDoDaac=" + iacLdDoDaac + ", iacUnDuns=" + iacUnDuns + ", iacLbAnsiTi220=" + iacLbAnsiTi220 + ", iacLhEhibcc=" + iacLhEhibcc + ", iacEanUcc0=" + iacEanUcc0 + ", iacEanUcc1=" + iacEanUcc1 + ", iacEanUcc2=" + iacEanUcc2 + ", iacEanUcc3=" + iacEanUcc3 + ", iacEanUcc4=" + iacEanUcc4 + ", iacEanUcc5=" + iacEanUcc5 + ", iacEanUcc6=" + iacEanUcc6 + ", iacEanUcc7=" + iacEanUcc7 + ", iacEanUcc8=" + iacEanUcc8 + ", iacEanUcc9=" + iacEanUcc9 + ", entidDCageCode=" + entidDCageCode + ", entidLbAnsiTi220=" + entidLbAnsiTi220 + ", entidLdDoDaac=" + entidLdDoDaac + ", entidLhEhibcc=" + entidLhEhibcc + ", entidUnDuns=" + entidUnDuns + ", entidEanUcc0=" + entidEanUcc0 + ", entidEanUcc1=" + entidEanUcc1 + ", entidEanUcc2=" + entidEanUcc2 + ", entidEanUcc3=" + entidEanUcc3 + ", entidEanUcc4=" + entidEanUcc4 + ", entidEanUcc5=" + entidEanUcc5 + ", entidEanUcc6=" + entidEanUcc6 + ", entidEanUcc7=" + entidEanUcc7 + ", entidEanUcc8=" + entidEanUcc8 + ", entidEanUcc9=" + entidEanUcc9 + ", useForReports=" + useForReports + ", codeUsedForUid=" + codeUsedForUid + ", defaultInternalContact1=" + defaultInternalContact1 + ", defaultInternalContact2=" + defaultInternalContact2 + ", isSmCreating=" + isSmCreating + ", isSmUpdating=" + isSmUpdating + ", isReportsUpdating=" + isReportsUpdating + ", isOnlySite=" + isOnlySite + ", srCategory=" + srCategory + '}';
+        return "SiteDetailsCreateOrUpdateRequestDTO{" + "GVendorSitesPk=" + GVendorSitesPk + ", VNumber=" + VNumber + ", siteCode=" + siteCode + ", businessUnit=" + businessUnit + ", add1=" + add1 + ", add2=" + add2 + ", add3=" + add3 + ", city=" + city + ", state=" + state + ", zip=" + zip + ", province=" + province + ", county=" + county + ", country=" + country + ", phone=" + phone + ", fax=" + fax + ", www=" + www + ", contact1=" + contact1 + ", contact1Phone=" + contact1Phone + ", contact1Email=" + contact1Email + ", contact2=" + contact2 + ", contact2Phone=" + contact2Phone + ", contact2Email=" + contact2Email + ", RStatus=" + RStatus + ", add4=" + add4 + ", add5=" + add5 + ", add6=" + add6 + ", hostSiteId=" + hostSiteId + ", iacDCageCode=" + iacDCageCode + ", iacLdDoDaac=" + iacLdDoDaac + ", iacUnDuns=" + iacUnDuns + ", iacLbAnsiTi220=" + iacLbAnsiTi220 + ", iacLhEhibcc=" + iacLhEhibcc + ", iacEanUcc0=" + iacEanUcc0 + ", iacEanUcc1=" + iacEanUcc1 + ", iacEanUcc2=" + iacEanUcc2 + ", iacEanUcc3=" + iacEanUcc3 + ", iacEanUcc4=" + iacEanUcc4 + ", iacEanUcc5=" + iacEanUcc5 + ", iacEanUcc6=" + iacEanUcc6 + ", iacEanUcc7=" + iacEanUcc7 + ", iacEanUcc8=" + iacEanUcc8 + ", iacEanUcc9=" + iacEanUcc9 + ", entidDCageCode=" + entidDCageCode + ", entidLbAnsiTi220=" + entidLbAnsiTi220 + ", entidLdDoDaac=" + entidLdDoDaac + ", entidLhEhibcc=" + entidLhEhibcc + ", entidUnDuns=" + entidUnDuns + ", entidEanUcc0=" + entidEanUcc0 + ", entidEanUcc1=" + entidEanUcc1 + ", entidEanUcc2=" + entidEanUcc2 + ", entidEanUcc3=" + entidEanUcc3 + ", entidEanUcc4=" + entidEanUcc4 + ", entidEanUcc5=" + entidEanUcc5 + ", entidEanUcc6=" + entidEanUcc6 + ", entidEanUcc7=" + entidEanUcc7 + ", entidEanUcc8=" + entidEanUcc8 + ", entidEanUcc9=" + entidEanUcc9 + ", useForReports=" + useForReports + ", codeUsedForUid=" + codeUsedForUid + ", defaultInternalContact1=" + defaultInternalContact1 + ", defaultInternalContact2=" + defaultInternalContact2 + ", bypassFaiEngineering=" + bypassFaiEngineering + ", bypassFaiManufacturing=" + bypassFaiManufacturing + ", bypassFaiRepair=" + bypassFaiRepair + ", isSmCreating=" + isSmCreating + ", isSmUpdating=" + isSmUpdating + ", isReportsUpdating=" + isReportsUpdating + ", isOnlySite=" + isOnlySite + ", srCategory=" + srCategory + '}';
     }
-    
-    
+
 }
