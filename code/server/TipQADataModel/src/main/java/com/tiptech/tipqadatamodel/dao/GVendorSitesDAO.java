@@ -1,4 +1,4 @@
-// LINT_TAG 8CF38D858842BFE7DA5E8F026F29922790EC5738E2F215425C2C65A2F40FD59A
+// LINT_TAG B7A70474FD6F07B35E7FA24F33753E05C519E8435C085B684D0424DB9A7A0014
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -113,6 +113,9 @@ public class GVendorSitesDAO {
         try { 
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            smRecord.setBypassFaiEngineering("F");
+            smRecord.setBypassFaiManufacturing("F");
+            smRecord.setBypassFaiRepair("F");
             if(smRecord.getGVendorSitesPk() != 0){
                 session.update(smRecord);  
             } else {
@@ -152,6 +155,9 @@ public class GVendorSitesDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            gVendorSites.setBypassFaiEngineering("F");
+            gVendorSites.setBypassFaiManufacturing("F");
+            gVendorSites.setBypassFaiRepair("F");
             session.saveOrUpdate(gVendorSites);
             tx.commit();
             isSuccess = true;
