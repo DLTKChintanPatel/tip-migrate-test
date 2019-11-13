@@ -1,4 +1,4 @@
-// LINT_TAG CF368E5DA06BAFCDC33F8D3B9FE55AFFBB9A0DE672D6FA2D94693E1EFA0464E2
+// LINT_TAG 5667BE6F4F992B5C4D0653DD40F5138E090C2C77F837B56AA4CDC47A4BC6BFCA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2765,12 +2765,15 @@ public class InterfaceToTipQaDAO {
                 SnProcRequestDTO snReqDto = getSnProcRequestDtoFromIntSn(intSn);
                 Boolean isOutbound = false;
                 GOperation gOperation = gOperationDAO.getOperation(intSn.getOperation(), buList);
-                if ("T".equals(buObject.getActivateOutboundTestInsp()) &&
+                if ("T".equals(buObject.getActivateOutboundTestInsp()) && gOperation != null &&
                         "T".equals(gOperation.getOpControlInspection())) {
                     isOutbound = true;
                 }
                 try {
-                    snProcDAO.executeSnProc(snReqDto, isOutbound);
+                    String message = snProcDAO.executeSnProc(snReqDto, isOutbound).getMessage();
+                    if(message != null && !message.isEmpty()) {
+                        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR, "Error executing snProc: " + message);
+                    }
                 } catch (Exception e) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Error executing snProc: " + e.getMessage());
                 }
@@ -2840,6 +2843,9 @@ public class InterfaceToTipQaDAO {
                 }
             }
         } catch (Exception e) {
+            e.printStackTrace();
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                "Exception on processSubAgentWoProcessSn : " + e.getMessage());
             return false;
         }
 
