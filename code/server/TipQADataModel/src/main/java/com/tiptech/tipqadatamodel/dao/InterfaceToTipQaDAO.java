@@ -1,4 +1,4 @@
-// LINT_TAG 5CC6FE2ECACB203B66C4FA665F3485FBF92D7468BCA28D56736910C5BAEBCCBB
+// LINT_TAG 701D4A44EC355C22803DFAC61607EE2B14E87DAA5F33FB719237D7121F01A882
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -672,7 +672,7 @@ public class InterfaceToTipQaDAO {
     public Boolean processAgentBomForOracle(String businessUnit, AgentInfoDTO agentInfo, long logId)
             throws Exception {
         Boolean response = false;
-        Boolean lowerBomResponse = false;
+        Boolean lowerBomResponse = true;
         List<AgentLogDTO> logs = new ArrayList<>();
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Bom", logs);
@@ -2487,7 +2487,7 @@ public class InterfaceToTipQaDAO {
         try {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Started Work Order Bom", logs);
             List<StgBomUpper> stgBomUppers = stgBomDAO.getBomUppers(businessUnit);
-            Boolean lowerBomResponse = false;
+            Boolean lowerBomResponse = true;
             Map<String, Boolean> processedLowerBomRecordMap = new HashMap<>();
 
             for (StgBomUpper stgBomUpper : stgBomUppers) {
@@ -2719,8 +2719,7 @@ public class InterfaceToTipQaDAO {
                         
                         if ("D".equals(stgBomUpper.getTransType()) && !newRecord) {
                             snBomUpper.setRStatus("I");
-                        }
-                        else {
+                        } else {
                             snBomUpper.setRStatus("A");
                         }
                         itemDAO.updateOrSaveObject(snBomUpper);
