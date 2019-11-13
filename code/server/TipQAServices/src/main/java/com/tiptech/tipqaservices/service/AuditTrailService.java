@@ -259,9 +259,9 @@ public class AuditTrailService {
             auditTrailRecord.setMemoAttachments(getAllMemoAttach(classType.getSimpleName()));
             
             //Do not display audit trail if no data
-            if(!rowData.isEmpty()){
+//            if(!rowData.isEmpty()){
                 records.add(auditTrailRecord);
-            }
+//            }
         }
         response.setAuditTrailRecords(records);
         return response;
