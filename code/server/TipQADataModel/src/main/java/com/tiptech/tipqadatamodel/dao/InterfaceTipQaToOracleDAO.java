@@ -1,4 +1,4 @@
-// LINT_TAG 40956CE2DEF9741E828760CCBE81A6CE876AA72B47513C10947CB2090A749F72
+// LINT_TAG F33B00E852397845EAE86E562269314413CC40C2C3382E293079E00135054979
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2465,17 +2465,32 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
                 gHostTransCurrentItem.add(gHostTransItem);
                 if ((transactionOption == 0 || transactionOption == 1)) {
-                    if (!anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs) && 
-                            "F".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "F".equals(gBusinessUnit.getOraRiSerialTrans())) {
-                        processDeliveryDisable(gHostTransCurrentItem, orgId, sessionFactoryORA, logId, true, agentInfo, logs);
-                    } else {
+                    if("F".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "F".equals(gBusinessUnit.getOraRiSerialTrans())){
+                        if (!anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)) {
+                            processDeliveryDisable(gHostTransCurrentItem, orgId, sessionFactoryORA, logId, true, agentInfo, logs);
+                        } else {
+                            processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs);
+                        }
+                    }
+                    else{
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
+                        gHostTransItem.setTranstat("C");
+                        gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
                         processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs);
                     }
+                    
                 } else if ((transactionOption == 2)) {
                     if ("F".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "F".equals(gBusinessUnit.getOraRiSerialTrans())) {
                         processDeliveryEnable(gHostTransCurrentItem, orgId, false, sessionFactoryORA, logId, agentInfo, logs);
                     } else if ("T".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "T".equals(gBusinessUnit.getOraRiSerialTrans())) {
                         processDeliveryEnable(gHostTransCurrentItem, orgId, true, sessionFactoryORA, logId, agentInfo, logs);
+                    }
+                    else{
+                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                                "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
+                        gHostTransItem.setTranstat("C");
+                        gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
                     }
                 }
                 gHostTransCurrentItem.clear();
