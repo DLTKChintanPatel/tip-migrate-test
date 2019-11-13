@@ -862,7 +862,7 @@ class GtProcessCaliResultsController extends GtResultController {
         }
     }
 
-    saveOrCompleteCalibration(isComplete) {
+    saveOrCompleteCalibration(isComplete, isNavToNC = false) {
         let currentCalibRec = angular.copy(this.currentCalibRec);
         this.covertDateFieldsForDB(currentCalibRec);
         currentCalibRec.remarkText = this.removeHeadAndBodyTagsFromHTML(currentCalibRec.remarkText);
@@ -896,7 +896,11 @@ class GtProcessCaliResultsController extends GtResultController {
                 if (this.domain.gtSelectRow && this.domain.gtSelectRow.gtsn > 0) {
                     this.unlockRecord(this.domain.gtSelectRow.gtsn);
                 }
-                this.loadData();
+                if (isNavToNC) {
+                    this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.currentCalibRec.ncsn, "stateToReturn": this.$state.current.name });
+                } else {
+                    this.loadData();
+                }
             }
         });
     }
@@ -1188,13 +1192,13 @@ class GtProcessCaliResultsController extends GtResultController {
     }
 
     createLinkedNcCallback(ncRecord, selectedRecords) {
-        this.info("createLinkedNcCallback ncRecord: ", ncRecord);
+        // this.info("createLinkedNcCallback ncRecord: ", ncRecord);
         this.currentCalibRec.ncsn = ncRecord.ncsn;
         this.currentCalibRec.ncnumber = ncRecord.ncnumber;
         this.currentCalibRec.ncStatus = ncRecord.ncStatus;
 
-        this.saveOrCompleteCalibration(false);
-        this.loadData();
+        this.saveOrCompleteCalibration(false, true);
+        // this.loadData();
     }
 
     openAssetNumberFindFormModal(index) {

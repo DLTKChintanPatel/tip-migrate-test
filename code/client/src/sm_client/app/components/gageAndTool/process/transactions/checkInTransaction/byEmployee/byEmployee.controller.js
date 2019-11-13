@@ -1,17 +1,16 @@
-// LINT_TAG 35420CE3B51F03207155B54D64CA35803074398E44E33D9BCE2CDAF3603ED3A9
+// LINT_TAG E704679356350DAFFF0DCAB4930E510C9FD8CA152A021FEB3ABCCFF8FC8348A9
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
-import { openFactoryFindForm } from '../../../../../common/factoryFindForm/factoryFindForm.controller';
+//import { openFactoryFindForm } from '../../../../../common/factoryFindForm/factoryFindForm.controller';
+import { openPartCriticalityFindForm } from '../../../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
 import { openStockRoomLocFindForm } from '../../../../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 class ByEmployeeController extends CheckInTransactionController {
-    constructor(
-        checkInTransactionService, dataService, $state, checkInTransactionDomain,
+    constructor(checkInTransactionService, dataService, $state, checkInTransactionDomain,
         $stateParams, $q, $scope, $timeout, messageDialogBoxService,
         gtInByEmployeeService) {
-
         super("ByEmployee", checkInTransactionService, dataService, $state, checkInTransactionDomain,
-            $stateParams, $q, $scope, $timeout, messageDialogBoxService)
+            $stateParams, $q, $scope, $timeout, messageDialogBoxService);
 
         this.fromState = $stateParams.fromState;
         this.gtInByEmployeeService = gtInByEmployeeService;
@@ -21,7 +20,7 @@ class ByEmployeeController extends CheckInTransactionController {
         this.parentIdExpr = 'testStationNum';
         this.domain.selectedRows = [];
         this.treeNodesByToolNum = {};
-        this.domain.statusList = ['OE'];
+        this.domain.statusList = [ 'OE' ];
         this.childList = {};
         this.visited = {};
         this.domain.header = {};
@@ -31,12 +30,12 @@ class ByEmployeeController extends CheckInTransactionController {
         this.domain.screenName = "ByEmployee";
         this.loadTreeList();
         this.loadAssetStatus();
-        this.priorityList = [0,1,2,3,4,5,6,7,8,9];
+        this.priorityList = [ 0, 1, 2, 3, 4, 5, 6, 7, 8, 9 ];
     }
 
-    loadAssetStatus(){
+    loadAssetStatus() {
         let params = {
-            businessUnit: this.userData.businessUnit
+            "businessUnit": this.userData.businessUnit
         };
         this.dataService.getAssetStatusList(params).then(data => {
             if (data.data.message) {
@@ -49,7 +48,7 @@ class ByEmployeeController extends CheckInTransactionController {
     }
 
     loadTreeList() {
-        this.convertStringToDateForListData(["outDate", "dueDate", "calDueDate"]);
+        this.convertStringToDateForListData([ "outDate", "dueDate", "calDueDate" ]);
         this.generateTree();
         this.treeListConfig = this.getTreeListConfig(this.gtInByEmployeeService.getTreeListColumns(this.vari[0]));
     }
@@ -68,8 +67,19 @@ class ByEmployeeController extends CheckInTransactionController {
         super.cancelChanges();
     }
 
-    openFactoryFindForm() {
-        openFactoryFindForm(this);
+    // openFactoryFindForm() {
+    //     openFactoryFindForm(this);
+    // }
+
+    openAssetCriticalityFind() {
+        openPartCriticalityFindForm(this);
+    }
+
+    partCriticalityFindFormGridClickOK(data) {
+        this.currentSelectedRecord.toolCriticalityCode = data.partCriticalityCode;
+        this.currentSelectedRecord.assetCriticalityCode = data.partCriticalityCode;
+        this.valueChanged();
+        this.hideModal('partCriticalityQuery');
     }
 
     factoryFindFormGridClickOK(data) {
@@ -78,9 +88,10 @@ class ByEmployeeController extends CheckInTransactionController {
         this.valueChanged();
         this.hideModal('factoryQuery');
     }
-    factoryFindFormClickCancel() {
-        this.hideModal('factoryQuery');
-    }
+
+    // factoryFindFormClickCancel() {
+    //     this.hideModal('factoryQuery');
+    // }
 
     openStockRoomLocFindForm() {
         this.showModal('stockRoomFamilyQuery');

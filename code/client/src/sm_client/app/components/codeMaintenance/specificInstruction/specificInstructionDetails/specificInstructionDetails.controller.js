@@ -579,6 +579,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     saveData () {
         if ( this.specificInstructionRecord && this.specificInstructionRecord.operationCode ) {
             if ( this.domain.isDataModified ) {
+                let elementIds = this.updateRecordsToElementsRelation();
                 let params = {};
                 if (!this.isNullOrEmpty(this.domain.isSpecficInstructionAddToPlan) && this.domain.isSpecficInstructionAddToPlan == true) {
                     params =  {

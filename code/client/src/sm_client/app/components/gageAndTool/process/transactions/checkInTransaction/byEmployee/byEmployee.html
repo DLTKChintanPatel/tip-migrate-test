@@ -70,7 +70,7 @@
                                     id="assetCriticalityCodeByEmployee"
                                     ng-model="vm.currentSelectedRecord.toolCriticalityCode"
                                     ng-disabled="vm.fieldReadOnly()"  name="assetCriticalityCodeByEmployee" autocomplete="off"/>
-                                <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openFactoryFindForm()"
+                                <span ng-hide="vm.fieldReadOnly()" ng-click="vm.openAssetCriticalityFind()"
                                     style="pointer-events: auto;cursor:pointer; padding-right:20px;"
                                     class="form-control-feedback">
                                     <i class="fa fa-ellipsis-v"></i>
@@ -100,5 +100,6 @@
         </div>
     </div>
 </div>
-<tipfactoryfindform pagescope="vm" lang="vm.vari[0]"></tipfactoryfindform>
+<!-- <tipfactoryfindform pagescope="vm" lang="vm.vari[0]"></tipfactoryfindform> -->
+<tippartcriticalityfindform pagescope="vm" lang="vm.vari[0]"></tippartcriticalityfindform>
 <tipstockroomlocfindform pagescope="vm" lang="vm.vari[0]"></tipstockroomlocfindform>

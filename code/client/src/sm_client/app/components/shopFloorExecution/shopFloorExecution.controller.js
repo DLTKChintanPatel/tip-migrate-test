@@ -722,7 +722,7 @@ class ShopFloorExecutionController extends ComponentController {
             "mode":           'standard',
             "preloadEnabled": true
         };
-        gridConfig.height = 500;
+        gridConfig.height = 850;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
@@ -2676,7 +2676,7 @@ class ShopFloorExecutionController extends ComponentController {
         //gridConfig.paging = {
         //  "pageSize": 10
         //};
-        gridConfig.height = 500;
+        gridConfig.height = 850;
 
         gridConfig.scrolling = {
             "mode":           'standard',
