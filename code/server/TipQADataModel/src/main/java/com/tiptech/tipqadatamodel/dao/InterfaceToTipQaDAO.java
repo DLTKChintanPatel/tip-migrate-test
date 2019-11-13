@@ -1,4 +1,4 @@
-// LINT_TAG 5667BE6F4F992B5C4D0653DD40F5138E090C2C77F837B56AA4CDC47A4BC6BFCA
+// LINT_TAG 5CC6FE2ECACB203B66C4FA665F3485FBF92D7468BCA28D56736910C5BAEBCCBB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4151,7 +4151,7 @@ public class InterfaceToTipQaDAO {
                         Boolean response = processTransactionTypeReceive(stgReceiver, businessUnit, agentInfo, logId, logs);
                         if (response) {
                             updateTraceableTransactions(businessUnit, agentInfo, logId, stgReceiver, logs);
-                            processSubAgentPoDistribution(businessUnit, agentInfo, logId, stgReceiver);
+                            processSubAgentPoDistribution(businessUnit, agentInfo, logId, stgReceiver, logs);
                         }
                     }
                 }catch(Exception e){
@@ -4688,15 +4688,14 @@ public class InterfaceToTipQaDAO {
     }
 
     private void processSubAgentPoDistribution(String businessUnit, AgentInfoDTO agentInfo ,long logId,
-                            StgReceiver receiver) throws Exception {
-        agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                "Started Sub Agent PO Distribution");
-        StgPoDistributions stgPoDistributions = stgPoDistributionsDAO.getPoDistribution(receiver.getReceiverNum(), businessUnit);
-        if (Objects.isNull(stgPoDistributions)) {
+                            StgReceiver receiver, List<AgentLogDTO> logs) throws Exception {
+        agentLog.addAgentLogDetails(agentInfo,logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                "Started Sub Agent PO Distribution", logs);
+        List<StgPoDistributions>  stgPoDistributionsList = stgPoDistributionsDAO.getPoDistribution(receiver.getReceiverNum(), businessUnit);
+        if (stgPoDistributionsList == null || stgPoDistributionsList.isEmpty()) {
             return;
         }
-        List<AgentLogDTO> logs = new ArrayList<>();
-        try {
+        for(StgPoDistributions stgPoDistributions : stgPoDistributionsList) {
             Boolean newRecord = false;
             RiPoDistributions riPoDistributions = riPoDistributionsDAO.getRiPodistributions(receiver.getReceiverNum(), businessUnit);
 
@@ -4730,8 +4729,6 @@ public class InterfaceToTipQaDAO {
                 ErrorHandler.handleError(ErrorHandler.getStat(saveResult), errorMessage, stgPoDistributions);
                 stgPoDistributionsDAO.savePoDistributions(stgPoDistributions, false, logId, agentInfo, logs);
             }
-        } catch (Exception e) {
-            throw  e;
         }
     }
 
