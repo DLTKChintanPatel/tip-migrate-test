@@ -1,4 +1,4 @@
-// LINT_TAG 2CE7024BA0E97305399B55A26DFEF222FD498839E8E522B612953B04DE0715D3
+// LINT_TAG 8C03E6F467D7DA87BF906AB2248B1A6A5F346195226ED33C17BBBC48BF712308
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -605,19 +605,35 @@ class TcDetailController extends TraceableConfigurationController {
             tiMissingFilter = [
                 [ [ "traceByDateCode", true ], [ "dateCode", "" ] ],
                 "or",
+                [ [ "traceByDateCode", true ], [ "dateCode", null ] ],
+                "or",
                 [ [ "traceByHeatCode", true ], [ "heatCode", "" ] ],
+                "or",
+                [ [ "traceByHeatCode", true ], [ "heatCode", null ] ],
                 "or",
                 [ [ "traceByLotCode", true ], [ "lotCode", "" ] ],
                 "or",
+                [ [ "traceByLotCode", true ], [ "lotCode", null ] ],
+                "or",
                 [ [ "traceByReceiverNumber", true ], [ "receiverNumber", "" ] ],
+                "or",
+                [ [ "traceByReceiverNumber", true ], [ "receiverNumber", null ] ],
                 "or",
                 [ [ "traceBySerialNumber", true ], [ "llSerialNumber", "" ] ],
                 "or",
+                [ [ "traceBySerialNumber", true ], [ "llSerialNumber", null ] ],
+                "or",
                 [ [ "traceByTraceCode", true ], [ "traceCode", "" ] ],
+                "or",
+                [ [ "traceByTraceCode", true ], [ "traceCode", null ] ],
                 "or",
                 [ [ "traceByUid", true ], [ "storedUid", "" ] ],
                 "or",
-                [ [ "traceByWorkOrder", true ], [ "workOrder", "" ] ]
+                [ [ "traceByUid", true ], [ "storedUid", null ] ],
+                "or",
+                [ [ "traceByWorkOrder", true ], [ "workOrder", "" ] ],
+                "or",
+                [ [ "traceByWorkOrder", true ], [ "workOrder", null ] ]
             ];
         }
         if ( self.partNumFilter ) {
