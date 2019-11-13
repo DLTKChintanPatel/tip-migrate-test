@@ -1,4 +1,4 @@
-// LINT_TAG 74B1075667A52F1BA4BB15C1065D0B0F656B080FABE486121412F656E96C68C4
+// LINT_TAG F2713FFDB1E9AC9B0CF53C4BADEF495C97149ED319AE0D539319D15133CCAB21
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -228,7 +228,7 @@ class PoLineController extends PurchasingDetailController {
 
     getClauseNote(rowData) {
         if (rowData.clauseMtsn && rowData.clauseMtsn != 0) {
-            this.poLineService.getSpecificRemarks(rowData.clauseMtsn).then(data => {
+            this.poLineService.getClauseIDNotes(rowData.clauseMtsn).then(data => {
                 $log.info('selectedClauseNote return data', data);
                 this.selectedClauseNote = data.text;
             });
