@@ -324,8 +324,8 @@ public class GtProcessDAO extends BaseDAO {
             tx.setTimeout( 1000 );
 
             GtCalResultHist gtCalResultHist = new GtCalResultHist();
-            PropertyHelper.copyProperties( gtResult, gtCalResultHist, PropertyHelper.getNullPropertyNames( gtResult ) );
             session.saveOrUpdate( gtResult );
+            PropertyHelper.copyProperties( gtResult, gtCalResultHist, PropertyHelper.getNullPropertyNames( gtResult ) );
             session.save( gtCalResultHist );
             tx.commit();
             session.close();

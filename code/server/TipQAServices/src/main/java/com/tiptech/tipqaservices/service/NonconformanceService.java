@@ -654,14 +654,14 @@ public class NonconformanceService {
 
         //JPC todo: Refactor all this into createNonconformance so the ncLine can be created after the lookup of work order to get part number and order qty.
         // this method calls createNonconformance with a param saying created from other module or have it just check the ModLinkFrom.
-        if (isNullorEmpty(aRequest.getNcPn())) {
-            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
-            if (gWorkOrders == null) {
-                throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
-            }
-            aRequest.setNcPn(gWorkOrders.getPartNumber());
-            aRequest.setNcPnRev(gWorkOrders.getPartRevision());
-        }
+//        if (isNullorEmpty(aRequest.getNcPn())) {
+//            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
+//            if (gWorkOrders == null) {
+//                throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
+//            }
+//            aRequest.setNcPn(gWorkOrders.getPartNumber());
+//            aRequest.setNcPnRev(gWorkOrders.getPartRevision());
+//        }
 
         ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
         ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), "", null));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));
