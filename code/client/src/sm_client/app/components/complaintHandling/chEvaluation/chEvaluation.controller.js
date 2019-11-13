@@ -1,4 +1,4 @@
-// LINT_TAG 9D6D99B5CF671A68BF104E6EE86B319A5A8FECC3C19BCE7A24C1EF45CA77D9EA
+// LINT_TAG C606ABF9C3F652A2570B4BFF257238570A0DAF98835BF8F9EC0AB47798401E56
 'use strict';
 import $log from 'hlog';
 import ComplaintHandlingController from '../complaintHandling.controller';
@@ -16,6 +16,7 @@ class ChEvaluationController extends ComplaintHandlingController {
         this.$stateParams = $stateParams;
         this.domain = complainthandlingdomain;
         this.chScope = $scope;
+        this.$compile = $compile;
         this.chEvaluationService = chEvaluationService;
         if ( this.domain.getSiStateData() ) {
             this.siState = this.domain.getSiStateData();
@@ -525,13 +526,14 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "isValidationIconVisible": false
             },
             {
-                "id":             "casn",
-                "elementType":    "input",
-                "displayLabelID": "CANUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "chEvaluation",
-                "bindValue":      "casn"
+                "id":                    "casn",
+                "elementType":           "input",
+                "displayLabelID":        "CANUMBER",
+                "isVisible":             true,
+                "isReadOnly":            true,
+                "dataSourceName":        "chEvaluation",
+                "bindValue":             "casn",
+                "externalLinkEventName": "navigateToCorrectiveAction"
             },
             {
                 "id":             "caStatus",
@@ -543,13 +545,14 @@ class ChEvaluationController extends ComplaintHandlingController {
                 "bindValue":      "caStatus"
             },
             {
-                "id":             "ncsn",
-                "elementType":    "input",
-                "displayLabelID": "NCNUMBER",
-                "isVisible":      true,
-                "isReadOnly":     true,
-                "dataSourceName": "chEvaluation",
-                "bindValue":      "ncsn"
+                "id":                    "ncsn",
+                "elementType":           "input",
+                "displayLabelID":        "NCNUMBER",
+                "isVisible":             true,
+                "isReadOnly":            true,
+                "dataSourceName":        "chEvaluation",
+                "bindValue":             "ncsn",
+                "externalLinkEventName": "navigateToNonconformance"
             },
             {
                 "id":             "ncStatus",
@@ -1676,6 +1679,24 @@ class ChEvaluationController extends ComplaintHandlingController {
             //     this.getStandardTextMemo(e.selectedRowsData[0]);
             // }
         };
+        let superCustomizeColumns = gridConfig.customizeColumns;
+        gridConfig.customizeColumns = (columns, index) => {
+            superCustomizeColumns(columns, index);
+            $.each(columns, (index_, col) => {
+                if (col.dataField == 'ncsn') {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.ncsn) {
+                            container.append(`${options.data.ncsn} `);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        if (options.data.ncsn) {
+                            container.append(this.$compile(`<i class="fa fa-external-link pull-right cell-external-link" ng-click="vm.navigateToGridNonconformance(${options.rowIndex})"></i>`)(this.chScope));
+                        }
+                    };
+                }
+            });
+        };
         return gridConfig;
     }
 
@@ -2008,6 +2029,26 @@ class ChEvaluationController extends ComplaintHandlingController {
             "disabled": 'false'
         };
         return editorConfig;
+    }
+
+    navigateToNonconformance () {
+        if (this.chEvaluation.ncsn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": this.chEvaluation.ncsn, "stateToReturn": this.$state.current.name });
+        }
+    }
+
+    navigateToCorrectiveAction () {
+        if (this.chEvaluation.casn) {
+            this.$state.go('app.correctiveaction.caidentification', { "casn": this.chEvaluation.casn, "caReturnState": this.$state.current.name });
+        }
+    }
+
+    navigateToGridNonconformance (rowIndex) {
+        let dataGrid = getGridInstance(this.serialAssignGridContainer);
+        let row = dataGrid.getKeyByRowIndex(rowIndex);
+        if (row && row.ncsn) {
+            this.$state.go('app.nonconformance.ncidentification', { "ncsn": row.ncsn, "stateToReturn": this.$state.current.name });
+        }
     }
 }
 
