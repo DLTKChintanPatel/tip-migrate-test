@@ -1,4 +1,4 @@
-// LINT_TAG DF50BD1AE95831E0F07A385DF6505C608DB8B901082F29431736D2ED1328CB01
+// LINT_TAG CA174B7C55B6E90266B7DB9E13946AA99D7720C8F6F33E4C4F0E926DC4FC0419
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -514,7 +514,7 @@ class QueryBuilderController extends ComponentController {
                 let newq = { "id": 0, "name": " " };
                 this.queryDdList.push(newq);
                 this.selectQueryId = 0;
-                
+
                 if ( tempQueries && tempQueries.length > 0 ) {
                     for ( let item of tempQueries ) {
                         let queryDetails = JSON.parse(item.conditions);
@@ -534,7 +534,7 @@ class QueryBuilderController extends ComponentController {
                             this.isDefault = 'T';
                             this.selectQueryId = newq.id;
                         }
-                    } 
+                    }
                 }
                 if ( eid ) {
                     this.selectQueryId = eid;
@@ -948,6 +948,7 @@ class QueryBuilderController extends ComponentController {
                     case "choicemulti":
                         element.elementType = "QBchoicemulti";
                         element.dropdownselection = "op" + oid;
+                        element.dataSource[element.bindValue] = this.valsrc["op" + oid].map(x => x.id);
                         break;
                     default:
                         {
