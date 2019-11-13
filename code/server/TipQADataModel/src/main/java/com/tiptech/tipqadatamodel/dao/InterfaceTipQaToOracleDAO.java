@@ -1,4 +1,4 @@
-// LINT_TAG F33B00E852397845EAE86E562269314413CC40C2C3382E293079E00135054979
+// LINT_TAG AA64A1B19CECC53A8A5677A3740770C44C7A32AA182B7B32A9C34593731132DB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1399,11 +1399,8 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             addSqlAnd(sql, "TASK_ID", riPoDistributions.getTaskId());
 
             SQLQuery sqlQuery = session.createSQLQuery(sql.toString());
-            List<Object[]> queryResult = sqlQuery.list();
-            if (queryResult.size() > 0) {
-                Object[] result = queryResult.get(0);
-                response = ((BigDecimal) result[0]).longValue();
-            }
+            response = sqlQuery.uniqueResult() != null ? ((BigDecimal) sqlQuery.uniqueResult()).longValue(): 0L;
+            
         } catch (Exception e) {
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Exception in receiverOut: " + e.getMessage(), logs);
