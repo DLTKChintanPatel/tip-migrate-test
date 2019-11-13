@@ -1,4 +1,4 @@
-// LINT_TAG A60142E74B05E55EC54AB9E307443A45E937510723B28D603700947FCC9C69D
+// LINT_TAG C819ECCFF6D0CBBEC249828B9BE5827BEF7465204E7386F392F8F6873DB96B46
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4186,7 +4186,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setHostOrderNumber(isNull(hostOrderNumber) ? null : hostOrderNumber.toString());
 
                     String hostOrganizationID =  queryResult[12 - salesOrderIndex].toString();
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                     String wareHouse = orgIdCodeMap.get(hostOrganizationID);
                     if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver) {
                         receiverNum = wareHouse + "-" + receiverNum;
@@ -4194,7 +4193,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setReceiverNum(receiverNum);
                     stgReceiver.setHostOrganization(wareHouse);
                     stgReceiver.setWarehouse(wareHouse);
-
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                     String location = null;
                     String transactionType = (String) queryResult[11-salesOrderIndex];
                     if("RECEIVE".equals(transactionType)) {
@@ -4217,7 +4216,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if(isNull(partNumber) && BigDecimal.ZERO.compareTo(lotQty) == -1) {
                         partNumber = agentOptions.substitutePartNumber;
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                "Receiver came with NULL Part Number, replaced with "+partNumber, logs);
+                                "Receiver came with NULL Part Number, replaced with "+ partNumber, logs);
                     }
                     stgReceiver.setPartNumber(partNumber);
                     String commRefNum = null;
@@ -4508,20 +4507,20 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgPoDistribution.setHostLastImportDate(hostRecordDate);
                 BigDecimal hostOrganization = (BigDecimal) queryResult[8];
                 stgPoDistribution.setHostOrganization(hostOrganization.toString());
-                BigDecimal poDistributionId = (BigDecimal) queryResult[24];
+                BigDecimal poDistributionId = (BigDecimal) queryResult[25];
                 stgPoDistribution.setPoDistributionId(poDistributionId.longValue()); // required
                 BigDecimal poLine = (BigDecimal) queryResult[11];
                 stgPoDistribution.setPoLine( isNull(poLine) ? null :  poLine.longValue());
                 stgPoDistribution.setPoNumber((String) queryResult[9]);
-                stgPoDistribution.setProject((String)queryResult[18]);
-                BigDecimal projectId = (BigDecimal) queryResult[20];
+                stgPoDistribution.setProject((String)queryResult[19]);
+                BigDecimal projectId = (BigDecimal) queryResult[21];
                 stgPoDistribution.setProjectId(isNull(projectId) ? null : projectId.longValue());
                 BigDecimal quantityOrdered = (BigDecimal) queryResult[15];
                 stgPoDistribution.setQuantityOrdered(quantityOrdered);
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
-                stgPoDistribution.setReceiverNum((String) queryResult[2]);
-                BigDecimal taskId = (BigDecimal) queryResult[19];
+                stgPoDistribution.setReceiverNum(receiver.getReceiverNum());
+                BigDecimal taskId = (BigDecimal) queryResult[20];
                 stgPoDistribution.setTaskId(isNull(taskId) ? null : taskId.longValue());
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PO Distribution Record: " + poDistributionId , logs);
                 stgPoDistributionsDAO.savePoDistributions(stgPoDistribution, true, logId,agentInfo, logs);

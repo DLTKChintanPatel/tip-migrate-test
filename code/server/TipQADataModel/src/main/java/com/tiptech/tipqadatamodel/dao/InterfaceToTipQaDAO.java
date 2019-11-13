@@ -1,4 +1,4 @@
-// LINT_TAG CAB003FF38E0F126E18B9167946B4F083F99D14E2EC26202A1F6CFF54DD57904
+// LINT_TAG CF368E5DA06BAFCDC33F8D3B9FE55AFFBB9A0DE672D6FA2D94693E1EFA0464E2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4524,8 +4524,8 @@ public class InterfaceToTipQaDAO {
                 tx.commit();
             } catch (Exception e){
                 tx.rollback();
-                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                        "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage());
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                        "InterfaceToTipQaDAO.processTransactionTypeReceive Exception: " + e.getMessage(), logs);
                 throw e;
             } finally {
                 session.close();

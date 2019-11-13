@@ -1,4 +1,4 @@
-// LINT_TAG 38C0B72D9D47D8895D6B8E39481A93529273DC5C18A44E1EED6F674FFCAFB221
+// LINT_TAG 8114EFA7462D76F1D6179F5B4496DC2A3CCECED3999516C6B5AB374546784F0B
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -61,7 +61,7 @@ public class StgReceiverDAO {
 
                 tx.commit();
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Receiver: " + stgReceiver.getReceiverNum(),logs);
+                        "Saved Receiver: " + stgReceiver.getReceiverNum() ,logs);
             }
             response = true;
         } catch (Exception e) {
