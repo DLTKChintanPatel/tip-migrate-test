@@ -1,4 +1,4 @@
-// LINT_TAG 373AA4931F3113CC5F2B2C093E9920CF0C837F24436B074FA29C547D650302B3
+// LINT_TAG A60BE10F384741420419CA9090E6F684A8972303CAB0CF1605482E0C6BAED866
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -821,9 +821,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
             this.gridKey.opcodeRevision = rows[0].revision;
             this.gridKey.businessUnit = rows[0].businessUnit;
 
-            this.gridKey.fromHost = rows[0].opControlFromHost;
-            this.gridKey.hostOrganization = rows[0].hostOrganization;
-            this.gridKey.hostMrpType = rows[0].hostMrpType;
+            // this.gridKey.fromHost = rows[0].opControlFromHost;
+            // this.gridKey.hostOrganization = rows[0].hostOrganization;
+            // this.gridKey.hostMrpType = rows[0].hostMrpType;
             this.gridKey.commonOperation = rows[0].commonOperation;
             this.gridKey.planNumber = rows[0].planNumber;
             this.gridKey.planRevision = rows[0].planRevision;
@@ -843,9 +843,9 @@ class MdManufacturingPlanRoutingOpStepController extends MdManufacturingPlanRout
                 row.opcodeRevision = this.operationCodes[j].revision;
                 row.businessUnit = this.operationCodes[j].businessUnit;
 
-                row.fromHost = this.operationCodes[j].opControlFromHost;
-                row.hostOrganization = this.operationCodes[j].hostOrganization;
-                row.hostMrpType = this.operationCodes[j].hostMrpType;
+                // row.fromHost = this.operationCodes[j].opControlFromHost;
+                // row.hostOrganization = this.operationCodes[j].hostOrganization;
+                // row.hostMrpType = this.operationCodes[j].hostMrpType;
                 row.commonOperation = this.operationCodes[j].commonOperation;
                 row.planNumber = this.operationCodes[j].planNumber;
                 row.planRevision = this.operationCodes[j].planRevision;

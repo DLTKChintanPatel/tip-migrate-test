@@ -909,10 +909,10 @@ class CheckInTransactionController extends ComponentController {
         let self = this;
         let editorConfig = this.getDefaultHtmlEditorConfig();
         editorConfig.height = 350;
-        editorConfig.readOnly = 'true';
+        editorConfig.readOnly = 'false';
         editorConfig.bindingOptions = {
             "value":    'vm.commentsOutMemoText',
-            "readOnly": 'true',
+            "readOnly": 'false',
             "disabled": 'false'
         };
         return editorConfig;

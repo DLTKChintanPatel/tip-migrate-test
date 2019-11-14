@@ -1,9 +1,9 @@
-// LINT_TAG E704679356350DAFFF0DCAB4930E510C9FD8CA152A021FEB3ABCCFF8FC8348A9
+// LINT_TAG B3D14A711883EB51A190E6D788463B9CB324DCF862718173B8E822CA4A2284E1
 'use strict';
 import CheckInTransactionController from '../checkInTransaction.controller';
 import { getTreeListInstance } from "../../../../../treeList/treeList.controller";
 //import { openFactoryFindForm } from '../../../../../common/factoryFindForm/factoryFindForm.controller';
-import { openPartCriticalityFindForm } from '../../../../../common/partCriticalityFindForm/partCriticalityFindForm.controller';
+import { openAssetCriticalityFindForm } from '../../../../../common/assetCriticalityFindForm/assetCriticalityFindForm.controller';
 import { openStockRoomLocFindForm } from '../../../../../common/stockRoomLocFindForm/stockRoomLocFindForm.controller';
 class ByEmployeeController extends CheckInTransactionController {
     constructor(checkInTransactionService, dataService, $state, checkInTransactionDomain,
@@ -72,14 +72,17 @@ class ByEmployeeController extends CheckInTransactionController {
     // }
 
     openAssetCriticalityFind() {
-        openPartCriticalityFindForm(this);
+        this.showModal('assetCriticalityFindFormQuery');
+        openAssetCriticalityFindForm(this);
     }
 
-    partCriticalityFindFormGridClickOK(data) {
-        this.currentSelectedRecord.toolCriticalityCode = data.partCriticalityCode;
-        this.currentSelectedRecord.assetCriticalityCode = data.partCriticalityCode;
-        this.valueChanged();
-        this.hideModal('partCriticalityQuery');
+    assetCriticalityFindFormGridClickOK(data) {
+        if (data.length > 0) {
+            this.currentSelectedRecord.toolCriticalityCode = data[0].toolCriticalityCode;
+            this.currentSelectedRecord.assetCriticalityCode = data[0].toolCriticalityCode;
+            this.valueChanged();
+            this.hideModal('assetCriticalityFindFormQuery');
+        }
     }
 
     factoryFindFormGridClickOK(data) {

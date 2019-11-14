@@ -114,7 +114,8 @@
                 </div>
                 <div class="col-sm-12">
                         <div class="form-group {{element.width}}" ng-class="{'col-xs-12 col-sm-12 col-md-12': element.width == null}" ng-repeat="element in vm.purchaseOrderLineNotes">
-                                <textarea readonly id="poHeaderNotes" ng-disabled="!vm.poLineService.currentPoActiveStatus" readonly ng-model="vm.poLineService.currentPOLine.poHeaderNotes" rows="4" cols="55"></textarea>
+                                <!-- It was textarea and readonly before. Changing it to contenteditable div so that we can show html. setting editable to false as it was readonly before -->
+                                <div contenteditable="false" class="form-control input-md" style="overflow:auto;height:100px" readonly id="poHeaderNotes" ng-disabled="!vm.poLineService.currentPoActiveStatus" readonly ng-model="vm.poLineService.currentPOLine.poHeaderNotes" rows="4" cols="55"></div>
                         </div>
                 </div>
                 <div class="col-sm-12">
