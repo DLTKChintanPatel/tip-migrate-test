@@ -1,4 +1,4 @@
-// LINT_TAG 3A20600587940D5FBEF3749068B87692ECA9A1D158646FA855AA7F84FA4CC81
+// LINT_TAG D4BBD2F54A4145214939402D7DF0F28DE84A3D3F80B21E160CA74A81BA17B348
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -36,6 +36,7 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -205,6 +206,7 @@ import com.tiptech.tipqaservices.dto.NclineDListDTO;
 import com.tiptech.tipqaservices.dto.NclineListDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterRequestDTO;
 import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
 import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
@@ -426,6 +428,9 @@ public class NonconformanceService {
     
     @Autowired
     private NonconformanceTaskService nonconformanceTaskService;
+            
+    @Autowired
+    private NonconformanceGeneralDAO nonconformanceGeneralDAO;
     
     @Autowired
     private UtilDAO utilDAO;
@@ -3824,7 +3829,7 @@ public class NonconformanceService {
                     String canCompleteIP = doIpModLinkClose(nonconformRes);
                     response.setMessage(canCompleteIP);
                 } else if(("RI").equals(nonconformRes.getModLinkFrom())) {
-                    String canCompleteRI = doRiModLinkClose(nonconformRes);
+                    String canCompleteRI = doRiModLinkClose(nonconformRes, businessUnitList);
                     response.setMessage(canCompleteRI);
                 }
             }
@@ -6308,22 +6313,59 @@ public class NonconformanceService {
         return response;
     }
     
-    private String doRiModLinkClose(Nonconform nonconformRec) throws Exception {
+    private String doRiModLinkClose(Nonconform nonconformRec, List<String> businessUnitList) throws Exception {
         
         String response = new String();
         RiRecord riRecord = receivingDAO.getRiRecord(nonconformRec.getBusinessUnit(), nonconformRec.getModLinkSn(), null);
         RiFirstArticle faInsp = riFirstArticleDAO.getRiFirstArticle(nonconformRec.getModLinkSn(), nonconformRec.getBusinessUnit());
+        List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
+        //update Ri Record Quantitys
         if(riRecord != null) {
             BigDecimal ncrQty = riRecord.getQtyMrb();
-            if(ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0) {
-                BigDecimal qtyAcc = riRecord.getQtyAccepted();
-                if(qtyAcc != null) {
-                    ncrQty = BigDecimal.ZERO;
-                    qtyAcc = qtyAcc.add(ncrQty);
-                    riRecord.setQtyMrb(ncrQty);
-                    riRecord.setQtyAccepted(qtyAcc);
+            //need to update per disposition code
+            List<NcLineDataDTO> nclineDList = nonconformanceLineDAO.getOrderedNCLineDispositions(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
+            for(NcLineDataDTO tempLine : nclineDList) {
+                GDispCodes dispCode = nonconformanceGeneralDAO.getDispCode(businessUnitList, tempLine.getDisposition());
+                if(!isNull(dispCode) && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
+                   switch( dispCode.getMrpDisCode() ) {
+                        case "A": //Accept
+                            riRecord.setQtyAccepted(riRecord.getQtyAccepted().add(tempLine.getLineQty()));
+                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
+                            break;
+                        case "D": //Destroyed
+                            riRecord.setQtyAccepted(riRecord.getQtyDestroyed().add(tempLine.getLineQty()));
+                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
+                            break;
+                        case "M": //NCR - Do nothing becase we want ncrQty to not change
+//                            riRecord.getQtyMrb().add(tempLine.getLineQty());
+//                            ncrQty.subtract(tempLine.getLineQty());
+                            break;
+                        case "P": //Prevent - Not possible to close a nc with prevented qty
+//                            riRecord().add(tempLine.getLineQty());
+//                            ncrQty.subtract(tempLine.getLineQty());
+                            break;
+                        case "R": //RTV
+                            riRecord.setQtyAccepted(riRecord.getQtyRejected().add(tempLine.getLineQty()));
+                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
+                            break;
+                        case "S": //Scrap
+                            riRecord.setQtyAccepted(riRecord.getQtyScrap().add(tempLine.getLineQty()));
+                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
+                            break;
+                        case "T": //Temporary
+                            riRecord.setQtyAccepted(riRecord.getQtyStocked().add(tempLine.getLineQty()));
+                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
+                            break;                            
+                        default:
+                            break;
+                    }
                 }
             }
+            
+            riRecord.setQtyMrb(ncrQty);
+        }
+        if(riTransact != null && riTransact.size() > 0){
+            riTransact = doRiModLinkTraceableClose(nonconformRec, riRecord, businessUnitList);
         }
         RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
         riRequest.setRisn(nonconformRec.getModLinkSn());
@@ -6332,6 +6374,7 @@ public class NonconformanceService {
         riRequest.setRiRecord(riRecord);
         riRequest.setRiFirstArticle(faInsp);
         riRequest.setUserAcceptedWarnings(new ArrayList<>());
+        riRequest.setTransactList(riTransact);
         RiResultSaveResponseDTO saveRiResult = new RiResultSaveResponseDTO();
         try {
             saveRiResult = receivingInspectionService.saveRiResult(riRequest);
@@ -6343,6 +6386,26 @@ public class NonconformanceService {
             response = "RI_MOD_LINK_CAN_NOT_BE_COMPLETED";
         }
         return response;
+    }
+    
+    public List<RiTransact> doRiModLinkTraceableClose(Nonconform nonconformRec, RiRecord riRecord, List<String> businessUnitList){
+        List<RiTransact> riTransactList = new ArrayList<>();
+        List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
+        for(NcSerialDataDTO serialCls : ncSerialClsList) {
+            //Serialized 
+            if(!isNullorEmpty(serialCls.getSn())){
+                RiTransact transact = receivingDAO.getRiTransactBySerial(riRecord.getReceiverNum(), serialCls.getSn(), riRecord.getBusinessUnit());
+                if(!isNull(transact) && !isNullorEmpty(transact.getAction())){
+                    List<NcLineDataDTO> lineDList = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serialCls.getNcLetter(), serialCls.getLineNumber(), serialCls.getBusinessUnit());
+                    if(!isNull(lineDList) && lineDList.size() > 0){
+                        transact.setAction(lineDList.get(0).getMrpDisCode());
+                        riTransactList.add(transact);
+                    }
+                }
+            }
+            //Lot Code
+        }        
+        return riTransactList;
     }
     
     public ResultDTO voidNonconformance(NcVoidDTO req) throws Exception {

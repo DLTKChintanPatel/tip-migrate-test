@@ -1,3 +1,4 @@
+// LINT_TAG 67461BA2BCEABCF2CBC63B523517D2E66707CBB1F1F0F486C6676B211CE7EF68
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -55,6 +56,8 @@ public class NcLineDataDTO {
     private String ncnumber;
     private String ncWhoResp;
     private String ncStatus;
+    
+    private String mrpDisCode;
 
     public NcLineDataDTO() {
         super();
@@ -146,7 +149,7 @@ public class NcLineDataDTO {
     }
 
     public void setDispMtsn(BigDecimal dispMtsn) {
-        if (dispMtsn != null) this.dispMtsn = dispMtsn.longValue();
+        if (dispMtsn != null) { this.dispMtsn = dispMtsn.longValue(); };
     }
     
     public String getDresp() {
@@ -190,7 +193,7 @@ public class NcLineDataDTO {
     }
 
     public void setChildDocNcsn(BigDecimal childDocNcsn) {
-        if (childDocNcsn != null) this.childDocNcsn = childDocNcsn.longValue();
+        if (childDocNcsn != null) { this.childDocNcsn = childDocNcsn.longValue(); };
     }
     
     public Long getNcLetterOrd() {
@@ -318,7 +321,7 @@ public class NcLineDataDTO {
     }
 
     public void setInvestigationMtsn(BigDecimal investigationMtsn) {
-        if (investigationMtsn != null) this.investigationMtsn = investigationMtsn.longValue();
+        if (investigationMtsn != null) { this.investigationMtsn = investigationMtsn.longValue(); };
     }
     
     public long getAttachmentGrpInvestigation() {
@@ -387,5 +390,13 @@ public class NcLineDataDTO {
 
     public void setNcStatus(String ncStatus) {
         this.ncStatus = ncStatus;
+    }
+
+    public String getMrpDisCode() {
+        return mrpDisCode;
+    }
+
+    public void setMrpDisCode(String mrpDisCode) {
+        this.mrpDisCode = mrpDisCode;
     }
 }

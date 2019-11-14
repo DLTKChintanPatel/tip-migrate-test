@@ -1,3 +1,4 @@
+// LINT_TAG D01D4606FBD6760A53D68CFF2D2D69BF84049DEC081EE55555256C504AF160B6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
@@ -366,4 +367,57 @@ public class NonconformanceLineDao extends BaseDAO {
             throw e;
         }
     }    
+    
+     public List<NcLineDataDTO> getOrderedNCLineDispByLineLetter(long ncsn, String letter, long line, String businessUnit) {
+
+        if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
+            throw new IllegalArgumentException(
+                    "The provided arguments are invalid. NCSN: " + ncsn + ", Business Unit: " + businessUnit);
+        }
+
+        StringBuilder queryBuff = new StringBuilder(500);
+        queryBuff.append(" SELECT ND.NCSN, ND.NC_LETTER, ND.LINE_NUMBER,");
+        queryBuff.append(" ND.CAUSE_CODE, ND.DISPOSITION, ND.LOGINID, ND.LINE_QTY,");
+        queryBuff.append(" NONCONFORM.NCNUMBER, NONCONFORM.NC_WHO_RESP, NONCONFORM.NC_STATUS, G_DISP_CODES.MRP_DIS_CODE");
+        queryBuff.append(" FROM NCLINE_D ND, NONCONFORM, G_DISP_CODES");
+        queryBuff.append(" WHERE (ND.NCSN = :NCSN)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = :BUSINESS_UNIT)");
+        queryBuff.append(" AND ND.LINE_NUMBER = :LINE_NUMBER");
+        queryBuff.append(" AND ND.NC_LETTER = :LETTER");
+        queryBuff.append(" AND (ND.NCSN = NONCONFORM.NCSN)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT)");
+        queryBuff.append(" AND (ND.DISPOSITION = G_DISP_CODES.DIS_CODE)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = G_DISP_CODES.BUSINESS_UNIT)");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        sqlQuery.setParameter("NCSN", ncsn);
+        sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
+        sqlQuery.setParameter("LINE_NUMBER", line);
+        sqlQuery.setParameter("LETTER", letter);
+
+        List<Object[]> queryResponseList = sqlQuery.list();
+        List<NcLineDataDTO> ncLineDispList = new ArrayList<>();
+        NcLineDataDTO ncLineData;
+
+        for (Object[] queryRow : queryResponseList) {
+            ncLineData = new NcLineDataDTO();
+
+            ncLineData.setNcsn((BigDecimal) queryRow[0]);
+            ncLineData.setNcLetter((String) queryRow[1]);
+            ncLineData.setLineNumber((BigDecimal) queryRow[2]);
+            ncLineData.setCauseCode((String) queryRow[3]);
+            ncLineData.setDisposition((String) queryRow[4]);
+            ncLineData.setLoginid((String) queryRow[5]);
+            ncLineData.setLineQty((BigDecimal) queryRow[6]);
+
+            ncLineData.setNcnumber((String) queryRow[7]);
+            ncLineData.setNcWhoResp((String) queryRow[8]);
+            ncLineData.setNcStatus((String) queryRow[9]);
+            ncLineData.setMrpDisCode((String) queryRow[10]);
+            
+            ncLineDispList.add(ncLineData);
+        }
+        return ncLineDispList;
+    }
 }
