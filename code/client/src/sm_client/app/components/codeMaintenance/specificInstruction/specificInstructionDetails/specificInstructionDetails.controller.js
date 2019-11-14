@@ -1,4 +1,4 @@
-// LINT_TAG 7FDE1215DEA13EDA56430DD9119A9B38BC31ECC81DD52D0CD7ADD3DA24D43212
+// LINT_TAG 50C3C0F65683312176C9B98509B9E7C6A97E233620ED5E7467DD661EC51E1EE
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -196,7 +196,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.RStatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
-        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : "");
+        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.isFromMfgPlan ? "N/A" : "");
         this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision) ? initialValues.partRevision : "");
         this.specificInstructionRecord.specInstRev = 1;
         this.specificInstructionRecord.whoModified = this.userData.loginId;
