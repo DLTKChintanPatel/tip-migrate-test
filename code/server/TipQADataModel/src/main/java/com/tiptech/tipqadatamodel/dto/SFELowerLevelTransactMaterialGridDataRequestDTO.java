@@ -1,4 +1,4 @@
-// LINT_TAG BB81E2DF5193F6ED4A3D56D10CE44E19077A29FE1EAF134DC25BAD52D4254740
+// LINT_TAG 3237E29F88CC6CF1B0DD0C5533E5ED0AEF913B03F5753319313196835FE1E8A2
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -9,6 +9,11 @@ public class SFELowerLevelTransactMaterialGridDataRequestDTO extends BaseRequest
     private String planningGroup;
     private String warehouse;
     private String partNumber;
+    private String hostOrganization;
+    private String llComponentBomConfigId;
+    private String workOrder;
+    private Long transactionId;
+    private Long serialNum;
 
     public void setProjectId(Long projectId) {
         this.projectId = projectId;
@@ -48,6 +53,46 @@ public class SFELowerLevelTransactMaterialGridDataRequestDTO extends BaseRequest
 
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
+    }
+
+    public String getHostOrganization() {
+        return hostOrganization;
+    }
+
+    public void setHostOrganization(String hostOrganization) {
+        this.hostOrganization = hostOrganization;
+    }
+
+    public String getLlComponentBomConfigId() {
+        return llComponentBomConfigId;
+    }
+
+    public void setLlComponentBomConfigId(String llComponentBomConfigId) {
+        this.llComponentBomConfigId = llComponentBomConfigId;
+    }
+
+    public String getWorkOrder() {
+        return workOrder;
+    }
+
+    public void setWorkOrder(String workOrder) {
+        this.workOrder = workOrder;
+    }
+
+    public Long getTransactionId() {
+        return transactionId;
+    }
+
+    public void setTransactionId(Long transactionId) {
+        this.transactionId = transactionId;
+    }
+
+    public Long getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(Long serialNum) {
+        this.serialNum = serialNum;
     }
 
     @Override

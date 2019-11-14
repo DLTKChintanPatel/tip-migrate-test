@@ -1,4 +1,4 @@
-// LINT_TAG 4DCBB44639A11A8FDED443924250AEEF9C171451C6CDB94CF38234E616790C23
+// LINT_TAG E4C18B7460DD7A8A7B32F7B9FFBBEAF378E0D641593892B4A4E60A38668D7CF7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -72,6 +72,8 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentStatusDAO.update(status);
 
             response = processAgent(request, agentInfo);
+            
+            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
             agentStatusDAO.update(status);

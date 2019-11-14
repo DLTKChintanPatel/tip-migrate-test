@@ -1,4 +1,4 @@
-// LINT_TAG 45D7BC8EBBB65064822C5C83EA60E4C966F73CEDDA884AD139D72F1AF06DF5A1
+// LINT_TAG AE2C180FC4D792FA2461E49222D8C47469FEFE720E8AEEDCC892BE71F8852786
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2031,6 +2031,18 @@ public class ReceivingDAO extends BaseDAO {
 
         return response;
     }
+        
+    @Transactional
+    public RiTransact getRiTransactBySerial(String receiverNum, String beginningSn, String businessUnit) {  
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiTransact.class);
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("beginningSn", beginningSn));
+        RiTransact response = (RiTransact) cr.uniqueResult();
+        return response;
+    }
     
     @Transactional
     public List<RiTransact> getRiTransactListByLotCode(String lotCode, String businessUnit) {
@@ -2796,12 +2808,13 @@ public class ReceivingDAO extends BaseDAO {
     }
     
     @Transactional
-    public RiSubTierAssociation getRiSubTierAssociation(long riRecordPk, String businessUnit, String subTierSupplierName) {
+    public RiSubTierAssociation getRiSubTierAssociation(long riRecordPk, String businessUnit, String subTierSupplierName, String subTierSupplierNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiSubTierAssociation.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("subTierName", subTierSupplierName));
         cr.add(Restrictions.eq("riRecordPk", riRecordPk));
+        cr.add(Restrictions.eq("subTierNumber", subTierSupplierNumber));
         RiSubTierAssociation riSubTierAssociation = (RiSubTierAssociation) cr.uniqueResult();
         if(isNull(riSubTierAssociation)){
             return null;

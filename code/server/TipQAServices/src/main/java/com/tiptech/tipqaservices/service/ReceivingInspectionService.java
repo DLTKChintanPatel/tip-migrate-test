@@ -1,4 +1,4 @@
-// LINT_TAG DD8BAF1D31A4C41B13729913594841D1BF4D8DB467F29F823C6B408F58D56B5A
+// LINT_TAG CEA0F853191304DA69CE202A20231AA418B2A390C77BE66EDEF03CB7BFC2FAE2
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5665,11 +5665,20 @@ public class ReceivingInspectionService {
     
     public void SaveRiSubTierAssociation(SaveRiSubTierAssociationRequestDTO request) throws Exception {
         List <RiSubTierAssociation> riSubTierAssociations = request.getRiSubTierAssociations();
+        riSubTierAssociations.stream().filter(s -> !(isNullorEmpty(s.getSubTierName()) && isNullorEmpty(s.getSubTierName())))
+                        .collect(Collectors.toList());
+        riSubTierAssociations.forEach(item -> {
+            if(isNullorEmpty(item.getSubTierName())) {
+                item.setSubTierName(item.getSubTierNumber());
+            } else {
+                item.setSubTierNumber(item.getSubTierName().toUpperCase());
+            }
+        });
         List <RiSubTierAssociation> riSubTierAssociationsToSave = new ArrayList<>();
         List <RiSubTierAssociation> riSubTierAssociationsToDelete = new ArrayList<>();
         if(riSubTierAssociations != null && riSubTierAssociations.size() > 0) {
             for(RiSubTierAssociation record: riSubTierAssociations) {
-                RiSubTierAssociation riAssociation = receivingDAO.getRiSubTierAssociation(record.getRiRecordPk(), record.getBusinessUnit(), record.getSubTierName());
+                RiSubTierAssociation riAssociation = receivingDAO.getRiSubTierAssociation(record.getRiRecordPk(), record.getBusinessUnit(), record.getSubTierName(), record.getSubTierNumber());
                 if( riAssociation == null ) {
                     riSubTierAssociationsToSave.add(record);
                 }
@@ -5683,7 +5692,7 @@ public class ReceivingInspectionService {
             for(RiSubTierAssociation record: prevAssociations) {
 
                 List<RiSubTierAssociation> l = riSubTierAssociations.stream()
-                        .filter(s -> record.getSubTierName().equals(s.getSubTierName()))
+                        .filter(s -> record.getSubTierNumber().equals(s.getSubTierNumber()) && record.getSubTierName().equals(s.getSubTierName()))
                         .collect(Collectors.toList());
                 if (isNull(l) || l.size() == 0) {
                     riSubTierAssociationsToDelete.add(record);

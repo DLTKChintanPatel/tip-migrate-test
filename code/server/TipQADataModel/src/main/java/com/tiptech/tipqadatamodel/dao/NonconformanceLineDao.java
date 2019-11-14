@@ -1,3 +1,4 @@
+// LINT_TAG 20D134E351445E9A73D70435B0E77E6F98547DC7108C33F3695D051D69FBDF19
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.NcSerialCls;
@@ -214,6 +215,92 @@ public class NonconformanceLineDao extends BaseDAO {
         }
         return ncSerialClsList;
     }
+    
+    public List<NcSerialDataDTO> getNCSerialClosuresByLot(long ncsn, String lotCode, String heatCode, String dateCode, String businessUnit) {
+
+        if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
+            throw new IllegalArgumentException(
+                    "The provided arguments are invalid. NCSN: " + ncsn + ", Business Unit: " + businessUnit);
+        }
+
+        StringBuilder queryBuff = new StringBuilder(250);
+        queryBuff.append(" SELECT NC_SERIAL_CLS.NC_TRANSACT_SN,");
+        queryBuff.append(" NC_SERIAL_CLS.NCSN, NC_SERIAL_CLS.BUSINESS_UNIT,");
+        queryBuff.append(" NC_SERIAL_CLS.NC_LETTER, NC_SERIAL_CLS.LINE_NUMBER,");
+        queryBuff.append(" NC_SERIAL_CLS.QUANTITY, NC_SERIAL_MASTER.SN,");
+        queryBuff.append(" NC_SERIAL_MASTER.DATE_CODE, NC_SERIAL_MASTER.HEAT_CODE,");
+        queryBuff.append(" NC_SERIAL_MASTER.LOT_CODE, NC_SERIAL_MASTER.TRACE_CODE,");
+        queryBuff.append(" NC_SERIAL_MASTER.STORED_UID, NC_SERIAL_MASTER.CONCATENATED_UID,");
+        queryBuff.append(" NC_SERIAL_MASTER.RAW_UID, NCLINE_D.DISPOSITION, G_DISP_CODES.MRP_DIS_CODE");
+        queryBuff.append(" FROM NC_SERIAL_CLS, NC_SERIAL_MASTER, NCLINE_D, G_DISP_CODES");
+        queryBuff.append(" WHERE ");
+        queryBuff.append(" (NC_SERIAL_CLS.NCSN = :NCSN)");
+        queryBuff.append(" AND (NC_SERIAL_CLS.BUSINESS_UNIT = :BUSINESS_UNIT)");
+        queryBuff.append(" AND (NC_SERIAL_CLS.NCSN = NC_SERIAL_MASTER.NCSN)");
+        queryBuff.append(" AND (NC_SERIAL_CLS.NC_TRANSACT_SN = NC_SERIAL_MASTER.NC_TRANSACT_SN)");
+        queryBuff.append(" AND (NC_SERIAL_CLS.BUSINESS_UNIT = NC_SERIAL_MASTER.BUSINESS_UNIT)");
+        queryBuff.append(" AND (NC_SERIAL_CLS.NCSN = NCLINE_D.NCSN)");
+        queryBuff.append(" AND (NC_SERIAL_CLS.NC_LETTER = NCLINE_D.NC_LETTER)");
+        queryBuff.append(" AND (NC_SERIAL_CLS.LINE_NUMBER = NCLINE_D.LINE_NUMBER)");
+        queryBuff.append(" AND (NC_SERIAL_CLS.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT)");
+        queryBuff.append(" AND (G_DISP_CODES.DIS_CODE = NCLINE_D.DISPOSITION)");
+        queryBuff.append(" AND (G_DISP_CODES.BUSINESS_UNIT = NCLINE_D.BUSINESS_UNIT)");
+        if(!StringHelper.isNullorEmpty(lotCode)){
+            queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE = :LOT_CODE)");
+        } else {
+            queryBuff.append(" AND (NC_SERIAL_MASTER.LOT_CODE IS NULL )");
+        }
+        if(!StringHelper.isNullorEmpty(dateCode)){
+            queryBuff.append(" AND (NC_SERIAL_MASTER.DATE_CODE = :DATE_CODE)");
+        } else {
+            queryBuff.append(" AND (NC_SERIAL_MASTER.DATE_CODE IS NULL )");
+        }
+        if(!StringHelper.isNullorEmpty(heatCode)){
+            queryBuff.append(" AND (NC_SERIAL_MASTER.HEAT_CODE = :HEAT_CODE)");
+        } else {
+            queryBuff.append(" AND (NC_SERIAL_MASTER.HEAT_CODE IS NULL )");
+        }
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        sqlQuery.setParameter("NCSN", ncsn);
+        sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
+        if(!StringHelper.isNullorEmpty(lotCode)){
+            sqlQuery.setParameter("LOT_CODE", lotCode);
+        }
+        if(!StringHelper.isNullorEmpty(dateCode)){
+            sqlQuery.setParameter("DATE_CODE", dateCode);
+        }
+        if(!StringHelper.isNullorEmpty(heatCode)){
+            sqlQuery.setParameter("HEAT_CODE", heatCode);
+        }
+
+        List<Object[]> queryResponseList = sqlQuery.list();
+        NcSerialDataDTO ncSerialData;
+        List<NcSerialDataDTO> ncSerialClsList = new ArrayList<>();
+
+        for (Object[] queryRow : queryResponseList) {
+            ncSerialData = new NcSerialDataDTO();
+            ncSerialData.setNcTransactSn((BigDecimal) queryRow[0]);
+            ncSerialData.setNcsn((BigDecimal) queryRow[1]);
+            ncSerialData.setBusinessUnit((String) queryRow[2]);
+            ncSerialData.setNcLetter((String) queryRow[3]);
+            ncSerialData.setLineNumber((BigDecimal) queryRow[4]);
+            ncSerialData.setQuantity(((BigDecimal) queryRow[5]));
+            ncSerialData.setSn((String) queryRow[6]);
+            ncSerialData.setDateCode((String) queryRow[7]);
+            ncSerialData.setHeatCode((String) queryRow[8]);
+            ncSerialData.setLotCode((String) queryRow[9]);
+            ncSerialData.setTraceCode((String) queryRow[10]);
+            ncSerialData.setStoredUid((String) queryRow[11]);
+            ncSerialData.setConcatenatedUid((String) queryRow[12]);
+            ncSerialData.setRawUid((String) queryRow[13]);
+            ncSerialData.setDisposition((String) queryRow[14]);
+            ncSerialData.setMrpDisCode((String) queryRow[15]);
+            ncSerialClsList.add(ncSerialData);
+        }
+        return ncSerialClsList;
+    }
 
     /**
      * This method retrieves the records from NC_SERIAL_DISP and
@@ -366,4 +453,53 @@ public class NonconformanceLineDao extends BaseDAO {
             throw e;
         }
     }    
+    
+     public NcLineDataDTO getOrderedNCLineDispByLineLetter(long ncsn, String letter, long line, String businessUnit) {
+
+        if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
+            throw new IllegalArgumentException(
+                    "The provided arguments are invalid. NCSN: " + ncsn + ", Business Unit: " + businessUnit);
+        }
+
+        StringBuilder queryBuff = new StringBuilder(500);
+        queryBuff.append(" SELECT ND.NCSN, ND.NC_LETTER, ND.LINE_NUMBER,");
+        queryBuff.append(" ND.CAUSE_CODE, ND.DISPOSITION, ND.LOGINID, ND.LINE_QTY,");
+        queryBuff.append(" NONCONFORM.NCNUMBER, NONCONFORM.NC_WHO_RESP, NONCONFORM.NC_STATUS, G_DISP_CODES.MRP_DIS_CODE");
+        queryBuff.append(" FROM NCLINE_D ND, NONCONFORM, G_DISP_CODES");
+        queryBuff.append(" WHERE (ND.NCSN = :NCSN)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = :BUSINESS_UNIT)");
+        queryBuff.append(" AND ND.LINE_NUMBER = :LINE_NUMBER");
+        queryBuff.append(" AND ND.NC_LETTER = :LETTER");
+        queryBuff.append(" AND (ND.NCSN = NONCONFORM.NCSN)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = NONCONFORM.BUSINESS_UNIT)");
+        queryBuff.append(" AND (ND.DISPOSITION = G_DISP_CODES.DIS_CODE)");
+        queryBuff.append(" AND (ND.BUSINESS_UNIT = G_DISP_CODES.BUSINESS_UNIT)");
+
+        Session session = sessionFactory.getCurrentSession();
+        SQLQuery sqlQuery = session.createSQLQuery(queryBuff.toString());
+        sqlQuery.setParameter("NCSN", ncsn);
+        sqlQuery.setParameter("BUSINESS_UNIT", businessUnit);
+        sqlQuery.setParameter("LINE_NUMBER", line);
+        sqlQuery.setParameter("LETTER", letter);
+
+        List<Object[]> queryResponseList = sqlQuery.list();
+        NcLineDataDTO ncLineData = new NcLineDataDTO();
+        if(queryResponseList.size() > 0) {
+            ncLineData.setNcsn((BigDecimal) queryResponseList.get(0)[0]);
+            ncLineData.setNcLetter((String) queryResponseList.get(0)[1]);
+            ncLineData.setLineNumber((BigDecimal) queryResponseList.get(0)[2]);
+            ncLineData.setCauseCode((String) queryResponseList.get(0)[3]);
+            ncLineData.setDisposition((String) queryResponseList.get(0)[4]);
+            ncLineData.setLoginid((String) queryResponseList.get(0)[5]);
+            ncLineData.setLineQty((BigDecimal) queryResponseList.get(0)[6]);
+
+            ncLineData.setNcnumber((String) queryResponseList.get(0)[7]);
+            ncLineData.setNcWhoResp((String) queryResponseList.get(0)[8]);
+            ncLineData.setNcStatus((String) queryResponseList.get(0)[9]);
+            ncLineData.setMrpDisCode((String) queryResponseList.get(0)[10]);
+        } else {
+            ncLineData = null;
+        }
+        return ncLineData;
+    }
 }

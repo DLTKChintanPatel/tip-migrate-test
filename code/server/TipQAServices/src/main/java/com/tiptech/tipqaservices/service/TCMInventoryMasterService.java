@@ -1,4 +1,4 @@
-// LINT_TAG E07C01F74EDD59D1CAC2A3BDF883269E283A629CFCC75E512C139B3A45F9E8D3
+// LINT_TAG 5792AAE69DC4485E1AC78DEA2A636D72D66CDA7836013E57CCC28062716BBACF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -58,6 +58,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
@@ -494,14 +495,15 @@ public class TCMInventoryMasterService {
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
         SnBomLower snBomLower = snBomLowerDAO.getSnBomLowerByPartNumber(inventory.getPartNumber(), workOrder.getBusinessUnit());
+        List<SnUpperLevelDTO> tcmConfigurationForWo = traceableConfigurationListDAO.getTraceableConfigurationList(request.getBusinessUnit(), businessUnitList, request.getWorkOrder());
         SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
         /*validate that the Upper Level Work Order has a related Traceable Configuration*/
-        if (snLowerLevel == null) {
+        if (tcmConfigurationForWo == null || tcmConfigurationForWo.size() == 0) {
             throw new Exception("NO_TRACEABLE_CONFIGURATION_FOUND_FOR_WORK_ORDER");
         }
 
         /*Inventory Item Part Number doesn't exist on the Work Order Bill of Materials*/
-        if (snBomLower == null) {
+        if (snLowerLevel == null) {
             throw new Exception("LOW_LEVEL_PART_NUM_DOES_NOT_EXIST");
         }
 
@@ -633,6 +635,7 @@ public class TCMInventoryMasterService {
                 if (allocationStatus.getTransactionType().equals("P")) {
                     SnLowerLevel insertSnLowerLevel = snLowerLevel;
                     insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
+                    insertSnLowerLevel.setLotCode(inventory.getLotCode());
                     tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, false);
 
                     if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) > 0) {

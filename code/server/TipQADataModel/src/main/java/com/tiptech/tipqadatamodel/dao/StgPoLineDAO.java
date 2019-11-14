@@ -1,4 +1,4 @@
-// LINT_TAG 7A5DA0C020ECE48A4D5547872FBD2B2DC20AA48130619C825E0F2E53EB1BFC36
+// LINT_TAG 9EEC431A9D3EDC264C36AE28B3B5927DBFEAA95E266EFA7D72293DFD3343DCFD
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.GClauseCode;
 import com.tiptech.tipqadatamodel.domain.RiPoLineItem;
