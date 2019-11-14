@@ -1,4 +1,4 @@
-// LINT_TAG 2A7C0414143574806099FAD511AD112275B2B23B236DC77AF3EF900EC187A430
+// LINT_TAG 61D35CA347734153B9C35CB743A594AC954EB90B8414F166CA9357B3F783AED0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1743,7 +1743,7 @@ public class InterfaceToTipQaDAO {
                             workOrder.setTemplateRouteRevUsed(routeRev);
                     }
                     if (newRecord) {
-                        workOrder.setRoutingFromHost("F");
+                        workOrder.setRoutingFromHost("T");
                         workOrder.setWorkOrderType("P");
                         workOrder.setWorkOrderStatus("REL");
                         workOrder.setRouteType("S");

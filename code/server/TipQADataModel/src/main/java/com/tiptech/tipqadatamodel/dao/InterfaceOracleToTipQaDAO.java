@@ -1,4 +1,4 @@
-// LINT_TAG E1E3F535708234FDF2D0A50EFBCAF0A79F69C41F5D3424C793B48A4F47025E25
+// LINT_TAG F59226F67C040DA6E5338A6FAD6F467F67926BA124CE4B5D483C7F2BB49C02EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1026,7 +1026,11 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             
                             stgWorkOrderOperationSteps.setStepOrder((queryResult[6] != null)? ((BigDecimal)queryResult[6]).longValue() : 0L);
                             stgWorkOrderOperationSteps.setStepOrderDesc((String) queryResult[7]);
-                            stgWorkOrderOperationSteps.setOperationCode((String) queryResult[8]);
+                            String operationCode = (String) queryResult[8];
+                            if (operationCode != null) {
+                                operationCode = operationCode.toUpperCase();
+                            }
+                            stgWorkOrderOperationSteps.setOperationCode(operationCode);
                             stgWorkOrderOperationSteps.setDeptCode((String) queryResult[11]);
                             
                             stgWorkOrderOperationSteps.setLaunchExternalType("N");
