@@ -1,4 +1,4 @@
-// LINT_TAG D22695FCDF3E653FC700604309982554B0FD27EFBBD3319691DED0AC2B850781
+// LINT_TAG 7BD764F3EA47EBD7D89BE9CF3202386688E79A16E3E32275ABB6348306644F5E
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -423,8 +423,6 @@ class MaterialAllocationController extends ComponentController {
                     result.materialAllocation.key = this.domain.allocCount++;
                     this.domain.lowerGridData.push(result.materialAllocation);
                     this.domain.currentUpperSelectedRecord.lowerGridData.push(result.materialAllocation);
-                    let currentUpperRecordIndex = this.domain.upperGridData.indexOf(this.domain.currentUpperSelectedRecord);
-                    this.domain.upperGridData[currentUpperRecordIndex].lowerGridData.push(result.materialAllocation);
                     this.domain.canSubmit = true;
                     this.focusId('invItemNumberMaterialAllocation');
                 }
