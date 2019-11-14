@@ -1,4 +1,4 @@
-// LINT_TAG E6B51BBB90AD367F031FFDF59F529842ACEB778D13C9640088986BFEE68EB7D8
+// LINT_TAG 4A080B4CEAB49CE64BD99615BA913A49C82F6326FEA2BD8398C0800E41926E5D
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -43,6 +43,7 @@ class NonTraceableResultController extends RIResultController {
         if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
             this.initializeRiIdentificationFields().then(() =>{
                 this.loadGridData(this);
+                this.loadData();
             });
         } else {
             this.loadGridData();
