@@ -1,4 +1,4 @@
-// LINT_TAG ADE76926EFEB735C5B9C0EB4555632E70F0D4830FB58C0ACA89FD714B9466F06
+// LINT_TAG 44A7EE808451D44279BD4C12A1881BF44169A69E83FE0C0308C79321486378E7
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -335,17 +335,23 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
     }
 
     saveChanges() {
-        this.validSupplier().then(res => {
-            if (res == false) {
-                let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
-                this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                    if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                        this.saveLocallySubTier();
-                    }
-                });
-            } else {
-                this.saveLocallySubTier();
+        let dataGrid = getGridInstance(this.associatedSubTierSuppliersGridContainer);
+        dataGrid.saveEditData().then(() => {
+            if (this.selectedSubTierRecord && this.isNullOrEmpty(this.selectedSubTierRecord.supplierNumber) && !this.isNullOrEmpty(this.selectedSubTierRecord.supplierName)) {
+                this.selectedSubTierRecord.supplierNumber = this.selectedSubTierRecord.supplierName.toLocaleUpperCase();
             }
+            this.validSupplier().then(res => {
+                if (res == false) {
+                    let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
+                    this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                            this.saveLocallySubTier();
+                        }
+                    });
+                } else {
+                    this.saveLocallySubTier();
+                }
+            });
         });
     }
 
@@ -403,6 +409,8 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         if (rowData) {
             this.selectedSubTierRecord.supplierNumber = rowData.supplierNumber;
             this.selectedSubTierRecord.supplierName = rowData.vName;
+            this.selectedSubTierRecord.supplierStatus = rowData.supplierStatus;
+            this.selectedSubTierRecord.mrpstatus = rowData.vStatus;
             this.selectedSubTierRecord.businessUnit = rowData.businessUnit;
         }
     }
