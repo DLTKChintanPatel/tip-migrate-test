@@ -1,4 +1,4 @@
-// LINT_TAG 1127748D8E8C1D154F22A6AD689DC13B4F330FC4F5C45FBD879F172BBAEC4804
+// LINT_TAG F3E1438C0C96C7DD2076C5999C0EDB7C99D98C5765927628AB972D19F13727E3
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2387,8 +2387,10 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                             success &= (notNull(interfaceTransId));
                             if (notNull(interfaceTransId)) {
                                 GHostTrans nextGHostTrans = getNextGHostTransByTransId(agentInfo, record.getTransId(), logId, logs);
-                                nextGHostTrans.setTranstat("P");
-                                gHostTransDAO.saveOrUpdateGHostTrans(nextGHostTrans, false);
+                                if(nextGHostTrans.getGHostTransPk() > 0L){
+                                    nextGHostTrans.setTranstat("P");
+                                    gHostTransDAO.saveOrUpdateGHostTrans(nextGHostTrans, false);
+                                }
 
                                 gHostTransDeliver.setTranstat("E");
                                 if (notNull(gHostTransDeliver.getGHostTransDeliverPk())
@@ -2468,8 +2470,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     if("F".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "F".equals(gBusinessUnit.getOraRiSerialTrans())){
                         if (!anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)) {
                             processDeliveryDisable(gHostTransCurrentItem, orgId, sessionFactoryORA, logId, true, agentInfo, logs);
-                        } else {
-                            processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs);
                         }
                     }
                     else{
@@ -2477,7 +2477,6 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                                 "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
                         gHostTransItem.setTranstat("C");
                         gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
-                        processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs);
                     }
                     
                 } else if ((transactionOption == 2)) {
@@ -2494,6 +2493,15 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                     }
                 }
                 gHostTransCurrentItem.clear();
+            }
+            
+            gHostTrans = getGHostTransRecordsForReceiverOut(agentInfo, "RI", "P", logId, logs, agentInfo.getBusinessUnit());
+            gHostTrans.addAll(getGHostTransRecordsForReceiverOut(agentInfo, "RI", "R", logId, logs, agentInfo.getBusinessUnit()));
+            
+            for (GHostTrans gHostTransItemForCorrection : gHostTrans) {
+                Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItemForCorrection.getWarehouse(), logId, logs);
+                gHostTransCurrentItem.add(gHostTransItemForCorrection);
+                processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs);
             }
 
             agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed ReceiverOut Agent", logs);
