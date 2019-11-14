@@ -1,0 +1,156 @@
+<!-- html page cached and then used to build offlineAudit. -->
+
+<html lang="en">
+        <style>
+            .fixed-footer-button{
+            margin: 10px 0 20px 0;
+            position: fixed;
+            bottom: 3%;
+            right: 3%;
+            }
+            .div-display-inline {
+            display: inline; 
+            }
+        </style>
+        <div class="row">
+            <div class="col-md-1"></div>
+            <div class="col-md-10" id = "offline">
+                <p>hello world</p>
+            </div>
+            <div class="col-md-1"></div>
+        </div>
+
+				<div id="loginPopup" class="modal" role="dialog">
+					<div class="modal-dialog">
+
+						<!-- Modal content-->
+						<div class="modal-content">
+							<div class="modal-header">
+								<h4 class="modal-title">Please sign in to your account</h4>
+							</div>
+							<div class="modal-body">
+								<input type="text" class="form-control" id="name" placeholder="Login Id" name="name" autocomplete="off">
+								<p> </p>
+								<input type="password" class="form-control" id="word" placeholder="Password">
+								<p id="login_error"></p>
+							</div>
+							<div class="modal-footer">
+								<button type="button" class="btn btn-default" id="loginButton">Login</button>
+							</div>
+						</div>
+
+					</div>
+				</div>
+
+
+    <script src="/assets/global/plugins/jquery.min.js" type="text/javascript"></script>
+    <script src="/assets/global/plugins/bootstrap/js/bootstrap.min.js" type="text/javascript"></script>
+    <link href="/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
+	
+    <script>
+            var content = JSON.parse(localStorage.getItem("offlineAudit"));
+			$('#offline').html(content);
+			document.title = "offlineAudit";
+
+
+    	$(document).ready(function(){	 
+				
+
+				$('#saveButton').click( function(){
+					if($('#amsn').val() != "Select Sequence Number"){
+						checkConnection();
+					}
+				});
+			  $("#loginButton").click(doLogin);
+
+				function checkConnection(){
+					$.ajax({url: 'http://localhost:8080/TipQAWeb/sm/login',
+									type: "HEAD",
+									timeout:1000,
+									statusCode: {
+											200: function (response) {
+													$('#loginPopup').modal('show');
+											},
+											405: function (response) {
+												$('#loginPopup').modal('show');
+											},
+											400: function (response) {
+												//null
+											},
+											0: function (response) {
+													//null
+											}              
+									}
+					});
+
+				}
+			  
+			  function doLogin() {	
+                
+					username = $("#name").val().toLowerCase();
+					password = $("#word").val();
+				   	var request;
+				   	var url = window.location.href;
+					var fields = url.split("/");
+					var loginUrl = '';
+					var auditUrl = '';
+					if (fields[1].toLowerCase() === 'localhost') {
+						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
+						auditUrl = fields[0] + "//" + fields[1] + fields[2] + "/index.spa.html#!/app/auditprocess/offlineaudit";
+					} else {
+						loginUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/sm/login";
+						auditUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/views/index.spa.html#!/app/auditprocess/offlineaudit";
+				   	}
+					request = $.ajax(loginUrl, {
+						method: 'PUT',
+						contentType: 'application/json',
+						xhrFields: {
+							withCredentials: true
+						},
+						beforeSend: function()
+							{
+							  if($("#name").val().trim() == '' && $("#word").val().trim() == ''){
+								$('#name-container').addClass('warning');
+								$('#password-container').addClass('warning');
+								return false;
+							  }else if($("#name").val().trim() == ''){
+								$('#password-container').removeClass('warning');
+								$('#name-container').addClass('warning');
+								return false;
+							  }else if($("#word").val().trim() == ''){
+							    $('#name-container').removeClass('warning');
+								$('#password-container').addClass('warning');
+								return false;
+							  }else{
+								console.log('Sending request to server...');
+							  }							  
+							},
+						data: JSON.stringify({
+						  loginId: username,
+						  password: password 
+						})
+					})
+					.then(
+						function success(result) {
+						  console.log('Response ',result);
+						  if(result.messageType == 'INFO'){
+								console.log("logged in");
+								$('#loginPopup').modal('toggle');
+								//window.location.replace("index.spa.html#!/app/auditprocess/auditlist");
+								window.location = auditUrl;
+						  }else{
+								//$("#login_error").show();
+								$("#login_error").html("Error: "+result.message);
+						  }
+						} , function failed(result) {
+							console.log('Response ',result);
+							if(result.statusText != 'canceled'){
+							//	$("#login_error").show();
+							}
+								$("#login_error").html("Error: "+result.statusText);
+						}
+					);
+				}
+			});
+    </script>
+</html>
