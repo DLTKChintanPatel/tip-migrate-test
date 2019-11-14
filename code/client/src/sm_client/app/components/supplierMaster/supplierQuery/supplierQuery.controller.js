@@ -120,6 +120,7 @@ class SupplierQueryController extends SupplierMasterController {
                 if (self.smRowData) {
                     self.domain.currentRecordIndex = 0;
                     self.domain.setSmRecord(self.smRowData);
+                    this.smRecord = self.smRowData;
                     super.setHeaderInfo(self.smRowData);
                     self.domain.setCurrentSupplier(self.smRowData);
                     self.domain.setCurrentSiteCode(self.smRowData.siteCode);
@@ -134,6 +135,7 @@ class SupplierQueryController extends SupplierMasterController {
                 self.smRowData = self.smListGridData[self.domain.currentRecordIndex];
                 if (self.smRowData) {
                     self.domain.setSmRecord(self.smRowData);
+                    this.smRecord = self.smRowData;
                     super.setHeaderInfo(self.smRowData);
                     self.domain.setCurrentSupplier(self.smRowData);
                     self.domain.setCurrentSiteCode(self.smRowData.siteCode);
@@ -160,6 +162,7 @@ class SupplierQueryController extends SupplierMasterController {
                 } else {
                     self.domain.currentRecordIndex = self.smListGridData.indexOf(e.data);
                     self.domain.setSmRecord(self.smRowData);
+                    this.smRecord = self.smRowData;
                     self.domain.setCurrentSupplier(self.smRowData);
                     self.domain.setSupplierSelected(true);
                     self.domain.setCurrentSiteCode(self.smRowData.siteCode);

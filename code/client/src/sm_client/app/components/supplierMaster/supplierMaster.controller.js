@@ -179,7 +179,7 @@ class SupplierMasterController extends ComponentController {
     }
 
     selectSiteCodeByIndex(index, element) {
-        this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : (!this.userData.businessUnitObj.activateSupplierBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "") );
+        this.domain.setCurrentSiteCode(this.domain.siteCodes[index] ? this.domain.siteCodes[index] : (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "") );
         this.scope.$broadcast('SITE_CODE_CHANGED');
     }
 
@@ -199,7 +199,7 @@ class SupplierMasterController extends ComponentController {
                         $log.info('Received: ', data);
                         this.domain.setSiteCodeList(data.data.siteCodeList ? data.data.siteCodeList : []);
                         this.domain.setCurrentSiteCode(selectedRows.siteCode);
-                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.userData.businessUnitObj.activateSupplierBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "") ;
+                        this.domain.currentSiteCode = this.domain.getCurrentSiteCode() ? this.domain.getCurrentSiteCode() :  (!this.activateBySiteCode ? this.userData.businessUnitObj.defaultSiteCode : "") ;
                     });
             }
         }
