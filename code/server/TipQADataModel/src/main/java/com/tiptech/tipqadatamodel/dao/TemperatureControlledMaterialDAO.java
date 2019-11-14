@@ -1,4 +1,4 @@
-// LINT_TAG F530368984C9EDC9EBCB79F2F2124C9F4217ACA98DAE8A64475A1BC99B13E9C3
+// LINT_TAG 25635B9F3D4194E65B87541647F4551F3B328B09046876569A8938ECF847207C
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -233,7 +233,9 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                G_SN_TRANSACTIONS.TRANSACTION_QUANTITY, ");
         sql.append("                G_LOT_TRANSACTIONS.EXPIRATION_DATE, ");
         sql.append("                G_PROJECT_TASK.TASK_NAME, ");
-        sql.append("                G_WORK_ORDERS.PROJECT ");
+        sql.append("                G_WORK_ORDERS.PROJECT, ");
+        sql.append("                G_PROJECT_TASK.G_PROJECT_TASK_PK, ");
+        sql.append("                G_WORK_ORDERS.G_WORK_ORDERS_PK ");
         sql.append("FROM            G_SN_TRANSACTIONS ");
         sql.append("                LEFT JOIN G_PROJECT_TASK ");
         sql.append("	   		ON (G_PROJECT_TASK.TASK_ID = :taskId ");
