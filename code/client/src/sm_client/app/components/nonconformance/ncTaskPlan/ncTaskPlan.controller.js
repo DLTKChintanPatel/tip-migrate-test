@@ -1,4 +1,4 @@
-// LINT_TAG B72BC621551A85EBE13A1445F31AE0901B1E60D326DCC5D2823BB37076587188
+// LINT_TAG AA13886C48CC1E10A5249C5E4905D3D4673880B280163C9B682EDFB1FC03363A
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -363,6 +363,17 @@ class NcTaskPlanController extends NonconformanceController {
             // if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
             //     e.editorOptions.maxLength = 8;
             // }
+            if (e.parentType == 'dataRow' && e.dataField && e.row
+            && (e.dataField === 'inspectComplete'
+            || e.dataField === 'taskComplete'
+            || e.dataField === 'ncLetter'
+            || e.dataField === 'dateActionDue'
+            || e.dataField === 'dateExtended'
+            || e.dataField === 'assignTo') ) {
+                if (e.row.data && e.row.data.isEditable == false) {
+                    e.editorOptions.readOnly = true;
+                }
+            }
         };
         gridConfig.onEditingStart = ( e ) =>{
             $log.info( 'onEditingStart', e );

@@ -194,6 +194,7 @@ class SmReportSetupController extends SupplierMasterController {
             } else {
                 this.smRecord.isSmUpdating = "F";
                 this.smRecord.isSmCreating = "T";
+                this.setDefaultValues();
             }
         }
     }

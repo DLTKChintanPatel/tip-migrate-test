@@ -1193,7 +1193,7 @@ class ComponentController {
     }
 
     initAuditTrailGridHeader() {
-        this.auditTrailGridHeaders = {};
+        this.auditTrailGridHeaders = [];
         this.auditTrailGridHeaderStrings = {};
         for (let i = 0; i < this.allAuditTrails.length; i++) {
             this.auditTrailGridHeaders[i] = this.allAuditTrails[i].tableName.toUpperCase();
@@ -1201,7 +1201,7 @@ class ComponentController {
     }
 
     initAuditTrailGridContainers() {
-        this.auditTrailGridContainers = {};
+        this.auditTrailGridContainers = [];
         for (let i = 0; i < this.allAuditTrails.length; i++) {
             this.auditTrailGridContainers[i] = 'auditContainer' + this.allAuditTrails[i].tableName; // rjw : need tablename for loaAuditGridMemos'auditTrailContainer'+ i;
         }

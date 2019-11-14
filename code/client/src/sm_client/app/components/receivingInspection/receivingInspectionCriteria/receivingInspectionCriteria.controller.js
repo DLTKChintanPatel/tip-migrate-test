@@ -38,6 +38,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
         this.loading = false;
         this.loadingFirstArticle = false;
         this.editingField = false;
+        this.showCriteiaText = true;
         this.validationData = null;
         this.validationMap = new Map();
         this.validatingSkillLevel = false;
@@ -3213,6 +3214,16 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
 
     getInsTextEditingState() {
         return (this.domain.currentSelectedRICriteria && this.domain.currentSelectedRICriteria.critType == 'X') && !this.fieldReadOnly;
+    }
+
+    expandCriteriaGrid() {
+        this.showCriteiaText = false;
+        getGridInstance(this.RICriteriaGridContainer).option('height', 650);
+    }
+
+    shrinkCriteriaGrid() {
+        this.showCriteiaText = true;
+        getGridInstance(this.RICriteriaGridContainer).option('height', 300);
     }
 
     setScreenViewOnly() {
