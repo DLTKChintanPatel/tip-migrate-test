@@ -1,4 +1,4 @@
-// LINT_TAG E0FFBCA04517928225AFE3CBE245B059E9EFB9BCDE812B0BA3D47A557E9A04CE
+// LINT_TAG B54F0E38BC9DE5D7825A571B4AF5C3C7FEB6BF3F440A85DF394F339A30928FEF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -3812,7 +3812,7 @@ public class InterfaceToTipQaDAO {
 
                             if (op.getGRouteOperationStepsPk() < 1L) {
                                 op.setOperationCode(stgRouting.getOperationCode());
-                                op.setRouteRev(1);
+                                op.setRouteRev(gRouting.getRouteRev());
                                 op.setAltOperation(stgRouting.getAltOperation());
                                 op.setFromHost("T");
                                 
@@ -3865,24 +3865,18 @@ public class InterfaceToTipQaDAO {
                         
                         List<String> businessUnitList = new ArrayList<>();
                         businessUnitList.add(gRouting.getBusinessUnit());
-
                         
-                         for (GRouteOperationSteps op: gRouteOperationStepsList) {
-                            op.setOperationCode("  ");
-                            stgRoutingDAO.saveOrUpdateObject(op);
-                         }
-                         
                         List<GRouteOperationSteps> operationSteps = routeCodeDAO.getRouteOperationDetail(gRouting.getRouteCode(), prevRouteRevision, gRouting.getRoutingSequenceId(), businessUnitList, 
                             gRouting.getRouteNumber(), gRouting.getPlanNumber(), gRouting.getPlanRevision());
-                         
-                         for(GRouteOperationSteps opstep : operationSteps){
-                            if(opstep.getOperationCode() != null && !opstep.getOperationCode().trim().isEmpty()){
-                                
-                               opstep.setRouteRev(newRouteRevision);
-                               stgRoutingDAO.saveOrUpdateObject(opstep);
-                            
-                            }                            
-                         }
+                        
+                         for (GRouteOperationSteps op: gRouteOperationStepsList){
+                             for(GRouteOperationSteps opstep : operationSteps){
+                                if(opstep.getGRouteOperationStepsPk() != op.getGRouteOperationStepsPk()){                                           
+                                    opstep.setRouteRev(newRouteRevision);
+                                    stgRoutingDAO.saveOrUpdateObject(opstep);
+                                }                            
+                             }                             
+                         }                 
                     }
                 }
             }
