@@ -1,4 +1,4 @@
-// LINT_TAG 2D8771098F68833B7E87F26ADA271739CF9D1E0797130C5B08298CFA0EE9E4FB
+// LINT_TAG 64547161A5B53F10655A6B1C75D0FE2370970FD7BE1AAD6F55E59F9B2AD8212
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -70,32 +70,32 @@ class OfflineIpInspectController extends IpInspectController {
     }
 
     saveIpInspect() {
-        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
-        window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+        // var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+        // window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
+        // window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
-        var _this = this;
+        // var _this = this;
 
-        var amsn = $('#amsn').val();
-        if (amsn != "Select Sequence Number") {
-            var open = indexedDB.open(amsn, 1);
+        // var ipsn = $('#ipsn').val();
+        // if (ipsn != "Select Sequence Number") {
+        //     var open = indexedDB.open(ipsn, 1);
 
-            open.onsuccess = function(e) {
-                var db = e.target.result;
-                var tx = db.transaction(amsn, "readwrite");
-                var store = tx.objectStore(amsn);
+        //     open.onsuccess = function(e) {
+        //         var db = e.target.result;
+        //         var tx = db.transaction(ipsn, "readwrite");
+        //         var store = tx.objectStore(ipsn);
 
-                var getUser = store.get("user");
+        //         var getUser = store.get("user");
 
-                getUser.onsuccess = function() {
-                    if (_this.userData.loginId == getUser.result) {
-                        _this.checkRevision(amsn);
-                    } else {
-                        console.log("wrong user");
-                    }
-                };
-            };
-        }
+        //         getUser.onsuccess = function() {
+        //             if (_this.userData.loginId == getUser.result) {
+        //                 _this.checkRevision(ipsn);
+        //             } else {
+        //                 console.log("wrong user");
+        //             }
+        //         };
+        //     };
+        // }
     }
 
     saveRecord(amsn) {
