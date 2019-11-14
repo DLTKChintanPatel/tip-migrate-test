@@ -88,6 +88,7 @@ import com.tiptech.tipqadatamodel.dao.GtTypeHistDAO;
 import com.tiptech.tipqadatamodel.dao.GtVendUseDAO;
 import com.tiptech.tipqadatamodel.dao.IpTypeDAO;
 import com.tiptech.tipqadatamodel.dao.ItemDAO;
+import com.tiptech.tipqadatamodel.dao.NonconformanceDAO;
 import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.dao.PartCriticalityDAO;
 import com.tiptech.tipqadatamodel.dao.ProgramDAO;
@@ -148,6 +149,7 @@ import com.tiptech.tipqadatamodel.domain.GFactoryCode;
 import com.tiptech.tipqadatamodel.domain.GFindingCodes;
 import com.tiptech.tipqadatamodel.domain.GInspSkillLevel;
 import com.tiptech.tipqadatamodel.domain.GItemMaster;
+import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.GLocToBinLocRel;
 import com.tiptech.tipqadatamodel.domain.GLocationCodes;
 import com.tiptech.tipqadatamodel.domain.GManufacturer;
@@ -933,6 +935,9 @@ public class CommonCodeMaintService {
     
     @Autowired
     private NonconformanceService nonconformanceService;
+    
+    @Autowired
+    private NonconformanceDAO nonconformanceDAO;
     
     @Autowired
     private SfeWorkOrderPriorityDAO sfeWorkOrderPriorityDAO;
@@ -3857,6 +3862,13 @@ public class CommonCodeMaintService {
                gtRepair.setDateRevised(ext.getDateRevised());
                gtRepair.setRevisedBy(ext.getRevisedBy());
             }
+            if(!isNull(cc.getNcsn()) && cc.getNcsn() > 0){
+               Nonconform ncRec = nonconformanceDAO.getNonconformance(cc.getNcsn(), cc.getBusinessUnit());
+               gtRepair.setNcsn(ncRec.getNcsn());
+               gtRepair.setNcNumber(ncRec.getNcnumber());
+               gtRepair.setNcStatus(ncRec.getNcStatus());
+            }
+            cc.setIsCommentModified("F");
             repairList.add(gtRepair);
         }
         response.setGtRepairList(repairList);
@@ -3888,6 +3900,9 @@ public class CommonCodeMaintService {
         if(isNullorEmpty(newgtRepair.getRStatus())){
         newgtRepair.setRStatus("A");
         }
+        if ("T".equals(req.getIsCommentModified())) {
+            newgtRepair.setRepairMtsn(memoService.saveMemo("GT", req.getBusinessUnit(), req.getCommentText(), req.getRepairMtsn()));
+        }
         if(!req.isIsNew() && gtRepair != null){
             newgtRepair.setGtRepairPk(gtRepair.getGtRepairPk());
             newgtRepair.setBusinessUnit(gtRepair.getBusinessUnit());
@@ -3904,6 +3919,12 @@ public class CommonCodeMaintService {
         gtRepairDAO.saveOrUpdate(ext);
         gtRepair.setRevisedBy(ext.getRevisedBy());
         gtRepair.setDateRevised(ext.getDateRevised());
+        if(!isNull(gtRepair.getNcsn()) && gtRepair.getNcsn() > 0){
+            Nonconform ncRec = nonconformanceDAO.getNonconformance(gtRepair.getNcsn(), gtRepair.getBusinessUnit());
+            gtRepair.setNcsn(ncRec.getNcsn());
+            gtRepair.setNcNumber(ncRec.getNcnumber());
+            gtRepair.setNcStatus(ncRec.getNcStatus());
+         }
         response.setGtrepair(gtRepair);
         return response;
     }
