@@ -1,4 +1,4 @@
-// LINT_TAG 13473BFB1728BC3F0FA0C90955526530F6ABFBF2045A6B0C7768AAD5F077DECC
+// LINT_TAG 1FD0FF0AEE8BC96C2FCA2B4A3BDC140303F612EEAA024CF3D147D5D71CE17D8C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -4282,7 +4282,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             projectQuery.setParameter("receiverNum", stgReceiver.getReceiptNum()+"-%");
                             List<String> projectQueryResult = projectQuery.list();
                             if(projectQueryResult.size() > 1 && !isSalesOrder) {
-                                wdsProject = "MUlTIPLE";
+                                wdsProject = "MULTIPLE";
                             } else if(!projectQueryResult.isEmpty()){
                                 wdsProject = projectQueryResult.get(0);
                             }
