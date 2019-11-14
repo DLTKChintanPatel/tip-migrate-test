@@ -1,4 +1,4 @@
-// LINT_TAG AA676AE5553B1BFC60A4434181D55DB80E290FA3FC011AB7978C1A6FD291C383
+// LINT_TAG 486A9CA34C0EFB3D1C62CA50E647211B9AA11FAE028863476FBDB9B6F2FA1D4A
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1260,13 +1260,15 @@ class ShopFloorExecutionController extends ComponentController {
                     !currentName.includes('sfetraceableconfiguration') &&
                     !currentName.includes('sfeorderstatus') &&
                     !currentName.includes('sfetransactions')) {
-                    if (selectedRow.launchExternalType == 'I') {
-                        self.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist');
-                    } else if (selectedRow.launchExternalType == 'N') {
-                        self.$state.go('app.shopfloorexecution.sfenonconformance.sfenclist');
-                    } else if (selectedRow.launchExternalType == 'S') {
-                        self.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
-                    }
+                    //38416: As per JMW take user to instruction screen
+                    self.$state.go('app.shopfloorexecution.sfeinstructions');
+                    // if (selectedRow.launchExternalType == 'I') {
+                    //     self.$state.go('app.shopfloorexecution.sfeipinspect.sfeipinspectlist');
+                    // } else if (selectedRow.launchExternalType == 'N') {
+                    //     self.$state.go('app.shopfloorexecution.sfenonconformance.sfenclist');
+                    // } else if (selectedRow.launchExternalType == 'S') {
+                    //     self.$state.go('app.shopfloorexecution.sfetestinspect.sfetestinspectlist');
+                    // }
                 }
             }
         });
