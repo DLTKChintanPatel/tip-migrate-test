@@ -1,4 +1,4 @@
-// LINT_TAG B12EFFDD9B44BFBBA6AE677D186B44BCDC7FED926E4DA83C5EBB4B0862CB05E6
+// LINT_TAG 5792AAE69DC4485E1AC78DEA2A636D72D66CDA7836013E57CCC28062716BBACF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -635,6 +635,7 @@ public class TCMInventoryMasterService {
                 if (allocationStatus.getTransactionType().equals("P")) {
                     SnLowerLevel insertSnLowerLevel = snLowerLevel;
                     insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
+                    insertSnLowerLevel.setLotCode(inventory.getLotCode());
                     tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, false);
 
                     if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) > 0) {
