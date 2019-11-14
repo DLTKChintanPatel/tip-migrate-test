@@ -6323,41 +6323,40 @@ public class NonconformanceService {
         if(riRecord != null) {
             BigDecimal ncrQty = riRecord.getQtyMrb();
             //need to update per disposition code
-            List<NcLineDataDTO> nclineDList = nonconformanceLineDAO.getOrderedNCLineDispositions(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
-            for(NcLineDataDTO tempLine : nclineDList) {
-                GDispCodes dispCode = nonconformanceGeneralDAO.getDispCode(businessUnitList, tempLine.getDisposition());
-                if(!isNull(dispCode) && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
-                   switch( dispCode.getMrpDisCode() ) {
-                        case "A": //Accept
-                            riRecord.setQtyAccepted(riRecord.getQtyAccepted().add(tempLine.getLineQty()));
-                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
-                            break;
-                        case "D": //Destroyed
-                            riRecord.setQtyAccepted(riRecord.getQtyDestroyed().add(tempLine.getLineQty()));
-                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
-                            break;
-                        case "M": //NCR - Do nothing becase we want ncrQty to not change
-//                            riRecord.getQtyMrb().add(tempLine.getLineQty());
-//                            ncrQty.subtract(tempLine.getLineQty());
-                            break;
-                        case "P": //Prevent - Not possible to close a nc with prevented qty
-//                            riRecord().add(tempLine.getLineQty());
-//                            ncrQty.subtract(tempLine.getLineQty());
-                            break;
-                        case "R": //RTV
-                            riRecord.setQtyAccepted(riRecord.getQtyRejected().add(tempLine.getLineQty()));
-                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
-                            break;
-                        case "S": //Scrap
-                            riRecord.setQtyAccepted(riRecord.getQtyScrap().add(tempLine.getLineQty()));
-                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
-                            break;
-                        case "T": //Temporary
-                            riRecord.setQtyAccepted(riRecord.getQtyStocked().add(tempLine.getLineQty()));
-                            ncrQty = ncrQty.subtract(tempLine.getLineQty());
-                            break;                            
-                        default:
-                            break;
+            List<NclineCls> ncClsList = nonconformanceLineDAO.getOrderedNCLineClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
+            //List<NcLineDataDTO> nclineDList = nonconformanceLineDAO.getOrderedNCLineDispositions(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
+            for(NclineCls tempLine : ncClsList) {
+                if(!isNull(tempLine.getPhysicalQty()) && tempLine.getPhysicalQty().compareTo(BigDecimal.ZERO) > 0) {
+                    NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), tempLine.getNcLetter(), tempLine.getLineNumber(), tempLine.getBusinessUnit());
+                    if(lineD != null && ncrQty != null && ncrQty.compareTo(BigDecimal.ZERO) > 0){
+                       switch( lineD.getMrpDisCode() ) {
+                            case "A": //Accept
+                                riRecord.setQtyAccepted(riRecord.getQtyAccepted().add(tempLine.getPhysicalQty()));
+                                ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                                break;
+                            case "D": //Destroyed
+                                riRecord.setQtyDestroyed(riRecord.getQtyDestroyed().add(tempLine.getPhysicalQty()));
+                                ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                                break;
+                            case "M": //NCR - Do nothing becase we want ncrQty to not change
+                                break;
+                            case "P": //Prevent - Not possible to close a nc with prevented qty
+                                break;
+                            case "R": //RTV
+                                riRecord.setQtyRejected(riRecord.getQtyRejected().add(tempLine.getPhysicalQty()));
+                                ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                                break;
+                            case "S": //Scrap
+                                riRecord.setQtyScrap(riRecord.getQtyScrap().add(tempLine.getPhysicalQty()));
+                                ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                                break;
+                            case "T": //Temporary
+                                riRecord.setQtyStocked(riRecord.getQtyStocked().add(tempLine.getPhysicalQty()));
+                                ncrQty = ncrQty.subtract(tempLine.getPhysicalQty());
+                                break;                            
+                            default:
+                                break;
+                        }
                     }
                 }
             }
@@ -6396,14 +6395,15 @@ public class NonconformanceService {
             if(!isNullorEmpty(serialCls.getSn())){
                 RiTransact transact = receivingDAO.getRiTransactBySerial(riRecord.getReceiverNum(), serialCls.getSn(), riRecord.getBusinessUnit());
                 if(!isNull(transact) && !isNullorEmpty(transact.getAction())){
-                    List<NcLineDataDTO> lineDList = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serialCls.getNcLetter(), serialCls.getLineNumber(), serialCls.getBusinessUnit());
-                    if(!isNull(lineDList) && lineDList.size() > 0){
-                        transact.setAction(lineDList.get(0).getMrpDisCode());
+                    NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serialCls.getNcLetter(), serialCls.getLineNumber(), serialCls.getBusinessUnit());
+                    if(!isNull(lineD)){
+                        transact.setAction(lineD.getMrpDisCode());
                         riTransactList.add(transact);
                     }
                 }
             }
             //Lot Code
+            
         }        
         return riTransactList;
     }

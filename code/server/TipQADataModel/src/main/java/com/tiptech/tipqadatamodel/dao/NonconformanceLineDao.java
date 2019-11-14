@@ -368,7 +368,7 @@ public class NonconformanceLineDao extends BaseDAO {
         }
     }    
     
-     public List<NcLineDataDTO> getOrderedNCLineDispByLineLetter(long ncsn, String letter, long line, String businessUnit) {
+     public NcLineDataDTO getOrderedNCLineDispByLineLetter(long ncsn, String letter, long line, String businessUnit) {
 
         if (ncsn <= 0 || StringHelper.isNullorEmpty(businessUnit)) {
             throw new IllegalArgumentException(
@@ -397,27 +397,23 @@ public class NonconformanceLineDao extends BaseDAO {
         sqlQuery.setParameter("LETTER", letter);
 
         List<Object[]> queryResponseList = sqlQuery.list();
-        List<NcLineDataDTO> ncLineDispList = new ArrayList<>();
-        NcLineDataDTO ncLineData;
+        NcLineDataDTO ncLineData = new NcLineDataDTO();
+        if(queryResponseList.size() > 0) {
+            ncLineData.setNcsn((BigDecimal) queryResponseList.get(0)[0]);
+            ncLineData.setNcLetter((String) queryResponseList.get(0)[1]);
+            ncLineData.setLineNumber((BigDecimal) queryResponseList.get(0)[2]);
+            ncLineData.setCauseCode((String) queryResponseList.get(0)[3]);
+            ncLineData.setDisposition((String) queryResponseList.get(0)[4]);
+            ncLineData.setLoginid((String) queryResponseList.get(0)[5]);
+            ncLineData.setLineQty((BigDecimal) queryResponseList.get(0)[6]);
 
-        for (Object[] queryRow : queryResponseList) {
-            ncLineData = new NcLineDataDTO();
-
-            ncLineData.setNcsn((BigDecimal) queryRow[0]);
-            ncLineData.setNcLetter((String) queryRow[1]);
-            ncLineData.setLineNumber((BigDecimal) queryRow[2]);
-            ncLineData.setCauseCode((String) queryRow[3]);
-            ncLineData.setDisposition((String) queryRow[4]);
-            ncLineData.setLoginid((String) queryRow[5]);
-            ncLineData.setLineQty((BigDecimal) queryRow[6]);
-
-            ncLineData.setNcnumber((String) queryRow[7]);
-            ncLineData.setNcWhoResp((String) queryRow[8]);
-            ncLineData.setNcStatus((String) queryRow[9]);
-            ncLineData.setMrpDisCode((String) queryRow[10]);
-            
-            ncLineDispList.add(ncLineData);
+            ncLineData.setNcnumber((String) queryResponseList.get(0)[7]);
+            ncLineData.setNcWhoResp((String) queryResponseList.get(0)[8]);
+            ncLineData.setNcStatus((String) queryResponseList.get(0)[9]);
+            ncLineData.setMrpDisCode((String) queryResponseList.get(0)[10]);
+        } else {
+            ncLineData = null;
         }
-        return ncLineDispList;
+        return ncLineData;
     }
 }
