@@ -1,4 +1,4 @@
-// LINT_TAG DA96819A5D44315D500B58D7A06368CE372BA1B435F15E5BEB103E74811C31CA
+// LINT_TAG 63CBF7A5E764CB8A08F13BA10009CC5650C281A61287FA0941420E98ECDEBD0A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1605,6 +1605,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             return false;
         }
         String startingSn = null;
+        boolean lastSerialNumberExist = !StringHelper.isNullorEmpty(itemFamily.getLastSerialNumberUsed());
         if (!StringHelper.isNullorEmpty(itemFamily.getLastSerialNumberUsed())) {
             startingSn = itemFamily.getLastSerialNumberUsed();
         } else {
@@ -1615,11 +1616,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         Integer quantity = 1;
 
-        List<String> autoAssignSerials = getSerialWithPattern(itemFamily.getPatternNumber(), startingSn, endingSn, quantity);
+        List<String> autoAssignSerials = getSerialWithPattern(itemFamily.getPatternNumber(), startingSn, endingSn, quantity + (lastSerialNumberExist ? 1 : 0));
+        // we need quantity number of serials after the lastSn; so we are taking one extra and will ignore the lastSn while saving
 
         List<IntSnTransTmp> newSnList = new ArrayList<>();
         String lastSn = itemFamily.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
+            if(lastSerialNumberExist && startingSn != null && serialSn.equals(startingSn)) {
+                continue;
+            }
             IntSnTransTmp newSn = new IntSnTransTmp();
             newSn.setSerialnum(serialSn);
             newSn.setPartNumber(itemFamily.getPartNumber());
