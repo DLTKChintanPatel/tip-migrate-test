@@ -9,14 +9,14 @@
             <input type="text" ng-model="vm.critRecord.critDesc" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-change="vm.dataChanged()" ng-class="{'required-field': vm.element.drawRedBorder}" autocomplete="off"  name="none"/>
         </div>
         <div class="col-md-3">
-            <label>{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
+            <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].SKILL_LEVEL}}">{{ vm.vari[0].SKILL_LEVEL }}</label><span ng-show="vm.isRequired" class="required">*</span>
             <div class="row no-gutters">
-                <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5">
+                <div class="col-xs-5 col-sm-5 col-lg-5 col-md-5" style="height:5px">
                     <select   ng-change="vm.skillLevelChanged()" ng-model="vm.critRecord.skillLevel" class="form-control" ng-class="{'required-field': vm.element.drawRedBorder}" ng-options="temp for temp in vm.skillLevelElementArrayList"
                     ng-disabled="vm.isScreenReadOnly"></select>
                     <option value=""></option>
                 </div>
-                <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7">
+                <div class="col-xs-7 col-sm-7 col-lg-7 col-md-7" style="height:5px">
                     <input type="text" class="form-control" ng-model="vm.skillLevelDesc" ng-disabled="true" name="none" autocomplete="off"/>
                 </div>
             </div>
@@ -31,7 +31,7 @@
     <div class="row margin-btn-rows">
         <div class="col-md-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].BUSINESS_UNIT}}">{{vm.vari[0].BUSINESS_UNIT }}</label>
-            <input type="text" ng-model="vm.critRecord.businessUnit" class="form-control" readonly  name="none" autocomplete="off"/>
+            <input type="text" ng-model="vm.critRecord.businessUnit" class="form-control" tabindex="32000" readonly  name="none" autocomplete="off"/>
         </div>
         <div class="col-md-3">
             <div style="margin-top:14px">
@@ -59,18 +59,18 @@
     <div class="row margin-btn-rows">
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].DATE_REVISED}}">{{vm.vari[0].DATE_REVISED }}</label>
-            <input type="date" ng-model="vm.critDate" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly/>                
+            <input type="date" ng-model="vm.critDate" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" tabindex="32001" readonly/>                
         </div>
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISED_BY}}">{{vm.vari[0].REVISED_BY }}</label>
-            <input type="text" ng-model="vm.critRecord.whoModified" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly name="none" autocomplete="off"/>                
+            <input type="text" ng-model="vm.critRecord.whoModified" ng-disabled="vm.isScreenReadOnly" class="form-control" ng-class="{'required-field': vm.drawRedBorder}" tabindex="32002" readonly name="none" autocomplete="off"/>                
         </div>
         <div class="col-sm-3">
             <label class="wrap-lablel" style="width:160px;" ng-attr-title="{{vm.vari[0].REVISION}}">{{vm.vari[0].REVISION }}</label>
-            <input type="text" ng-model="vm.critRecord.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" readonly name="none" autocomplete="off"/>                
+            <input type="text" ng-model="vm.critRecord.critRev" ng-disabled="vm.isScreenReadOnly"  class="form-control" ng-class="{'required-field': vm.drawRedBorder}" tabindex="32003" readonly name="none" autocomplete="off"/>                
         </div>
         <div class="col-sm-3">
-            <button class="btn btn-primary" ng-click="vm.openAmSpecificCriteriaHistory()">{{ vm.vari[0].AUDIT_TRAIL }}</button>
+            <button class="btn btn-primary" style="margin-top:19px" ng-click="vm.openAmSpecificCriteriaHistory()">{{ vm.vari[0].VIEW_HISTORY }}</button>
         </div>
     </div>
     
