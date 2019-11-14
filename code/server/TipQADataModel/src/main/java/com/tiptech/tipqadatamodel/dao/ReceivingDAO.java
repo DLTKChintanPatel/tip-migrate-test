@@ -1,4 +1,4 @@
-// LINT_TAG F113F153549FAF859D7AFC4F57189916975AB9B5EE10BB3A0B22EBBBAB56B06C
+// LINT_TAG AE2C180FC4D792FA2461E49222D8C47469FEFE720E8AEEDCC892BE71F8852786
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2808,12 +2808,13 @@ public class ReceivingDAO extends BaseDAO {
     }
     
     @Transactional
-    public RiSubTierAssociation getRiSubTierAssociation(long riRecordPk, String businessUnit, String subTierSupplierName) {
+    public RiSubTierAssociation getRiSubTierAssociation(long riRecordPk, String businessUnit, String subTierSupplierName, String subTierSupplierNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiSubTierAssociation.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("subTierName", subTierSupplierName));
         cr.add(Restrictions.eq("riRecordPk", riRecordPk));
+        cr.add(Restrictions.eq("subTierNumber", subTierSupplierNumber));
         RiSubTierAssociation riSubTierAssociation = (RiSubTierAssociation) cr.uniqueResult();
         if(isNull(riSubTierAssociation)){
             return null;
