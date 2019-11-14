@@ -1,4 +1,4 @@
-// LINT_TAG 63CBF7A5E764CB8A08F13BA10009CC5650C281A61287FA0941420E98ECDEBD0A
+// LINT_TAG E1E3F535708234FDF2D0A50EFBCAF0A79F69C41F5D3424C793B48A4F47025E25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1912,7 +1912,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         lastRan = hostDateObj.getDateModified();
         
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            
+
+
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
         String orgCode = agentOptions.organizationID;
@@ -1933,7 +1934,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "LOT_NUMBER ," +
                 "SERIAL_NUMBER ," +
                 "LL_BOM_CONFIG_ID,   " +
-                "TRANSACTION_QUANTITY " +
+                "TRANSACTION_QUANTITY, " +
+                "LOCATOR_ID, " +
+                "PROJECT_ID, " +
+                "TASK_ID, " +
+                "PLANNING_GROUP, " +
+                "TRANSACTION_ID " +
                 "from TIPQA_WO_PICK_LIST_V ");
         woPicklistSql.append("WHERE 1=1 ");
 
@@ -1953,6 +1959,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (!isNull(sessionFactoryORA)) {
             Session session = sessionFactoryORA.openSession();
             try {
+
+                Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -1999,7 +2007,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                     stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
-                    stgWoPickList.setHostOrganization(queryResult[index++].toString());
+                    String hostOrganization = (queryResult[index++].toString());
+                    stgWoPickList.setHostOrganization( orgIdCodeMap.get(hostOrganization));
                     stgWoPickList.setHostLastModifiedDate(hostRecordDate);
                     stgWoPickList.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgWoPickList.setHostMrpType(agentInfo.getMrpType());
@@ -2021,12 +2030,22 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setWarehouse(stgWoPickList.getHostOrganization());
 
                     Long transQty = (queryResult[index] != null )? ((BigDecimal) queryResult[index]).longValue() : null;
-
+                    index++;
                     if (transQty != null && transQty < 0 ) {
                         stgWoPickList.setrStatus("P");
                     } else {
-                        stgWoPickList.setrStatus(("I"));
+                        stgWoPickList.setrStatus("I");
                     }
+                    BigDecimal locatorId  = (BigDecimal) queryResult[index++];
+                    BigDecimal projectId  = (BigDecimal) queryResult[index++];
+                    BigDecimal taskId  = (BigDecimal) queryResult[index++];
+                    stgWoPickList.setPlanningGroup((String) queryResult[index++]);
+                    BigDecimal transactionId = (BigDecimal) queryResult[index];
+
+                    stgWoPickList.setLocatorId(locatorId == null ? null : locatorId.longValue());
+                    stgWoPickList.setProjectId(projectId == null ? null : projectId.longValue());
+                    stgWoPickList.setTaskId(taskId == null ? null : taskId.longValue());
+                    stgWoPickList.setTransactionId(transactionId == null ? null : transactionId.longValue());
 
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
                     if (hostRecordDate.after(currentDate)) {

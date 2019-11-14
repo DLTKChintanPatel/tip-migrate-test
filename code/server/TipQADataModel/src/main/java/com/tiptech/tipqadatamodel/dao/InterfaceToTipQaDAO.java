@@ -1,4 +1,4 @@
-// LINT_TAG B54F0E38BC9DE5D7825A571B4AF5C3C7FEB6BF3F440A85DF394F339A30928FEF
+// LINT_TAG 2A7C0414143574806099FAD511AD112275B2B23B236DC77AF3EF900EC187A430
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1990,9 +1990,7 @@ public class InterfaceToTipQaDAO {
 
                 String[] propertiesToSkip = null;
                 Boolean saveResult = true;
-                GWorkOrdersPickList gWoPickList = stgWoPickListDAO.getGWoPickList(stgWoPickList.getWorkOrder(),
-                        stgWoPickList.getLlComponentBomConfigId(), stgWoPickList.getHostOrganization(),
-                        stgWoPickList.getBatchLotCode(), stgWoPickList.getSerialNumber(), businessUnit);
+                GWorkOrdersPickList gWoPickList = stgWoPickListDAO.getGWoPickList(stgWoPickList);
                 String errorMessage = null;
                 Boolean newRecord = !(gWoPickList.getGWorkOrdersPickListPk() > 0L);
 
