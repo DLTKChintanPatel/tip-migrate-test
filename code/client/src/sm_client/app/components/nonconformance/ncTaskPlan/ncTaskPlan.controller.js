@@ -1,4 +1,4 @@
-// LINT_TAG B72BC621551A85EBE13A1445F31AE0901B1E60D326DCC5D2823BB37076587188
+// LINT_TAG 9ABC7D6221FE08DFF8F6D42FCDABDEC4CD14170B864D9D2805918CBCF3CA0BA0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -231,23 +231,29 @@ class NcTaskPlanController extends NonconformanceController {
                         } else {
                             container.append(`${""} `);
                         }
-                        container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.ncscope));
+                        if (options.data.isEditable == true) {
+                            container.append(self1.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openLoginIdFindForm(${options.rowIndex})"></i>`)(self1.ncscope));
+                        }
                     };
                     col.editCellTemplate = (cellElement, options) => {
-                        $('<div>')
-                            .appendTo(cellElement)
-                            .dxTextBox({
-                                "value":          options.data.assignTo,
-                                "maxLength":      8,
-                                "onValueChanged": (e) => {
-                                    options.setValue(e.value);
-                                }
-                            });
-                        let template = "";
-                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
-                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
-                        template += `</i>`;
-                        cellElement.append(self1.$compile(template)(self1.ncscope));
+                        if (options.data.isEditable == false) {
+                            options.isEditing = false;
+                        } else {
+                            $('<div>')
+                                .appendTo(cellElement)
+                                .dxTextBox({
+                                    "value":          options.data.assignTo,
+                                    "maxLength":      8,
+                                    "onValueChanged": (e) => {
+                                        options.setValue(e.value);
+                                    }
+                                });
+                            let template = "";
+                            template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                                style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openLoginIdFindForm(${options.rowIndex})">`;
+                            template += `</i>`;
+                            cellElement.append(self1.$compile(template)(self1.ncscope));
+                        }
                     };
                 }
             });
@@ -363,6 +369,11 @@ class NcTaskPlanController extends NonconformanceController {
             // if ( e.parentType == 'dataRow' && e.dataField == 'assignTo' ) {
             //     e.editorOptions.maxLength = 8;
             // }
+            if (e.parentType == 'dataRow' && e.row ) {
+                if (e.row.data && e.row.data.isEditable == false) {
+                    e.editorOptions.readOnly = true;
+                }
+            }
         };
         gridConfig.onEditingStart = ( e ) =>{
             $log.info( 'onEditingStart', e );
@@ -1113,7 +1124,8 @@ class NcTaskPlanController extends NonconformanceController {
                 "resultsText":           '',
                 "taskPlanText":          selectedRows[i].ncTaskCodeText,
                 "taskPlanType":          selectedRows[i].taskPlanType,
-                "isEditable":            true
+                "isEditable":            true,
+		        "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq
             };
             this.ncTaskPlanGridData.push( taskObject );
         }

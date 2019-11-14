@@ -6,6 +6,8 @@ import { openCriticalityCodeFindForm } from '../../../common/criticalityCodeFind
 import { openLocationFindForm } from '../../../common/locationFindForm/locationFindForm.controller';
 import { openAssetLimitaionFindForm } from '../../../common/assetLimitaionFindForm/assetLimitaionFindForm.controller';
 import { showInfoDrilldown } from '../../../common/infoDrilldownForm/infoDrilldownForm.controller';
+import { openZoomMemoForm } from '../../../common/zoomMemoForm/zoomMemoForm.controller';
+
 /* grid column*/
 import GridController from './../../../grid/grid.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
@@ -38,6 +40,7 @@ class GTMasterToolStatusController extends GTMasterController {
         } );
         $scope.$on( 'CANCEL_DATA', function ( ) {
             self.domain.gtMaster = angular.copy(self.domain.currentSelectedRecord);
+            self.loadGtMasterIdentificationData();
             self.updateViews();
         });
         $scope.$on( 'CANCEL_DATA_CHILD', function ( ) {
@@ -177,7 +180,7 @@ class GTMasterToolStatusController extends GTMasterController {
             }
         };
 
-        if (this.userData.isWebAdmin == false) {
+        if (this.userData.isWebAdmin == false || !this.isFromGtMasterUIConfig) {
             this.sortableOptionsGTDrawer = {
                 "disabled": true,
             };
@@ -394,6 +397,9 @@ class GTMasterToolStatusController extends GTMasterController {
                     // super.lockCh(this.domain.gtMaster.toolNum); //TODO
                 }
             }
+            $('#toolLimitationComments').attr('contenteditable', !this.lookUpUIElementById["toolLimitationComments"].isReadOnly);
+            $('#transOutDisplayMessage').attr('contenteditable', !this.lookUpUIElementById["transOutDisplayMessage"].isReadOnly);
+            
             if (this.isFromGtMasterUIConfig) {
                 this.uiConfigSetup(); //Only for GtType maintenance
             }

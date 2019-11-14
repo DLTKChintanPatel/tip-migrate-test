@@ -1,4 +1,4 @@
-// LINT_TAG 4A080B4CEAB49CE64BD99615BA913A49C82F6326FEA2BD8398C0800E41926E5D
+// LINT_TAG FB095FFB27BDF10C1FA249B179BAE41FF923D2C78267E261AA3B816B3D203010
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -654,6 +654,20 @@ class NonTraceableResultController extends RIResultController {
                                         this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
                                     }
                                 }
+                                for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
+                                    let findIndex = this.domain.riAssociatedSubTierSuppliersGridData.findIndex((record) => {
+                                        return record.subTierNumber === this.domain.associatedSubtiers[i].supplierNumber;
+                                    });
+                                    if (findIndex == -1) {
+                                        this.domain.associatedSubtiers[i].associatedToReceipt = true;
+                                        this.domain.associatedSubtiers[i].supplierNumber = this.domain.associatedSubtiers[i].subTierNumber;
+                                        this.domain.associatedSubtiers[i].supplierName = this.domain.associatedSubtiers[i].subTierName;
+                                        //this.domain.associatedSubtiers[i].businessUnit = this.userData.businessUnit;
+                                        this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
+                                        this.domain.riAssociatedSubTierSuppliersGridData.push(this.domain.associatedSubtiers[i]);
+                                        this.domain.associatedSubtiersIndices.push(this.domain.riAssociatedSubTierSuppliersGridData.length - 1);
+                            }
+                                }
                             }
                             this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true;
                             this.timeout(() => {
@@ -680,12 +694,10 @@ class NonTraceableResultController extends RIResultController {
                 // this.smPartStatusGridData = data.data;
                     this.smPartStatusData = data.data;
                     // countOfRecords += 1;
-                    let associatedRows = lodash.get(this, "domain.riAssociatedSubTierSuppliersGridData", [])
-                        .filter(row => row.associatedToReceipt == true);
                     if (this.domain.currentSelectedRI.inspStatus == "C" ||
                         this.smPartStatusData.usesSubTierSuppliers == 'F' ||
                         (this.domain.riSetup.activateSubTierSupplier == "R" &&
-                        associatedRows.length == 0)) {
+                        this.domain.currentSelectedAssociatedSubTierSuppliers.length == 0)) {
                         let msg = this.vari[0].PART_RECEIVED_IS_FLAGED_FOR_USING_SUB_TIER_SUPPLIER_AND_SYSTEM_IS_SETUP_TO_REQUIRE_SUB_TIRE_ENTRY;
                         msg = msg.replace("%1%", this.domain.currentSelectedRI.partNumber);
                         this.showWarningMessage(msg, this.enums.MESSAGE_DIALOG_BOX.OK);

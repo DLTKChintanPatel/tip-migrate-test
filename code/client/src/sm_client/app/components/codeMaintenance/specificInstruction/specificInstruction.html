@@ -98,7 +98,7 @@
             </div>
             <div class="equal-margin has-feedback">
                 <label>{{ vm.vari[0].WORK_ORDER}}</label>
-                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.domain.isSpecficInstructionAddToPlan == true"><span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                <input type="text" ng-change="vm.domain.dataModified()" ng-model="vm.domain.currentSelectedSpecificInstructionRecord.workOrder" class="form-control" ng-readonly="!vm.domain.isCreatingNewSpecificInstruction || vm.isFromMfgPlan == true"><span ng-click="vm.openWorkOrderFindForm()" ng-hide="!vm.domain.isCreatingNewSpecificInstruction" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
             </div>
             <div ng-hide="vm.domain.hideField.planRevision" class="equal-margin has-feedback" >
                 <label>{{ vm.vari[0].PLAN_REVISION}}</label>

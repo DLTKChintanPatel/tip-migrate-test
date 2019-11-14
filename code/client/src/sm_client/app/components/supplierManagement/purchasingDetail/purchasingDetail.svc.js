@@ -1,4 +1,4 @@
-// LINT_TAG F6C94B9B841211D1ACEA9FE77BC9121EA120C414EA80FE1AC3532580A22CA0B7
+// LINT_TAG D26D3233865A89F12E3CE7E53F01B64F2D9A4CB0F93F09B54F807C08EB6E8A50
 'use strict';
 import $log from 'hlog';
 
@@ -711,6 +711,35 @@ class PurchasingDetailService {
         params.moduleType = "RI";
         params.mtsn = mtsn;
         $log.info('getSpecificRemarks', params);
+
+        return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    getClauseIDNotes(mtsn) {
+        //Needs
+        //businessUnit
+        //moduleType
+        //rStatus
+        //mtsn
+        let params = this.getParamBase();
+        params.rStatus = 'A';
+        params.moduleType = "G";
+        params.mtsn = mtsn;
+        $log.info('getClauseIDNotes', params);
+
+        return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    getRIMemoText(mtsn) {
+        //Needs
+        //businessUnit
+        //moduleType
+        //rStatus
+        //mtsn
+        let params = this.getParamBase();
+        params.rStatus = 'A';
+        params.moduleType = "RI";
+        params.mtsn = mtsn;
 
         return this.dataService.getMemo(params).then(result => result.data);
     }

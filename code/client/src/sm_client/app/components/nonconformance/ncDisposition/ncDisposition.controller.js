@@ -1,4 +1,4 @@
-// LINT_TAG 582650C2CBAC0FBACA7CDBFEA5F07F232AA94655DE3CBE8102626616FD406123
+// LINT_TAG B906D2C776A843962E80F0FD223F8F1E0CC9E5167F33B9C3F36D3B8E4862BF7F
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -4187,7 +4187,7 @@ class ncDispositionController extends NonconformanceController {
                     break;
                 case "tip:download":
                     if ( this.dispositionAttachSettings.viewingDoc || this.standardDispoAttachSettings.viewingDoc ) {
-                        this.causeAttachSettings.viewingDoc = false;
+                        this.dispositionAttachSettings.viewingDoc = false;
                         this.standardDispoAttachSettings.viewingDoc = false;
                         doLogout = false;
                     }

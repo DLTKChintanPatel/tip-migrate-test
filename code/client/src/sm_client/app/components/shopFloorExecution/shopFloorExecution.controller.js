@@ -1,4 +1,4 @@
-// LINT_TAG E66D4FC010174A3637C50C6733883971ABB73826B94D42ED89B22434EDB5AE93
+// LINT_TAG AA676AE5553B1BFC60A4434181D55DB80E290FA3FC011AB7978C1A6FD291C383
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -722,7 +722,7 @@ class ShopFloorExecutionController extends ComponentController {
             "mode":           'standard',
             "preloadEnabled": true
         };
-        gridConfig.height = 500;
+        gridConfig.height = 850;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results',
         };
@@ -2676,7 +2676,7 @@ class ShopFloorExecutionController extends ComponentController {
         //gridConfig.paging = {
         //  "pageSize": 10
         //};
-        gridConfig.height = 500;
+        gridConfig.height = 850;
 
         gridConfig.scrolling = {
             "mode":           'standard',
@@ -7916,12 +7916,15 @@ class ShopFloorExecutionController extends ComponentController {
 
     getLowerLevelTransactMaterialGridData() {
         let params = {
-            "partNumber":    this.currentLowerRecord ? this.currentLowerRecord.llPartNumber : '',
-            "projectId":     this.domain.selectedWorkOrderData.projectId,
-            "taskId":        this.domain.selectedWorkOrderData.taskId,
-            "planningGroup": this.domain.selectedWorkOrderData.planningGroup,
-            "warehouse":     this.domain.selectedWorkOrderData.warehouse,
-            "businessUnit":  this.userData.businessUnit
+            "partNumber":             this.currentLowerRecord ? this.currentLowerRecord.llPartNumber : '',
+            "projectId":              this.domain.selectedWorkOrderData.projectId,
+            "taskId":                 this.domain.selectedWorkOrderData.taskId,
+            "planningGroup":          this.domain.selectedWorkOrderData.planningGroup,
+            "warehouse":              this.domain.selectedWorkOrderData.warehouse,
+            "businessUnit":           this.userData.businessUnit,
+            "llComponentBomConfigId": this.currentLowerRecord ? this.currentLowerRecord.llComponentBomConfigId : null,
+            "hostOrganization":       this.domain.selectedWorkOrderData.hostOrganization,
+            "workOrder":              this.domain.selectedWorkOrderData.workOrder
         };
         this.shopFloorExecutionService.getLowerLevelTransactMaterialGridData(params).then(result => {
             if (result.message) {
@@ -7932,6 +7935,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (this.currentLowerRecord.traceBySerialNumber && result.snTransactMaterialList && result.snTransactMaterialList.length > 0) {
                     result.snTransactMaterialList.forEach(element => {
                         element.isLotTransaction = false;
+                        element.transactionType = "P";
                         element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
                         element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
                         this.lowerLevelTransactMaterialGridData.push(element);
@@ -7940,12 +7944,25 @@ class ShopFloorExecutionController extends ComponentController {
                 } else if (this.currentLowerRecord.traceByLotCode && result.lotTransactMaterialList && result.lotTransactMaterialList.length > 0) {
                     result.lotTransactMaterialList.forEach(element => {
                         element.isLotTransaction = true;
+                        element.transactionType = "P";
                         element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
                         element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
                         this.lowerLevelTransactMaterialGridData.push(element);
                         this.currentLowerRecord.availableQuantity += element.transactionQuantity;
                     });
                 }
+                result.gWorkOrdersPickLists.forEach(element => {
+                    element.transactionType = "N";
+                    element.project = element.projectId ? this.domain.selectedWorkOrderData.project : null;
+                    element.task = element.taskId ? this.domain.selectedWorkOrderData.task : null;
+                    element.partNumber = element.component;
+                    element.partDesc = element.componentDesc;
+                    element.transactionQuantity = element.qtyIssued;
+                    element.lotNumber = element.batchLotCode;
+                    this.lowerLevelTransactMaterialGridData.push(element);
+                    //this.currentLowerRecord.availableQuantity += element.transactionQuantity;
+                });
+                this.transactionTypeDropDownChange();
             }
         });
     }
@@ -8021,25 +8038,18 @@ class ShopFloorExecutionController extends ComponentController {
                 return row.allocStatus === this.lowerLevelTransactionType;
             });
             let dataGrid = getGridInstance(this.sfeTransactMaterialGridContainer);
-            if (this.currentLowerLevelTransactionType.transactionType === 'N') {
+            if (this.currentLowerLevelTransactionType && this.currentLowerLevelTransactionType.transactionType === 'N') {
                 this.hideAvailableQuantity = true;
-                let opFiler = [];
-                if (this.currentLowerRecord.lotCode) {
-                    opFiler.push;
-                }
                 let opFilter = [
-                    [ [ "lotNumber", "<>", null ],
-                        "and",
-                        [ "lotNumber", "=", this.currentLowerRecord.lotCode ] ],
-                    'or',
-                    [ [ "serialnum", "<>", null ],
-                        "and",
-                        [ "serialnum", "=", this.currentLowerRecord.llSerialNumber ] ]
+                    [ [ "transactionType", "=", "N" ] ]
                 ];
                 dataGrid.filter(opFilter);
             } else {
                 this.hideAvailableQuantity = false;
-                dataGrid.clearFilter();
+                let opFilter = [
+                    [ [ "transactionType", "=", "P" ] ]
+                ];
+                dataGrid.filter(opFilter);
             }
         }
     }
@@ -8051,7 +8061,7 @@ class ShopFloorExecutionController extends ComponentController {
         delete transactionRecord.task;
         let params = {
             "businessUnit":                  this.userData.businessUnit,
-            "transactionRecord":             transactionRecord,
+            // "transactionRecord":             transactionRecord,
             "sendEmailNotification":         this.sendTransactionEmailNotification,
             "upperLevelWorkOrderPartNumber": this.domain.selectedWorkOrderData.partNumber,
             "totalRequiredQuantity":         this.currentLowerRecord.totalRequiredQuantity,
@@ -8060,6 +8070,11 @@ class ShopFloorExecutionController extends ComponentController {
             "project":                       transactionRecord.project,
             "lowerLevelPartNumber":          this.currentLowerRecord.llPartNumber
         };
+        let pramasForWorkOrder = {
+            ...params,
+            ...transactionRecord
+        };
+        params.transactionRecord = transactionRecord;
         if (this.currentSelectedTransactionModalRecord.isLotTransaction) {
             this.shopFloorExecutionService.updateLotTransactionRecord(params).then(data => {
                 $log.info('Received: ', data);
@@ -8075,6 +8090,12 @@ class ShopFloorExecutionController extends ComponentController {
                 }
             });
         }
+        pramasForWorkOrder.llComponentBomConfigId = this.currentLowerRecord ? this.currentLowerRecord.llComponentBomConfigId : null;
+        pramasForWorkOrder.projectId = this.domain.selectedWorkOrderData.projectId;
+        pramasForWorkOrder.taskId = this.domain.selectedWorkOrderData.taskId;
+        this.shopFloorExecutionService.createOrUpdateGWorkOrdersPickListRecord(pramasForWorkOrder).then(data => {
+            console.log("update WORK ORDERS PICK LIST RESPONSE " + data);
+        });
     }
 
     createTransactOutBoundRecord() {

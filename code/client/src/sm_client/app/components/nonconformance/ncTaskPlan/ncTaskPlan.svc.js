@@ -1,10 +1,11 @@
-// LINT_TAG 1F5AF37210BC52B0E1BD4FEE15BE9850DE634CE767BB9E97F99DAFF902570503
+// LINT_TAG D148F71E915D7E259793510D037AC572FFE084093F20866E72DF8D3216090637
 'use strict';
 import $log from 'hlog';
 
 class ncTaskPlanService {
     constructor(dataService) {
         this.dataService = dataService;
+        this.memoTextCache = {};
     }
 
     // caTaskPlanGridData(request) {
@@ -12,7 +13,17 @@ class ncTaskPlanService {
     // }
 
     getMemoText(request) {
-        return this.dataService.getMemo(request).then(result => result.data);
+        let d = $.Deferred();
+        let key = JSON.stringify(request);
+        if (this.memoTextCache[key]) {
+            d.resolve(this.memoTextCache[key]);
+        } else {
+            this.dataService.getMemo(request).then(result => {
+                this.memoTextCache[key] = result.data;
+                d.resolve(result.data);
+            });
+        }
+        return d.promise();
     }
 
     getNcData(data) {
@@ -294,11 +305,11 @@ class ncTaskPlanService {
                 }
             },
             {
-                "alignment":          'center',
-                "dataField":          'preventPriorTaskEditSeq',
-                "caption":            lang.PREVENT_PRIOR_TASK_EDIT_SEQ,
-                "allowEditing":       false,
-                "cssClass":           'readonly'
+                "alignment":    'center',
+                "dataField":    'preventPriorTaskEditSeq',
+                "caption":      lang.PREVENT_PRIOR_TASK_EDIT_SEQ,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             }
             // {
             //     alignment: 'center',
