@@ -1,4 +1,4 @@
-// LINT_TAG 486A8E113666666ED2EFA2C45BB176644667CF84152BF9D51C584D538455F871
+// LINT_TAG 37529DB546C3AD37DF6AF91F4778BB54B9599EBCAE19472C90EDDE51F79B353D
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -46,7 +46,7 @@ let nonconformance = angular.module( 'app.nonconformance', [
     ncClosure.name,
     ncTypeList.name,
     ncActionHistory.name,
-    //'linkedcacreationprompt',
+    'linkedcacreationprompt',
     'attachmentBar',
     messageDialogBox.name,
     StepOrderFindForm.name
