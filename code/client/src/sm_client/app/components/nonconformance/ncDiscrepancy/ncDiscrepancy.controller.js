@@ -1,4 +1,4 @@
-// LINT_TAG 5619605C90887ADA733FDBDA004FB56E5EC662820F27BC3C9703B9B1C32F1929
+// LINT_TAG 3CFFCF96DF4F4B90BE5329720DE4DB6F3BEDBD4F13AA3C439CC0BFB6DE0F3044
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1590,6 +1590,7 @@ class ncDiscrepancyController extends NonconformanceController {
                                     self.ncData.nclines = data.ncLineList;
                                     self.ncLineItem = self.getNCLine(self.scope.currentNumber);
                                     self.resetMemoTextFlags();
+                                    this.domain.lineItemUpdated = true;
                                     super.ncDataWasSaved();
                                     this.checkModifyNcline();
                                     this.caChanged.forEach(index => {

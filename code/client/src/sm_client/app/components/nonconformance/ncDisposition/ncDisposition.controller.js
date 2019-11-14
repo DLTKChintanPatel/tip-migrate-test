@@ -1,4 +1,4 @@
-// LINT_TAG B906D2C776A843962E80F0FD223F8F1E0CC9E5167F33B9C3F36D3B8E4862BF7F
+// LINT_TAG FF23C40519145DE3EC3B7F1B564073D685921B5309B76747F795C8A2226D69F3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1521,6 +1521,7 @@ class ncDispositionController extends NonconformanceController {
                             let self = this;
                             if (data.ncLineCls) {
                                 this.ncData.nclinesCls = data.ncLineCls;
+                                this.domain.lineItemUpdated = true;
                             }
                             this.saveCustomElementsData(this.ncLineItem.ncLetter, this.ncLineItem.lineNumber).then(() => {
                                 this.ncData.nclinesD = data.ncLineDList;
