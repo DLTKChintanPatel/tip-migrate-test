@@ -1,4 +1,4 @@
-// LINT_TAG 9AB3A98BA1ED95A9FF781AD180ADDB8FE06690B75AE1E70371FD050EA72371D4
+// LINT_TAG CD3E482F0978EAA01E0103AE09BF36D6F19448E1BB48F14351C0D882542EDDE5
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -9,7 +9,6 @@ import com.tiptech.tipqadatamodel.dao.NonconformanceTaskDAO;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateLower;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlanTemplateUpper;
-import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTypeTaskPlanTemplate;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
@@ -89,7 +88,7 @@ public class NonconformanceTaskService {
         //DAO expects null, not empty strings.
         if ("".equals(businessUnit)) {businessUnit = null;}
         if (businessUnit != null) {
-            businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         }
 
         if ("".equals(loginId)) {loginId = null;}

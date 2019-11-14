@@ -1,4 +1,4 @@
-// LINT_TAG 7B140AF56B99DEC592AA57ECA9052DB931F7B77757B6915ACB47CECC95CDD7EB
+// LINT_TAG 99C400EC1A9D25BCB7947B4423115520A5E64346F41DD20E8F0E25DD6D2A5CC5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -79,14 +79,14 @@ public class StgWoPickListDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order Pick List : " + stgWoPickList.getWorkOrder(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             stgWoPickList.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Saved work order Pick List : " + stgWoPickList.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -266,13 +266,13 @@ public class StgWoPickListDAO {
             }
 
             tx.commit();
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                     "Saved work order: " + gWoPickList.getWorkOrder(), logs);
             
             response = true;
         } 
         catch (Exception e) {
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Work order: " + gWoPickList.getWorkOrder()+ "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();

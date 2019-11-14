@@ -1,4 +1,4 @@
-// LINT_TAG D2310403383A9F6D46B43E2CA6BE7F53DAFFFB99EC80C1C649F9B3C3271EA698
+// LINT_TAG 23358555B6764B80ADC489A64D2DC9A3D1E01BFE583B25D75F4BCD01B2F48A43
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1162,8 +1162,9 @@ public class ManufacturingPlanService {
             workOrderDTORequest.setPartRevision(request.getManufacturingPlan().getPartRevision());
             List<String> workOrders = shopFloorService.findWorkOrderList(workOrderDTORequest).getList()
                     .stream().map(SFEWorkOrderDTO::getWorkOrder).collect(Collectors.toList());
-
-            updateWorkOrderWithRouting(request.getManufacturingPlan(), workOrders, request.getBusinessUnit());
+            if(workOrders != null && workOrders.size() > 0) {
+                updateWorkOrderWithRouting(request.getManufacturingPlan(), workOrders, request.getBusinessUnit());
+            }
         }
         
         return response;
@@ -1239,6 +1240,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         workOrderOperationSteps.setOperationStatus("W");
+                        workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }
@@ -1553,6 +1555,7 @@ public class ManufacturingPlanService {
                     workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                     workOrderOperationSteps.setOperationStatus("W");
                     workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
+                    workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                     objectsToSaveOrUpdate.add(workOrderOperationSteps);
                 }
             }
@@ -1724,6 +1727,26 @@ public class ManufacturingPlanService {
                          gPlanAppr.setTransactedBy(gWorkOrderResponse.getWhoModifiedRouting());
                          gPlanAppr.setItemValue(String.valueOf(gWorkOrderResponse.getWorkOrder()));
                          response.setgWorkOrderResponse(gWorkOrderResponse);
+                         
+                         List<GWorkOrderOperationSteps> gWorkOrderOperationStepses = workOrderDAO.getWorkOrderOpStepList(gWorkOrderResponse.getWorkOrder(), 
+                                businessUnitList, 
+                                gWorkOrderResponse.getRouteRev());
+                         if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
+                            gWorkOrderOperationStepses = gWorkOrderOperationStepses.stream()
+                                    .filter(element -> element.getPlanApprovalStatus().equals("NEW"))
+                                    .collect(Collectors.toList());
+
+                            if(gWorkOrderOperationStepses != null && gWorkOrderOperationStepses.size() > 0){
+                                gWorkOrderOperationStepses.forEach(element -> {
+                                        element.setPlanApprovalStatus("WAITING");
+                                        element.setRouteRev(gWorkOrderResponse.getRouteRev());
+                                        element.setDateModifiedStep(gWorkOrderResponse.getDateModifiedRouting());
+                                        element.setWhoModifiedStep(gWorkOrderResponse.getWhoModifiedRouting());
+                                    }
+                                ); 
+                            }
+                            workOrderDAO.saveOrUpdateObjects(gWorkOrderOperationStepses);
+                         }
                          break;
                      default:
                          break;
@@ -2176,6 +2199,7 @@ public class ManufacturingPlanService {
                         workOrderOperationSteps.setRouteRev(workOrder.getRouteRev());
                         workOrderOperationSteps.setStepOrderAttachmentGrp(0);
                         workOrderOperationSteps.setOperationStatus("W");
+                        workOrderOperationSteps.setPlanApprovalStatus("APPROVED");
                         objectsToSaveOrUpdate.add(workOrderOperationSteps);
                     }
                 }

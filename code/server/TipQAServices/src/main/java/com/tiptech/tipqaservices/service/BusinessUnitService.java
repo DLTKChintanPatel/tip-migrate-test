@@ -1,4 +1,4 @@
-// LINT_TAG 3A45AE666A0AC1DD50D4A9E5E6870F1F861EB227AF5838EBBAF5458142A64FD2
+// LINT_TAG EA49AB22079D21DA9E4FA08271114CD32C469DF7E44785738C707B0123EA83B0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -23,7 +23,9 @@ import com.tiptech.tipqadatamodel.domain.ChPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GSamplePlans;
+import com.tiptech.tipqadatamodel.domain.GtCalCriteria;
 import com.tiptech.tipqadatamodel.domain.GtPwadmin;
+import com.tiptech.tipqadatamodel.domain.GtStatus;
 import com.tiptech.tipqadatamodel.domain.GtStockRoom;
 import com.tiptech.tipqadatamodel.domain.GtType;
 import com.tiptech.tipqadatamodel.domain.IpCriteria;
@@ -51,6 +53,7 @@ import java.net.UnknownHostException;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.HashSet;
 import java.util.List;
 import static java.util.Objects.isNull;
@@ -113,6 +116,38 @@ public class BusinessUnitService {
     public List<String> getBusinessUnitList(String childBusinessUnit){
         Session session = sessionFactory.getCurrentSession();
         return getBusinessUnitList(session, childBusinessUnit);
+    }
+    
+    @Transactional
+    public List<String> getChildParentBusinessUnitList(String businessUnit) {
+        Session session = sessionFactory.getCurrentSession();
+        return getChildParentBusinessUnitList(session, businessUnit);
+    }
+    
+    public List<String> getChildParentBusinessUnitList(Session session, String businessUnit) {
+        GBusinessUnit gBusinessUnit = businessUnitDao.getGBusinessUnit(businessUnit, session);
+        List<String> businessUnitList = new ArrayList<>();
+        
+        businessUnitList.add(gBusinessUnit.getBusinessUnit());
+        
+        if (gBusinessUnit != null) {
+            String allowQueryLbuCodeMaint = userInfo.getConsolidatedSecurityGroup().getAllowQueryLbuCodeMaint();
+            if (gBusinessUnit.getParentBu() != null) {
+                if (gBusinessUnit.getBusinessUnit().equals(gBusinessUnit.getParentBu())) {
+                    if ("T".equals(allowQueryLbuCodeMaint)) {
+                        List<GBusinessUnit> childBusinessUnits = businessUnitDao.getGBusinessUnitChildren(session, gBusinessUnit.getParentBu());
+                        for (GBusinessUnit bu : childBusinessUnits) {
+                            if(!bu.getBusinessUnit().equals(gBusinessUnit.getBusinessUnit())) {
+                                businessUnitList.add(bu.getBusinessUnit());
+                            }
+                        }
+                    }
+                } else {
+                    businessUnitList.add(gBusinessUnit.getParentBu());
+                }
+            }
+        }
+        return businessUnitList;
     }
     
     public List<String> getBusinessUnitList(Session session, String childBusinessUnit){
@@ -439,7 +474,7 @@ public class BusinessUnitService {
         businessUnitHelperDao.createBusinessUnitInDb(businessUnit, lData, session);
         this.handleInsertingSecurityGroupAndPwAdmin(businessUnit, session);
         this.handleSamplingDefaultData(businessUnit, session);
-//            this.handleGtCriteriaData(businessUnit, session); DDD: as discussed not needed as of now 10/19/2018
+        this.handleGtCriteriaData(businessUnit, session); //DDD: as discussed not needed as of now 10/19/2018
         this.handleIpModuleDefaultData(businessUnit, session);
         this.handleNcModuleDefaultData(businessUnit, session);
         this.handleRiModuleDefaultData(businessUnit, session);
@@ -584,14 +619,39 @@ public class BusinessUnitService {
         businessUnitHelperDao.saveOrUpdateObjectInDb(samplePlan5, session);
     }
     
-//    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
-//        String businessUnit = businessUnitObj.getBusinessUnit();
-//        ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
-//        GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", new Long(0), new Long(1), new Long(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", new Long(0), "F", "F", "F");
-////        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
-//        businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
-//        businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
-//    }
+    private void handleGtCriteriaData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
+        if(isNullorEmpty(businessUnitObj.getParentBu()) || "T".equals(businessUnitObj.getBuIsMasterBu())){
+            Date currDate =  dateUtils.getCurrentDBDate();
+            GtStatus gtStatus1 = new GtStatus(0, "I", "Inactive Tool", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus2 = new GtStatus(0, "IC", "Checked In from Customer", "F",businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus3 = new GtStatus(0, "IE", "Checked in by Employee", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus4 = new GtStatus(0, "IS", "Checked in from Supplier", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus5 = new GtStatus(0, "L", "Lost Equipment", "T", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus6 = new GtStatus(0, "NEW", "New Tool", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus7 = new GtStatus(0, "OC", "Checked Out To Customer", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus8 = new GtStatus(0, "OE", "Checked out by Employee", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus9 = new GtStatus(0, "OS", "Checked out to Supplier", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus10 = new GtStatus(0, "TI", "Transferred In", "F", businessUnitObj.getBusinessUnit(), "F", "F", "F", "F", "A", "F", "system", currDate);
+            GtStatus gtStatus11 = new GtStatus(0, "TO", "Transferred Out", "F", businessUnitObj.getBusinessUnit(), "T", "F", "F", "F", "A", "F", "system", currDate);
+            String businessUnit = businessUnitObj.getBusinessUnit();
+            ZNextId zNextIdForGtCrit = new ZNextId(0, "GT_CRITERIA", "CRIT_SN", 1, businessUnit);
+            GtCalCriteria gtCrit = new GtCalCriteria(0, 1, "DFLT", "DFLT", 1, "Default", "F", "F", dateUtils.getCurrentDBDate(), businessUnitObj.getRevisedBy(), "T", "T", new Long(0), new Long(1), new Long(0), businessUnit, "F", "F", "F", "F", "F", "F", 0, "F", "A", "T", "1", 0, "F", new Long(0), "F", "F", "F");
+    //        GtCalCriteriahist gtCritHist =  new GtCalCriteriahist
+            businessUnitHelperDao.saveOrUpdateObjectInDb(zNextIdForGtCrit, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus1, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus2, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus3, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus4, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus5, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus6, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus7, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus8, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus9, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus10, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtStatus11, session);
+            businessUnitHelperDao.saveOrUpdateObjectInDb(gtCrit, session);
+        }
+    }
     
     private void handleIpModuleDefaultData(GBusinessUnit businessUnitObj, Session session) throws SQLException, Exception{
         String businessUnit = businessUnitObj.getBusinessUnit();

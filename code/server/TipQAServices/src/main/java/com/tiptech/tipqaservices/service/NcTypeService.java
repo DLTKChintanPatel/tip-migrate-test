@@ -1,4 +1,4 @@
-// LINT_TAG 87FBA282EB20593618B080478E383E6352F80FBB4C03602E6C1C68B8E6455E81
+// LINT_TAG F86B5072BE464F132AA38AC615DD54C9C3A0666FCF329B73F5E4318AFF45174E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -131,7 +131,7 @@ public class NcTypeService {
     
     public NcTypeHistoryListResponseDTO getNcTypeHistList(NcTypeRequestDTO request){
         NcTypeHistoryListResponseDTO response = new NcTypeHistoryListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypeHist> ncTypeHistList =  ncTypeDAO.getNcTypeHistoryList(request.getTypeCode(), businessUnitList);
         response.setNcTypeHistList(ncTypeHistList);
         return response;
@@ -139,7 +139,7 @@ public class NcTypeService {
     
     public NcTypeCaRelationResponseDTO getNcTypeCaRelation(NcTypeCaRelationRequestDTO request) throws Exception{
         NcTypeCaRelationResponseDTO response = new NcTypeCaRelationResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         response.setCaRelation(ncTypeDAO.getNcTypeCaRelation(businessUnitList, request.getNcType()));
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> caTypesToCreate = allowDenyMap.get("CATypesCreate");
@@ -167,7 +167,7 @@ public class NcTypeService {
     
     public BaseDTO createOrUpdateNcApprovalGroup(CreateOrUpdateNcApprovalGroupRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcApprovals> ncApprovalsRequestList =  request.getNcApprovalsList();
         for(NcApprovals element: ncApprovalsRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
@@ -247,7 +247,7 @@ public class NcTypeService {
     
     public GetTaskPlanTemplateListForNcTypeResponseDTO getTaskPlanTemplateListForNcType(GetTaskPlanTemplateListForNcTypeRequestDTO aRequest){
         GetTaskPlanTemplateListForNcTypeResponseDTO response = new GetTaskPlanTemplateListForNcTypeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(aRequest.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(aRequest.getBusinessUnit());
         List<TaskPlanTemplateForNcTypeDTO> taskPlanTemplateList =
                 ncTypeDAO.getTaskPlanTemplateListForNcType(aRequest.getNcType(), businessUnitList);
         for(TaskPlanTemplateForNcTypeDTO taskPlanTemplate : taskPlanTemplateList) {
@@ -261,7 +261,7 @@ public class NcTypeService {
     
     public UpdateTaskPlanTemplateListForNcTypeResponseDTO updateTaskPlanTemplateListForNcType(UpdateTaskPlanTemplateListForNcTypeRequestDTO request)throws Exception{
         UpdateTaskPlanTemplateListForNcTypeResponseDTO response = new UpdateTaskPlanTemplateListForNcTypeResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<TaskPlanTemplateForNcTypeDTO> taskPlanTemplateList =  request.getTaskPlanTemplateList();
         for(int i = 0; i < taskPlanTemplateList.size(); i++) {
             TaskPlanTemplateForNcTypeDTO element = taskPlanTemplateList.get(i);
@@ -336,7 +336,7 @@ public class NcTypeService {
     
     public GetDispositionCodeListResponseDTO getDispositionCodeListForNcType(NcTypeRequestDTO request){
         GetDispositionCodeListResponseDTO response = new GetDispositionCodeListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypDisCdRel> ncTypeToDispList = dispositionCodesDAO.getNcTypeToDispCodeDataByNcType(businessUnitList, request.getTypeCode());
         if(!isNull(ncTypeToDispList) && !ncTypeToDispList.isEmpty()){
             response.setgNcTypeToDispCodeList(ncTypeToDispList);
@@ -364,7 +364,7 @@ public class NcTypeService {
     
     public BaseDTO createUpdateDeleteNcTypeToNcProcReportTypeRecord(CreateOrUpdateNcProcReportTypeRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypeRptTypeRel> ncTypeToNcProcessTypeRequestList =  request.getNcTypeToNcProcessTypeList();
         for(NcTypeRptTypeRel element: ncTypeToNcProcessTypeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
@@ -469,7 +469,7 @@ public class NcTypeService {
     
     public BaseDTO createUpdateDeleteNcTypeToCauseCodeRealtionList(CreateUpdateDeleteNcTypeToCauseCodeRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypeCcCdRel> ncTypeToCauseCodeRequestList =  request.getNcTypeToCauseCodeRelationList();
         for(NcTypeCcCdRel element: ncTypeToCauseCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
@@ -543,7 +543,7 @@ public class NcTypeService {
     
     public BaseDTO createUpdateDeleteNcTypeToDefectCodeRealtionList(CreateUpdateDeleteNcTypeToDefectCodeRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypDefCdRel> ncTypeToDefectCodeRequestList =  request.getNcTypeToDefectCodeRelationList();
         for(NcTypDefCdRel element: ncTypeToDefectCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){
@@ -617,7 +617,7 @@ public class NcTypeService {
     
     public BaseDTO createUpdateDeleteNcTypeToDispCodeRealtionList(CreateUpdateDeleteNcTypeToDispCodeRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<NcTypDisCdRel> ncTypeToDispCodeRequestList =  request.getNcTypeToDispCodeRelationList();
         for(NcTypDisCdRel element: ncTypeToDispCodeRequestList){
             if(!element.getIsDelete().equals("T") && ( element.getIsNew().equals("T") || element.getIsEdited().equals("T"))){

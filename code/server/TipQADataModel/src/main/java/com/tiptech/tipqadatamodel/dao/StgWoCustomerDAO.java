@@ -1,4 +1,4 @@
-// LINT_TAG 425FE9B50CFAF5B27BF8107CDCE6EEDF2206CC697E19E1C41F981D1865530D1C
+// LINT_TAG 4D7C13B93A6B5E5730AC2C4D3A4C442F20F84791C08BE4AFFEB59491EF91FC35
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -67,15 +67,16 @@ public class StgWoCustomerDAO {
                 }
 
                 tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                        "Saved work order customer id: " + stgWoCustomer.getCustomerId()));
+                
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved work order customer id: " + stgWoCustomer.getCustomerId());
+
             }
             response = true;
         } 
         catch (Exception e) {
             stgWoCustomer.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved work order customer id: " + stgWoCustomer.getCustomerId()+ "; Exception: " + e.getMessage()));
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, "Saved work order customer id: " + stgWoCustomer.getCustomerId()+ "; Exception: " + e.getMessage());
+
             if (tx != null) {
                 tx.rollback();
             }

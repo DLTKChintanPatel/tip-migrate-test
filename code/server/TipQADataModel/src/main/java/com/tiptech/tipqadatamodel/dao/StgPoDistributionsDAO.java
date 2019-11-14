@@ -1,4 +1,4 @@
-// LINT_TAG 67F7A892AA616AD49B1C2A216002D067737652D4E0FCA7AD599959FED4A16985
+// LINT_TAG E100783F23455FE8032B86EDCE4B2BF3CD0870DCE36F73FF76B41E546FC320AE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgPoDistributions;
@@ -49,16 +49,14 @@ public class StgPoDistributionsDAO {
                 else{
                     session.update(poDistributions);
                 }
-
                 tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                        "Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId()));
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId(), logs);
             }
             response = true;
         } catch (Exception e) {
             poDistributions.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId() + "; Exception: " + e.getMessage()));
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,"Saved Po Distribution : " + poDistributions.getPoNumber() + "; Id: " + poDistributions.getPoDistributionId() + "; Exception: " + e.getMessage(), logs );
+            
             if (tx != null) {
                 tx.rollback();
             }
@@ -67,10 +65,10 @@ public class StgPoDistributionsDAO {
         }finally {
             session.close();
         }
-        return  response;
+        return response;
     }
 
-    public StgPoDistributions getPoDistribution (String receiverNum, String businessUnit) {
+    public List<StgPoDistributions> getPoDistribution (String receiverNum, String businessUnit) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(StgPoDistributions.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
@@ -78,7 +76,7 @@ public class StgPoDistributionsDAO {
         cr.add(Restrictions.eq("receiverNum", receiverNum));
         String transType[] = {"A", "U", "D"};
         cr.add(Restrictions.in("transType", transType));
-        return (StgPoDistributions) cr.uniqueResult();
+        return (List<StgPoDistributions>) cr.list();
     }
 
     private void validatePoDistribution(StgPoDistributions poDistributions, long logId, AgentInfoDTO agentInfo) throws IOException, SQLException {

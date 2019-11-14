@@ -1,4 +1,4 @@
-// LINT_TAG BFBECA73C2CA42D10ABC9B88F932C75D052E4F821F1E6DBCF554ABE3157A8DEE
+// LINT_TAG D4B190442D4D5E950BA07F8C651A96A180C8128BFF14E975AD7563B606152A7A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -573,7 +573,7 @@ public class PurchasingDetailDAO extends BaseDAO {
             StringBuilder sql = new StringBuilder(2048);
             sql.append("select RC.RI_PO_LINE_ITEM_CLAUSE_PK ");
             sql.append("from RI_PO_LINE_ITEM_CLAUSE RC ");
-            sql.append("where (RC.SHIPMENT_NUM = :shipmentNum OR RC.CLAUSE_CODE = :clause) ");
+            sql.append(" where (RC.SHIPMENT_NUM = :shipmentNum AND RC.CLAUSE_CODE = :clause) ");
             sql.append("and RC.PO_NUMBER = :poNumber ");
             sql.append("and RC.PO_LINE = :poLine ");
             sql.append("and RC.BUSINESS_UNIT IN (:businessUnit, :mbu) ");

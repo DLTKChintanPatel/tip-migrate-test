@@ -1,4 +1,4 @@
-// LINT_TAG 8C0E166463B0D3A206FD8A6663CDA8500305A863BE3E674E65F413C2A6C33F4F
+// LINT_TAG FA8A020DD4F78691FE6A62AF497D28CF4CB143CC88EAFDB446A06BBC1961DE89
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,7 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.tiptech.tipqadatamodel.domain.AmType;
+import com.tiptech.tipqadatamodel.domain.AmTypeExt;
 
 /**
  *
@@ -18,6 +19,16 @@ public class AmTypeUpdateSaveRequestDTO extends BaseRequestDTO{
     private boolean isDeleting;
     private String memoText;
     private boolean memoTextEdited;
+    
+    private AmTypeExt amTypeExt;
+
+    public AmTypeExt getAmTypeExt() {
+        return amTypeExt;
+    }
+
+    public void setAmTypeExt(AmTypeExt amTypeExt) {
+        this.amTypeExt = amTypeExt;
+    }
 
     public AmType getAmType() {
         return amType;

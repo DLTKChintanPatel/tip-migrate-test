@@ -1,4 +1,4 @@
-// LINT_TAG DCC29A23F4DFB66E633311528B45929D875E034F5D4CBA5A6DF7C7A17D4D565
+// LINT_TAG 9657D9EED401FE4ECF2D1D386E75CE99926B81ABE4471CE231ADD1D43B3678F1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,7 +88,7 @@ public class PurchasingDetailService {
         HashSet<String> buList = new HashSet<>();
         List<String> businessUList = new ArrayList<>();
         
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());   
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());   
         buList.addAll(businessUnits);
         
         if(!request.isInternalUser()){
@@ -118,7 +118,7 @@ public class PurchasingDetailService {
 
     public PurchasingDetailResponseDTO getPurchasingDetail(PurchasingDetailRequestDTO request) throws Exception {
         PurchasingDetailResponseDTO response = new PurchasingDetailResponseDTO();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 
         response.setClauses(purchasingDetailDao.getPuchasingDetailClause(request.getPoNumber(), 
                 request.getPoLine(), businessUnits, request.getReleaseNumber()));
@@ -132,7 +132,7 @@ public class PurchasingDetailService {
 
     public List<PurchasingDetailClauseListResponseDTO> getPurchasingDetailClauseCodeList(PurchasingDetailClauseListRequestDTO request) throws Exception {
         List<PurchasingDetailClauseListResponseDTO> response;
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         
         response = purchasingDetailDao.getClauseCodes(businessUnits);
 
@@ -279,7 +279,7 @@ public class PurchasingDetailService {
         response.setPreventedRecordsMessage(tempMessage);
         
         List<PurchasingDetailListResponseDTO> purchasingDetailList;
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         
         Boolean allowProprietary = exportLicenseDAO.getAllowPropAttachments(request.getLoginId(), businessUnits);
         
@@ -299,7 +299,7 @@ public class PurchasingDetailService {
     }
     
     public List<GRouteCodeResponseDTO> getRouteCodeList(BaseRequestDTO request){
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         List<GRouteCodeResponseDTO> response = (List<GRouteCodeResponseDTO>)(Object)routeCodeDao.getRouteCodeList(businessUnitList);
         
 
@@ -340,7 +340,7 @@ public class PurchasingDetailService {
         
         InspectionPlanResponseDTO response = new InspectionPlanResponseDTO();
         List<InspectionPlanDTO> inspectionPlans = new ArrayList();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         
         RiSetup riSetup = riSetupDao.getSiConfig(request.getBusinessUnit());
         

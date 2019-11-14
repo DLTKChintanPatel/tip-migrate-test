@@ -1,4 +1,4 @@
-// LINT_TAG C8B2B521F5F4FF5994A4B44CF53619340766C8746E422B11A6E41B2A073EE261
+// LINT_TAG 6D773464928DECB0111F91EA06B1139BBB9AB72F644E9BB49589D396D9D8E5E5
 package com.tiptech.tipqaservices.service;
 
 import com.habarisoft.scroogexhtml.ScroogeXHTML;
@@ -24,6 +24,7 @@ import org.apache.commons.beanutils.BeanUtils;
 import org.apache.commons.io.IOUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.hibernate.Session;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
@@ -54,13 +55,93 @@ public class MemoService {
         logger.debug("Getting memo text hist.");
         return getMemoText(req, businessUnit, true);
     }
-
+    
     public MemoResponseDTO getMemoText(MemoRequestDTO req, String businessUnit, boolean useHistory) {
         if (isNull(req)){
             throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
         }
      
         MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
+        MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
+        
+
+        if (memoTextIntfc != null && memoTextIntfc.getMemoText() != null) {
+            InputStream inForText = null;
+            InputStream inForHtml = null;
+            String text = null;
+            String htmlText = null;
+            try {
+                BeanUtils.copyProperties(memoResponseDTO, memoTextIntfc);
+                Clob memoTextClob = memoTextIntfc.getMemoText();
+                /**
+                 * Changing the code below to convert RTF to plain text. This
+                 * change is required till the RTF display is fixed. TODO !!! :
+                 * Remove the RTF Editor Kit usage as soon as we have a way to
+                 * display the RTF text. Do check out the rtfToHtml method below
+                 * - it does spit out html code.
+                 */
+                htmlText = memoTextClob.getSubString(1, (int) memoTextClob.length());
+                
+                if (htmlText.startsWith("{\\rtf1")) {
+                    inForText = memoTextClob.getAsciiStream();
+                    inForHtml = memoTextClob.getAsciiStream();
+                    RTFEditorKit rtfParser = new RTFEditorKit();
+                    Document document = rtfParser.createDefaultDocument();
+                    rtfParser.read(inForText, document, 0);
+                    text = document.getText(0, document.getLength());
+                    String rtfText = IOUtils.toString(inForHtml, "UTF-8");
+                    // create a converter instance
+                    ScroogeXHTML scrooge = new ScroogeXHTML();
+//                 configure conversion options
+                    scrooge.setAddOuterHTML(true);
+                    scrooge.setConvertTables(true);
+                    scrooge.setDocumentType(DocumentType.HTML5);
+                    htmlText = scrooge.convert(rtfText);
+                } else {
+                    htmlText = memoTextClob.getSubString(1, (int) memoTextClob.length());
+                    text = htmlText;
+                }
+
+                if (!isNull(htmlText)) { // DDD 2/21/2018: Need to remove title tag from appearing in the memo text to user
+                    htmlText = htmlText.replace("<title>Untitled document</title>", "");
+                }
+                if (text.length() == 0) {
+                    StringWriter w = new StringWriter();
+                    IOUtils.copy(memoTextIntfc.getMemoText().getCharacterStream(), w);
+                    text = w.toString();
+                    htmlText = text;
+                }
+                memoResponseDTO.setText(htmlText); //DDD: Badri asked to set html in Memo Text
+                memoResponseDTO.setMemoHtml(htmlText);//
+            } catch (Exception e) {
+                // add error handling
+                logger.error(e.getMessage(), e);
+            } finally {
+                if (inForText != null) {
+                    try {
+                        inForText.close();
+                    } catch (IOException ex) {
+                        logger.error(ex);
+                    }
+                }
+                if (inForHtml != null) {
+                    try {
+                        inForHtml.close();
+                    } catch (IOException ex) {
+                        logger.error(ex);
+                    }
+                }
+            }
+        }
+        return memoResponseDTO;
+    }
+
+    public MemoResponseDTO getMemoText(Session session, MemoRequestDTO req, String businessUnit, boolean useHistory) {
+        if (isNull(req)){
+            throw new IllegalArgumentException(DebugUtility.objToString(req, MemoRequestDTO.class));
+        }
+     
+        MemoTextIntfc memoTextIntfc = memosDAO.getMemoText(session, businessUnit, req.getModuleType(), req.getrStatus(), req.getMtsn(), useHistory);
         MemoResponseDTO memoResponseDTO = new MemoResponseDTO();
         
 
@@ -209,8 +290,8 @@ public class MemoService {
     }
 
     public long saveMemo(String moduleType, String businessUnit, String text, Long mtsn) {
-        mtsn = memosDAO.updateMemo(moduleType, text, businessUnit, (mtsn !=null ? mtsn:0L));
-        return mtsn;
+        long mtsn1 = memosDAO.updateMemo(moduleType, text, businessUnit, (mtsn !=null ? mtsn:0L));
+        return mtsn1;
     }
     
     public long saveMemoHist(String moduleType, String businessUnit, String text) {

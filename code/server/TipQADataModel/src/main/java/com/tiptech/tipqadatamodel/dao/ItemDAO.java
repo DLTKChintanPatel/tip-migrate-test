@@ -1,4 +1,4 @@
-// LINT_TAG 7BE68ADEC269F659C888B315A6759EE05971DC73EADE4BA50B4733054B4F8B
+// LINT_TAG 2EA5693E36BCC61010796AD16D81311DE3E4CEAB13DAB9DBCEF17C42D51E87E0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2174,21 +2174,21 @@ public class ItemDAO extends BaseDAO {
         if(!isNullorEmpty(request.getSerialNumUniqnessPn()) || !isNullorEmpty(request.getSerialNumUniqnessSn()) || !isNullorEmpty(request.getSerialNumUniqnessFamily())){
             sql.append(" AND (");
             if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
-                sql.append(" (SERIAL_NUMBER_UNIQUENESS = :serialNumUniqnessPn) ");
+                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'P') ");
             }
             
             if(!isNullorEmpty(request.getSerialNumUniqnessSn())){
                 if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
                     sql.append(" OR ");
                 }
-                sql.append(" (SERIAL_NUMBER_UNIQUENESS = :serialNumUniqnessSn) ");
+                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'S') ");
             }   
             
             if(!isNullorEmpty(request.getSerialNumUniqnessFamily())){
                 if(!isNullorEmpty(request.getSerialNumUniqnessPn()) || !isNullorEmpty(request.getSerialNumUniqnessSn())){
                     sql.append(" OR ");
                 }
-                sql.append(" (SERIAL_NUMBER_UNIQUENESS = :serialNumUniqnessFamily) ");
+                sql.append(" (SERIAL_NUMBER_UNIQUENESS = 'F') ");
             }
             sql.append(" ) ");
         }
@@ -2544,15 +2544,6 @@ public class ItemDAO extends BaseDAO {
         }
         if(!isNull(request.getReceivingOpportunityCount())){
             query.setParameter("receivingOpportunityCount", request.getReceivingOpportunityCount());
-        }
-        if(!isNullorEmpty(request.getSerialNumUniqnessPn())){
-            query.setParameter("serialNumUniquessPn", request.getSerialNumUniqnessPn());
-        }
-        if(!isNullorEmpty(request.getSerialNumUniqnessSn())){
-            query.setParameter("serialNumUniquessSn", request.getSerialNumUniqnessSn());
-        }
-        if(!isNullorEmpty(request.getSerialNumUniqnessFamily())){
-            query.setParameter("serialNumUniquessFamily", request.getSerialNumUniqnessFamily());
         }
         if(!isNullorEmpty(request.getAutoGenSnInterface())){
             query.setParameter("autoGenSnInterface", request.getAutoGenSnInterface());
@@ -2913,7 +2904,7 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION, \n " +
-                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN \n " +
+                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN, up.BUSINESS_UNIT \n " +
                 " FROM SN_BOM_UPPER up \n " +
                 " LEFT JOIN G_ITEM_MASTER item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
                 " WHERE 1 = 1 \n " +
@@ -2969,6 +2960,7 @@ public class ItemDAO extends BaseDAO {
             result.setCustomerReportable((String) temp[13]);
             result.setUlPartPlanner((String) temp[14]);
             result.setUlsn(((Number) temp[15]).longValue());
+            result.setBusinessUnit((String) temp[16]);
             response.add(result);
         }
         return response;
@@ -3372,9 +3364,16 @@ public class ItemDAO extends BaseDAO {
         if (hostItemId != null) {
             cr.add(Restrictions.eq("hostItemid", hostItemId));
         }
-
-        SnBomLower snBomLower = (SnBomLower) cr.uniqueResult();
-
+        
+        SnBomLower snBomLower = null;
+        if(llRefDesignator == null || "N/A".equals(llRefDesignator)) {
+            List<SnBomLower> snBomLowerList = cr.list();
+            snBomLower = snBomLowerList.size() > 0 ? snBomLowerList.get(0) : null;
+        }
+        else {
+            snBomLower = (SnBomLower) cr.uniqueResult();
+        }
+        
         if (isNull(snBomLower)) {
             snBomLower = new SnBomLower();
             snBomLower.setBusinessUnit(businessUnit);

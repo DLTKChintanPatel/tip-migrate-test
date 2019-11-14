@@ -1,4 +1,4 @@
-// LINT_TAG 98B25A33980AE9AD801AC8008F37F8AAAE0AA93F5031348A291AA255A560C923
+// LINT_TAG 4D469CA41FACBE992CE3E36A478B1E966BE25E0A4FF40B449525EBAADA4F7093
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -60,6 +60,10 @@ public class GVendorSitesDAO {
     
     public GVendorSites getVendorDetails(String businessUnit,String siteCode, String VNumber){
        Session session = sessionFactory.getCurrentSession();
+       return getVendorDetails(session, businessUnit, siteCode, VNumber);
+    }
+    
+    public GVendorSites getVendorDetails(Session session, String businessUnit,String siteCode, String VNumber){
        Criteria cr = session.createCriteria(GVendorSites.class);
        cr.add(Restrictions.eq("businessUnit", businessUnit));
        cr.add(Restrictions.eq("siteCode", siteCode));
@@ -109,6 +113,9 @@ public class GVendorSitesDAO {
         try { 
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            smRecord.setBypassFaiEngineering("F");
+            smRecord.setBypassFaiManufacturing("F");
+            smRecord.setBypassFaiRepair("F");
             if(smRecord.getGVendorSitesPk() != 0){
                 session.update(smRecord);  
             } else {
@@ -126,9 +133,13 @@ public class GVendorSitesDAO {
         } 
         return isSuccess;
     }
-
+    
     public List<GVendorSites> getVendorSiteDetails(String businessUnit, String supplier, String useForReports) {
         Session session = sessionFactory.getCurrentSession();
+        return getVendorSiteDetails(session, businessUnit, supplier, useForReports);
+    }
+
+    public List<GVendorSites> getVendorSiteDetails(Session session, String businessUnit, String supplier, String useForReports) {
         Criteria cr = session.createCriteria(GVendorSites.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("VNumber", supplier));
@@ -144,6 +155,9 @@ public class GVendorSitesDAO {
         try {
             tx = session.beginTransaction();
             tx.setTimeout(1000);
+            gVendorSites.setBypassFaiEngineering("F");
+            gVendorSites.setBypassFaiManufacturing("F");
+            gVendorSites.setBypassFaiRepair("F");
             session.saveOrUpdate(gVendorSites);
             tx.commit();
             isSuccess = true;

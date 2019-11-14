@@ -1,4 +1,4 @@
-// LINT_TAG 77ACC3B59BE95898E3A7DEAA3986A917EDFB18B1464089A34C3D774E03EDE3CA
+// LINT_TAG 49353C3C9FCD7E7B9D45DB821D9E16336A3DECEA22ABCE96232E99EDB40E6552
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcCritAttach;
@@ -153,6 +153,11 @@ public class AttachmentsDAO extends BaseDAO {
     //  very large (mutiple mb each)
     @Transactional
     public List<AttachmentResponseDTO> getAttachmentList(AttachmentRequestDTO aRequest) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getAttachmentList(session, aRequest);
+    }
+    
+    public List<AttachmentResponseDTO> getAttachmentList(Session session, AttachmentRequestDTO aRequest) throws SQLException {
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
             throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
         }
@@ -173,8 +178,7 @@ public class AttachmentsDAO extends BaseDAO {
         
         logger.debug(sql.toString());
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("ATTACHMENT_GRP", aRequest.getAttachmentGrp());
         query.setParameter("R_STATUS", aRequest.getrStatus());
@@ -202,9 +206,14 @@ public class AttachmentsDAO extends BaseDAO {
         });
         return responseList;
     }
-
+    
     @Transactional
     public AttachmentResponseDTO getAttachment(AttachmentRequestDTO aRequest) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getAttachment(session, aRequest);
+    }
+
+    public AttachmentResponseDTO getAttachment(Session session, AttachmentRequestDTO aRequest) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         if(!isSupportedAttachmentModuleType(aRequest.getModuleType())) {
             throw new IllegalArgumentException("Attachments are not supported for this module type :"+ aRequest.getModuleType());
@@ -223,8 +232,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append("  and (AT_REV = :AT_REV) ");
         sql.append("  and (BUSINESS_UNIT = :BUSINESS_UNIT) ");
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("BUSINESS_UNIT", aRequest.getBusinessUnit());
         query.setParameter("AT_SN", aRequest.getAtSn());
         query.setParameter("AT_REV", aRequest.getAtRev());
@@ -458,6 +466,12 @@ public class AttachmentsDAO extends BaseDAO {
     
     @Transactional
     public AttachmentResponseDTO getDMDocumentFileByRev(long dmsn, String docRev, String businessUnit, boolean useDmDocument) throws SQLException {
+        Session session = sessionFactory.getCurrentSession();
+        return getDMDocumentFileByRev(session, dmsn, docRev, businessUnit, useDmDocument);
+    }
+    
+    @Transactional
+    public AttachmentResponseDTO getDMDocumentFileByRev(Session session, long dmsn, String docRev, String businessUnit, boolean useDmDocument) throws SQLException {
         StringBuilder sql = new StringBuilder(200);
         
         sql.append("select * ");
@@ -474,8 +488,7 @@ public class AttachmentsDAO extends BaseDAO {
         sql.append(" and BUSINESS_UNIT = :BUSINESS_UNIT))");
         sql.append(" and (BUSINESS_UNIT = :BUSINESS_UNIT)");
 
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.addEntity(DmRepository.class);
         query.setParameter("DMSN", dmsn);
         

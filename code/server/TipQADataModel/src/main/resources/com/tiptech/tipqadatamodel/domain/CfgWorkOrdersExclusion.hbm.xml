@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://hibernate.sourceforge.net/hibernate-mapping-3.0.dtd">
+
+<hibernate-mapping>
+  <class name="com.tiptech.tipqadatamodel.domain.CfgWorkOrdersExclusion" optimistic-lock="version" table = "CFG_WORK_ORDERS_EXCLUSION">
+      <id name="cfgWorkOrdersExclusionPk" type="long">
+        <column name="CFG_WORK_ORDERS_EXCLUSION_PK" precision="10" scale="0"/>
+        <generator class="native">
+            <param name="sequence">CFG_WORK_ORDERS_EXCLUSION_SEQ</param>
+        </generator>
+      </id>
+      <property name="workOrderType" type="string">
+        <column length="50" name="WORK_ORDER_TYPE" not-null="true"/>
+      </property>
+      <property name="hostOrganization" type="string">
+        <column length="10" name="HOST_ORGANIZATION" not-null="true"/>
+      </property>
+      <property name="businessUnit" type="string">
+        <column length="3" name="BUSINESS_UNIT" not-null="true"/>
+      </property>
+      <property name="revisedBy" type="string">
+        <column length="8" name="REVISED_BY" not-null="true"/>
+      </property>
+      <property name="dateRevised" type="timestamp">
+        <column length="7" name="DATE_REVISED" not-null="true"/>
+      </property>
+  </class>
+</hibernate-mapping>

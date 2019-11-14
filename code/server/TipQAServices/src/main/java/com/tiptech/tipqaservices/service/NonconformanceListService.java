@@ -1,4 +1,4 @@
-// LINT_TAG 13177EA6018092C95600D93DB595A5D055051D3AF1F39187445695BE5F93E448
+// LINT_TAG 4F03E84F86EAA2D7F3C304E783339EA2782CDF98F8C43BBB12FA3995E0A5B75F
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -88,7 +88,7 @@ public class NonconformanceListService {
             businessUnit = null;
         }
         if (businessUnit != null) {
-            businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
         }
         
         if ("".equals(orderNum)) {
@@ -879,7 +879,7 @@ public class NonconformanceListService {
         if(!isNull(ignoreSupplierRestriction)) {}
         
         NcSQMListResponseDTO response = new NcSQMListResponseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
         Map<String, List<String>> allowDenyMap = userInfo.getAllowDenyMap();
         List<String> ncTypesToView = allowDenyMap.get("NCTypesView");
         List<String> ncTypesToEdit = allowDenyMap.get("NCTypesEdit");
@@ -1068,7 +1068,7 @@ public class NonconformanceListService {
     public NcVoidDataResponseDTO getNcVoidData(NcVoidDataRequestDTO req) {
         NcVoidDataResponseDTO response = new NcVoidDataResponseDTO();
 
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
 
         QueryOptionsDTO qOptions = new QueryOptionsDTO();
         buildQuery(req, qOptions);

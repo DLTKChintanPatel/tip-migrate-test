@@ -1,4 +1,4 @@
-// LINT_TAG EBBD2C251652E0B086286ECCD8AB565376D66B1A747367239B0FC728F2B2CF6C
+// LINT_TAG 8527794155C3923BB35CC03ABDF03B8886FED293FC6EA4276C94ECE70AB5AFFE
 package com.tiptech.tipqadatamodel.domain;
 import java.sql.Clob;
 import java.util.Date;
@@ -28,6 +28,15 @@ public class StgPoLineItem extends StgMasterBase{
     private String priorityRating;
     private Clob purchaseHeaderText;
     private Clob purchaseText;
+    private Date processDate;
+
+    public Date getProcessDate() {
+        return processDate;
+    }
+
+    public void setProcessDate(Date processDate) {
+        this.processDate = processDate;
+    }
 
     public long getPoLineItemId() {
         return poLineItemId;

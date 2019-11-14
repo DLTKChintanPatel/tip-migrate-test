@@ -1,4 +1,4 @@
-// LINT_TAG B81498DE6D4235A4A7253A61F3EE6AD5BFB4855B19CDE19EDEFC29803724E2FD
+// LINT_TAG F66A7EA55F007B1642BF7DAA91EF51C7F95198EA652B4EA3E2F335A8A8288D6F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -81,14 +81,14 @@ public class StgItemMasterDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved itemMaster: " + itemMaster.getPartNumber(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             itemMaster.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved itemMaster: " + itemMaster.getPartNumber() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();

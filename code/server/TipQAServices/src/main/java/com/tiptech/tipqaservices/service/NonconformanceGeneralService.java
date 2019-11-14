@@ -1,4 +1,4 @@
-// LINT_TAG 7C8FEB140A283401F4616780157C522A7618AA9B5F95D2073D313B98D2AACE6E
+// LINT_TAG 4AA56B20320F33D5A83D36B9CB152EC9DC9EA80482FDB7FDE487EF4BD27D74CA
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BaseDAO;
@@ -1134,7 +1134,7 @@ public class NonconformanceGeneralService extends BaseDAO {
     public NonconformListResponseDTO saveEscalationData(SaveEscalationDataRequestDTO request) {
         NonconformListResponseDTO response = new NonconformListResponseDTO();
         NcListEscalationRequestDTO req = new NcListEscalationRequestDTO();
-//        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+//        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
 //        boolean isValidLogin = !isNull(businessUnitDAO.getAcIdsBum(request.getNonconform().getLastEscLoginid(), businessUnitList));
 //        if (!isValidLogin) {
 //            response.setMessage("INVALID_LOGINID");

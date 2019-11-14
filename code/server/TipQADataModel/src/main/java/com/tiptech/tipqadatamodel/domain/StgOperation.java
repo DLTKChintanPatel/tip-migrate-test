@@ -1,4 +1,4 @@
-// LINT_TAG BE20D030A18CB2350A759804946EBDEE8668220578306D4B6082105D30FFBE48
+// LINT_TAG 28345F268CF83CE8F2BA8EAF363A4D834C07BBAEACA15002896C043102D3CB08
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -25,4 +25,6 @@ public class StgOperation extends StgBase {
     private String operationDesc;
     private long departmentId;
     private long standardOperationId;
+    private String whoModified;
+    private Date dateModified;
 }

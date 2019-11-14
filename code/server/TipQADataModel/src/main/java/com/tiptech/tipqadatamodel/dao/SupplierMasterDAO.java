@@ -1,4 +1,4 @@
-// LINT_TAG 763EA4BB826747416B0EB97A945EB63EB85E0602305CE34CF6FFB0F2BA48528D
+// LINT_TAG C1A69F3A121D7A5E03F0872A897191BF22F0985E9C711ECEE43AE789A15A8F42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,7 @@ import com.tiptech.tipqadatamodel.dto.SupplierBySiteCodeDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierListResultDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
 import com.tiptech.tipqadatamodel.dto.SupplierMasterAssocitedDocumentsForReportDTO;
+import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.ConnectionStats;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import static com.tiptech.tipqadatamodel.util.StringHelper.isNullorEmpty;
@@ -45,6 +46,7 @@ import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -89,8 +91,13 @@ public class SupplierMasterDAO {
     
     @Autowired
     private QicRanksDAO qicRanksDAO;
-
+    
     public SupplierBySiteCodeDTO getSupplierBySiteCode(String businessUnit){
+        Session session = sessionFactory.getCurrentSession();
+        return getSupplierBySiteCode(session, businessUnit);
+    }
+
+    public SupplierBySiteCodeDTO getSupplierBySiteCode(Session session, String businessUnit){
         StringBuilder sb = new StringBuilder(1024);
         sb.append("SELECT G_BUSINESS_UNIT.ACTIVATE_SUPPLIER_BY_SITE_CODE, \n");
         sb.append("G_BUSINESS_UNIT.BU_IS_MASTER_BU, \n");
@@ -100,8 +107,7 @@ public class SupplierMasterDAO {
         sb.append(" ORDER BY G_BUSINESS_UNIT.BUSINESS_UNIT_REV DESC");
         String sql = sb.toString();
       
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql);
+        NativeQuery query = session.createNativeQuery(sql);
         query.setParameter("businessUnit", businessUnit);
         List<Object[]> temp = query.list();
         SupplierBySiteCodeDTO response = new SupplierBySiteCodeDTO();
@@ -253,7 +259,7 @@ public class SupplierMasterDAO {
         sql.append(" \n");
 
         sql.append("FROM G_VENDOR \n");
-        sql.append("Left JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
+        sql.append("LEFT JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");
@@ -434,6 +440,11 @@ public class SupplierMasterDAO {
     }
     
     public SiteDetailsResultDTO getSiteDetails(String businessUnit, String VNumber, String siteCode){
+        Session session = sessionFactory.getCurrentSession();
+        return getSiteDetails(session, businessUnit, VNumber, siteCode);
+    }
+    
+    public SiteDetailsResultDTO getSiteDetails(Session session, String businessUnit, String VNumber, String siteCode){
         
         StringBuilder sql = new StringBuilder(2048);
         sql.append("SELECT G_VENDOR_SITES.*  \n");
@@ -442,8 +453,7 @@ public class SupplierMasterDAO {
         sql.append("AND G_VENDOR_SITES.BUSINESS_UNIT = :businessUnit \n");
         sql.append("AND G_VENDOR_SITES.SITE_CODE = :siteCode");
         
-        Session session = sessionFactory.getCurrentSession();
-        SQLQuery query = session.createSQLQuery(sql.toString());
+        NativeQuery query = session.createNativeQuery(sql.toString());
         query.setParameter("businessUnit", businessUnit);
         query.setParameter("VNumber", VNumber);
         query.setParameter("siteCode", siteCode);
@@ -1013,6 +1023,111 @@ public class SupplierMasterDAO {
         }
         
         return response;
-    }    
+    }   
+    
+    private VendorContactDTO resultToVendorContactDTO(Object[] item) {
+        VendorContactDTO dto = new VendorContactDTO();
+            
+        int i = 0;
+        dto.setvNumber((String) item[i++]);
+        dto.setSiteCode((String) item[i++]);
+        dto.setBusinessUnit((String) item[i++]);
+        dto.setUseForReports((String) item[i++]);
+        dto.setContact1((String) item[i++]);
+        dto.setContact1Email((String) item[i++]);
+        dto.setContact1Phone((String) item[i++]);
+        dto.setContact2((String) item[i++]);
+        dto.setContact2Email((String) item[i++]);
+        dto.setContact2Phone((String) item[i++]);
+        dto.setvQualFirst((String) item[i++]);
+        dto.setvQualLast((String) item[i++]);
+        dto.setvQualEmail((String) item[i++]);
+        
+        return dto;
+    }
+    
+    public VendorContactDTO getVendorContactInfo(String vnum, String siteCode, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getVendorContactInfo(session, vnum, siteCode, buList);
+    }
+    
+    public VendorContactDTO getVendorContactInfo(Session session, String vnum, String siteCode, List<String> buList) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT VS.V_NUMBER, \n");
+        sql.append("  VS.SITE_CODE, \n");
+        sql.append("  VS.BUSINESS_UNIT, \n");
+        sql.append("  VS.USE_FOR_REPORTS, \n");
+        sql.append("  VS.CONTACT1, \n");
+        sql.append("  VS.CONTACT1_EMAIL, \n");
+        sql.append("  VS.CONTACT1_PHONE, \n");
+        sql.append("  VS.CONTACT2, \n");
+        sql.append("  VS.CONTACT2_EMAIL, \n");
+        sql.append("  VS.CONTACT2_PHONE, \n");
+        sql.append("  RS.V_QUAL_FIRST, \n");
+        sql.append("  RS.V_QUAL_LAST, \n");
+        sql.append("  RS.V_QUAL_EMAIL \n");
+        sql.append("FROM G_VENDOR_SITES VS \n");
+        sql.append("LEFT JOIN G_VENDOR_REPORT_SETUP RS ON RS.SUPPLIER = VS.V_NUMBER AND RS.BUSINESS_UNIT = VS.BUSINESS_UNIT AND RS.SITE_CODE = VS.SITE_CODE \n");
+        sql.append("WHERE VS.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("AND VS.SITE_CODE = :site \n");
+        sql.append("AND VS.V_NUMBER = :sup");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameterList("buList", buList);
+        query.setParameter("site", siteCode);
+        query.setParameter("sup", vnum);
+        
+        List<Object[]> resultList = query.list();
+        
+        VendorContactDTO dto = null;
+        if(resultList != null && !resultList.isEmpty()) {
+            Object[] item = resultList.get(0);
+            
+            dto = resultToVendorContactDTO(item);
+        }
+        
+        return dto;
+    }
+    
+    public List<VendorContactDTO> getVendorContactList(String vnum, List<String> buList) {
+        Session session = sessionFactory.getCurrentSession();
+        return getVendorContactList(session, vnum, buList);
+    }
+    
+    public List<VendorContactDTO> getVendorContactList(Session session, String vnum, List<String> buList) {
+        StringBuilder sql = new StringBuilder(512);
+        sql.append("SELECT VS.V_NUMBER, \n");
+        sql.append("  VS.SITE_CODE, \n");
+        sql.append("  VS.BUSINESS_UNIT, \n");
+        sql.append("  VS.USE_FOR_REPORTS, \n");
+        sql.append("  VS.CONTACT1, \n");
+        sql.append("  VS.CONTACT1_EMAIL, \n");
+        sql.append("  VS.CONTACT1_PHONE, \n");
+        sql.append("  VS.CONTACT2, \n");
+        sql.append("  VS.CONTACT2_EMAIL, \n");
+        sql.append("  VS.CONTACT2_PHONE, \n");
+        sql.append("  RS.V_QUAL_FIRST, \n");
+        sql.append("  RS.V_QUAL_LAST, \n");
+        sql.append("  RS.V_QUAL_EMAIL \n");
+        sql.append("FROM G_VENDOR_SITES VS \n");
+        sql.append("LEFT JOIN G_VENDOR_REPORT_SETUP RS ON RS.SUPPLIER = VS.V_NUMBER AND RS.BUSINESS_UNIT = VS.BUSINESS_UNIT AND RS.SITE_CODE = VS.SITE_CODE \n");
+        sql.append("WHERE VS.BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("AND VS.V_NUMBER = :sup");
+        
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        
+        query.setParameterList("buList", buList);
+        query.setParameter("sup", vnum);
+        
+        List<Object[]> resultList = query.list();
+        
+        List<VendorContactDTO> result = new ArrayList<>();
+        for (Object[] item : resultList) {
+            VendorContactDTO dto = resultToVendorContactDTO(item);
+            result.add(dto);
+        }
+        return result;
+    }
     
 }

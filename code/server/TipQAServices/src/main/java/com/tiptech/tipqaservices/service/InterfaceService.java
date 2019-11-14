@@ -1,4 +1,4 @@
-// LINT_TAG C501B08353A8DB8CBC5B680E14006C20DE5CB88BA302915E9E7962B583838E4F
+// LINT_TAG F8EB8C927477818905E1C3B53797A04F7FD7F1A2EA5513390B95AE57C00EAC7E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -373,7 +373,9 @@ public class InterfaceService {
                     userInfo.getLoginId()
             );
             interfaceDAO.changeNextStartTimeForActivatedAgent(agentStatus.getAgentOptionsPk(), request.getAgentOptions());
-            interfaceDAO.updateAgentServerForAgent(request.getAgentStatusPk(), request.getAgentServer());
+            if(request.getAgentServer() != null) {
+                interfaceDAO.updateAgentServerForAgent(request.getAgentStatusPk(), request.getAgentServer());
+            }
         }
         if(request.isUpdateOptions()== true && request.getInterfaceOptions()!= null && !request.getInterfaceOptions().isEmpty() && agentStatus.getInterfaceOptionsPk()!= 0) {
             interfaceDAO.updateAgentOptions(

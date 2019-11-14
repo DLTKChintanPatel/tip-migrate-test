@@ -1,4 +1,4 @@
-// LINT_TAG 5B5369871F8F92E91DEA667AC85EE2DC6A4007EE40A0B742760402AC9C7B9D58
+// LINT_TAG 7220FF0377A4E9C3328331AA4319F8658FD9F21C40C16F9AD9287578EAB54BD4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -136,7 +136,7 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.PropertyHelper;
 import com.tiptech.tipqadatamodel.util.PropertyUtil;
 import com.tiptech.tipqaservices.dto.CustomDataFieldDTO;
-import com.tiptech.tipqaservices.dto.CustomElementDTO;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetRequestDTO;
 import com.tiptech.tipqaservices.dto.CustomElementGetResponseDTO;
 import com.tiptech.tipqaservices.dto.DeleteSpecificInstructionRequestDTO;
@@ -179,6 +179,7 @@ import com.tiptech.tipqaservices.dto.SupervisorAuthenticateResponseDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.WoOperationStepCompletionQtyUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.WorkInstructionListResponseDTO;
+//import com.tiptech.tipqaservices.dto.CustomElementGetSaveDataRequestDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmDTO;
 import com.tiptech.tipqaservices.dto.OutboundRecordCreationNonTcmReqDTO;
 import com.tiptech.tipqaservices.dto.SFEClockedInForWOStepRequestDTO;
@@ -495,7 +496,7 @@ public class ShopFloorService {
             allElementsByWo.addAll(customDataSegments.keySet().stream().map(Long::valueOf).collect(Collectors.toList()));
             customDataSegmentsResponse = new HashMap<>(customDataSegments);
             if(minStepSn != 0 && !allElementsByWo.isEmpty()) {
-                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, 0, allElementsByWo, row.getBusinessUnit());
+                List<SnCustomData> savedData = customElementDao.getSnCustomElementsData(minStepSn, 0, allElementsByWo, row.getBusinessUnit(), null);
                 Map<String, SnCustomData> savedDataMap = new HashMap<>();
                 for (SnCustomData dataByElement : savedData) {
                     savedDataMap.put(String.valueOf(dataByElement.getElementId()), dataByElement);
@@ -987,6 +988,12 @@ public class ShopFloorService {
             if(temp.getAttachmentGrp() != 0) {
                 nonViewableAttachments.add(temp.getAttachmentGrp());
             }
+            
+            //get custom element data
+            //CustomElementGetSaveDataRequestDTO custElementRequest = new CustomElementGetSaveDataRequestDTO();
+            CustomElementGetRequestDTO custElementReq = new CustomElementGetRequestDTO(temp.getSnSpecInstructionsPk(), temp.getSpecInstRev(), "SN", null, 0L, temp.getBusinessUnit());
+            inst.setCustomElementsData(customDataCaptureService.getElementsByCustomRecord(custElementReq).getElements());
+            //inst.setCustomElementsData(customDataCaptureService.getSnCustomElementsData(custElementRequest).getCustomElementsData());
 
             response.setInstructionData( inst );
         }
@@ -2277,7 +2284,7 @@ public class ShopFloorService {
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
                     boolean clearData = (i == request.getSerialNumbers().size() - 1) && !request.getWorkOrderOperationStep().getOperationStatus().equals("C");
-                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearData);
+                    customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), transactionRecord.getSnTransHistSn(), userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearData, serialNumber);
                 }
             }
         }
@@ -2303,7 +2310,7 @@ public class ShopFloorService {
             if(request.getWorkOrderOperationStep().getOperationStatus() != null && request.getWorkOrderOperationStep().getOperationStatus().equals("C")) {
                 clearFlag = false;
             }
-            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearFlag);
+            customDataCaptureService.performOperationCompletionTransaction(request.getCustomElementsData(), snTransHistSn, userInfo.getLoginId(), dateUtils.getCurrentDBDate(), clearFlag, null);
         }
         response = performCompletionUpdates(request);
         return response;
@@ -2415,7 +2422,7 @@ public class ShopFloorService {
 
     private Long saveSnTransHistRecordForWo(SnTransHist snTransHistRecord, WoOperationStepCompletionQtyUpdateRequestDTO request, String serialNumber) throws Exception{
         snTransHistRecord.setAccepted("F");
-        snTransHistRecord.setAttachmentGrp(0);
+        snTransHistRecord.setAttachmentGrp(0L);
         snTransHistRecord.setBusinessUnit(userInfo.getBusinessUnit());
         snTransHistRecord.setComponent(null);
         snTransHistRecord.setCompvend(null);
@@ -3363,7 +3370,7 @@ public class ShopFloorService {
     private Date getElementDateValue(String workOrder, String businessUnit, String operationCode, long stepOrder, long subStepOrder, long elementPk) {
         try{
             long stepSn = shopFloorDAO.getMinStepSn(workOrder, operationCode, stepOrder, subStepOrder, businessUnit);
-            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit);
+            SnCustomData customData = customElementDao.getAlreadySnSavedDataForElement(elementPk, stepSn, null, businessUnit, null);
             return customData != null ? customData.getDateValue() : null;
         } catch (NullPointerException e){
             return null;

@@ -1,4 +1,4 @@
-// LINT_TAG D8A67E0665AA6A4696F3E07AFD9460C67A3A592E30A23E6872A4549B7B55CD47
+// LINT_TAG A798B7506826D5FD84821E83EE5A5484FB7E65380C0A34032261F0CF768F1F2A
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GDepartments;
@@ -79,13 +79,13 @@ public class StgDepartmentDAO {
                 } else {
                     session.update(stgDepartment);
                 }
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Department record: " + stgDepartment.getDeptCode(), logs);
             }
             response = true;
         } catch (Exception e) {
             stgDepartment.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Department record: " + stgDepartment.getDeptCode() + "; Exception: " + e.getMessage(), logs);
         } finally {
 

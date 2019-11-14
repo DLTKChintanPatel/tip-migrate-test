@@ -1,5 +1,5 @@
-// LINT_TAG E0550498EF0A3B54C6CCBF18E49701EC60453646BEAAC9ACAB943E3062590930
-// LINT_TAG 2F18C4DAB742B75281F5D4D752035AC9D4A6D420AE0711DDF202B8D3CD95652
+// LINT_TAG 4735D15AD6CDAF0433C442ADACFE7BD2A70ABC04F00EDEF405626C97E68815F6
+// LINT_TAG B8EB3B93EA01DD123D8209775C3A84FC5CAA297F2D2A74D6634933CB1DBD452E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -663,10 +663,12 @@ public class DMDocumentService {
                 if(!isNullorEmpty(req.getUseHistory()) && ("T").equals(req.getUseHistory())){
                     dmType2.setDmTypePk(0l);
                 }
-                dmType2.setCommentsMtsn(memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), dmType != null ? dmType.getCommentsMtsn() : 0));
+                Long commentsMtsnToSave = ((dmType != null && dmType.getCommentsMtsn() != null) ? dmType.getCommentsMtsn() : 0L);
+                long savedComments = memoService.saveMemo("DM", req.getBusinessUnit(), req.getCommentsStringMtsn(), commentsMtsnToSave);
+                dmType2.setCommentsMtsn(savedComments);
                 DmType dmType3 = dmTypeDAO.saveOrUpdateDmType(dmType2);
-               dmType1.setDmType(dmType3);
-               dmType1.getDmType().setDmTypeExt(dmTypeExt2);
+                dmType1.setDmType(dmType3);
+                dmType1.getDmType().setDmTypeExt(dmTypeExt2);
             }
              success = req.getDmTypePk() != 0 ? "RECORD_UPDATE" : "RECORD_SAVE";
             response.setMessage(success);
@@ -865,7 +867,7 @@ public class DMDocumentService {
                 req.getDmTypeCode(),
                 req.getCreateAttach() != null ? req.getCreateAttach().getFilename():null, req.getDocTitle());
 
-        String saveValidation = getValidationMsg(req);
+        String saveValidation = getValidationMsg(req, dmType);
         if(!isNullorEmpty(saveValidation)){
             response.setMessage(saveValidation);
             return response;
@@ -1134,7 +1136,7 @@ public class DMDocumentService {
         return response;
     }
       
-     public String getValidationMsg(DmDocumentManagementRequestDTO req) {
+     public String getValidationMsg(DmDocumentManagementRequestDTO req, DmType dmType) {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         String validMessage = new String();
         if (!isNullorEmpty(req.getProject())) {
@@ -1157,7 +1159,8 @@ public class DMDocumentService {
         }
         
         if (!isNullorEmpty(req.getDmCategory())) {
-            List<DmCategory> dmCategories = dMCategoryDAO.dmCategoryCheck(businessUnits, req.getDmCategory());
+            String type = "T".equals(dmType.getUseDmTypeToCatRel()) ? dmType.getDmTypeCode() : null;
+            List<DmCategory> dmCategories = dMCategoryDAO.getDMCategoryList(businessUnits, req.getDmCategory(), null, type, "A");
             if (dmCategories.isEmpty()) {
                 validMessage = "DMCATEGORY_IS_NOT_VALID";
             }

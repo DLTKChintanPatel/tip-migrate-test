@@ -1,4 +1,4 @@
-// LINT_TAG 844F0CC4C16DE0769E6103C510D9575C14CFDABF49536178A23508C08D9B6F6A
+// LINT_TAG CFCFDE64B47CB6D15E27E362678BDA9C69A526D9E3413BD93C233EC0B2F8A169
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -127,14 +127,14 @@ public class StgProjectDAO {
                     session.update(project);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved project: " + project.getProject() + " ID: " + project.getProjectId(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             project.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved project: " + project.getProject() + " ID: " + project.getProjectId() + "; Exception: " + e.getMessage(), logs);
             if(tx != null) {
                 tx.rollback();

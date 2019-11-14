@@ -1,5 +1,8 @@
 package com.tiptech.dbupdaterapplication;
 
+import org.hibernate.SessionFactory;
+import org.hibernate.cfg.Configuration;
+
 import java.io.BufferedReader;
 import java.io.File;
 import java.io.FileInputStream;
@@ -13,6 +16,7 @@ import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
 import java.util.Objects;
+import java.util.Properties;
 
 public class DatabaseConnection {
 
@@ -188,5 +192,53 @@ public class DatabaseConnection {
     public static ResultSet runSqlQuery(Connection connection, String sql) throws SQLException {
         Statement stmt = connection.createStatement();
         return  stmt.executeQuery(sql);
+    }
+
+    public static SessionFactory getSessionFactoryForConfiguration(ConnectionSettings connectionSettings) throws Exception {
+        if(connectionSettings == null) throw new Exception("no connection");
+
+        Properties prop = new Properties();
+
+        String dialect = null;
+        String driverClass = null;
+        String dbType = connectionSettings.getDatabaseType();
+        String connectionUrl = connectionSettings.getConnectionUrl();
+        String userName = connectionSettings.getUserName();
+        String password = connectionSettings.getPassword();
+        String databaseName = connectionSettings.getDatabaseName();
+
+        if("ORACLE".equalsIgnoreCase(dbType)) {
+            dialect = "org.hibernate.dialect.OracleDialect";
+            driverClass = "oracle.jdbc.driver.OracleDriver";
+            if(!connectionUrl.contains("jdbc:oracle:thin:@")) {
+                connectionUrl = "jdbc:oracle:thin:@" + connectionUrl;
+            }
+        } else {
+            dialect = "org.hibernate.dialect.SQLServerDialect";
+            driverClass = "com.microsoft.sqlserver.jdbc.SQLServerDriver";
+            if(!connectionUrl.contains("jdbc:sqlserver://")) {
+                connectionUrl = "jdbc:sqlserver://" + connectionUrl + ";databaseName=" + databaseName + ";";
+            }
+        }
+
+        prop.setProperty("hibernate.hbm2ddl.auto", "create");
+        prop.setProperty("hibernate.show_sql", "true");
+        prop.setProperty("dialect", dialect);
+        prop.setProperty("hibernate.connection.driver_class", driverClass);
+        prop.setProperty("hibernate.connection.url", connectionUrl);
+        prop.setProperty("hibernate.connection.username", userName);
+        prop.setProperty("hibernate.connection.password", password);
+
+        SessionFactory sessionFactoryHost = new Configuration().configure("hibernate.cfg.xml")
+                .addPackage("com.tiptech.dbupdaterapplication")
+                .addProperties(prop)
+                .buildSessionFactory();
+
+        return sessionFactoryHost;
+    }
+
+    public static SessionFactory getSessionFactory()throws Exception {
+        ConnectionSettings connectionSettings = DatabaseConnection.generateConnection();
+        return DatabaseConnection.getSessionFactoryForConfiguration(connectionSettings);
     }
 }

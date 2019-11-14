@@ -1,4 +1,4 @@
-// LINT_TAG A1BB118F80F3E2F2A8C5A425DE9BA0C131AA3E5ACF6531D2A4EFB19BD5515A37
+// LINT_TAG A6E09C8290A640B150A814815DFB06E0FC1E3A1E09B56C5689A143FC94489619
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -2388,6 +2388,16 @@ public class CorrectiveActionService extends BaseDAO {
     public CorrectiveActionResponseDTO createLinkedCA(CreateLinkedCAFromAMRequestDTO request) throws Exception {
         CorrectiveActionResponseDTO response = new CorrectiveActionResponseDTO();
         CaCreateOrUpdateResponseDTO createdCaInfo = createOrUpdate(request.getCaRecordDataInfo());
+        if(!isNullorEmpty(createdCaInfo.getCaRecord().getModLinkFrom()) && createdCaInfo.getCaRecord().getModLinkSn() != null){
+            CaLinkedDocuments linkedDocument = new CaLinkedDocuments();
+            linkedDocument.setBusinessUnit(createdCaInfo.getCaRecord().getBusinessUnit());
+            linkedDocument.setModLinkSn(createdCaInfo.getCaRecord().getModLinkSn());
+            linkedDocument.setModLinkFrom(createdCaInfo.getCaRecord().getModLinkFrom());
+            linkedDocument.setModLinkNum(String.valueOf(createdCaInfo.getCaRecord().getModLinkSn()));
+            linkedDocument.setCasn(createdCaInfo.getCaRecord().getCasn());
+            linkedDocument.setIsmaster("T");
+            correctiveActionDAO.updateSaveCaLinkedDocument(linkedDocument);
+        }
         if (createdCaInfo != null && createdCaInfo.isIsSuccess()) {
             CalineDListDTO calineDListDTO = new CalineDListDTO();
             calineDListDTO.setCasn(createdCaInfo.getCaRecord().getCasn());

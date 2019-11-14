@@ -1,4 +1,4 @@
-// LINT_TAG 90121B0201864920C7DEE8A734EA3BD0A0BA79C5AB51A20EE4B8AB91A45D32F2
+// LINT_TAG 883F0A024E590A76464F0DAEF1F9AD58602F41FCED74AEC5C55F57392EAACA89
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -50,7 +50,7 @@ public class  VendorSurveyRequestDTO {
     
     public boolean validate() throws Exception {
         boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
-        if (this.getBusinessUnit() == null || this.getSiteCode() == null || this.getSupplierNumber() == null) {
+        if (this.getBusinessUnit() == null || this.getSupplierNumber() == null) {
             String message = "Vendor Survey request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit()
                     + ":\nSupplier Number : " + getSupplierNumber();
                     //+ ":\nSite Code : " + getSiteCode();

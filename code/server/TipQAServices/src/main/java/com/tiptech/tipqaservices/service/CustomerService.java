@@ -1,4 +1,4 @@
-// LINT_TAG 3F63F4CE3CB5ED0D715F22CCFE3F73A1BC40A6E0EE43A33E0025DF2BF77D1521
+// LINT_TAG ECA2F93F57B8257D10B7F5236291AE9777CA3755019AE12A3AC4806A1194DA91
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -154,7 +154,10 @@ public class CustomerService {
         long numberOfCustomers = 0L;
         if(!StringHelper.isNullorEmpty(request.getgCustomerSites().getCustomerNumber())){
             List<GCustomerSites> customerSites = customerDAO.getCustomerSites(request.getgCustomerSites().getCustomerNumber(), request.getgCustomerSites().getRStatus(), businessUnitList);
-            numberOfCustomers = ((customerSites != null && !customerSites.isEmpty()) ? customerSites.size() : 0L);
+            //numberOfCustomers = ((customerSites != null && !customerSites.isEmpty()) ? customerSites.size() : 0L);
+            if(customerSites != null && !customerSites.isEmpty()){
+                numberOfCustomers = customerSites.get(0).getSiteId();
+            }
         }
         request.getgCustomerSites().setSiteId(numberOfCustomers + 1);
         if(StringHelper.isNullorEmpty(request.getgCustomerSites().getBusinessUnit())){

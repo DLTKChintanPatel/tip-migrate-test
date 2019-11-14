@@ -1,4 +1,4 @@
-// LINT_TAG D45AF43C7A2B7281F559E195ACA65AA9D4E9BD6CFAD4FEC602B168182D76AC13
+// LINT_TAG 4C058D2C47D9F9B9170BECD3EB0A0EC889AECC05F1A14C40F59039E4FDC87F23
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -89,6 +89,8 @@ public class AmRecord  extends DomainBase {
     private String toBeAuditedFullName;
     private String objCommentText;
     private boolean isAuditViewOnly;
+    private String auditRemarksText;
+    private String isAuditRemarkTextRevised;
     
     public AmRecord() {
     }
@@ -568,6 +570,24 @@ public class AmRecord  extends DomainBase {
     public void setIsAuditViewOnly(boolean isAuditViewOnly) {
         this.isAuditViewOnly = isAuditViewOnly;
     }
+
+    public String getAuditRemarksText() {
+        return auditRemarksText;
+    }
+
+    public void setAuditRemarksText(String auditRemarksText) {
+        this.auditRemarksText = auditRemarksText;
+    }
+
+    public String getIsAuditRemarkTextRevised() {
+        return isAuditRemarkTextRevised;
+    }
+
+    public void setIsAuditRemarkTextRevised(String isAuditRemarkTextRevised) {
+        this.isAuditRemarkTextRevised = isAuditRemarkTextRevised;
+    }
+    
+    
 
     @Override
     public String toString() {

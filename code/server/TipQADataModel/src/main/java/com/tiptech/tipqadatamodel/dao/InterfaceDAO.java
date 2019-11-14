@@ -1,4 +1,4 @@
-// LINT_TAG EEF866B419B1C74AE4673C24DA5B4BF4DF27688526D16052FCB96E1AACC13ABD
+// LINT_TAG 3CD56AD7D36AE7F7BAE7F2922065B463E5B059599B4D057F5F90595F78C2CE67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -651,6 +651,9 @@ public class InterfaceDAO {
 
     public boolean updateAgentServerForAgent(long agentStatusPk, String agentServer) {
         long agentServerPk = getAgentServerPkByAgentServer(agentServer);
+        if(agentServerPk == 0) {
+            return false;
+        }
         StringBuilder sb = new StringBuilder(200);
         sb.append(" UPDATE G_AGENT_STATUS "
                 + " SET AGENT_SERVERS_PK = :agentServerPk ");

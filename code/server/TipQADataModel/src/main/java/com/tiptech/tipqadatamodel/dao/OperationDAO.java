@@ -1,4 +1,4 @@
-// LINT_TAG AACCFF20487CA55D0102E1C34B4BC5418381BEF219891115EEBB0475EAE9E570
+// LINT_TAG 8D4E776A1ACC25C987C40AF2EDFFE0761C3C499EB25B6B4DAE8CD9BEA2C330F5
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GManufacturingChangeRecord;
@@ -963,6 +963,49 @@ public class OperationDAO extends BaseDAO {
             throw e; 
         } 
         return isSuccess;
+    }
+    
+    public Boolean UpdateOperationCodePlanApprovalStatus(GOperationExt routingExt){
+        Transaction tx = null;
+        Boolean isSuccess = false;
+        Session session = sessionFactory.openSession();
+         try { 
+            
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            
+            routingExt.setPlanApprovalStatus("APPROVED");
+            session.saveOrUpdate(routingExt);
+
+            tx.commit();
+            session.close(); 
+            isSuccess = true;         
+            
+         }catch (Exception e) { 
+            if (tx != null) {
+                tx.rollback();
+            }            
+            isSuccess = false;
+            throw e; 
+        }finally{
+             session.close(); 
+         } 
+        return isSuccess;
+    }
+    
+     public GOperationExt getGRoutingExt(GOperation operationRecord){
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(GOperationExt.class);
+        cr.add(Restrictions.eq("businessUnit", operationRecord.getBusinessUnit()));
+        cr.add(Restrictions.eq("operationCode", operationRecord.getOperationCode()));
+        cr.add(Restrictions.eq("revision", operationRecord.getRevision()));
+        cr.add(Restrictions.eq("planNumber", operationRecord.getPlanNumber())); 
+        cr.add(Restrictions.eq("planRevision", operationRecord.getPlanRevision()));
+
+        GOperationExt routingExt = (GOperationExt) cr.uniqueResult();
+        
+        return routingExt;
     }
     
     public void deleteOpCodeToSkillLevelRecord(GOperationToSkill operationToSkillRecord) {

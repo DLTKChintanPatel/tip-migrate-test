@@ -1,4 +1,4 @@
-// LINT_TAG 6164A88C6CA43CA1429413014ACFD798C14DFB207DE8AE01251BA5206DEBD953
+// LINT_TAG 936E490F9039C830B40252A0EFA7C8E2348615240FCA143D6575F30D8A406E80
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,7 +47,7 @@ public class PartGroupService {
     
     public GetPartGroupResponseDTO getPartGroupList(){
         
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(userInfo.getBusinessUnit());
         GetPartGroupResponseDTO response = new GetPartGroupResponseDTO();
         response.setPartGroupList(gPartGroupDAO.getPartGroupList(businessUnitList));
         return response;
@@ -55,7 +55,7 @@ public class PartGroupService {
     
     public PartGroupToCommonCriteriaResponseDTO getPartGroupToCommonCriteria(PartGroupToCommonCriteriaRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         PartGroupToCommonCriteriaResponseDTO response = new PartGroupToCommonCriteriaResponseDTO();
         IpPgrpToCrit ipPgroupToCrit = criteriaDAO.getPartGroupToCommonCriteria(request.getPartGroup(), request.getCriteriaCode(), businessUnits);
         response.setCriteriaCode(ipPgroupToCrit.getCritCode());
@@ -72,7 +72,7 @@ public class PartGroupService {
     
     public PartGroupToCommonCriteriaListResponseDTO getPartGroupToCommonCriteriaList(PartGroupToCommonCriteriaRequestDTO request){
         List<String> businessUnits = new ArrayList<String>();
-        businessUnits = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        businessUnits = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         PartGroupToCommonCriteriaListResponseDTO response = criteriaDAO.getPartGroupToCommonCriteriaList(request.getPartGroup(), businessUnits);
         
         return response;
@@ -80,7 +80,7 @@ public class PartGroupService {
     
     public BaseDTO createOrUpdatePartGroupToCommonCriteria(PartGroupToCommonCriteriaRequestDTO request)throws Exception{
         BaseDTO response = new BaseDTO();
-        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<String> businessUnitList = businessUnitService.getChildParentBusinessUnitList(request.getBusinessUnit());
         if(request.isIsNew()){
             boolean critExists = criteriaDAO.commonCriteriaExists(request.getCriteriaCode(), businessUnitList);
             if(!critExists){
@@ -113,7 +113,7 @@ public class PartGroupService {
         BaseDTO response = new BaseDTO();
         List<String> businessUnitList;
         for(PartGroupToCommonCriteriaRequestDTO pgToCrit : request.getPgToCritList()){
-            businessUnitList = businessUnitService.getBusinessUnitList(pgToCrit.getBusinessUnit());
+            businessUnitList = businessUnitService.getChildParentBusinessUnitList(pgToCrit.getBusinessUnit());
             criteriaDAO.createOrUpdatePartGroupToCommonCriteria(pgToCrit, businessUnitList);
         }
 

@@ -1,4 +1,4 @@
-// LINT_TAG CF6DD75A34CBE3C344225035DE038F30DEC7F6B5534C7E9EE38FC7C8A3643B91
+// LINT_TAG 628C39FB9391F808C6537359B8DC7F2C2F1B8DCE523E454FF40039D3FDAE3811
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.StgLocationCodes;
@@ -50,14 +50,13 @@ public class StgLocationCodesDAO {
                     session.update(locationCodes);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Location Code: " +  locationCodes.getLocationCode(), logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved Location Code: " +  locationCodes.getLocationCode(), logs);
             }
             response = true;
         }
         catch (Exception e) {
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    "Saved Location Code: " + locationCodes.getLocationCode() + "; Exception: " + e.getMessage()));
-
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,"Saved Location Code: " + locationCodes.getLocationCode() + "; Exception: " + e.getMessage());
+            
             if (tx != null) {
                 tx.rollback();
             }

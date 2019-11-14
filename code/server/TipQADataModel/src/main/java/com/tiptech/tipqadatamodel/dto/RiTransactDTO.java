@@ -1,4 +1,4 @@
-// LINT_TAG 854EB091F55051FDD6C553C8956B72D4A133A5080130AC0BA88855CB55D4D356
+// LINT_TAG 86DEB4C8EACE1AE1FB54FC83B2F0A9773DA1709B15EB857FDA4687F26F26E2AA
 package com.tiptech.tipqadatamodel.dto;
 
 import java.math.BigDecimal;
@@ -46,8 +46,6 @@ public class RiTransactDTO {
     private String systemLot;
     private String hostOrderNumber;
     private Date shelfLifeExpire;
-    
-    // riTransactExt fields
     private String inventoryItemNumber;
     
     // non-riTransact fields

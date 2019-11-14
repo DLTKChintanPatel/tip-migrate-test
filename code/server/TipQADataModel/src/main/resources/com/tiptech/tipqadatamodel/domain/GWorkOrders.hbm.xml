@@ -243,4 +243,14 @@
         </property>
         
     </class>
+    <database-object>
+        <create>
+            CREATE UNIQUE INDEX G_WORK_ORDERS001 ON G_WORK_ORDERS (WORK_ORDER,BUSINESS_UNIT)
+            CREATE INDEX G_WORK_ORDERS002 ON G_WORK_ORDERS (PART_NUMBER)
+            CREATE INDEX G_WORK_ORDERS003 ON G_WORK_ORDERS (TEMPLATE_ROUTE_CODE_USED)
+            CREATE INDEX G_WORK_ORDERS004 ON G_WORK_ORDERS (BUSINESS_UNIT,R_STATUS)
+            CREATE INDEX G_WORK_ORDERS005 ON G_WORK_ORDERS (REPAIR_NUMBER,BUSINESS_UNIT,R_STATUS)
+        </create>
+        <drop></drop>
+    </database-object>
 </hibernate-mapping>

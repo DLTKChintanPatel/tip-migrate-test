@@ -1,4 +1,4 @@
-// LINT_TAG 6C34A44EB595DCC4F9B4D9F590DBF56DCC33F0A4E96C0A601F262025453B3E8
+// LINT_TAG DABA1BF4D9799226A0C49527A289177CC25DC19AE54CB5E8D117E60ABD65151E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -77,14 +77,14 @@ public class StgCustomerDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved Customer: " + stgCustomer.getCustomerId(), logs);
             }
             response = true;
         }
         catch (Exception e) {
             stgCustomer.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Customer: " +  stgCustomer.getCustomerId()+ "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -143,14 +143,14 @@ public class StgCustomerDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved CustomerSites: " + stgCustomerSites.getCustomerNumber(), logs);
             }
             response = true;
         }
         catch (Exception e) {
             stgCustomerSites.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved CustomerSites: " +  stgCustomerSites.getCustomerNumber() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -225,14 +225,14 @@ public class StgCustomerDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerNumber(), logs);
             }
             response = true;
         }
         catch (Exception e) {
             stgCustomerSiteContacts.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved CustomerSiteContacts: " + stgCustomerSiteContacts.getCustomerNumber() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();

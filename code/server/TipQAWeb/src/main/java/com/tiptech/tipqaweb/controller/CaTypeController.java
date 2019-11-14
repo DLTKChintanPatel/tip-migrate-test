@@ -1,4 +1,4 @@
-// LINT_TAG 843EEA6BB6F97F23DB2F12C8C41A6F66416A507F8DAA72F3CE265FBDFA42248F
+// LINT_TAG 728BCC30037C4407F99F96B1AB822F494810974F1106012923544BCF8E723CDD
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -7,6 +7,8 @@
 package com.tiptech.tipqaweb.controller;
 
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportTypeRelRequestDTO;
+import com.tiptech.tipqadatamodel.dto.CaReportTypeRelResponseDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelListResponseDTO;
 import com.tiptech.tipqaservices.dto.CaTypeApprGroupRelRequestDTO;
@@ -541,6 +543,66 @@ public class CaTypeController {
         } catch (Exception e) {
             logger.error(e.getMessage(), e);
             response = new BaseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaTypeReportTypeRelList", method = RequestMethod.PUT)
+    public @ResponseBody CaReportTypeRelResponseDTO getCaTypeReportTypeRelList(@RequestBody CaReportTypeRelRequestDTO request){
+        CaReportTypeRelResponseDTO response = null;
+        try {
+            response = caTypeService.getCaTypeReportTypeRelList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaReportTypeRelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/updateSaveCaReportTypeRelRecord", method = RequestMethod.PUT)
+    public @ResponseBody CaReportTypeRelResponseDTO updateSaveCaReportTypeRelRecord(@RequestBody CaReportTypeRelRequestDTO request){
+        CaReportTypeRelResponseDTO response = null;
+        try {
+            response = caTypeService.updateSaveCaReportTypeRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaReportTypeRelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/deleteCaTypeReportTypeRelRecord", method = RequestMethod.PUT)
+    public @ResponseBody CaReportTypeRelResponseDTO deleteCaTypeReportTypeRelRecord(@RequestBody CaReportTypeRelRequestDTO request){
+        CaReportTypeRelResponseDTO response = null;
+        try {
+            response = caTypeService.deleteCaTypeReportTypeRelRecord(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaReportTypeRelResponseDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        
+        return response;
+    }
+    
+    @RequestMapping(value = "ca/getCaReportTypeList", method = RequestMethod.PUT)
+    public @ResponseBody CaReportTypeRelResponseDTO getCaReportTypeList(@RequestBody CaReportTypeRelRequestDTO request){
+        CaReportTypeRelResponseDTO response = null;
+        try {
+            response = caTypeService.getCaReportTypeList(request);
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CaReportTypeRelResponseDTO();
             response.setMessage(e.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }

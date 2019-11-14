@@ -1,4 +1,4 @@
-// LINT_TAG 7640E340A5A5DC5317D4CEFC26EEE804D8F3E54DD311CEB7F0DC361D4F32DC92
+// LINT_TAG 5134738A5E1B3F533EC290BBEDE15A3FF3B4E5B66AE1783024827C46708E661A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -118,6 +118,7 @@ import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateRequestDTO;
 import com.tiptech.tipqaservices.dto.ProductSubgroupUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.UserLoginRequestDTO;
 import com.tiptech.tipqaservices.service.UserService;
+import com.tiptech.tipqaweb.service.PushNotificationService;
 import javax.servlet.ServletContext;
 import javax.servlet.http.HttpServletRequest;
 import org.apache.logging.log4j.LogManager;
@@ -146,6 +147,9 @@ public class ComplaintHandlingController {
     
     @Autowired
     private ServletContext context;
+    
+    @Autowired
+    private PushNotificationService pushNotificationService;
             
     @RequestMapping(value = "/ch/createOrUpdate", method = RequestMethod.PUT)
     public @ResponseBody
@@ -221,6 +225,9 @@ public class ComplaintHandlingController {
         try {
             if (aRequest != null && aRequest.validate()) {
                 response = recordLockingService.lockRecord(aRequest.getChsn(), "CH", aRequest.getLoginId(), aRequest.getBusinessUnit(), false);
+                if(response.isSuccess()) {        
+                    pushNotificationService.publish("CH"+aRequest.getChsn()+aRequest.getBusinessUnit(), response.getLockStatus());
+                }
             }
         } catch (Exception e) {
             logger.error(e.getMessage(), e);

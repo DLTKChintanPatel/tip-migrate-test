@@ -1,4 +1,4 @@
-// LINT_TAG 71B69C57ED9EB34E401BA26E246768A2225F8B06012FD595896E062DCF0CC76B
+// LINT_TAG F8D60CE7D9E838C54C61596986A4E2513F455DE89BACC65A277B38932CC32B49
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -57,6 +57,22 @@ public class GtStatus  extends DomainBase {
         this.recalcCalDueTransOut = recalcCalDueTransOut;
         this.RStatus = RStatus;
         this.preventToolsFromReport = preventToolsFromReport;
+    }
+    
+    public GtStatus(long gtStatusPk, String gtStatusCode, String statusDesc, String preventModUsage, String businessUnit, String preventTransChkOut, String recalcCalDueChkOutEmp, String recalcCalDueChkOutSup, String recalcCalDueTransOut, String RStatus, String preventToolsFromReport, String revisedBy, Date dateRevised) {
+       this.gtStatusPk = gtStatusPk;
+       this.gtStatusCode = gtStatusCode;
+       this.statusDesc = statusDesc;
+       this.preventModUsage = preventModUsage;
+       this.businessUnit = businessUnit;
+       this.preventTransChkOut = preventTransChkOut;
+       this.recalcCalDueChkOutEmp = recalcCalDueChkOutEmp;
+       this.recalcCalDueChkOutSup = recalcCalDueChkOutSup;
+       this.recalcCalDueTransOut = recalcCalDueTransOut;
+       this.RStatus = RStatus;
+       this.preventToolsFromReport = preventToolsFromReport;
+       this.revisedBy = revisedBy;
+       this.dateRevised = dateRevised;
     }
 
     public String getRevisedBy() {

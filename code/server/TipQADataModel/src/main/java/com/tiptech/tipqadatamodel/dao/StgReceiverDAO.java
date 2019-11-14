@@ -1,4 +1,4 @@
-// LINT_TAG 682897F53BACB872C56610229FF4D443A477ABDB56B44F44B7BC7D178A138AB4
+// LINT_TAG 7A3A8724B364C3872BBBD31FA1A071EC065F42BB62FA2D3CE2EC7A55CA867BD4
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -60,13 +60,13 @@ public class StgReceiverDAO {
                 }
 
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                        "Saved Receiver: " + stgReceiver.getReceiverNum(),logs);
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                        "Saved Receiver: " + stgReceiver.getReceiverNum() ,logs);
             }
             response = true;
         } catch (Exception e) {
             stgReceiver.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved Receiver: " + stgReceiver.getReceiverNum() + "; Exception: " + e.getMessage(),logs);
             if (tx != null) {
                 tx.rollback();
@@ -172,10 +172,14 @@ public class StgReceiverDAO {
         return isSuccess;
     }
 
-    public RiRecord getCombineRecord(StgReceiver stgReceiver) {
+    public RiRecord getCombineRecord(StgReceiver stgReceiver, boolean prefixReceiver) {
+        String receiptNumQueryParam = stgReceiver.getReceiptNum() + "-%";
+        if(prefixReceiver) {
+            receiptNumQueryParam = stgReceiver.getWarehouse()+"-"+receiptNumQueryParam;
+        }
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiRecord.class);
-        cr.add(Restrictions.like("receiverNum", stgReceiver.getReceiptNum()+"-%"));
+        cr.add(Restrictions.like("receiverNum", receiptNumQueryParam));
         if(StringHelper.isNullorEmpty(stgReceiver.getPoNumber())) {
             cr.add(Restrictions.isNull("poNumber"));
         } else{

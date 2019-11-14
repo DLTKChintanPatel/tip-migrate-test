@@ -1,4 +1,4 @@
-// LINT_TAG D628761129EC2AD3B32742AE7CEA000C5E19F11F3AD18664A30508EFA8BEA9F4
+// LINT_TAG 8307EA32CFA92E9297C1E426533B26311ADA998A2315537E54B2ED619EA6AEBA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -45,6 +45,15 @@ public class SnCustomData extends DomainBase {
     private String businessUnit;
     private long snTransHistSnsn;
     private String serialNum;
+    private String screenName;
+
+    public String getScreenName() {
+        return screenName;
+    }
+
+    public void setScreenName(String screenName) {
+        this.screenName = screenName;
+    }
 
     public long getSnCustomDataPk() {
         return SnCustomDataPk;

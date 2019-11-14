@@ -1,4 +1,4 @@
-// LINT_TAG A2F6F1BC27EDDD2B53C91A4249A5DDA750851CF319C8BD7F35E8E46C13D99254
+// LINT_TAG A9477C01FA7E374E39A5FCA905AC11B7E390BB67D46486D3AAC1E639AD707DDF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -68,7 +68,7 @@ public class RiPoLineShipmentDAO {
         return response;
     }
 
-    public RiPoLineShipment getPoLineShipment(String businessUnit,String poNumber,long poLine,long shipmentNum) {
+    public RiPoLineShipment getPoLineShipment(String businessUnit,String poNumber, Long poLine, Long shipmentNum) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiPoLineShipment.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));

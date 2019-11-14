@@ -1,4 +1,4 @@
-// LINT_TAG 855F20050202B58464255EAB9D145AC0396CA84E3761C328D6222B541FA555A9
+// LINT_TAG 21E30AECF70C99F2A4FDD3E87E3EB07C32824383E04A3499AAFDDAC336BBAA81
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -86,6 +86,20 @@ public class StgWorkOrderDAO extends BaseDAO{
         }
         return null;
     }
+
+    public StgWorkOrder getStgWorkOrder(String businessUnit, String workOrder, String rStatus) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(StgWorkOrder.class);
+        cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("rStatus", rStatus));
+        cr.addOrder(Order.desc("hostLastImportDate"));
+        List<StgWorkOrder> stgWorkOrderResult = cr.list();
+        if(stgWorkOrderResult != null && !stgWorkOrderResult.isEmpty()) {
+            return stgWorkOrderResult.get(0);
+        }
+        return null;
+    }
     
     public List<StgWorkOrder> getWorkOrders(String businessUnit){
 
@@ -114,6 +128,7 @@ public class StgWorkOrderDAO extends BaseDAO{
         Criteria cr = session.createCriteria(IntSnTransTmp.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("workOrder", workOrder));
+        cr.add(Restrictions.eq("RStatus", "A"));
         List<IntSnTransTmp> response = (List<IntSnTransTmp>) cr.list();
         return response;
     }
@@ -184,14 +199,14 @@ public class StgWorkOrderDAO extends BaseDAO{
                     session.update(workOrder);
                 }
                 tx.commit();
-                agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
                         "Saved work order: " + workOrder.getWorkOrder(), logs);
             }
             response = true;
         } 
         catch (Exception e) {
             workOrder.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            agentLog.addAgentLogDetails(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
                     "Saved work order: " + workOrder.getWorkOrder() + "; Exception: " + e.getMessage(), logs);
             if (tx != null) {
                 tx.rollback();
@@ -256,7 +271,8 @@ public class StgWorkOrderDAO extends BaseDAO{
         Session session = sessionFactory.getCurrentSession();
         DetachedCriteria maxSetupSn = DetachedCriteria.forClass(SnSetup.class);
         maxSetupSn.setProjection(Projections.max("snsetupSn"));
-        
+        maxSetupSn.add(Restrictions.eq("businessUnit", businessUnit));
+
         Criteria cr = session.createCriteria(SnSetup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Property.forName("snsetupSn").eq(maxSetupSn));

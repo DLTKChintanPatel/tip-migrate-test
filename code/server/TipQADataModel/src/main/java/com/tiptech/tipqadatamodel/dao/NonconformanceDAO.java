@@ -1,4 +1,4 @@
-// LINT_TAG 5C1293F189DA33C5BB7C44C4FAA2595A43BC1EC6F5A59E97A14041745904FA3C
+// LINT_TAG 218D814CFBF793448346B3E760665EEABD04C4AA893C54EAE6F0E45DB4B827D8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -316,6 +316,13 @@ public class NonconformanceDAO extends BaseDAO {
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
         conditions.add(new QueryCondition(ConditionType.IN, "ncsn", ncsnList));
         return queryList(Nonconform.class, conditions);
+    }
+    
+    public List<Nonconform> getNonconformance(Session session, List<Long> ncsnList, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList();
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        conditions.add(new QueryCondition(ConditionType.IN, "ncsn", ncsnList));
+        return queryList(Nonconform.class, conditions, session);
     }
     
     public Nonconform getNonconformance(Session session, long ncsn, String businessUnit) {
@@ -5233,14 +5240,14 @@ public class NonconformanceDAO extends BaseDAO {
     public String getNcHistoryReportSql(NcHistoryReportRequestDTO req, String loginId, String businessUnit) {
         StringBuilder sql = new StringBuilder(2048);
 
-        sql.append("SELECT NONCONFORM.NCNUMBER, NONCONFORM.NC_STATUS, \n" +
-                    "	NONCONFORM.NC_SUMMARY, NONCONFORM.NC_QTY_NC, NONCONFORM.NC_DATE_CREAT,\n" +
-                    "	NONCONFORM.DUE_DATE, ");
+        sql.append("SELECT NONCONFORM.NCNUMBER, NONCONFORM.NC_STATUS, \n");
+        sql.append("	NONCONFORM.NC_SUMMARY, NONCONFORM.NC_QTY_NC, NONCONFORM.NC_DATE_CREAT,\n");
+        sql.append("	NONCONFORM.DUE_DATE, NONCONFORM.NC_PN, NONCONFORM.NC_SUPPLIER, \n");
         if ("partNumber".equals(req.getGroupBy())) {
-            sql.append("NONCONFORM.NC_PN, ");
+            sql.append("NONCONFORM.NC_PN PN2, ");
         }          
         else if ("supplier".equals(req.getGroupBy())) {
-            sql.append("NONCONFORM.NC_SUPPLIER, ");
+            sql.append("NONCONFORM.NC_SUPPLIER SUP2, ");
         }       
         else if ("project".equals(req.getGroupBy())) {
             sql.append("NONCONFORM.NC_PROJECT, ");
@@ -5274,54 +5281,54 @@ public class NonconformanceDAO extends BaseDAO {
         if(req.getNcLn() != null) {
             sql.append(" AND  (NONCONFORM.NC_LN = :ncLn) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getNcSupplier())) {
+        if(!StringHelper.isNullorEmpty(req.getNcSupplier())) {
             sql.append(" AND  (NONCONFORM.NC_SUPPLIER = :ncSupplier) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getNcPn())) {
+        if(!StringHelper.isNullorEmpty(req.getNcPn())) {
             sql.append(" AND  (NONCONFORM.NC_PN = :ncPn) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getNcCommodity())) {
-            sql.append(" AND  (NONCONFORM.NC_COMMODITY = :ncCommodity) ");
-        }
-	if(!StringHelper.isNullorEmpty(req.getNcWhoResp())) {
-            sql.append(" AND  (NONCONFORM.NC_WHO_RESP = :ncWhoResp) ");
-        }
+        if(!StringHelper.isNullorEmpty(req.getNcCommodity())) {
+                sql.append(" AND  (NONCONFORM.NC_COMMODITY = :ncCommodity) ");
+            }
+        if(!StringHelper.isNullorEmpty(req.getNcWhoResp())) {
+                sql.append(" AND  (NONCONFORM.NC_WHO_RESP = :ncWhoResp) ");
+            }
         if(!StringHelper.isNullorEmpty(req.getNcDeptResp())) {
             sql.append(" AND  (NONCONFORM.NC_DEPT_RESP = :ncDeptResp) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getNcContract())) {
+        if(!StringHelper.isNullorEmpty(req.getNcContract())) {
             sql.append(" AND  (NONCONFORM.NC_CONTRACT = :ncContract) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getNcPriority())) {
+        if(!StringHelper.isNullorEmpty(req.getNcPriority())) {
             sql.append(" AND  (NONCONFORM.NC_PRIORITY = :ncPriority) "); 
         }
-	if(!StringHelper.isNullorEmpty(req.getNcProgramcode())) {
+        if(!StringHelper.isNullorEmpty(req.getNcProgramcode())) {
             sql.append(" AND  (NONCONFORM.NC_PROGRAMCODE = :ncProgramCode) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getNcLocation())) {
+        if(!StringHelper.isNullorEmpty(req.getNcLocation())) {
             sql.append(" AND  (NONCONFORM.NC_LOCATION = :ncLocation) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
+        if(!StringHelper.isNullorEmpty(req.getCustomerNumber())) {
             sql.append(" AND  (NONCONFORM.CUSTOMER_NUMBER = :customerNumber) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getNcFactoryCode())) {
+        if(!StringHelper.isNullorEmpty(req.getNcFactoryCode())) {
             sql.append(" AND  (NONCONFORM.NC_FACTORY_CODE = :ncFactoryCode) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getWorkCenter())) {
+        if(!StringHelper.isNullorEmpty(req.getWorkCenter())) {
             sql.append(" AND  (NONCONFORM.WORK_CENTER = :workCenter) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getNcProject())) {
+        if(!StringHelper.isNullorEmpty(req.getNcProject())) {
             sql.append(" AND  (NONCONFORM.NC_PROJECT = :ncProject) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
+        if(!StringHelper.isNullorEmpty(req.getWorkOrder())) {
             sql.append(" AND  (NONCONFORM.WORK_ORDER = :workOrder) ");
         }
-	if(!StringHelper.isNullorEmpty(req.getNcRecNum())) {
+        if(!StringHelper.isNullorEmpty(req.getNcRecNum())) {
             sql.append(" AND  (NONCONFORM.NC_REC_NUM = :ncRecNum) ");
         }
         sql.append(" AND  (NONCONFORM.BUSINESS_UNIT = :businessUnit) ");
         sql.append(" AND  (NONCONFORM.NC_TYPE in(:ncTypes)) ");
-	sql.append(" AND  (NONCONFORM.NC_STATUS in (:ncStatus)) ");
+        sql.append(" AND  (NONCONFORM.NC_STATUS in (:ncStatus)) ");
         String cond = projectAccess.createProjectSQL("NONCONFORM.NC_PROJECT", loginId, businessUnit, true);
         if(!StringHelper.isNullorEmpty(cond)) {
             sql.append(cond); 
@@ -5430,6 +5437,8 @@ public class NonconformanceDAO extends BaseDAO {
             dto.setNcQtyNc((BigDecimal)item[index++]);
             dto.setDateCreated((Date)item[index++]);
             dto.setDueDate((Date)item[index++]);
+            dto.setNcPn((String)item[index++]);
+            dto.setNcSupplier((String)item[index++]);
             dto.setGroupByValue((String)item[index++]);
             dto.setSupplierName((String)item[index++]);
             response.add(dto);

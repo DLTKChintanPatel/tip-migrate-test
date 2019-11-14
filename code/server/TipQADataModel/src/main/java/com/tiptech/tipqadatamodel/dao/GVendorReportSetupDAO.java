@@ -1,4 +1,4 @@
-// LINT_TAG 97D62AE0AC42AA4243E861B03AC9D0CFC95EB7A9B57F25110CD21374F43695E9
+// LINT_TAG C4D49CDE9FB927F812E673D5D05C899FEF1B1FA2F6F07ED5941E9ECF20974FA5
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -71,9 +71,13 @@ public class GVendorReportSetupDAO extends BaseDAO {
         }
         return isSuccess;
     }
-
+    
     public GVendorReportSetup getGVendorReportSetup(String businessUnit,String supplier, String siteCode) {
         Session session = sessionFactory.getCurrentSession();
+        return getGVendorReportSetup(session, businessUnit, supplier, siteCode);
+    }
+    
+    public GVendorReportSetup getGVendorReportSetup(Session session, String businessUnit,String supplier, String siteCode) {
         Criteria cr = session.createCriteria(GVendorReportSetup.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("supplier", supplier));

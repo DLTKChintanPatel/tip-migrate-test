@@ -1,4 +1,4 @@
-// LINT_TAG 92EFDBD4FB5A83CB21A75517636AEB63796F5FADA997E67769429DCBA566C13
+// LINT_TAG 91D42E867C3E197D62B913594FD7334F3656064F1EABD668877B24FA39C3D847
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrValidStatus;
@@ -86,8 +86,7 @@ public class StgAslStatusDAO {
                     session.update(asl);
                 }
                 tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                        "Saved asl status: " + asl.getSupplierStatus()));
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved asl status: "+ asl.getSupplierStatus());
             }
             response = true;
         } catch (Exception e) {
@@ -96,11 +95,10 @@ public class StgAslStatusDAO {
             }
 
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION.getValue(),
-                    String.format("Save stg asl status: (%s, %s); Exception: %s",
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,String.format("Save stg asl status: (%s, %s); Exception: %s",
                             asl.getStatusCode(),
                             asl.getSupplierStatus(),
-                            e.getMessage())));
+                            e.getMessage()));
         } finally {
             session.close();
         }

@@ -1,4 +1,4 @@
-// LINT_TAG 3A057F41864E6ECE23A0F87E7F8013BDEE1261A9B249F44A3E429D13AFF95C8
+// LINT_TAG 79CD9101AE3EA9ADB53CE96C3117CD76568A5A505657D2267A4BB826A39D8C7B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -45,7 +45,7 @@ public class SnTransHist  extends DomainBase {
      protected Long essSessionSn;
      protected Date essTestdate;
      protected String dpmCounted;
-     protected long attachmentGrp;
+     protected Long attachmentGrp;
      protected long defectPopupSn;
      protected String businessUnit;
      protected String partRev;
@@ -112,7 +112,7 @@ public class SnTransHist  extends DomainBase {
     }
 
 	
-    public SnTransHist(long snTransHistPk, long snsn, long attachmentGrp, long defectPopupSn, String businessUnit, String RStatus, long revision, String isTextRevised, String isAttachmentRevised, String fromHost, String reworkStep, String uidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
+    public SnTransHist(long snTransHistPk, long snsn, Long attachmentGrp, long defectPopupSn, String businessUnit, String RStatus, long revision, String isTextRevised, String isAttachmentRevised, String fromHost, String reworkStep, String uidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
         this.snTransHistPk = snTransHistPk;
         this.snsn = snsn;
         this.attachmentGrp = attachmentGrp;
@@ -130,7 +130,7 @@ public class SnTransHist  extends DomainBase {
         this.opControlOsp = opControlOsp;
         this.opcodeRevision = opcodeRevision;
     }
-    public SnTransHist(long snTransHistPk, String serialnum, String partNumber, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transHistMtsn, String operresp, Long queTimeHrs, String retestInsp, Long defectQty, Long ncsn, long snsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSetNumber, Long essSetPosition, Long essOccuranceNum, Long essSessionSn, Date essTestdate, String dpmCounted, long attachmentGrp, long defectPopupSn, String businessUnit, String partRev, String RStatus, String workOrder, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String isTextRevised, String isAttachmentRevised, String snPopupType, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String siteCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, String nextOperation, String inspectPartRevision, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
+    public SnTransHist(long snTransHistPk, String serialnum, String partNumber, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transHistMtsn, String operresp, Long queTimeHrs, String retestInsp, Long defectQty, Long ncsn, long snsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSetNumber, Long essSetPosition, Long essOccuranceNum, Long essSessionSn, Date essTestdate, String dpmCounted, Long attachmentGrp, long defectPopupSn, String businessUnit, String partRev, String RStatus, String workOrder, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String isTextRevised, String isAttachmentRevised, String snPopupType, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String siteCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, String nextOperation, String inspectPartRevision, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision) {
        this.snTransHistPk = snTransHistPk;
        this.serialnum = serialnum;
        this.partNumber = partNumber;
@@ -207,7 +207,7 @@ public class SnTransHist  extends DomainBase {
        this.opcodeRevision = opcodeRevision;
     }
 
-    public SnTransHist(long snTransHistPk, String serialnum, String partNumber, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transHistMtsn, String operresp, Long queTimeHrs, String retestInsp, Long defectQty, Long ncsn, long snsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSetNumber, Long essSetPosition, Long essOccuranceNum, Long essSessionSn, Date essTestdate, String dpmCounted, long attachmentGrp, long defectPopupSn, String businessUnit, String partRev, String RStatus, String workOrder, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String isTextRevised, String isAttachmentRevised, String snPopupType, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String siteCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, String nextOperation, String inspectPartRevision, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision, Long overrideAttachmentGrp, String overrideBy, Long overrideMtsn) {
+    public SnTransHist(long snTransHistPk, String serialnum, String partNumber, String operation, Date opdatetime, String operator, String defectnum, String component, String designate, String compvend, Long transHistMtsn, String operresp, Long queTimeHrs, String retestInsp, Long defectQty, Long ncsn, long snsn, Long failureSn, Long failureGrouping, Long failureParent, Long essSetNumber, Long essSetPosition, Long essOccuranceNum, Long essSessionSn, Date essTestdate, String dpmCounted, Long attachmentGrp, long defectPopupSn, String businessUnit, String partRev, String RStatus, String workOrder, String prevWorkOrder, String ncnumber, String ncLetter, Long lineQty, String workCenter, String dateCode, String accepted, Long dateCodeQuantity, String lotCode, long revision, String whoModified, Date dateModified, String isTextRevised, String isAttachmentRevised, String snPopupType, Long customPopRevision, String storedUid, String rawUid, String concatenatedUid, Long stepOrder, String heatCode, String siteCode, String fromHost, String hostMrpType, String hostOrganization, Date hostLastImportDate, String traceCode, Long nextOperationStepOrder, String locateCode, String factoryCode, String nextOperation, String inspectPartRevision, Long stepOrderSub, Long nextOperationStepOrderSub, String reworkStep, String uidConfirmed, Date dateUidConfirmed, String whoUidConfirmed, String opControlInspection, String opControlManufacturing, String opControlOsp, long opcodeRevision, Long overrideAttachmentGrp, String overrideBy, Long overrideMtsn) {
         this.snTransHistPk = snTransHistPk;
         this.serialnum = serialnum;
         this.partNumber = partNumber;
@@ -471,11 +471,11 @@ public class SnTransHist  extends DomainBase {
     public void setDpmCounted(String dpmCounted) {
         this.dpmCounted = dpmCounted;
     }
-    public long getAttachmentGrp() {
+    public Long getAttachmentGrp() {
         return this.attachmentGrp;
     }
     
-    public void setAttachmentGrp(long attachmentGrp) {
+    public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
     public long getDefectPopupSn() {

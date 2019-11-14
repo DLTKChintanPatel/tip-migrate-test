@@ -1,4 +1,4 @@
-// LINT_TAG 1545E4E7F33AC52ECDB84E115FCB7142DF8E18CF5CBC37F2E47C2140CCB351F6
+// LINT_TAG 75463A04350C815B5A6068E58A91304D2E29CC30369AF3C3ED40535AC3E92E8B
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -92,7 +92,7 @@ public class GBusinessUnit  extends DomainBase {
      private String reasonCdDestroy;
      private String activateOutboundPoRouting;
      private String activateClassKLevelQa;
-     private boolean dfltItemMasterDefectLimit;
+     private long dfltItemMasterDefectLimit;
      private String attachmentObtainTemplate;
      private String allowAttachLinkTemplate;
      private Blob reportHeaderImage;
@@ -109,8 +109,8 @@ public class GBusinessUnit  extends DomainBase {
      private String prvntWoCloseRoutedQty;
      private String activateExcessiveRework;
      private String activateExcessiveDelidding;
-     private boolean dfltItemMasterReworkLimit;
-     private boolean dfltItemMasterDelidLimit;
+     private long dfltItemMasterReworkLimit;
+     private long dfltItemMasterDelidLimit;
      private String allowAdhocMeasurements;
      private String includeChildSuppliers;
      private String autoProcessRiCertNotPnF;
@@ -180,6 +180,8 @@ public class GBusinessUnit  extends DomainBase {
      private String autoCreateLotConfiguration;
      private String materialTransaction;
      private String allowMultiTime;
+     private String serialNum;
+     private String portalHelpFile;
      
      //Non DB
      private String isCommentRevised;
@@ -189,7 +191,7 @@ public class GBusinessUnit  extends DomainBase {
     }
 
 	
-    public GBusinessUnit(long GBusinessUnitPk, String businessUnit, long businessUnitRev, String modSupStatChng, String useEmailForNc, String useEmailForCa, String attachmentInsert, String attachmentLink, String attachmentRemove, String attachmentWeb, String printCsvLblFile, String activateProjAccs, String inclNullProjects, String RStatus, String forceFromHost, String useSkillLevelReq, String useEmailForCh, String activateCaAudit, String activateAmAudit, String activateChAudit, String activateNcAudit, String complaintHandlingType, String autoProcessRiDispOut, String updatePartgrpViaSkiplot, String poFrom, String activateTmPm, String buIsMasterBu, String controlInspectionsAtMbu, String allowWoDeactivate, String useEmailForDm, String attachmentDoc, String activateSupplierBySiteCode, String defaultSiteCode, String oraVendorSupplierOnly, String oraPurchaseSupplierOnly, String oraDeleteSupplier, String attachmentScan, String proprietaryAttachments, String autoProcessRiCertClose, String autoProcessRiSkipClose, String autoProcessRiSrcClose, String activateSprAudit, String useEmailForSpr, String autoProcessRiWarehouse, String activateOutboundPoRouting, String activateClassKLevelQa, boolean dfltItemMasterDefectLimit, String attachmentObtainTemplate, String allowAttachLinkTemplate, String printReportImage, String generateUidSnAssign, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String activateExcessiveRework, String activateExcessiveDelidding, boolean dfltItemMasterReworkLimit, boolean dfltItemMasterDelidLimit, String allowAdhocMeasurements, String includeChildSuppliers, String autoProcessRiCertNotPnF, String loadBuyerCodeFromReceiver, String allowEditRouteFromHost, String allowSearchComments, String allowSearchAttachments, String activateOutSnAssignments, String usePrvntWoDfltInInt, String allowReleasedFlag, String activateOutboundTestInsp, String activateSkillLevelWoClose, String genUidOnlyUidTraceParts, String allowMslLevel, String autoLoadWorkOrderRoutings, String activateOutboundNc, String autoProcessSkipTraceable, String useOrgForCriteria, String autoProcessCheckItemTrace, String clearDatesOnChkinoutModify, String chkoutLoginPrmpt, String forceDefectCodeBySecgroup, String showSfeClocks, String autoProcessSupplierApproved, String activateArchiveData, String useCode39Extended, String contractTypeValidate, String activateOutboundIpInspect, String activateOutboundMfg, String autoCreateConfiguration, String activateTimeCharging, String costpointDisposition, String activateSnSpecialChars, String includeHomescreenImage, long homescreenCommentsMtsn, long attachGrpComments, String activateOutboundWoComp, String ipTransType, String ncTransType, String oraMaterialLotTransaction, String receiverAsLotCode) {
+    public GBusinessUnit(long GBusinessUnitPk, String businessUnit, long businessUnitRev, String modSupStatChng, String useEmailForNc, String useEmailForCa, String attachmentInsert, String attachmentLink, String attachmentRemove, String attachmentWeb, String printCsvLblFile, String activateProjAccs, String inclNullProjects, String RStatus, String forceFromHost, String useSkillLevelReq, String useEmailForCh, String activateCaAudit, String activateAmAudit, String activateChAudit, String activateNcAudit, String complaintHandlingType, String autoProcessRiDispOut, String updatePartgrpViaSkiplot, String poFrom, String activateTmPm, String buIsMasterBu, String controlInspectionsAtMbu, String allowWoDeactivate, String useEmailForDm, String attachmentDoc, String activateSupplierBySiteCode, String defaultSiteCode, String oraVendorSupplierOnly, String oraPurchaseSupplierOnly, String oraDeleteSupplier, String attachmentScan, String proprietaryAttachments, String autoProcessRiCertClose, String autoProcessRiSkipClose, String autoProcessRiSrcClose, String activateSprAudit, String useEmailForSpr, String autoProcessRiWarehouse, String activateOutboundPoRouting, String activateClassKLevelQa, long dfltItemMasterDefectLimit, String attachmentObtainTemplate, String allowAttachLinkTemplate, String printReportImage, String generateUidSnAssign, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String activateExcessiveRework, String activateExcessiveDelidding, long dfltItemMasterReworkLimit, long dfltItemMasterDelidLimit, String allowAdhocMeasurements, String includeChildSuppliers, String autoProcessRiCertNotPnF, String loadBuyerCodeFromReceiver, String allowEditRouteFromHost, String allowSearchComments, String allowSearchAttachments, String activateOutSnAssignments, String usePrvntWoDfltInInt, String allowReleasedFlag, String activateOutboundTestInsp, String activateSkillLevelWoClose, String genUidOnlyUidTraceParts, String allowMslLevel, String autoLoadWorkOrderRoutings, String activateOutboundNc, String autoProcessSkipTraceable, String useOrgForCriteria, String autoProcessCheckItemTrace, String clearDatesOnChkinoutModify, String chkoutLoginPrmpt, String forceDefectCodeBySecgroup, String showSfeClocks, String autoProcessSupplierApproved, String activateArchiveData, String useCode39Extended, String contractTypeValidate, String activateOutboundIpInspect, String activateOutboundMfg, String autoCreateConfiguration, String activateTimeCharging, String costpointDisposition, String activateSnSpecialChars, String includeHomescreenImage, long homescreenCommentsMtsn, long attachGrpComments, String activateOutboundWoComp, String ipTransType, String ncTransType, String oraMaterialLotTransaction, String receiverAsLotCode) {
         this.GBusinessUnitPk = GBusinessUnitPk;
         this.businessUnit = businessUnit;
         this.businessUnitRev = businessUnitRev;
@@ -293,7 +295,7 @@ public class GBusinessUnit  extends DomainBase {
         this.oraMaterialLotTransaction = oraMaterialLotTransaction;
         this.receiverAsLotCode = receiverAsLotCode;
     }
-    public GBusinessUnit(long GBusinessUnitPk, String businessUnit, long businessUnitRev, String businessUnitDesc, String administrator, String revisedBy, Date dateRevised, String businessName, String businessAdd1, String businessAdd2, String businessAdd3, String interfaceType, String interfaceDateFmt, String mrpVersion, String modSupStatChng, String useEmailForNc, String useEmailForCa, String attachmentInsert, String attachmentLink, String attachmentRemove, String attachmentWeb, String printCsvLblFile, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String webHelpRootDir, String businessHelpFile, String RStatus, String secInterfaceType, String forceFromHost, String useSkillLevelReq, String insertTagStart, String insertTagEnd, String updateTagStart, String updateTagEnd, String useEmailForCh, String activateCaAudit, String activateAmAudit, String activateChAudit, String activateNcAudit, String complaintHandlingType, String autoProcessRiDispOut, String updatePartgrpViaSkiplot, String poFrom, String activateTmPm, String buIsMasterBu, String controlInspectionsAtMbu, String allowWoDeactivate, String useEmailForDm, String srCategoryDefault, String issuingAgencyCode, String enterpriseIdentifier, String attachmentDoc, String activateSupplierBySiteCode, String defaultSiteCode, String oraVendorSupplierOnly, String oraPurchaseSupplierOnly, String oraDeleteSupplier, String attachmentScan, String proprietaryAttachments, String autoProcessRiCertClose, String autoProcessRiSkipClose, String autoProcessRiSrcClose, String securityGroupDefault, String activateSprAudit, String useEmailForSpr, String autoProcessRiWarehouse, String reasonCdScrap, String reasonCdReject, String reasonCdDestroy, String activateOutboundPoRouting, String activateClassKLevelQa, boolean dfltItemMasterDefectLimit, String attachmentObtainTemplate, String allowAttachLinkTemplate, Blob reportHeaderImage, String reportImageFilename, String printReportImage, String generateUidSnAssign, String uidDelimiter, String ipTypeCodeDefault, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String activateExcessiveRework, String activateExcessiveDelidding, boolean dfltItemMasterReworkLimit, boolean dfltItemMasterDelidLimit, String allowAdhocMeasurements, String includeChildSuppliers, String autoProcessRiCertNotPnF, String loadBuyerCodeFromReceiver, String allowEditRouteFromHost, String allowSearchComments, String allowSearchAttachments, String activateOutSnAssignments, String usePrvntWoDfltInInt, String parentBu, String allowReleasedFlag, String activateOutboundTestInsp, Long startingAssetNumber, Long endingAssetNumber, String activateSkillLevelWoClose, String skillLevelWoClose, String genUidOnlyUidTraceParts, String allowMslLevel, String autoLoadWorkOrderRoutings, String activateOutboundNc, String adminEmailLoginid, String autoProcessSkipTraceable, String useOrgForCriteria, String autoProcessCheckItemTrace, String clearDatesOnChkinoutModify, String chkoutLoginPrmpt, String forceDefectCodeBySecgroup, String showSfeClocks, String autoProcessSupplierApproved, String activateArchiveData, String useCode39Extended, String uidOutputDirectory, String contractTypeValidate, String serialLotAssignmentAt, String activateOutboundIpInspect, String activateOutboundMfg, String autoCreateConfiguration, String activateTimeCharging, String costpointDisposition, String activateSnSpecialChars, String specialCharacters, String includeHomescreenImage, long homescreenCommentsMtsn, long attachGrpComments, String activateOutboundWoComp, String ipTransType, String ncTransType, String oraMaterialLotTransaction, String receiverAsLotCode, String referentialTraceability) {
+    public GBusinessUnit(long GBusinessUnitPk, String businessUnit, long businessUnitRev, String businessUnitDesc, String administrator, String revisedBy, Date dateRevised, String businessName, String businessAdd1, String businessAdd2, String businessAdd3, String interfaceType, String interfaceDateFmt, String mrpVersion, String modSupStatChng, String useEmailForNc, String useEmailForCa, String attachmentInsert, String attachmentLink, String attachmentRemove, String attachmentWeb, String printCsvLblFile, String activateProjAccs, Long sigNumOfPrjCh, String inclNullProjects, String webHelpRootDir, String businessHelpFile, String RStatus, String secInterfaceType, String forceFromHost, String useSkillLevelReq, String insertTagStart, String insertTagEnd, String updateTagStart, String updateTagEnd, String useEmailForCh, String activateCaAudit, String activateAmAudit, String activateChAudit, String activateNcAudit, String complaintHandlingType, String autoProcessRiDispOut, String updatePartgrpViaSkiplot, String poFrom, String activateTmPm, String buIsMasterBu, String controlInspectionsAtMbu, String allowWoDeactivate, String useEmailForDm, String srCategoryDefault, String issuingAgencyCode, String enterpriseIdentifier, String attachmentDoc, String activateSupplierBySiteCode, String defaultSiteCode, String oraVendorSupplierOnly, String oraPurchaseSupplierOnly, String oraDeleteSupplier, String attachmentScan, String proprietaryAttachments, String autoProcessRiCertClose, String autoProcessRiSkipClose, String autoProcessRiSrcClose, String securityGroupDefault, String activateSprAudit, String useEmailForSpr, String autoProcessRiWarehouse, String reasonCdScrap, String reasonCdReject, String reasonCdDestroy, String activateOutboundPoRouting, String activateClassKLevelQa, long dfltItemMasterDefectLimit, String attachmentObtainTemplate, String allowAttachLinkTemplate, Blob reportHeaderImage, String reportImageFilename, String printReportImage, String generateUidSnAssign, String uidDelimiter, String ipTypeCodeDefault, String prvntWoCloseOpenIp, String prvntWoCloseOpenNc, String prvntWoCloseMissingConfig, String prvntWoCloseIncompConfig, String prvntWoCloseDeviceConfig, String prvntWoCloseRoutedQty, String activateExcessiveRework, String activateExcessiveDelidding, long dfltItemMasterReworkLimit, long dfltItemMasterDelidLimit, String allowAdhocMeasurements, String includeChildSuppliers, String autoProcessRiCertNotPnF, String loadBuyerCodeFromReceiver, String allowEditRouteFromHost, String allowSearchComments, String allowSearchAttachments, String activateOutSnAssignments, String usePrvntWoDfltInInt, String parentBu, String allowReleasedFlag, String activateOutboundTestInsp, Long startingAssetNumber, Long endingAssetNumber, String activateSkillLevelWoClose, String skillLevelWoClose, String genUidOnlyUidTraceParts, String allowMslLevel, String autoLoadWorkOrderRoutings, String activateOutboundNc, String adminEmailLoginid, String autoProcessSkipTraceable, String useOrgForCriteria, String autoProcessCheckItemTrace, String clearDatesOnChkinoutModify, String chkoutLoginPrmpt, String forceDefectCodeBySecgroup, String showSfeClocks, String autoProcessSupplierApproved, String activateArchiveData, String useCode39Extended, String uidOutputDirectory, String contractTypeValidate, String serialLotAssignmentAt, String activateOutboundIpInspect, String activateOutboundMfg, String autoCreateConfiguration, String activateTimeCharging, String costpointDisposition, String activateSnSpecialChars, String specialCharacters, String includeHomescreenImage, long homescreenCommentsMtsn, long attachGrpComments, String activateOutboundWoComp, String ipTransType, String ncTransType, String oraMaterialLotTransaction, String receiverAsLotCode, String referentialTraceability) {
        this.GBusinessUnitPk = GBusinessUnitPk;
        this.businessUnit = businessUnit;
        this.businessUnitRev = businessUnitRev;
@@ -435,6 +437,22 @@ public class GBusinessUnit  extends DomainBase {
        this.oraMaterialLotTransaction = oraMaterialLotTransaction;
        this.receiverAsLotCode = receiverAsLotCode;
        this.referentialTraceability = referentialTraceability;
+    }
+
+    public String getSerialNum() {
+        return serialNum;
+    }
+
+    public void setSerialNum(String serialNum) {
+        this.serialNum = serialNum;
+    }
+
+    public String getPortalHelpFile() {
+        return portalHelpFile;
+    }
+
+    public void setPortalHelpFile(String portalHelpFile) {
+        this.portalHelpFile = portalHelpFile;
     }
    
     public long getGBusinessUnitPk() {
@@ -941,11 +959,11 @@ public class GBusinessUnit  extends DomainBase {
     public void setActivateClassKLevelQa(String activateClassKLevelQa) {
         this.activateClassKLevelQa = activateClassKLevelQa;
     }
-    public boolean isDfltItemMasterDefectLimit() {
+    public long getDfltItemMasterDefectLimit() {
         return this.dfltItemMasterDefectLimit;
     }
     
-    public void setDfltItemMasterDefectLimit(boolean dfltItemMasterDefectLimit) {
+    public void setDfltItemMasterDefectLimit(long dfltItemMasterDefectLimit) {
         this.dfltItemMasterDefectLimit = dfltItemMasterDefectLimit;
     }
     public String getAttachmentObtainTemplate() {
@@ -1060,18 +1078,18 @@ public class GBusinessUnit  extends DomainBase {
     public void setActivateExcessiveDelidding(String activateExcessiveDelidding) {
         this.activateExcessiveDelidding = activateExcessiveDelidding;
     }
-    public boolean isDfltItemMasterReworkLimit() {
+    public long getDfltItemMasterReworkLimit() {
         return this.dfltItemMasterReworkLimit;
     }
     
-    public void setDfltItemMasterReworkLimit(boolean dfltItemMasterReworkLimit) {
+    public void setDfltItemMasterReworkLimit(long dfltItemMasterReworkLimit) {
         this.dfltItemMasterReworkLimit = dfltItemMasterReworkLimit;
     }
-    public boolean isDfltItemMasterDelidLimit() {
+    public long getDfltItemMasterDelidLimit() {
         return this.dfltItemMasterDelidLimit;
     }
     
-    public void setDfltItemMasterDelidLimit(boolean dfltItemMasterDelidLimit) {
+    public void setDfltItemMasterDelidLimit(long dfltItemMasterDelidLimit) {
         this.dfltItemMasterDelidLimit = dfltItemMasterDelidLimit;
     }
     public String getAllowAdhocMeasurements() {

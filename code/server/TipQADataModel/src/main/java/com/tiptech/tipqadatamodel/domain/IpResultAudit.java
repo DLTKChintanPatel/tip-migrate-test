@@ -1,8 +1,12 @@
-// LINT_TAG 2B8E4F8A9858E1A85691E2E002FB860AC347DD8E9B28237B6BD3F13F0D843D4A
+// LINT_TAG ECF0C361F6E2A07663DF3E4ECD5F0EB56099805F9A8692E21ADB14CB155AB61
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -25,6 +29,8 @@ public class IpResultAudit  extends DomainBase {
      private String operationStatus;
      private Long resultMtsn;
      private Long critSn;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class)     
      private Date revisionDate;
      private String critType;
      private Long critCodeOrder;

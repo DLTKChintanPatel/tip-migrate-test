@@ -1,4 +1,4 @@
-// LINT_TAG 6825A09E2F522CEE400A041813E0C703250C87E3F8D9268B5A3D9F02FA3A51AB
+// LINT_TAG 599E234375C2A7D8EB68946D494D37230C23853308E6EA3775A96A0B3DDFB318
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -145,7 +145,7 @@ public class NonconformanceClosureService {
             businessUnit = null;
         }
         if (businessUnit != null) {
-            businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+            businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
         }
         if ("".equals(loginId)) {
             loginId = null;
@@ -257,7 +257,7 @@ public class NonconformanceClosureService {
         String notifyAuthorWhenCls = request.getNotifyAuthorWhenCls();
         String ncWhoResp = request.getNcWhoResp();
         boolean canCloseIP = false;
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
 
         //If task plan is not complete, we can not continue.
         if (!nonconformanceClosureDAO.isTaskPlanComplete(businessUnits, ncsn)){
@@ -316,7 +316,7 @@ public class NonconformanceClosureService {
 
         BaseDTO response = null;
         String businessUnit = nonconform.getBusinessUnit();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
 
         long ncsn = nonconform.getNcsn();
 
@@ -417,14 +417,14 @@ public class NonconformanceClosureService {
 
         String businessUnit = params.getBusinessUnit();
         Long ncsn = params.getNcsn();
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
 
         return nonconformanceClosureDAO.isTaskPlanComplete(businessUnits, ncsn);
     }
 
     private void processingClosingIP(NonconformProcessToCloseResponseDTO response, Nonconform nonconformToUpdate, String businessUnit, String masterBusinessUnit, Long ncsn, String loginId, Boolean canCloseIP) throws Exception{
         String[] ipTypeParameters = nonconformanceClosureDAO.lookupIPTypeParameters(businessUnit, nonconformToUpdate.getModLinkSn());
-        List<String> businessUnits = businessUnitService.getBusinessUnitList(businessUnit);
+        List<String> businessUnits = businessUnitService.getChildParentBusinessUnitList(businessUnit);
         //Lock the record:
         recordLockingService.lockRecord(nonconformToUpdate.getModLinkSn(), "IP", loginId, businessUnit, false);
         IpRecord ipInspection = inspectionDAO.getIpRecord(businessUnit, nonconformToUpdate.getModLinkSn());

@@ -1,4 +1,4 @@
-// LINT_TAG A955A93B7F59A49DBC440CC404F0CEBBC7DA67A4FE91B60CA721185EF78676A
+// LINT_TAG 4472876BE58D1C5760BF6B85748B725D750F19895377A42C23DA56AED6682F40
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.SrPartNumberStatus;
@@ -89,8 +89,9 @@ public class StgAslDAO  {
                     session.update(asl);
                 }
                 tx.commit();
-                logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG.getValue(),
-                        "Saved asl: " + asl.getId()));
+                
+                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Saved asl: "+  asl.getId());
+                    
                 response = true;
             }
         } catch (Exception e) {
@@ -98,14 +99,15 @@ public class StgAslDAO  {
                 tx.rollback();
             }
             asl.setAgentStat(EnumTypes.AGENT_STAT.FAILURE);
-            logs.add(new AgentLogDTO(logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL.getValue(),
-                                    String.format("Error in ASL Agent: (%s, %s, %s, %s); %s",
+
+            agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION, String.format("Error in ASL Agent: (%s, %s, %s, %s); %s",
                                             asl.getSiteCode(),
                                             asl.getCommodityCode(),
                                             asl.getPartNumber(),
                                             asl.getSupplierNumber(),
                                             e.getMessage()
-                                    )));
+                                    ));
+            
         } finally {
             session.close();
         }

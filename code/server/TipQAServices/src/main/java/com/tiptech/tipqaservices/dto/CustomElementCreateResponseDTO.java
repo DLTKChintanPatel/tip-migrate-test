@@ -1,4 +1,4 @@
-// LINT_TAG FD0EB2A53AB589C543B221FD69788126D39F4EA16F64632FA3E94C2EE367F1A
+// LINT_TAG FFD77D8F3C7DCF20D6B9324D9B50A367DDB806B265FB67C6DBFB0106C245F942
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -8,6 +8,7 @@
 package com.tiptech.tipqaservices.dto;
 
 //import com.tiptech.tipqadatamodel.domain.GUiCustomRecords;
+import com.tiptech.tipqadatamodel.dto.CustomElementDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 
 public class CustomElementCreateResponseDTO extends BaseDTO {

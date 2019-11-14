@@ -1,3 +1,4 @@
+// LINT_TAG FE1C1C8E81E2C4D7A4A2A88036C2DE81A9120FF7D8104FD0E24348D8B1DDF999
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,19 +21,23 @@ import org.springframework.transaction.annotation.Transactional;
  * @author Anand
  */
 @Repository(value = "CalineClsDAO")
-@Transactional
 public class CalineClsDAO {
-    
+
     @Autowired
     private SessionFactory sessionFactory;
     
-     public List<CalineCls> getCaClosureForCa (String businessUnit, Long casn){
+    @Transactional
+    public List<CalineCls> getCaClosureForCa(String businessUnit, Long casn) {
         Session session = sessionFactory.getCurrentSession();
+        return getCaClosureForCa(session, businessUnit, casn);
+    }
+
+    public List<CalineCls> getCaClosureForCa(Session session, String businessUnit, Long casn) {
         Criteria ca = session.createCriteria(CalineCls.class);
         ca.add(Restrictions.eq("businessUnit", businessUnit));
         ca.add(Restrictions.eq("casn", casn));
-        List<CalineCls> CaClosure = ca.list();   
+        List<CalineCls> CaClosure = ca.list();
         return CaClosure;
-      }
-    
+    }
+
 }

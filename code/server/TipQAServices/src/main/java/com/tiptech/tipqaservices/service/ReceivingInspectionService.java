@@ -1,4 +1,4 @@
-// LINT_TAG 4FA2091A50E1FF6E571C2822DA3772F355F206F90E56AC7503ADC1283149335E
+// LINT_TAG 33522AAE7FCE445559A3FBC3ECD438FD5B9E70AC8219164BBE7D52C21437BA64
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -84,7 +84,6 @@ import com.tiptech.tipqadatamodel.domain.RiSetup;
 import com.tiptech.tipqadatamodel.domain.RiSkipLotTmpl;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.RiTransactHist;
-import com.tiptech.tipqadatamodel.domain.RiTransactExt;
 import com.tiptech.tipqadatamodel.domain.SrReceiver;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -1989,7 +1988,45 @@ public class ReceivingInspectionService {
                     partGroup = itemMaster.getPartGroup();
                 }
             }
-            
+            /**
+             * 11/08: Refactored code to ensure PO Clauses and Part Group Clause relations
+             * are respected and loaded during Initiation.
+             * Still needs a TABster review.
+             */
+            Set<String> clauses = new HashSet<>();
+            List<PoLineClauseCodeRelationDTO> poClauses = null;
+            List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
+            if (StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
+                poClauses = receivingDAO.getPoLineClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
+            }
+            if (StringUtils.isNotEmpty(riRecord.getPartGroup())) {
+                pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(session, riRecord.getPartGroup(), buList);
+            }
+
+            // Clauses
+            if (req.isInitialize()) {
+                if (poClauses != null) {
+                    for (PoLineClauseCodeRelationDTO poDto : poClauses) {
+                        if (clauses.contains(poDto.getClauseCode())) {
+                            continue;
+                        }
+                        copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
+                        clauses.add(poDto.getClauseCode());
+                    }
+                }
+                if (pgrpClauses != null) {
+                    for (PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
+                        if (clauses.contains(pgDto.getClauseCode())) {
+                            continue;
+                        }
+                        copyClause(session, riRecord.getRisn(), businessUnit, pgDto.getClauseCode(), pgDto.getClauseMtsn(), pgDto.getOrigBusinessUnit(), pgDto.getAttachmentGrp());
+                        clauses.add(pgDto.getClauseCode());
+                    }
+                }
+            }
+            /**
+             * 
+             */
             List<InspectionPlanDTO> res = getCriteriaList(session, buList, riSetup, riRecord);
             if(res == null || res.isEmpty()) {
                 // get default?
@@ -2028,18 +2065,7 @@ public class ReceivingInspectionService {
                     return response;
                 }
             }
-            Set<String> clauses = new HashSet<>();
-            List<PoLineClauseCodeRelationDTO> poClauses = null;
-            List<PartGroupClauseCodeRelationDTO> pgrpClauses = null;
-
-            if(req.isInitialize()) {
-                if(StringUtils.isNotEmpty(riRecord.getPoNumber()) && riRecord.getLineNumber() != null) {
-                    poClauses = receivingDAO.getPoLineClauseCodes(session, buList, riRecord.getPoNumber(), riRecord.getLineNumber(), riRecord.getReleaseNum());
-                }
-                if(StringUtils.isNotEmpty(riRecord.getPartGroup())) {
-                    pgrpClauses = gPartGroupDAO.listPartGroupClauseCodeRelations(session, riRecord.getPartGroup(), buList);
-                }
-            }
+            
             String busUnit;
             if("T".equals(gBusinessUnit.getControlInspectionsAtMbu()) && gBusinessUnit.getParentBu() != null) {
                 busUnit = gBusinessUnit.getParentBu();
@@ -2095,27 +2121,7 @@ public class ReceivingInspectionService {
             //Remove the hidden criteria
             removeHiddenCriteria(res);
 
-            // Clauses
-            if(req.isInitialize()) {
-                if(poClauses != null) {
-                    for(PoLineClauseCodeRelationDTO poDto : poClauses) {
-                        if(clauses.contains(poDto.getClauseCode())) {
-                            continue;
-                        }
-                        copyClause(session, riRecord.getRisn(), businessUnit, poDto.getClauseCode(), poDto.getClauseMtsn(), poDto.getOrigBusinessUnit(), poDto.getAttachmentGrp());
-                        clauses.add(poDto.getClauseCode());
-                    }
-                }
-                if(pgrpClauses != null) {
-                    for(PartGroupClauseCodeRelationDTO pgDto : pgrpClauses) {
-                        if(clauses.contains(pgDto.getClauseCode())) {
-                            continue;
-                        }
-                        copyClause(session, riRecord.getRisn(), businessUnit, pgDto.getClauseCode(), pgDto.getClauseMtsn(), pgDto.getOrigBusinessUnit(), pgDto.getAttachmentGrp());
-                        clauses.add(pgDto.getClauseCode());
-                    }
-                }
-            }
+
 
         } else {
             // Pull from RI_RESULT
@@ -5254,17 +5260,19 @@ public class ReceivingInspectionService {
     public void updateInventoryOnInspectionComplete(RiRecord ri, List<RiTransact> transactList, String businessUnit) {
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(businessUnit);
         List<TcmInventory> inventoryList = new ArrayList<>();
-        for(RiTransact transact: transactList) {
-            TcmInventory inventory = tcmInventoryDAO.getAssociatedInventoryForTransact(transact.getRiTransactPk(), businessUnitList);
-            if(inventory != null) {
-                inventory.setInspectedBy(ri.getInspBy());
-                inventory.setDateReceiverCompleted(ri.getDateCompleted());
-                inventory.setInspectedBy(ri.getInspBy());
-                inventory.setReceiverDisposition(transact.getAction());
-                inventoryList.add(inventory);
+        if(transactList != null) {
+            for(RiTransact transact: transactList) {
+                TcmInventory inventory = tcmInventoryDAO.getAssociatedInventoryForTransact(transact.getRiTransactPk(), businessUnitList);
+                if(inventory != null) {
+                    inventory.setInspectedBy(ri.getInspBy());
+                    inventory.setDateReceiverCompleted(ri.getDateCompleted());
+                    inventory.setInspectedBy(ri.getInspBy());
+                    inventory.setReceiverDisposition(transact.getAction());
+                    inventoryList.add(inventory);
+                }
             }
+            tcmInventoryDAO.saveOrUpdateObjects(inventoryList);
         }
-        tcmInventoryDAO.saveOrUpdateObjects(inventoryList);
     }
     
     public AssociatedInventoryResponseDTO validateInspectionCompleteForInventoryList(RiResultSaveRequestDTO req) {
@@ -5301,23 +5309,12 @@ public class ReceivingInspectionService {
         return response;
     }
     
-    public List<Object> addInventoryAndRiTransactExt(RiTransact savedRiTransact, List<Object> saveObjectList, String inventoryItemNumber, String inspectedBy, List<String> buList) throws SQLException {
+    public List<Object> updateInventoryByRiTransact(RiTransact savedRiTransact, List<Object> saveObjectList, String inventoryItemNumber, String inspectedBy, List<String> buList) throws SQLException {
         TcmInventory inventoryToSave = tcmInventoryDAO.getTCMInventoryRecord(buList, inventoryItemNumber, "A");
             
         inventoryToSave.setReceiverNumber(savedRiTransact.getReceiverNum());
-//        inventoryToSave.setDateReceiverCompleted(dateUtils.getCurrentDBDate());
-//        inventoryToSave.setInspectedBy(inspectedBy);
-//        inventoryToSave.setCertificateNumber(certNum);
         inventoryToSave.setReceiverDisposition(savedRiTransact.getAction());
-
-        RiTransactExt riTransactExt = new RiTransactExt();
-        riTransactExt.setBusinessUnit(savedRiTransact.getBusinessUnit());
-        riTransactExt.setInventoryItemNumber(inventoryToSave.getInventoryItemNumber());
-        riTransactExt.setRiTransactPk(savedRiTransact.getRiTransactPk());
-
         saveObjectList.add(inventoryToSave);
-        saveObjectList.add(riTransactExt);
-        riTransactDAO.updateHistForTransactExt(inventoryToSave.getInventoryItemNumber(), savedRiTransact.getRiTransactPk());
         return saveObjectList;
     }
     
@@ -5336,8 +5333,9 @@ public class ReceivingInspectionService {
             newTransact.setRevision(1L);
             newTransact.setQtySn(BigDecimal.ONE);
             newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+            newTransact.setInventoryItemNumber(inventoryList.get(currentInventoryIndex));
             RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
-            saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
+            saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
             
             currentInventoryIndex ++;
             remainingRequired --;
@@ -5348,8 +5346,9 @@ public class ReceivingInspectionService {
             if(currentQtySn.compareTo(BigDecimal.ONE) == 0) {
                 sourceTransact.setQtySn(currentQtySn);
                 sourceTransact.setRevision(sourceTransact.getRevision() + 1);
+                sourceTransact.setInventoryItemNumber(inventoryList.get(currentInventoryIndex));
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(sourceTransact);
-                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
+                saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
                 currentInventoryIndex ++;
             } else {
                 RiTransact newTransact = new RiTransact();
@@ -5357,8 +5356,9 @@ public class ReceivingInspectionService {
                 newTransact.setRevision(1L);
                 newTransact.setQtySn(BigDecimal.ONE);
                 newTransact.setDateTransact(dateUtils.getCurrentDBDate());
+                newTransact.setInventoryItemNumber(inventoryList.get(currentInventoryIndex));
                 RiTransact savedRiTransact = riTransactDAO.saveRiTransact(newTransact);
-                saveObjectList = addInventoryAndRiTransactExt(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
+                saveObjectList = updateInventoryByRiTransact(savedRiTransact, saveObjectList, inventoryList.get(currentInventoryIndex), inspectedBy, buList);
                 
                 currentQtySn = currentQtySn.subtract(BigDecimal.ONE);
                 sourceTransact.setQtySn(currentQtySn);

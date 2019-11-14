@@ -1,9 +1,13 @@
+// LINT_TAG 205A5EB3C4A7CBBE2E22FA426103428952B7702C823D9FCE3AD0C80A93973E0
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
 package com.tiptech.tipqadatamodel.dto;
+
+//import com.tiptech.tipqadatamodel.domain.SnCustomData;
+import java.util.List;
 
 /**
  *
@@ -15,6 +19,24 @@ public class SFEInstructionDTO {
     private String attachmentGrpBusinessUnit;
     private String memoText;
     private AttachmentResponseDTO attatchment;
+    //private List<SnCustomData> customElementsData;
+    private List<CustomElementDTO> customElementsData;
+
+    public List<CustomElementDTO> getCustomElementsData() {
+        return customElementsData;
+    }
+
+    public void setCustomElementsData(List<CustomElementDTO> customElementsData) {
+        this.customElementsData = customElementsData;
+    }
+
+//    public List<SnCustomData> getCustomElementsData() {
+//        return customElementsData;
+//    }
+//
+//    public void setCustomElementsData(List<SnCustomData> customElementsData) {
+//        this.customElementsData = customElementsData;
+//    }
 
     public String getAttachmentGrpBusinessUnit() {
         return attachmentGrpBusinessUnit;

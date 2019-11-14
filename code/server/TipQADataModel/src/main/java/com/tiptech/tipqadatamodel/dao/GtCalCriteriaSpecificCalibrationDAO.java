@@ -1,4 +1,4 @@
-// LINT_TAG 200E47F250A9C8B95D3EC76C582ABED7D41CCFFA77CA6ABC118A55F6FAAF7B4A
+// LINT_TAG C130B74D62FA1F7FB8A22F424D64364EBCEA96183C0D4D580F5FC649E9D98829
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GtCritRequiredTools;
@@ -14,6 +14,7 @@ import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import static java.util.Objects.isNull;
 import org.hibernate.Criteria;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -263,12 +264,14 @@ public class GtCalCriteriaSpecificCalibrationDAO extends BaseDAO {
             BeanUtils.copyProperties(gtCalCriteria, gtCommCritHist, excluded);
             gtCommCritHist.setInstMtsn(memoHistMtsn);
             session.save(gtCommCritHist);
-            for(GtCritRequiredTools item: reqToolsList){
-                item.setCritCode(gtCalCriteria.getCritCode());
-                item.setCritSn(gtCalCriteria.getCritSn());
-                item.setCritRev(gtCalCriteria.getCritRev());
-                item.setBusinessUnit(gtCalCriteria.getBusinessUnit());
-                session.save(item);
+            if(!isNull(reqToolsList)){
+                for(GtCritRequiredTools item: reqToolsList){
+                    item.setCritCode(gtCalCriteria.getCritCode());
+                    item.setCritSn(gtCalCriteria.getCritSn());
+                    item.setCritRev(gtCalCriteria.getCritRev());
+                    item.setBusinessUnit(gtCalCriteria.getBusinessUnit());
+                    session.save(item);
+                }
             }
             transaction.commit();
             session.close();

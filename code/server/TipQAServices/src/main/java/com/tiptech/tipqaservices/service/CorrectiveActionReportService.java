@@ -1,4 +1,4 @@
-// LINT_TAG D497CD7CEC2E0BB1291A720BC2226DA07A55715195207909C031B03DF3865EBC
+// LINT_TAG 6EFE6FE86E61E9590D6E65276625D7A1AC5346EEA351BCE7CB60E01257A6960D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -13,6 +13,7 @@ import com.tiptech.tipqadatamodel.dao.CalineCaCoDAO;
 import com.tiptech.tipqadatamodel.dao.CalineClsDAO;
 import com.tiptech.tipqadatamodel.dao.CalineDDAO;
 import com.tiptech.tipqadatamodel.dao.CorrectiveActionDAO;
+import com.tiptech.tipqadatamodel.dao.InterfaceDAO;
 import com.tiptech.tipqadatamodel.dao.SupplierMasterDAO;
 import com.tiptech.tipqadatamodel.domain.CAtoNCRelationDTO;
 import com.tiptech.tipqadatamodel.domain.CaAging;
@@ -27,6 +28,8 @@ import com.tiptech.tipqadatamodel.domain.CalineCaCo;
 import com.tiptech.tipqadatamodel.domain.CalineCls;
 import com.tiptech.tipqadatamodel.domain.CalineD;
 import com.tiptech.tipqadatamodel.domain.Correct;
+import com.tiptech.tipqadatamodel.domain.TEmailOptions;
+import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
@@ -57,6 +60,7 @@ import com.tiptech.tipqadatamodel.dto.CaToAmRelationDTO;
 import com.tiptech.tipqadatamodel.dto.CaToChRelationDTO;
 import com.tiptech.tipqadatamodel.dto.LabelValuePairDTO;
 import com.tiptech.tipqadatamodel.dto.SiteDetailsResultDTO;
+import com.tiptech.tipqadatamodel.dto.VendorContactDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
@@ -72,6 +76,7 @@ import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
+import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -95,7 +100,9 @@ import java.util.Map;
 import static java.util.Objects.isNull;
 import java.util.stream.Collectors;
 import java.util.zip.ZipOutputStream;
+import javax.activation.DataSource;
 import javax.imageio.ImageIO;
+import javax.mail.util.ByteArrayDataSource;
 import javax.servlet.ServletContext;
 import net.sf.jasperreports.engine.JREmptyDataSource;
 import net.sf.jasperreports.engine.JRException;
@@ -103,10 +110,14 @@ import net.sf.jasperreports.engine.JasperFillManager;
 import net.sf.jasperreports.engine.JasperPrint;
 import net.sf.jasperreports.engine.data.JRBeanCollectionDataSource;
 import org.apache.commons.io.FileUtils;
+import org.apache.commons.lang3.StringUtils;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service(value = "CorrectiveActionReportService")
 @Scope("singleton")
@@ -149,38 +160,118 @@ public class CorrectiveActionReportService {
     private CaTypeDAO caTypeDAO;
     
     @Autowired
+    private InterfaceDAO interfaceDAO;
+    
+    @Autowired
+    private SessionFactory sessionFactory;
+    
+    @Autowired
     private SupplierMasterDAO supplierMasterDAO;
+    
+    @Autowired
+    private SupplierMasterService supplierMasterService;
     
     @Autowired
     private AttachmentsService attachmentService;
    
+    private boolean emailReport(Session session, long casn, String busUnit, ReportResponseDTO pdf, String reportType) {
+        boolean result = false;
+        try {
+            List<String> buList = businessUnitService.getChildrenOrParentBusinessUnits(session, busUnit);
+            
+            Correct ca = correctiveActionDAO.getCaRecords(session, busUnit, casn);
+            String supplier = ca.getCaSupplier();
+            if(StringUtils.isEmpty(supplier)) {
+                return false;
+            }
+            CaProcessReportFullDTO pr = correctiveActionDAO.getCaProcessReport(session, reportType, buList);
+            if(pr == null || StringUtils.isBlank(pr.getMassEmailSelection()) ) {
+                return false;
+            }
+            String siteCode = ca.getSiteCode();
+            VendorContactDTO dto = supplierMasterService.getReportEmail(session, supplier, siteCode, busUnit, pr.getMassEmailSelection());
+            
+            String toEmail = null;
+            String toUser = "";
+            if (dto != null) {
+                if("Q".equals(pr.getMassEmailSelection())) {
+                    toEmail = dto.getContact2Email();
+                    toUser = dto.getContact2();
+                }
+                if("R".equals(pr.getMassEmailSelection())) {
+                    toEmail = dto.getvQualEmail();
+                    toUser = StringHelper.getConcatenatedString(dto.getvQualFirst(), dto.getvQualLast());
+                }
+            }
+            
+            if(StringUtils.isEmpty(toEmail)) {
+                return false;
+            }
+
+            AgentInfoDTO agentInfo = interfaceDAO.getAgentInfo(session, ca.getBusinessUnit(), "CRONS", "EMAIL", "CRONS");
+            TEmailOptions emailOptions = new TEmailOptions();
+            if(agentInfo != null && agentInfo.getAgentOptions() != null && agentInfo.getAgentOptions().tEmailOptions != null) {
+                emailOptions = agentInfo.getAgentOptions().tEmailOptions;
+            }
+            
+            DataSource source = new ByteArrayDataSource(pdf.getAttachment(), "application/pdf");
+            
+            String body = pr.getCaHeaderMessage();
+            
+            Date today = new Date();
+
+            javax.mail.Session msession
+                    = NotificationService.createEmailSession(
+                            emailOptions.smtpServer,
+                            emailOptions.smtpPort == null ? "" : emailOptions.smtpPort.toString(),
+                            emailOptions.smtpUserName,
+                            emailOptions.decryptPassword(emailOptions.smtpPwd),
+                            Boolean.parseBoolean(emailOptions.smtpUserAuth),
+                            Boolean.parseBoolean(emailOptions.smtpUseTLS)
+                    );
+
+
+            //sendMultiPart(Session session, String fromEmail, String userName, String toEmail, String subject, String body, Date sentDate, DataSource source, String fileName)
+            NotificationService.sendMultiPart(msession, pr.getCaHeaderFrom(), "", toEmail, toUser, pr.getCaHeaderSubject(), body, today, source, pdf.getFilename());
+
+            result = true;
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return result;
+    }
     
+    @Transactional
     public ReportResponseDTO generateCorrectiveActionReport(CaReportRequestDTO request) throws JRException, IOException, Exception {
         ReportResponseDTO response = new ReportResponseDTO();
-        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
+        Session session = sessionFactory.getCurrentSession();
+        int unsent = 0;
+        
+        List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(session, request.getBusinessUnit());
         //get report header dto
-        CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(request.getReportType(), businessUnitList);
+        CaProcessReportFullDTO reportType = correctiveActionDAO.getCaProcessReport(session, request.getReportType(), businessUnitList);
         if("T".equals(reportType.getAddPageHeader())){
-            reportType.setPageHeaderText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getPageHeaderMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml()));
+            reportType.setPageHeaderText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getPageHeaderMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         if("T".equals(reportType.getShowIntroMtsn())){
-            reportType.setIntroText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getIntroMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml()));
+            reportType.setIntroText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getIntroMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         if("T".equals(reportType.getAddPageFooter())){
-            reportType.setPageFooterText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getPageFooterMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml()));
+            reportType.setPageFooterText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getPageFooterMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         if("T".equals(reportType.getShowCloseMtsn())){
-            reportType.setCloseText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", reportType.getCloseMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit()).getMemoHtml()));
+            reportType.setCloseText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getCloseMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         
         if(request.getReportOption().equals("selectedCurCa") || ((request.getReportOption().equals("allCaInCq") && request.getCasnList().size() == 1) || (request.getReportOption().equals("selectedCa") && request.getCasnList().size() == 1))) {
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
             HashMap<String, byte[]> attatchmentsList = new HashMap<>();
-            JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, reportType, attatchmentsList); 
+            JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attatchmentsList); 
             if(request.isPrintRelatedAttachments() && attatchmentsList.size() > 0) {
                 ReportResponseDTO responseRelatedAttachments = new ReportResponseDTO();
                 reportService.exportToPdf(jasperPrint, responseRelatedAttachments, "CA Process Report.pdf");
+                
                 String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"CaProcReport";
                 File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
                 String strDate = getCurrentLocalDateTimeStamp();
@@ -225,10 +316,21 @@ public class CorrectiveActionReportService {
                 }
                 
             } else {
-                reportService.exportToPdf(jasperPrint, response, "CA Process Report.pdf");
+                ReportResponseDTO responsePdf = new ReportResponseDTO();
+                reportService.exportToPdf(jasperPrint, responsePdf, "CA Process Report.pdf");
+                //mail to?
+                boolean emailSent = false;
+                if (request.isUseEmail()) {
+                    long casn = request.getCasnList().get(0);
+                    emailSent = emailReport(session, casn, request.getBusinessUnit(), responsePdf, request.getReportType());
+                }
+                if(!emailSent) {
+                    response = responsePdf;
+                    unsent++;
+                }
             }
             
-        } else if (request.getReportOption().equals("allCaInCq") || request.getReportOption().equals("selectedCa")){            
+        } else if (request.getReportOption().equals("allCaInCq") || request.getReportOption().equals("selectedCa")) {            
             String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
             String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"CaProcReport";
@@ -239,63 +341,74 @@ public class CorrectiveActionReportService {
             String actualfolderPath = reportTempFolder+File.separator + folderName;
             File file = new File(actualfolderPath);
             if(file.mkdirs() && parentFolder.exists() && parentFolder.canWrite()) {
-                for(Long req : request.getCasnList()){
-                    request.setCasn(req);
+                for(Long casn : request.getCasnList()){
+                    request.setCasn(casn);
                     HashMap<String, byte[]> attatchmentsList = new HashMap<>();
-                    JasperPrint jasperPrint = this.fillJasperReport(compiledReportFilePath, request, reportType, attatchmentsList);
-                    ReportResponseDTO responseRelatedAttachments = new ReportResponseDTO();
-                    reportService.exportToPdf(jasperPrint, responseRelatedAttachments, request.getCaNumber() +"_"+"CA Process Report.pdf");
-                    String insideFolderName = responseRelatedAttachments.getFilename().replace(".pdf","");
-                    File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
-                    if(insideFolder.mkdir()) {
-                        OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
-                                +File.separator + responseRelatedAttachments.getFilename());
-                        pdfOutStream.write(responseRelatedAttachments.getAttachment());
-                        pdfOutStream.close();
-                        for (Map.Entry attach : attatchmentsList.entrySet()) {
-                            OutputStream attachOutStream = null;
-                            try {
-                                attachOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
-                                        + File.separator + (String) attach.getKey());
-                                if (attach != null && attach.getValue() != null) {
-                                    attachOutStream.write((byte[]) attach.getValue());
-                                }
-                                attachOutStream.close();
-                            } catch (FileNotFoundException fnfe) {
-                                fnfe.printStackTrace(); //File does not exist
-                                if (attachOutStream != null) {
+                    JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attatchmentsList);
+                    ReportResponseDTO responsePdf = new ReportResponseDTO();
+                    reportService.exportToPdf(jasperPrint, responsePdf, request.getCaNumber() +"_"+"CA Process Report.pdf");
+                    
+                    boolean emailSent = false;
+                    if (request.isUseEmail()) {
+                        emailSent = emailReport(session, casn, request.getBusinessUnit(), responsePdf, request.getReportType());
+                    }
+                    if(!emailSent) {
+                        unsent++;
+                    
+                        String insideFolderName = responsePdf.getFilename().replace(".pdf","");
+                        File insideFolder = new File(actualfolderPath + File.separator + insideFolderName);
+                        if(insideFolder.mkdir()) {
+                            OutputStream pdfOutStream = new FileOutputStream(actualfolderPath+ File.separator + insideFolderName
+                                    +File.separator + responsePdf.getFilename());
+                            pdfOutStream.write(responsePdf.getAttachment());
+                            pdfOutStream.close();
+                            for (Map.Entry attach : attatchmentsList.entrySet()) {
+                                OutputStream attachOutStream = null;
+                                try {
+                                    attachOutStream = new FileOutputStream(actualfolderPath + File.separator + insideFolderName
+                                            + File.separator + (String) attach.getKey());
+                                    if (attach != null && attach.getValue() != null) {
+                                        attachOutStream.write((byte[]) attach.getValue());
+                                    }
                                     attachOutStream.close();
+                                } catch (FileNotFoundException fnfe) {
+                                    fnfe.printStackTrace(); //File does not exist
+                                    if (attachOutStream != null) {
+                                        attachOutStream.close();
+                                    }
+                                    attachOutStream = null;
                                 }
-                                attachOutStream = null;
                             }
+                        } else {
+                            //TODO
+                            throw new IOException("No write permission");
                         }
-                    } else {
-                        //TODO
-                        throw new IOException("No write permission");
                     }
                 }
-                ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
-                reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
-                reportZip.close();
-                File zipFile = new File(actualfolderPath+".zip");
-                byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
-                response.setAttachment(zipByteArr);
-                response.setFilename(zipFileName+".zip");
-                if (file.exists()) {
-                    FileUtils.forceDelete(file);
-                }
-                if (zipFile.exists()) {
-                    FileUtils.forceDelete(zipFile);
+                if (unsent > 0) {
+                    ZipOutputStream reportZip = new ZipOutputStream(new FileOutputStream(actualfolderPath+".zip"));
+                    reportService.convertToZipIncludingSubFolders(file, reportZip, actualfolderPath);
+                    reportZip.close();
+                    File zipFile = new File(actualfolderPath+".zip");
+                    byte[] zipByteArr = Files.readAllBytes(zipFile.toPath());
+                    response.setAttachment(zipByteArr);
+                    response.setFilename(zipFileName+".zip");
+                    if (file.exists()) {
+                        FileUtils.forceDelete(file);
+                    }
+                    if (zipFile.exists()) {
+                        FileUtils.forceDelete(zipFile);
+                    }
                 }
             }            
         } else if(request.getReportOption().equals("listOfAllCa")) {
-            response = generateCorrtiveActionListingResultReport(request.getCasnList(), businessUnitList);
+            response = generateCorrtiveActionListingResultReport(session, request.getCasnList(), businessUnitList);
         }
         return response;
     }
     
-    private ReportResponseDTO generateCorrtiveActionListingResultReport(List<Long> caSnList, List<String> businessUnitList) throws JRException{
-        List<Correct> caRecordList = correctiveActionDAO.getCorrectiveActionList(caSnList, businessUnitList);
+    private ReportResponseDTO generateCorrtiveActionListingResultReport(Session session, List<Long> caSnList, List<String> businessUnitList) throws JRException{
+        List<Correct> caRecordList = correctiveActionDAO.getCorrectiveActionList(session, caSnList, businessUnitList);
 
         JRBeanCollectionDataSource caRecordListSource = new JRBeanCollectionDataSource(caRecordList);
 
@@ -313,8 +426,8 @@ public class CorrectiveActionReportService {
         return response;
     }
 
-    private JasperPrint fillJasperReport(String compiledReportFilePath, CaReportRequestDTO request, CaProcessReportFullDTO reportType, Map<String, byte[]> attatchmentsList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
-        Correct caRecord = correctiveActionDAO.getCaRecords(request.getBusinessUnit(), request.getCasn());
+    private JasperPrint fillJasperReport(Session session, String compiledReportFilePath, CaReportRequestDTO request, CaProcessReportFullDTO reportType, Map<String, byte[]> attatchmentsList) throws IOException, JRException, IllegalArgumentException, IllegalAccessException, SQLException {        
+        Correct caRecord = correctiveActionDAO.getCaRecords(session, request.getBusinessUnit(), request.getCasn());
         request.setCaNumber(caRecord.getCanumber());
         String webAppContextPath = context.getRealPath("");
         String fileForLabels = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.properties";
@@ -352,8 +465,8 @@ public class CorrectiveActionReportService {
         //CA Approval Data        
         List<CaAppr> approvalRows = new ArrayList<>();
         List<String> approvalAttachments = new ArrayList<>();
-        fillApprovalData(approvalRows, approvalAttachments, caRecord, attatchmentsList, request);
-        String approvalComments = (StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caRecord.getApprovalMtsn())? 0 : caRecord.getApprovalMtsn()), caRecord.getBusinessUnit()).getText()));
+        fillApprovalData(session, approvalRows, approvalAttachments, caRecord, attatchmentsList, request);
+        String approvalComments = (StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(caRecord.getApprovalMtsn())? 0 : caRecord.getApprovalMtsn()), caRecord.getBusinessUnit(), false).getText()));
         if("T".equals(reportType.getShowBlankWa()) && isNull(approvalRows) || approvalRows.size() == 0){
             CaAppr showBlankAppr = new CaAppr();
             approvalRows.add(showBlankAppr);
@@ -362,7 +475,7 @@ public class CorrectiveActionReportService {
         
         //CA Closure Data        
         ArrayList<CaProcessReportDTO> caClosureData = new ArrayList<>();
-        fillCaClosure(caClosureData, caRecord, reportLabels, attatchmentsList, request);
+        fillCaClosure(session, caClosureData, caRecord, reportLabels, attatchmentsList, request);
         if("T".equals(reportType.getShowBlankWcl()) && isNull(caClosureData) || caClosureData.size() == 0){
             CaProcessReportDTO showBlankCls = new CaProcessReportDTO();
             caClosureData.add(showBlankCls);
@@ -370,12 +483,12 @@ public class CorrectiveActionReportService {
         JRBeanCollectionDataSource caClosureDataSource = new JRBeanCollectionDataSource(caClosureData);
         
         //CA Action History Data        
-        List<CaAging> actionHistoryData = fillActionHistory(caRecord);
+        List<CaAging> actionHistoryData = fillActionHistory(session, caRecord);
         JRBeanCollectionDataSource caActionHistoryDataSource = new JRBeanCollectionDataSource(actionHistoryData);
         
         //CA Task Plan Data        
         ArrayList<CaTaskPlanReportDTO> caTaskPlanData = new ArrayList<>();
-        fillTaskPlanData(caTaskPlanData, caRecord, attatchmentsList, request);
+        fillTaskPlanData(session, caTaskPlanData, caRecord, attatchmentsList, request);
         JRBeanCollectionDataSource caTaskPlanDataSource = new JRBeanCollectionDataSource(caTaskPlanData);
         
         
@@ -394,7 +507,7 @@ public class CorrectiveActionReportService {
         if("N".equals(reportType.getCaRptIntExt()) && !StringHelper.isNullorEmpty(caRecord.getCaSupplier())){
             parameters.put("supplierName", caRecord.getCaSupplier());
             if(!StringHelper.isNullorEmpty(caRecord.getSiteCode())){
-                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(caRecord.getBusinessUnit(), caRecord.getCaSupplier(), caRecord.getSiteCode());
+                SiteDetailsResultDTO site = supplierMasterDAO.getSiteDetails(session, caRecord.getBusinessUnit(), caRecord.getCaSupplier(), caRecord.getSiteCode());
                 parameters.put("supplierAddress", site.getAdd1());
                 parameters.put("supplierState", site.getCity() + ", " + site.getState() + " " + site.getZip()); 
             } 
@@ -682,9 +795,9 @@ public class CorrectiveActionReportService {
         }
     }
      
-    private void fillCaClosure(List<CaProcessReportDTO> response, Correct caRecord, Map<String,String> reportLabels, Map<String, byte[]> attachmentList, CaReportRequestDTO request) throws IllegalArgumentException, IllegalAccessException, SQLException {
+    private void fillCaClosure(Session session, List<CaProcessReportDTO> response, Correct caRecord, Map<String,String> reportLabels, Map<String, byte[]> attachmentList, CaReportRequestDTO request) throws IllegalArgumentException, IllegalAccessException, SQLException {
         
-        List<CalineCls> caClosure = calineClsDAO.getCaClosureForCa(caRecord.getBusinessUnit(), caRecord.getCasn());
+        List<CalineCls> caClosure = calineClsDAO.getCaClosureForCa(session, caRecord.getBusinessUnit(), caRecord.getCasn());
         for(CalineCls caLetter : caClosure){
             CaProcessReportDTO letter = new CaProcessReportDTO();
             letter.setLetter(caLetter.getCaLetter());
@@ -696,17 +809,17 @@ public class CorrectiveActionReportService {
             
             letter.setLetterContents1(letterContent1);
             letter.setLetterContents2(letterContent2);
-            letter.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caLetter.getClosureMtsn())? 0 : caLetter.getClosureMtsn()), caRecord.getBusinessUnit()).getText()));
+            letter.setDescriptionText1(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(caLetter.getClosureMtsn())? 0 : caLetter.getClosureMtsn()), caRecord.getBusinessUnit(), false).getText()));
             //Todo attachments
             if(!isNull(caLetter.getAttachmentGrp()) && (caLetter.getAttachmentGrp() > 0)){
-                letter.setAttachmentNames1(reportService.getAttachmentFileNameList(caLetter.getAttachmentGrp(), caLetter.getBusinessUnit(), "A", "CA"));
+                letter.setAttachmentNames1(reportService.getAttachmentFileNameList(session, caLetter.getAttachmentGrp(), caLetter.getBusinessUnit(), "A", "CA"));
             }
             //letter.setAttachmentNames1(attachments);
             response.add(letter);
             if(request.isPrintRelatedAttachments() && !isNull(caLetter.getAttachmentGrp()) && (caLetter.getAttachmentGrp() > 0)){  
-                List<AttachmentResponseDTO> attachmentList1 = attachmentService.getAttachmentList(new AttachmentRequestDTO("CA", "A", caLetter.getAttachmentGrp(), caLetter.getBusinessUnit()));
+                List<AttachmentResponseDTO> attachmentList1 = attachmentService.getAttachmentList(session, new AttachmentRequestDTO("CA", "A", caLetter.getAttachmentGrp(), caLetter.getBusinessUnit()));
                 for(AttachmentResponseDTO list : attachmentList1) {
-                    AttachmentResponseDTO contents = attachmentService.getAttachment(new AttachmentRequestDTO("CA", "A", caLetter.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
+                    AttachmentResponseDTO contents = attachmentService.getAttachment(session, new AttachmentRequestDTO("CA", "A", caLetter.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
                     attachmentList.put(contents.getFilename(), contents.getAttachment());
                 }
             }
@@ -715,41 +828,41 @@ public class CorrectiveActionReportService {
     
     
         
-    private void fillApprovalData(List<CaAppr> response, List<String> attachments, Correct caRecord, Map<String, byte[]> attachmentList, CaReportRequestDTO request) throws SQLException {
+    private void fillApprovalData(Session session, List<CaAppr> response, List<String> attachments, Correct caRecord, Map<String, byte[]> attachmentList, CaReportRequestDTO request) throws SQLException {
 //        attachments.add("test_attach.abc");
 //        attachments.add("abc.ext");
-           response.addAll(correctiveActionDAO.getCaApprovals(caRecord.getCasn(), caRecord.getBusinessUnit()));
+           response.addAll(correctiveActionDAO.getCaApprovals(session, caRecord.getCasn(), caRecord.getBusinessUnit()));
            if(!isNull(caRecord.getAttachGrpAppr()) && (caRecord.getAttachGrpAppr() > 0)){
-                attachments = reportService.getAttachmentFileNameList(caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit(), "A", "CA");
+                attachments = reportService.getAttachmentFileNameList(session, caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit(), "A", "CA");
            }
         if(request.isPrintRelatedAttachments() && !isNull(caRecord.getAttachGrpAppr()) && (caRecord.getAttachGrpAppr() > 0)){
-            List<AttachmentResponseDTO> attachmentList1 = attachmentService.getAttachmentList(new AttachmentRequestDTO("CA", "A", caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit()));
+            List<AttachmentResponseDTO> attachmentList1 = attachmentService.getAttachmentList(session, new AttachmentRequestDTO("CA", "A", caRecord.getAttachGrpAppr(), caRecord.getBusinessUnit()));
             for(AttachmentResponseDTO list : attachmentList1) {
-                AttachmentResponseDTO contents = attachmentService.getAttachment(new AttachmentRequestDTO("CA", "A", caRecord.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
+                AttachmentResponseDTO contents = attachmentService.getAttachment(session, new AttachmentRequestDTO("CA", "A", caRecord.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
                 attachmentList.put(contents.getFilename(), contents.getAttachment());
             } 
         }
         //Todo add attachments
         if(attachments != null) {}
-     }
-    
-    private List<CaAging> fillActionHistory(Correct caRecord) {
-        return correctiveActionDAO.getCaActionHistoryList(caRecord.getCasn(), caRecord.getBusinessUnit());
     }
     
-    private void fillTaskPlanData(List<CaTaskPlanReportDTO> response, Correct caRecord, Map<String, byte[]> attachmentList, CaReportRequestDTO request) throws SQLException {  
-        List<CaTaskPlan> getCaTaskPlans = caTaskPlanDAO.getCaTaskPlans(caRecord.getBusinessUnit(), caRecord.getCasn(), null);
+    private List<CaAging> fillActionHistory(Session session, Correct caRecord) {
+        return correctiveActionDAO.getCaActionHistoryList(session, caRecord.getCasn(), caRecord.getBusinessUnit());
+    }
+    
+    private void fillTaskPlanData(Session session, List<CaTaskPlanReportDTO> response, Correct caRecord, Map<String, byte[]> attachmentList, CaReportRequestDTO request) throws SQLException {  
+        List<CaTaskPlan> getCaTaskPlans = caTaskPlanDAO.getCaTaskPlans(session, caRecord.getBusinessUnit(), caRecord.getCasn(), null);
         for(CaTaskPlan caTaskPlan : getCaTaskPlans){
             CaTaskPlanReportDTO row = new CaTaskPlanReportDTO();
             BeanUtils.copyProperties(caTaskPlan, row);
-            row.setTaskPlanText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getTaskPlanMtsn())? 0 : caTaskPlan.getTaskPlanMtsn()), caRecord.getBusinessUnit()).getText()));
-            row.setFollowUpText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getFollowupMtsn())? 0 : caTaskPlan.getFollowupMtsn()), caRecord.getBusinessUnit()).getText()));
+            row.setTaskPlanText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getTaskPlanMtsn())? 0 : caTaskPlan.getTaskPlanMtsn()), caRecord.getBusinessUnit(), false).getText()));
+            row.setFollowUpText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", isNull(caTaskPlan.getFollowupMtsn())? 0 : caTaskPlan.getFollowupMtsn()), caRecord.getBusinessUnit(), false).getText()));
             //attachments
             if(!isNull(caTaskPlan.getAttachGrpTaskPlan()) && (caTaskPlan.getAttachGrpTaskPlan() > 0)){
-                row.setTaskPlanAttachmentNames(reportService.getAttachmentFileNameList(caTaskPlan.getAttachGrpTaskPlan(), caTaskPlan.getBusinessUnit(), "A", "CA"));
+                row.setTaskPlanAttachmentNames(reportService.getAttachmentFileNameList(session, caTaskPlan.getAttachGrpTaskPlan(), caTaskPlan.getBusinessUnit(), "A", "CA"));
             }
             if(!isNull(caTaskPlan.getFollowupMtsn()) && (caTaskPlan.getFollowupMtsn() > 0)){
-                row.setFollowUpAttachmentsNames(reportService.getAttachmentFileNameList(caTaskPlan.getFollowupMtsn(), caTaskPlan.getBusinessUnit(), "A", "CA"));
+                row.setFollowUpAttachmentsNames(reportService.getAttachmentFileNameList(session, caTaskPlan.getFollowupMtsn(), caTaskPlan.getBusinessUnit(), "A", "CA"));
             }
             //row.setTaskPlanAttachmentNames(attachments);
             //row.setFollowUpAttachmentsNames(attachments);
@@ -757,7 +870,7 @@ public class CorrectiveActionReportService {
             if(request.isPrintRelatedAttachments() && !isNull(caTaskPlan.getAttachGrpTaskPlan()) && (caTaskPlan.getAttachGrpTaskPlan() > 0)){
                 List<AttachmentResponseDTO> attachmentList1 = attachmentService.getAttachmentList(new AttachmentRequestDTO("CA", "A", caTaskPlan.getAttachGrpTaskPlan(), caTaskPlan.getBusinessUnit()));
                 for(AttachmentResponseDTO list : attachmentList1) {
-                    AttachmentResponseDTO contents = attachmentService.getAttachment(new AttachmentRequestDTO("CA", "A", caTaskPlan.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
+                    AttachmentResponseDTO contents = attachmentService.getAttachment(session, new AttachmentRequestDTO("CA", "A", caTaskPlan.getBusinessUnit(), list.getAtSn(), list.getAtRev()));
                     attachmentList.put(contents.getFilename(), contents.getAttachment());
                 }
             }
@@ -1366,7 +1479,7 @@ public class CorrectiveActionReportService {
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
         Long relationCount = caTypeDAO.getDistinctReportRelation(req.getCaList(), businessUnits);
         if(relationCount == 1){
-            List<CaTypeRptTypeRel> rptRelation = caTypeDAO.getCaType(businessUnits, req.getCaList());
+            List<CaTypeRptTypeRel> rptRelation = caTypeDAO.getCaReportTypeList(businessUnits, req.getCaList());
             for(CaTypeRptTypeRel temp : rptRelation){
                 response.addReportTypeList(temp.getCaRptType());
             }

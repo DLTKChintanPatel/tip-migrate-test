@@ -1,4 +1,4 @@
-// LINT_TAG D8D2CAC407BA7651249D5059E5AA4116B248CBD8FF89386318FF8C17731ABB
+// LINT_TAG 4EEFB69DE7CEBCB5A5C7FAD69E2EA25581EC9C56ED4659F7FBE876274B54E6CC
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -29,17 +29,23 @@ import java.util.Properties;
 import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
+import javax.activation.DataHandler;
+import javax.activation.DataSource;
 import javax.annotation.PostConstruct;
 import javax.mail.AuthenticationFailedException;
 import javax.mail.Authenticator;
+import javax.mail.BodyPart;
 import javax.mail.Message;
 import javax.mail.MessagingException;
+import javax.mail.Multipart;
 import javax.mail.PasswordAuthentication;
 import javax.mail.SendFailedException;
 import javax.mail.Session;
 import javax.mail.Transport;
 import javax.mail.internet.InternetAddress;
+import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
+import javax.mail.internet.MimeMultipart;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jsmpp.InvalidResponseException;
@@ -309,8 +315,37 @@ public class NotificationService {
             msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
             Transport.send(msg);
         } catch (Exception e) {
-	    e.printStackTrace();
-	}
+            e.printStackTrace();
+        }
+    }
+    
+    public static void sendMultiPart(Session session, String fromEmail, String fromUser, String toEmail, String toUser, String subject, String body, Date sentDate, DataSource source, String fileName) throws Exception {
+        MimeMessage msg = new MimeMessage(session);
+        msg.setFrom(new InternetAddress(fromEmail, fromUser));
+        msg.setSubject(subject, "UTF-8");
+        msg.setSentDate(sentDate);
+        InternetAddress[] addresses = InternetAddress.parse(toEmail, false);
+        if (addresses.length == 1) {
+            addresses[0].setPersonal(toUser);
+        }
+        msg.setRecipients(Message.RecipientType.TO, addresses);
+        
+        BodyPart messageBodyPart1 = new MimeBodyPart();
+        messageBodyPart1.setContent(body, "text/html");
+        
+        MimeBodyPart messageBodyPart2 = new MimeBodyPart();
+        messageBodyPart2.setDataHandler(new DataHandler(source));
+        messageBodyPart2.setFileName(fileName);
+        
+        Multipart multipart = new MimeMultipart();
+        multipart.addBodyPart(messageBodyPart1);
+        multipart.addBodyPart(messageBodyPart2);
+
+        msg.setContent(multipart);
+        
+        msg.saveChanges();
+        
+        Transport.send(msg);
     }
     
     /**
@@ -382,7 +417,7 @@ public class NotificationService {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
 //            msg.addHeader("Content-Transfer-Encoding", "8bit");
-            msg.setFrom(new InternetAddress(userName, fromEmail));
+            msg.setFrom(new InternetAddress(fromEmail));
             msg.setSubject(subject, "UTF-8");
             msg.setContent(
                   htmlBody,
@@ -391,6 +426,7 @@ public class NotificationService {
             msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
             Transport.send(msg);
         } catch (SendFailedException ex) {
+            ex.printStackTrace();
             if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
                 throw new Exception("INVALID_EMAIL_ADDRESS");
             }

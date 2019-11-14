@@ -1,4 +1,4 @@
-// LINT_TAG 4350105FB65AFFA5FDFBB3F94C7211478623BA685C0BE831816DED4B4BE6680D
+// LINT_TAG 5B6F60DB85654810096A44A915CEF37BC66A3595DA40C4DE9511D33AE9DBF039
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -19,6 +19,7 @@ import com.tiptech.tipqadatamodel.domain.GPnToOperation;
 import com.tiptech.tipqadatamodel.domain.GProcessCodes;
 import com.tiptech.tipqadatamodel.domain.GSetup;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
+import com.tiptech.tipqadatamodel.dto.ExportItemDTO;
 import com.tiptech.tipqadatamodel.dto.FindPartNumberRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoRequestDTO;
 import com.tiptech.tipqadatamodel.dto.GItemMasterPartInfoResponseDTO;
@@ -43,7 +44,7 @@ import com.tiptech.tipqaservices.dto.SaveItemMasterMassUpdateResponseDTO;
 import com.tiptech.tipqaservices.dto.SaveItemMasterRequestDTO;
 import java.lang.reflect.InvocationTargetException;
 import java.sql.SQLException;
-import java.util.Iterator;
+import java.util.ArrayList;
 import java.util.List;
 import static java.util.Objects.isNull;
 import org.apache.commons.lang3.StringUtils;
@@ -165,13 +166,11 @@ public class ItemMasterService {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("RESULT_EXCEEDED_MAX_RECORD_COUNT");
         }
-        Iterator<GetItemMasterQueryResponseObject> iterator = partNumberList.iterator();
-        while( iterator.hasNext() ){
-            GetItemMasterQueryResponseObject item = iterator.next();
-            if( exportLicenseSvc.exportRestricted(item.getPartNumber(), "", Boolean.TRUE) ) {
-               iterator.remove(); 
-            }
+        List<ExportItemDTO<GetItemMasterQueryResponseObject>> exportCheckList = new ArrayList<>();
+        for(GetItemMasterQueryResponseObject item : partNumberList) {
+            exportCheckList.add(new ExportItemDTO<>(item.getPartNumber(), item.getProprietary(), item.getCountryCode(), item));
         }
+        partNumberList = exportLicenseSvc.filterExportUnrestricted(exportCheckList);
         while (max > 0 && partNumberList.size() > max) {
             partNumberList.remove(max);
         }
