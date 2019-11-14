@@ -1,4 +1,4 @@
-// LINT_TAG 790A617C32F095ACAB848BBE35D75E1322232C687AFD27C86E5C2F333FED0DE8
+// LINT_TAG 7E0EC2AE98578A463477B7A83A892C1E0EBBD338D32D7C7C5C8FE66B91FCCF5A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2629,7 +2629,7 @@ public class InterfaceDeltekToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                         stgRouting.setSupersedePrev("F");
                         stgRouting.setLaunchExternalType("N");
-                        stgRouting.setAltOperation("F");
+                        stgRouting.setAltOperation("N");
 
                         response = stgRoutingDAO.saveRouting(stgRouting, true, logId, agentInfo, logs);
                         if (hostRecordDate.after(currentDate)) {
