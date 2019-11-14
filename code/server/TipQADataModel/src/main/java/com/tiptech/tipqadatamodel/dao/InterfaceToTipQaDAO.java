@@ -1,4 +1,4 @@
-// LINT_TAG 1300567373B5F7603E10CDF7E51000BB84FF453A1969DF68884951AF96F5C1B8
+// LINT_TAG E0FFBCA04517928225AFE3CBE245B059E9EFB9BCDE812B0BA3D47A557E9A04CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -771,6 +771,31 @@ public class InterfaceToTipQaDAO {
                         if ("ORACLE".equals(agentInfo.getMrpType())) {
                             hostItemId = 0L;
                         }
+                        
+                        GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
+
+                        if (itemMasterForBom == null) {
+                            String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
+                            agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
+                            stgBomlower.setrStatus("E");
+                            ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
+
+                            try {
+                                stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
+                            } catch (Exception e) {
+                                errorMessage = e.getMessage();
+                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                        "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
+                            }
+
+                            continue;
+                        }
+                        
+                        String origStgLlPartRev = stgBomlower.getLlPartRev();
+
+                        if (stgBomlower.getLlPartRev() == null) {
+                            stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
+                        }
 
                         snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                 stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
@@ -804,25 +829,6 @@ public class InterfaceToTipQaDAO {
                                 && (!"D".equals(stgBomlower.getTransType()) || stgBomlower.getLlRefDesignator() != null);
 
                         if (shouldProcessSnLower) {
-
-                            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
-
-                            if (itemMasterForBom == null) {
-                                String missingPartNumber = "Part Number " + stgBomlower.getLlPartNumber() + " is missing";
-                                agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, missingPartNumber, logs);
-                                stgBomlower.setrStatus("E");
-                                ErrorHandler.handleError(EnumTypes.AGENT_STAT.WARNING, missingPartNumber, stgBomlower);
-
-                                try {
-                                    stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
-                                } catch (Exception e) {
-                                    errorMessage = e.getMessage();
-                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                            "InterfaceToTipQaDAO.processAgentBom Exception: " + e.getMessage(), logs);
-                                }
-
-                                continue;
-                            }
 
                             snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
                             snBomLower.setLlUlsn(snBomUpper.getUlsn());
@@ -866,6 +872,7 @@ public class InterfaceToTipQaDAO {
                             }
                         }
 
+                        stgBomlower.setLlPartRev(origStgLlPartRev);
                         ErrorHandler.handleError(ErrorHandler.getStat(lowerBomResponse), errorMessage, stgBomlower);
                         stgBomlower.setrStatus(lowerBomResponse ? "C" : "E");
 
