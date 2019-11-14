@@ -1,4 +1,4 @@
-// LINT_TAG 55ED9A9A466F9FE6071EF51B59675DC846DCBF736E9321D7B403153612B15DD4
+// LINT_TAG 7B140AF56B99DEC592AA57ECA9052DB931F7B77757B6915ACB47CECC95CDD7EB
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -111,21 +111,36 @@ public class StgWoPickListDAO {
         return gWoPickList;
     }
     
-    public GWorkOrdersPickList getGWoPickList(String workOrder, String llComponentBomConfigId, String hostOrganization, String batchLotCode, String serialNumber, String businessUnit) {
+    public GWorkOrdersPickList getGWoPickList(StgWoPickList stgWoPickList) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
-        cr.add(Restrictions.eq("businessUnit", businessUnit));
-        cr.add(Restrictions.eq("workOrder", workOrder));
-        cr.add(Restrictions.eq("llComponentBomConfigId", llComponentBomConfigId));
-        cr.add(Restrictions.eq("hostOrganization", hostOrganization));
+        cr.add(Restrictions.eq("businessUnit", stgWoPickList.getBusinessUnit()));
+        cr.add(Restrictions.eq("workOrder", stgWoPickList.getWorkOrder()));
+        cr.add(Restrictions.eq("llComponentBomConfigId", stgWoPickList.getLlComponentBomConfigId()));
+        cr.add(Restrictions.eq("hostOrganization", stgWoPickList.getHostOrganization()));
         cr.add(Restrictions.eq("RStatus", "A"));
         
-        if (!Objects.isNull(batchLotCode)) {
-            cr.add(Restrictions.eq("batchLotCode", batchLotCode));
+        if (!Objects.isNull(stgWoPickList.getBatchLotCode())) {
+            cr.add(Restrictions.eq("batchLotCode", stgWoPickList.getBatchLotCode()));
         }
-        if (!Objects.isNull(serialNumber)) {
-            cr.add(Restrictions.eq("serialNumber", serialNumber));
+        if (!Objects.isNull(stgWoPickList.getSerialNumber())) {
+            cr.add(Restrictions.eq("serialNumber", stgWoPickList.getSerialNumber()));
+        }
+
+        if(!Objects.isNull(stgWoPickList.getProjectId())) {
+            cr.add(Restrictions.eq("projectId", stgWoPickList.getProjectId()));
+        }
+
+        if(!Objects.isNull(stgWoPickList.getTaskId())) {
+            cr.add(Restrictions.eq("taskId", stgWoPickList.getTaskId()));
+        }
+
+        if(!Objects.isNull(stgWoPickList.getLocatorId())) {
+            cr.add(Restrictions.eq("locatorId", stgWoPickList.getLocatorId()));
+        }
+        if(!Objects.isNull(stgWoPickList.getPlanningGroup())) {
+            cr.add(Restrictions.eq("planningGroup", stgWoPickList.getPlanningGroup()));
         }
         
         cr.addOrder(Order.desc("picklistSeqNo"));
@@ -134,12 +149,12 @@ public class StgWoPickListDAO {
         GWorkOrdersPickList gWoPickList = (GWorkOrdersPickList) cr.uniqueResult();
         if (Objects.isNull(gWoPickList)) {
             gWoPickList = new GWorkOrdersPickList();
-            gWoPickList.setWorkOrder(workOrder);
-            gWoPickList.setBusinessUnit(businessUnit);
-            gWoPickList.setHostOrganization(hostOrganization);
-            gWoPickList.setLlComponentBomConfigId(llComponentBomConfigId);
-            gWoPickList.setBatchLotCode(batchLotCode);
-            gWoPickList.setSerialNumber(serialNumber);
+            gWoPickList.setWorkOrder(stgWoPickList.getWorkOrder());
+            gWoPickList.setBusinessUnit(stgWoPickList.getBusinessUnit());
+            gWoPickList.setHostOrganization(stgWoPickList.getHostOrganization());
+            gWoPickList.setLlComponentBomConfigId(stgWoPickList.getLlComponentBomConfigId());
+            gWoPickList.setBatchLotCode(stgWoPickList.getBatchLotCode());
+            gWoPickList.setSerialNumber(stgWoPickList.getSerialNumber());
             //defaults for new record
             gWoPickList.setRStatus("A");
         }

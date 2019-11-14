@@ -1,4 +1,4 @@
-// LINT_TAG DE296773751D9781942B6122F0BE1D567BAB5143FF2CB68492B6491FF8A4AA45
+// LINT_TAG 4191EB7F8CCC039E59B009771B0BE3355EDAF9689718D347B6E5389B76B0A27E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1851,7 +1851,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         lastRan = hostDateObj.getDateModified();
         
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            
+
+
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
         String orgCode = agentOptions.organizationID;
@@ -1897,6 +1898,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (!isNull(sessionFactoryORA)) {
             Session session = sessionFactoryORA.openSession();
             try {
+
+                Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -1943,7 +1946,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                     stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
-                    stgWoPickList.setHostOrganization(queryResult[index++].toString());
+                    String hostOrganization = (queryResult[index++].toString());
+                    stgWoPickList.setHostOrganization( orgIdCodeMap.get(hostOrganization));
                     stgWoPickList.setHostLastModifiedDate(hostRecordDate);
                     stgWoPickList.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgWoPickList.setHostMrpType(agentInfo.getMrpType());

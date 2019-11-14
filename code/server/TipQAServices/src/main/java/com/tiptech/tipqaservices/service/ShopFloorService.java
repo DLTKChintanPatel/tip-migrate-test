@@ -1,4 +1,4 @@
-// LINT_TAG D80E0575B9B7F585742B4BB829D1D490C5C12CCF6E0B68E2CD8DB2F6047261DD
+// LINT_TAG 5B5369871F8F92E91DEA667AC85EE2DC6A4007EE40A0B742760402AC9C7B9D58
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -27,6 +27,7 @@ import com.tiptech.tipqadatamodel.dao.SfeClockDAO;
 import com.tiptech.tipqadatamodel.dao.ShopFloorDAO;
 import com.tiptech.tipqadatamodel.dao.SnProcDAO;
 import com.tiptech.tipqadatamodel.dao.SnSetupDAO;
+import com.tiptech.tipqadatamodel.dao.StgWoPickListDAO;
 import com.tiptech.tipqadatamodel.dao.TemperatureControlledMaterialDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.dao.WOStatusDAO;
@@ -367,6 +368,9 @@ public class ShopFloorService {
     
     @Autowired
     private TemperatureControlledMaterialDAO temperatureControlledMaterialDAO;
+
+    @Autowired
+    private StgWoPickListDAO stgWoPickListDAO;
 
     public SFEWorkOrderListResponseDTO getWorkOrderList ( QueryRequestDTO req ) throws Throwable {
 
@@ -3556,7 +3560,7 @@ public class ShopFloorService {
         SFELowerLevelTransactMaterialGridDataResponseDTO response = new SFELowerLevelTransactMaterialGridDataResponseDTO();
         response.setSnTransactMaterialList(shopFloorDAO.getSnTransactionRecords(request));
         response.setLotTransactMaterialList(shopFloorDAO.getLotTransactionRecords(request));
-//        response.setgWorkOrdersPickLists(shopFloorDAO.);
+        response.setgWorkOrdersPickLists(shopFloorDAO.getGWorkOrdersPickListRecords(request));
         return response;
     } 
     
@@ -3580,9 +3584,10 @@ public class ShopFloorService {
         gWorkOrdersPickList.setComponent(req.getPartNumber());
         gWorkOrdersPickList.setComponentDesc(req.getPartDesc());
         gWorkOrdersPickList.setBatchLotCode(req.getLotNumber());
-
-        //@TODO
-        //if new record we need to set sequence no. If not we need to fetch gwork orders record. then update.
+        BigDecimal sequenceNo = stgWoPickListDAO.getPickListSequenceNo(req.getWorkOrder(), req.getHostOrganization(), req.getBusinessUnit());
+        gWorkOrdersPickList.setPicklistSeqNo(sequenceNo);
+        gWorkOrdersPickList.setQtyIssued(BigDecimal.valueOf(req.getTotalRequiredQuantity()));
+        gWorkOrdersPickList.setQtyRequired(BigDecimal.valueOf(req.getIssuedQuantity()));
         shopFloorDAO.saveOrUpdate(gWorkOrdersPickList);
         return response;
     }

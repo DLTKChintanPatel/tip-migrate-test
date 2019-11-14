@@ -1,4 +1,4 @@
-// LINT_TAG BE30A8A72622C584E6880857E9E8C3A50FCE794B9C258DBCE112D0B0968D23E1
+// LINT_TAG 7DB7784BE0A07B1BBAC9A689A4B74E7CEDB62E0B367334B19A3127492985688F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1885,11 +1885,34 @@ public class ShopFloorDAO extends BaseDAO {
     }
 
     public List<GWorkOrdersPickList> getGWorkOrdersPickListRecords(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
-       //@TODO
-        //what is the key to fecth data?
-        //awaiting feedback
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("component", request.getPartNumber()));
+            cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
+        cr.add(Restrictions.eq("llComponentBomConfigId", request.getLlComponentBomConfigId()));
+        if(!Objects.isNull(request.getHostOrganization())) {
+            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
+        } else {
+            cr.add(Restrictions.isNull("hostOrganization"));
+        }
+        if (request.getProjectId() != null) {
+            cr.add(Restrictions.eq("projectId", request.getProjectId()));
+        }
 
-        return  new ArrayList<>();
+        if (request.getTaskId() != null) {
+            cr.add(Restrictions.eq("taskId", request.getTaskId()));
+        }
+
+        if(request.getTransactionId() != null ) {
+            cr.add(Restrictions.eq("transactionId", request.getTransactionId()));
+        }
+        if (request.getWarehouse() != null) {
+            cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
+        }
+        if (request.getPlanningGroup() != null) {
+            cr.add(Restrictions.eq("planningGroup", request.getPlanningGroup()));
+        }
+        return (List<GWorkOrdersPickList>) cr.list();
     }
-
 }

@@ -1,4 +1,4 @@
-// LINT_TAG 1A565F73ADB2BEFE52E4972EBFDC70ABCBEC019A5B47F4CD8A2BDC71EB7F42BE
+// LINT_TAG BB640141308FC0E9497B996820D1F48465759C7BE41D0670D1377DF9AEA4161F
 package com.tiptech.tipqadatamodel.dto;
 
 import java.util.Date;
@@ -21,6 +21,16 @@ public class UpdateGWorkOrdersPickListRequestDTO extends BaseRequestDTO {
     private Long projectId;
     private Long taskId;
     private String lotNumber;
+    private String warehouse;
+    private String llComponentBomConfigId;
+
+    public String getLlComponentBomConfigId() {
+        return llComponentBomConfigId;
+    }
+
+    public void setLlComponentBomConfigId(String llComponentBomConfigId) {
+        this.llComponentBomConfigId = llComponentBomConfigId;
+    }
 
     public boolean isSendEmailNotification() {
         return sendEmailNotification;
@@ -156,5 +166,13 @@ public class UpdateGWorkOrdersPickListRequestDTO extends BaseRequestDTO {
 
     public void setLotNumber(String lotNumber) {
         this.lotNumber = lotNumber;
+    }
+
+    public String getWarehouse() {
+        return warehouse;
+    }
+
+    public void setWarehouse(String warehouse) {
+        this.warehouse = warehouse;
     }
 }
