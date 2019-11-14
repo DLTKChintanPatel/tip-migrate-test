@@ -1,4 +1,4 @@
-// LINT_TAG 40DAED1E5B0F6EB05001DF09C33893A8FD9F05CD572C374E09F2AB7292D7CDA8
+// LINT_TAG 1300567373B5F7603E10CDF7E51000BB84FF453A1969DF68884951AF96F5C1B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2587,15 +2587,15 @@ public class InterfaceToTipQaDAO {
                                 }
                                 continue;
                             }
-                            String currentLlPartRev = stgBomlower.getLlPartRev();
+                            String origStgLlPartRev = stgBomlower.getLlPartRev();
 
                             if (stgBomlower.getLlPartRev() == null) {
-                                currentLlPartRev = itemMasterForBom.getPartRevision();
+                                stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
                             }
 
                             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                                    stgBomlower.getLlRefDesignator(), hostItemId, currentLlPartRev);
+                                    stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
 
                             String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
                             processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
@@ -2670,7 +2670,7 @@ public class InterfaceToTipQaDAO {
                                     }
                                 }
                             }
-
+                            stgBomlower.setLlPartRev(origStgLlPartRev);
                             stgBomlower.setrStatus(lowerBomResponse ? "C" : "E");
                             ErrorHandler.handleError(ErrorHandler.getStat(lowerBomResponse), lowerBomErrorMessage, stgBomlower);
                             try {
