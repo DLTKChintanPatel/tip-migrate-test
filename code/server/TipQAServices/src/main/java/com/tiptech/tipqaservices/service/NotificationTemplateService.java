@@ -1,5 +1,5 @@
 
-// LINT_TAG 689A7C1602E5B9D576D3796481CC73CDCD02466AFD59C059B2C75C0735466EC2
+// LINT_TAG 52C4D6BDD0D61DC0DCC0DE604F28B7802CBFDE581EF180D15B2B3926AC3C3B54
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -63,6 +63,7 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import org.springframework.beans.BeanUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Scope;
@@ -266,8 +267,19 @@ public class NotificationTemplateService {
     }
     
     public Boolean sendEmailAndInsertLogEmail(GEmailMsgWeb emailMsg, Date today, String errorMsgHeader, String successMessage, TEmailOptions emailOptions) {
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
-        return sendEmailAndInsertLogEmail(session, emailMsg, today, errorMsgHeader, successMessage, emailOptions);
+        Boolean res = false;
+        Transaction tx = null;
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            
+            res = sendEmailAndInsertLogEmail(session, emailMsg, today, errorMsgHeader, successMessage, emailOptions);
+            
+            tx.commit();
+        }  catch (Exception e) {
+            e.printStackTrace();
+        }
+        return res;
     }
 
     public Boolean sendEmailAndInsertLogEmail(org.hibernate.Session session, GEmailMsgWeb emailMsg, Date today, String errorMsgHeader, String successMessage, TEmailOptions emailOptions) {
@@ -440,8 +452,19 @@ public class NotificationTemplateService {
     
     @Transactional
     public boolean writeEmailRecordForNc(Nonconform ncRecord, String templateDescription, String comments, boolean escalation, String toId, String ccLoginId) throws Exception {
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
-        return writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId);
+        boolean res = false;
+        Transaction tx = null;
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            
+            res = writeEmailRecordForNc(session, ncRecord, templateDescription, comments, escalation, toId, ccLoginId);
+            
+            tx.commit();
+        }  catch (Exception e) {
+            e.printStackTrace();
+        }
+        return res;
     }
     
     public boolean writeEmailRecordForNc(org.hibernate.Session session, Nonconform ncRecord, String templateDescription, String comments, boolean escalation, String toId, String ccLoginId) throws Exception {
@@ -458,11 +481,21 @@ public class NotificationTemplateService {
                 emailOptions = agentInfo.getAgentOptions().tEmailOptions;
             }
             GNotificationTemplate notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "NC", businessUnitList);
+            if (notificationTemplateDb == null) {
+                templateDescription = escalation ? "Default NC Escalation Template" : "Default NC Notification Template";
+                notificationTemplateDb = notificationTemplateDAO.getNotificationTemplate(session, templateDescription, "NC", businessUnitList);
+            }
             GNotificationTemplate notificationTemplate = new GNotificationTemplate();
             if(notificationTemplateDb != null) {
                 BeanUtils.copyProperties(notificationTemplateDb, notificationTemplate);
             } else {
-                notificationTemplate = null;
+                notificationTemplate.setBusinessUnit(ncRecord.getBusinessUnit());
+                notificationTemplate.setContent("");
+                notificationTemplate.setContentText("");
+                notificationTemplate.setFromEmail("SMTP_USERNAME");
+                notificationTemplate.setModuleType("NC");
+                notificationTemplate.setSubject(escalation ? "NC Escalation" : "NC Notification");
+                notificationTemplate.setDescription("Template Not Found");
             }
             Map<String, String> emailByLogin = new HashMap<>();
             Map<String, String> nameByLogin = new HashMap<>();
@@ -567,11 +600,13 @@ public class NotificationTemplateService {
     }
     
     private void populateTemplateFieldsForNC(GNotificationTemplate template, Nonconform ncRecord, String comments, TEmailOptions emailOptions, String whoRespFormatted) {
-        template.setContentText(populateFieldsForNC(template.getContentText(), ncRecord, false, comments, emailOptions, whoRespFormatted));
-        template.setSubject(populateFieldsForNC(template.getSubject(), ncRecord, true, comments, emailOptions, whoRespFormatted));
-        // to handle default notifications
-        if ("SMTP_USERNAME".equals(template.getFromEmail())) {
-            template.setFromEmail(emailOptions.smtpUserName);
+        if (template != null) {
+            template.setContentText(populateFieldsForNC(template.getContentText(), ncRecord, false, comments, emailOptions, whoRespFormatted));
+            template.setSubject(populateFieldsForNC(template.getSubject(), ncRecord, true, comments, emailOptions, whoRespFormatted));
+            // to handle default notifications
+            if ("SMTP_USERNAME".equals(template.getFromEmail())) {
+                template.setFromEmail(emailOptions.smtpUserName);
+            }
         }
     }
 
@@ -666,8 +701,19 @@ public class NotificationTemplateService {
     
     @Transactional
     public boolean writeEmailRecordForCa(Correct caRecord, String templateDescription, boolean escalation, String toId, String ccLoginId) throws Exception {
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
-        return writeEmailRecordForCa(session, caRecord, templateDescription, escalation, toId, ccLoginId);
+        boolean res = false;
+        Transaction tx = null;
+        try (org.hibernate.Session session = sessionFactory.openSession()) {
+            tx = session.beginTransaction();
+            tx.setTimeout(1000);
+            
+            res = writeEmailRecordForCa(session, caRecord, templateDescription, escalation, toId, ccLoginId);
+            
+            tx.commit();
+        }  catch (Exception e) {
+            e.printStackTrace();
+        }
+        return res;
     }
 
     public boolean writeEmailRecordForCa(org.hibernate.Session session, Correct caRecord, String templateDescription, boolean escalation, String toId, String ccLoginId) throws Exception {
@@ -1488,33 +1534,37 @@ public class NotificationTemplateService {
             Set<String> primaryLogins = new HashSet<>();
             Set<String> ccLogins = new HashSet<>();
             
-            if (StringUtils.isEmpty(toId)) {
+            if (StringUtils.isBlank(toId)) {
                 toId = amRecord.getAssignedTo();
             }
             String rtype = "U";
             if (TipUtils.isApprovalGroup(toId)) {
                 approvalGroupLogins(session, toId, amRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
             } else {
-                primaryLogins.add(toId);
-                AcIds acIds = businessUnitDAO.getAcIds(session, toId);
-                if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
-                    emailByLogin.put(toId,acIds.getEmail());
-                    String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
-                    nameByLogin.put(toId, fullName);
-                }
-            }
-            
-            if (!toId.equals(amRecord.getAssignedTo())) {
-                toId = toId = amRecord.getAssignedTo();
-                if (TipUtils.isApprovalGroup(toId)) {
-                    approvalGroupLogins(session, toId, amRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
-                } else {
+                if (StringUtils.isNotBlank(toId)) {
                     primaryLogins.add(toId);
                     AcIds acIds = businessUnitDAO.getAcIds(session, toId);
                     if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
                         emailByLogin.put(toId,acIds.getEmail());
                         String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
                         nameByLogin.put(toId, fullName);
+                    }
+                }
+            }
+            
+            if (StringUtils.isNotBlank(toId) && !toId.equals(amRecord.getAssignedTo())) {
+                toId = amRecord.getAssignedTo();
+                if (TipUtils.isApprovalGroup(toId)) {
+                    approvalGroupLogins(session, toId, amRecord.getBusinessUnit(), primaryLogins, ccLogins, emailByLogin, nameByLogin, 0, false);
+                } else {
+                    if (StringUtils.isNotBlank(toId)) {
+                        primaryLogins.add(toId);
+                        AcIds acIds = businessUnitDAO.getAcIds(session, toId);
+                        if (acIds != null && StringUtils.isNotEmpty(acIds.getEmail())) {
+                            emailByLogin.put(toId,acIds.getEmail());
+                            String fullName = StringHelper.getConcatenatedString(acIds.getFirstname(), acIds.getLastname());
+                            nameByLogin.put(toId, fullName);
+                        }
                     }
                 }
             }

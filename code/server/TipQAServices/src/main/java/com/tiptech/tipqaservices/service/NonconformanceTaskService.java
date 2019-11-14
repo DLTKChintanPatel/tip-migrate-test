@@ -1,4 +1,4 @@
-// LINT_TAG CD3E482F0978EAA01E0103AE09BF36D6F19448E1BB48F14351C0D882542EDDE5
+// LINT_TAG 20BB138BA738FDC540B2AEA6DDD156791573CAA7DEE3555BC9D18DCC580F8602
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -59,9 +59,6 @@ public class NonconformanceTaskService {
     
     @Autowired
     MemoService memoService;
-    
-    @Autowired
-    EmailService emailService;
     
     @Autowired
     BusinessUnitService businessUnitService;
@@ -390,7 +387,7 @@ public class NonconformanceTaskService {
         if(((ncTaskPlanDTO.getAssignTo() != null && ncTaskPlanOrig.getAssignTo() !=null) && !ncTaskPlanDTO.getAssignTo().equals(ncTaskPlanOrig.getAssignTo())) || (ncTaskPlanDTO.getAssignTo() != null && isNullorEmpty(ncTaskPlanOrig.getAssignTo()))){
             setNextEscalationDate(ncTaskPlanDTO, ncTypeHist, request.getBusinessUnit());
             if(ncTypeHist.getSendTaskEmailAssigned().equals("T") && ((ncTypeHist.getStatusForTaskEmail().equals("P") && !ncRecord.getNcStatus().equals("WCL") && !ncRecord.getNcStatus().equals("WA")) || (ncTypeHist.getStatusForTaskEmail().equals("W") && ncRecord.getNcStatus().equals("WCL")))){
-                createNcTaskPlanEmail(ncRecord, ncTaskPlanDTO);
+                createNcTaskPlanEmail(ncRecord, ncTypeHist, ncTaskPlanDTO);
             }
         }
         //Clear escalation fields on clear of assigned to field
@@ -430,12 +427,10 @@ public class NonconformanceTaskService {
 //        }
     }
     
-    private void createNcTaskPlanEmail(Nonconform aNonconformance, NcTaskPlanDTO ncTaskPlanDTO) throws Exception{
+    private void createNcTaskPlanEmail(Nonconform aNonconformance, NcTypeHistDTO ncType, NcTaskPlanDTO ncTaskPlanDTO) throws Exception{
         
-        emailService.createEmailRecord(null, aNonconformance.getNcnumber(), "NC", aNonconformance.getNcWhoResp(), aNonconformance.getNcStatus(), 
-                                        userInfo.getLoginId(), aNonconformance.getBusinessUnit(), null, null, "", aNonconformance.getNcsn(),
-                                        0, aNonconformance.getNcQtyNc(), null, null, ncTaskPlanDTO.getDateActionDue(), false, false, "TASK_PLAN", ncTaskPlanDTO.getTaskCode(), ncTaskPlanDTO.getTaskDesc(), aNonconformance.getNcSummary(), null, null);
-                
+        notificationTemplateService.writeEmailRecordForNc(aNonconformance, ncType.getNotiTempltAssigned(), "", false, ncTaskPlanDTO.getAssignTo(), ncTaskPlanDTO.getLastEscLoginid());
+        
     }
     
     public List<NcTaskPlanTemplateResponseDTO> getTaskPlanTemplate(NcBaseDTO request)throws Exception{       
