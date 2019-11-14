@@ -1,4 +1,4 @@
-// LINT_TAG D2DBB7592FA85E4F953A867CD91D19F8AA463B32EB6AB292A6383F7F451C52C8
+// LINT_TAG D97E74C3EEF0CF688E09144E13863E00C0C2F23742A67ABB2948A04B3FE7126A
 /**
  * Base controller class
  */
@@ -1306,7 +1306,7 @@ class ComponentController {
             let params = {
                 "businessUnit": businessUnit,
                 "moduleType":   this.auditTrailModule,
-                "rStatus":      'A',
+                // "rStatus":      'A',         //Do not use R_STATUS for audit trails otherwise instruction will not be pulled
                 "mtsn":         value
             };
             this.dataService.getMemoText(params).then(res => {

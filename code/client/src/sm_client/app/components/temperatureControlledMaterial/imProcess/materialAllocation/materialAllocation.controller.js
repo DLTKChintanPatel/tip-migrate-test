@@ -1,4 +1,4 @@
-// LINT_TAG 7BD764F3EA47EBD7D89BE9CF3202386688E79A16E3E32275ABB6348306644F5E
+// LINT_TAG F6E9CCA0BA995117ACDE10CD4EEFE3C633148CFDBD3014BD55CC4F4F9A31D52D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -84,8 +84,8 @@ class MaterialAllocationController extends ComponentController {
 
     cancelAllChanges() {
         this.submitData = {};
-        this.domain.currentUpperSelectedRecord = {};
         this.domain.currentUpperSelectedRecord.lowerGridData = [];
+        this.domain.currentUpperSelectedRecord = {};
         this.domain.currentLowerSelectedRecord = {};
         this.domain.upperGridData = [];
         this.domain.lowerGridData = [];
@@ -95,7 +95,7 @@ class MaterialAllocationController extends ComponentController {
     }
 
     cancelButtonDisabled() {
-        return !((!!this.domain.upperGridData && this.domain.upperGridData.length > 0) || (!!this.domain.lowerGridData && this.domain.lowerGridData.length > 0));
+        return !((this.domain.upperGridData && this.domain.upperGridData.length > 0) || (this.domain.lowerGridData && this.domain.lowerGridData.length > 0));
     }
 
     getListUpperGridConfig(self) {
@@ -130,7 +130,9 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.onSelectionChanged = (e) => {
             $log.info('onSelectionChanged', e);
             this.domain.currentUpperSelectedRecord = e.component.getSelectedRowsData()[0];
-            if (this.domain.currentUpperSelectedRecord.lowerGridData && this.domain.currentUpperSelectedRecord.lowerGridData.length > 0) {
+            if (this.domain.currentUpperSelectedRecord &&
+                this.domain.currentUpperSelectedRecord.lowerGridData &&
+                this.domain.currentUpperSelectedRecord.lowerGridData.length > 0) {
                 this.domain.lowerGridData =  angular.copy(this.domain.currentUpperSelectedRecord.lowerGridData);
             } else {
                 this.getLowerGridDataList();
@@ -151,7 +153,7 @@ class MaterialAllocationController extends ComponentController {
         gridConfig.scrolling = {
             "mode": 'infinite'
         };
-        gridConfig.height = 200;
+        gridConfig.height = 500;
         gridConfig.bindingOptions = {
             "dataSource": 'vm.results'
         };
