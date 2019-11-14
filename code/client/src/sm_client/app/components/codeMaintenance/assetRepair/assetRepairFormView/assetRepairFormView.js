@@ -10,10 +10,12 @@ import workOrderFindFormModule from '../../../common/workOrderFindForm/workOrder
 import caCategoryFindFormModule from '../../../common/caCategoryFindForm/caCategoryFindForm';
 import poNumberFindFormModule from '../../../common/poNumberFindForm/poNumberFindForm';
 import assetNumberFindFormModule from '../../../common/assetNumberFindForm/assetNumberFindForm';
+import LinkedNcCreationPrompt from '../../../common/linkedNcCreationPrompt/linkedNcCreationPrompt';
 
 let assetRepairFormView = angular.module('assetRepairFormView', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
-    loginIdFindFormModule.name, workOrderFindFormModule.name, caCategoryFindFormModule.name, poNumberFindFormModule.name, assetNumberFindFormModule.name
+    loginIdFindFormModule.name, workOrderFindFormModule.name, caCategoryFindFormModule.name, poNumberFindFormModule.name, assetNumberFindFormModule.name,
+    LinkedNcCreationPrompt.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
@@ -21,7 +23,9 @@ let assetRepairFormView = angular.module('assetRepairFormView', [
         $stateProvider
             .state('app.assetrepair.assetrepairformview', {
                 "url":      '/assetrepairformview',
-                "template": '<assetrepairformview></assetrepairformview>'
+                "template": '<assetrepairformview></assetrepairformview>',
+                "params":   {
+                    "ncsn": null                },
             });
     })
     .directive('assetrepairformview', assetRepairFormViewComponent)
