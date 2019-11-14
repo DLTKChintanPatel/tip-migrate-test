@@ -1,4 +1,4 @@
-// LINT_TAG 800487A4B85A1F51C84A3E62002202B080CC1D9E3F6865C3804E6D9ED26287AC
+// LINT_TAG 95861B29F84CD11D433FC093596313E9C07B1748FAA6B8D8FE59CB027D1F8C2
 'use strict';
 import $log from 'hlog';
 import SpcPastResultsDetailsNonStandaloneController from '../spcPastResults.controller';
@@ -281,11 +281,11 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         let zoneBLower = (this.xbarBar + ((this.xlcl - this.xbarBar) * (2 / 3))).toPrecision(5);
         let zoneCUpper = (this.xbarBar + ((this.xucl - this.xbarBar) * (1 / 3))).toPrecision(5);
         let zoneCLower = (this.xbarBar + ((this.xlcl - this.xbarBar) * (1 / 3))).toPrecision(5);
-        let constantLines;
+        let constantLines = [];
         if (this.xbarData && this.xbarData.length > 0) {
             if (!this.showingXbarSigmaZones) {
-                constantLines = [
-                    {
+                if (this.xbarBar != this.xucl) {
+                    constantLines.push({
                         "value":     this.xucl,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -295,8 +295,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].XUCL} ${this.xucl}`
                         }
-                    },
-                    {
+                    });
+                }
+                if (this.xbarBar != this.xlcl) {
+                    constantLines.push({
                         "value":     this.xlcl,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -306,22 +308,11 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].XLCL} ${this.xlcl}`
                         }
-                    },
-                    {
-                        "value":     this.xbarBar,
-                        "width":     2,
-                        "dashStyle": 'solid',
-                        "color":     '#00ff00',
-                        "label":     {
-                            "position":            'outside',
-                            "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].XBARBAR} ${this.xbarBar}`
-                        }
-                    }
-                ];
+                    });
+                }
             } else {
-                constantLines = [
-                    {
+                if (this.xbarBar != this.xucl) {
+                    constantLines.push({
                         "value":     this.xucl,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -331,8 +322,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].ZONE_A} ${this.xucl}`
                         }
-                    },
-                    {
+                    });
+                }
+                if (this.xbarBar != this.xlcl) {
+                    constantLines.push({
                         "value":     this.xlcl,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -342,8 +335,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].ZONE_A} ${this.xlcl}`
                         }
-                    },
-                    {
+                    });
+                }
+                if (this.xbarBar != zoneBUpper) {
+                    constantLines.push({
                         "value":     zoneBUpper,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -353,8 +348,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].ZONE_B} ${zoneBUpper}`
                         }
-                    },
-                    {
+                    });
+                }
+                if (this.xbarBar != zoneBLower) {
+                    constantLines.push({
                         "value":     zoneBLower,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -364,8 +361,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].ZONE_B} ${zoneBLower}`
                         }
-                    },
-                    {
+                    });
+                }
+                if (this.xbarBar != zoneCUpper) {
+                    constantLines.push({
                         "value":     zoneCUpper,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -375,8 +374,10 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].ZONE_C} ${zoneCUpper}`
                         }
-                    },
-                    {
+                    });
+                }
+                if (this.xbarBar != zoneCLower) {
+                    constantLines.push({
                         "value":     zoneCLower,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -386,21 +387,21 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].ZONE_C} ${zoneCLower}`
                         }
-                    },
-                    {
-                        "value":     this.xbarBar,
-                        "width":     2,
-                        "dashStyle": 'solid',
-                        "color":     '#00ff00',
-                        "label":     {
-                            "position":            'outside',
-                            "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].XBARBAR} ${this.xbarBar}`
-                        }
-                    }
-                ];
+                    });
+                }
             }
         }
+        constantLines.push({
+            "value":     this.xbarBar,
+            "width":     2,
+            "dashStyle": 'solid',
+            "color":     '#00ff00',
+            "label":     {
+                "position":            'outside',
+                "horizontalAlignment": 'right',
+                "text":                `${this.vari[0].XBARBAR} ${this.xbarBar}`
+            }
+        });
         this.xbarChart = {
             "dataSource":           this.xbarData,
             "commonSeriesSettings": {
@@ -583,11 +584,11 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
         let zoneBLower = (this.rbar + ((this.rlcl - this.rbar) * (2 / 3))).toPrecision(5);
         let zoneCUpper = (this.rbar + ((this.rucl - this.rbar) * (1 / 3))).toPrecision(5);
         let zoneCLower = (this.rbar + ((this.rlcl - this.rbar) * (1 / 3))).toPrecision(5);
-        let constantLines;
+        let constantLines = [];
         if (this.rangeData && this.rangeData.length > 0) {
             if (!this.showingRangeSigmaZones) {
-                constantLines = [
-                    {
+                if (this.rbar != this.rucl) {
+                    constantLines.push({
                         "value":     this.rucl,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -597,20 +598,9 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].RUCL} ${this.rucl}`
                         }
-                    },
-                    {
-                        "value":     this.rbar,
-                        "width":     2,
-                        "dashStyle": 'solid',
-                        "color":     '#00ff00',
-                        "label":     {
-                            "position":            'outside',
-                            "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].RBAR} ${this.rbar}`
-                        }
-                    }
-                ];
-                if (this.rlcl > 0) {
+                    });
+                }
+                if (this.rbar != this.rlcl && this.rlcl > 0) {
                     constantLines.push({
                         "value":     this.rlcl,
                         "width":     2,
@@ -624,8 +614,8 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                     });
                 }
             } else {
-                constantLines = [
-                    {
+                if (this.rbar != this.rucl) {
+                    constantLines.push({
                         "value":     this.rucl,
                         "width":     2,
                         "dashStyle": 'solid',
@@ -635,42 +625,9 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                             "horizontalAlignment": 'right',
                             "text":                `${this.vari[0].ZONE_A} ${this.rucl}`
                         }
-                    },
-                    {
-                        "value":     zoneBUpper,
-                        "width":     2,
-                        "dashStyle": 'solid',
-                        "color":     '#0000ff',
-                        "label":     {
-                            "position":            'outside',
-                            "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_B} ${zoneBUpper}`
-                        }
-                    },
-                    {
-                        "value":     zoneCUpper,
-                        "width":     2,
-                        "dashStyle": 'solid',
-                        "color":     '#0000ff',
-                        "label":     {
-                            "position":            'outside',
-                            "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].ZONE_C} ${zoneCUpper}`
-                        }
-                    },
-                    {
-                        "value":     this.rbar,
-                        "width":     2,
-                        "dashStyle": 'solid',
-                        "color":     '#00ff00',
-                        "label":     {
-                            "position":            'outside',
-                            "horizontalAlignment": 'right',
-                            "text":                `${this.vari[0].RBAR} ${this.rbar}`
-                        }
-                    }
-                ];
-                if (this.rlcl > 0) {
+                    });
+                }
+                if (this.rbar != this.rlcl && this.rlcl > 0) {
                     constantLines.push({
                         "value":     this.rlcl,
                         "width":     2,
@@ -683,7 +640,20 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                         }
                     });
                 }
-                if (zoneBLower > 0) {
+                if (this.rbar != zoneBUpper) {
+                    constantLines.push({
+                        "value":     zoneBUpper,
+                        "width":     2,
+                        "dashStyle": 'solid',
+                        "color":     '#0000ff',
+                        "label":     {
+                            "position":            'outside',
+                            "horizontalAlignment": 'right',
+                            "text":                `${this.vari[0].ZONE_B} ${zoneBUpper}`
+                        }
+                    });
+                }
+                if (this.rbar != zoneBLower && zoneBLower > 0) {
                     constantLines.push({
                         "value":     zoneBLower,
                         "width":     2,
@@ -696,7 +666,20 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                         }
                     });
                 }
-                if (zoneCLower > 0) {
+                if (this.rbar != zoneCUpper) {
+                    constantLines.push({
+                        "value":     zoneCUpper,
+                        "width":     2,
+                        "dashStyle": 'solid',
+                        "color":     '#0000ff',
+                        "label":     {
+                            "position":            'outside',
+                            "horizontalAlignment": 'right',
+                            "text":                `${this.vari[0].ZONE_C} ${zoneCUpper}`
+                        }
+                    });
+                }
+                if (this.rbar != zoneCLower && zoneCLower > 0) {
                     constantLines.push({
                         "value":     zoneCLower,
                         "width":     2,
@@ -711,6 +694,18 @@ class SpcPastResultsDetailsController extends SpcPastResultsDetailsNonStandalone
                 }
             }
         }
+        constantLines.push({
+            "value":     this.rbar,
+            "width":     2,
+            "dashStyle": 'solid',
+            "color":     '#00ff00',
+            "label":     {
+                "position":            'outside',
+                "horizontalAlignment": 'right',
+                "text":                `${this.vari[0].RBAR} ${this.rbar}`
+            }
+        });
+
         this.rangeChart = {
             "dataSource":           this.rangeData,
             "commonSeriesSettings": {

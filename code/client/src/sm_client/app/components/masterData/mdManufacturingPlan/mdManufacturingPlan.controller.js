@@ -1,4 +1,4 @@
-// LINT_TAG DA5A5FE084FBFBE195913956607C8E381015374A99D07BD361EE83CA9CE7E458
+// LINT_TAG E915937E77596DE6A171BA90B48346A6FDE289B54AF6D76C7BFB443B3908DB49
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -253,12 +253,14 @@ class MdManufacturingPlanController extends masterDataController {
 
     disabledCancelPlanRivision() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
+        || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
         || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwEditMfgPlan == 'F' || ( !!this.domain.currentSelectedRecord.planRevision && this.domain.currentSelectedRecord.planRevision == 1 );
     }
 
     disabledPriorReleasedPlan() {
         return this.objectIsEmpty(this.domain.currentSelectedRecord) || this.domain.currentSelectedRecord.planApprovalStatus == 'APPROVED'
+        || !this.domain.currentSelectedRecord.planNumber || this.domain.currentSelectedRecord.planNumber == 0
         || this.domain.currentSelectedRecord.planRevision < 2 || this.domain.currentSelectedRecord.priorPlanOnHoldValue === 'T'
         || this.domain.currentSelectedRecord.planRevision != this.domain.currentSelectedRecord.latestPlanRevision
         || this.objectIsEmpty(this.domain.mdSetup) || this.domain.mdSetup.alwPriorRlsPlan == 'F';

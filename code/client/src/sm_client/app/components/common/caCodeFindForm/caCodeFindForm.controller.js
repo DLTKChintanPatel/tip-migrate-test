@@ -1,4 +1,4 @@
-// LINT_TAG 35CD5F490685E0CFCA8021DC0C20B8B95060AA2E0C9000402BCFE447DBBEC366
+// LINT_TAG 1F882B495B343EE09AFC8084656888169A02260A709ACA6C27429AD133C4E754
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -11,7 +11,7 @@ var multiSelect = false;
 class CaCodeFindFormController {
     constructor($stateParams, $state, $q, $scope, $timeout, dataService) {
         this.$state = $state;
-        this.$timeout = timeout;
+        this.$timeout = $timeout;
         this.name = 'caCodeFindForm';
         this.dataService = dataService;
         this.caCodeListGridContainer = 'caCodeListGridContainer';

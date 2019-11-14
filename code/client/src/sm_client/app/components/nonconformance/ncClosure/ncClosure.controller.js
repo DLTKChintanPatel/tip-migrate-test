@@ -1,4 +1,4 @@
-// LINT_TAG 58673746D579B9852D46C30AD3646DB4C026BC0263DA9545F8BE2C269D2EE922
+// LINT_TAG 1A52ADFE7B8F385745A1F70314F5063F04BE59D1CF87013C26AFC1F16C687878
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -571,6 +571,7 @@ class ncClosureController extends NonconformanceController {
                         self.ncData.nclinesCls = data.ncLineClsList;
                         super.ncDataWasSaved();
                         self.dataLoading = true;
+                        self.domain.lineItemUpdated = true;
                         self.checkIfTaskPlanExist();
                         self.ncLineItem = self.getNCLine(self.scope.currentNumber);
                         self.ncLineItem.lineQty = self.getLineQtyFromNclineD(self.ncLineItem.letterAndLine);

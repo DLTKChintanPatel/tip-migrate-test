@@ -263,7 +263,7 @@
                                                     <div class="col-sm-12">
                                                         <label>{{vm.vari[0][memo.caption]}}</label>
                                                         <!-- <span ng-click="vm.element.zoomMemoEvent(vm.element)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback glyphicon glyphicon-fullscreen"></span> -->
-                                                        <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px" contenteditable="false"></div>
+                                                        <div id="{{memo.fieldName}}" name="{{memo.fieldName}}" ng-model="memo.memoText" class="form-control" style="height:83px; overflow: auto;" contenteditable="false"></div>
                                                         <attachmentbar class="dropup" settings="memo.attachmentSettings"></attachmentbar>
                                                     </div>
                                                 </div>

@@ -1,4 +1,4 @@
-// LINT_TAG A25E3FB31F25E5CAF31503A7A66AA69EE84EEE1FF78BC0E8F8593BA8AE0BF197
+// LINT_TAG 6C7C9AF173E6589CE81932908144E096A64D768DE6355ABBAB4717E07DE4460B
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -91,7 +91,7 @@ class NcListController extends NonconformanceController {
             }
         });
 
-        this.autoLoad = (this.domain.getNcList().length > 0 || this.passedQuery) ? false : true;
+        this.autoLoad = (this.domain.getNcList().length > 0 || this.passedQuery || this.isLineItemUpdate()) ? false : true;
         this.addCol = {};
         this.addCol.showLine = { "val": false, "display": "SHOW_LINE_DET" };
         this.addCol.showTrace = { "val": false, "display": "SHOW_TRACE" };
@@ -108,7 +108,9 @@ class NcListController extends NonconformanceController {
 
         this.ncListGridData = [];
         this.activate();
-        if (this.domain.getNcList().length > 0) {
+        if (this.domain.lastQuery && this.isLineItemUpdate() && !this.passedQuery && !this.domain.isShopFloorNc && this.domain.showLine) {
+            this.refreshData();
+        } else if (this.domain.getNcList().length > 0) {
             this.ncListGridData = this.domain.getNcList();
             this.pivotGridConfig = updatePivotGridConfig(this.ncListGridData);
             this.mapSource = new DevExpress.data.DataSource({
@@ -521,6 +523,8 @@ class NcListController extends NonconformanceController {
     }
 
     loadNcListGrid(params) {
+        this.domain.showLine = this.queryArg.addCol.showLine.val;
+        this.domain.lineItemUpdated = false;
         this.domain.lastQuery = params;
         var self = this;
         if (params) {
@@ -932,6 +936,14 @@ class NcListController extends NonconformanceController {
     cancelMassReassComm() {
         this.paramsForRecLock.operationType = "UNLOCK";
         this.dataService.massLockRecords(this.paramsForRecLock);
+    }
+
+    isLineItemUpdate() {
+        if (this.domain.lineItemUpdated) {
+            return true;
+        } else {
+            return false;
+        }
     }
 
     // massReassCommSuccessNc(updatedRecords) {
