@@ -1,4 +1,4 @@
-// LINT_TAG 701D4A44EC355C22803DFAC61607EE2B14E87DAA5F33FB719237D7121F01A882
+// LINT_TAG 40DAED1E5B0F6EB05001DF09C33893A8FD9F05CD572C374E09F2AB7292D7CDA8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2573,9 +2573,29 @@ public class InterfaceToTipQaDAO {
                                 hostItemId = 0L;
                             }
 
+                            GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
+
+                            if (itemMasterForBom == null) {
+                                agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Part Number " + stgBomlower.getLlPartNumber() + " is missing");
+                                stgBomlower.setrStatus("E");
+                                try {
+                                    stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
+                                } catch (Exception ex) {
+                                    errorMessage = ex.getMessage();
+                                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
+                                            "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
+                                }
+                                continue;
+                            }
+                            String currentLlPartRev = stgBomlower.getLlPartRev();
+
+                            if (stgBomlower.getLlPartRev() == null) {
+                                currentLlPartRev = itemMasterForBom.getPartRevision();
+                            }
+
                             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                     stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                                    stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
+                                    stgBomlower.getLlRefDesignator(), hostItemId, currentLlPartRev);
 
                             String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
                             processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
@@ -2602,25 +2622,9 @@ public class InterfaceToTipQaDAO {
                             String [] lowerPropertiesToSkip = {"traceByDateCode", "traceByHeatCode", "traceByLotCode", "traceByReceiverNumber",
                                     "traceBySerialNumber", "traceByUid", "traceByWorkOrder", "traceByTraceCode"};
 
-                            Boolean shouldProcessSnLower = "A".equals(stgBomlower.getrStatus())
-                                    && (!"D".equals(stgBomlower.getTransType()) || stgBomlower.getLlRefDesignator() != null);
+                            Boolean shouldProcessSnLower = !"D".equals(stgBomlower.getTransType());
 
                             if (shouldProcessSnLower) {
-
-                                GItemMaster itemMasterForBom = itemDAO.getItemMaster(stgBomlower.getLlPartNumber(), businessUnit);
-
-                                if (itemMasterForBom == null) {
-                                    agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING, "Part Number " + stgBomlower.getLlPartNumber() + " is missing");
-                                    stgBomlower.setrStatus("E");
-                                    try {
-                                        stgBomDAO.saveBomLower(stgBomlower, false, logId, agentInfo, logs);
-                                    } catch (Exception ex) {
-                                        errorMessage = ex.getMessage();
-                                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.EXCEPTION,
-                                            "InterfaceToTipQaDAO.processAgentWorkOrderBom Exception: " + ex.getMessage(), logs);
-                                    }
-                                    continue;
-                                }
 
                                 snBomLower = stgBomDAO.setLowerBomValueFromItemMaster(snBomLower, itemMasterForBom);
                                 snBomLower.setLlUlsn(snBomUpper.getUlsn());
