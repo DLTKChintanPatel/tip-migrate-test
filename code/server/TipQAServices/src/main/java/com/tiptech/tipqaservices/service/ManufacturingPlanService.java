@@ -1,4 +1,4 @@
-// LINT_TAG 4B2B3812374D8A1EB7C70A5EBB7A91C6AEE10E875803CB5980175264C5F4CE88
+// LINT_TAG 2A7649E73026375CB266508B70C6396B0A2250F1A6881244002A24ACD2B8CD1F
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -1162,8 +1162,9 @@ public class ManufacturingPlanService {
             workOrderDTORequest.setPartRevision(request.getManufacturingPlan().getPartRevision());
             List<String> workOrders = shopFloorService.findWorkOrderList(workOrderDTORequest).getList()
                     .stream().map(SFEWorkOrderDTO::getWorkOrder).collect(Collectors.toList());
-
-            updateWorkOrderWithRouting(request.getManufacturingPlan(), workOrders, request.getBusinessUnit());
+            if(workOrders != null && workOrders.size() > 0) {
+                updateWorkOrderWithRouting(request.getManufacturingPlan(), workOrders, request.getBusinessUnit());
+            }
         }
         
         return response;
