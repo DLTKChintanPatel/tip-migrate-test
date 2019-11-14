@@ -1,4 +1,4 @@
-// LINT_TAG 9673B47FA1A0844379F517ED8181D84C35962C626871BD9E2F787D9B6E4E345D
+// LINT_TAG 35A778DE54AEDE216A183259569FBBE41396013DE66BDAD06229ABE12027921D
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -170,7 +170,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                         });
                         this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari[0]);
                         let dataGrid = getGridInstance(this.gaApprovalsGridContainer);
-                        if (dataGrid.getCombinedFilter()) {
+                        if (dataGrid && dataGrid.getCombinedFilter()) {
                             gridClearFilter(this.gaApprovalsGridContainer);
                         }
                         this.isAllApproved = this.doOtherApprovalsHasStatus();
