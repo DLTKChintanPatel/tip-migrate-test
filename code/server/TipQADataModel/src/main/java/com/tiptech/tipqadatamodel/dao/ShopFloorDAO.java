@@ -1,4 +1,4 @@
-// LINT_TAG 3515C75FCFC3E82628981F411AAA47663999E1D113BA3349D1C8BDD7E32F9AF4
+// LINT_TAG 78C04D58997082ED443A79B219BDAC09F26FFFCB9A3942E5F67B802FC4CD6584
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -18,6 +18,7 @@ import com.tiptech.tipqadatamodel.domain.GSkillLevelOverride;
 import com.tiptech.tipqadatamodel.domain.GSnTransactions;
 import com.tiptech.tipqadatamodel.domain.GWorkOrderOperationSteps;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
+import com.tiptech.tipqadatamodel.domain.GWorkOrdersPickList;
 import com.tiptech.tipqadatamodel.domain.SfeWitnessTrans;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructions;
 import com.tiptech.tipqadatamodel.domain.SnSpecInstructionsExt;
@@ -1881,5 +1882,37 @@ public class ShopFloorDAO extends BaseDAO {
         }
         List<SnSpecInstructions> RouteCodeList = cr.list();
         return RouteCodeList;
+    }
+
+    public List<GWorkOrdersPickList> getGWorkOrdersPickListRecords(SFELowerLevelTransactMaterialGridDataRequestDTO request) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GWorkOrdersPickList.class);
+        cr.add(Restrictions.eq("businessUnit", request.getBusinessUnit()));
+        cr.add(Restrictions.eq("component", request.getPartNumber()));
+            cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
+        cr.add(Restrictions.eq("llComponentBomConfigId", request.getLlComponentBomConfigId()));
+        if(!Objects.isNull(request.getHostOrganization())) {
+            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
+        } else {
+            cr.add(Restrictions.isNull("hostOrganization"));
+        }
+        if (request.getProjectId() != null) {
+            cr.add(Restrictions.eq("projectId", request.getProjectId()));
+        }
+
+        if (request.getTaskId() != null) {
+            cr.add(Restrictions.eq("taskId", request.getTaskId()));
+        }
+
+        if(request.getTransactionId() != null ) {
+            cr.add(Restrictions.eq("transactionId", request.getTransactionId()));
+        }
+        if (request.getWarehouse() != null) {
+            cr.add(Restrictions.eq("warehouse", request.getWarehouse()));
+        }
+        if (request.getPlanningGroup() != null) {
+            cr.add(Restrictions.eq("planningGroup", request.getPlanningGroup()));
+        }
+        return (List<GWorkOrdersPickList>) cr.list();
     }
 }

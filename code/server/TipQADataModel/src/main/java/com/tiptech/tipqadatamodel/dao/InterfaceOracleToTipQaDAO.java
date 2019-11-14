@@ -1,4 +1,4 @@
-// LINT_TAG A60142E74B05E55EC54AB9E307443A45E937510723B28D603700947FCC9C69D
+// LINT_TAG E1E3F535708234FDF2D0A50EFBCAF0A79F69C41F5D3424C793B48A4F47025E25
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -326,12 +326,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String typeRecord = queryResult[2].toString();
 
                         StgBomUpper stgBomUpper = stgBomDAO.getStgBomUpper(queryResult, agentInfo, orgIdCodeMap);
-                        stgBomUpper.setTransType(transType);
+                        stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
-                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord) && "A".equals(transType));
+                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord));
 
                         Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
                                 && Objects.equals(stgBomUpper.getUlPartRev(), lastStgUpperProcessed.getUlPartRev())
@@ -1193,12 +1193,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                         String typeRecord = queryResult[2].toString();
 
                         StgBomUpper stgBomUpper = stgBomDAO.getStgWoBomUpper(queryResult, agentInfo, orgIdCodeMap);
-                        stgBomUpper.setTransType(transType);
+                        stgBomUpper.setTransType("BILL".equals(typeRecord) ? transType : "A");
                         stgBomUpper.setHostLastModifiedDate(hostRecordDate);
 
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Work Order Bom record: " + stgBomUpper.getUlPartNumber(), logs);
 
-                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord) && "A".equals(transType));
+                        Boolean shouldInsertUpper = ("BILL".equals(typeRecord) && "D".equals(transType)) || ("COMP".equals(typeRecord));
                         Boolean isAlreadyInserted = Objects.equals(stgBomUpper.getUlPartNumber(), lastStgUpperProcessed.getUlPartNumber())
                                 && Objects.equals(stgBomUpper.getUlPartRev(), lastStgUpperProcessed.getUlPartRev())
                                 && Objects.equals(stgBomUpper.getWorkOrder(), lastStgUpperProcessed.getWorkOrder())
@@ -1605,6 +1605,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
             return false;
         }
         String startingSn = null;
+        boolean lastSerialNumberExist = !StringHelper.isNullorEmpty(itemFamily.getLastSerialNumberUsed());
         if (!StringHelper.isNullorEmpty(itemFamily.getLastSerialNumberUsed())) {
             startingSn = itemFamily.getLastSerialNumberUsed();
         } else {
@@ -1615,11 +1616,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         Integer quantity = 1;
 
-        List<String> autoAssignSerials = getSerialWithPattern(itemFamily.getPatternNumber(), startingSn, endingSn, quantity);
+        List<String> autoAssignSerials = getSerialWithPattern(itemFamily.getPatternNumber(), startingSn, endingSn, quantity + (lastSerialNumberExist ? 1 : 0));
+        // we need quantity number of serials after the lastSn; so we are taking one extra and will ignore the lastSn while saving
 
         List<IntSnTransTmp> newSnList = new ArrayList<>();
         String lastSn = itemFamily.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
+            if(lastSerialNumberExist && startingSn != null && serialSn.equals(startingSn)) {
+                continue;
+            }
             IntSnTransTmp newSn = new IntSnTransTmp();
             newSn.setSerialnum(serialSn);
             newSn.setPartNumber(itemFamily.getPartNumber());
@@ -1681,6 +1686,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         }
 
         String startingSn = null;
+        boolean lastSerialNumberExist = !StringHelper.isNullorEmpty(itemFamily.getLastSerialNumberUsed());
         if (!StringHelper.isNullorEmpty(itemFamily.getLastSerialNumberUsed())) {
             startingSn = itemFamily.getLastSerialNumberUsed();
         } else {
@@ -1691,11 +1697,15 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
         Integer quantity = orderQty - totalSn;
 
-        List<String> autoAssignSerials = getSerialWithPattern(itemFamily.getPatternNumber(), startingSn, endingSn, quantity);
+        List<String> autoAssignSerials = getSerialWithPattern(itemFamily.getPatternNumber(), startingSn, endingSn, quantity + (lastSerialNumberExist ? 1 : 0));
+        // we need quantity number of serials after the lastSn; so we are taking one extra and will ignore the lastSn while saving
 
         List<IntSnTransTmp> newSnList = new ArrayList<>();
         String lastSn = itemFamily.getLastSerialNumberUsed();
         for (String serialSn : autoAssignSerials) {
+            if(lastSerialNumberExist && startingSn != null && serialSn.equals(startingSn)) {
+                continue;
+            }
             IntSnTransTmp newSn = new IntSnTransTmp();
             newSn.setSerialnum(serialSn);
             newSn.setPartNumber(itemFamily.getPartNumber());
@@ -1902,7 +1912,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         lastRan = hostDateObj.getDateModified();
         
         OracleToQAOptions agentOptions = agentInfo.getInterfaceOptions().oracleToQAOptions;
-            
+
+
         SessionFactory sessionFactoryORA = HostConnectionUtils.getHostConnectionFactory(agentInfo);
 
         String orgCode = agentOptions.organizationID;
@@ -1923,7 +1934,12 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 "LOT_NUMBER ," +
                 "SERIAL_NUMBER ," +
                 "LL_BOM_CONFIG_ID,   " +
-                "TRANSACTION_QUANTITY " +
+                "TRANSACTION_QUANTITY, " +
+                "LOCATOR_ID, " +
+                "PROJECT_ID, " +
+                "TASK_ID, " +
+                "PLANNING_GROUP, " +
+                "TRANSACTION_ID " +
                 "from TIPQA_WO_PICK_LIST_V ");
         woPicklistSql.append("WHERE 1=1 ");
 
@@ -1943,6 +1959,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         if (!isNull(sessionFactoryORA)) {
             Session session = sessionFactoryORA.openSession();
             try {
+
+                Map<String, String> orgIdCodeMap = getOrganizationIdsWithOrgCodes(sessionFactoryORA, agentOptions.organizationID.split(";"));
                 boolean mainViewPresent = isViewPresent(sessionFactoryORA, mainViewName, agentInfo);
                 if (!mainViewPresent) {
                     agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.ERROR,
@@ -1989,7 +2007,8 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
 
                     stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
-                    stgWoPickList.setHostOrganization(queryResult[index++].toString());
+                    String hostOrganization = (queryResult[index++].toString());
+                    stgWoPickList.setHostOrganization( orgIdCodeMap.get(hostOrganization));
                     stgWoPickList.setHostLastModifiedDate(hostRecordDate);
                     stgWoPickList.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgWoPickList.setHostMrpType(agentInfo.getMrpType());
@@ -2011,12 +2030,22 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setWarehouse(stgWoPickList.getHostOrganization());
 
                     Long transQty = (queryResult[index] != null )? ((BigDecimal) queryResult[index]).longValue() : null;
-
+                    index++;
                     if (transQty != null && transQty < 0 ) {
                         stgWoPickList.setrStatus("P");
                     } else {
-                        stgWoPickList.setrStatus(("I"));
+                        stgWoPickList.setrStatus("I");
                     }
+                    BigDecimal locatorId  = (BigDecimal) queryResult[index++];
+                    BigDecimal projectId  = (BigDecimal) queryResult[index++];
+                    BigDecimal taskId  = (BigDecimal) queryResult[index++];
+                    stgWoPickList.setPlanningGroup((String) queryResult[index++]);
+                    BigDecimal transactionId = (BigDecimal) queryResult[index];
+
+                    stgWoPickList.setLocatorId(locatorId == null ? null : locatorId.longValue());
+                    stgWoPickList.setProjectId(projectId == null ? null : projectId.longValue());
+                    stgWoPickList.setTaskId(taskId == null ? null : taskId.longValue());
+                    stgWoPickList.setTransactionId(transactionId == null ? null : transactionId.longValue());
 
                     response = stgWoPickListDAO.saveWoPickList(stgWoPickList, true, logId, agentInfo, logs);
                     if (hostRecordDate.after(currentDate)) {
@@ -4186,7 +4215,6 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setHostOrderNumber(isNull(hostOrderNumber) ? null : hostOrderNumber.toString());
 
                     String hostOrganizationID =  queryResult[12 - salesOrderIndex].toString();
-                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                     String wareHouse = orgIdCodeMap.get(hostOrganizationID);
                     if( !isNull(agentOptions.prefixReceiver) && agentOptions.prefixReceiver) {
                         receiverNum = wareHouse + "-" + receiverNum;
@@ -4194,7 +4222,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgReceiver.setReceiverNum(receiverNum);
                     stgReceiver.setHostOrganization(wareHouse);
                     stgReceiver.setWarehouse(wareHouse);
-
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "Sub Agent Receiver Record: Receipt Number: " + stgReceiver.getReceiptNum() + "; Receiver Number: " + stgReceiver.getReceiverNum(), logs);
                     String location = null;
                     String transactionType = (String) queryResult[11-salesOrderIndex];
                     if("RECEIVE".equals(transactionType)) {
@@ -4217,7 +4245,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     if(isNull(partNumber) && BigDecimal.ZERO.compareTo(lotQty) == -1) {
                         partNumber = agentOptions.substitutePartNumber;
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.WARNING,
-                                "Receiver came with NULL Part Number, replaced with "+partNumber, logs);
+                                "Receiver came with NULL Part Number, replaced with "+ partNumber, logs);
                     }
                     stgReceiver.setPartNumber(partNumber);
                     String commRefNum = null;
@@ -4283,7 +4311,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                             projectQuery.setParameter("receiverNum", stgReceiver.getReceiptNum()+"-%");
                             List<String> projectQueryResult = projectQuery.list();
                             if(projectQueryResult.size() > 1 && !isSalesOrder) {
-                                wdsProject = "MUlTIPLE";
+                                wdsProject = "MULTIPLE";
                             } else if(!projectQueryResult.isEmpty()){
                                 wdsProject = projectQueryResult.get(0);
                             }
@@ -4508,20 +4536,20 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                 stgPoDistribution.setHostLastImportDate(hostRecordDate);
                 BigDecimal hostOrganization = (BigDecimal) queryResult[8];
                 stgPoDistribution.setHostOrganization(hostOrganization.toString());
-                BigDecimal poDistributionId = (BigDecimal) queryResult[24];
+                BigDecimal poDistributionId = (BigDecimal) queryResult[25];
                 stgPoDistribution.setPoDistributionId(poDistributionId.longValue()); // required
                 BigDecimal poLine = (BigDecimal) queryResult[11];
                 stgPoDistribution.setPoLine( isNull(poLine) ? null :  poLine.longValue());
                 stgPoDistribution.setPoNumber((String) queryResult[9]);
-                stgPoDistribution.setProject((String)queryResult[18]);
-                BigDecimal projectId = (BigDecimal) queryResult[20];
+                stgPoDistribution.setProject((String)queryResult[19]);
+                BigDecimal projectId = (BigDecimal) queryResult[21];
                 stgPoDistribution.setProjectId(isNull(projectId) ? null : projectId.longValue());
                 BigDecimal quantityOrdered = (BigDecimal) queryResult[15];
                 stgPoDistribution.setQuantityOrdered(quantityOrdered);
                 stgPoDistribution.setrStatus("A");
                 stgPoDistribution.setTransType("A");
-                stgPoDistribution.setReceiverNum((String) queryResult[2]);
-                BigDecimal taskId = (BigDecimal) queryResult[19];
+                stgPoDistribution.setReceiverNum(receiver.getReceiverNum());
+                BigDecimal taskId = (BigDecimal) queryResult[20];
                 stgPoDistribution.setTaskId(isNull(taskId) ? null : taskId.longValue());
                 agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL, "PO Distribution Record: " + poDistributionId , logs);
                 stgPoDistributionsDAO.savePoDistributions(stgPoDistribution, true, logId,agentInfo, logs);

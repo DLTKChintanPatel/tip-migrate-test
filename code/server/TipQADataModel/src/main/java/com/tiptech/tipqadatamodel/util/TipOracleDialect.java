@@ -1,4 +1,4 @@
-// LINT_TAG 90C1CED86CC201E3AC2FCBCD6BA41824E5A961488D658FF475075616ED4E30AB
+// LINT_TAG B1316FB2AB63861961D0BC3BD439C49A771DDAB5F98536D75A60A243CF3CE723
 package com.tiptech.tipqadatamodel.util;
 
 import java.sql.Types;
@@ -14,6 +14,8 @@ public class TipOracleDialect extends Oracle12cDialect {
         registerColumnType(Types.BIGINT, "number($p,$s)");
         registerColumnType(Types.DECIMAL, "number($p,$s)");
         registerColumnType(Types.DOUBLE, "number($p,$s)");
+        registerColumnType(Types.TINYINT, "number($p,$s)");
+        registerColumnType(Types.SMALLINT, "number($p,$s)");
         registerColumnType(Types.FLOAT, "number($p,$s)");
         registerColumnType(Types.NUMERIC, "number($p,$s)");
         registerColumnType(Types.BOOLEAN, "number($p,$s)");

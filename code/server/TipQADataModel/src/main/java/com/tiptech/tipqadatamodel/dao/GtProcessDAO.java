@@ -1,4 +1,4 @@
-// LINT_TAG 3EDA5D27A4313B600767DE0CF433C86444B31DA0E332002236193EFEC7345A5C
+// LINT_TAG D68B3834194C914E454C1F167BCBAC4ACD564DA36DE7C4182938ED8FCE204FE6
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -324,8 +324,8 @@ public class GtProcessDAO extends BaseDAO {
             tx.setTimeout( 1000 );
 
             GtCalResultHist gtCalResultHist = new GtCalResultHist();
-            PropertyHelper.copyProperties( gtResult, gtCalResultHist, PropertyHelper.getNullPropertyNames( gtResult ) );
             session.saveOrUpdate( gtResult );
+            PropertyHelper.copyProperties( gtResult, gtCalResultHist, PropertyHelper.getNullPropertyNames( gtResult ) );
             session.save( gtCalResultHist );
             tx.commit();
             session.close();

@@ -1,4 +1,4 @@
-// LINT_TAG D4BBD2F54A4145214939402D7DF0F28DE84A3D3F80B21E160CA74A81BA17B348
+// LINT_TAG 8936E7937E85FE9F6799E6DD44B3CF348486AB54E6EEC82FB3B008726CB28B12
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -659,14 +659,14 @@ public class NonconformanceService {
 
         //JPC todo: Refactor all this into createNonconformance so the ncLine can be created after the lookup of work order to get part number and order qty.
         // this method calls createNonconformance with a param saying created from other module or have it just check the ModLinkFrom.
-        if (isNullorEmpty(aRequest.getNcPn())) {
-            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
-            if (gWorkOrders == null) {
-                throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
-            }
-            aRequest.setNcPn(gWorkOrders.getPartNumber());
-            aRequest.setNcPnRev(gWorkOrders.getPartRevision());
-        }
+//        if (isNullorEmpty(aRequest.getNcPn())) {
+//            GWorkOrders gWorkOrders = workOrderDAO.getGWorkOrder(aRequest.getWorkOrder(), aRequest.getBusinessUnit());
+//            if (gWorkOrders == null) {
+//                throw new Exception("Error: This Work Order is invalid: " + aRequest.getWorkOrder());
+//            }
+//            aRequest.setNcPn(gWorkOrders.getPartNumber());
+//            aRequest.setNcPnRev(gWorkOrders.getPartRevision());
+//        }
 
         ncResponse.setNcSummary(getNcSummary(aRequest.getWorkOrder(), aRequest.getOperationCode(), aRequest.getStepOrder(), aRequest.getNcPn()));
         ncResponse.setNcline(getNcLines(aRequest.getDefects(), aRequest.getBusinessUnit(), "", null));//, ncType.getAutofillNcdescWithSummary().equals("T"), ncResponse.getNcSummary()));

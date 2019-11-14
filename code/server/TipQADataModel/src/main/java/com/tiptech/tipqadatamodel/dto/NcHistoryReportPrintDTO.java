@@ -1,4 +1,4 @@
-// LINT_TAG C14A97CE8900FEA86FD8C139E3146F8D1E046A4817F8BD0F9090C6351E758A4D
+// LINT_TAG 6A1E055E5FB0946BB98C7BBB588279F4DEC5288590FA23BF189F1238C3C33067
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -15,6 +15,8 @@ public class NcHistoryReportPrintDTO {
     private String ncStatus;
     private Date dueDate;
     private String groupByValue;
+    private String ncSupplier;
+    private Boolean partGroup;
 
     public String getNcnumber() {
         return ncnumber;
@@ -87,5 +89,20 @@ public class NcHistoryReportPrintDTO {
     public void setGroupByValue(String groupByValue) {
         this.groupByValue = groupByValue;
     }
-    
+
+    public String getNcSupplier() {
+        return ncSupplier;
+    }
+
+    public void setNcSupplier(String ncSupplier) {
+        this.ncSupplier = ncSupplier;
+    }
+
+    public Boolean getPartGroup() {
+        return partGroup;
+    }
+
+    public void setPartGroup(Boolean partGroup) {
+        this.partGroup = partGroup;
+    }
 }

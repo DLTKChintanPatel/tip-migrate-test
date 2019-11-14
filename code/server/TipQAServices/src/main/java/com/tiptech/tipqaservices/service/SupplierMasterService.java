@@ -1,4 +1,4 @@
-// LINT_TAG 2EC7885313D709B8F5075FE5B9C5292F3CE4E1E36EDB2D5AB6172E4B5C5AE9C
+// LINT_TAG 1E2DC71F6F0E8079A8E86121534404041859C805C319492F36788D1944D81731
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -64,6 +64,7 @@ import com.tiptech.tipqadatamodel.domain.GUserSettings;
 import com.tiptech.tipqadatamodel.domain.GVendorSubtiers;
 import com.tiptech.tipqadatamodel.domain.SrPCodes;
 import com.tiptech.tipqadatamodel.domain.GVendorSurvey;
+import com.tiptech.tipqadatamodel.domain.QOperation;
 import com.tiptech.tipqadatamodel.domain.QSavedQuery;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.SrCommodityStatus;
@@ -328,7 +329,7 @@ public class SupplierMasterService {
     @Autowired
     SupplierRatingDAO supplierRatingDAO;
      
-    private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables) {
+    private void enterpriseId(StringBuilder sql, QuerySpecificDTO curr, Map<String, List> variables, int varArg) {
         List<String> columns = new ArrayList<>();
         columns.add("G_VENDOR_SITES.ENTID_D_CAGE_CODE");
         columns.add("G_VENDOR_SITES.ENTID_LB_ANSI_TI_220");
@@ -345,8 +346,26 @@ public class SupplierMasterService {
         columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_7");
         columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_8");
         columns.add("G_VENDOR_SITES.ENTID_EAN_UCC_9");
-        String key = "QBSMenterpriseId";
+        String key = "QBSMenterpriseId" + Integer.toString(varArg);
         queryService.textSpecial(columns, sql, curr, variables, key);
+        return;
+    }
+    
+    private void subtierSupplier(StringBuilder sql, QuerySpecificDTO curr) {
+        QOperation op = curr.getOp();
+        String template = op.getTemplate();
+        template = template.replace("col", "V_NUMBER");
+        String temp = ((String) curr.getValues().get(0)).replace("'", "''");
+        template = template.replace("snip", temp);
+        
+        sql.append("G_VENDOR.V_NUMBER IN \n");
+        sql.append("    (SELECT V_NUMBER FROM G_VENDOR_SITES \n");
+        sql.append("     WHERE G_VENDOR_SITES_PK IN \n");
+        sql.append("        (SELECT G_VENDOR_SITES_PK FROM G_VENDOR_SUBTIERS \n");
+        sql.append("         WHERE G_VENDOR_PK IN \n");
+        sql.append("            (SELECT G_VENDOR_PK FROM G_VENDOR \n");
+        sql.append("             WHERE BUSINESS_UNIT IN ( :buList ) \n");
+        sql.append("             AND ").append(template).append(" ))) \n");
     }
             
     private void specialHandlingJoins(QueryOptionsDTO qOptions) {
@@ -365,6 +384,7 @@ public class SupplierMasterService {
     private void specialHandling(QueryOptionsDTO qOptions) throws Throwable {
         int critIdx = -1;
         int specIdx = -1;
+        int varArg = 1;
         List<String> criteria = qOptions.getCriteria();
         for(String crit : criteria) {
             critIdx++;
@@ -383,8 +403,15 @@ public class SupplierMasterService {
             switch(crit) {
                 case "SHAND_ENTERPRISE_ID":
                     sql.append("(");
-                    enterpriseId(sql, curr, qOptions.getLists());
+                    enterpriseId(sql, curr, qOptions.getLists(), varArg);
+                    varArg++;
                     sql.append(")");
+                    criteria.set(critIdx, sql.toString());
+                    break;
+                case "SHAND_SUBTIER_SUPP":
+                    sql.append("( ");
+                    subtierSupplier(sql, curr);
+                    sql.append(") ");
                     criteria.set(critIdx, sql.toString());
                     break;
                 default:
@@ -651,6 +678,9 @@ public class SupplierMasterService {
         siteCreateReq.setIacEanUcc8( "F" );
         siteCreateReq.setIacEanUcc9( "F" );
         siteCreateReq.setCodeUsedForUid( "F" );
+        siteCreateReq.setBypassFaiEngineering( "F" );
+        siteCreateReq.setBypassFaiManufacturing( "F" );
+        siteCreateReq.setBypassFaiRepair( "F" );
         SiteDetailsCreateOrUpdateResponseDTO result = this.createOrUpdateSiteDetails( siteCreateReq );
         if ( !isNullorEmpty( result.getMessage() ) ) {
             response.setMessage( result.getMessage() );

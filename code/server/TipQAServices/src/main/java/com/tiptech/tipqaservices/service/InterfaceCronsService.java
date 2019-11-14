@@ -1,4 +1,4 @@
-// LINT_TAG 389E3B3BC16E6D08AA1565227A2D329257046057A9BF713166E4CD48EDFCA018
+// LINT_TAG 135283BC90987409048845B18E9A7120CE2D4532BB5AD483A508C5B4105E8B5D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -372,7 +372,10 @@ public class InterfaceCronsService extends InterfaceERPService {
                           EmailResponseDTO emailResponseAudited = null;
                           
                           Long assigneeDelay = amType.getAssigneeDelay()!= null ? amType.getAssigneeDelay() : 0;                          
-                          Date compareDateAssignedTo = dateUtils.addDay(currentDate, assigneeDelay.intValue());                        
+                          Date compareDateAssignedTo = dateUtils.addDay(currentDate, assigneeDelay.intValue());   
+                          
+                          Long escOverdueDate = amType.getEscOverdue() != null ? amType.getEscOverdue() : 0;                          
+                          Date nextEscDate = dateUtils.addDay(currentDate, escOverdueDate.intValue());
                           
                           if (record.getScheduledDate() != null && (record.getScheduledDate().before(compareDateAssignedTo) || record.getScheduledDate().equals(compareDateAssignedTo))) {                              
                               String templateDescription = amTypeExt.getNotiTempltAssigned();
@@ -401,6 +404,21 @@ public class InterfaceCronsService extends InterfaceERPService {
                               }
                           }
                           
+                          try {
+                            if((emailResponseAssigned != null && emailResponseAssigned.isSentSuccess()) || (emailResponseAudited != null && emailResponseAudited.isSentSuccess()) ){
+                               record.setNextEscDate(nextEscDate);
+                               if(emailResponseAssigned.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAssigned.getLastSuccessfulSentId().getLoginid().isEmpty()){
+                                    record.setLastEscLoginid(emailResponseAssigned.getLastSuccessfulSentId().getLoginid());
+                               }else if(emailResponseAudited.getLastSuccessfulSentId().getLoginid() != null && !emailResponseAudited.getLastSuccessfulSentId().getLoginid().isEmpty()){
+                                    record.setLastEscLoginid(emailResponseAudited.getLastSuccessfulSentId().getLoginid());
+                               }
+                               record.setRevision(record.getRevision() + 1);
+                               auditDAO.updateAmRecord(record, false);
+                            }
+                          } catch (Exception ex) {
+                            java.util.logging.Logger.getLogger(InterfaceCronsService.class.getName()).log(Level.SEVERE, null, ex);
+                          }                          
+                          
                       } else {
                           Long escNotify = amType.getEscNotify()!= null ? amType.getEscNotify() : 0; 
                           Date compareDateWarnUser = dateUtils.addDay(currentDate, escNotify.intValue());
@@ -427,7 +445,9 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         emailResponseEscalation = notificationTemplateService.writeEmailRecordForAm(recordEsc, templateDescription, null, true, true);
                                         if(emailResponseEscalation != null && emailResponseEscalation.isSentSuccess()){
                                             record.setNextEscDate(compareDateEscalation);
-                                            record.setLastEscLoginid(emailResponseEscalation.getLastSuccessfulSentId().getLoginid());
+                                            if(emailResponseEscalation.getLastSuccessfulSentId().getLoginid() != null && !emailResponseEscalation.getLastSuccessfulSentId().getLoginid().isEmpty()){
+                                                 record.setLastEscLoginid(emailResponseEscalation.getLastSuccessfulSentId().getLoginid());
+                                            }                                  
                                             record.setRevision(record.getRevision() + 1);
                                             auditDAO.updateAmRecord(record, false);
                                         }

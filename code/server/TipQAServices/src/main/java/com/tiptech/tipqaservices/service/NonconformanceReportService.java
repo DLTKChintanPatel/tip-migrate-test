@@ -258,22 +258,7 @@ public class NonconformanceReportService {
             
             DataSource source = new ByteArrayDataSource(pdf.getAttachment(), "application/pdf");
             
-            long mtsn = pr.getPageHeaderMtsn();
-            String body = null;
-            if (mtsn > 0) {
-                MemoRequestDTO req = new MemoRequestDTO();
-                req.setModuleType("NC");
-                req.setBusinessUnit(busUnit);
-                req.setMtsn(mtsn);
-                req.setrStatus("A");
-                        
-                MemoResponseDTO memo = memoService.getMemoText(session, req, busUnit, false);
-                body = memo.getMemoHtml();
-            }
-            
-            if (StringUtils.isBlank(body)) {
-                body = pr.getNcHeaderMessage();
-            }
+            String body = pr.getNcHeaderMessage();
             
             Date today = new Date();
 
@@ -2122,6 +2107,8 @@ public class NonconformanceReportService {
         ArrayList<NcHistoryReportPrintDTO> ncHistoryList = new ArrayList<>();
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(request.getBusinessUnit());
         ncHistoryList.addAll(nonconformanceDAO.ncHistoryListForReport(request, userInfo.getLoginId(), userInfo.getBusinessUnit(), businessUnits));
+        Boolean ipg = "partNumber".equals(request.getGroupBy());
+        ncHistoryList.stream().forEach( e -> e.setPartGroup(ipg) );
         JRBeanCollectionDataSource caHistoryDataSource = new JRBeanCollectionDataSource(ncHistoryList);
         String sqlString = nonconformanceDAO.getNcHistoryReportSql(request, userInfo.getLoginId(), userInfo.getBusinessUnit());
         DateFormat df = new SimpleDateFormat("MM/dd/yyyy");

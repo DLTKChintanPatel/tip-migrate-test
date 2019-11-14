@@ -1,4 +1,4 @@
-// LINT_TAG 4F3CD0C916CE9303B9D0D5838F75A73AD5F4F48EDD7845FCE0D0F3A859A7DD37
+// LINT_TAG DD0501A05E33D268A4524A4C3D050057B1F15E3A24FB7437A6A1B64C2CD60A16
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GHostTransDisp;
@@ -20,7 +20,8 @@ public class GHostTransDispDAO extends BaseDAO{
     private SessionFactory sessionFactory;
 
     public void saveOrUpdateGHostTrans(GHostTransDisp gHostTransDisp, boolean isNew) {
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
+        Transaction tx = session.beginTransaction();
         try {
             if(isNew) {
                 if (gHostTransDisp.getTransId() == 0) {
@@ -31,10 +32,12 @@ public class GHostTransDispDAO extends BaseDAO{
             } else {
                 session.update(gHostTransDisp);
             }
+            tx.commit();
         } catch (Exception e) {
-            e.printStackTrace();
+            tx.rollback();
+            throw e;
         } finally {
-
+            session.close();
         }
     }
     public void updateGHostTransDisp(GHostTransDisp gHostTransDisp) throws Exception{
