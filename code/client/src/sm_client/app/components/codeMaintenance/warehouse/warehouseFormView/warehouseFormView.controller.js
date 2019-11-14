@@ -1,13 +1,13 @@
-// LINT_TAG 1559F681D78ACC4C2A01D1763B322C9D97AA23EA8983240CEA70E8D581F71982
+// LINT_TAG 26C36960739EDA45D0F054B4391BB9CADCADF641E2FF11104138F15A89A668EC
 'use strict';
 import $log from 'hlog';
-import WarehouseController from '../warehouse.controller'
+import WarehouseController from '../warehouse.controller';
 import {
     openLocationFindForm
 } from '../../../common/locationFindForm/locationFindForm.controller';
 class WarehouseFormViewController extends WarehouseController {
     constructor(warehouseFormViewService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $location, $timeout, warehouseService) {
-        super("warehouseFormView", warehouseFormViewService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout)
+        super("warehouseFormView", warehouseFormViewService, dataService, $state, warehouseDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -18,16 +18,16 @@ class WarehouseFormViewController extends WarehouseController {
         this.timeout = $timeout;
         this.currentLocationCodeModel = '';
         let newWarehouseRecord = {
-            businessUnit: this.userData.businessUnit,
-            costpointLeftpadRisn: false,
-            reqBaanAutomation: false,
-            autoCompleteReceiver: false
+            "businessUnit":         this.userData.businessUnit,
+            "costpointLeftpadRisn": false,
+            "reqBaanAutomation":    false,
+            "autoCompleteReceiver": false
         };
 
         if (this.domain.newRecord) {
             this.domain.recordEdited = true;
             this.domain.saveDataDisable = false;
-            this.changeRecordTo(newWarehouseRecord)
+            this.changeRecordTo(newWarehouseRecord);
         } else {
             this.changeRecordTo(this.domain.currentSelectedRecord);
         }
@@ -73,38 +73,38 @@ class WarehouseFormViewController extends WarehouseController {
             return;
         }
         let params = {
-            warehouseRecord: {
+            "warehouseRecord": {
                 ...this.record,
-                warehouse: this.record.warehouse,
-                location: this.record.location,
-                country: this.record.country,
-                reqBaanAutomation: this.record.reqBaanAutomation ? 'T' : 'F',
-                autoCompleteReceiver: this.record.autoCompleteReceiver ? 'T' : 'F',
-                locationAccept: this.record.locationAccept,
-                locationReject: this.record.locationReject,
-                locationMrb: this.record.locationMrb,
-                locationScrap: this.record.locationScrap,
-                locationDit: this.record.locationDit,
-                locationAcceptBin: this.record.locationAcceptBin,
-                locationRejectBin: this.record.locationRejectBin,
-                locationMrbBin: this.record.locationMrbBin,
-                locationScrapBin: this.record.locationScrapBin,
-                locationDitBin: this.record.locationDitBin,
-                reasonCdScrap: this.record.reasonCdScrap,
-                reasonCdReject: this.record.reasonCdReject,
-                reasonCdDestroy: this.record.reasonCdDestroy,
-                costpointPrepend: this.record.costpointPrepend,
-                costpointLeftpadRisn: this.record.costpointLeftpadRisn ? 'T' : 'F',
-                rstatus: this.domain.newRecord ? 'A' : this.record.rstatus
+                "warehouse":            this.record.warehouse,
+                "location":             this.record.location,
+                "country":              this.record.country,
+                "reqBaanAutomation":    this.record.reqBaanAutomation ? 'T' : 'F',
+                "autoCompleteReceiver": this.record.autoCompleteReceiver ? 'T' : 'F',
+                "locationAccept":       this.record.locationAccept,
+                "locationReject":       this.record.locationReject,
+                "locationMrb":          this.record.locationMrb,
+                "locationScrap":        this.record.locationScrap,
+                "locationDit":          this.record.locationDit,
+                "locationAcceptBin":    this.record.locationAcceptBin,
+                "locationRejectBin":    this.record.locationRejectBin,
+                "locationMrbBin":       this.record.locationMrbBin,
+                "locationScrapBin":     this.record.locationScrapBin,
+                "locationDitBin":       this.record.locationDitBin,
+                "reasonCdScrap":        this.record.reasonCdScrap,
+                "reasonCdReject":       this.record.reasonCdReject,
+                "reasonCdDestroy":      this.record.reasonCdDestroy,
+                "costpointPrepend":     this.record.costpointPrepend,
+                "costpointLeftpadRisn": this.record.costpointLeftpadRisn ? 'T' : 'F',
+                "rstatus":              this.domain.newRecord ? 'A' : this.record.rstatus
             },
-            isNew: this.domain.newRecord
+            "isNew": this.domain.newRecord
         };
 
         if (this.domain.newRecord) {
             params.warehouseRecord = {
                 ...params.warehouseRecord,
-                warehouse: this.record.warehouse
-            }
+                "warehouse": this.record.warehouse
+            };
         }
 
         this.warehouseFormViewService.saveOrUpdateWarehouse(params).then(data => {
@@ -127,8 +127,14 @@ class WarehouseFormViewController extends WarehouseController {
                     }
                     this.domain.currentSelectedRecord = warehouseRecord;
                     this.record = data.warehouseRecord;
+                    this.record.reqBaanAutomation = this.record.reqBaanAutomation == 'T';
+                    this.record.autoCompleteReceiver = this.record.autoCompleteReceiver == 'T';
+                    this.record.costpointLeftpadRisn = this.record.costpointLeftpadRisn == 'T';
                 } else {
                     this.record = data.warehouseRecord;
+                    this.record.reqBaanAutomation = this.record.reqBaanAutomation == 'T';
+                    this.record.autoCompleteReceiver = this.record.autoCompleteReceiver == 'T';
+                    this.record.costpointLeftpadRisn = this.record.costpointLeftpadRisn == 'T';
                     this.domain.currentWarehouseGridResults.push(angular.copy(this.record));
                     this.domain.originalGridData.push(angular.copy(this.record));
                     this.domain.currentSelectedRecord = angular.copy(this.record);
@@ -136,7 +142,7 @@ class WarehouseFormViewController extends WarehouseController {
                 }
                 this.clearDomainFlags();
             }
-        })
+        });
     }
 
     openLocationFindForm(modelName) {
