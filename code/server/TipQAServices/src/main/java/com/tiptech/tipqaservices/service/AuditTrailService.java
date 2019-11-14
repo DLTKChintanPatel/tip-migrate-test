@@ -1,4 +1,4 @@
-// LINT_TAG 1BFB0B6F0DA0F05C848805C4ECA96A6800C89A37867C3B2A2E696E4F5365358B
+// LINT_TAG F09957A10E0ED84837AAC8392F0C6FECB5D959A36050AA89CF71601493B27DC3
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AuditTrailDAO;
@@ -92,10 +92,22 @@ public class AuditTrailService {
         Map caHistTables = new LinkedHashMap();
         caHistTables.put(CorrectHist.class, "casn");
         caHistTables.put(CalineDHist.class, "casn");
+        addMemoAttach(CalineDHist.class.getSimpleName(), "DISCREPANCY_DESCRIPTION", "discrepMtsn", "attachmentGrp");
+        addMemoAttach(CalineDHist.class.getSimpleName(), "ERA_COMMENTS", "eraMtsn", "eraAttachmentGrp");
+        addMemoAttach(CalineDHist.class.getSimpleName(), "CONTAINMENT_COMMENTS", "containMtsn", "containAttachmentGrp");
+        addMemoAttach(CalineDHist.class.getSimpleName(), "RISK_ASSESSMENT_COMMENTS", "riskMtsn", "riskAttachmentGrp");
         caHistTables.put(CalineCaCoHist.class, "casn");
+        addMemoAttach(CalineCaCoHist.class.getSimpleName(), "ROOT_CAUSE_ANALYSIS", "causeMtsn", "attachGrpCause");
+        addMemoAttach(CalineCaCoHist.class.getSimpleName(), "CORRECTIVE_ACTION_DESCRIPTION", "correctMtsn", "attachGrpCa");
+        addMemoAttach(CalineCaCoHist.class.getSimpleName(), "PREVENTIVE_ACTION_DESCRIPTION", "preventMtsn", "attachGrpPa");
         caHistTables.put(CaFollowupHist.class, "casn");
+        addMemoAttach(CaFollowupHist.class.getSimpleName(), "FOLLOW_UP_COMMENTS", "followupMtsn", "attachGrpFlw");
+        addMemoAttach(CaFollowupHist.class.getSimpleName(), "EFFECTIVENESS_COMMENTS", "effectMtsn", "effectAttachmentGrp");
         caHistTables.put(CaTaskPlanHist.class, "casn");
+        addMemoAttach(CaTaskPlanHist.class.getSimpleName(), "CA_PA_DESCRIPTION", "taskPlanMtsn", "attachGrpTaskPlan");
+        addMemoAttach(CaTaskPlanHist.class.getSimpleName(), "FOLLOW_UP_COMMENTS", "followupMtsn", "attachGrpFollowup");
         caHistTables.put(CalineClsHist.class, "casn");
+        addMemoAttach(CalineClsHist.class.getSimpleName(), "CLOSURE_COMMENTS", "closureMtsn", "attachmentGrp");
         auditTrailTableByModule.put(EnumTypes.MODULE_NAME.CA.toString(), caHistTables);
 
         //Nonconformance audit trail config
