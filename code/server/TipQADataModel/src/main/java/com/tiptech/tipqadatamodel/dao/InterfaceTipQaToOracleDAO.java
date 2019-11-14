@@ -1,4 +1,4 @@
-// LINT_TAG F3E1438C0C96C7DD2076C5999C0EDB7C99D98C5765927628AB972D19F13727E3
+// LINT_TAG 9AA91B2250BD0C2A3769B111F5FCBB12054EE3FFBE62A412A395E7B8CCB5881B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2377,7 +2377,7 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
                         gHostTransDAO.saveOrUpdateGHostTrans(record, false);
                         agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DETAIL,
                                 "Waiting for pending dependent parent oracle interface transactions to process before proceeding; "
-                                + "INTERFACE_TRANSACTION_ID = " + gHostTransDeliver.getInterfaceTransactionId(), logs);
+                                + "INTERFACE_TRANSACTION_ID = " + record.getHostOrderNumber(), logs);
                     } else {
                         List<BigDecimal> negativeValues = getNegativeValues(agentInfo, record, logId, logs);
                         Boolean success = true;
@@ -2466,30 +2466,16 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             for (GHostTrans gHostTransItem : gHostTrans) {
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItem.getWarehouse(), logId, logs);
                 gHostTransCurrentItem.add(gHostTransItem);
-                if ((transactionOption == 0 || transactionOption == 1)) {
-                    if("F".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "F".equals(gBusinessUnit.getOraRiSerialTrans())){
-                        if (!anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)) {
-                            processDeliveryDisable(gHostTransCurrentItem, orgId, sessionFactoryORA, logId, true, agentInfo, logs);
-                        }
-                    }
-                    else{
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                                "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
-                        gHostTransItem.setTranstat("C");
-                        gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
-                    }
-                    
+                if ((transactionOption == 0 || transactionOption == 1)
+                        && !anyQtyHasNegativeValue(agentInfo, gHostTransItem, logId, logs)
+                        && "F".equals(gBusinessUnit.getOraMaterialLotTransaction())
+                        && "F".equals(gBusinessUnit.getOraRiSerialTrans())) {
+                    processDeliveryDisable(gHostTransCurrentItem, orgId, sessionFactoryORA, logId, true, agentInfo, logs);
                 } else if ((transactionOption == 2)) {
                     if ("F".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "F".equals(gBusinessUnit.getOraRiSerialTrans())) {
                         processDeliveryEnable(gHostTransCurrentItem, orgId, false, sessionFactoryORA, logId, agentInfo, logs);
                     } else if ("T".equals(gBusinessUnit.getOraMaterialLotTransaction()) && "T".equals(gBusinessUnit.getOraRiSerialTrans())) {
                         processDeliveryEnable(gHostTransCurrentItem, orgId, true, sessionFactoryORA, logId, agentInfo, logs);
-                    }
-                    else{
-                        agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
-                                "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
-                        gHostTransItem.setTranstat("C");
-                        gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItem, false);
                     }
                 }
                 gHostTransCurrentItem.clear();
@@ -2499,6 +2485,12 @@ public class InterfaceTipQaToOracleDAO extends InterfaceERPToTipQaDAO {
             gHostTrans.addAll(getGHostTransRecordsForReceiverOut(agentInfo, "RI", "R", logId, logs, agentInfo.getBusinessUnit()));
             
             for (GHostTrans gHostTransItemForCorrection : gHostTrans) {
+                if (!anyQtyHasNegativeValue(agentInfo, gHostTransItemForCorrection, logId, logs) && "R".equals(gHostTransItemForCorrection.getTranstat())) {
+                    agentLog.addAgentLogDetails(agentInfo, logId, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG,
+                            "Skipping process as Material Transaction and Oracle Transaction is not set correctly", logs);
+                    gHostTransItemForCorrection.setTranstat("C");
+                    gHostTransDAO.saveOrUpdateGHostTrans(gHostTransItemForCorrection, false);
+                }
                 Long orgId = getOrgIdFromMap(orgCodeToOrgIdMap, agentInfo, gHostTransItemForCorrection.getWarehouse(), logId, logs);
                 gHostTransCurrentItem.add(gHostTransItemForCorrection);
                 processReceiverOutCorrections(gHostTransCurrentItem, orgId, logId, agentInfo, sessionFactoryORA, logs);
