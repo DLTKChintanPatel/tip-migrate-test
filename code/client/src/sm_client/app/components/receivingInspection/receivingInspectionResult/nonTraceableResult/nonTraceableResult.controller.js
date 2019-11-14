@@ -43,6 +43,7 @@ class NonTraceableResultController extends RIResultController {
         if (this.$stateParams && this.$stateParams.ncsn > 0 && this.$state.previousState.name.includes("app.nonconformance")) {
             this.initializeRiIdentificationFields().then(() =>{
                 this.loadGridData(this);
+                this.loadData();
             });
         } else {
             this.loadGridData();
@@ -665,7 +666,7 @@ class NonTraceableResultController extends RIResultController {
                                         this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
                                         this.domain.riAssociatedSubTierSuppliersGridData.push(this.domain.associatedSubtiers[i]);
                                         this.domain.associatedSubtiersIndices.push(this.domain.riAssociatedSubTierSuppliersGridData.length - 1);
-                                    }
+                            }
                                 }
                             }
                             this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true;

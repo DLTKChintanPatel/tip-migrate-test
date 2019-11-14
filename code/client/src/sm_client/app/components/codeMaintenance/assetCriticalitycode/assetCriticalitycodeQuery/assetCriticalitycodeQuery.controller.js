@@ -1,7 +1,7 @@
-// LINT_TAG FE2C762F697A206A2D2DA5114676866F821D6983E4E1633D4207663F25CC4FA3
+// LINT_TAG 22D2DA221F75585E6652ADB7BE0089F78B0EAFA80448394F1969A0944B01B3BB
 'use strict';
 import $log from 'hlog';
-import AssetCriticalitycodeController from '../assetCriticalitycode.controller'
+import AssetCriticalitycodeController from '../assetCriticalitycode.controller';
 
 class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController {
     constructor(assetCriticalitycodeQueryService, dataService, $state, assetcriticalitycodedomain, $stateParams, $q, $scope, $location, $timeout, assetcriticalitycodeservice) {
@@ -17,25 +17,24 @@ class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
-    test(){
-      
+    test() {
         console.log('ButtonClcicked');
     }
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            toolCriticalityCode: this.domain.queryData.toolCriticalityCode,
-            toolCriticalityDesc: this.domain.queryData.toolCriticalityDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            isDefault : this.convertCheckbox(this.domain.queryData.isDefault),
-            isNew : this.domain.isNew,
-            priority:this.domain.queryData.priority,
+            "toolCriticalityCode": this.domain.queryData.toolCriticalityCode,
+            "toolCriticalityDesc": this.domain.queryData.toolCriticalityDesc,
+            "status":              this.domain.active == true ? "A" : "I",
+            "businessUnit":        this.userData.businessUnit,
+            "isDefault":           this.convertCheckbox(this.domain.queryData.isDefault),
+            "isNew":               this.domain.isNew,
+            "priority":            this.domain.queryData.priority,
         };
         this.listAssetCriticality( params )
             .then( data => {
@@ -55,7 +54,6 @@ class AssetCriticalitycodeQueryController extends AssetCriticalitycodeController
     listAssetCriticality( params ) {
         return this.dataService.listAssetCriticality(params).then(result => result.data);
     }
- 
 }
 
 export default AssetCriticalitycodeQueryController;
