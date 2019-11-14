@@ -1,4 +1,4 @@
-// LINT_TAG 6A5947F0104FA1692D5E54D5F7390E86DAE137BCB90B7E375164EE2007D04165
+// LINT_TAG 9ABC7D6221FE08DFF8F6D42FCDABDEC4CD14170B864D9D2805918CBCF3CA0BA0
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1124,7 +1124,8 @@ class NcTaskPlanController extends NonconformanceController {
                 "resultsText":           '',
                 "taskPlanText":          selectedRows[i].ncTaskCodeText,
                 "taskPlanType":          selectedRows[i].taskPlanType,
-                "isEditable":            true
+                "isEditable":            true,
+		        "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq
             };
             this.ncTaskPlanGridData.push( taskObject );
         }
