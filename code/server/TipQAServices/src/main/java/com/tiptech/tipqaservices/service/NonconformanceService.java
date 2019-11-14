@@ -1,4 +1,4 @@
-// LINT_TAG 8936E7937E85FE9F6799E6DD44B3CF348486AB54E6EEC82FB3B008726CB28B12
+// LINT_TAG CAD91F60CDF1D928C1B8851F8A33CB65B802559042A7B5148761B45040829833
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -36,7 +36,6 @@ import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.dao.WorkCenterDAO;
 import com.tiptech.tipqadatamodel.dao.WorkOrderDAO;
 import com.tiptech.tipqadatamodel.dao.NcTracePopupDAO;
-import com.tiptech.tipqadatamodel.dao.NonconformanceGeneralDAO;
 import com.tiptech.tipqadatamodel.dao.RiFirstArticleDAO;
 import com.tiptech.tipqadatamodel.dao.UtilDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
@@ -427,10 +426,7 @@ public class NonconformanceService {
     private ReceivingInspectionService receivingInspectionService;
     
     @Autowired
-    private NonconformanceTaskService nonconformanceTaskService;
-            
-    @Autowired
-    private NonconformanceGeneralDAO nonconformanceGeneralDAO;
+    private NonconformanceTaskService nonconformanceTaskService;        
     
     @Autowired
     private UtilDAO utilDAO;
@@ -6389,10 +6385,12 @@ public class NonconformanceService {
     
     public List<RiTransact> doRiModLinkTraceableClose(Nonconform nonconformRec, RiRecord riRecord, List<String> businessUnitList){
         List<RiTransact> riTransactList = new ArrayList<>();
+        boolean serialNum = false;
         List<NcSerialDataDTO> ncSerialClsList = nonconformanceLineDAO.getOrderedNCSerialClosures(nonconformRec.getNcsn(), nonconformRec.getBusinessUnit());
         for(NcSerialDataDTO serialCls : ncSerialClsList) {
             //Serialized 
             if(!isNullorEmpty(serialCls.getSn())){
+                serialNum = true;
                 RiTransact transact = receivingDAO.getRiTransactBySerial(riRecord.getReceiverNum(), serialCls.getSn(), riRecord.getBusinessUnit());
                 if(!isNull(transact) && !isNullorEmpty(transact.getAction())){
                     NcLineDataDTO lineD = nonconformanceLineDAO.getOrderedNCLineDispByLineLetter(nonconformRec.getNcsn(), serialCls.getNcLetter(), serialCls.getLineNumber(), serialCls.getBusinessUnit());
@@ -6401,10 +6399,33 @@ public class NonconformanceService {
                         riTransactList.add(transact);
                     }
                 }
+            }            
+        }  
+        if(!serialNum){
+            //lot controlled
+            List<RiTransact> riTransact = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getBusinessUnit());
+            for( RiTransact riTrans : riTransact) {
+                //get full closure traceable list
+                List<NcSerialDataDTO> ncLineClsList = nonconformanceLineDAO.getNCSerialClosuresByLot(nonconformRec.getNcsn(), riTrans.getLotCode(), riTrans.getHeatCode(), riTrans.getDateCode(), nonconformRec.getBusinessUnit());
+                if(ncLineClsList != null && ncLineClsList.size() > 0){
+                    boolean firstTrans = true;
+                    for(NcSerialDataDTO ncLine : ncLineClsList) {
+                        RiTransact trans = new RiTransact();
+                        BeanUtils.copyProperties(riTrans, trans);
+                        trans.setAction(ncLine.getMrpDisCode());
+                        trans.setQtySn(ncLine.getQuantity());
+                        // Make new rows if qty was split in nc
+                        if(!firstTrans){
+                            trans.setRiTransactPk(0L);
+                            trans.setRiTransactSn(0L);
+                        }
+                        firstTrans = false;
+                        riTransactList.add(trans);
+                    }
+                    
+                }
             }
-            //Lot Code
-            
-        }        
+        }
         return riTransactList;
     }
     

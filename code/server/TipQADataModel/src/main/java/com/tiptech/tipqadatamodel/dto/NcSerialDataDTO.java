@@ -1,3 +1,4 @@
+// LINT_TAG 5D98E57E612B52DC6CD149E646BC31806EC217BDB6C1084AAE15E6D9633804A8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -40,6 +41,9 @@ public class NcSerialDataDTO {
     private String storedUid;
     private String rawUid;
     private String concatenatedUid;
+    
+    private String disposition;
+    private String mrpDisCode;
 
     
     public NcSerialDataDTO() {
@@ -176,7 +180,7 @@ public class NcSerialDataDTO {
     }
 
     public void setModLinkTransactSn(BigDecimal modLinkTransactSn) {
-        if (modLinkTransactSn != null) this.modLinkTransactSn = modLinkTransactSn.longValueExact();
+        if (modLinkTransactSn != null) { this.modLinkTransactSn = modLinkTransactSn.longValueExact(); };
     }
     
     public String getModLinkFrom() {
@@ -209,6 +213,22 @@ public class NcSerialDataDTO {
 
     public void setConcatenatedUid(String concatenatedUid) {
         this.concatenatedUid = concatenatedUid;
+    }
+
+    public String getDisposition() {
+        return disposition;
+    }
+
+    public void setDisposition(String disposition) {
+        this.disposition = disposition;
+    }
+
+    public String getMrpDisCode() {
+        return mrpDisCode;
+    }
+
+    public void setMrpDisCode(String mrpDisCode) {
+        this.mrpDisCode = mrpDisCode;
     }
     
     
