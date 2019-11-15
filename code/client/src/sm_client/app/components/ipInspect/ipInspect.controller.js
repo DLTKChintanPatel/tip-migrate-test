@@ -1,4 +1,4 @@
-// LINT_TAG 1724EFE54271E0D00943847F288BC69086FBE9C59CF42D8EF68B71F0C56F5E7D
+// LINT_TAG 198ED77211348BC42C357E798D9DBCED2B04FFE297F9563E3BFE0CBEB48D3C9D
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -1372,7 +1372,7 @@ class IpInspectController extends ComponentController {
     }
 
     subscribeRecordLockUpdate(record) {
-        //GT process is implemented differently than other module. 
+        //GT process is implemented differently than other module.
         if (this.notificationService) {
             if (record && record.ipsn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.
@@ -2676,7 +2676,9 @@ class IpInspectController extends ComponentController {
             findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
         }
         findFormParams.appliesTo.push( "APPLIES_TO_IP" );
-        openOperationFindForm( this, findFormParams );
+        findFormParams.workOrder = this.newRec.workOrder;
+
+        openOperationFindForm( this, findFormParams);
         angular.element( '#OperationFind' ).modal( 'show' );
     }
 

@@ -481,6 +481,18 @@ class ReceivingInspectionListService {
             "dataType":  'number',
             "caption":   lang.SOURCE_INSPECTION
         },
+        {
+            "alignment": 'center',
+            "dataField": 'whoResp',
+            "dataType":  'string',
+            "caption":   lang.ASSIGNED_TO
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateSourceInspDue',
+            "dataType":  'string',
+            "caption":   lang.DATE_SOURCE_INSPECTION_DUE
+        },
         ];
         return columns;
     }

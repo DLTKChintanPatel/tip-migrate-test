@@ -36,6 +36,10 @@ import {
     showInfoDrilldown
 } from '../../common/infoDrilldownForm/infoDrilldownForm.controller';
 
+import {
+    openLoginIdFindForm
+} from '../../common/loginIdFindForm/loginIdFindForm.controller';
+
 import { openRISerialNumberModal } from '../receivingInspectionModals/RISerialNumber/RISerialNumber.controller';
 import { openRITraceabilityModal } from '../receivingInspectionModals/RITraceability/RITraceability.controller';
 import { openRiAuditTrailModal } from '../receivingInspectionModals/RiAuditTrail/RiAuditTrail.controller';
@@ -1674,6 +1678,43 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
                 "isValidationIconVisible":  true,
                 "isAppliesToSiIconVisible": true,
             },
+            {
+                "id":                       "dateSourceInspDue",
+                "elementType":              "input",
+                "displayLabelID":           "DATE_SOURCE_INSPECTION_DUE",
+                "isVisible":                true,
+                "isReadOnly":               true,
+                "isRequired":               false,
+                "drawRedBorder":            false,
+                "dataSourceName":           "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":                255,
+                "bindValue":                "dateSourceInspDue",
+                "ngChangeEventName":        "valueChanged",
+                "isLockIconVisible":        false,
+                "isRequiredIconVisible":    false,
+                "isLookupIconVisible":      true,
+                "isNullIconVisible":        true,
+                "isValidationIconVisible":  true,
+                "isAppliesToSiIconVisible": true,
+            },
+            {
+                "id":                      "whoResp",
+                "elementType":             "searchableinput",
+                "displayLabelID":          "ASSIGNED_TO",
+                "isVisible":               true,
+                "isReadOnly":              this.isFieldsReadOnly ? true : this.domain.modifiedRiIdentRec.riRecord.inspOrigin === "R" ? true : false,
+                "isRequired":              false,
+                "dataSourceName":          "domain.modifiedRiIdentRec.riRecord",
+                "maxlength":               255,
+                "bindValue":               "whoResp",
+                "ngChangeEventName":       "valueChanged",
+                "isLockIconVisible":       false,
+                "isRequiredIconVisible":   false,
+                "isLookupIconVisible":     true,
+                "isNullIconVisible":       true,
+                "isValidationIconVisible": true,
+                "ngClickEventName":        "openLoginIdForm"
+            },
         ];
     }
 
@@ -1686,6 +1727,21 @@ class ReceivingInspectionIdentificationController extends ReceivingInspectionCon
     }
 
     // find form section
+
+    openLoginIdForm() {
+        this.findFormLoaded.loginId = true;
+        setTimeout(() => { //Timeout will push the execution until find form is loaded in DOM
+            angular.element('#loginIdQuery').modal('show');
+            openLoginIdFindForm(this);
+        }, 0);
+    }
+    loginIdFindFormGridClickOK(rows) {
+        if (rows && rows.length > 0) {
+            this.domain.modifiedRiIdentRec.riRecord.whoResp = rows[0].loginId;
+            this.valueChanged();
+        }
+        angular.element('#loginIdQuery').modal('hide');
+    }
 
     openPartCriticalityFindForm() {
         this.findFormLoaded.tippartcriticalityfindform = true;

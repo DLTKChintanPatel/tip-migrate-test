@@ -15,9 +15,10 @@ import locationFindForm from '../../common/locationFindForm/locationFindForm';
 import infoDrilldownForm from '../../common/infoDrilldownForm/infoDrilldownForm';
 import tipqauicomponent from '../../common/tipqaui/tipqaUi';
 import DataSegmentFindForm from './../../common/dataSegmentFindForm/dataSegmentFindForm';
+import loginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 
 let receivingInspectionIdentification = angular.module('receivingInspectionIdentification', [
-    'ui.router','dx','ngSanitize','app.common', 'grid',
+    'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid',
     partCriticalityFindForm.name,
     projectFindForm.name,
     contractFindForm.name,
@@ -27,18 +28,19 @@ let receivingInspectionIdentification = angular.module('receivingInspectionIdent
     locationFindForm.name,
     infoDrilldownForm.name,
     tipqauicomponent.name,
-    DataSegmentFindForm.name
+    DataSegmentFindForm.name,
+    loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');
 
         $stateProvider
             .state('app.receivinginspection.receivinginspectionidentification', {
-                url: '/receivinginspectionidentification',
-                template: '<receivinginspectionidentification></receivinginspectionidentification>'
+                "url":      '/receivinginspectionidentification',
+                "template": '<receivinginspectionidentification></receivinginspectionidentification>'
             });
     })
-.directive('receivinginspectionidentification', receivingInspectionIdentificationComponent)
-.factory('receivingInspectionIdentificationService', receivingInspectionIdentificationService.factory);
+    .directive('receivinginspectionidentification', receivingInspectionIdentificationComponent)
+    .factory('receivingInspectionIdentificationService', receivingInspectionIdentificationService.factory);
 
 export default receivingInspectionIdentification;
