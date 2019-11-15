@@ -1,4 +1,4 @@
-// LINT_TAG 2D8111C2C12E313CB77EBEAA65044C0EB969CE101303CB88D568CA27A8860E5D
+// LINT_TAG 454FC2109951BDDE9B69FB3787A6B915F43D0323E72D9F426C7A711FDBE31090
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -586,7 +586,7 @@ class CopyMultiNcFormController {
                 this.handleValidationErrors(data.data.message);
             } else {
                 this.saveToList();
-                this.refreshCmnfGrid();    
+                this.refreshCmnfGrid();
             }
         });
     }
@@ -989,7 +989,7 @@ class CopyMultiNcFormController {
     }
     loginIdFindFormGridClickOK(rows) {
         angular.element('#loginIdQuery').modal('hide');
-        if (this.newNc.ncWhoResp != row[0].loginId) {
+        if (this.newNc.ncWhoResp != rows[0].loginId) {
             this.newNc.ncWhoResp = rows[0].loginId;
             this.setChanged();
         }
@@ -1245,16 +1245,18 @@ class CopyMultiNcFormController {
         if (!this.typeCode) {
             this.warningMessage = this.vari[0].PLEASE_ENTER_NC_TYPE;
             angular.element('#copyMultiNcWarningMess').modal('show');
+        } else {
+            let params = {
+                "useContractToProgram": this.typeCode.useContractToProgram,
+                "contract":             this.newNc.ncContract,
+                "useProjectToProgram":  this.typeCode.useProjectToProgram,
+                "project":              this.newNc.ncProject
+            };
+            openProgramFindForm(this, params, false);
+            angular.element('#programQuery').modal('show');
         }
-        let params = {
-            "useContractToProgram": this.typeCode.useContractToProgram,
-            "contract":             this.newNc.ncContract,
-            "useProjectToProgram":  this.typeCode.useProjectToProgram,
-            "project":              this.newNc.ncProject
-        };
-        openProgramFindForm(this, params, false);
-        angular.element('#programQuery').modal('show');
     }
+
     programFindFormGridClickOK(rows) {
         angular.element('#programQuery').modal('hide');
         if (this.newNc.ncProgramcode != rows[0].programCode) {

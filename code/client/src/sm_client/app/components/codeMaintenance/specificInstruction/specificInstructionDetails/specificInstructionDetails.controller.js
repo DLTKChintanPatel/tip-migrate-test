@@ -129,7 +129,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 //     console.log('Key is released:', e.keyCode);
                 // },
                 "onChange": function(contents, $editable) {
-                    self.updateSpecificInstructionText();
+                    if (self.domain.isDataModified == false) {
+                        self.updateSpecificInstructionText();
+                    }
                 }
             },
         };
@@ -272,7 +274,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     cancelChanges () {
         this.domain.currentSelectedSpecificInstructionRecord = angular.copy( this.originalSpecificInstruction );
         this.initializeVariables();
-        this.domain.isDataModified = false;
+        //this.domain.isDataModified = false;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.domain.isSpecficInstructionAddToPlan = false;
     }
@@ -563,11 +565,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.specificInstructionRecord.specificInstruction = '';
                 self.domain.cancelDataModified();
             }
-            if (this.screenIsViewOnly) {
-                // $('#summernote').summernote('disable');
-            } else {
-                // $('#summernote').summernote('enable');
-            }
+            setTimeout(() => {
+                if (this.screenIsViewOnly) {
+                    $('.note-editable').attr('contenteditable', false);
+                    $('#summernote').summernote('disable');
+                } else {
+                    $('.note-editable').attr('contenteditable', true);
+                    $('#summernote').summernote('enable');
+                }
+                this.domain.isDataModified = false;
+            }, 500);
         }
     }
 

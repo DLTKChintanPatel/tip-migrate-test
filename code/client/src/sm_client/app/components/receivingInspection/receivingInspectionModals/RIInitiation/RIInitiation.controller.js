@@ -1,4 +1,4 @@
-// LINT_TAG 3787E9D76D3B296A6E7D8C1258FC49AA72FB98D328567BA6C037A2863CF74270
+// LINT_TAG 23DF6B65D22B14B2C6D02FEC13FD589D7CE6A8C981A6E2029C3EDA7A188240CD
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -480,7 +480,7 @@ class RIInitiationController extends ReceivingInspectionController {
                                 }
                                 for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
                                     let findIndex = this.domain.riAssociatedSubTierSuppliersGridData.findIndex((record) => {
-                                        return record.subTierNumber === this.domain.associatedSubtiers[i].supplierNumber;
+                                        return record.supplierNumber === this.domain.associatedSubtiers[i].subTierNumber;
                                     });
                                     if (findIndex == -1) {
                                         this.domain.associatedSubtiers[i].associatedToReceipt = true;

@@ -1,4 +1,4 @@
-// LINT_TAG E8CDE7303E5EC2B208AD03981592A78F5E0A790358B571A277F751740181D34E
+// LINT_TAG B67346F3E09F485573690BFC635EB001C9FBEAEAECCDE14A80259698E5F78EBA
 'use strict';
 import $log from 'hlog';
 import { getGridInstance } from '../../grid/grid.controller';
@@ -2249,7 +2249,7 @@ class tcDetailService {
             let message = lang.THE_FOLLOWING_COMBINATIONS_OF_SN_PN_ARE_INVALID + " \n";
             let dataGrid = getGridInstance( thisScope.tcLowerLevelGridContainer );
             Object.keys( inValidSnPnCombination ).some( function ( key, index, _arr ) {
-                message = inValidSnPnCombination[key] + " \n";
+                message += inValidSnPnCombination[key] + " \n";
                 let keyNum = dataGrid.getRowIndexByKey( Number( key ) );
                 if ( dataGrid.getCellElement( keyNum, "llSerialNumber" ) ) {
                     dataGrid.getCellElement( keyNum, "llSerialNumber" ).addClass( "tip-red-background" );
