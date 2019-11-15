@@ -1,4 +1,4 @@
-// LINT_TAG 2EA5693E36BCC61010796AD16D81311DE3E4CEAB13DAB9DBCEF17C42D51E87E0
+// LINT_TAG F1EB6F3925FD5CF7872E82ADB3AAE3A8A3A2B13F5BBF54D7541BC0E1D0700F22
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3486,5 +3486,32 @@ public class ItemDAO extends BaseDAO {
 
         GItemMaster gItemMaster = (GItemMaster) cr.uniqueResult();
         return gItemMaster;
+    }
+    
+    @Transactional
+    public List<SnBomLower> getSnBomLowersWithSameLLPart(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId) {
+        Session session = sessionFactory.getCurrentSession();
+
+        Criteria cr = session.createCriteria(SnBomLower.class);
+        cr.add(Restrictions.eq("llUlsn", llUlsn));
+        cr.add(Restrictions.eq("ulRev", ulRev));
+        cr.add(Restrictions.eq("llOrder", llOrder));
+        cr.add(Restrictions.eq("llPartNumber", llPartNumber));
+
+        if (llRefDesignator == null) {
+            cr.add(Restrictions.isNull("llRefDesignator"));
+        } else {
+            cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
+        }
+
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+
+        if (hostItemId != null) {
+            cr.add(Restrictions.eq("hostItemid", hostItemId));
+        }
+        
+        List<SnBomLower> snBomLowerList = cr.list();
+
+        return snBomLowerList;
     }
 }
