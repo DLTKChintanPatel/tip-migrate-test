@@ -1,4 +1,4 @@
-// LINT_TAG CEA0F853191304DA69CE202A20231AA418B2A390C77BE66EDEF03CB7BFC2FAE2
+// LINT_TAG 83D2ABDFCBFCA2AA6210AD57BF628FA3C6FDAA03B6F2C131F84E1B95B34DA2D3
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -5667,13 +5667,6 @@ public class ReceivingInspectionService {
         List <RiSubTierAssociation> riSubTierAssociations = request.getRiSubTierAssociations();
         riSubTierAssociations.stream().filter(s -> !(isNullorEmpty(s.getSubTierName()) && isNullorEmpty(s.getSubTierName())))
                         .collect(Collectors.toList());
-        riSubTierAssociations.forEach(item -> {
-            if(isNullorEmpty(item.getSubTierName())) {
-                item.setSubTierName(item.getSubTierNumber());
-            } else {
-                item.setSubTierNumber(item.getSubTierName().toUpperCase());
-            }
-        });
         List <RiSubTierAssociation> riSubTierAssociationsToSave = new ArrayList<>();
         List <RiSubTierAssociation> riSubTierAssociationsToDelete = new ArrayList<>();
         if(riSubTierAssociations != null && riSubTierAssociations.size() > 0) {
