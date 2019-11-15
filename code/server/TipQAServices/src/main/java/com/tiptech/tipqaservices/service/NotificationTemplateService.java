@@ -1,5 +1,5 @@
 
-// LINT_TAG 52C4D6BDD0D61DC0DCC0DE604F28B7802CBFDE581EF180D15B2B3926AC3C3B54
+// LINT_TAG 36C766958A2D35A57DFD7C9A33932B88BCB46A7814C1EEF728CE94225917DB1D
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.BusinessUnitDAO;
@@ -230,7 +230,7 @@ public class NotificationTemplateService {
         emailMsg.setMessageMtsn(0);
         emailMsg.setDocumentSn(null);
         emailMsg.setSiteCode(null);
-        emailMsg.setContentText(template.getContentText());
+        emailMsg.setContent(template.getContentText());
         emailMsg.setSubject(template.getSubject());
         emailMsg.setFromEmail(template.getFromEmail());
         return emailMsg;
@@ -260,7 +260,7 @@ public class NotificationTemplateService {
         emailMsg.setCcEmailAddr2(null);
         emailMsg.setDocumentSn(null);
         emailMsg.setSiteCode(null);
-        emailMsg.setContentText(template.getContentText());
+        emailMsg.setContent(template.getContentText());
         emailMsg.setSubject(template.getSubject());
         emailMsg.setFromEmail(template.getFromEmail());
         return emailMsg;
@@ -287,6 +287,16 @@ public class NotificationTemplateService {
         if (errorMsgHeader == null) {
             errorMsgHeader = "";
         }
+        String ccList = emailMsg.getCcEmailAddr();
+        if (ccList == null) {
+            ccList = "";
+        } else {
+            ccList = ccList.trim();
+        }
+        if (StringUtils.isNotEmpty(emailMsg.getCcEmailAddr2())) {
+            ccList = ccList + (ccList.endsWith(";") ? "" : ";" ) + emailMsg.getCcEmailAddr2().trim();
+        }
+        ccList = ccList.replaceAll(";", ",");
         try {
             NotificationService.sendHTMLEmail(
                     NotificationService.createEmailSession(emailOptions.smtpServer,
@@ -297,15 +307,17 @@ public class NotificationTemplateService {
                             Boolean.parseBoolean(emailOptions.smtpUseTLS)),
                     emailMsg.getFromEmail(),
                     emailOptions.smtpUserName,
-                    emailMsg.getRecipntEmailAddr() != null ? emailMsg.getRecipntEmailAddr().split(";")[0] : "",
+                    emailMsg.getRecipntEmailAddr() != null ? emailMsg.getRecipntEmailAddr().replaceAll(";", ",") : "",
+                    ccList,
                     emailMsg.getSubject(),
-                    emailMsg.getContentText(),
+                    emailMsg.getContent(),
                     today);
             emailMsg.setrStatus("D");
             emailMsg.setSentDate(today);
             emailMsg.setBothMessageText(successMessage);
             response = true;
         } catch (Exception ex) {
+            ex.printStackTrace();
             emailMsg.setrStatus("E");
             emailMsg.setSentDate(today);
             String errorMessage = "";
