@@ -77,7 +77,11 @@ public class SnTransCurr  extends DomainBase {
      protected String supervisor;
      protected Long commentsMtsn;
      protected Long attachmentGrp;
-
+     
+     //Non DB fields
+     private String operresp;
+     private String workShift;
+     
     public SnTransCurr() {
     }
 
@@ -532,6 +536,24 @@ public class SnTransCurr  extends DomainBase {
     public void setAttachmentGrp(Long attachmentGrp) {
         this.attachmentGrp = attachmentGrp;
     }
+
+    public String getOperresp() {
+        return operresp;
+    }
+
+    public void setOperresp(String operresp) {
+        this.operresp = operresp;
+    }
+
+    public String getWorkShift() {
+        return workShift;
+    }
+
+    public void setWorkShift(String workShift) {
+        this.workShift = workShift;
+    }
+    
+    
 
     @Override
     public String toString() {
