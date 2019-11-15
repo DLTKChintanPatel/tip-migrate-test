@@ -1,4 +1,4 @@
-// LINT_TAG B50B146808096F8B722BCD52B615E1E9B7F12BC5E940A0050F0D97622A1DFB56
+// LINT_TAG D4D4D189C9906AE745E1EF3684DBD56FC556797B4F81C1878AC772CEE57B4F97
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -149,8 +149,8 @@ class AuditProcessController extends ComponentController {
 
     canSaveOrCancelAudits() {
         let res = false;
-        if (this.domain.recordChanged) {
-            return false;
+        if (!this.domain.recordChanged) {
+            return false;
         }
         if (this.domain.getAmPwadmin() && this.domain.getAmPwadmin().alwCreateSchedAudit == "T") {
             if (this.domain.getAuditIdentificationParams() && !this.domain.isAuditReadOnly) {
