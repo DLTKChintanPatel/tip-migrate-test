@@ -1,4 +1,4 @@
-// LINT_TAG 5792AAE69DC4485E1AC78DEA2A636D72D66CDA7836013E57CCC28062716BBACF
+// LINT_TAG 4FF5EB0FE80D5E6DEBACF0B418C0492CCB1B5E7B3DE3D8CF27AFD9942F86F28C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,7 +39,9 @@ import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
@@ -494,9 +496,12 @@ public class TCMInventoryMasterService {
         businessUnitList.add(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
-        SnBomLower snBomLower = snBomLowerDAO.getSnBomLowerByPartNumber(inventory.getPartNumber(), workOrder.getBusinessUnit());
+        SnBomLower snBomLower = getSnBomLowerForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+        if(snBomLower == null) {
+            throw new Exception("PART_NUMBER_NOT_FOUND_IN_WO_BOM");
+        }
         List<SnUpperLevelDTO> tcmConfigurationForWo = traceableConfigurationListDAO.getTraceableConfigurationList(request.getBusinessUnit(), businessUnitList, request.getWorkOrder());
-        SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+        SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
         /*validate that the Upper Level Work Order has a related Traceable Configuration*/
         if (tcmConfigurationForWo == null || tcmConfigurationForWo.size() == 0) {
             throw new Exception("NO_TRACEABLE_CONFIGURATION_FOUND_FOR_WORK_ORDER");
@@ -578,7 +583,7 @@ public class TCMInventoryMasterService {
         for(ImMaterialAllocation materialAllocation : materialAllocations) {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
             TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
-            SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+            SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
             if(allocationStatus.getTransactionType().equals("N") && transactionQuantity > snLowerLevel.getIssuedQuantity()) {
                 throw new Exception("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
             }
@@ -611,6 +616,34 @@ public class TCMInventoryMasterService {
         }
     }
     
+    private SnLowerLevel getSnLowerLevelForMatAlloc(String workOrder, String partNumber, List<String> businessUnitList) throws Exception {
+        SnLowerLevel snLowerLevel = null;
+        List<SnUpperLevel> snUpperLevelDtos = traceableConfigurationListDAO.getSnUpperrLevelList(workOrder, businessUnitList);
+        for(SnUpperLevel snUpperLevelDto : snUpperLevelDtos) {
+            List<SnLowerLevel> snLowerLevels = tcmInventoryDAO.getSnLowerLevelList(snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), partNumber, businessUnitList);
+            if(snLowerLevels != null && snLowerLevels.size() > 0) {
+                snLowerLevel = snLowerLevels.get(0);
+                break;
+            }
+        }
+        
+        return snLowerLevel;
+    }
+    
+    private SnBomLower getSnBomLowerForMatAlloc(String workOrder, String partNumber, List<String> businessUnitList) throws Exception {
+        SnBomLower snBomLower = null;
+        List<SnBomUpper> snBomUpperList = traceableConfigurationListDAO.getSnBomUpperrList(workOrder, businessUnitList);
+        for(SnBomUpper snBomUpper : snBomUpperList) {
+            List<SnBomLower> snBomLowerLevels = snBomLowerDAO.getSnBomLowerList(snBomUpper.getUlsn(), snBomUpper.getUlRev(), partNumber, businessUnitList);
+            if(snBomLowerLevels != null && snBomLowerLevels.size() > 0) {
+                snBomLower = snBomLowerLevels.get(0);
+                break;
+            }
+        }
+        
+        return snBomLower;
+    }
+    
     public void saveMaterialAllocations(SaveMaterialAllocationRequestDTO request) throws Exception {
         List<ImMaterialAllocation> materialAllocations = request.getMaterialAllocationList();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
@@ -627,7 +660,7 @@ public class TCMInventoryMasterService {
             long transactionQuantity = request.getTransactionQuantity();
             for(ImMaterialAllocation materialAllocation: materialAllocations) {
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
-                SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+                SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
                 TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
                 ValidateGLotTransResponseDTO gLotTransResponse = gLotTransactionsDAO.validateGLotTransactions(
                     new ValidateGLotTransRequestDTO(snLowerLevel.getLlPartNumber(), snLowerLevel.getLotCode())

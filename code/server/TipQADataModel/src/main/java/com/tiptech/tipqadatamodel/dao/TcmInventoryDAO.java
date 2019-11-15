@@ -1,4 +1,4 @@
-// LINT_TAG 5F1A90154C252697A77FDAAC34035ABA3A62E0CB4975AD2B4BB10E333A101260
+// LINT_TAG 366A4DF8BC11746BBAA6DD0245539AEDC3BF4B4DFF108DA389C1B2A5BCBA2DFC
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -1427,16 +1427,14 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public SnLowerLevel getSnLowerLevel(String workOrder, String llPartNumber, List<String> businessUnitList) {
-        SnLowerLevel response = null;
+    public List<SnLowerLevel> getSnLowerLevelList(long ulSn, BigDecimal ulRev, String llPartNumber, List<String> businessUnitList) {
+        List<SnLowerLevel> response = null;
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", ulSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", llPartNumber));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        List<SnLowerLevel> snLowerLevelList = queryList(SnLowerLevel.class, conditions);
-        if (snLowerLevelList.size() > 0) {
-            response = snLowerLevelList.get(0);
-        }
+        response = queryList(SnLowerLevel.class, conditions);
         return response;
     }
 

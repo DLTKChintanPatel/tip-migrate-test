@@ -1,4 +1,4 @@
-// LINT_TAG 48C8F4E959CFBE451968BD029689D767C9C64E054E03BBA9A5BE1A48427CE2F8
+// LINT_TAG 48AB8C47C82BEEF465B598EDAA18A4177BA966791E2C7CB12A13F11E7390F173
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqadatamodel.dao;
 
@@ -719,5 +719,47 @@ public class TraceableConfigurationListDAO extends BaseDAO{
 //        useTaceableBOM
 //        usePickList;
 //        loginId;
+    }
+    
+    public List<SnUpperLevel> getSnUpperrLevelList(String workOrder, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_UPPER_LEVEL A\n");
+        sql.append(" INNER JOIN\n");
+        sql.append(" ( SELECT ULSN, MAX(UL_REV) UL_REV, BUSINESS_UNIT, WORK_ORDER \n");
+        sql.append(" FROM SN_UPPER_LEVEL \n");
+        sql.append(" GROUP BY ULSN, BUSINESS_UNIT, WORK_ORDER ) B\n");
+        sql.append(" ON A.ULSN = B.ULSN\n");
+        sql.append(" AND A.UL_REV = B.UL_REV\n");
+        sql.append(" AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n");
+        sql.append(" AND A.WORK_ORDER = B.WORK_ORDER\n");
+        sql.append(" WHERE A.WORK_ORDER = :workOrder\n");
+        sql.append(" AND A.BUSINESS_UNIT IN ( :businessUnitList )");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnUpperLevel.class);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnitList", businessUnitList);
+        return query.list();
+    }
+    
+    public List<SnBomUpper> getSnBomUpperrList(String workOrder, List<String> businessUnitList) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("SELECT A.* FROM SN_BOM_UPPER A\n");
+        sql.append(" INNER JOIN\n");
+        sql.append(" ( SELECT ULSN, MAX(UL_REV) UL_REV, BUSINESS_UNIT, WORK_ORDER \n");
+        sql.append(" FROM SN_BOM_UPPER \n");
+        sql.append(" GROUP BY ULSN, BUSINESS_UNIT, WORK_ORDER ) B\n");
+        sql.append(" ON A.ULSN = B.ULSN\n");
+        sql.append(" AND A.UL_REV = B.UL_REV\n");
+        sql.append(" AND A.BUSINESS_UNIT = B.BUSINESS_UNIT\n");
+        sql.append(" AND A.WORK_ORDER = B.WORK_ORDER\n");
+        sql.append(" WHERE A.WORK_ORDER = :workOrder\n");
+        sql.append(" AND A.BUSINESS_UNIT IN ( :businessUnitList )");
+        
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString(), SnBomUpper.class);
+        query.setParameter("workOrder", workOrder);
+        query.setParameter("businessUnitList", businessUnitList);
+        return query.list();
     }
 }
