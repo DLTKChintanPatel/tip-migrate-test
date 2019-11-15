@@ -1,4 +1,4 @@
-// LINT_TAG 4EEFB69DE7CEBCB5A5C7FAD69E2EA25581EC9C56ED4659F7FBE876274B54E6CC
+// LINT_TAG CBF9E56D48BD47BD9F2A955784641C031F4BEBFF093CA566C4AC53500502C73C
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -46,6 +46,7 @@ import javax.mail.internet.InternetAddress;
 import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
+import org.apache.commons.lang.exception.ExceptionUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jsmpp.InvalidResponseException;
@@ -428,7 +429,11 @@ public class NotificationService {
         } catch (SendFailedException ex) {
             ex.printStackTrace();
             if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
-                throw new Exception("INVALID_EMAIL_ADDRESS");
+                if(ExceptionUtils.getRootCauseMessage(ex) != null && ExceptionUtils.getRootCauseMessage(ex).indexOf("Spamhaus") != -1){
+                    throw new Exception (ExceptionUtils.getRootCauseMessage(ex));
+                }else{
+                    throw new Exception("INVALID_EMAIL_ADDRESS");
+                }               
             }
             throw ex;
         }
