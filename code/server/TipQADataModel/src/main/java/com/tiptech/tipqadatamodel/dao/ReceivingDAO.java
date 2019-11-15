@@ -1339,7 +1339,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_VENDOR.SR_CATEGORY, \n");
         sql.append("  RI_RECORD.RI_RECORD_PK, \n"); // 90
         sql.append("  G_ITEM_MASTER.PROPRIETARY, \n");
-        sql.append("  G_ITEM_MASTER.COUNTRY_CODE \n");
+        sql.append("  G_ITEM_MASTER.COUNTRY_CODE, \n");
+        sql.append("  RI_RECORD.WHO_RESP, \n");
+        sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1622,7 +1624,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 93;
+                int i = 95;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1636,7 +1638,8 @@ public class ReceivingDAO extends BaseDAO {
             dto.setSrCategory((String) item[89]);
             dto.setProprietary((String) item[91]);
             dto.setCountryCode((String) item[92]);
-
+            dto.setWhoResp((String) item[93]);
+            dto.setDateSourceInspDue((Date) item[94]);
             results.add(dto);
         }
 
