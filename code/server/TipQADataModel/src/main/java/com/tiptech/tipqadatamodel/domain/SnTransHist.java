@@ -21,8 +21,8 @@ public class SnTransHist  extends DomainBase {
      protected String serialnum;
      protected String partNumber;
      protected String operation;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      protected Date opdatetime;
      protected String operator;
      protected String defectnum;
