@@ -1,4 +1,4 @@
-// LINT_TAG 61D35CA347734153B9C35CB743A594AC954EB90B8414F166CA9357B3F783AED0
+// LINT_TAG 55364ABC8B6C54F101571FC04419371817A40E795BC8354DAE3FF1E4C6E34E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -793,16 +793,27 @@ public class InterfaceToTipQaDAO {
                         
                         String origStgLlPartRev = stgBomlower.getLlPartRev();
 
-                        if (stgBomlower.getLlPartRev() == null) {
+                        if (stgBomlower.getLlPartRev() == null && "D".equals(stgBomlower.getTransType())) {
                             stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
                         }
 
                         snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                 stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                                 stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
-
-                        String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
-                        processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
+                        
+                        if ("D".equals(stgBomlower.getTransType())) {
+                            List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
+                                    snBomUpper.getUlsn(), previousUlRev,
+                                    stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                                    stgBomlower.getLlRefDesignator(), hostItemId);
+                            for (SnBomLower lower : snBomLowersToDelete) {
+                                String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, null, lower);
+                                processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
+                            }
+                        } else {
+                            String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
+                            processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
+                        }
                         
                         String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
 
@@ -870,6 +881,8 @@ public class InterfaceToTipQaDAO {
                                     snBomLowerObjectMap.put(countingKey, snBomLower);
                                 }
                             }
+                        } else {
+                            lowerBomResponse = true;
                         }
 
                         stgBomlower.setLlPartRev(origStgLlPartRev);
@@ -1866,6 +1879,16 @@ public class InterfaceToTipQaDAO {
                     List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
 
                     for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
+                        
+                        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrder.getPartNumber(), gWorkOrder.getBusinessUnit());
+                        if (itemMaster != null && gItemMasterExt != null 
+                                && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) 
+                                && gItemMasterExt.getManufacturingPlanRequired().equals("T")
+                                && gWorkOrder.getPlanNumber()<=0) {
+                            continue;
+                        }
+                        
+                        
                         GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(), stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
                         boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
 
@@ -2594,16 +2617,28 @@ public class InterfaceToTipQaDAO {
                             }
                             String origStgLlPartRev = stgBomlower.getLlPartRev();
 
-                            if (stgBomlower.getLlPartRev() == null) {
+                            if (stgBomlower.getLlPartRev() == null && "D".equals(stgBomlower.getTransType())) {
                                 stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
                             }
-
+                            
                             snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
-                                    stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                                    stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
+                                        stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                                        stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
 
-                            String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
-                            processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
+                            if("D".equals(stgBomlower.getTransType())) {
+                                List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
+                                        snBomUpper.getUlsn(), previousUlRev,
+                                        stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
+                                        stgBomlower.getLlRefDesignator(), hostItemId);
+                                for(SnBomLower lower: snBomLowersToDelete) {
+                                    String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, null, lower);
+                                    processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
+                                }
+                            }
+                            else {
+                                String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
+                                processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
+                            }
 
                             String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
                             
@@ -2674,6 +2709,8 @@ public class InterfaceToTipQaDAO {
                                         snBomLowerObjectMap.put(countingKey, snBomLower);
                                     }
                                 }
+                            } else {
+                                lowerBomResponse = true;
                             }
                             stgBomlower.setLlPartRev(origStgLlPartRev);
                             stgBomlower.setrStatus(lowerBomResponse ? "C" : "E");

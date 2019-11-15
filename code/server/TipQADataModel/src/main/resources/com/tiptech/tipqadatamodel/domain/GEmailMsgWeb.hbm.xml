@@ -73,8 +73,8 @@
         <property name="siteCode" type="string">
             <column name="SITE_CODE" length="15"/>
         </property>
-        <property name="content" type="clob">
-            <column name="CONTENT"/>
+        <property name="content" type="string">
+            <column name="CONTENT" length="2147483647"/>
         </property>
         <property name="subject" type="string">
             <column name="SUBJECT" length="255"/>

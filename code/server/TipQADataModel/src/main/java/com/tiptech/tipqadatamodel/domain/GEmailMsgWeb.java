@@ -1,9 +1,7 @@
-// LINT_TAG BFA21A56B9BDA441CC3B7475F6CB4121A0D8062C08395CCDDBF617C7617D4B52
+// LINT_TAG 6AC3632824E44F23F0C32349B0D6C6AFEE24CE333C6C4473ACD6CBEC4CB4E698
 package com.tiptech.tipqadatamodel.domain;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import java.util.Date;
-import java.sql.Clob;
 
 public class GEmailMsgWeb extends DomainBase {
 
@@ -29,13 +27,9 @@ public class GEmailMsgWeb extends DomainBase {
     private Long documentSn;
     private long gEmailMsgWebPk;
     private String siteCode;
-    @JsonIgnore
-    private Clob content;
+    private String content;
     private String subject;
     private String fromEmail;
-    
-    // Contains the text of content clob
-    private String contentText;
 
     public long getMsgId() {
         return msgId;
@@ -213,11 +207,11 @@ public class GEmailMsgWeb extends DomainBase {
         this.siteCode = siteCode;
     }
 
-    public Clob getContent() {
+    public String getContent() {
         return content;
     }
 
-    public void setContent(Clob content) {
+    public void setContent(String content) {
         this.content = content;
     }
 
@@ -237,14 +231,6 @@ public class GEmailMsgWeb extends DomainBase {
         this.fromEmail = fromEmail;
     }
 
-    public String getContentText() {
-        return contentText;
-    }
-
-    public void setContentText(String contentText) {
-        this.contentText = contentText;
-    }
-    
     public void setBothMessageText(String text) {
         if(text != null && !text.isEmpty()) {
             if(text.length() > 255) {
@@ -252,7 +238,7 @@ public class GEmailMsgWeb extends DomainBase {
                 if(text.length() > 510) {
                     this.setMessageText2(text.substring(255, 509));
                 } else {
-                    this.setMessageText2(text.substring(255));
+                    this.setMessageText2(text.substring(255, text.length() - 1));
                 }
             } else {
                 this.setMessageText(text);
