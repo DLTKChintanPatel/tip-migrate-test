@@ -1320,7 +1320,7 @@ public class ShopFloorService {
     }
     
     private AssignedSerialNumberForWorkOrderResponseDTO assignSerialNumbersToWO ( SnSetupDTO snSetup, SerialAssignRequestDTO request, Session session ) throws Exception {
-        
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), request.getBusinessUnit());
         List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
         String assignName = snSetup.getDfltLabelOpCode();
             
@@ -1415,6 +1415,8 @@ public class ShopFloorService {
             SnTransHist snTransHist = new SnTransHist();
             PropertyHelper.copyProperties( transCurr, snTransHist );
             snTransHist.setAttachmentGrp(0L);
+            snTransHist.setOperresp(userInfo.getLoginId());
+            snTransHist.setWorkShift(acIdsBum.getWorkShift());
             snTransHist.setOperation( transCurr.getLastOperation() );
             snTransHist.setPartRev( transCurr.getPartRevision() );
             snTransHist.setRetestInsp( transCurr.getReworkStep() );
@@ -1834,6 +1836,7 @@ public class ShopFloorService {
 
     public AssignedSerialNumberForWorkOrderResponseDTO reassignSerialNumbersToWO ( SerialAssignRequestDTO request ) throws Exception {
         AssignedSerialNumberForWorkOrderResponseDTO response = new AssignedSerialNumberForWorkOrderResponseDTO();
+        AcIdsBum acIdsBum =  businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), request.getBusinessUnit());
         try {
 
             List<String> buList = businessUnitService.getBusinessUnitList( request.getBusinessUnit() );
@@ -1910,7 +1913,7 @@ public class ShopFloorService {
                     }
                     gsaList.add(gSerialAssign);
                 }
-                boolean result = snProcDAO.reassignSerialNumbersToWO(buList, userInfo.getBusinessUnit(), gsaList, request.getPartNumber(), partRevision, request.getWorkOrder(), gOperation);
+                boolean result = snProcDAO.reassignSerialNumbersToWO(buList, userInfo.getBusinessUnit(), gsaList, request.getPartNumber(), partRevision, request.getWorkOrder(), gOperation, userInfo.getLoginId(), acIdsBum.getWorkShift());
 
                 if (result) {
                     WorkOrderRequestDTO woRequest = new WorkOrderRequestDTO();
@@ -2258,6 +2261,7 @@ public class ShopFloorService {
 
     private WoOperationStepCompletionQtyUpdateResponseDTO serializedWoCompletionUpdate(WoOperationStepCompletionQtyUpdateRequestDTO request) throws Exception{
         WoOperationStepCompletionQtyUpdateResponseDTO response = new WoOperationStepCompletionQtyUpdateResponseDTO();
+        AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(userInfo.getLoginId(), request.getWorkOrderOperationStep().getBusinessUnit());
         for(int i = 0; i< request.getSerialNumbers().size(); i++){
 //            SnTransHist  snTransHistRecord = new SnTransHist();
             //snProcDAO.saveSnTransCurr also create SnTransHist record so removed below line
@@ -2280,6 +2284,8 @@ public class ShopFloorService {
                 snTransCurrRecord.setPartNumber(request.getWorkOrderOperationStep().getPartNumber());
                 snTransCurrRecord.setPartRevision(request.getWorkOrderOperationStep().getPartRevision());
                 snTransCurrRecord.setWorkOrder(request.getCurrentWoOperationStep().getWorkOrder());
+                snTransCurrRecord.setOperresp(userInfo.getLoginId());
+                snTransCurrRecord.setWorkShift(acIdsBum.getWorkShift());
                 SnTransSnDTO transactionRecord = snProcDAO.saveSnTransCurr(snTransCurrRecord, null);
                 //Update SnCustomData
                 if(transactionRecord.getSnTransHistSn() != null) {
