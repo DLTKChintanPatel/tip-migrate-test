@@ -1,4 +1,4 @@
-// LINT_TAG 135283BC90987409048845B18E9A7120CE2D4532BB5AD483A508C5B4105E8B5D
+// LINT_TAG E12414AA678752F0615C815559E6AF115023D433E4BF537D984FAAFEF0FACB5E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,8 +28,6 @@ import com.tiptech.tipqadatamodel.domain.DmTypeExtHist;
 import com.tiptech.tipqadatamodel.domain.DmTypeHist;
 import com.tiptech.tipqadatamodel.domain.NcTaskCode;
 import com.tiptech.tipqadatamodel.domain.NcTaskPlan;
-import com.tiptech.tipqadatamodel.domain.NcTypeExtHist;
-import com.tiptech.tipqadatamodel.domain.NcTypeHist;
 import com.tiptech.tipqadatamodel.domain.Nonconform;
 import com.tiptech.tipqadatamodel.domain.AgentOptions;
 import com.tiptech.tipqadatamodel.domain.AmRecord;
@@ -40,6 +38,7 @@ import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.dto.CaTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.EmailResponseDTO;
+import com.tiptech.tipqadatamodel.dto.NcTypeHistDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationCaDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationDmDTO;
 import com.tiptech.tipqadatamodel.dto.ProcessAgentEscalationNcDTO;
@@ -145,25 +144,33 @@ public class InterfaceCronsService extends InterfaceERPService {
 
         try {
             interfaceCronsDAO.addInitializationLog(agentName, logId, agentInfo);
+            logger.debug("processAgentEscalationForNc");
             processAgentEscalationForNc(agentInfo);
+            logger.debug("processAgentEscalationForNcTaskPlanning");
             processAgentEscalationForNcTaskPlanning(agentInfo);
+            logger.debug("processAgentEscalationForCh");
             processAgentEscalationForCh(agentInfo);
+            logger.debug("processAgentEscalationForCa");
             processAgentEscalationForCa(agentInfo);
+            logger.debug("processAgentEscalationForDm");
             processAgentEscalationForDm(agentInfo);
+            logger.debug("processAgentEscalationForAm");
             processAgentEscalationForAm(agentInfo);
+            logger.debug("processAgentEscalation Complete");
         
         } catch (Exception e) {
+            e.printStackTrace();
             interfaceCronsDAO.pushExceptionLog(agentInfo, logs, logId, agentName, e);
             response = false;
         } finally {
             agentLog.pushAgentLog(logs, true);
             agentLog.pushAgentLogDetail(logId, agentInfo, EnumTypes.BACKGROUND_AGENT_LOG_LEVEL.DEBUG, "Completed Item Master");
         }
-
+        logger.debug("processAgentEscalation return");
         return response;
     }
     
-    private int getEscOverdueByNcStatus(NcTypeHist ncTypeHist, String ncStatus){
+    private int getEscOverdueByNcStatus(NcTypeHistDTO ncTypeHist, String ncStatus){
         int response = 0;
         switch (ncStatus) {
             case "NEW":
@@ -300,12 +307,9 @@ public class InterfaceCronsService extends InterfaceERPService {
             if(nonconformList != null && nonconformList.size() > 0){
                   for(ProcessAgentEscalationNcDTO record : nonconformList){
                     Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
-                    NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev() != null ? nonconformRecord.getNcTypeRev() : 0, record.getBusinessUnit());
+                    NcTypeHistDTO ncTypeHist = ncTypeDAO.getNcTypeHistForBu(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev() != null ? nonconformRecord.getNcTypeRev() : 0, record.getBusinessUnit());
                     if(ncTypeHist == null){
-                       ncTypeHist = new NcTypeHist(); 
-                    }
-                    if(ncTypeHist.getNcTypeExtHist() == null) {
-                        ncTypeHist.setNcTypeExtHist(new NcTypeExtHist());
+                       ncTypeHist = new NcTypeHistDTO(); 
                     }
                     Date compareDateWarnUser = dateUtils.addDay(currentDate, ncTypeHist.getEscNotifyNew() != null ? ncTypeHist.getEscNotifyNew() : 0);
                     EmailResponseDTO emailResponse = null;
@@ -314,13 +318,17 @@ public class InterfaceCronsService extends InterfaceERPService {
                         Date dateEscalationDue = dateUtils.addDay(currentDate, getEscOverdueByNcStatus(ncTypeHist, ncStatus));
                         if(ncEscalationRecord != null){
                             if (ncEscalationRecord.getNextEscDate() != null && ncEscalationRecord.getNextEscDate().compareTo(dateEscalationDue) == -1) {
-                                String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltEscalation();
+                                String templateDescription = ncTypeHist.getNotiTempltEscalation();
                                 try {
                                     emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, true, true);
                                     if(emailResponse != null && emailResponse.isSentSuccess()){
                                         nonconformRecord.setNextEscDate(dateEscalationDue);
-                                        nonconformRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                        if (emailResponse.getLastSuccessfulSentId() != null) {
+                                            nonconformRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                                        }
                                         nonconformRecord.setRevision(nonconformRecord.getRevision() + 1);
+                                        nonconformRecord.setDateModified(new Date());
+                                        nonconformRecord.setWhoModified("system");
                                         nonconformanceDAO.updateNonconformance(nonconformRecord);
                                     }
                                 } catch (Exception ex) {
@@ -328,12 +336,14 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 }
                             }
                         } else{
-                            String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltWarnUser();
+                            String templateDescription = ncTypeHist.getNotiTempltWarnUser();
                             try {
                                 emailResponse = notificationTemplateService.writeEmailRecordForNc(nonconformRecord, templateDescription, null, false, false); 
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
                                     nonconformRecord.setNextEscDate(dateEscalationDue);
                                     nonconformRecord.setRevision(nonconformRecord.getRevision() + 1);
+                                    nonconformRecord.setDateModified(new Date());
+                                    nonconformRecord.setWhoModified("system");
                                     nonconformanceDAO.updateNonconformance(nonconformRecord);
                                 }
                             } catch (Exception ex) {
@@ -489,12 +499,9 @@ public class InterfaceCronsService extends InterfaceERPService {
               for(NcTaskPlan record : ncTaskPlanList){
                 Nonconform nonconformRecord = nonconformanceDAO.getNonconformance(record.getNcsn(), record.getBusinessUnit());
                 NcTaskCode ncTaskCode = nonconformanceGeneralDAO.getNcTaskCodeData(record.getTaskCode(), record.getBusinessUnit());
-                NcTypeHist ncTypeHist = ncTypeDAO.getNcTypeHist(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev() != null ? nonconformRecord.getNcTypeRev() : 0, record.getBusinessUnit());
+                NcTypeHistDTO ncTypeHist = ncTypeDAO.getNcTypeHistForBu(nonconformRecord.getNcType(), nonconformRecord.getNcTypeRev() != null ? nonconformRecord.getNcTypeRev() : 0, record.getBusinessUnit());
                 if(ncTypeHist == null){
-                    ncTypeHist = new NcTypeHist();
-                }
-                if(ncTypeHist.getNcTypeExtHist() == null) {
-                    ncTypeHist.setNcTypeExtHist(new NcTypeExtHist());
+                    ncTypeHist = new NcTypeHistDTO();
                 }
                 
                 Date compareDateWarnUser = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscNotify() != null ? ncTypeHist.getTaskEscNotify() : 0);
@@ -505,13 +512,17 @@ public class InterfaceCronsService extends InterfaceERPService {
                         || (ncTaskCode.getTaskPlanType().equals("T") && record.getTaskComplete().equals("F")) 
                         || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F")))
                     {
-                        String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltWarnUser();
+                        String templateDescription = ncTypeHist.getNotiTempltWarnUser();
                         emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, true, false, record.getAssignTo());
                         if(emailResponse != null && emailResponse.isSentSuccess()){
                             Date newNextEscalationDate = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscOverdue() != null ? ncTypeHist.getTaskEscOverdue() : 0);
                             record.setNextEscDate(newNextEscalationDate);
-                            record.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                            if (emailResponse.getLastSuccessfulSentId() != null) {
+                                record.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                            }
                             record.setRevision(record.getRevision() + 1);
+                            record.setDateModified(new Date());
+                            record.setWhoModified("system");
                             nonconformanceTaskDAO.saveNcTaskPlan(record);
                         }
                     }
@@ -520,13 +531,17 @@ public class InterfaceCronsService extends InterfaceERPService {
                     || (ncTaskCode.getTaskPlanType().equals("T") && record.getTaskComplete().equals("F")) 
                     || (ncTaskCode.getTaskPlanType().equals("I") && record.getInspectComplete().equals("F"))))
                 {
-                    String templateDescription = ncTypeHist.getNcTypeExtHist().getNotiTempltEscalation();
+                    String templateDescription = ncTypeHist.getNotiTempltEscalation();
                     emailResponse = notificationTemplateService.writeEmailRecordForNcTaskPlanning(nonconformRecord, templateDescription, null, false, true, record.getAssignTo());
                     if(emailResponse != null && emailResponse.isSentSuccess()){
                         Date newNextEscalationDate = dateUtils.addDay(currentDate, ncTypeHist.getTaskEscOverdue() != null ? ncTypeHist.getTaskEscOverdue() : 0);
                         record.setNextEscDate(newNextEscalationDate);
-                        record.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        if (emailResponse.getLastSuccessfulSentId() != null) {
+                            record.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
+                        }
                         record.setRevision(record.getRevision() + 1);
+                        record.setDateModified(new Date());
+                        record.setWhoModified("system");
                         nonconformanceTaskDAO.saveNcTaskPlan(record);
                     }
                 }
@@ -569,6 +584,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                                         correctRecord.setNextEscDate(dateEscalationDue);
                                         correctRecord.setLastEscLoginid(emailResponse.getLastSuccessfulSentId().getLoginid());
                                         correctRecord.setRevision(correctRecord.getRevision() + 1);
+                                        correctRecord.setDateModified(new Date());
+                                        correctRecord.setWhoModified("system");
                                         correctiveActionDAO.updateCaRecord(correctRecord);
                                     }
                                 } catch (Exception ex) {
@@ -582,6 +599,8 @@ public class InterfaceCronsService extends InterfaceERPService {
                                 if(emailResponse != null && emailResponse.isSentSuccess()){
                                     correctRecord.setNextEscDate(dateEscalationDue);
                                     correctRecord.setRevision(correctRecord.getRevision() + 1);
+                                    correctRecord.setDateModified(new Date());
+                                    correctRecord.setWhoModified("system");
                                     correctiveActionDAO.updateCaRecord(correctRecord);
                                 }
                             } catch (Exception ex) {

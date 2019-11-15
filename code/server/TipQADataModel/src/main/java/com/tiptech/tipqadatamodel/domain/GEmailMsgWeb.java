@@ -1,4 +1,4 @@
-// LINT_TAG 45448F5BF5E9A6D98F91E1E82C668830ACFC58D811D1A231B731832605FBB4B6
+// LINT_TAG BFA21A56B9BDA441CC3B7475F6CB4121A0D8062C08395CCDDBF617C7617D4B52
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -252,7 +252,7 @@ public class GEmailMsgWeb extends DomainBase {
                 if(text.length() > 510) {
                     this.setMessageText2(text.substring(255, 509));
                 } else {
-                    this.setMessageText2(messageText2);
+                    this.setMessageText2(text.substring(255));
                 }
             } else {
                 this.setMessageText(text);
