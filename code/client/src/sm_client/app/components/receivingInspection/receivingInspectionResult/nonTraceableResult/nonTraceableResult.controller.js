@@ -1,4 +1,4 @@
-// LINT_TAG FB095FFB27BDF10C1FA249B179BAE41FF923D2C78267E261AA3B816B3D203010
+// LINT_TAG 46D0169825CD636C5F98270A214DA1FE71B814203683B924016DE1305F195261
 'use strict';
 import $log from 'hlog';
 import RIResultController from '../RIResult.controller';
@@ -656,7 +656,7 @@ class NonTraceableResultController extends RIResultController {
                                 }
                                 for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
                                     let findIndex = this.domain.riAssociatedSubTierSuppliersGridData.findIndex((record) => {
-                                        return record.subTierNumber === this.domain.associatedSubtiers[i].supplierNumber;
+                                        return record.supplierNumber === this.domain.associatedSubtiers[i].subTierNumber;
                                     });
                                     if (findIndex == -1) {
                                         this.domain.associatedSubtiers[i].associatedToReceipt = true;
@@ -666,7 +666,7 @@ class NonTraceableResultController extends RIResultController {
                                         this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
                                         this.domain.riAssociatedSubTierSuppliersGridData.push(this.domain.associatedSubtiers[i]);
                                         this.domain.associatedSubtiersIndices.push(this.domain.riAssociatedSubTierSuppliersGridData.length - 1);
-                            }
+                                    }
                                 }
                             }
                             this.findFormLoaded.riassociatedsubtiersupplierslistingmodal = true;

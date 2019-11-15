@@ -1,4 +1,4 @@
-// LINT_TAG 44A7EE808451D44279BD4C12A1881BF44169A69E83FE0C0308C79321486378E7
+// LINT_TAG 1246F45E54E3E145C65AAF48CC2AF068DD2ADD0B5DCAA15CAE78A7067AD0FB41
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -299,7 +299,14 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
     }
 
     validSupplier() {
-        if (this.selectedSubTierRecord && this.selectedSubTierRecord.supplierNumber) {
+        if (this.selectedSubTierRecord) {
+            if (this.isNullOrEmpty(this.selectedSubTierRecord.supplierNumber)) {
+                this.selectedSubTierRecord.supplierNumber = this.selectedSubTierRecord.supplierName.substring(0, 29).toLocaleUpperCase();
+            }
+            if (this.isNullOrEmpty(this.selectedSubTierRecord.supplierName)) {
+                this.selectedSubTierRecord.supplierName = this.selectedSubTierRecord.supplierNumber;
+            }
+
             let params = {
                 "vnumber":      this.selectedSubTierRecord.supplierNumber,
                 "businessUnit": this.selectedSubTierRecord.businessUnit
@@ -337,21 +344,22 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
     saveChanges() {
         let dataGrid = getGridInstance(this.associatedSubTierSuppliersGridContainer);
         dataGrid.saveEditData().then(() => {
-            if (this.selectedSubTierRecord && this.isNullOrEmpty(this.selectedSubTierRecord.supplierNumber) && !this.isNullOrEmpty(this.selectedSubTierRecord.supplierName)) {
-                this.selectedSubTierRecord.supplierNumber = this.selectedSubTierRecord.supplierName.toLocaleUpperCase();
+            if (this.isNullOrEmpty(this.selectedSubTierRecord.supplierNumber) && this.isNullOrEmpty(this.selectedSubTierRecord.supplierName)) {
+                this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                this.validSupplier().then(res => {
+                    if (res == false) {
+                        let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
+                        this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
+                            if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                                this.saveLocallySubTier();
+                            }
+                        });
+                    } else {
+                        this.saveLocallySubTier();
+                    }
+                });
             }
-            this.validSupplier().then(res => {
-                if (res == false) {
-                    let warnMessage = this.vari[0].THE_SUPPLIER_NUMBER_IS_NOT_VALID_DO_YOU_WISH_TO_CONTINUE;
-                    this.messageDialogBoxService.show(warnMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(res => {
-                        if (res == this.enums.MESSAGE_DIALOG_BOX.YES) {
-                            this.saveLocallySubTier();
-                        }
-                    });
-                } else {
-                    this.saveLocallySubTier();
-                }
-            });
         });
     }
 
