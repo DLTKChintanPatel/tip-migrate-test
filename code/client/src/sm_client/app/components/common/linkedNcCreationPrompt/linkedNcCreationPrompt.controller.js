@@ -37,6 +37,7 @@ class LinkedNcCreationPromptController {
         this.selectLinesNotSerialNumbers = params.selectLinesNotSerialNumbers;
         this.selectedFailedCriteria = params.selectedFailedCriteria;
         this.transactionList = params.transactionList;
+        this.screenName = params.screenName;
     }
 
     isNullOrEmpty(field) {
@@ -234,6 +235,11 @@ class LinkedNcCreationPromptController {
             //For RI
             this.$timeout(() => {
                 this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "RI", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
+            }, 0);
+        } else if (this.parentModule == 'GT' && this.screenName == "GT_REPAIR") {
+            //For RI
+            this.$timeout(() => {
+                this.$state.go('app.nonconformance.ncidentification', { "ncType": ncType, "stateToReturn": this.$state.current.name, "fromModule": "GT_REPAIR", "ncDataInfo": ncDataInfo, "isCreateFromOtherMod": true  });
             }, 0);
         } else {
             //TODO - Need to handle other module similar to RI

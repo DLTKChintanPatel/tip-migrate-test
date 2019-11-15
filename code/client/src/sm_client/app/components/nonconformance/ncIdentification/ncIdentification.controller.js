@@ -566,7 +566,7 @@ class NcIdentificationController extends NonconformanceController {
                     self.partInfo = null;
                 }
 
-                if (self.domain.isNcCreating && (!self.serialsAlreadyAssigned && !this.stateParams.isCreateFromOtherMod)) {
+                if (self.domain.isNcCreating && (!self.serialsAlreadyAssigned && (!this.stateParams.isCreateFromOtherMod || this.stateParams.fromModule == "GT_REPAIR")) ) {
                     if (pprom) {
                         pprom.then( () => {
                             if (self.isSfeLinkedSerializedNc()) {
@@ -5653,6 +5653,7 @@ class NcIdentificationController extends NonconformanceController {
     handleIncomingDataFromOtherModule() {
         switch (this.stateParams.fromModule) {
             case "RI":
+            case "GT_REPAIR":
                 this.initializeDataToCreateNcFromRI();
                 break;
             default:
@@ -5664,6 +5665,9 @@ class NcIdentificationController extends NonconformanceController {
         switch (this.stateParams.fromModule) {
             case "RI":
                 this.handleCreatedNcRecordFromRI(this.ncRecord);
+                break;
+            case "GT_REPAIR":
+                this.handleCreatedNcRecordFromGTRepair(this.ncRecord);
                 break;
             default:
                 break;
@@ -5689,6 +5693,7 @@ class NcIdentificationController extends NonconformanceController {
     assignDatafromOtherModToNc() {
         switch (this.stateParams.fromModule) {
             case "RI":
+            case "GT_REPAIR":
                 this.setRiDataToNc();
                 break;
             default:
@@ -5743,6 +5748,50 @@ class NcIdentificationController extends NonconformanceController {
                 });
         } else {
             this.createLinkedNcFromRICallback(ncRecord);
+            // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
+        }
+    }
+
+    handleCreatedNcRecordFromGTRepair(ncRecord) {
+        let letterFieldName = this.stateParams.ncDataInfo.letterFieldName;
+        let selectLinesNotSerialNumbers = this.stateParams.ncDataInfo.selectLinesNotSerialNumbers;
+        let selectedLetters = this.stateParams.ncDataInfo.selectedLetters;
+        let parentLines = this.stateParams.ncDataInfo.parentLines;
+        let ncLineList = [];
+        for (let j = 0; j < parentLines.length; j++) {
+            if (selectLinesNotSerialNumbers ||
+               (selectedLetters[0] && parentLines[j][letterFieldName] == selectedLetters[0][letterFieldName])) {
+                ncLineList.push(this.getNcLineItem(ncRecord.ncsn, j, this.userData.businessUnit,
+                    parentLines[j].processCode, parentLines[j].defectLocation, parentLines[j].defectCode,
+                    parentLines[j].ncDesc, parentLines[j].ncInvestigation)); //TODO
+            }
+        }
+        if (ncLineList.length > 0) {
+            let param_B = {
+                "ncLineList":   ncLineList,
+                "ncsn":         ncRecord.ncsn,
+                "businessUnit": this.userData.businessUnit,
+                "loginId":      this.userData.loginId
+            };
+            return this.dataService.saveNcDiscrepancy(param_B)
+                .then(data1 => {
+                    data1 = data1.data;
+                    $log.info('Received: ', data1);
+                    let message = data1.message;
+                    if (message) {
+                        if (message.indexOf("exception") >= 0) {
+                            this.warningMessage = message;
+                        } else {
+                            this.warningMessage = this.vari[0][message] ? this.vari[0][message] : message;
+                        }
+                        angular.element('#warningMessNcIdent').modal('show');
+                    } else {
+                        this.createLinkedNcFromGTRepairCallback(ncRecord);
+                        // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
+                    }
+                });
+        } else {
+            this.createLinkedNcFromGTRepairCallback(ncRecord);
             // parentScope.createLinkedNcCallback(ncRecord, this.selectedLetters);
         }
     }
@@ -5815,6 +5864,10 @@ class NcIdentificationController extends NonconformanceController {
         }
         this.saveMultiRow(selectedFailedCriteria);
         this.saveRiTransactForTraceable();
+        this.getNcRecordInfoAfterDescrpCreation();
+    }
+
+    createLinkedNcFromGTRepairCallback() {
         this.getNcRecordInfoAfterDescrpCreation();
     }
 
