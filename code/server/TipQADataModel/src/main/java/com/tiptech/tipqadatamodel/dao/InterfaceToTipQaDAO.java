@@ -1,4 +1,4 @@
-// LINT_TAG 61D35CA347734153B9C35CB743A594AC954EB90B8414F166CA9357B3F783AED0
+// LINT_TAG E5D688A2072FB23FFD71225F95B270245F42690FF187D1BE6C025B6B9D0BC6CE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2594,7 +2594,7 @@ public class InterfaceToTipQaDAO {
                             }
                             String origStgLlPartRev = stgBomlower.getLlPartRev();
 
-                            if (stgBomlower.getLlPartRev() == null) {
+                            if (stgBomlower.getLlPartRev() == null && "D".equals(stgBomlower.getTransType())) {
                                 stgBomlower.setLlPartRev(itemMasterForBom.getPartRevision());
                             }
 
