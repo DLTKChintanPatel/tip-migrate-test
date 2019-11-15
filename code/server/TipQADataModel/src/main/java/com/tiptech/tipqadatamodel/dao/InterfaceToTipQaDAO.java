@@ -1,4 +1,4 @@
-// LINT_TAG 2FAB7E633517E3B30643B64A3B5B5BC90C0F7823F0DCF39EABDA415C51D82830
+// LINT_TAG 55364ABC8B6C54F101571FC04419371817A40E795BC8354DAE3FF1E4C6E34E4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1879,6 +1879,16 @@ public class InterfaceToTipQaDAO {
                     List<StgWorkOrderOperationSteps> stgWoOperationSteps = stgWorkOrderOperationStepsDAO.getStgWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), businessUnit);
 
                     for (StgWorkOrderOperationSteps stgWoOpStep : stgWoOperationSteps) {
+                        
+                        GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrder.getPartNumber(), gWorkOrder.getBusinessUnit());
+                        if (itemMaster != null && gItemMasterExt != null 
+                                && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) 
+                                && gItemMasterExt.getManufacturingPlanRequired().equals("T")
+                                && gWorkOrder.getPlanNumber()<=0) {
+                            continue;
+                        }
+                        
+                        
                         GWorkOrderOperationSteps gWoOpSteps = stgWorkOrderOperationStepsDAO.getGWoOperationSteps(stgWorkOrderRouteHeader.getWorkOrder(), stgWoOpStep.getStepOrder(), stgWorkOrderRouteHeader.getHostOrganization(), 1L, 0L, businessUnit);
                         boolean newOpStepsRecord = !(gWoOpSteps.getGWorkOrderOperStepsPk() > 0L);
 
