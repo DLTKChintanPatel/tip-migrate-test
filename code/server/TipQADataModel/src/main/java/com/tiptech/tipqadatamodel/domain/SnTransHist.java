@@ -1,4 +1,4 @@
-// LINT_TAG 79CD9101AE3EA9ADB53CE96C3117CD76568A5A505657D2267A4BB826A39D8C7B
+// LINT_TAG 594395C456E0781BF1897A4B98B144AC8EE64FDB3B3A090DA1776AF605FD15CE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -472,11 +472,11 @@ public class SnTransHist  extends DomainBase {
         this.dpmCounted = dpmCounted;
     }
     public Long getAttachmentGrp() {
-        return this.attachmentGrp;
+        return this.attachmentGrp == null ? 0L : this.attachmentGrp;
     }
     
     public void setAttachmentGrp(Long attachmentGrp) {
-        this.attachmentGrp = attachmentGrp;
+        this.attachmentGrp = attachmentGrp == null ? 0L : attachmentGrp;
     }
     public long getDefectPopupSn() {
         return this.defectPopupSn;
