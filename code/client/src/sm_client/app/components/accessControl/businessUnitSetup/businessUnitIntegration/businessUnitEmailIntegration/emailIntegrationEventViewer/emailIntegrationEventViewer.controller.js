@@ -147,7 +147,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
             },
             {
                 "alignment":    'center',
-                "dataField":    'contentText',
+                "dataField":    'content',
                 "caption":      lang.MESSAGE_TEXT,
                 "allowEditing": false,
             },
