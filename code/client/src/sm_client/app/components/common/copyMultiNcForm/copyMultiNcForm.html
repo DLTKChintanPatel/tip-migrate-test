@@ -19,18 +19,18 @@
             </div>
             <div class="modal-body" ng-style="vm.pheight">
                 <ul class="nav nav-tabs" role="tablist">
-                    <li id="copyCreateTab" role="presentation" class="tablinks active" onclick="openTab(event, 'copyEntryForm')">
+                    <li id="copyCreateTab" role="presentation" class="tablinks active" onclick="openTab(event, 'copyEntryForm', 'copyEntryTab')">
                         <a id="copy_Entry" ng-attr-title="{{vm.vari[0].DATA_ENTRY_FORM}}" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].DATA_ENTRY_FORM}}
                         </a>
                     </li>
-                    <li id="copyListTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyListDisplay')">
+                    <li id="copyListTab" role="presentation" class="tablinks" onclick="openTab(event, 'copyListDisplay', 'copyListTab')">
                         <a id="copy_List" ng-attr-title="{{vm.vari[0].LIST}}" ng-click="vm.refreshCmnfGrid()" class="inner_tab wrap-lablel " aria-controls="">
                             {{vm.vari[0].LIST}}
                         </a>
                     </li>
                 </ul>
-                <div id="copyEntryForm" class="tabcontent white-bk" style="display: block;">
+                <div id="copyEntryForm" class="copyEntryTab white-bk" style="display: block;">
                     <div class="row">
                         <div class="col-md-1 col-sm-3" >
                             <label >{{vm.vari[0].NCSN}}</label>
@@ -402,7 +402,7 @@
                         </div>
                     </div>
                 </div>
-                <div id="copyListDisplay" class="tabcontent white-bk">
+                <div id="copyListDisplay" class="copyListTab white-bk">
                     <div class="row margin-btn-rows">
                         <div class="col-sm-12">
                             <tipgrid 
@@ -537,8 +537,10 @@
 
 <tipprojectfindform lang='vm.vari[0]' pagescope='vm'></tipprojectfindform>
 
-<tipprogramfindform lang='vm.vari[0]' pagescope='vm'></tipprogramfindform>
+<tipmanufacturerfindform lang="vm.vari[0]" pagescope="vm"></tipmanufacturerfindform>
 
 <tippartcriticalityfindform lang='vm.vari[0]' pagescope='vm'></tippartcriticalityfindform>
 
+<tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
 
+<tipprocesscodefindform lang="vm.vari[0]" pagescope="vm"></tipprocesscodefindform>
