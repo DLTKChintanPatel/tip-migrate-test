@@ -1023,6 +1023,7 @@ class AppController extends ComponentController {
 
     updateDocumentTitleDefault() {
         document.title = "TIPQA";
+        this.$state.go("app.dashboard");
     }
 
     constructDownloadForm(path) {

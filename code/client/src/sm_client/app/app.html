@@ -66,7 +66,7 @@
                 <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
                     <span class="glyphicon glyphicon-info-sign" title="{{vm.vari[0].BUSINESS_UNIT_INFO}}" style="color: white;" />
                 </a>
-                <a ng-click="updateDocumentTitleDefault()" ui-sref="app.dashboard" ng-if="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' || vm.userData.moduleId != vm.enums.MODULE_NAME.SFE" >
+                <a ng-click="vm.updateDocumentTitleDefault()" ng-if="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' || vm.userData.moduleId != vm.enums.MODULE_NAME.SFE" >
                     <span class="glyphicon glyphicon-dashboard" title="{{vm.vari[0].DASHBOARD}}" />
                 </a>
             </div>
@@ -85,7 +85,7 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
-            <a ui-sref="app.dashboard" >
+            <a ng-click="vm.updateDocumentTitleDefault()" >
                 <img src="images/logo_mine.png" alt="logo" class="logo-default" />
                 <span class="logo-title">
                     <b>TIP</b>
