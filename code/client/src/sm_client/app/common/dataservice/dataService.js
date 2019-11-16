@@ -649,6 +649,10 @@ class DataService {
         return this.doPut('ip/update', params);
     }
 
+    deleteIpRecord(params) {
+        return this.doPut("IPInspection/deleteIpRecord", params);
+    }
+
     getAutoFillingInspectionProcessCodes(params) {
         return this.doPut('ip/getAutoFillingInspectionProcessCodes', params);
     }

@@ -36,6 +36,7 @@ class InProcessInspectionModuleController {
         data.ipPwadmin.allowInspectReverse = data.ipPwadmin.allowInspectReverse == 'T' ? true : false;
         data.ipPwadmin.allowIpCriteriaImport = data.ipPwadmin.allowIpCriteriaImport == 'T' ? true : false;
         data.ipPwadmin.allowIpResultsImport = data.ipPwadmin.allowIpResultsImport == 'T' ? true : false;
+        data.ipPwadmin.allowInspDelete = data.ipPwadmin.allowInspDelete == 'T' ? true : false;
 
         return data;
     }
@@ -62,6 +63,7 @@ class InProcessInspectionModuleController {
         inProcessInspection.allowInspectReverse = inProcessInspection.allowInspectReverse == true ? 'T' : 'F';
         inProcessInspection.allowIpCriteriaImport = inProcessInspection.allowIpCriteriaImport == true ? 'T' : 'F';
         inProcessInspection.allowIpResultsImport = inProcessInspection.allowIpResultsImport == true ? 'T' : 'F';
+        inProcessInspection.allowInspDelete = inProcessInspection.allowInspDelete == true ? 'T' : 'F';
         if (!inProcessInspection.securityGroup) inProcessInspection.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!inProcessInspection.businessUnit) inProcessInspection.businessUnit = this.userData.businessUnit;
         return inProcessInspection;

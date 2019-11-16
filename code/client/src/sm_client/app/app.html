@@ -66,7 +66,7 @@
                 <a href="#" data-toggle="modal" ng-click="vm.showBusinessUnitInfo()">
                     <span class="glyphicon glyphicon-info-sign" title="{{vm.vari[0].BUSINESS_UNIT_INFO}}" style="color: white;" />
                 </a>
-                <a ui-sref="app.dashboard" ng-if="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' || vm.userData.moduleId != vm.enums.MODULE_NAME.SFE">
+                <a ng-click="vm.updateDocumentTitleDefault()" ng-if="vm.vari[0].DEMO_ENVIRONMENT == 'TRUE' || vm.userData.moduleId != vm.enums.MODULE_NAME.SFE" >
                     <span class="glyphicon glyphicon-dashboard" title="{{vm.vari[0].DASHBOARD}}" />
                 </a>
             </div>
@@ -85,7 +85,7 @@
     </form-->
             <!-- END HEADER SEARCH BOX -->
             <!-- BEGIN RESPONSIVE MENU TOGGLER -->
-            <a ui-sref="app.dashboard">
+            <a ng-click="vm.updateDocumentTitleDefault()" >
                 <img src="images/logo_mine.png" alt="logo" class="logo-default" />
                 <span class="logo-title">
                     <b>TIP</b>
@@ -277,7 +277,7 @@
                             <span class="title">{{vm.vari[0].DOCUMENT_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.gt && vm.isGTEnabled">
+                    <li class="nav-item side_Menu" ng-class="{'ng-hide': vm.userData.restrictSupplier}" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.userData.licenseInfo.gt && vm.isGTEnabled && !vm.disableGT">
                         <a ng-click="vm.megaMenu('GT', 'images/icons/gage_tool.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/gage_tool.png" title="Gage Tool">
@@ -285,7 +285,7 @@
                             <span class="title">{{vm.vari[0].GAGE_AND_TOOL_MANAGEMENT}}</span>
                         </a>
                     </li>
-                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('IP') && vm.userData.licenseInfo.ip && vm.isGTEnabled">
+                    <li class="nav-item side_Menu" ng-if="vm.userData.moduleId != vm.enums.MODULE_NAME.SFE && vm.hasModuleAccess('IP') && vm.userData.licenseInfo.ip && vm.isIPEnabled">
                         <a ng-click="vm.megaMenu('IP', 'images/icons/ip_inspection.png')">
                             <span class="left-menu-icon">
                                 <img src="images/icons/ip_inspection.png" title="In-Process Inspection">
@@ -389,7 +389,7 @@
                                     <a ng-click="vm.manageFavorites()" class="nav-link nav-toggle"> &lt; {{vm.vari[0].MANAGE_FAVORITES}} &gt; </a>
                                 </li>
                                 <li class="nav-item side_Menu" ng-repeat="fm in vm.selectedFavoriteMenu" ng-if="fm.isAMIAccess">
-                                    <a ng-click="vm.isAccessForMenuItem(fm)" href="#"> 
+                                    <a ng-click="vm.updateDocumentTitle(fm);vm.isAccessForMenuItem(fm)" href="#"> 
                                         {{fm.name}} 
                                     </a>
                                 </li>
@@ -408,7 +408,7 @@
                           <div id="collapseFour" class="panel-collapse collapse" role="tabpanel" aria-labelledby="headingFour">
                             <div>
                                 <li ng-repeat="openItem in vm.openItemsArray" class="side_Menu">
-                                    <a ng-click="vm.navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
+                                    <a ng-click="vm.updateDocumentTitle(openItem);vm.navigateTo(openItem.url, openItem.accessType)" data-dismiss="modal" class="nav-link nav-toggle">
                                         <span class="left-menu-icon">
                                             <img src="{{openItem.imageUri}}">
                                         </span>
@@ -562,7 +562,7 @@
                             <ul class="list-unstyled" ng-repeat="ul in menu.ul" ng-if="menu.ul">
                                 <label ng-if="ul.name">{{ul.name}}</label>
                                 <li ng-repeat="li in ul.li" ng-if="li.isVisible">
-                                    <a ui-sref="{{li.url}}({ accessType: li.accessType, module: li.module })" ng-click="vm.updateOpenItems(li);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
+                                    <a ui-sref="{{li.url}}({ accessType: li.accessType, module: li.module })" ng-click="vm.updateDocumentTitle(li);vm.updateOpenItems(li);" data-dismiss="modal" class="nav-link nav-toggle"> {{li.name}} </a>
                                 </li>
                             </ul>
                         </div>

@@ -1,4 +1,4 @@
-// LINT_TAG C8ECB1BD7C762EFB7C73BEEC7EF295419DC59973484B7A085B483BAFAD341559
+// LINT_TAG 137EACED55671D7204B3A636784F10BBEC09A883C0E0ED87B349BC1D373BBC6B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -471,21 +471,65 @@ class ComplaintHandlingController extends ComponentController {
                 this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
+        $log.info('getChData: ',  this.domain.getChData());
+        $log.info('CHTypeObject: ',  this.domain.getChData().chTypeObject);
         if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCA' &&
-            !(this.checkCurrentPage('causecorrectiveaction') || this.checkCurrentPage('approvals') ||
+            !(this.checkCurrentPage('causecorrectiveaction') ||
+                (this.checkCurrentPage('evaluation') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWe != 'T') ||
+                this.checkCurrentPage('approvals') ||
                 this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
         if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WA' &&
-            !(this.checkCurrentPage('approvals') || this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            !(this.checkCurrentPage('approvals') ||
+                (this.checkCurrentPage('evaluation') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWe != 'T') ||
+                (this.checkCurrentPage('causecorrectiveaction') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWca != 'T') ||
+                    this.checkCurrentPage('approvals') ||
+                    this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
+
         if (this.domain.getPwadmin().alwRvrsRvsOther === 'T' && row.chStatus === 'WCL' &&
-            !(this.checkCurrentPage('closure') || this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
+            !(this.checkCurrentPage('closure') ||
+                (this.checkCurrentPage('evaluation') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWe != 'T') ||
+                (this.checkCurrentPage('causecorrectiveaction') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWca != 'T') ||
+                (this.checkCurrentPage('approvals') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWa != 'T') ||
+                this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory'))) {
             return true;
         }
         if (this.domain.getPwadmin().alwRvrsRvsCls === 'T' && row.chStatus === 'CLS' &&
-            !(this.checkCurrentPage('list') || this.checkCurrentPage('actionhistory')) &&
+            !(this.checkCurrentPage('list') ||
+                (this.checkCurrentPage('evaluation') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWe == 'F') ||
+                (this.checkCurrentPage('causecorrectiveaction') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWca == 'F') ||
+                (this.checkCurrentPage('approvals') &&
+                    this.domain.getChData() &&
+                    this.domain.getChData().chTypeObject &&
+                    this.domain.getChData().chTypeObject.activateWa == 'F') ||
+                this.checkCurrentPage('actionhistory')) &&
             this.domain.getChData() && this.domain.getChData().chTypeObject && this.domain.getChData().chTypeObject.alwRvrsFromCls === 'T') {
             return true;
         }

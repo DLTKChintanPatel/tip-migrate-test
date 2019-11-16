@@ -1,4 +1,4 @@
-// LINT_TAG 23B64A6F0C40DBC8BF4C9D3928306AB702F0AB7DCFA2EEE7FB4834A258EFE1C6
+// LINT_TAG 15330BFAE0DD48A10A92E45341481B40AB2794836576488954FD580A1B7F252E
 'use strict';
 import $log from 'hlog';
 import ncTypeSetupController from '../ncTypeSetup.controller';
@@ -376,7 +376,7 @@ class ncTypeSetupApprovalGroupController extends ncTypeSetupController {
                 "dataField":    'dateModified',
                 "allowEditing": false,
                 "caption":      lang.DATE_MODIFIED,
-                "dataType":     "date",
+                "dataType":     "datetime",
                 "cssClass":     'readonly'
             },
             {
