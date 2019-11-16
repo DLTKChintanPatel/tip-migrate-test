@@ -1,4 +1,4 @@
-// LINT_TAG 49CEA3F824A56E8434E8BE5A17F3B19DC23C96F72DA8994721BEAF4652127377
+// LINT_TAG A2A7A0D078A0D663E1D0690A314161A0FCC3892BE93DB9475C323525D16A6064
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -211,7 +211,17 @@ class SourceIdentificationController extends SourceInspectionController {
                 "dataSourceName": "siRecord",
                 "bindValue":      "manufacturer",
             },
-
+            {
+                "id":             "dateSourceInspDue",
+                "elementType":    "date",
+                "displayLabelID": "DATE_SOURCE_INSPECTION_DUE",
+                "isVisible":      true,
+                "isReadOnly":     true,
+                "isRequired":     false,
+                "drawRedBorder":  false,
+                "dataSourceName": "siRecord",
+                "bindValue":      "dateSourceInspDue",
+            },
             {
                 "id":             "reinspect",
                 "elementType":    "checkbox",

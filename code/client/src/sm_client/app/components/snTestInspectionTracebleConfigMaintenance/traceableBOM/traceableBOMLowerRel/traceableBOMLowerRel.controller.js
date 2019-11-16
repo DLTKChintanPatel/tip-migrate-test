@@ -1,4 +1,4 @@
-// LINT_TAG B0192E52A6E5A74F8AF1041F781EB7D8464108D5E63C91FC819B704D657FE71
+// LINT_TAG 3DF47A0BD291653593CA3075E13FA22C7A8EEF5797214B5218A30E60506563EA
 'use strict';
 import $log from 'hlog';
 import TraceableBOMController from '../traceableBOM.controller';
@@ -369,41 +369,50 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
                     this.domain.traceableBOMLowerRelGridData.splice(this.domain.traceableBOMLowerRelGridData.indexOf(this.domain.currentSelectedLowerRecord),
                         1);
                     this.loadMapSource();
-                    this.saveDeleteEnabled = false;
+                    this.domain.lowerRelDataEdited = true;
+                    this.saveDeleteEnabled = true;
                 }
             });
     }
 
     validateStepOrderSub() {
         for (let lower of this.domain.traceableBOMLowerRelGridData || []) {
-            if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
-                let message = this.vari[0].SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED;
-                this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
-                    let grid = getGridInstance(this.traceableBOMLowerRelGridContainer);
-                    let data = this.domain.traceableBOMLowerRelGridData || [];
-                    for (let i = 0; i < data.length; i++) {
-                        let lower = data[i];
-                        if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
-                            let rowIndex = grid.getRowIndexByKey(lower);
-                            if (rowIndex != -1) {
-                                grid.focus(grid.getCellElement(rowIndex, 'stepOrderSub'));
-                                grid.editCell(rowIndex, "stepOrderSub");
-                                break;
-                            }
-                        }
-                    }
-                });
+            if (!this.validateStepOrderSubSingle(lower)) {
                 return false;
             }
         }
         return true;
     }
 
+    validateStepOrderSubSingle (lower) {
+        if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
+            let message = this.vari[0].SUB_STEP_ORDER_REQUIRED_IF_STEP_ORDER_POPULATED;
+            this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK).then(() => {
+                let grid = getGridInstance(this.traceableBOMLowerRelGridContainer);
+                let data = this.domain.traceableBOMLowerRelGridData || [];
+                for (let i = 0; i < data.length; i++) {
+                    let lower = data[i];
+                    if ((lower.stepOrder || lower.stepOrder === 0) && !(lower.stepOrderSub || lower.stepOrderSub === 0)) {
+                        let rowIndex = grid.getRowIndexByKey(lower);
+                        if (rowIndex != -1) {
+                            grid.focus(grid.getCellElement(rowIndex, 'stepOrderSub'));
+                            grid.editCell(rowIndex, "stepOrderSub");
+                            break;
+                        }
+                    }
+                }
+            });
+            return false;
+        } else {
+            return true;
+        }
+    }
+
     completeModification() {
         getGridInstance(this.traceableBOMLowerRelGridContainer).saveEditData().then(() => {
             if (this.validateStepOrderSub()) {
                 this.scope.$emit('SAVE_SN_TRACEABLE_BOM_RECORD');
-                this.domain.lowerRelDataEdited = false;
+                // this.domain.lowerRelDataEdited = false;
                 this.saveCurrentChange();
             }
         });
@@ -416,8 +425,12 @@ class TraceableBOMLowerRelController extends TraceableBOMController {
     }
 
     saveCurrentChange() {
-        if (this.validateStepOrderSub()) {
-            this.saveDeleteEnabled = true;
+        if (this.currentSelectedLowerRecord) {
+            if (this.validateStepOrderSubSingle(this.currentSelectedLowerRecord)) {
+                this.saveDeleteEnabled = true;
+            }
+        } else {
+            this.saveDeleteEnabled =  true;
         }
     }
 

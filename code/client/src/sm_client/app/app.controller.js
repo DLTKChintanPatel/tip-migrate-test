@@ -1037,6 +1037,11 @@ class AppController extends ComponentController {
         return;
     }
 
+    updateDocumentTitleDefault() {
+        document.title = "TIPQA";
+        this.$state.go("app.dashboard");
+    }
+
     constructDownloadForm(path) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + path;
@@ -1410,6 +1415,7 @@ class AppController extends ComponentController {
             console.log("You have permission to launch the selected link!");
             // this.$state.go(clickedItem.url);
             this.updateOpenItems(clickedItem);
+            this.updateDocumentTitle(clickedItem);
             this.navigateTo(clickedItem.url, clickedItem.accessType);
             return true;
         } else {
@@ -1602,6 +1608,10 @@ class AppController extends ComponentController {
                 this.openItemsArray.pop();
             }
         }
+    }
+
+    updateDocumentTitle(clickedItem) {
+        document.title = "TIPQA - " + clickedItem.name; 
     }
 
     megaMenu(menuName, clickedItemIconUri) {

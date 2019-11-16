@@ -1,4 +1,4 @@
-// LINT_TAG F93FA714689E0EF9B645B1FD9D06689ABAF2F99DFF1B6E7B190B0E8783376F49
+// LINT_TAG DC8B32EFA15148F92CF3E6E59723A7C7EB656E68AF8AFEAF5BFF2FE2F4B81D08
 'use strict';
 import $log from 'hlog';
 
@@ -7,15 +7,15 @@ class ncTypeSetupApprovalGroupService {
         this.dataService = dataService;
     }
 
-    ncApprovalGroupByNcTypeList(request){
+    ncApprovalGroupByNcTypeList(request) {
         return this.dataService.ncApprovalGroupByNcTypeList(request).then(result => result.data);
     }
 
-    createUpdateDeleteNcApproval(request){
+    createUpdateDeleteNcApproval(request) {
         return this.dataService.createUpdateDeleteNcApproval(request).then(result => result.data);
     }
 
-    getDispositionCodeListForNcType(request){
+    getDispositionCodeListForNcType(request) {
         return this.dataService.getDispositionCodeListForNcType(request).then(result => result.data);
     }
 
@@ -24,5 +24,5 @@ class ncTypeSetupApprovalGroupService {
     }
 }
 
-ncTypeSetupApprovalGroupService.factory.$inject = ['dataService'];
+ncTypeSetupApprovalGroupService.factory.$inject = [ 'dataService' ];
 export default ncTypeSetupApprovalGroupService;
