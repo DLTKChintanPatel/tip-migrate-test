@@ -1,4 +1,4 @@
-// LINT_TAG 62F5B567575423B7D17727C24E31D98F56FF72E39BA99A36584BB09C49CF16D6
+// LINT_TAG B0CB2CFBB2528AFACD45A5210928D3C092C056EE4527A7FE189EE3EB8DFD2F86
 'use strict';
 const AP = new WeakMap();
 class MdManufacturingPlanDomain {
@@ -18,7 +18,7 @@ class MdManufacturingPlanDomain {
         this.addCol = { "showLine": { 'val': true, 'display': 'ACTIVE' } };
         this.manufacturingPlanListGridData = [];
         this.manufacturingPlanListGridDataResult = [];
-        this.mdSetup = {};
+        this.sfeSetup = {};
         this.defaultPlanningType = null;
         this.planningTypeList = [];
         this.planCommentsTextEdited = false;

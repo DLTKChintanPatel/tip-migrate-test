@@ -1,4 +1,4 @@
-// LINT_TAG 4D5CD8704613A8A60B451B3254169AFCE7FFCDE35D658D3A7C58CF510F1D9810
+// LINT_TAG 95390C5EE003572F5FF5AA424D6383DAFCD76ADBFCFCFF2E4F7CAEFF455C8335
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1818,6 +1818,13 @@ class AppController extends ComponentController {
                                         "url":        "app.fai.faiquery",
                                         "parentName": "app.fai",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpFirstReceipt827 ? this.userData.menuAccessMap.SFEfrmIpFirstReceipt827.accessType : "N"
+                                    },
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmManufacturingPlan827'),
+                                        "name":       lang.MANUFACTURING_PLAN,
+                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
+                                        "parentName": "app.masterdata.mdmanufacturingplan",
+                                        "accessType": this.getUserAccessTypeValue('SFEfrmManufacturingPlan827')
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmIpOperationToCrit827'),
@@ -4609,13 +4616,6 @@ class AppController extends ComponentController {
                                         "url":        "app.codemaintenance.manufacturer.manufacturerquery",
                                         "parentName": "app.codemaintenance.manufacturer",
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmManufacturer953 ? this.userData.menuAccessMap.MDfrmManufacturer953.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('MDfrmManufacturingPlan953'),
-                                        "name":       lang.MANUFACTURING_PLAN,
-                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
-                                        "parentName": "app.masterdata.mdmanufacturingplan",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmManufacturingPlan953')
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('MDfrmOperation953'),
