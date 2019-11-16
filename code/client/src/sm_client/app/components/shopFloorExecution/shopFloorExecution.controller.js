@@ -1,4 +1,4 @@
-// LINT_TAG 486A9CA34C0EFB3D1C62CA50E647211B9AA11FAE028863476FBDB9B6F2FA1D4A
+// LINT_TAG 323974B5864EC5D41ACA81EEDA003C3DD0A7F0AAE5930699FDD18C752578829
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -7886,6 +7886,12 @@ class ShopFloorExecutionController extends ComponentController {
         } else {
             this.submitData.invItemNumber = data.inventoryItemNumber;
         }
+        this.timeout( () => {
+            angular.element('#' + this.selectedTab).trigger('click');
+        }, 0);
+    }
+
+    inventoryItemNumberFindFormClickCancel() {
         this.timeout( () => {
             angular.element('#' + this.selectedTab).trigger('click');
         }, 0);
