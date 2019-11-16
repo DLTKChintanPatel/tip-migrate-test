@@ -1,4 +1,4 @@
-// LINT_TAG F1EB6F3925FD5CF7872E82ADB3AAE3A8A3A2B13F5BBF54D7541BC0E1D0700F22
+// LINT_TAG 8BFCBF93A576DA434462543E78C3E1766E2C8B4C6DC1491F5BC81C294F0E51C7
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -2904,7 +2904,8 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION, \n " +
-                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN, up.BUSINESS_UNIT \n " +
+                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN, up.BUSINESS_UNIT, \n " +
+                " up.UL_REV \n " +
                 " FROM SN_BOM_UPPER up \n " +
                 " LEFT JOIN G_ITEM_MASTER item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
                 " WHERE 1 = 1 \n " +
@@ -2961,6 +2962,7 @@ public class ItemDAO extends BaseDAO {
             result.setUlPartPlanner((String) temp[14]);
             result.setUlsn(((Number) temp[15]).longValue());
             result.setBusinessUnit((String) temp[16]);
+            result.setUlRev(!isNull(temp[17]) ? new BigDecimal(temp[17].toString()) : null);
             response.add(result);
         }
         return response;
