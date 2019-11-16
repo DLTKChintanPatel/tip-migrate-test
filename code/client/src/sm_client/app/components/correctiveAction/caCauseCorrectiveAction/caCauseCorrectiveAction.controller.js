@@ -1,4 +1,4 @@
-// LINT_TAG ED906BFCCB64C9399E0FBE3E3573E85A6D8BA9EDD28D413DE6790860B8CD9B91
+// LINT_TAG F668869ECA43BB2B86C53B3363571F10D995FBD93F732A4CDC65AC690946F31D
 'use strict';
 import $log from 'hlog';
 // import { openReassignModal } from '../../common/reassigneeFindForm/reassigneeFindForm.controller';
@@ -2013,6 +2013,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
         angular.element( '#warningMessCaCause' ).modal( 'show' );
     }
 
+    /*
     showCAPopUp() {
         if (this.caData.caTypes.typeCaPopup != null && this.caData.caTypes.typeCaPopup > 0) {
             if (this.caData.caTypes.typeCaPopup == 81) {
@@ -2024,6 +2025,7 @@ class caCauseCorrectiveActionController extends CorrectiveActionController {
             }
         }
     }
+    */
 }
 
 export default caCauseCorrectiveActionController;
