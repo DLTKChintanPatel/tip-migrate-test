@@ -45,5 +45,30 @@
      <property name="allowViewAllWorkOrderTime" type="string">
       <column length="1" name="ALLOW_VIEW_ALL_WORK_ORDER_TIME" not-null="true"/>
     </property>
+    <property name="alwEditMfgPlan" type="string">
+      <column name="ALW_EDIT_MFG_PLAN" not-null="true" length="1">
+        <comment>Allow user to update / cancel a Manufacturing Plan Revision</comment>
+      </column>
+    </property>
+    <property name="alwPriorRlsPlan" type="string">
+      <column name="ALW_PRIOR_RLS_PLAN" not-null="true" length="1">
+        <comment>Allow user to apply a prior released plan to Work Orders when the Manufacturing Plan is in revision</comment>
+      </column>
+    </property>
+    <property name="alwRmvHold" type="string">
+      <column name="ALW_RMV_HOLD" not-null="true" length="1">
+        <comment>Allow user to remove hold on prior released plan pending approval of the new revision</comment>
+      </column>
+    </property>
+    <property name="alwAssocMfgPlan" type="string">
+      <column name="ALW_ASSOC_MFG_PLAN" not-null="true" length="1">
+        <comment>Allow user to set an associated Manufacturing Plan record as Ready for Approval</comment>
+      </column>
+    </property>
+    <property name="alwAddRequirement" type="string">
+      <column name="ALW_ADD_REQUIREMENT" not-null="true" length="1">
+        <comment>Allow to add requirement</comment>
+      </column>
+    </property>
   </class>
 </hibernate-mapping>

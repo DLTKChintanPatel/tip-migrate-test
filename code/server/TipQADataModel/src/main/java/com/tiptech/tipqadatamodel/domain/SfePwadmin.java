@@ -1,4 +1,4 @@
-// LINT_TAG D2F9723E0BC1AEFD276052C7B6B6412F1895A17EC4ABD45112D8D7871CCB0B11
+// LINT_TAG E5B927C5EABB1AF773F4E1267373D09D38EC5CB1B5CA72727AA1BC12E0C2351E
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -27,6 +27,12 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
      private String shopFloorOther;
      private String allowViewAllWorkOrderTime;
 
+    private String alwEditMfgPlan; //
+    private String alwPriorRlsPlan; //
+    private String alwRmvHold; //
+    private String alwAssocMfgPlan; //
+    private String alwAddRequirement; //
+    
     public SfePwadmin() {
         super();
     }
@@ -138,6 +144,46 @@ public class SfePwadmin  extends DomainBase implements Pwadmin {
 
     public void setAllowViewAllWorkOrderTime(String allowViewAllWorkOrderTime) {
         this.allowViewAllWorkOrderTime = allowViewAllWorkOrderTime;
+    }
+
+    public String getAlwEditMfgPlan() {
+        return alwEditMfgPlan;
+    }
+
+    public void setAlwEditMfgPlan(String alwEditMfgPlan) {
+        this.alwEditMfgPlan = alwEditMfgPlan;
+    }
+
+    public String getAlwPriorRlsPlan() {
+        return alwPriorRlsPlan;
+    }
+
+    public void setAlwPriorRlsPlan(String alwPriorRlsPlan) {
+        this.alwPriorRlsPlan = alwPriorRlsPlan;
+    }
+
+    public String getAlwRmvHold() {
+        return alwRmvHold;
+    }
+
+    public void setAlwRmvHold(String alwRmvHold) {
+        this.alwRmvHold = alwRmvHold;
+    }
+
+    public String getAlwAssocMfgPlan() {
+        return alwAssocMfgPlan;
+    }
+
+    public void setAlwAssocMfgPlan(String alwAssocMfgPlan) {
+        this.alwAssocMfgPlan = alwAssocMfgPlan;
+    }
+
+    public String getAlwAddRequirement() {
+        return alwAddRequirement;
+    }
+
+    public void setAlwAddRequirement(String alwAddRequirement) {
+        this.alwAddRequirement = alwAddRequirement;
     }
 
     @Override
