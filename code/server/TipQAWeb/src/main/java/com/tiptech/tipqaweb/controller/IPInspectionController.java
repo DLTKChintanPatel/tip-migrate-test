@@ -20,6 +20,7 @@ import com.tiptech.tipqadatamodel.dto.GetIpCriteriaHistAuditTrailResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaListRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpProcessToCommonCriteriaRequestDTO;
+import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqaservices.dto.AddCommonCriteriaRequestDTO;
 import com.tiptech.tipqaservices.dto.CriteriaDetailDropDownInfoResponseDTO;
@@ -324,6 +325,21 @@ public class IPInspectionController {
             response = new SaveInspectionRowRequestDTO();
             response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/IPInspection/deleteIpRecord", method = RequestMethod.PUT)
+    public BaseDTO deleteIpRecord(@RequestBody IpRecordDeleteRequestDTO req) throws Exception {
+        BaseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.deleteIpRecord(req);
+            } 
+        } catch (Throwable e) {
+            response = new BaseDTO();
+            logger.error(e.getMessage(), e);
+            response.setMessage(e.getMessage());
         }
         return response;
     }

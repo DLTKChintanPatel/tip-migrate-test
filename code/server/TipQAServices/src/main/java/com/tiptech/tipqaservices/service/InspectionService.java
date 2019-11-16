@@ -135,6 +135,7 @@ import com.tiptech.tipqadatamodel.dto.IPLotResultSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpCriteriaSubReportDTO;
 import com.tiptech.tipqadatamodel.dto.IpGetDefaultCritResponseDTO;
 import com.tiptech.tipqadatamodel.dto.IpMeasurementDetailSubReportDTO;
+import com.tiptech.tipqadatamodel.dto.IpRecordDeleteRequestDTO;
 import com.tiptech.tipqadatamodel.dto.IpRecordToProcDTO;
 import com.tiptech.tipqadatamodel.dto.IpUpdateDefaultCritRequestDTO;
 import com.tiptech.tipqadatamodel.dto.LinkedNcDTO;
@@ -2660,6 +2661,18 @@ public class InspectionService {
             response.setQtyRejectedChange( saveInspectionRowRequestDTO.getQtyRejected().subtract( qtyRejected ) );
         }
         logger.debug( "IpInspectionQuantityDelta information is : \n :" + response );
+        return response;
+    }
+    
+    public BaseDTO deleteIpRecord(IpRecordDeleteRequestDTO req) throws Exception {
+        BaseDTO response = new BaseDTO();
+       IpRecord record = inspectionDAO.getIpRecord(req.getBusinessUnit(), req.getIpsn() );
+        if(!isNull(record)) {
+            record.setRStatus("I");
+            inspectionDAO.saveIpRecord(record);
+        } else {
+            response.setMessage("RECORD_NOT_FOUND");
+        }
         return response;
     }
     
