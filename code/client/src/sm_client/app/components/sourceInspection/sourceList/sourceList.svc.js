@@ -1,4 +1,4 @@
-// LINT_TAG D3F2D137B24FF8CD365A716ACBA6BBAB5BF67BD360C2CD1E77331D750756AF96
+// LINT_TAG 225AB2634DA7163CBABB2EFA01B8028E9EB4DAC5A38DE8DDCAF431743445DB8E
 'use strict';
 import $log from 'hlog';
 
@@ -146,6 +146,12 @@ class sourceListService {
                 "dataField": 'dueDate',
                 "dataType":  "date",
                 "caption":   lang.DATE_MRP_NEEDED
+            },
+            {
+                "alignment": 'center',
+                "dataField": 'dateSourceInspDue',
+                "dataType":  "date",
+                "caption":   lang.DATE_SOURCE_INSPECTION_DUE
             },
             {
                 "alignment": 'center',
