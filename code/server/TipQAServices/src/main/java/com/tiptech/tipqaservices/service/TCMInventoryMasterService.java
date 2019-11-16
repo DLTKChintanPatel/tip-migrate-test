@@ -1,4 +1,4 @@
-// LINT_TAG 4FF5EB0FE80D5E6DEBACF0B418C0492CCB1B5E7B3DE3D8CF27AFD9942F86F28C
+// LINT_TAG B3D89B970C0EDBB4F7303D08CAB4CA6B7BD3B4DA68DF7367FB60450151F265E7
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -669,10 +669,15 @@ public class TCMInventoryMasterService {
                     SnLowerLevel insertSnLowerLevel = snLowerLevel;
                     insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
                     insertSnLowerLevel.setLotCode(inventory.getLotCode());
+                    insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeExpiration(inventory.getShelfLifeExpirationDate());
+                    insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeWipExpiration(inventory.getShelfLifeWipExpirationDate());
+                    insertSnLowerLevel.getSnLowerLevelExt().setContainer(inventory.getContainer());
+                    insertSnLowerLevel.getSnLowerLevelExt().setInventoryItemNumber(inventory.getInventoryItemNumber());
                     tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, false);
 
                     if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) > 0) {
                         insertSnLowerLevel.setLlsn(0);
+                        insertSnLowerLevel.getSnLowerLevelExt().setSnLowerLevelPk(0);
                         insertSnLowerLevel.setLlSerialNumber(null);
                         insertSnLowerLevel.setLotCode(null);
                         tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, true);    

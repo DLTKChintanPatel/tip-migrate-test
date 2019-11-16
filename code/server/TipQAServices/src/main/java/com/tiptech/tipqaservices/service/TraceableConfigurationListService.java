@@ -1,4 +1,4 @@
-// LINT_TAG B7B8511B34ABC6DC896471CFE8AD413386D20D59B3028983E9D254B7CF83AE78
+// LINT_TAG EBDE433F1C4B2DAF5ADFB610EDDFF99782D182B43AD1B88C9D622EF42ADC164
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaservices.service;
 
@@ -2067,6 +2067,12 @@ public class TraceableConfigurationListService {
         TcBOMResponseDTO response = new TcBOMResponseDTO();
         List<String> buList = businessUnitService.getBusinessUnitList(req.getBusinessUnit());
         SnSetupDTO snSetup = snSetUpDAO.getSnSetup(req.getBusinessUnit());
+        
+        for (SnBomLower temp : req.getLowerList()) {
+            if (isNull(temp.getTraceByInventoryItemNumber())) {
+                temp.setTraceByInventoryItemNumber("F");
+            }
+        }
 
         if(req.isIsNew()) {
             //set defaults

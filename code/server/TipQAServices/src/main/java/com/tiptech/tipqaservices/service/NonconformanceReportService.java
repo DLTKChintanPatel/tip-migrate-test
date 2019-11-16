@@ -1,4 +1,4 @@
-// LINT_TAG CAAC6692A525A02A3054709A1237DF4C90E5558C9029D0536688E76739C29993
+// LINT_TAG AEFFF618455414D7CCD40775B6E5305E2CD1882C5687CD7FDC124D1284361BBE
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -107,13 +107,13 @@ import javax.imageio.ImageIO;
 import javax.servlet.ServletContext;
 
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.NcBaseDTO;
 import com.tiptech.tipqaservices.dto.NcClosureReportDTO;
 import com.tiptech.tipqaservices.dto.NcDispositionReportDTO;
 import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
+import java.io.FileInputStream;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import net.sf.jasperreports.engine.JREmptyDataSource;
@@ -292,6 +292,7 @@ public class NonconformanceReportService {
             response = fillJasperReportForAllNc(session, request.getNcsnList(), request.getBusinessUnit());
         } else {
             String webAppContextPath = context.getRealPath("");
+            String allSentFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"AllSent.pdf";
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"ncProcessReport" + File.separator + "ncProcessReport.jasper";
             String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"NonConformanceProcReport";
             File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
@@ -366,6 +367,10 @@ public class NonconformanceReportService {
                     if (zipFile.exists()) {
                         FileUtils.forceDelete(zipFile);
                     }
+                } else {
+                    FileInputStream allSent = new FileInputStream(allSentFilePath);
+                    response.setAttachment(allSent.readAllBytes());
+                    response.setFilename("AllSent.pdf");            
                 }
             } else {
                 //TODO

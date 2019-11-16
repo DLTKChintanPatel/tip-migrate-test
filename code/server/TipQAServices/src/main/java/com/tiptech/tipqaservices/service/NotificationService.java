@@ -1,4 +1,4 @@
-// LINT_TAG CBF9E56D48BD47BD9F2A955784641C031F4BEBFF093CA566C4AC53500502C73C
+// LINT_TAG 2A698BA03F1A7359B075AA86435B38CCA4CBA5EC0C35925CA41B0A89CF6B9062
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -47,6 +47,7 @@ import javax.mail.internet.MimeBodyPart;
 import javax.mail.internet.MimeMessage;
 import javax.mail.internet.MimeMultipart;
 import org.apache.commons.lang.exception.ExceptionUtils;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.jsmpp.InvalidResponseException;
@@ -77,6 +78,8 @@ public class NotificationService {
     
     final static Logger logger = LogManager.getLogger(NotificationService.class);
     private static final TimeFormatter TIME_FORMATTER = new AbsoluteTimeFormatter();
+    
+    private static final String defaultFrom = "no-reply@nowhere.com";
     
     @Autowired
     private GNotificationDAO gNotificationDao;
@@ -309,6 +312,9 @@ public class NotificationService {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
             msg.addHeader("Content-Transfer-Encoding", "8bit");
+            if (StringUtils.isBlank(fromEmail)) {
+                fromEmail = defaultFrom;
+            }
             msg.setFrom(new InternetAddress(fromEmail, userName));
             msg.setSubject(subject, "UTF-8");
             msg.setText(body);
@@ -322,6 +328,9 @@ public class NotificationService {
     
     public static void sendMultiPart(Session session, String fromEmail, String fromUser, String toEmail, String toUser, String subject, String body, Date sentDate, DataSource source, String fileName) throws Exception {
         MimeMessage msg = new MimeMessage(session);
+        if (StringUtils.isBlank(fromEmail)) {
+            fromEmail = defaultFrom;
+        }
         msg.setFrom(new InternetAddress(fromEmail, fromUser));
         msg.setSubject(subject, "UTF-8");
         msg.setSentDate(sentDate);
@@ -418,6 +427,9 @@ public class NotificationService {
             MimeMessage msg = new MimeMessage(session);
             msg.addHeader("format", "flowed");
 //            msg.addHeader("Content-Transfer-Encoding", "8bit");
+            if (StringUtils.isBlank(fromEmail)) {
+                fromEmail = defaultFrom;
+            }
             msg.setFrom(new InternetAddress(fromEmail));
             msg.setSubject(subject, "UTF-8");
             msg.setContent(
@@ -425,6 +437,41 @@ public class NotificationService {
                  "text/html");
             msg.setSentDate(sentDate);
             msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
+            Transport.send(msg);
+        } catch (SendFailedException ex) {
+            ex.printStackTrace();
+            if( ex.getClass() == SendFailedException.class && ex.getInvalidAddresses() != null && ex.getInvalidAddresses().length > 0) {
+                if(ExceptionUtils.getRootCauseMessage(ex) != null && ExceptionUtils.getRootCauseMessage(ex).indexOf("Spamhaus") != -1){
+                    throw new Exception (ExceptionUtils.getRootCauseMessage(ex));
+                }else{
+                    throw new Exception("INVALID_EMAIL_ADDRESS");
+                }               
+            }
+            throw ex;
+        }
+    }
+    
+    public static void sendHTMLEmail(Session session, String fromEmail, String userName, String toEmail, String ccEmail, String subject, String htmlBody, Date sentDate) throws Exception {
+        try {
+            if(session == null) {
+                session = getDefaultEmailSession();
+            }
+            MimeMessage msg = new MimeMessage(session);
+            msg.addHeader("format", "flowed");
+//            msg.addHeader("Content-Transfer-Encoding", "8bit");
+            if (StringUtils.isBlank(fromEmail)) {
+                fromEmail = defaultFrom;
+            }
+            msg.setFrom(new InternetAddress(fromEmail));
+            msg.setSubject(subject, "UTF-8");
+            msg.setContent(
+                  htmlBody,
+                 "text/html");
+            msg.setSentDate(sentDate);
+            msg.setRecipients(Message.RecipientType.TO, InternetAddress.parse(toEmail, false));
+            if (StringUtils.isNotBlank(ccEmail)) {
+                msg.setRecipients(Message.RecipientType.CC, InternetAddress.parse(ccEmail, false));
+            }
             Transport.send(msg);
         } catch (SendFailedException ex) {
             ex.printStackTrace();

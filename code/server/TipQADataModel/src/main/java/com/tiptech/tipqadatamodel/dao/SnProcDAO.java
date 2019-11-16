@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.domain.AcIdsBum;
 import com.tiptech.tipqadatamodel.domain.GBusinessUnit;
 import com.tiptech.tipqadatamodel.domain.GHostSerialAssignments;
 import com.tiptech.tipqadatamodel.domain.GHostTrans;
@@ -1006,7 +1007,7 @@ public class SnProcDAO extends BaseDAO {
         return result;
     }
 
-    public boolean reassignSerialNumbersToWO ( List<String> buList, String businessUnit, List<GSerialAssign> request, String partNumber, String partRevision, String workOrder, GOperation gOperation ) throws Exception {
+    public boolean reassignSerialNumbersToWO ( List<String> buList, String businessUnit, List<GSerialAssign> request, String partNumber, String partRevision, String workOrder, GOperation gOperation, String loginId, String workShift ) throws Exception {
         boolean result = false;
         Transaction tx = null;
         Session session = sessionFactory.openSession();
@@ -1086,6 +1087,10 @@ public class SnProcDAO extends BaseDAO {
                     snTransCurrRecord.setNextOperation( nextOp );
                     snTransCurrRecord.setNextOperationStepOrder( nextStepOrder );
                     snTransCurrRecord.setNextOperationStepOrderSub( nextStepOrderSub );
+                    if(revision == 0){
+                        snTransCurrRecord.setOperresp(loginId);
+                        snTransCurrRecord.setWorkShift(workShift);
+                    }
                     saveSnTransCurr( snTransCurrRecord, null );
 
                     //get SN_UPPER_LEVEL TRANSACTION
@@ -1875,7 +1880,7 @@ public class SnProcDAO extends BaseDAO {
         return 0;
     }
     
-    private SnTransSnDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum) throws Exception{        
+    private SnTransSnDTO processSerialNumber(SnProcRequestDTO aRequest, String serialNum) throws Exception{      
         if(isNull(aRequest)){
             throw new IllegalArgumentException(objToString(aRequest,SnProcRequestDTO.class));
         }
@@ -1889,6 +1894,11 @@ public class SnProcDAO extends BaseDAO {
             PropertyHelper.copyProperties(aRequest, snTransCurr);
             snTransCurr.setSerialnum(serialNum);
             snTransCurr.setOperator(aRequest.getLoginId());
+            snTransCurr.setOperresp(aRequest.getLoginId());
+            if(!isNullorEmpty(aRequest.getLoginId())){
+                AcIdsBum acIdsBum = businessUnitDAO.getAcIdsBum(aRequest.getLoginId(), aRequest.getBusinessUnit());
+                snTransCurr.setWorkShift(acIdsBum.getWorkShift());
+            }
             snTransCurr.setLineQty(0L);
         }
 
