@@ -3601,7 +3601,7 @@ class AppController extends ComponentController {
                 //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
                 // },
                 {
-                    "isVisible":  this.userCanViewPage('GTfrmGtToolFamily475'),
+                    "isVisible":  this.userCanViewPageForGt('GTfrmGtToolFamily475'),
                     "name":       lang.ASSET_FAMILY,
                     "url":        "app.codemaintenance.assetfamily.assetfamilyquery",
                     "parentName": "app.codemaintenance.assetfamily",
