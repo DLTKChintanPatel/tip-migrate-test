@@ -92,6 +92,9 @@ class AppController extends ComponentController {
             self.treeListOptions = self.getTreeListGridConfig();
         };
 
+        this.disableGT = true;
+        this.loadGtAllAccessItem = true;
+
         this.favorite = {};
         this.selectedFavoriteMenu = [];
 
@@ -256,6 +259,9 @@ class AppController extends ComponentController {
                     "gtPwadmin":   null
                 };
                 this.getUserFavorites();
+                if (this.vari) {
+                    this.getStockRoomLocation(true);
+                }
                 $scope.$apply();
             } else {
                 //If userData does not returned from the server try again
@@ -266,11 +272,17 @@ class AppController extends ComponentController {
 
         $scope.$on('BUSINESS_UNIT_CHANGED', function (event, arg) {
             self.userData = self.dataService.getUser().getUserData();
+            self.disableGT = true;
+            self.loadGtAllAccessItem = true;
             self.getUserFavorites();
+            self.getStockRoomLocation(true);
         });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
+            self.disableGT = true;
+            self.loadGtAllAccessItem = true;
             self.getUserFavorites();
+            self.getStockRoomLocation(true);
         });
 
         $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
@@ -430,6 +442,10 @@ class AppController extends ComponentController {
                         document.getElementById("defaultBUBtn").disabled = true;
                         document.getElementById("submitBU").disabled = true;
                         this.openItemsArray = [];
+                        self.disableGT = true;
+                        self.loadGtAllAccessItem = true;
+                        // self.getUserFavorites();
+                        self.getStockRoomLocation(true);
                         this.$state.go("app.dashboard");
                     }
                 });
@@ -4749,7 +4765,7 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getStockRoomLocation() {
+    getStockRoomLocation(updateGtFlag = false) {
         this.gtStockRoomListWithDups = [];
         let gtStockRoomList = [];
         let request = {
@@ -4779,14 +4795,54 @@ class AppController extends ComponentController {
                     this.gtStockRoomList = gtStockRoomList;
                     if (this.gtStockRoomList.length == 0) {
                         angular.element('#megaMenu').modal('hide');
-                        this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
-                        angular.element('#warningMessageAMIAccess').modal('show');
+                        // this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
+                        // angular.element('#warningMessageAMIAccess').modal('show');
+                        this.disableGT = true;
+                    } else if (this.gtStockRoomList.length == 1) {
+                        this.selectedStockRoom = this.gtStockRoomList[0];
+                        this.loadMenuItemAccessByStockRoom(updateGtFlag);
+                    } else {
+                        if (this.loadGtAllAccessItem) {
+                            this.loadGtAllAccessItem = false;
+                            this.loadAllGtAccessTypeOnceToCheckAccess();
+                        }
                     }
                 }
             });
     }
 
-    loadMenuItemAccessByStockRoom() {
+    loadAllGtAccessTypeOnceToCheckAccess() {
+        this.gtMenuItemArray = [];
+        let menuAccessArray = [];
+        this.gtStockRoomList.forEach((stockRel) =>{
+            menuAccessArray.push(this.getGtMenuItemAccess(stockRel));
+        });
+        let self = this;
+        Promise.all( menuAccessArray ).then( function () {
+            if (self.gtMenuItemArray.length > 0) {
+                self.disableGT = false;
+            } else {
+                self.disableGT = true;
+            }
+        } );
+    }
+
+    getGtMenuItemAccess(selectedStockRoom) {
+        var deferred = this.$q.defer();
+        let request = {
+            "businessUnit": this.userData.businessUnit,
+            "gtsnGroup":    selectedStockRoom.gtsnGroup
+        };
+        return this.dataService.getGtMenuItemAccess(request)
+            .then(data => {
+                if (!data.data.message && Object.keys(data.data.menuItemAccess).length > 0) {
+                    this.gtMenuItemArray.push(data.data.menuItemAccess);
+                }
+                deferred.resolve([]);
+            });
+    }
+
+    loadMenuItemAccessByStockRoom(updateGtFlag = false) {
         this.userData.gtData = this.userData.gtData ? this.userData.gtData : {};
         if (this.selectedStockRoom) {
             this.userData.gtData.gtype = this.selectedStockRoom.gtype;
@@ -4794,7 +4850,7 @@ class AppController extends ComponentController {
             this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
             this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
             // this.userData.gtData.gtPwadmin = null;
-            this.updateMenuAccessMapForGt(this.selectedStockRoom);
+            this.updateMenuAccessMapForGt(this.selectedStockRoom, updateGtFlag);
             this.updatePwAdminForGt();
             this.dataService.getUser().setUserData(this.userData);
             this.getUserFavorites();
@@ -4817,7 +4873,7 @@ class AppController extends ComponentController {
         });
     }
 
-    updateMenuAccessMapForGt(selectedStockRoom) {
+    updateMenuAccessMapForGt(selectedStockRoom, updateGtFlag) {
         let request = {
             "businessUnit": this.userData.businessUnit,
             "gtsnGroup":    selectedStockRoom.gtsnGroup
@@ -4831,6 +4887,9 @@ class AppController extends ComponentController {
                     this.userData.gtData.gtAccessMap = data.data.menuItemAccess;
                     this.megaMenuItem = this.getGageTool(this.vari[0]);
                     this.dataService.getUser().setUserData(this.userData);
+                    if (updateGtFlag) {
+                        this.disableGT = !(this.getActiveMenuObjForMegaMennPerModule(this.megaMenuItem).activeMenus > 0);
+                    }
                     // Object.assign(this.userData.menuAccessMap, data.data.menuItemAccess); //Merge in current user data???
                 }
             });
