@@ -1,4 +1,4 @@
-// LINT_TAG F59226F67C040DA6E5338A6FAD6F467F67926BA124CE4B5D483C7F2BB49C02EB
+// LINT_TAG 64A1466FC60163AF5FC364FB0D6E91B3FF0A44C13A42E5C24F0629ECFE388491
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2012,7 +2012,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
                     String hostOrganization = (queryResult[index++].toString());
-                    stgWoPickList.setHostOrganization( orgIdCodeMap.get(hostOrganization));
+                    stgWoPickList.setHostOrganization(hostOrganization);
                     stgWoPickList.setHostLastModifiedDate(hostRecordDate);
                     stgWoPickList.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgWoPickList.setHostMrpType(agentInfo.getMrpType());
@@ -2031,7 +2031,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setSerialNumber((String) queryResult[index++]);
                     stgWoPickList.setLlComponentBomConfigId((queryResult[index]!=null)? queryResult[index].toString() : null);
                     index++;
-                    stgWoPickList.setWarehouse(stgWoPickList.getHostOrganization());
+                    stgWoPickList.setWarehouse(orgIdCodeMap.get(hostOrganization));
 
                     Long transQty = (queryResult[index] != null )? ((BigDecimal) queryResult[index]).longValue() : null;
                     index++;

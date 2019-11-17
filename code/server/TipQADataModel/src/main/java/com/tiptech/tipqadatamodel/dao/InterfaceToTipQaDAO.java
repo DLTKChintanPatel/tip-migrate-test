@@ -1,4 +1,4 @@
-// LINT_TAG 67FE33645956A45434A482AABAD5BB6379DD8FBEB19BBB2C240FEE7E2FED6D2B
+// LINT_TAG A26127C8EA3A585E0FD5E2D4D174A9C3CE3FF265A35260988DBBF8A23D8E3CD1
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2028,10 +2028,22 @@ public class InterfaceToTipQaDAO {
                     }
                 }
                 String[] nullPropertyNames = getNullPropertyNames(stgWoPickList);
-                copyProperties(stgWoPickList, gWoPickList, nullPropertyNames);
+                String[] defaultProperties = {"taskId", "projectId", "locatorId"};
+                propertiesToSkip = Stream.concat(Arrays.stream(nullPropertyNames), Arrays.stream(defaultProperties))
+                        .toArray(String[]::new);
+                copyProperties(stgWoPickList, gWoPickList, propertiesToSkip);
                 BigDecimal sequenceNo = stgWoPickListDAO.getPickListSequenceNo(gWoPickList.getWorkOrder(), gWoPickList.getHostOrganization(), businessUnit);
                 if (newRecord) {
                     gWoPickList.setPicklistSeqNo(sequenceNo);
+                }
+                if(stgWoPickList.getProjectId() != null) {
+                    gWoPickList.setProjectId(stgWoPickList.getProjectId());
+                }
+                if(stgWoPickList.getLocatorId() != null) {
+                    gWoPickList.setLocatorId(stgWoPickList.getLocatorId());
+                }
+                if(stgWoPickList.getTaskId() != null) {
+                    gWoPickList.setTaskId(stgWoPickList.getTaskId());
                 }
                 Integer countReceiverRecord = 0;
                 List<String> heatCodes = new ArrayList<>();
