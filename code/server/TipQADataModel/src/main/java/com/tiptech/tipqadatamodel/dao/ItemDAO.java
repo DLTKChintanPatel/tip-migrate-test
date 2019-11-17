@@ -1,4 +1,4 @@
-// LINT_TAG 8BFCBF93A576DA434462543E78C3E1766E2C8B4C6DC1491F5BC81C294F0E51C7
+// LINT_TAG FA76ECBAAB8AB477EC19F4388039C06D05BBDF1FE3E7E25E0E6C69E49FDA5A86
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -3491,7 +3491,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomLower> getSnBomLowersWithSameLLPart(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId) {
+    public List<SnBomLower> getSnBomLowersWithSameLLPart(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, Long hostItemId) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(SnBomLower.class);
@@ -3499,12 +3499,6 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulRev", ulRev));
         cr.add(Restrictions.eq("llOrder", llOrder));
         cr.add(Restrictions.eq("llPartNumber", llPartNumber));
-
-        if (llRefDesignator == null) {
-            cr.add(Restrictions.isNull("llRefDesignator"));
-        } else {
-            cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
-        }
 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
 

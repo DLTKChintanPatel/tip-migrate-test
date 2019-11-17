@@ -1,4 +1,4 @@
-// LINT_TAG A26127C8EA3A585E0FD5E2D4D174A9C3CE3FF265A35260988DBBF8A23D8E3CD1
+// LINT_TAG CDE8EB56CA0537B77E153C7DD8BF41EB55D042EAF271D676F0FFC77C79DE9C7D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -800,20 +800,9 @@ public class InterfaceToTipQaDAO {
                         snBomLower = itemDAO.getsnBomLower(snBomUpper.getUlsn(), previousUlRev,
                                 stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
                                 stgBomlower.getLlRefDesignator(), hostItemId, stgBomlower.getLlPartRev());
-                        
-                        if ("D".equals(stgBomlower.getTransType())) {
-                            List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
-                                    snBomUpper.getUlsn(), previousUlRev,
-                                    stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                                    stgBomlower.getLlRefDesignator(), hostItemId);
-                            for (SnBomLower lower : snBomLowersToDelete) {
-                                String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, null, lower);
-                                processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
-                            }
-                        } else {
-                            String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
-                            processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
-                        }
+
+                        String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, stgBomlower, null);
+                        processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
                         
                         String countingKey = stgBomDAO.getKeyForCountingLowerBomMap(snBomUpper, stgBomlower, snBomLower, hostItemId);
 
@@ -2635,9 +2624,8 @@ public class InterfaceToTipQaDAO {
 
                             if("D".equals(stgBomlower.getTransType())) {
                                 List<SnBomLower> snBomLowersToDelete = itemDAO.getSnBomLowersWithSameLLPart(
-                                        snBomUpper.getUlsn(), previousUlRev,
-                                        stgBomlower.getLlPartNumber(), stgBomlower.getLlOrder(), businessUnit,
-                                        stgBomlower.getLlRefDesignator(), hostItemId);
+                                        snBomUpper.getUlsn(), previousUlRev, stgBomlower.getLlPartNumber(),
+                                        stgBomlower.getLlOrder(), businessUnit, hostItemId);
                                 for(SnBomLower lower: snBomLowersToDelete) {
                                     String bomLowerKey = stgBomDAO.getKeyForLowerBomMap(snBomUpper, previousUlRev, hostItemId, null, lower);
                                     processedLowerBomRecordMap.putIfAbsent(bomLowerKey, true);
