@@ -9393,3 +9393,4 @@ APPROVAL_GROUP_EMAIL_RELATIONS = Approval Group Email Relations
 VIEW_HISTORY = View History
 PLEASE_ENTER_SUPPLIER_NUMBER_OR_SUPPLIER_NANE_BEFORE_CONTINUING = Please enter Supplier Number or Supplier Name before continuing
 ALLOW_USERS_TO_DELETE_INSPECTION = Allow user to delete Inspection
+MANUFACTURING_PLAN_SETUP = Manufacturing Plan Setup
