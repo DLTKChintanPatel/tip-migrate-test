@@ -23,7 +23,7 @@
                     <i class="glyphicon glyphicon-step-forward noMargin"></i>
                 </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}"
-                    ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.SFEfrmManufacturingPlan827 && vm.userData.menuAccessMap.SFEfrmManufacturingPlan827.accessType == 'E')"
+                    ng-disabled="vm.domain.recordEdited || !(vm.userData.menuAccessMap.SFEfrmManufacturingPlan822 && vm.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E')"
                     ng-hide="vm.domain.currentSelectedRecord.rStatus == 'I'" ng-click="vm.addNewRecord()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
@@ -48,7 +48,7 @@
                     <i class="fa fa-history noMargin"></i>
                 </button>
                 <button class="btn btn-primary" title="{{vm.vari[0].REACTIVATE}}"
-                    ng-disabled="!(vm.userData.menuAccessMap.SFEfrmManufacturingPlan827 && vm.userData.menuAccessMap.SFEfrmManufacturingPlan827.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
+                    ng-disabled="!(vm.userData.menuAccessMap.SFEfrmManufacturingPlan822 && vm.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType == 'E') || vm.domain.currentSelectedRecord.businessUnit != vm.userData.businessUnit"
                     ng-hide="vm.domain.hideReactiveBtn"
                     ng-click="vm.deleteOrReactivateManufacturingPlan('A')">{{ vm.vari[0].REACTIVATE }}</i></button>
             </div>
