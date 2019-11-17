@@ -71,6 +71,7 @@ class IpInspectController extends ComponentController {
 
         this.displayIPInspectList = true;
         this.displayNCList = true;
+        this.getIpPwAdmin();
 
         // this.activate();
         var self = this;
@@ -96,6 +97,15 @@ class IpInspectController extends ComponentController {
         this.ncGridData = [];
         this.ipInspectGridConfig = this.getMyGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
         this.ncGridConfig = this.getMyGridConfig( this.getNCGridColumns( this.vari[0] ) );
+    }
+
+    getIpPwAdmin () {
+        if ( !this.domain.ipPwadmin) {
+            this.dataService.getIPPwAdmin().then( data => {
+                $log.info( "getIpPwAdmin: ", data );
+                this.domain.ipPwadmin = data.data.ipPwadmin;
+            } );
+        }
     }
 
     getIPInspectGridColumns ( lang ) {
@@ -2674,10 +2684,13 @@ class IpInspectController extends ComponentController {
         let findFormParams = {};
         findFormParams.appliesTo = [];
         if ( this.myType && this.myType.filterOpcodeFindForm === 'T' ) {
-            findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
+            //findFormParams.appliesTo.push( "APPLIES_TO_ROUTING" );
+            findFormParams.filterOpcodeFindForm = "T";
         }
         findFormParams.appliesTo.push( "APPLIES_TO_IP" );
-        openOperationFindForm( this, findFormParams );
+        findFormParams.workOrder = this.newRec.workOrder;
+
+        openOperationFindForm( this, findFormParams);
         angular.element( '#OperationFind' ).modal( 'show' );
     }
 
@@ -3475,6 +3488,60 @@ class IpInspectController extends ComponentController {
             }
         }
         return customElementDataDTO;
+    }
+
+    deleteRecord () {
+        this.messageDialogBoxService.show(this.vari[0].DELETE_RECORD_CONFIRM, this.enums.MESSAGE_DIALOG_BOX.YESNO).then((result) => {
+            if (result == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.doDeleteRecord();
+            }
+        });
+    }
+
+    doDeleteRecord () {
+        // if (!this.domain.recordIsEdited && !this.domain.subrecordIsEdited) {
+        let params = {
+            "ipsn":         this.domain.ipSelectRow.ipsn,
+            "businessUnit": this.userData.businessUnit
+        };
+        this.ipInspectService.deleteIpRecord(params).then(data => {
+            if (data.message) {
+                let message = this.getVariMessage(data.message);
+                this.messageDialogBoxService.show(this.vari[0][data.message], this.enums.MESSAGE_DIALOG_BOX.OK);
+            } else {
+                let visibleIndex = this.domain.currentIpGridResults.indexOf(this.domain.ipSelectRow);
+                let index = this.domain.ipInspectListGridData.indexOf(this.domain.ipSelectRow);
+                if (index != -1) {
+                    this.domain.ipInspectListGridData.splice(index, 1);
+                    if (visibleIndex != -1) {
+                        if (this.$state.current.name.indexOf('list') == -1) {
+                            this.domain.currentIpGridResults.splice(visibleIndex, 1);
+                        }
+                    } else {
+                        visibleIndex = this.domain.currentIpRecordIndex;
+                    }
+                    if (visibleIndex > 0) {
+                        visibleIndex -= 1;
+                        this.domain.currentIpRecordIndex = visibleIndex;
+                        // doRecordChange () {
+                        this.setRecord(this.domain.currentIpGridResults[visibleIndex]);
+                    } else if (visibleIndex == 0) {
+                        if (this.$state.current.name.indexOf('list') == -1) {
+                            this.setRecord(this.domain.currentIpGridResults[1]);
+                        } else {
+                            this.setRecord(this.domain.currentIpGridResults[0]);
+                        }
+                    }
+                }
+            }
+        });
+        // }
+    }
+
+    setRecord(record) {
+        this.domain.ipSelectRow = record;
+        // this.initializeRiRecord();
+        //this.segmentScope.$broadcast('RI_MAINTENANCE_RECORD_CHANGED');
     }
 
     openStepOrderFindForm() {

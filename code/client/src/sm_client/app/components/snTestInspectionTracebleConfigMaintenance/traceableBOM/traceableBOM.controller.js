@@ -1,4 +1,4 @@
-// LINT_TAG EAF04100C06D11FD64439DAFDCF81AD9AAB0758BF7802FC5BC9560CF2D80EEFF
+// LINT_TAG CD655B9A7D87F666C82AFB0750C8A455C4C4087D05C9D210A1B7F4BA7C3371C3
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -406,13 +406,19 @@ class TraceableBOMController extends ComponentController {
                         this.messageDialogBoxService.show(message, this.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 } else {
+                    this.domain.currentRecordIndex = this.domain.traceableBOMUpperListGridData.findIndex(item => {
+                        return item.ulsn == this.domain.currentSelectedRecord.ulsn && item.ulRev == this.domain.currentSelectedRecord.ulRev && item.businessUnit == this.domain.currentSelectedRecord.businessUnit;
+                    });
                     this.domain.currentSelectedRecord = data.upperLevel;
                     this.domain.currentSelectedRecordOriginalData = angular.copy(this.domain.currentSelectedRecord);
-                    this.domain.currentRecordIndex = this.domain.traceableBOMUpperListGridData.indexOf(data.upperLevel);
+                    if (this.domain.currentRecordIndex != -1) {
+                        this.domain.traceableBOMUpperListGridData.splice(this.domain.currentRecordIndex, 1, this.domain.currentSelectedRecord);
+                    }
                     if (data.lowerLevels) {
                         this.domain.traceableBOMLowerGridData = data.lowerLevels;
                     }
                     this.domain.clearFlags();
+                    this.domain.lowerRelDataEdited = false;
                 }
             });
         } else {

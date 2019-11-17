@@ -45,8 +45,8 @@ class PersonnelIdFindFormController {
             "personnelId":    this.findForm.personnelId,
             "loginId":        this.findForm.loginId,
             "firstName":      this.findForm.firstName,
-            "lastName":       this.findForm.trainingType,
-            "deptNum":        this.findForm.lastName,
+            "lastName":       this.findForm.lastName,
+            "deptNum":        this.findForm.deptNumber,
             "supervisor":     this.findForm.supervisor,
             "jobCode":        this.findForm.jobCode,
             "instructorType": this.findForm.instructorType,
@@ -146,7 +146,7 @@ class PersonnelIdFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'supervisor',
-                "caption":   lang.SUPPLIERVISOR,
+                "caption":   lang.SUPERVISOR,
             },
             {
                 "alignment": 'center',

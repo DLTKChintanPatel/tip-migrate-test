@@ -9,7 +9,7 @@
             <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].TOOL_TYPE}}">{{vm.vari[0].TOOL_TYPE}}</label>
-                        <input type="text" ng-change="vm.recordEdited()" maxlength="5" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.gtype" capitalize="true" name="none" autocomplete="off">
+                        <input type="text" ng-change="vm.recordEdited()" maxlength="5" ng-disabled="true" class="form-control" ng-model="vm.record.gtype" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
         </div>
@@ -34,7 +34,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_STARTED}}">{{vm.vari[0].DATE_REPAIR_STARTED}}</label>
-                    <input type="date" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairStartDate" capitalize="true">
+                    <input type="date" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairStartDate" >
                 </div>
             </div>
         </div>
@@ -50,7 +50,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].DATE_REPAIR_COMPLETED}}">{{vm.vari[0].DATE_REPAIR_COMPLETED}}</label>
-                    <input type="date" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairEndDate" capitalize="true">
+                    <input type="date" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairEndDate" >
                 </div>
             </div>
         </div>
@@ -66,7 +66,8 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].REPAIR_CODE}}">{{vm.vari[0].REPAIR_CODE}}</label>
-                    <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairCode" id="repairCode" name="repairCode" autocomplete="off">
+                    <!-- <input type="text" ng-change="vm.recordEdited()" class="form-control" ng-model="vm.record.repairCode" id="repairCode" name="repairCode" autocomplete="off"> -->
+                    <select ng-model="vm.record.repairCode" class="form-control" ng-options="key as value for (key, value) in vm.domain.repairCodeListFormatted" ng-change="vm.recordEdited()"></select>
                 </div>
             </div>
             <div class="col-md-6 col-sm-12">
@@ -99,11 +100,11 @@
                             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     
-                    <input type="text" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.ncsn" id="ncsn" name="ncsn" autocomplete="off">
+                    <input type="text" ng-change="vm.recordEdited()" ng-disabled="true" class="form-control" ng-model="vm.record.ncNumber" id="ncsn" name="ncsn" autocomplete="off">
                    </div>
             </div>
             <div class="col-md-6 col-sm-12">
-                    <button class="btn btn-md btn-primary" ng-disabled="!vm.GenerateNc || vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" ng-click="vm.queryData()">{{vm.vari[0].GENERATE_NC}}</button>
+                    <button class="btn btn-md btn-primary" ng-disabled="vm.record.ncsn || vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord == true || vm.domain.recordEdited || !(vm.record.repairSn > 0)" ng-click="vm.generateNcStart(vm.record)">{{vm.vari[0].GENERATE_NC}}</button>
             </div>
         </div>
     </div>
@@ -112,7 +113,7 @@
             <div class="col-md-6 col-sm-12">
                 <div class="equal-margin has-feedback form-group">
                     <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].NC_STATUS}}">{{vm.vari[0].NC_STATUS}}</label>
-                    <input type="text" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.ncStatus" name="none" autocomplete="off">
+                    <input type="text" ng-change="vm.recordEdited()" ng-disabled="true" class="form-control" ng-model="vm.record.ncStatus" name="none" autocomplete="off">
                 </div>
             </div>
         </div>
@@ -120,7 +121,7 @@
                 <div class="col-md-6 col-sm-12">
                     <div class="equal-margin has-feedback form-group">
                         <label class="wrap-lablel" ng-attr-title="{{vm.vari[0].CATEGORY_CODE}}">{{vm.vari[0].CATEGORY_CODE}}</label>
-                        <input type="text" ng-change="vm.recordEdited()" ng-disabled="vm.domain.viewOnly || vm.domain.currentSelectedRecord.status == 'I' || vm.domain.newRecord != true" class="form-control" ng-model="vm.record.categoryCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCaCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                        <input type="text" ng-change="vm.recordEdited()" ng-disabled="true" class="form-control" ng-model="vm.record.categoryCode" capitalize="true" name="none" autocomplete="off"><span ng-click="vm.openCaCategoryFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px); top: 20px" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                     </div>
                 </div>
             </div>
@@ -186,8 +187,9 @@
 <tipcacategoryfindform lang="vm.vari[0]" pagescope="vm"></tipcacategoryfindform>
 <tipponumberfindform lang="vm.vari[0]" pagescope="vm"></tipponumberfindform>
 <tipassetnumberfindform lang="vm.vari[0]" pagescope="vm"></tipassetnumberfindform>
+<tiplinkednccreationprompt lang='vm.vari[0]' pagescope='vm'></tiplinkednccreationprompt>
 
-<div class="modal" id="warningMessassetClassificationFormView" tabindex="-1" role="dialog" data-backdrop="static">
+<div class="modal" id="warningMessassetRepairFormView" tabindex="-1" role="dialog" data-backdrop="static">
     <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
         <div class="modal-content">
             <div class="modal-body">

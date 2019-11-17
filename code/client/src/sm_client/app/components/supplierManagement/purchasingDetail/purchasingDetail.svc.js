@@ -1,4 +1,4 @@
-// LINT_TAG A20711CDCC73DA9127C85DBC030179D59AA1DC3018B24194CF156E7786E57B1A
+// LINT_TAG D26D3233865A89F12E3CE7E53F01B64F2D9A4CB0F93F09B54F807C08EB6E8A50
 'use strict';
 import $log from 'hlog';
 
@@ -726,6 +726,20 @@ class PurchasingDetailService {
         params.moduleType = "G";
         params.mtsn = mtsn;
         $log.info('getClauseIDNotes', params);
+
+        return this.dataService.getMemo(params).then(result => result.data);
+    }
+
+    getRIMemoText(mtsn) {
+        //Needs
+        //businessUnit
+        //moduleType
+        //rStatus
+        //mtsn
+        let params = this.getParamBase();
+        params.rStatus = 'A';
+        params.moduleType = "RI";
+        params.mtsn = mtsn;
 
         return this.dataService.getMemo(params).then(result => result.data);
     }

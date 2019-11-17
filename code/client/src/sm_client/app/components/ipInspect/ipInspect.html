@@ -31,6 +31,9 @@
                 <button class="btn" ng-attr-title="{{vm.vari[0].NEW}}" ng-disabled="!vm.canEditIP()" ng-click="vm.createIPInspect()">
                     <i class="glyphicon glyphicon-plus noMargin"></i>
                 </button>
+                <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.domain.ipPwadmin.allowInspDelete != 'T'" ng-click="vm.deleteRecord()">
+                    <i class="glyphicon glyphicon-minus noMargin"></i>
+                </button>
                 <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="vm.noSaveCancel()" ng-click="vm.saveIpChanges()">
                     <i class="glyphicon glyphicon-ok noMargin"></i>
                 </button>

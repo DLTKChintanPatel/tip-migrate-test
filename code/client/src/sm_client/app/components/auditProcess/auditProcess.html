@@ -39,7 +39,7 @@
             <button class="btn" ng-attr-title="{{vm.vari[0].DELETE}}" ng-disabled="vm.canDeleteAudit()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.deleteWarning()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].SAVE}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
             <button class="btn" ng-attr-title="{{vm.vari[0].CANCEL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
-            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.canSaveOrCancelAudits()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('AM', vm.sequenceNumber)"><i class="fa fa-history"></i></button>
+            <button class="btn" ng-attr-title="{{vm.vari[0].AUDIT_TRAIL}}" ng-disabled="!vm.sequenceNumber" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.showAuditTrail('AM', vm.sequenceNumber)"><i class="fa fa-history"></i></button>
             <button class="btn btn-primary btn-md" ng-attr-title="{{vm.vari[0].REACTIVATE}}" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateAudit()">{{vm.vari[0].REACTIVATE}}</button>
             <button class="btn" ng-attr-title="{{vm.vari[0].DOWNLOAD_REPORT}}" ng-disabled="!vm.canPrintOrPreviewReport()" ng-hide="vm.domain.getQuery().rStatus == 'I'" ng-click="vm.downloadReport()"><i class="glyphicon glyphicon-download-alt noMargin"></i></button>        
         </div>

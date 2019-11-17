@@ -1,4 +1,4 @@
-// LINT_TAG 32FF88D1968C479BCA10990E21271DA0FB816ABE244B5F5FF9B0C3C93498D125
+// LINT_TAG D2DA0BD50A76CCD2F185F5DCBB48D473B26EF17A20C58357063636305C694AAE
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -418,7 +418,7 @@ class DashboardService {
                 "dataField":    'manufacturingPlanCount',
                 "caption":      lang.MANUFACTURING_PLAN,
                 "cellTemplate": (container, options) => {
-                    if (options.data.manufacturingPlanCount > 0 && options.data.businessUnit === self.userData.businessUnit && (self.userData.menuAccessMap.MDfrmManufacturingPlan953.accessType != "N")) {
+                    if (options.data.manufacturingPlanCount > 0 && options.data.businessUnit === self.userData.businessUnit && (self.userData.menuAccessMap.SFEfrmManufacturingPlan827.accessType != "N")) {
                         $('<a/>').addClass('dx-link')
                             .text(options.data.manufacturingPlanCount)
                             .on('dxclick', function () {

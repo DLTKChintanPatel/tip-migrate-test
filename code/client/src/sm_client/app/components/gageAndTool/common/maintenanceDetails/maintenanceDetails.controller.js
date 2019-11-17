@@ -1,4 +1,4 @@
-// LINT_TAG 7B2B0E214307189312F8C2A77105DB8CBB42B4584DDC799B26F31FE67A6493DC
+// LINT_TAG 5DD0CF55F8959CE66B30CF7FB4CB6E698BD6048ED39BF00B84E07E124363A345
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../grid/grid.controller';
@@ -10,8 +10,8 @@ import {
 var childScope = {};
 var parentScope = {};
 
-class MaintenanceDetailsController{
-    constructor(dataService){
+class MaintenanceDetailsController {
+    constructor(dataService) {
         this.name = 'maintenanceDetails';
         this.dataService = dataService;
         this.maintenanceDetailsUpperGridContainer = 'maintenanceDetailsUpperGridContainer';
@@ -26,7 +26,7 @@ class MaintenanceDetailsController{
         childScope = this;
     }
 
-    initialize(){
+    initialize() {
         this.maintenanceDetailsUpperGridConfig = this.getUpperGridConfig();
         this.maintenanceDetailsMiddleGridConfig = this.getMiddleGridConfig();
         this.maintenanceDetailsLowerGridConfig = this.getLowerGridConfig();
@@ -40,60 +40,64 @@ class MaintenanceDetailsController{
         this.getMaintenanceDetailsList();
     }
 
-    getMaintenanceDetailsList(){
-        let params ={
-            toolNum: childScope.selectedRecord.toolNum,
-            intervalType: childScope.selectedRecord.intervalType,
-            businessUnit: childScope.selectedRecord.businessUnit
+    getMaintenanceDetailsList() {
+        let params = {
+            "toolNum":      childScope.selectedRecord.toolNum,
+            "intervalType": childScope.selectedRecord.intervalType,
+            "businessUnit": childScope.selectedRecord.businessUnit
         };
 
         this.dataService.getMaintenanceDetailsHistoryList(params).then(data =>{
-            if(data.data.message){
+            if (data.data.message) {
                 this.warningMessage = data.data.message;
                 angular.element('#warningMess').modal('show');
-            }
-            else{
+            } else {
                 this.maintenanceDetailsLowerGridData = data.data.intervalResultList;
             }
         });
     }
 
-    saveData(){
-        let params ={
-            gtIntervalResult: childScope.selectedRecord,
-            currentInterval: this.curInterval
-        };
-
-        this.dataService.saveOrUpdateGtIntervalResult(params).then(data =>{
-            $log.info("saveOrUpdateGtIntervalResult results: ", data);
-            if(data.data.message){
-                this.warningMessage = data.data.message;
-                angular.element('#warningMess').modal('show');
-            } else{
-                angular.element('#maintenanceDetails').modal('hide');
-                
-            }
-        });
+    saveData() {
+        if (this.curInterval) {
+            let params = {
+                "gtIntervalResult": childScope.selectedRecord,
+                "currentInterval":  this.curInterval
+            };
+            this.dataService.saveOrUpdateGtIntervalResult(params).then(data =>{
+                $log.info("saveOrUpdateGtIntervalResult results: ", data);
+                if (data.data.message) {
+                    this.warningMessage = data.data.message;
+                    angular.element('#warningMess').modal('show');
+                } else {
+                    angular.element('#maintenanceDetails').modal('hide');
+                    if (parentScope.maintenanceDetailCallback) {
+                        parentScope.maintenanceDetailCallback(this.curInterval);
+                    }
+                }
+            });
+        } else {
+            angular.element('#maintenanceDetails').modal('hide');
+        }
     }
 
-    getUpperGridConfig(){
+    getUpperGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getMaintenanceDetailsUpperGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig.editing = {
-            "mode": 'cell',
+            "mode":          'cell',
             "allowUpdating": true
         };
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         gridConfig['height'] = 200;
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             let self = this;
-            if(self.maintenanceDetailsUpperGridData.length > 0) {
+            if (self.maintenanceDetailsUpperGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelationUpper;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
@@ -121,20 +125,20 @@ class MaintenanceDetailsController{
         return gridConfig;
     }
 
-    getMiddleGridConfig(){
+    getMiddleGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getMaintenanceDetailsMiddleGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         gridConfig['height'] = 200;
 
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
             let self = this;
-            if(self.maintenanceDetailsMiddleGridData.length > 0) {
+            if (self.maintenanceDetailsMiddleGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelationMiddle;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
@@ -150,20 +154,20 @@ class MaintenanceDetailsController{
         return gridConfig;
     }
 
-    getLowerGridConfig(){
+    getLowerGridConfig() {
         let gridConfig = new GridController().getGridDefaultConfig();
         gridConfig['columns'] = this.getMaintenanceDetailsLowerGridColumns(this.vari[0]);
         gridConfig['columnAutoWidth'] = true;
         gridConfig['wordWrapEnabled'] = true;
         gridConfig['bindingOptions'] =  {
-            dataSource: 'vm.results'
+            "dataSource": 'vm.results'
         };
         gridConfig['height'] = 200;
         let self = this;
         gridConfig.onContentReady = (e) => {
             $log.info('onContentReady', e);
-            
-            if(self.maintenanceDetailsLowerGridData.length > 0) {
+
+            if (self.maintenanceDetailsLowerGridData.length > 0) {
                 var keys = e.component.getSelectedRowKeys();
                 let lastSelectedRow = self.selectedRelationLower;
                 if (keys.length == 0 && (lastSelectedRow == null || angular.equals(lastSelectedRow, {}))) {
@@ -176,102 +180,99 @@ class MaintenanceDetailsController{
             }
         };
 
-
-
         return gridConfig;
     }
 
-    getMaintenanceDetailsUpperGridColumns(lang){
-        let columns = [ 
+    getMaintenanceDetailsUpperGridColumns(lang) {
+        let columns = [
             {
-                alignment: 'center',
-                dataField: 'intervalType',
-                caption: lang.INTERVAL_TYPE,
-                allowEditing: false,
-                cssClass:     'readonly'
+                "alignment":    'center',
+                "dataField":    'intervalType',
+                "caption":      lang.INTERVAL_TYPE,
+                "allowEditing": false,
+                "cssClass":     'readonly'
             },
             {
-                alignment: 'center',
-                dataField: 'intervalsQtyToDate',
-                dataType: 'number',
-                caption: lang.CURRENT_INTERVAL
+                "alignment": 'center',
+                "dataField": 'intervalsQtyToDate',
+                "dataType":  'number',
+                "caption":   lang.CURRENT_INTERVAL
             }
         ];
 
         return columns;
     }
 
-    getMaintenanceDetailsMiddleGridColumns(lang){
-        let columns = [ 
+    getMaintenanceDetailsMiddleGridColumns(lang) {
+        let columns = [
             {
-                alignment: 'center',
-                dataField: 'intervalType',
-                caption: lang.INTERVAL_TYPE
+                "alignment": 'center',
+                "dataField": 'intervalType',
+                "caption":   lang.INTERVAL_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'intervalsQtyToDate',
-                caption: lang.CURRENT_INTERVAL
+                "alignment": 'center',
+                "dataField": 'intervalsQtyToDate',
+                "caption":   lang.CURRENT_INTERVAL
             },
             {
-                alignment: 'center',
-                dataField: 'commRefNum',
-                caption: lang.PROCEDURE_CODE
+                "alignment": 'center',
+                "dataField": 'commRefNum',
+                "caption":   lang.PROCEDURE_CODE
             },
             {
-                alignment: 'center',
-                dataField: 'pmDueDate',
-                dataType : 'date',
-                caption: lang.DATE_NEXT_PM_DUE
+                "alignment": 'center',
+                "dataField": 'pmDueDate',
+                "dataType":  'date',
+                "caption":   lang.DATE_NEXT_PM_DUE
             },
             {
-                alignment: 'center',
-                dataField: 'pmLastIntervalCompleted',
-                caption: lang.LAST_INTERVAL_COMPLETED
+                "alignment": 'center',
+                "dataField": 'pmLastIntervalCompleted',
+                "caption":   lang.LAST_INTERVAL_COMPLETED
             },
             {
-                alignment: 'center',
-                dataField: 'pmIntervalFrequency',
-                caption: lang.INTERVAL_FREQUENCY
+                "alignment": 'center',
+                "dataField": 'pmIntervalFrequency',
+                "caption":   lang.INTERVAL_FREQUENCY
             },
             {
-                alignment: 'center',
-                dataField: 'pmIntervalsDue',
-                caption: lang.INTERVAL_DUE
+                "alignment": 'center',
+                "dataField": 'pmIntervalsDue',
+                "caption":   lang.INTERVAL_DUE
             }
         ];
 
         return columns;
     }
 
-    getMaintenanceDetailsLowerGridColumns(lang){
-        let columns = [ 
+    getMaintenanceDetailsLowerGridColumns(lang) {
+        let columns = [
             {
-                alignment: 'center',
-                dataField: 'intervalType',
-                caption: lang.INTERVAL_TYPE
+                "alignment": 'center',
+                "dataField": 'intervalType',
+                "caption":   lang.INTERVAL_TYPE
             },
             {
-                alignment: 'center',
-                dataField: 'intervalsQtyToDate',
-                caption: lang.CURRENT_INTERVAL
+                "alignment": 'center',
+                "dataField": 'intervalsQtyToDate',
+                "caption":   lang.CURRENT_INTERVAL
             },
             {
-                alignment: 'center',
-                dataField: 'dateModified',
-                dataType : 'date',
-                caption: lang.DATE_MODIFIED
+                "alignment": 'center',
+                "dataField": 'dateModified',
+                "dataType":  'date',
+                "caption":   lang.DATE_MODIFIED
             },
             {
-                alignment: 'center',
-                dataField: 'whoModified',
-                caption: lang.WHO_MODIFIED
+                "alignment": 'center',
+                "dataField": 'whoModified',
+                "caption":   lang.WHO_MODIFIED
             }
         ];
 
         return columns;
     }
-
 }
 
 export function openMaintenanceDetails(pScope, selectedRecord) {

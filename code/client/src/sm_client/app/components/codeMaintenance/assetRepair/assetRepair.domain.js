@@ -13,6 +13,8 @@ class AssetRepairDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.repairCodeListFormatted = {};
+        this.viewOnly = true;
     }
 
     createRecord() {

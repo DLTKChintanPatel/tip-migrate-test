@@ -1,4 +1,4 @@
-// LINT_TAG 7FDE1215DEA13EDA56430DD9119A9B38BC31ECC81DD52D0CD7ADD3DA24D43212
+// LINT_TAG 50C3C0F65683312176C9B98509B9E7C6A97E233620ED5E7467DD661EC51E1EE
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -129,7 +129,9 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 //     console.log('Key is released:', e.keyCode);
                 // },
                 "onChange": function(contents, $editable) {
-                    self.updateSpecificInstructionText();
+                    if (self.domain.isDataModified == false) {
+                        self.updateSpecificInstructionText();
+                    }
                 }
             },
         };
@@ -196,7 +198,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
         this.specificInstructionRecord.RStatus = "A";
         this.specificInstructionRecord.businessUnit = this.userData.businessUnit;
         this.specificInstructionRecord.routeCode = null;
-        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : "");
+        this.specificInstructionRecord.workOrder = isForCopyHeader ? this.originalSpecificInstruction.workOrder : ((initialValues && initialValues.workOrder) ? initialValues.workOrder : this.isFromMfgPlan ? "N/A" : "");
         this.specificInstructionRecord.partRevision = isForCopyHeader ? this.originalSpecificInstruction.partRevision : ((initialValues && initialValues.partRevision) ? initialValues.partRevision : "");
         this.specificInstructionRecord.specInstRev = 1;
         this.specificInstructionRecord.whoModified = this.userData.loginId;
@@ -272,7 +274,7 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
     cancelChanges () {
         this.domain.currentSelectedSpecificInstructionRecord = angular.copy( this.originalSpecificInstruction );
         this.initializeVariables();
-        this.domain.isDataModified = false;
+        //this.domain.isDataModified = false;
         this.domain.isCreatingNewSpecificInstruction = false;
         this.domain.isSpecficInstructionAddToPlan = false;
     }
@@ -563,11 +565,16 @@ class SpecificInstructionDetailsController extends SpecificInstructionController
                 self.specificInstructionRecord.specificInstruction = '';
                 self.domain.cancelDataModified();
             }
-            if (this.screenIsViewOnly) {
-                // $('#summernote').summernote('disable');
-            } else {
-                // $('#summernote').summernote('enable');
-            }
+            setTimeout(() => {
+                if (this.screenIsViewOnly) {
+                    $('.note-editable').attr('contenteditable', false);
+                    $('#summernote').summernote('disable');
+                } else {
+                    $('.note-editable').attr('contenteditable', true);
+                    $('#summernote').summernote('enable');
+                }
+                this.domain.isDataModified = false;
+            }, 500);
         }
     }
 

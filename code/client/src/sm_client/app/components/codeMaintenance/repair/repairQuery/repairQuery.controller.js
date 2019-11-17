@@ -1,7 +1,7 @@
 // LINT_TAG BFE0911D16F1E075A2205D49D7593AC2739824C30C5A9D0D120CC45B6971BE
 'use strict';
 import $log from 'hlog';
-import RepairController from '../repair.controller'
+import RepairController from '../repair.controller';
 
 class RepairQueryController extends RepairController {
     constructor(repairQueryService, dataService, $state, repairdomain, $stateParams, $q, $scope, $location, $timeout, repairservice) {
@@ -17,20 +17,20 @@ class RepairQueryController extends RepairController {
         $scope.$on( 'RECORD_CHANGED', function ( ) {
             $log.info( 'recordChanged' );
         } );
-    } 
-    clearQuery(){
+    }
+    clearQuery() {
         $log.info( 'clearQuery' );
         this.domain.queryData = [];
     }
 
-    queryData(){
+    queryData() {
         $log.info( 'queryData' );
         let params = {
-            repairCode: this.domain.queryData.repairCode,
-            repairDesc: this.domain.queryData.repairDesc,
-            status: this.domain.active == true ? "A" : "I",
-            businessUnit: this.userData.businessUnit,
-            
+            "repairCode":   this.domain.queryData.repairCode,
+            "repairDesc":   this.domain.queryData.repairDesc,
+            "status":       this.domain.active == true ? "A" : "I",
+            "businessUnit": this.userData.businessUnit,
+
         };
         this.listRepair( params )
             .then( data => {

@@ -159,7 +159,7 @@
                 </div>
             </div>
             <div class="row margin-btn-rows" ng-if="vm.domain.selectedListRow.activateRevDiffCheck == 'T'">
-                <!-- <div class="col-md-offset-2 col-md-6 col-sm-6 col-xs-6 ">
+                <div class="col-md-offset-2 col-md-6 col-sm-6 col-xs-6 ">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="Email Generation for Ad-hoc changes">Email Generation for Ad-hoc changes</legend>
                         <div class="row">
@@ -175,11 +175,15 @@
                                 <label style="float:right">{{vm.vari[0].EMAIL_TEMPLATE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.emailTemplate"/>
+                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.notifyTemplate"/>
+                                <span ng-click="vm.openNotificationTemplateFind()"
+                                    ng-hide="vm.screenIsViewOnly"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
                         </div>
                     </fieldset>
-                </div> -->
+                </div>
                 <div class="col-md-4 col-sm-6 col-xs-6 ">
                     <fieldset class="scheduler-border">
                         <legend class="scheduler-border" ng-attr-title="{{vm.vari[0].TRACEABLE_CONFIGURATION_MANAGEMENT}}">{{vm.vari[0].DEFAULT_VALUE_FOR_ALLOW_REVISION_DIFF_FIELD}}</legend>
@@ -226,6 +230,8 @@
 
 
 <tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
+
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>
 
     
 <!-- Warning Modal -->

@@ -1,4 +1,4 @@
-// LINT_TAG 8C03E6F467D7DA87BF906AB2248B1A6A5F346195226ED33C17BBBC48BF712308
+// LINT_TAG A60891489B5A1A73562378E2144B1B711917A287EC88D3E883D9A65F737CB551
 'use strict';
 import $log from 'hlog';
 import TraceableConfigurationController from '../traceableConfiguration.controller';
@@ -1472,7 +1472,7 @@ class TcDetailController extends TraceableConfigurationController {
                 if (this.snUpperLevel && this.snUpperLevel.ulsn) {
                     this.unlockRecord(this.snUpperLevel.ulsn);
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);    
+                    this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);
                 }
                 super.cleanup();
                 doLogout = false;
@@ -1487,7 +1487,7 @@ class TcDetailController extends TraceableConfigurationController {
             case "unloadHandler":
             case "tip:logout":
                 super.cleanup();
-                this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);  
+                this.notificationService.unsubscribe("SN" + this.snUpperLevel.ulsn + this.userData.businessUnit, this);
                 doLogout = false;
                 break;
         }
@@ -2597,7 +2597,7 @@ class TcDetailController extends TraceableConfigurationController {
                 this.lowerLevelPartNumberEditingStart = true;
             } else {
                 this.newTcRecord.ulPartNumber = selectedRows[0].partNumber;
-                if (this.lowerLevelToSet.llPartNumber != selectedRows[0].partNumber) {
+                if (this.lowerLevelToSet && this.lowerLevelToSet.llPartNumber != selectedRows[0].partNumber) {
                     let dataGrid = getGridInstance(this.tcLowerLevelGridContainer);
                     dataGrid.saveEditData().then(() => {
                         this.lowerLevelToSet.llPartNumber = selectedRows[0].partNumber;
@@ -3280,7 +3280,7 @@ class TcDetailController extends TraceableConfigurationController {
     }
 
     subscribeRecordLockUpdate(record) {
-        //GT process is implemented differently than other module. 
+        //GT process is implemented differently than other module.
         if (this.notificationService) {
             if (record && record.ulsn > 0) {
                 //First unsubscribe existing topics so we don't have user subscribed to duplicate topic.

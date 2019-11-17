@@ -1,4 +1,4 @@
-// LINT_TAG DD30AA2355AC8134F2010B246730B22E1D0CE6E267421C745FCD581B55762FC4
+// LINT_TAG 49C4FA3141CA9BCEF45C8DA1D974C061C46796D80805F7D4EB97E7F273940B40
 'use strict';
 import $log from 'hlog';
 
@@ -961,6 +961,10 @@ class ShopFloorExecutionService {
 
     createOutboundRecordNonTcm(params) {
         return this.dataService.createOutboundRecordNonTcm(params).then(result => result.data);
+    }
+
+    createOrUpdateGWorkOrdersPickListRecord(params) {
+        return this.dataService.createOrUpdateGWorkOrdersPickListRecord(params);
     }
 
     static factory(dataService) {

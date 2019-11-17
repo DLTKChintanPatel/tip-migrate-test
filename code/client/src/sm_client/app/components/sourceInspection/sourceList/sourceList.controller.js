@@ -1,4 +1,4 @@
-// LINT_TAG CD224330753461F76509A3F9380318585C91EC0A82F655ED7966DF194F893421
+// LINT_TAG A59521AD959FC604FBCFA7FADB30C6F1B5519CC465841F25F06CEE0C541CB80
 'use strict';
 import $log from 'hlog';
 import SourceInspectionController from '../sourceInspection.controller';
@@ -58,7 +58,7 @@ class SourceListController extends SourceInspectionController {
         };
 
         var self = this;
-        //this.loadSIListGrid();
+        this.loadSIListGrid();
         $scope.$on('SEND_QB_PREP', function (event, arg) {
             $log.info("Broadcast for prep_querybuilder");
             $scope.$broadcast("PREP_QUERYBUILDER", self.queryArg);

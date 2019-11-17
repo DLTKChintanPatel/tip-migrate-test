@@ -1,4 +1,4 @@
-// LINT_TAG A73DB15C8EEA46145D73472DA24358AD1309CE1116C78F2B88C14CFB1134BF45
+// LINT_TAG 3F19667D0F15494F31301E883599605CC714DBB8C56026D829EE258C3C1E2539
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -647,6 +647,10 @@ class DataService {
 
     updateIpRecord(params) {
         return this.doPut('ip/update', params);
+    }
+
+    deleteIpRecord(params) {
+        return this.doPut("IPInspection/deleteIpRecord", params);
     }
 
     getAutoFillingInspectionProcessCodes(params) {
@@ -8384,6 +8388,10 @@ class DataService {
 
     getCaReportTypeList(params) {
         return this.doPut('ca/getCaReportTypeList', params);
+    }
+
+    createOrUpdateGWorkOrdersPickListRecord(params) {
+        return this.doPut("/sf/updateGWorkOrdersPickList", params);
     }
 
     static factory($q, $http, restService) {

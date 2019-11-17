@@ -1,4 +1,4 @@
-// LINT_TAG F2713FFDB1E9AC9B0CF53C4BADEF495C97149ED319AE0D539319D15133CCAB21
+// LINT_TAG 5A7C2581775E4848546D682344C1CDB0E1D018066C8C1CA404453082E21672D1
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -17,7 +17,7 @@ class PoLineController extends PurchasingDetailController {
 
         this.poLineNoteAttachSettings = {};
         this.clauseNotesAttachSettings = {};
-        this.selectedClauseNote = "";
+        this.selectedClauseNote = {};
         this.canEditAndIsActivePO = this.poLineService.userCanEdit && this.poLineService.activeStatusToggle;
         this.purchaseType = {
             "":  this.vari[0].BLANK,
@@ -47,8 +47,10 @@ class PoLineController extends PurchasingDetailController {
         $scope.$on('PO_RECORD_CHANGED', (event, arg) => {
             this.timeout(() => {
                 this.initAttachmentBars();
+                this.selectedClauseNote.descriptionText = "";
                 this.assignUILayoutDataSources(this.purchaseOrderLineNotes);
                 this.assignUILayoutDataSources(this.clauseNotes);
+                this.getCurrentPoLineRelatedNotes(this.poLineService.currentPOLine);
             }, 0);
         });
 
@@ -67,6 +69,7 @@ class PoLineController extends PurchasingDetailController {
         $log.info('this.poLineService.routeCodeList :' + this.poLineService.routeCodeList[0]);
 
         this.initAttachmentBars();
+        this.getCurrentPoLineRelatedNotes(this.poLineService.currentPOLine);
 
         this.purchaseOrderLineNotes = [
             {
@@ -142,7 +145,7 @@ class PoLineController extends PurchasingDetailController {
 
         this.clauseNotesAttachSettings = {
             "isViewOnly":          true,
-            "moduleType":          "RI",
+            "moduleType":          "G", // since the data is from G_Clause_Code
             "canInsertAttachment": false,
             "maxAttachmentSize":   0,
             "allowProprietary":    false,
@@ -201,6 +204,10 @@ class PoLineController extends PurchasingDetailController {
 
         gridConfig['onSelectionChanged'] = (e) => {
             this.getClauseNote(e.selectedRowsData[0]);
+            if (!this.objectIsEmpty(e.selectedRowsData[0])) {
+                this.clauseNotesAttachSettings.attachmentGrp = e.selectedRowsData[0].attachmentGrp;
+                this.clauseNotesAttachSettings.businessUnit = e.selectedRowsData[0].businessUnit;
+            }
             $log.info('onSelectionChanged', e);
         };
 
@@ -227,11 +234,53 @@ class PoLineController extends PurchasingDetailController {
     }
 
     getClauseNote(rowData) {
+        if (this.objectIsEmpty(rowData)) {
+            return;
+        }
         if (rowData.clauseMtsn && rowData.clauseMtsn != 0) {
             this.poLineService.getClauseIDNotes(rowData.clauseMtsn).then(data => {
                 $log.info('selectedClauseNote return data', data);
-                this.selectedClauseNote = data.text;
+                this.timeout(() => {
+                    this.selectedClauseNote.descriptionText = data.text;
+                }, 0);
             });
+        }
+    }
+
+    getCurrentPoLineRelatedNotes(rowData) {
+        if (!this.objectIsEmpty(rowData)) {
+            this.getPolineHeaderNote(rowData);
+            this.getPolineNote(rowData);
+        }
+    }
+
+    getPolineHeaderNote(rowData) {
+        if (rowData.purchaseHeaderNotesMtsn && rowData.purchaseHeaderNotesMtsn != 0) {
+            this.poLineService.getClauseIDNotes(rowData.purchaseHeaderNotesMtsn).then(data => {
+                $log.info('selectedClauseNote return data', data);
+                this.timeout(() => {
+                    rowData.poHeaderNotes = data.text;
+                }, 0);
+            });
+        } else {
+            this.timeout(() => {
+                rowData.poHeaderNotes = "";
+            }, 0);
+        }
+    }
+
+    getPolineNote(rowData) {
+        if (rowData.purchaseNotesMtsn && rowData.purchaseNotesMtsn != 0) {
+            this.poLineService.getRIMemoText(rowData.purchaseNotesMtsn).then(data => {
+                $log.info('selectedClauseNote return data', data);
+                this.timeout(() => {
+                    rowData.poLineNotes = data.text;
+                }, 0);
+            });
+        } else {
+            this.timeout(() => {
+                rowData.poLineNotes = "";
+            }, 0);
         }
     }
 
@@ -279,6 +328,7 @@ class PoLineController extends PurchasingDetailController {
                             }
                         }
                     }
+                    this.selectedClauseNote.descriptionText = "";
                     dataGrid.refresh();
                     dataGrid.repaint();
 

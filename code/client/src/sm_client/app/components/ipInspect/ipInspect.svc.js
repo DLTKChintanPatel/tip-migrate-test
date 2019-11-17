@@ -9,6 +9,10 @@ class IpInspectService {
         this.dataService = dataService;
     }
 
+    deleteIpRecord(params) {
+        return this.dataService.deleteIpRecord(params).then(result => result.data);
+    }
+
     static factory(dataService) {
         // http://www.sitepoint.com/writing-angularjs-apps-using-es6/
         return new IpInspectService(dataService);

@@ -1,4 +1,4 @@
-// LINT_TAG 66103FF6EE2D214C8C81EDD2DCB6F209E7637472DFF682FC24002D174A99F94C
+// LINT_TAG 3C7B0483F4BF922CE23C42EF0AE646FD7E0CD75186C6283D24286977BFF4BD3B
 
 'use strict';
 import $log from 'hlog';
@@ -2155,6 +2155,7 @@ class caDiscrepancyController extends CorrectiveActionController {
         this.closureAttachmentSettings.attachmentGrp = attach;
     }
 
+    /*
     showDispPopUp() {
         if (this.caData.caTypes.typeDisPopup != null && this.caData.caTypes.typeDisPopup > 0) {
             if (this.caData.caTypes.typeDisPopup == 81) {
@@ -2166,6 +2167,7 @@ class caDiscrepancyController extends CorrectiveActionController {
             }
         }
     }
+    */
 
     getEditorConfig() {
         let self = this;

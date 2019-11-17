@@ -1,10 +1,11 @@
-// LINT_TAG 8D55ACBF1129A31698DD11177AF3BCD65D8F35D731C7B9331A0422EE735FB513
+// LINT_TAG A22D0F3E8C94997AB83CE4B62D5AC2F0A16EF40A1F8728042E11CA898D1738D0
 'use strict';
 import $log from 'hlog';
 import SnParamsController from '../snParams.controller';
 import { openOperationFindForm } from '../../../../common/operationFindForm/operationFindForm.controller';
+import { openNotificationTemplateFindForm } from '../../../../common/notificationTemplateFindForm/notificationTemplateFindForm.controller';
 
-class SnParamsValidationController extends SnParamsController {
+class SnParamsTraceableConfigController extends SnParamsController {
     constructor(snParamsTraceableConfigService, dataService, $state, snparamsdomain, $stateParams, $q, $scope, $location, $timeout) {
         super('snParamsTraceableConfig', dataService, snparamsdomain, snParamsTraceableConfigService, $state, $stateParams, $q, $scope, $timeout, $location);
         this.scope = $scope;
@@ -55,6 +56,17 @@ class SnParamsValidationController extends SnParamsController {
         }
     }
 
+    openNotificationTemplateFind() {
+        openNotificationTemplateFindForm(this, 'SN');
+    }
+
+    notificationTemplateGridClickOK(template) {
+        if (template) {
+            this.domain.selectedListRow.notifyTemplate = template.description;
+            this.dataChanged();
+        }
+    }
+
     cleanup ( eventType, event ) {
         $log.info( "cleanup eventType =" + eventType );
         var doLogout = true;
@@ -85,4 +97,4 @@ class SnParamsValidationController extends SnParamsController {
     }
 }
 
-export default SnParamsValidationController;
+export default SnParamsTraceableConfigController;

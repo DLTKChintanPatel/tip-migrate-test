@@ -1,4 +1,4 @@
-// LINT_TAG 58A57DE533D7D13AB4BBF43D0E295E8D3FAF990ACCDFDC226F9ECF9F80502B48
+// LINT_TAG 448284AA4B977260B2FC7030A8529A32C4CD83294A3E534C6F8AA6694F927DFE
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -426,6 +426,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         } else {
                             self.saveCustomElementsData(self.ncLineItem.ncLetter).then(() => {
                                 self.ncDomainData.nclinesCaCo = data.ncLineCList;
+                                self.domain.lineItemUpdated = true;
                                 super.ncDataWasSaved();
                                 self.dataLoading = true;
                                 self.ncLineItem = self.getNCLine(self.ncDomainData.nclinesCaCo, self.getLetterFromNumber(self.scope.currentNumber));

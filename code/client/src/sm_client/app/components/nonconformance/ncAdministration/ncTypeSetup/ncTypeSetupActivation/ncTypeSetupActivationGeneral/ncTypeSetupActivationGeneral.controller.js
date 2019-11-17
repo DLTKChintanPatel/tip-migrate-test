@@ -204,6 +204,7 @@ class ncTypeSetupActivationGeneralController extends ncTypeSetupController {
                 this.warningOkAction = () => {
                     angular.element('#generalActivationWarningMess').modal('hide');
                     setTimeout(() => { $('#ncTypeFld').focus(); }, 500);
+                    this.domain.ncType.typeCode = "";
                 };
                 angular.element('#generalActivationWarningMess').modal('show');
             }

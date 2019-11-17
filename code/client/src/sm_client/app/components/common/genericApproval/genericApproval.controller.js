@@ -1,4 +1,4 @@
-// LINT_TAG 8DCF72BB02B0B43057EEB7C715BED541E90AD04431ECF0D2AF54080141532ADF
+// LINT_TAG 3E36245771DDCDDD3753115CF8DE0D554367E8A8269CC82DCE7B630B80C80CB1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../components/grid/grid.controller';
@@ -153,7 +153,8 @@ class GaApprovalsController extends ComponentController {
                     this.showWarningMessage(data.message);
                 } else {
                     this.gaApprovalsGridData = data.gplanApprList ? data.gplanApprList : [];
-                    this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
+                    // this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => a.asmntOrder - b.asmntOrder);
+                    this.gaApprovalsGridData = this.gaApprovalsGridData.sort((a, b) => (a.revision == b.revision) ? (a.asmntOrder - b.asmntOrder) : (b.revision - a.revision));
                     //When user reload the page then vari is null that's why we are passing empty object to prevent exception
                     this.gaApprovalsGridConfig = this.getApprovalsGridConfig(this.vari ? this.vari[0] : {});
                 }

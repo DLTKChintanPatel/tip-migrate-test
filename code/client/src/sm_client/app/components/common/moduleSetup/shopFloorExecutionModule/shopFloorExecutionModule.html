@@ -74,6 +74,43 @@
                         
                     </div>
                 </fieldset>
+                <fieldset class="scheduler-border">
+                    <legend class="scheduler-border"><b> {{vm.vari[0].MANUFACTURING_PLAN_SETUP}} </b></legend>
+                    <div class="row equal-margin">
+                        <div class="col-md-12">
+                            <div class="row equal-margin">
+                                <label>
+                                    <div dx-check-box="{value: false}" ng-model="vm.shopFloorExecution.alwEditMfgPlan"></div>
+                                    {{ vm.vari[0].ALLOW_USER_TO_UPDATE_CANCEL_A_MANUFACTURING_PLAN_REVISION }}
+                                </label>
+                            </div>
+                            <div class="row equal-margin">
+                                <label>
+                                    <div dx-check-box="{value: false}" ng-model="vm.shopFloorExecution.alwPriorRlsPlan"></div>
+                                    {{ vm.vari[0].ALLOW_USER_TO_APPLY_A_PRIOR_RELEASED_PLAN_TO_WORK_ORDERS_WHEN_THE_MANUFACTURING_PLAN_IS_IN_REVISION }}
+                                </label>
+                            </div>
+                            <div class="row equal-margin">
+                                <label>
+                                    <div dx-check-box="{value: false}" ng-model="vm.shopFloorExecution.alwRmvHold"></div>
+                                    {{ vm.vari[0].ALLOW_USER_TO_REMOVE_HOLD_ON_PRIOR_RELEASED_PLAN_PENDING_APPROVAL_OF_THE_NEW_REVISION }}
+                                </label>
+                            </div>
+                            <div class="row equal-margin">
+                                <label>
+                                    <div dx-check-box="{value: false}" ng-model="vm.shopFloorExecution.alwAssocMfgPlan"></div>
+                                    {{ vm.vari[0].ALLOW_USER_TO_SET_AN_ASSOCIATED_MANUFACTURING_PLAN_RECORD_AS_READY_FOR_APPROVAL }}
+                                </label>
+                            </div>
+                            <div class="row equal-margin">
+                                <label>
+                                    <div dx-check-box="{value: false}" ng-model="vm.shopFloorExecution.alwAddRequirement"></div>
+                                    {{ vm.vari[0].ALLOW_REQUIREMENTS_TO_BE_ADDED }}
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </fieldset>
                 <div class="row" style="margin-top: 5px">
                     <div class="col-sm-6 text-right">
                         <button id="okButton" type="button" class="btn btn-primary" ng-click="vm.performUpdate()"

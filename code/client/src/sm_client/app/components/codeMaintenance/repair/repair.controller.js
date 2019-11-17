@@ -66,6 +66,7 @@ class RepairController extends CodeMaintenanceController {
                     if (this.domain.newRecord == true) {
                         this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = (this.domain.originalGridData.length - 1);
+                        this.domain.currentSelectedRecord = data;
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex].repairCode   = data.repairCode;
                         this.domain.originalGridData[this.domain.currentRecordIndex].repairDesc   = data.repairDesc;

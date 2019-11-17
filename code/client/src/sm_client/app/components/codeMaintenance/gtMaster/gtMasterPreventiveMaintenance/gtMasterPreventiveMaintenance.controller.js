@@ -1,4 +1,4 @@
-// LINT_TAG 220C932BD19533266E7BDF7AA57A736DD1F8D3A8D82BB95388A0B3593EFED715
+// LINT_TAG 873570F480B7FC61B93C378EBC3AB73BCD1129F27D0B443128A42532E8719FF7
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -27,7 +27,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
         this.gridCanEdit = !this.domain.viewOnly;
 
         let self = this;
-
+        this.getIntervalTypes();
         self.preventiveMaintenanceListGridData = [];
         // if (this.preventiveMaintenanceListGridData) {
         //     this.preventiveMaintenanceListGridData = this.preventiveMaintenanceListGridData;
@@ -148,6 +148,14 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 e.component.columnOption("certificateNum", "allowEditing", false);
                 e.component.columnOption("lastPmDate", "allowEditing", false);
                 e.component.columnOption("pmDueDate", "allowEditing", false);
+                e.component.columnOption("intervalType", "allowEditing", false);
+                e.component.columnOption("intervalsQtyToDate", "allowEditing", false);
+                e.component.columnOption("pmLastIntervalCompleted", "allowEditing", false);
+                e.component.columnOption("pmIntervalFrequency", "allowEditing", false);
+                e.component.columnOption("pmIntervalsDue", "allowEditing", false);
+                e.component.columnOption("pmFrequency", "allowEditing", false);
+                e.component.columnOption("pmCalUses", "allowEditing", false);
+                e.component.columnOption("pmTotalNumUses", "allowEditing", false);
             } else {
                 e.component.columnOption("pmType", "allowEditing", true);
                 e.component.columnOption("VNumber", "allowEditing", true);
@@ -158,6 +166,14 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 e.component.columnOption("lastPmDate", "dataType", "date");
                 e.component.columnOption("pmDueDate", "dataType", "date");
                 e.component.columnOption("pmDueDate", "allowEditing", true);
+                e.component.columnOption("intervalType", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                e.component.columnOption("intervalsQtyToDate", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                e.component.columnOption("pmLastIntervalCompleted", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                e.component.columnOption("pmIntervalFrequency", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                e.component.columnOption("pmIntervalsDue", "allowEditing", e.data.pmType == 'Interval' ? true : false);
+                e.component.columnOption("pmFrequency", "allowEditing", e.data.pmType == 'Uses' ? true : false);
+                e.component.columnOption("pmCalUses", "allowEditing", e.data.pmType == 'Uses' ? true : false);
+                e.component.columnOption("pmTotalNumUses", "allowEditing", e.data.pmType == 'Uses' ? true : false);
             }
 
             if (self.preventiveMaintenanceDataEdited == true) {
@@ -274,6 +290,80 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                         },
                     };
                 }
+                if (col.dataField === 'intervalType') {
+                    col.lookup = {
+                        "dataSource": function (options) {
+                            var dataSourceConfiguration = {
+                                "store": self.intervalTypeList
+                            };
+                            return dataSourceConfiguration;
+                        },
+                        "valueExpr":   'intervalType',
+                        "displayExpr": 'intervalType'
+                    };
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.intervalType ? options.data.intervalType : '');
+                        if (options.data.pmType != 'Interval') {
+                            container.css('background-color', '#d2d2d2');
+                        }
+                    };
+                }
+                if (col.dataField === 'pmFrequency') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.pmFrequency ? options.data.pmFrequency : '');
+                        if (options.data.pmType != 'Uses') {
+                            container.css('background-color', '#d2d2d2');
+                        }
+                    };
+                }
+                if (col.dataField === 'pmCalUses') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.pmCalUses ? options.data.pmCalUses : '');
+                        if (options.data.pmType != 'Uses') {
+                            container.css('background-color', '#d2d2d2');
+                        }
+                    };
+                }
+                if (col.dataField === 'pmTotalNumUses') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.pmTotalNumUses ? options.data.pmTotalNumUses : '');
+                        if (options.data.pmType != 'Uses') {
+                            container.css('background-color', '#d2d2d2');
+                        }
+                    };
+                }
+                if (col.dataField === 'intervalsQtyToDate') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.intervalsQtyToDate ? options.data.intervalsQtyToDate : '');
+                        if (options.data.pmType != 'Interval') {
+                            container.css('background-color', '#d2d2d2');
+                        }
+                    };
+                }
+                if (col.dataField === 'pmLastIntervalCompleted') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.pmLastIntervalCompleted ? options.data.pmLastIntervalCompleted : '');
+                        if (options.data.pmType != 'Interval') {
+                            container.css('background-color', '#d2d2d2');
+                        }
+                    };
+                }
+                if (col.dataField === 'pmIntervalFrequency') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.pmIntervalFrequency ? options.data.pmIntervalFrequency : '');
+                        if (options.data.pmType != 'Interval') {
+                            container.css('background-color', '#d2d2d2');
+                        }
+                    };
+                }
+                if (col.dataField === 'pmIntervalsDue') {
+                    col.cellTemplate = (container, options) => {
+                        container.append(options.data.pmIntervalsDue ? options.data.pmIntervalsDue : '');
+                        if (options.data.pmType != 'Interval') {
+                            container.css('background-color', '#d2d2d2');
+                        }
+                    };
+                }
             });
         };
 
@@ -314,6 +404,32 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                     e.row.data.pmDueDate = args.value;
                     self.preventiveMaintenanceDataEdited = true;
                 };
+            } else if (e.dataField == "intervalType") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.intervalType = args.value;
+                    self.preventiveMaintenanceDataEdited = true;
+                };
+            } else if (e.dataField == "intervalsQtyToDate") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.intervalsQtyToDate = args.value;
+                    self.preventiveMaintenanceDataEdited = true;
+                };
+            } else if (e.dataField == "pmLastIntervalCompleted") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.pmLastIntervalCompleted = args.value;
+                    self.preventiveMaintenanceDataEdited = true;
+                };
+            } else if (e.dataField == "pmIntervalFrequency") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.pmIntervalFrequency = args.value;
+                    e.row.data.pmIntervalsDue = args.value;
+                    self.preventiveMaintenanceDataEdited = true;
+                };
+            } else if (e.dataField == "pmIntervalsDue") {
+                e.editorOptions.onValueChanged = function (args) {
+                    e.row.data.pmIntervalsDue = e.row.data.pmIntervalFrequency;
+                    self.preventiveMaintenanceDataEdited = true;
+                };
             }
         };
 
@@ -322,6 +438,10 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             getToolBarConfig(e, self, self.preventiveMaintenanceGridContainer, self.preventiveMaintenanceGridGenericName, self.gridConfigList, self.vari[0]);
         };
         return gridConfig;
+    }
+
+    allowEditBasedOnCondition() {
+
     }
 
     getListGridColumns(lang) {
@@ -388,63 +508,93 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
             {
                 "alignment":    'center',
                 "dataField":    'pmFrequency',
-                "cssClass":     'readonly',
-                "allowEditing": false,
+                // "cssClass":     'readonly',
+                "allowEditing": true,
+                "dataType":     'number',
                 "caption":      lang.USES_FREQUENCY
             },
             {
                 "alignment":    'center',
                 "dataField":    'pmCalUses',
-                "cssClass":     'readonly',
-                "allowEditing": false,
+                // "cssClass":     'readonly',
+                "allowEditing": true,
+                "dataType":     'number',
                 "caption":      lang.USES_SINCE_LAST_PM
             },
 
             {
                 "alignment":    'center',
                 "dataField":    'pmTotalNumUses',
-                "cssClass":     'readonly',
-                "allowEditing": false,
+                // "cssClass":     'readonly',
+                "allowEditing": true,
+                "dataType":     'number',
                 "caption":      lang.TOTAL_PM_USES_TO_DATE
             },
             {
                 "alignment":    'center',
                 "dataField":    'intervalType',
-                "cssClass":     'readonly',
-                "allowEditing": false,
+                // "cssClass":     'readonly',
+                "allowEditing": true,
                 "caption":      lang.INTERVAL_TYPE
             },
             {
                 "alignment":    'center',
                 "dataField":    'intervalsQtyToDate',
-                "cssClass":     'readonly',
-                "allowEditing": false,
+                // "cssClass":     'readonly',
+                "allowEditing": true,
+                "dataType":     'number',
                 "caption":      lang.CURRENT_INTERVAL
             },
             {
                 "alignment":    'center',
                 "dataField":    'pmLastIntervalCompleted',
-                "cssClass":     'readonly',
-                "allowEditing": false,
+                // "cssClass":     'readonly',
+                "allowEditing": true,
+                "dataType":     'number',
                 "caption":      lang.LAST_INTERVAL_COMPLETED
             },
             {
                 "alignment":    'center',
                 "dataField":    'pmIntervalFrequency',
-                "cssClass":     'readonly',
-                "allowEditing": false,
+                // "cssClass":     'readonly',
+                "allowEditing": true,
+                "dataType":     'number',
                 "caption":      lang.INTERVAL_FREQUENCY
             },
             {
                 "alignment":    'center',
                 "dataField":    'pmIntervalsDue',
-                "cssClass":     'readonly',
-                "allowEditing": false,
+                // "cssClass":     'readonly',
+                "allowEditing": true,
+                "dataType":     'number',
                 "caption":      lang.INTERVAL_DUE
             }
 
         ];
         return columns;
+    }
+
+    getIntervalTypes() {
+        $log.info( 'queryData' );
+        let params = {
+            "status":       "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        this.dataService.listIntervalType( params )
+            .then( data => {
+                data = data.data;
+                $log.info( 'listIntervalType: ', data );
+                if ( data.message ) {
+                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
+                    angular.element('#gtMasterPreventiveMaintenanceWarningModal').modal('show');
+                } else {
+                    this.intervalTypeList = data.gtIntervalList;
+                }
+            } );
+    }
+
+    maintenanceDetailCallback(newInterval) {
+        this.currentSelectedRecord.intervalsQtyToDate = newInterval;
     }
 
     addPreventiveMaintenance() {
@@ -537,7 +687,7 @@ class GTMasterPreventiveMaintenanceController extends GTMasterController {
                 for (var j = 0; j < this.gridDataCopyBeforeInserting.length; j++) {
                     exists = false;
 
-                    if (this.gridDataCopyBeforeInserting[j].pmType && (this.gridDataCopyBeforeInserting[j].pmType == data.pmType)) {
+                    if (this.gridDataCopyBeforeInserting[j].pmType && (this.gridDataCopyBeforeInserting[j].pmType == data.pmType) && this.gridDataCopyBeforeInserting[j].pmType != 'Interval') {
                         exists = true;
                         break;
                     }

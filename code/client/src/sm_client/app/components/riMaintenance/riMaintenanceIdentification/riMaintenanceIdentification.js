@@ -24,6 +24,7 @@ import alternatePartFindForm from '../../common/alternatePartFindForm/alternateP
 import partGroupFindForm from '../../common/partGroupFindForm/partGroupFindForm';
 import manufacturerFindForm from '../../common/manufacturerFindForm/manufacturerFindForm';
 import ZoomMemoForm from '../../common/zoomMemoForm/zoomMemoForm';
+import loginIdFindForm from '../../common/loginIdFindForm/loginIdFindForm';
 
 let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', [
     'ui.router', 'dx', 'ngSanitize', 'app.common', 'grid', 'supplierfindform',
@@ -44,7 +45,8 @@ let riMaintenanceIdentification = angular.module('riMaintenanceIdentification', 
     alternatePartFindForm.name,
     partGroupFindForm.name,
     manufacturerFindForm.name,
-    ZoomMemoForm.name
+    ZoomMemoForm.name,
+    loginIdFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

@@ -1,4 +1,4 @@
-// LINT_TAG 4D5CD8704613A8A60B451B3254169AFCE7FFCDE35D658D3A7C58CF510F1D9810
+// LINT_TAG E8D26DA46C85FD0E7BCD50BB9C34A90ED2C4547D118452082A3A0BBBD1BDB58F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -91,6 +91,9 @@ class AppController extends ComponentController {
             self.userCanEditFavorites = true;
             self.treeListOptions = self.getTreeListGridConfig();
         };
+
+        this.disableGT = true;
+        this.loadGtAllAccessItem = true;
 
         this.favorite = {};
         this.selectedFavoriteMenu = [];
@@ -256,6 +259,9 @@ class AppController extends ComponentController {
                     "gtPwadmin":   null
                 };
                 this.getUserFavorites();
+                if (this.vari) {
+                    this.getStockRoomLocation(true);
+                }
                 $scope.$apply();
             } else {
                 //If userData does not returned from the server try again
@@ -266,11 +272,17 @@ class AppController extends ComponentController {
 
         $scope.$on('BUSINESS_UNIT_CHANGED', function (event, arg) {
             self.userData = self.dataService.getUser().getUserData();
+            self.disableGT = true;
+            self.loadGtAllAccessItem = true;
             self.getUserFavorites();
+            self.getStockRoomLocation(true);
         });
 
         $scope.$on('LANGUAGE_READY', function (event, arg) {
+            self.disableGT = true;
+            self.loadGtAllAccessItem = true;
             self.getUserFavorites();
+            self.getStockRoomLocation(true);
         });
 
         $scope.$on('$stateChangeSuccess', function (event, toState, toParams, fromState, fromParams) {
@@ -430,6 +442,10 @@ class AppController extends ComponentController {
                         document.getElementById("defaultBUBtn").disabled = true;
                         document.getElementById("submitBU").disabled = true;
                         this.openItemsArray = [];
+                        self.disableGT = true;
+                        self.loadGtAllAccessItem = true;
+                        // self.getUserFavorites();
+                        self.getStockRoomLocation(true);
                         this.$state.go("app.dashboard");
                     }
                 });
@@ -1021,6 +1037,11 @@ class AppController extends ComponentController {
         return;
     }
 
+    updateDocumentTitleDefault() {
+        document.title = "TIPQA";
+        this.$state.go("app.dashboard");
+    }
+
     constructDownloadForm(path) {
         this.API_BASE_URL = this.dataService.API_BASE_URL;
         var url = this.API_BASE_URL + path;
@@ -1394,6 +1415,7 @@ class AppController extends ComponentController {
             console.log("You have permission to launch the selected link!");
             // this.$state.go(clickedItem.url);
             this.updateOpenItems(clickedItem);
+            this.updateDocumentTitle(clickedItem);
             this.navigateTo(clickedItem.url, clickedItem.accessType);
             return true;
         } else {
@@ -1588,6 +1610,10 @@ class AppController extends ComponentController {
         }
     }
 
+    updateDocumentTitle(clickedItem) {
+        document.title = "TIPQA - " + clickedItem.name;
+    }
+
     megaMenu(menuName, clickedItemIconUri) {
         this.clickedItemIconUri = clickedItemIconUri;
         this.isMegaMenu = true;
@@ -1725,6 +1751,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.traceconfigmassdataentry",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     },*/
+                                    {
+                                        "isVisible":  this.userCanViewPage('SFEfrmManufacturingPlan827'),
+                                        "name":       lang.MANUFACTURING_PLAN,
+                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
+                                        "parentName": "app.masterdata.mdmanufacturingplan",
+                                        "accessType": this.getUserAccessTypeValue('SFEfrmManufacturingPlan827')
+                                    },
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmGSerialAssignments822'),
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
@@ -2020,7 +2053,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.snprocreporttype",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482 ? this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482.accessType : "N"
                                     },
-
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmNotificationTemplate482'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.snnotificationtemplate",
+                                        "parentName": "app.snnotificationtemplate",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmNotificationTemplate482 ? this.userData.menuAccessMap.SNfrmNotificationTemplate482.accessType : "N"
+                                    }
                                 ]
                             }
                         ]
@@ -3575,7 +3614,7 @@ class AppController extends ComponentController {
                 //     "accessType": this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475 ? this.userData.gtData.gtAccessMap.GTfrmGtToolFamily475.accessType : "N"
                 // },
                 {
-                    "isVisible":  this.userCanViewPage('GTfrmGtToolFamily475'),
+                    "isVisible":  this.userCanViewPageForGt('GTfrmGtToolFamily475'),
                     "name":       lang.ASSET_FAMILY,
                     "url":        "app.codemaintenance.assetfamily.assetfamilyquery",
                     "parentName": "app.codemaintenance.assetfamily",
@@ -4611,13 +4650,6 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.MDfrmManufacturer953 ? this.userData.menuAccessMap.MDfrmManufacturer953.accessType : "N"
                                     },
                                     {
-                                        "isVisible":  this.userCanViewPage('MDfrmManufacturingPlan953'),
-                                        "name":       lang.MANUFACTURING_PLAN,
-                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
-                                        "parentName": "app.masterdata.mdmanufacturingplan",
-                                        "accessType": this.getUserAccessTypeValue('MDfrmManufacturingPlan953')
-                                    },
-                                    {
                                         "isVisible":  this.userCanViewPage('MDfrmOperation953'),
                                         "name":       lang.OPERATION_CODE,
                                         "url":        "app.operationcode.operationcodequery",
@@ -4749,7 +4781,7 @@ class AppController extends ComponentController {
         return megaMenu;
     }
 
-    getStockRoomLocation() {
+    getStockRoomLocation(updateGtFlag = false) {
         this.gtStockRoomListWithDups = [];
         let gtStockRoomList = [];
         let request = {
@@ -4779,14 +4811,54 @@ class AppController extends ComponentController {
                     this.gtStockRoomList = gtStockRoomList;
                     if (this.gtStockRoomList.length == 0) {
                         angular.element('#megaMenu').modal('hide');
-                        this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
-                        angular.element('#warningMessageAMIAccess').modal('show');
+                        // this.warningMessage = this.vari[0].NO_ASSET_TYPES_FOR_SEC_GRPS;
+                        // angular.element('#warningMessageAMIAccess').modal('show');
+                        this.disableGT = true;
+                    } else if (this.gtStockRoomList.length == 1) {
+                        this.selectedStockRoom = this.gtStockRoomList[0];
+                        this.loadMenuItemAccessByStockRoom(updateGtFlag);
+                    } else {
+                        if (this.loadGtAllAccessItem) {
+                            this.loadGtAllAccessItem = false;
+                            this.loadAllGtAccessTypeOnceToCheckAccess();
+                        }
                     }
                 }
             });
     }
 
-    loadMenuItemAccessByStockRoom() {
+    loadAllGtAccessTypeOnceToCheckAccess() {
+        this.gtMenuItemArray = [];
+        let menuAccessArray = [];
+        this.gtStockRoomList.forEach((stockRel) =>{
+            menuAccessArray.push(this.getGtMenuItemAccess(stockRel));
+        });
+        let self = this;
+        Promise.all( menuAccessArray ).then( function () {
+            if (self.gtMenuItemArray.length > 0) {
+                self.disableGT = false;
+            } else {
+                self.disableGT = true;
+            }
+        } );
+    }
+
+    getGtMenuItemAccess(selectedStockRoom) {
+        var deferred = this.$q.defer();
+        let request = {
+            "businessUnit": this.userData.businessUnit,
+            "gtsnGroup":    selectedStockRoom.gtsnGroup
+        };
+        return this.dataService.getGtMenuItemAccess(request)
+            .then(data => {
+                if (!data.data.message && Object.keys(data.data.menuItemAccess).length > 0) {
+                    this.gtMenuItemArray.push(data.data.menuItemAccess);
+                }
+                deferred.resolve([]);
+            });
+    }
+
+    loadMenuItemAccessByStockRoom(updateGtFlag = false) {
         this.userData.gtData = this.userData.gtData ? this.userData.gtData : {};
         if (this.selectedStockRoom) {
             this.userData.gtData.gtype = this.selectedStockRoom.gtype;
@@ -4794,7 +4866,7 @@ class AppController extends ComponentController {
             this.userData.gtData.gtTypeDesc = this.selectedStockRoom.gtTypeDesc;
             this.userData.gtData.stockRoomDesc = this.selectedStockRoom.stockRoomDesc;
             // this.userData.gtData.gtPwadmin = null;
-            this.updateMenuAccessMapForGt(this.selectedStockRoom);
+            this.updateMenuAccessMapForGt(this.selectedStockRoom, updateGtFlag);
             this.updatePwAdminForGt();
             this.dataService.getUser().setUserData(this.userData);
             this.getUserFavorites();
@@ -4817,7 +4889,7 @@ class AppController extends ComponentController {
         });
     }
 
-    updateMenuAccessMapForGt(selectedStockRoom) {
+    updateMenuAccessMapForGt(selectedStockRoom, updateGtFlag) {
         let request = {
             "businessUnit": this.userData.businessUnit,
             "gtsnGroup":    selectedStockRoom.gtsnGroup
@@ -4831,6 +4903,9 @@ class AppController extends ComponentController {
                     this.userData.gtData.gtAccessMap = data.data.menuItemAccess;
                     this.megaMenuItem = this.getGageTool(this.vari[0]);
                     this.dataService.getUser().setUserData(this.userData);
+                    if (updateGtFlag) {
+                        this.disableGT = !(this.getActiveMenuObjForMegaMennPerModule(this.megaMenuItem).activeMenus > 0);
+                    }
                     // Object.assign(this.userData.menuAccessMap, data.data.menuItemAccess); //Merge in current user data???
                 }
             });

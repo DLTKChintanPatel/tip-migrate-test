@@ -1,4 +1,4 @@
-// LINT_TAG 1D798AA829A8DFA7ADFA2E7105A98F9B36B438377D23122AACF15859F8047AB0
+// LINT_TAG 23DF6B65D22B14B2C6D02FEC13FD589D7CE6A8C981A6E2029C3EDA7A188240CD
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -466,18 +466,7 @@ class RIInitiationController extends ReceivingInspectionController {
                                  * Not sure why the team has two calls and two lists here. Adding this so the grid is displayed.
                                  * As of now, the associatedSubtiers does not get displayed at all once the window is closed.
                                  */
-                                if (this.domain.riAssociatedSubTierSuppliersGridData && this.domain.riAssociatedSubTierSuppliersGridData.length <= 0) {
-                                    for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
-                                        if (i == 0) {
-                                            this.domain.associatedSubtiers[i].associatedToReceipt = true;
-                                        }
-                                        this.domain.associatedSubtiers[i].supplierNumber = this.domain.associatedSubtiers[i].subTierNumber;
-                                        this.domain.associatedSubtiers[i].supplierName = this.domain.associatedSubtiers[i].subTierName;
-                                        //this.domain.associatedSubtiers[i].businessUnit = this.userData.businessUnit;
-                                        this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
-                                    }
-                                    this.domain.riAssociatedSubTierSuppliersGridData = this.domain.associatedSubtiers;
-                                }
+
                                 for (let i = 0; i < this.domain.riAssociatedSubTierSuppliersGridData.length; i++) {
                                     let findIndex = this.domain.associatedSubtiers.findIndex((record) => {
                                         return record.subTierNumber === this.domain.riAssociatedSubTierSuppliersGridData[i].supplierNumber;
@@ -487,6 +476,19 @@ class RIInitiationController extends ReceivingInspectionController {
                                     } else {
                                         this.domain.associatedSubtiersIndices.push(i);
                                         this.domain.riAssociatedSubTierSuppliersGridData[i].associatedToReceipt = true;
+                                    }
+                                }
+                                for (let i = 0; i < this.domain.associatedSubtiers.length; i++) {
+                                    let findIndex = this.domain.riAssociatedSubTierSuppliersGridData.findIndex((record) => {
+                                        return record.supplierNumber === this.domain.associatedSubtiers[i].subTierNumber;
+                                    });
+                                    if (findIndex == -1) {
+                                        this.domain.associatedSubtiers[i].associatedToReceipt = true;
+                                        this.domain.associatedSubtiers[i].supplierNumber = this.domain.associatedSubtiers[i].subTierNumber;
+                                        this.domain.associatedSubtiers[i].supplierName = this.domain.associatedSubtiers[i].subTierName;
+                                        //this.domain.associatedSubtiers[i].businessUnit = this.userData.businessUnit;
+                                        this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
+                                        this.domain.riAssociatedSubTierSuppliersGridData.push(this.domain.associatedSubtiers[i]);
                                     }
                                 }
                             }
