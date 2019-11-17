@@ -1,4 +1,4 @@
-// LINT_TAG A26127C8EA3A585E0FD5E2D4D174A9C3CE3FF265A35260988DBBF8A23D8E3CD1
+// LINT_TAG E8EA7338C50CC23BCDFE625A140441D977CE75270BF8F2E1AE78CC41563D1731
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1757,12 +1757,12 @@ public class InterfaceToTipQaDAO {
                             workOrder.setTemplateRouteRevUsed(routeRev);
                     }
                     if (newRecord) {
-                        workOrder.setRoutingFromHost("T");
+                        //workOrder.setRoutingFromHost("T");
                         workOrder.setWorkOrderType("P");
                         workOrder.setWorkOrderStatus("REL");
                         workOrder.setRouteType("S");
-                        workOrder.setRouteReleased("T");
-                        workOrder.setTemplateRouteNumberUsed(1L);
+                        //workOrder.setRouteReleased("T");
+                        //workOrder.setTemplateRouteNumberUsed(1L);
                         workOrder.setAdddate(dateUtils.getDate());
                         workOrder.setOrderQty(stgWorkOrder.getOrderQty());
                         workOrder.setPlanApprovalStatus("APPROVED");
@@ -2161,10 +2161,15 @@ public class InterfaceToTipQaDAO {
         routeListDTO.setrStatus("A");
         List<RoutingListDTO> routeListResponse = gRouteCodeDAO.getRouteCodeQuery(routeListDTO, businessUnitList);
         if(!routeListResponse.isEmpty()) {
+            workOrderNew.setRoutingFromHost("T");
+            workOrderNew.setRouteReleased("T");
             workOrderNew.setTemplateRouteCodeUsed(routeListResponse.get(0).getRouteCode());
             workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponse.get(0).getRoutingSequenceId());
             workOrderNew.setTemplateRouteRevUsed(routeListResponse.get(0).getRouteRev());
             workOrderNew.setTemplateRouteNumberUsed(routeListResponse.get(0).getRouteNumber());
+            workOrderNew.setMrpRouteRev(routeListResponse.get(0).getMrpRouteRev());
+            workOrderNew.setWhoModifiedRouting(routeListResponse.get(0).getWhoModified());
+            workOrderNew.setDateModifiedRouting(routeListResponse.get(0).getDateModified());
             addWoOpStepRelation(workOrderNew, businessUnitList);
         }
     }
