@@ -1,4 +1,4 @@
-// LINT_TAG 130C2DCC04406C93E7B342C2C97AD3FD336CD53D3D7D48551C26298D12067D73
+// LINT_TAG 70856FC9F781C381B571CD716F1FE7DEFCDE8650CB6E6748F2807F7EEA621B14
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -161,6 +161,7 @@ public class SnSetupDTO {
     private String shelfLifeExpireValidate;
     private String shelfLifeWipExpireValidate;
     private String enableLowerTraceConfEmail;
+    private String notifyTemplate;
 
     // not in any table
     private String isActive = "F";
@@ -1304,6 +1305,14 @@ public class SnSetupDTO {
 
     public void setShelfLifeWipExpireValidate(String shelfLifeWipExpireValidate) {
         this.shelfLifeWipExpireValidate = shelfLifeWipExpireValidate;
+    }
+
+    public String getNotifyTemplate() {
+        return notifyTemplate;
+    }
+
+    public void setNotifyTemplate(String notifyTemplate) {
+        this.notifyTemplate = notifyTemplate;
     }
 
 }

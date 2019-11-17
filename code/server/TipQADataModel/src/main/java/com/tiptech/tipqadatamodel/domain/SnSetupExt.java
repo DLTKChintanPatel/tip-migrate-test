@@ -1,4 +1,4 @@
-// LINT_TAG 1EE72128ED22172F83753B234D9D7C2EB6583EF8A50D59EBFC0A1AED70A48B14
+// LINT_TAG 52B1545A0DEA693AB0C94770DE5292A11C29B450D674B62B4CA8D4D5BCFBCA60
 package com.tiptech.tipqadatamodel.domain;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
@@ -21,6 +21,7 @@ public class SnSetupExt {
     private String shelfLifeExpireValidate;
     private String shelfLifeWipExpireValidate;
     private String enableLowerTraceConfEmail;
+    private String notifyTemplate;
     // one-to-one
     @JsonIgnore
     private SnSetup snSetup;
@@ -37,6 +38,7 @@ public class SnSetupExt {
         this.shelfLifeExpireValidate = "O";
         this.shelfLifeWipExpireValidate = "O";
         this.enableLowerTraceConfEmail = "F";
+        this.notifyTemplate = "";
     }
 
     public long getSnSetupPk() {
@@ -143,4 +145,11 @@ public class SnSetupExt {
         this.shelfLifeWipExpireValidate = shelfLifeWipExpireValidate;
     }
 
+    public String getNotifyTemplate() {
+        return notifyTemplate;
+    }
+
+    public void setNotifyTemplate(String notifyTemplate) {
+        this.notifyTemplate = notifyTemplate;
+    }    
 }
