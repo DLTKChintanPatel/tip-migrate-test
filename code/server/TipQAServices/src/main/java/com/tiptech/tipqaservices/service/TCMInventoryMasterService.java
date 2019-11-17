@@ -1,4 +1,4 @@
-// LINT_TAG B3D89B970C0EDBB4F7303D08CAB4CA6B7BD3B4DA68DF7367FB60450151F265E7
+// LINT_TAG 804A67AB7722047C92B6907CCA53603052E2EC4EB0ECAFDDF071EC2F58D4DCE8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -667,7 +667,9 @@ public class TCMInventoryMasterService {
                 );
                 if (allocationStatus.getTransactionType().equals("P")) {
                     SnLowerLevel insertSnLowerLevel = snLowerLevel;
+                    SnLowerLevel newSnLowerLevel = new SnLowerLevel();
                     insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
+                    BeanUtils.copyProperties(insertSnLowerLevel, newSnLowerLevel);
                     insertSnLowerLevel.setLotCode(inventory.getLotCode());
                     insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeExpiration(inventory.getShelfLifeExpirationDate());
                     insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeWipExpiration(inventory.getShelfLifeWipExpirationDate());
@@ -676,11 +678,11 @@ public class TCMInventoryMasterService {
                     tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, false);
 
                     if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) > 0) {
-                        insertSnLowerLevel.setLlsn(0);
-                        insertSnLowerLevel.getSnLowerLevelExt().setSnLowerLevelPk(0);
-                        insertSnLowerLevel.setLlSerialNumber(null);
-                        insertSnLowerLevel.setLotCode(null);
-                        tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, true);    
+                        newSnLowerLevel.setLlsn(0);
+                        newSnLowerLevel.getSnLowerLevelExt().setSnLowerLevelPk(0);
+                        newSnLowerLevel.setLlSerialNumber(null);
+                        newSnLowerLevel.setLotCode(null);
+                        tcmInventoryDAO.saveSnLowerLevel(newSnLowerLevel, true);    
                     }
                     
                     gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
