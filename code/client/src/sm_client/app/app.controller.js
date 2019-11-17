@@ -1752,11 +1752,11 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     },*/
                                     {
-                                        "isVisible":  this.userCanViewPage('SFEfrmManufacturingPlan827'),
+                                        "isVisible":  this.userCanViewPage('SFEfrmManufacturingPlan822'),
                                         "name":       lang.MANUFACTURING_PLAN,
                                         "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
                                         "parentName": "app.masterdata.mdmanufacturingplan",
-                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmManufacturingPlan827 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan827.accessType : "N"
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmManufacturingPlan822 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan822.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmGSerialAssignments822'),
