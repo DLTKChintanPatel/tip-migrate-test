@@ -1,4 +1,4 @@
-// LINT_TAG C070AB376C4E203365C1FC76AA72B6FF080AB59C040989F4B98F247B35FEC0A8
+// LINT_TAG E16DE419942A3D7122C3D3D57B13DC2EBB44FDF7EAD681F44BAFE586E3E719B3
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -181,7 +181,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
                     e.component.selectRowsByIndexes(0);
                     self.specificInstructionRowData = e.component.getSelectedRowsData(0)[0];
                     if (self.specificInstructionRowData) {
-                        self.domain.currentSelectedSpecificInstructionRecord = self.specificInstructionRowData;
+                        this.domain.currentSelectedSpecificInstructionRecord = self.specificInstructionRowData;
                     }
                 } else if ( lastSelectedRow ) {
                     this.changeSelectedRow();
@@ -236,8 +236,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
             // } else {
             const data = e.selectedRowsData[0];
             this.domain.currentSelectedSpecificInstructionRecord = data;
-            this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
-                : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
+            this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(data);
             this.domain.createNewDisable = !this.canCreateSpecificInstruction();
             this.domain.deleteDisable = true; // no functionality was implemented in this screen to delete a row
             this.domain.isCopyHeaderDisable = true; // no functionality was implemented in this screen to copy a row
@@ -256,8 +255,7 @@ class SpecificInstructionListController extends SpecificInstructionController {
                 }
             } else {
                 this.domain.currentSelectedSpecificInstructionRecord = e.data;
-                this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0) ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
-                    : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
+                this.domain.currentRecordIndex = this.domain.currentSpecificInstructionGridResults.indexOf(e.data);
             }
         };
 
@@ -292,9 +290,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
             }
             if (this.specificInstructionGridData.length == 1) {
                 this.domain.currentSelectedSpecificInstructionRecord = this.specificInstructionGridData[0];
-                this.domain.currentRecordIndex = ( this.domain.currentSpecificInstructionGridResults && this.domain.currentSpecificInstructionGridResults.length > 0)
-                    ? this.domain.currentSpecificInstructionGridResults.findIndex(row => row.snSpecInstructionsPk == this.domain.currentSelectedSpecificInstructionRecord.snSpecInstructionsPk)
-                    : (this.domain.currentRecordIndex != null ? this.domain.currentRecordIndex : -1);
                 if (this.domain.goToFormViewWithSingleInst) {
                     document.getElementById("tab_2_spec").click();
                 }
@@ -302,10 +297,6 @@ class SpecificInstructionListController extends SpecificInstructionController {
         } else {
             this.specificInstructionGridData = angular.copy(this.domain.specificInstructionGridData);
         }
-        this.mapSource = new DevExpress.data.DataSource({
-            "store":    this.specificInstructionGridData.slice(),
-            "paginate": false
-        });
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 66E37133EDACC93B023D40F1E0B80BE544B3C2DD04ADE4518402B01B356B7D32
+// LINT_TAG 34D1CE3599DCB4BA232BB74675A1984364B4F5C918A309692B8E4E49DA3E6025
 'use strict';
 import $log from 'hlog';
 import SpecificInstructionController from '../specificInstruction.controller';
@@ -108,7 +108,6 @@ class SpecificInstructionQueryController extends SpecificInstructionController {
             } else {
                 if (data.specificInstructionList) {
                     this.domain.specificInstructionGridData = data.specificInstructionList;
-                    this.domain.currentRecordIndex = 0;
                 } else {
                     this.domain.specificInstructionGridData = [];
                 }
