@@ -1,4 +1,4 @@
-// LINT_TAG 80836BEAF620F5C953B49146BA83F452C4A57E851C38BC9FF0BF659C106EE576
+// LINT_TAG 5D738F2DC44E99F6E1BAE3FCBB95848D0AE8310393AD4ABF4A5C5F9C32800783
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -679,7 +680,13 @@ public class TCMInventoryMasterService {
 
                     if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) > 0) {
                         newSnLowerLevel.setLlsn(0);
-                        newSnLowerLevel.getSnLowerLevelExt().setSnLowerLevelPk(0);
+                        newSnLowerLevel.setSnLowerLevelPk(0);
+                        if(newSnLowerLevel.getSnLowerLevelExt() != null) {
+                            SnLowerLevelExt newSnLowerLevelExt = new SnLowerLevelExt();
+                            PropertyHelper.copyProperties(newSnLowerLevel.getSnLowerLevelExt(), newSnLowerLevelExt, new String[]{"snLowerLevelPk", "snLowerLevel"});
+                            newSnLowerLevel.setSnLowerLevelExt(newSnLowerLevelExt);
+                            newSnLowerLevelExt.setSnLowerLevel(newSnLowerLevel);
+                        }
                         newSnLowerLevel.setLlSerialNumber(null);
                         newSnLowerLevel.setLotCode(null);
                         tcmInventoryDAO.saveSnLowerLevel(newSnLowerLevel, true);    
