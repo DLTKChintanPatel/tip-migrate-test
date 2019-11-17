@@ -1,4 +1,4 @@
-// LINT_TAG 35A778DE54AEDE216A183259569FBBE41396013DE66BDAD06229ABE12027921D
+// LINT_TAG BEEBE427BA352E8C866DADDE4945D535E6A9AA04B3D3AAFE33C66862AECB5B7A
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -31,10 +31,10 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
             this.activate();
         });
 
-        if (this.objectIsEmpty(this.domain.mdSetup)) {
+        if (this.objectIsEmpty(this.domain.sfeSetup)) {
             this.getMdSetup();
         } else {
-            this.mdSetup = this.domain.mdSetup;
+            this.sfeSetup = this.domain.sfeSetup;
         }
         this.activate();
     }
@@ -63,7 +63,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         return this.dataService.getModuleSetupData(params)
             .then(result => result.data)
             .then(data => {
-                this.mdSetup = data.mdPwadmin;
+                this.sfeSetup = data.sfePwadmin;
             });
     }
 
@@ -227,7 +227,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
                     this.selectedRowData = this.gaRowData;
                 }
             }
-            if ((this.mdSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
+            if ((this.sfeSetup.alwAddRequirement == "T") && (!this.isViewOnly())) {
                 this.initDragging(e.element, this);
             }
         };
@@ -568,7 +568,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
     }
 
     isReadyForApprovalDisabled() {
-        if ( this.mdSetup.alwAssocMfgPlan != 'T' || this.isViewOnly() || this.planApprovalStatus != 'NEW' ) {
+        if ( this.sfeSetup.alwAssocMfgPlan != 'T' || this.isViewOnly() || this.planApprovalStatus != 'NEW' ) {
             return true;
         } else {
             this.dateCompleted = '';

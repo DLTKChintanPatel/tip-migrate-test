@@ -1,4 +1,4 @@
-// LINT_TAG 47D2D3BF6E61BA5018123625C9A12F19AB29225F20AE62FD278ADAAF23B7EAD7
+// LINT_TAG CE1A372DCC34B4B90304926D453909B14B39744B7275ECF675E11CD16A24C6F5
 'use strict';
 var parentScope = {};
 var currentScope = {};
@@ -18,7 +18,7 @@ class ShopFloorExecutionModuleController {
     }
 
     processDataFromResponse(data) {
-        if(!data.sfePwadmin) {
+        if (!data.sfePwadmin) {
             data.sfePwadmin = {};
         }
         data.sfePwadmin.modSpecificMotd = data.sfePwadmin.modSpecificMotd == 'F' ? false : true;
@@ -28,9 +28,13 @@ class ShopFloorExecutionModuleController {
         data.sfePwadmin.workAssignmentsByDept = data.sfePwadmin.workAssignmentsByDept == 'T' ? true : false;
         data.sfePwadmin.workAssignmentsSupBy = data.sfePwadmin.workAssignmentsSupBy == 'T' ? true : false;
         data.sfePwadmin.shopFloorInspection = data.sfePwadmin.shopFloorInspection == 'T' ? true : false;
-        data.sfePwadmin.shopFloorManufacturing = data.sfePwadmin.shopFloorManufacturing == 'T' ? true : false; 
+        data.sfePwadmin.shopFloorManufacturing = data.sfePwadmin.shopFloorManufacturing == 'T' ? true : false;
         data.sfePwadmin.shopFloorOther = data.sfePwadmin.shopFloorOther == 'T' ? true : false;
-        
+        data.sfePwadmin.alwEditMfgPlan = data.sfePwadmin.alwEditMfgPlan == 'T' ? true : false;
+        data.sfePwadmin.alwPriorRlsPlan = data.sfePwadmin.alwPriorRlsPlan == 'T' ? true : false;
+        data.sfePwadmin.alwRmvHold = data.sfePwadmin.alwRmvHold == 'T' ? true : false;
+        data.sfePwadmin.alwAssocMfgPlan = data.sfePwadmin.alwAssocMfgPlan == 'T' ? true : false;
+        data.sfePwadmin.alwAddRequirement = data.sfePwadmin.alwAddRequirement == 'T' ? true : false;
         return data;
     }
 
@@ -42,8 +46,13 @@ class ShopFloorExecutionModuleController {
         shopFloorExecution.workAssignmentsByDept = shopFloorExecution.workAssignmentsByDept == true ? 'T' : 'F';
         shopFloorExecution.workAssignmentsSupBy = shopFloorExecution.workAssignmentsSupBy == true ? 'T' : 'F';
         shopFloorExecution.shopFloorInspection = shopFloorExecution.shopFloorInspection == true ? 'T' : 'F';
-        shopFloorExecution.shopFloorManufacturing = shopFloorExecution.shopFloorManufacturing == true ? 'T' : 'F'; 
+        shopFloorExecution.shopFloorManufacturing = shopFloorExecution.shopFloorManufacturing == true ? 'T' : 'F';
         shopFloorExecution.shopFloorOther = shopFloorExecution.shopFloorOther == true ? 'T' : 'F';
+        shopFloorExecution.alwEditMfgPlan = shopFloorExecution.alwEditMfgPlan == true ? 'T' : 'F';
+        shopFloorExecution.alwPriorRlsPlan = shopFloorExecution.alwPriorRlsPlan == true ? 'T' : 'F';
+        shopFloorExecution.alwRmvHold = shopFloorExecution.alwRmvHold == true ? 'T' : 'F';
+        shopFloorExecution.alwAssocMfgPlan = shopFloorExecution.alwAssocMfgPlan == true ? 'T' : 'F';
+        shopFloorExecution.alwAddRequirement = shopFloorExecution.alwAddRequirement == true ? 'T' : 'F';
 
         if (!shopFloorExecution.securityGroup) shopFloorExecution.securityGroup = this.domain.currentSelectedSecurityGroupRecord.securityGroup;
         if (!shopFloorExecution.businessUnit) shopFloorExecution.businessUnit = this.userData.businessUnit;
@@ -53,15 +62,15 @@ class ShopFloorExecutionModuleController {
     initializeData() {
         this.shopFloorExecution = {};
         let params = {
-            securityGroup: parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
-            businessUnit: this.userData.businessUnit,
-            moduleType: parentScope.domain.currentSelectedModule
-        }
+            "securityGroup": parentScope.domain.currentSelectedSecurityGroupRecord.securityGroup,
+            "businessUnit":  this.userData.businessUnit,
+            "moduleType":    parentScope.domain.currentSelectedModule
+        };
 
         let self = this;
         this.dataService.getModuleSetupData(params).then(result => {
             let data = result.data;
-            if(data.message){
+            if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data) {
                 data.sfePwadmin = data.sfePwadmin;
@@ -75,19 +84,19 @@ class ShopFloorExecutionModuleController {
     performUpdate() {
         let requestShopFloorExecution = this.processRequestForSave(lodash.cloneDeep(this.shopFloorExecution));
         let params = {
-            sfePwadmin: requestShopFloorExecution
-        }
+            "sfePwadmin": requestShopFloorExecution
+        };
 
         this.dataService.saveOrUpdateShopFloorExecutionModule(params).then(result => {
             let data = result.data;
-            if(data.message){
+            if (data.message) {
                 this.showWarningMessage(data.message);
             } else if (data && data.sfePwadmin) {
                 angular.element('#shopFloorExecutionModule').modal('hide');
             }
         });
     }
-    
+
     showWarningMessage(keyFori18nTranslation) {
         let translatedi18nPropertyValue = keyFori18nTranslation.trim();
         if (this.vari[0][translatedi18nPropertyValue]) {
