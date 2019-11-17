@@ -1,4 +1,4 @@
-// LINT_TAG 95390C5EE003572F5FF5AA424D6383DAFCD76ADBFCFCFF2E4F7CAEFF455C8335
+// LINT_TAG C11BDE569B2E0B86BD8E0FD04F4438C5C8D87A136982DC68F8EACCB9D2B225F6
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -1611,7 +1611,7 @@ class AppController extends ComponentController {
     }
 
     updateDocumentTitle(clickedItem) {
-        document.title = "TIPQA - " + clickedItem.name; 
+        document.title = "TIPQA - " + clickedItem.name;
     }
 
     megaMenu(menuName, clickedItemIconUri) {
@@ -1752,6 +1752,13 @@ class AppController extends ComponentController {
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnConfiguration5 ? this.userData.menuAccessMap.SNfrmSnConfiguration5.accessType : "N",
                                     },*/
                                     {
+                                        "isVisible":  this.userCanViewPage('SFEfrmManufacturingPlan827'),
+                                        "name":       lang.MANUFACTURING_PLAN,
+                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
+                                        "parentName": "app.masterdata.mdmanufacturingplan",
+                                        "accessType": this.getUserAccessTypeValue('SFEfrmManufacturingPlan827')
+                                    },
+                                    {
                                         "isVisible":  this.userCanViewPage('SFEfrmGSerialAssignments822'),
                                         "name":       lang.SERIALNUM_ASSIGNMENT,
                                         "url":        "serialassign",
@@ -1844,13 +1851,6 @@ class AppController extends ComponentController {
                                         "url":        "app.fai.faiquery",
                                         "parentName": "app.fai",
                                         "accessType": this.userData && this.userData.menuAccessMap.SFEfrmIpFirstReceipt827 ? this.userData.menuAccessMap.SFEfrmIpFirstReceipt827.accessType : "N"
-                                    },
-                                    {
-                                        "isVisible":  this.userCanViewPage('SFEfrmManufacturingPlan827'),
-                                        "name":       lang.MANUFACTURING_PLAN,
-                                        "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
-                                        "parentName": "app.masterdata.mdmanufacturingplan",
-                                        "accessType": this.getUserAccessTypeValue('SFEfrmManufacturingPlan827')
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmIpOperationToCrit827'),
