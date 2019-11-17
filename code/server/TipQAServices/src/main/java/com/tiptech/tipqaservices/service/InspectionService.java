@@ -1,4 +1,4 @@
-// LINT_TAG 8DEAD601EE573773CA154CB11068689A1DD3BE1CD8310149AE1BDE2BDA1683CC
+// LINT_TAG 26C53ED9B727C933172503F6EAC1C09EC336A003AAE33605EBF55C5F4A644A91
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -166,6 +166,8 @@ import com.tiptech.tipqaservices.dto.IpPwAdminResponseDTO;
 import com.tiptech.tipqaservices.dto.IPFaiRecordRequestDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
+import com.tiptech.tipqaservices.dto.IPOfflineInspectDetailRequestDTO;
+import com.tiptech.tipqaservices.dto.IPOfflineInspectionListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCommCritWithText;
 import com.tiptech.tipqaservices.dto.IpCommonCriteriaBaseRequestDTO;
@@ -180,6 +182,7 @@ import com.tiptech.tipqaservices.dto.IpSetupDTO;
 import com.tiptech.tipqaservices.dto.IpSpecificCriteriaResponseDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
+import com.tiptech.tipqaservices.dto.NcTypeRequestDTO;
 import com.tiptech.tipqaservices.dto.QIFCriteriaDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementDataDTO;
 import com.tiptech.tipqaservices.dto.QIFMeasurementResponseDTO;
@@ -369,6 +372,9 @@ public class InspectionService {
     
     @Autowired
     private ReportService reportService;
+    
+    @Autowired
+    private NonconformanceService nonconformanceService;
     
     final static Logger logger = LogManager.getLogger( InspectionService.class );
     long displayNum = 1;
@@ -5628,5 +5634,36 @@ public class InspectionService {
         
         return response;
    
+    }
+    
+    public IPOfflineInspectionListResponseDTO getIpOfflineInspectDetailList(IPOfflineInspectDetailRequestDTO request) {
+        IPOfflineInspectionListResponseDTO response = new IPOfflineInspectionListResponseDTO();
+        List <IPInspectionResponseDTO>  ipResponseList = new ArrayList<>();
+        if (!isNull(request.getIpRecordPkList()) && request.getIpRecordPkList().size() > 0 && 
+                !isNull(request.getIpsnList()) && request.getIpsnList().size() > 0){
+            for (int i = 0; i < request.getIpsnList().size(); i++){
+                IPInspectDetailRequestDTO ipInspectReq = new IPInspectDetailRequestDTO();
+                ipInspectReq.setIpsn(request.getIpsnList().get(i));
+                ipInspectReq.setIpRecordPk(request.getIpRecordPkList().get(i));
+                ipInspectReq.setBusinessunit(request.getBusinessUnit());
+                ipInspectReq.setLockRecord(false);
+                try {
+                    ipResponseList.add(getIPInspectDetail(ipInspectReq));
+                } catch (Exception ex) {
+                    java.util.logging.Logger.getLogger(InspectionService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+                }
+            }
+        }
+        response.setIpInspectionDetailList(ipResponseList);
+        NcTypeRequestDTO ncTypeRequest = new NcTypeRequestDTO();
+        ncTypeRequest.setModLinkFrom("IP");
+        ncTypeRequest.setBusinessUnit(request.getBusinessUnit());
+        ncTypeRequest.setTypeSrClass("");
+        try {
+            response.setNcTypeList(nonconformanceService.getNcTypesToCreate(ncTypeRequest).getNcTypeList());
+        } catch (Exception ex) {
+            java.util.logging.Logger.getLogger(InspectionService.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        return response;
     }
 }
