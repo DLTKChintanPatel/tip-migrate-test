@@ -1756,7 +1756,7 @@ class AppController extends ComponentController {
                                         "name":       lang.MANUFACTURING_PLAN,
                                         "url":        "app.masterdata.mdmanufacturingplan.mdmanufacturingplanlist",
                                         "parentName": "app.masterdata.mdmanufacturingplan",
-                                        "accessType": this.getUserAccessTypeValue('SFEfrmManufacturingPlan822')
+                                        "accessType": this.userData && this.userData.menuAccessMap.SFEfrmManufacturingPlan827 ? this.userData.menuAccessMap.SFEfrmManufacturingPlan827.accessType : "N"
                                     },
                                     {
                                         "isVisible":  this.userCanViewPage('SFEfrmGSerialAssignments822'),
