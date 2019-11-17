@@ -1,4 +1,4 @@
-// LINT_TAG 63C8E886CC7E1CDD00645B55C00A9EFA8E300668D5A85E152C8EA1BB9A4001A8
+// LINT_TAG 5A7C2581775E4848546D682344C1CDB0E1D018066C8C1CA404453082E21672D1
 'use strict';
 import $log from 'hlog';
 import PurchasingDetailController from '../purchasingDetail.controller';
@@ -256,7 +256,7 @@ class PoLineController extends PurchasingDetailController {
 
     getPolineHeaderNote(rowData) {
         if (rowData.purchaseHeaderNotesMtsn && rowData.purchaseHeaderNotesMtsn != 0) {
-            this.poLineService.getRIMemoText(rowData.purchaseHeaderNotesMtsn).then(data => {
+            this.poLineService.getClauseIDNotes(rowData.purchaseHeaderNotesMtsn).then(data => {
                 $log.info('selectedClauseNote return data', data);
                 this.timeout(() => {
                     rowData.poHeaderNotes = data.text;
