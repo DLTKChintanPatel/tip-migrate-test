@@ -1,4 +1,4 @@
-// LINT_TAG 699851E9A026A1C129FC113128962EC14ABB493000DED72E8BDBDA11D5B623FB
+// LINT_TAG 6C2B3646C03346C37DE1317773B67D4193A6313258D2770A5A18EC0AE626E4B4
 'use strict';
 
 import masterDataController from '../masterData.controller';
@@ -35,7 +35,7 @@ class MdManufacturingPlanController extends masterDataController {
         });
 
         if (this.objectIsEmpty(this.domain.sfeSetup)) {
-            this.getMdSetup();
+            this.getSfeSetup();
         }
 
         if (this.domain.planningTypeList.length == 0) {
@@ -98,9 +98,9 @@ class MdManufacturingPlanController extends masterDataController {
         });
     }
 
-    getMdSetup() {
+    getSfeSetup() {
         let params = {
-            "moduleType":   "MD",
+            "moduleType":   "SFE",
             "businessUnit": this.userData.businessUnit
         };
         return this.dataService.getModuleSetupData(params)

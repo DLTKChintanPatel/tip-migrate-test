@@ -1,4 +1,4 @@
-// LINT_TAG 16F7CDBE8958D6F85684D9493558C1F4696C42EC5E5CC174DB037B8986427987
+// LINT_TAG 12C4D5A025AC87FE9028FC98EC976B1AA6F5F408C4CE372A4EC7B837CC3383B9
 'use strict';
 import $log from 'hlog';
 import MdManufacturingPlanController from '../mdManufacturingPlan.controller';
@@ -32,7 +32,7 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         });
 
         if (this.objectIsEmpty(this.domain.sfeSetup)) {
-            this.getMdSetup();
+            this.getSfeSetup();
         } else {
             this.sfeSetup = this.domain.sfeSetup;
         }
@@ -55,9 +55,9 @@ class MdManufacturingPlanApprovalController extends MdManufacturingPlanControlle
         });
     }
 
-    getMdSetup() {
+    getSfeSetup() {
         let params = {
-            "moduleType":   "MD",
+            "moduleType":   "SFE",
             "businessUnit": this.userData.businessUnit
         };
         return this.dataService.getModuleSetupData(params)
