@@ -1,4 +1,4 @@
-// LINT_TAG AEFFF618455414D7CCD40775B6E5305E2CD1882C5687CD7FDC124D1284361BBE
+// LINT_TAG A56C5BBDEB1D27D0C9CA2E05481251101869EE087B23880BD6B28C0488E811A4
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -368,8 +368,8 @@ public class NonconformanceReportService {
                         FileUtils.forceDelete(zipFile);
                     }
                 } else {
-                    FileInputStream allSent = new FileInputStream(allSentFilePath);
-                    response.setAttachment(allSent.readAllBytes());
+//                    FileInputStream allSent = new FileInputStream(allSentFilePath);
+//                    response.setAttachment(allSent.readAllBytes);
                     response.setFilename("AllSent.pdf");            
                 }
             } else {

@@ -1,4 +1,4 @@
-// LINT_TAG 3CFB4DDC4D10D55EAE198E92A7F3E183B7DAE925E19857C6FC7C5258A0E115BB
+// LINT_TAG B26188402E9F42150A940DED2E4D75E26F8812C1D1AC43B71C49E3C81DE9D737
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -329,8 +329,8 @@ public class CorrectiveActionReportService {
                 if(!emailSent) {
                     response = responsePdf;
                 } else {
-                    FileInputStream allSent = new FileInputStream(allSentFilePath);
-                    response.setAttachment(allSent.readAllBytes());
+//                    FileInputStream allSent = new FileInputStream(allSentFilePath);
+//                    response.setAttachment(allSent.readAllBytes());
                     response.setFilename("AllSent.pdf");            
                 }
             }
@@ -404,8 +404,8 @@ public class CorrectiveActionReportService {
                         FileUtils.forceDelete(zipFile);
                     }
                 } else {
-                    FileInputStream allSent = new FileInputStream(allSentFilePath);
-                    response.setAttachment(allSent.readAllBytes());
+//                    FileInputStream allSent = new FileInputStream(allSentFilePath);
+//                    response.setAttachment(allSent.readAllBytes());
                     response.setFilename("AllSent.pdf");    
                 }
             }            
