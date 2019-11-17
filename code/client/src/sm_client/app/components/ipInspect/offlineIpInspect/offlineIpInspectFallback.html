@@ -1,4 +1,4 @@
-<!-- html page cached and then used to build offlineAudit. -->
+<!-- html page cached and then used to build offlineIpInspect. -->
 
 <html lang="en">
         <style>
@@ -48,9 +48,9 @@
     <link href="/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
 	
     <script>
-            var content = JSON.parse(localStorage.getItem("offlineAudit"));
+            var content = JSON.parse(localStorage.getItem("offlineIpInspect"));
 			$('#offline').html(content);
-			document.title = "offlineAudit";
+			document.title = "offlineIpInspect";
 
 
     	$(document).ready(function(){	 
@@ -62,9 +62,19 @@
 					}
 				});
 			  $("#loginButton").click(doLogin);
+			  
 
 				function checkConnection(){
-					$.ajax({url: 'http://localhost:8080/TipQAWeb/sm/login',
+					
+					var url = window.location.href;
+					var fields = url.split("/");
+					var loginUrl = '';
+					if (fields[1].toLowerCase() === 'localhost') {
+						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
+					} else {
+						loginUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/sm/login";
+					}
+					$.ajax({url: loginUrl,
 									type: "HEAD",
 									timeout:1000,
 									statusCode: {
@@ -93,13 +103,13 @@
 				   	var url = window.location.href;
 					var fields = url.split("/");
 					var loginUrl = '';
-					var auditUrl = '';
+					var ipInspectUrl = '';
 					if (fields[1].toLowerCase() === 'localhost') {
 						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
-						auditUrl = fields[0] + "//" + fields[1] + fields[2] + "/index.spa.html#!/app/auditprocess/offlineaudit";
+						ipInspectUrl = fields[0] + "//" + fields[1] + fields[2] + "/index.spa.html#!/app/ipinspect/offlineipinspect";
 					} else {
 						loginUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/sm/login";
-						auditUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/views/index.spa.html#!/app/auditprocess/offlineaudit";
+						ipInspectUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/views/index.spa.html#!/app/ipinspect/offlineipinspect";
 				   	}
 					request = $.ajax(loginUrl, {
 						method: 'PUT',
@@ -136,16 +146,13 @@
 						  if(result.messageType == 'INFO'){
 								console.log("logged in");
 								$('#loginPopup').modal('toggle');
-								//window.location.replace("index.spa.html#!/app/auditprocess/auditlist");
-								window.location = auditUrl;
+								window.location = ipInspectUrl;
 						  }else{
-								//$("#login_error").show();
 								$("#login_error").html("Error: "+result.message);
 						  }
 						} , function failed(result) {
 							console.log('Response ',result);
 							if(result.statusText != 'canceled'){
-							//	$("#login_error").show();
 							}
 								$("#login_error").html("Error: "+result.statusText);
 						}

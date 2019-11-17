@@ -1,4 +1,4 @@
-// LINT_TAG 7FFEA574A533FABA231FA0D690F68C9C0C25FD45DECE6F0FD8697EB306A961C2
+// LINT_TAG 6DC55B016E8CF6AD6A1045989DB0EC46F8F6EDE3410CD1CCCF47F46D89EB423F
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3571,27 +3571,45 @@ class IpInspectController extends ComponentController {
     }
 
     clickOfflineIpRecords() {
-        if ( this.domain.inspectDetails && this.domain.inspectDetails.ipRec && this.domain.inspectDetails.ipRec.ipsn && this.domain.ipSelectRow.ipsn === this.domain.inspectDetails.ipRec.ipsn) {
-            this.storedbNames(this.domain.inspectDetails);
-            this.storeInspectDetailsIndexeddb(this.domain.inspectDetails, this.userData);
-            this.$state.go("app.ipinspect.offlineipinspect");
-        } else {
-            if ( this.domain.ipSelectRow && this.domain.ipSelectRow.ipRecordPk && !this.domain.getIsStateFromIpUIConfig() ) {
-                this.getInspectionData().then( data => {
-                    this.storedbNames(this.domain.inspectDetails);
-                    this.storeInspectDetailsIndexeddb(this.domain.inspectDetails, this.userData);
-                    this.$state.go("app.ipinspect.offlineipinspect");
+        let dataGrid = getGridInstance( this.gridContainer );
+        if (dataGrid) {
+            var ipsnList = [];
+            var ipRecordPkList = [];
+            var selectedRecords = dataGrid.getSelectedRowKeys();
+            if (selectedRecords && selectedRecords.length > 0) {
+                selectedRecords.forEach(record => {
+                    ipsnList.push(record.ipsn);
+                    ipRecordPkList.push(record.ipRecordPk);
+                });
+                let params = {
+                    "businessUnit":   this.userData.businessUnit,
+                    "ipsnList":       ipsnList,
+                    "ipRecordPkList": ipRecordPkList
+                };
+
+                this.dataService.getIpOfflineInspectionDetailList(params).then( data =>{
+                    if ( data.data.message ) {
+                        this.warningMessage = data.data.message;
+                        angular.element( '#warningMess' ).modal( 'show' );
+                    } else {
+                        if ( data.data ) {
+                            this.storedbNames(ipsnList);
+                            this.storeInspectDetailsIndexeddb(data.data.ipInspectionDetailList, data.data.ncTypeList, this.userData);
+                            this.$state.go("app.ipinspect.offlineipinspect");
+                        }
+                    }
                 } );
             }
         }
     }
 
-    storedbNames(params) {
+    storedbNames(ipsnList) {
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
         window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
         var open = indexedDB.open("offlineIpInspect", 1);
+        let self = this;
 
         open.onupgradeneeded = function () {
             var db = event.target.result;
@@ -3602,11 +3620,16 @@ class IpInspectController extends ComponentController {
             var db = e.target.result;
             var tx = db.transaction("offlineIpInspect", "readwrite");
             var store = tx.objectStore("offlineIpInspect");
-
-            var addName = store.add(params.ipRec.ipsn, params.ipRec.ipsn);
-            $log.info('storedbNames - params: ', params);
+            for (let i = 0; i < ipsnList.length; i++) {
+                if (i == ipsnList.length - 1) {
+                    var lastName = store.add(ipsnList[i], ipsnList[i]);
+                } else {
+                    var addName = store.add(ipsnList[i], ipsnList[i]);
+                }
+            }
+            $log.info('storedbNames - ipsnList: ', ipsnList);
             //downloadlink
-            addName.onsuccess = function () {
+            lastName.onsuccess = function () {
                 var pathname = window.location.pathname; // Returns path only
                 var url = window.location.href;
                 var test = '';
@@ -3616,17 +3639,17 @@ class IpInspectController extends ComponentController {
                 } else {
                     test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/app/components/ipInspect/offlineipInspect/offlineipInspectFallback.html";
                 }
-                // var hiddenElement = document.createElement('a');
+                var hiddenElement = document.createElement('a');
 
-                // hiddenElement.href = 'data:attachment/text,' + encodeURI(test);
-                // hiddenElement.target = '_blank';
-                // hiddenElement.download = 'offlineaudit_' + params.ipRec.ipsn + '.URL';
-                // hiddenElement.click();
+                hiddenElement.href = 'data:attachment/text,' + encodeURI(test);
+                hiddenElement.target = '_blank';
+                hiddenElement.download = 'offlineipinspect.URL';
+                hiddenElement.click();
             };
         };
     }
 
-    storeInspectDetailsIndexeddb(inspectDetail, userData) {
+    storeInspectDetailsIndexeddb(inspectDetailList, ncTypeList, userData) {
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
         window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
@@ -3634,22 +3657,38 @@ class IpInspectController extends ComponentController {
         if (!window.indexedDB) {
             window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
         }
+        inspectDetailList.forEach(inspectDetail => {
+            var open = indexedDB.open(inspectDetail.ipRec.ipsn, 1);
 
-        var open = indexedDB.open(inspectDetail.ipRec.ipsn, 1);
+            open.onupgradeneeded = function () {
+                var db = event.target.result;
+                var store = db.createObjectStore(inspectDetail.ipRec.ipsn, { "keypath": "dataType" });
+            };
+
+            open.onsuccess = function (e) {
+                var db = e.target.result;
+                var tx = db.transaction(inspectDetail.ipRec.ipsn, "readwrite");
+                var store = tx.objectStore(inspectDetail.ipRec.ipsn);
+
+                var addInspectDetails = store.add(inspectDetail, "inspectDetails");
+
+                var addUser = store.add(userData.loginId, "user");
+            };
+        });
+
+        var open = indexedDB.open("ncTypeList", 1);
 
         open.onupgradeneeded = function () {
             var db = event.target.result;
-            var store = db.createObjectStore(inspectDetail.ipRec.ipsn, { "keypath": "dataType" });
+            var store = db.createObjectStore("ncTypeList", { "keypath": "dataType" });
         };
 
         open.onsuccess = function (e) {
             var db = e.target.result;
-            var tx = db.transaction(inspectDetail.ipRec.ipsn, "readwrite");
-            var store = tx.objectStore(inspectDetail.ipRec.ipsn);
+            var tx = db.transaction("ncTypeList", "readwrite");
+            var store = tx.objectStore("ncTypeList");
 
-            var addIdentification = store.add(inspectDetail, "inspectDetails");
-
-            var addUser = store.add(userData.loginId, "user");
+            var addNcTypeList = store.add(ncTypeList, "ncTypeList");
         };
     }
 }
