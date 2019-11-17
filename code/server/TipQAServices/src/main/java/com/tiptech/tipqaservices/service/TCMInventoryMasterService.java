@@ -1,4 +1,4 @@
-// LINT_TAG 804A67AB7722047C92B6907CCA53603052E2EC4EB0ECAFDDF071EC2F58D4DCE8
+// LINT_TAG 80836BEAF620F5C953B49146BA83F452C4A57E851C38BC9FF0BF659C106EE576
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -668,8 +668,8 @@ public class TCMInventoryMasterService {
                 if (allocationStatus.getTransactionType().equals("P")) {
                     SnLowerLevel insertSnLowerLevel = snLowerLevel;
                     SnLowerLevel newSnLowerLevel = new SnLowerLevel();
-                    insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
                     BeanUtils.copyProperties(insertSnLowerLevel, newSnLowerLevel);
+                    insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
                     insertSnLowerLevel.setLotCode(inventory.getLotCode());
                     insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeExpiration(inventory.getShelfLifeExpirationDate());
                     insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeWipExpiration(inventory.getShelfLifeWipExpirationDate());
