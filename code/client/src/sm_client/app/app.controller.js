@@ -1,4 +1,4 @@
-// LINT_TAG C11BDE569B2E0B86BD8E0FD04F4438C5C8D87A136982DC68F8EACCB9D2B225F6
+// LINT_TAG E8D26DA46C85FD0E7BCD50BB9C34A90ED2C4547D118452082A3A0BBBD1BDB58F
 'use strict';
 import $log from 'hlog';
 import ComponentController from './components/components.controller';
@@ -2053,7 +2053,13 @@ class AppController extends ComponentController {
                                         "parentName": "app.snprocreporttype",
                                         "accessType": this.userData && this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482 ? this.userData.menuAccessMap.SNfrmSnDeviceHistRptSetup482.accessType : "N"
                                     },
-
+                                    {
+                                        "isVisible":  this.userCanViewPage('SNfrmNotificationTemplate482'),
+                                        "name":       lang.NOTIFICATION_TEMPLATE,
+                                        "url":        "app.snnotificationtemplate",
+                                        "parentName": "app.snnotificationtemplate",
+                                        "accessType": this.userData && this.userData.menuAccessMap.SNfrmNotificationTemplate482 ? this.userData.menuAccessMap.SNfrmNotificationTemplate482.accessType : "N"
+                                    }
                                 ]
                             }
                         ]

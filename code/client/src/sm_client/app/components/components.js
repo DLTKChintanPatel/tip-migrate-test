@@ -1,4 +1,4 @@
-// LINT_TAG 278F0694E9BAFD69D94E5A074A93485E02E47BC9E19C63B7E93FE806473D50EF
+// LINT_TAG 1DA980495ED4E492BC07E6E0EEA0949BD37537E6C7FBBDDB2C6AAE3B936936B6
 // import '../../styles/devExTheme.css!';
 import angular from 'angular';
 
@@ -27,6 +27,7 @@ import './serializedTestInspection/snProcess/viewDpmResults/viewDpmResults';
 import './serializedTestInspection/snProcess/internalCustSerialNumRel/internalCustSerialNumRel';
 import './serializedTestInspection/snModuleSetup/snParams/snParams';
 import './serializedTestInspection/snModuleSetup/snProcReportType/snProcReportType';
+import './serializedTestInspection/snModuleSetup/snNotificationTemplate/snNotificationTemplate';
 import './nonconformance/ncadministration/ncTypeSetup/ncTypeSetup';
 import './nonconformance/ncadministration/ncProcessReportType/ncProcessReportType';
 import './nonconformance/ncadministration/ncReports/ncReports';
@@ -327,6 +328,7 @@ export default angular.module('app.components', [
     'app.viewdpmresults',
     'app.snparams',
     'app.snprocreporttype',
+    'app.snnotificationtemplate',
     'app.traceelementstatus',
     'app.internalcustserialnumrel',
     recordToolUsage.name,
