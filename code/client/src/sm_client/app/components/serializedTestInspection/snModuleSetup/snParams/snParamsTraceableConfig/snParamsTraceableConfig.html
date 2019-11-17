@@ -170,14 +170,18 @@
                                 <input type="checkbox" ng-true-value="'T'" ng-false-value="'F'"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.enableLowerTraceConfEmail"/>
                             </div>
                         </div>
-                        <!-- <div class="row">
+                        <div class="row">
                             <div class="col-sm-6">
                                 <label style="float:right">{{vm.vari[0].EMAIL_TEMPLATE}}</label>
                             </div>
                             <div class="col-sm-6">
-                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.emailTemplate"/>
+                                <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.notifyTemplate"/>
+                                <span ng-click="vm.openNotificationTemplateFind()"
+                                    ng-hide="vm.screenIsViewOnly"
+                                    style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
+                                    class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>
-                        </div> -->
+                        </div>
                     </fieldset>
                 </div>
                 <div class="col-md-4 col-sm-6 col-xs-6 ">
@@ -226,6 +230,8 @@
 
 
 <tipoperationfindform lang='vm.vari[0]' pagescope='vm'></tipoperationfindform>
+
+<tipnotificationtemplatefindform lang="vm.vari[0]" pagescope="vm" ></tipnotificationtemplatefindform>
 
     
 <!-- Warning Modal -->
