@@ -1,4 +1,4 @@
-// LINT_TAG F6E9CCA0BA995117ACDE10CD4EEFE3C633148CFDBD3014BD55CC4F4F9A31D52D
+// LINT_TAG 2525FED53B75B5F3B398006CB508FB063CE8CD0725DDE507114B46EA4BA8D272
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../../components.controller';
@@ -84,8 +84,8 @@ class MaterialAllocationController extends ComponentController {
 
     cancelAllChanges() {
         this.submitData = {};
-        this.domain.currentUpperSelectedRecord.lowerGridData = [];
         this.domain.currentUpperSelectedRecord = {};
+        this.domain.currentUpperSelectedRecord.lowerGridData = [];
         this.domain.currentLowerSelectedRecord = {};
         this.domain.upperGridData = [];
         this.domain.lowerGridData = [];
