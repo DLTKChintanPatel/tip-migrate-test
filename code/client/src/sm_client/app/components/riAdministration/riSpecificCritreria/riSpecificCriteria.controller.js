@@ -1180,13 +1180,8 @@ class RiSpecificCriteriaController extends ComponentController {
             },
             {
                 "alignment": 'center',
-                "dataField": 'critSn',
+                "dataField": 'appliesToCertify',
                 "caption":   lang.CERTIFIED
-            },
-            {
-                "alignment": 'center',
-                "dataField": 'method',
-                "caption":   lang.METHOD
             },
             {
                 "alignment": 'center',
