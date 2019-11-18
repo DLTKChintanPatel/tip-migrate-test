@@ -48,13 +48,13 @@
     <link href="/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
 	
     <script>
-            var content = JSON.parse(localStorage.getItem("offlineIpInspect"));
-			$('#offline').html(content);
-			document.title = "offlineIpInspect";
+            // var content = JSON.parse(localStorage.getItem("offlineIpInspect"));
+			// $('#offline').html(content);
+			// document.title = "offlineIpInspect";
 
 
     	$(document).ready(function(){	 
-				
+				$('#offline').load('/app/components/ipInspect/offlineipInspect/offlineIpInspect.html');
 
 				$('#saveButton').click( function(){
 					if($('#amsn').val() != "Select Sequence Number"){

@@ -219,7 +219,7 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn-sm" data-dismiss="modal" >CANCEL</button>
-                            <button id="ncTypeListOk" type="button" class="btn-sm btn-primary" data-dismiss="modal" disabled=true onclick="openNcQtySelectModal()">OK</button>
+                            <button id="ncTypeListOk" type="button" class="btn-sm btn-primary" data-dismiss="modal" disabled=true onclick="createNC()">OK</button>
                         </div>
                     </div>
                 </div>
@@ -263,7 +263,7 @@
                         </div>
                         <div class="modal-footer">
                             <button type="button" class="btn btn-default" data-dismiss="modal" ng-click="vm.onClickCancel()">Cancel</button>
-                            <button id="createOrUpdateNc" type="button" class="btn btn-default" ng-click="vm.createNonSNNCFromIP()">Create NC</button>            
+                            <button id="createOrUpdateNc" type="button" class="btn btn-default" data-dismiss="modal" onclick="ncQtySelectModalClickOk()">Create NC</button>            
                         </div>
                     </div>
                 </div>
@@ -283,7 +283,9 @@
                 var criteriaList = [];
                 var ncTypeList = [];
                 var selectedNcType = null;
-                var inspectData = null;
+                var inspectionData = null;
+                var nonconformanceListDto = null;
+                var user = null;
                 $("blankLine").html('  ');
                             
 
@@ -312,7 +314,7 @@
                     request.onsuccess = function(e){
                         ncTypeList = request.result[0];
                         for (var i=0;i<ncTypeList.length;i++){
-                            $('#ncTypeListTable').append('<tr class="clickable-row" id=' +i+'ncType><td>'+ ncTypeList[i].typeCode +
+                            $('#ncTypeListTable').append('<tr class="clickable-row" id=' +i+'><td>'+ ncTypeList[i].typeCode +
                             '</td><td>'+ isNull(ncTypeList[i].typeDesc) +
                             '</td></tr>');
                         }
@@ -321,7 +323,7 @@
 
                 $("#ncTypeListTable").on('click', '.clickable-row',function(e){
                     $(this).addClass('active').siblings().removeClass('active');
-                    selectedNcType = ncTypeList[e.currentTarget.id[0]];
+                    selectedNcType = e.currentTarget.id;
                     $('#ncTypeListOk').attr("disabled", false);
                 });
                 
@@ -428,20 +430,23 @@
                         var getInspectionDetail = store.get("inspectDetails");
 
                         getInspectionDetail.onsuccess = function(){
-                            var inspectionData =  getInspectionDetail.result;
-                            for (var row = 0; row < inspectionData.specificCriteriaDTOList.length; row++) {
-                                inspectionData.specificCriteriaDTOList[row].result = criteriaList[row].result;
-                                inspectionData.specificCriteriaDTOList[row].serialNumber = criteriaList[row].serialNumber;
-                                inspectionData.specificCriteriaDTOList[row].piece = criteriaList[row].piece;
-                                inspectionData.specificCriteriaDTOList[row].measure = criteriaList[row].measure;
-                                inspectionData.specificCriteriaDTOList[row].attribute = criteriaList[row].attribute;
-                                inspectionData.specificCriteriaDTOList[row].faiComplete = criteriaList[row].faiComplete;
-                                inspectionData.specificCriteriaDTOList[row].passQty = criteriaList[row].passQty;
-                                inspectionData.specificCriteriaDTOList[row].failQty = criteriaList[row].failQty;
-                                inspectionData.specificCriteriaDTOList[row].operationStatus = criteriaList[row].operationStatus;
-                                inspectionData.specificCriteriaDTOList[row].defectCode = criteriaList[row].defectCode;
+                            var inspectData =  getInspectionDetail.result;
+                            for (var row = 0; row < inspectData.specificCriteriaDTOList.length; row++) {
+                                if ( inspectData.specificCriteriaDTOList[row].result !== criteriaList[row].result) {
+                                    inspectData.specificCriteriaDTOList[row].result = criteriaList[row].result;
+                                    inspectData.specificCriteriaDTOList[row].isTextRevised = true;
+                                }
+                                inspectData.specificCriteriaDTOList[row].serialNumber = criteriaList[row].serialNumber;
+                                inspectData.specificCriteriaDTOList[row].piece = criteriaList[row].piece;
+                                inspectData.specificCriteriaDTOList[row].measure = criteriaList[row].measure;
+                                inspectData.specificCriteriaDTOList[row].attribute = criteriaList[row].attribute;
+                                inspectData.specificCriteriaDTOList[row].faiComplete = criteriaList[row].faiComplete;
+                                inspectData.specificCriteriaDTOList[row].passQty = criteriaList[row].passQty;
+                                inspectData.specificCriteriaDTOList[row].failQty = criteriaList[row].failQty;
+                                inspectData.specificCriteriaDTOList[row].operationStatus = criteriaList[row].operationStatus;
+                                inspectData.specificCriteriaDTOList[row].defectCode = criteriaList[row].defectCode;
                             }
-                            var updateCriteria = store.put(inspectionData,"inspectDetails");
+                            var updateCriteria = store.put(inspectData,"inspectDetails");
                         }
                     }
                     tableRow = null;
@@ -480,67 +485,75 @@
                         var tx = db.transaction(ipsn, "readwrite");
                         var store = tx.objectStore(ipsn)
 
+                        if (user == null) {
+                            var getUser = store.get("user");
+                            getUser.onsuccess = function(){
+                                user = getUser.result;
+                            }
+                        }
+                        
                         var getInspectionDetail = store.get("inspectDetails");
 
                         getInspectionDetail.onsuccess = function(){
-                            inspectionData = getInspectionDetail.result.ipRec;
-                            qtyMrb = inspectionData.qtyMrb;
-                            $("#inspectResultsInspectionQuantity").html('<b>Inspection Quantity: </b>' + isNull(inspectionData.lotQty));
-                            $("#inspectResultsOpenQuantity").html('<b>Open Quantity: </b>' + isNull(inspectionData.openQuantity));
-                            $("#inspectResultsQuantityAccepted").html('<b>Quantity Accepted: </b>' + isNull(inspectionData.qtyAccepted));
-                            $("#inspectResultsQuantityScrapped").html('<b>Quantity Scrapped: </b>' + isNull(inspectionData.qtyScrap));
-                            $("#inspectResultsQuantityNcr").html('<b>Quantity NCR: </b>' + isNull(inspectionData.qtyMrb));
-                            $("#inspectResultsDateInspectionStarted").html('<b>Date Inspection Started: </b>' + isNull(inspectionData.dateInsp));
-                            $("#inspectResultsDateInspectionCompleted").html('<b>Date Inspection Completed: </b>' + isNull(inspectionData.dateCompleted));
-                            $("#inspectResultsInspectedBy").html('<b>Inspected By: </b>' + isNull(inspectionData.drilldownInspectedBy));
-                            $("#inspectResultsCountryOfOrigin").html('<b>Country of Origin: </b>' + isNull(inspectionData.country));
-                            $("#inspectResultsAdditionalChanges").html('<b>Additional Changes: </b>' + isNull(inspectionData.additionalChanges));
+                            inspectionData = getInspectionDetail.result;
+                            var inspectData = getInspectionDetail.result.ipRec;
+                            qtyMrb = inspectData.qtyMrb;
+                            $("#inspectResultsInspectionQuantity").html('<b>Inspection Quantity: </b>' + isNull(inspectData.lotQty));
+                            $("#inspectResultsOpenQuantity").html('<b>Open Quantity: </b>' + isNull(inspectData.openQuantity));
+                            $("#inspectResultsQuantityAccepted").html('<b>Quantity Accepted: </b>' + isNull(inspectData.qtyAccepted));
+                            $("#inspectResultsQuantityScrapped").html('<b>Quantity Scrapped: </b>' + isNull(inspectData.qtyScrap));
+                            $("#inspectResultsQuantityNcr").html('<b>Quantity NCR: </b>' + isNull(inspectData.qtyMrb));
+                            $("#inspectResultsDateInspectionStarted").html('<b>Date Inspection Started: </b>' + isNull(inspectData.dateInsp));
+                            $("#inspectResultsDateInspectionCompleted").html('<b>Date Inspection Completed: </b>' + isNull(inspectData.dateCompleted));
+                            $("#inspectResultsInspectedBy").html('<b>Inspected By: </b>' + isNull(inspectData.drilldownInspectedBy));
+                            $("#inspectResultsCountryOfOrigin").html('<b>Country of Origin: </b>' + isNull(inspectData.country));
+                            $("#inspectResultsAdditionalChanges").html('<b>Additional Changes: </b>' + isNull(inspectData.additionalChanges));
 
-                            $("#IdentificationPartNumber").html('<b>Part Number: </b>' + isNull(inspectionData.partNumber));
-                            $("#IdentificationPartCriticality").html('<b>Part Criticality: </b>' + isNull(inspectionData.partCriticalityCode));
-                            $("#IdentificationProductGroup").html('<b>Product Group: </b>' + isNull(inspectionData.productGroup));
-                            $("#IdentificationFactoryCode").html('<b>Factory Code: </b>' + isNull(inspectionData.factoryCode));
-                            $("#IdentificationOperationCode").html('<b>Operation Code: </b>' + isNull(inspectionData.operationCode));
-                            $("#IdentificationStepOrder").html('<b>Step Order: </b>' + isNull(inspectionData.stepOrder));
-                            $("#IdentificationDrawingNumber").html('<b>Drawing Number: </b>' + isNull(inspectionData.drawingNumber));
-                            $("#IdentificationSalesOrderNumber").html('<b>Sales Order Number: </b>' + isNull(inspectionData.salesOrderNumber));
-                            $("#IdentificationContract").html('<b>Contract: </b>' + isNull(inspectionData.contract));
-                            $("#IdentificationInspectionQuantity").html('<b>Inspection Quantity: </b>' + isNull(inspectionData.lotQty));
-                            $("#IdentificationPlanner").html('<b>Planner: </b>' + isNull(inspectionData.partPlanner));
-                            $("#IdentificationDateInspectionStarted").html('<b>Date Inspection Started: </b>' + isNull(inspectionData.dateInsp));
-                            $("#IdentificationManufacturingProcessRef").html('<b>Manufacturing Process Ref: </b>' + isNull(inspectionData.mfgProcessRef));
-                            $("#IdentificationReInspection").val(inspectionData.reinspect === "T" ? true : false);
-                            $("#IdentificationDateRevised").html('<b>Date Revised: </b>' + isNull(inspectionData.dateModified));
+                            $("#IdentificationPartNumber").html('<b>Part Number: </b>' + isNull(inspectData.partNumber));
+                            $("#IdentificationPartCriticality").html('<b>Part Criticality: </b>' + isNull(inspectData.partCriticalityCode));
+                            $("#IdentificationProductGroup").html('<b>Product Group: </b>' + isNull(inspectData.productGroup));
+                            $("#IdentificationFactoryCode").html('<b>Factory Code: </b>' + isNull(inspectData.factoryCode));
+                            $("#IdentificationOperationCode").html('<b>Operation Code: </b>' + isNull(inspectData.operationCode));
+                            $("#IdentificationStepOrder").html('<b>Step Order: </b>' + isNull(inspectData.stepOrder));
+                            $("#IdentificationDrawingNumber").html('<b>Drawing Number: </b>' + isNull(inspectData.drawingNumber));
+                            $("#IdentificationSalesOrderNumber").html('<b>Sales Order Number: </b>' + isNull(inspectData.salesOrderNumber));
+                            $("#IdentificationContract").html('<b>Contract: </b>' + isNull(inspectData.contract));
+                            $("#IdentificationInspectionQuantity").html('<b>Inspection Quantity: </b>' + isNull(inspectData.lotQty));
+                            $("#IdentificationPlanner").html('<b>Planner: </b>' + isNull(inspectData.partPlanner));
+                            $("#IdentificationDateInspectionStarted").html('<b>Date Inspection Started: </b>' + isNull(inspectData.dateInsp));
+                            $("#IdentificationManufacturingProcessRef").html('<b>Manufacturing Process Ref: </b>' + isNull(inspectData.mfgProcessRef));
+                            $("#IdentificationReInspection").val(inspectData.reinspect === "T" ? true : false);
+                            $("#IdentificationDateRevised").html('<b>Date Revised: </b>' + isNull(inspectData.dateModified));
                             
-                            $("#IdentificationPartDescription").html('<b>Part Description: </b>' + isNull(inspectionData.partDesc));
-                            $("#IdentificationCommodityCode").html('<b>Commodity Code: </b>' + isNull(inspectionData.commRefNum));
-                            $("#IdentificationProductSubGroup").html('<b>Product Sub Group: </b>' + isNull(inspectionData.productSubgroup));
-                            $("#IdentificationWareHouse").html('<b>Warehouse: </b>' + isNull(inspectionData.warehouse));
-                            $("#IdentificationCurrentOperation").html('<b>Current Operation: </b>' + isNull(inspectionData.currentOperation));
-                            $("#IdentificationSubStepOrder").html('<b>Sub Step Order: </b>' + isNull(inspectionData.stepOrderSub));
-                            $("#IdentificationDrawingRevision").html('<b>Drawing Revision: </b>' + isNull(inspectionData.drawingRev));
-                            $("#IdentificationSalesOrderLineNumber").html('<b>Sales Order Line Number: </b>' + isNull(inspectionData.salesOrderLineNumber));
-                            $("#IdentificationProject").html('<b>Project: </b>' + isNull(inspectionData.project));
-                            $("#IdentificationIpType").html('<b>IP Type: </b>' + isNull(inspectionData.typeCode));
-                            $("#IdentificationDateReleased").html('<b>Date Released: </b>' + isNull(inspectionData.orderDate));
-                            $("#IdentificationStartedBy").html('<b>Started By: </b>' + isNull(inspectionData.startedBy));
-                            $("#IdentificationMfgPartNumber").html('<b>Mfg Part Number: </b>' + isNull(inspectionData.mfgPartNumber));
-                            $("#IdentificationRevisedBy").html('<b>Revised By: </b>' + isNull(inspectionData.whoModified));
+                            $("#IdentificationPartDescription").html('<b>Part Description: </b>' + isNull(inspectData.partDesc));
+                            $("#IdentificationCommodityCode").html('<b>Commodity Code: </b>' + isNull(inspectData.commRefNum));
+                            $("#IdentificationProductSubGroup").html('<b>Product Sub Group: </b>' + isNull(inspectData.productSubgroup));
+                            $("#IdentificationWareHouse").html('<b>Warehouse: </b>' + isNull(inspectData.warehouse));
+                            $("#IdentificationCurrentOperation").html('<b>Current Operation: </b>' + isNull(inspectData.currentOperation));
+                            $("#IdentificationSubStepOrder").html('<b>Sub Step Order: </b>' + isNull(inspectData.stepOrderSub));
+                            $("#IdentificationDrawingRevision").html('<b>Drawing Revision: </b>' + isNull(inspectData.drawingRev));
+                            $("#IdentificationSalesOrderLineNumber").html('<b>Sales Order Line Number: </b>' + isNull(inspectData.salesOrderLineNumber));
+                            $("#IdentificationProject").html('<b>Project: </b>' + isNull(inspectData.project));
+                            $("#IdentificationIpType").html('<b>IP Type: </b>' + isNull(inspectData.typeCode));
+                            $("#IdentificationDateReleased").html('<b>Date Released: </b>' + isNull(inspectData.orderDate));
+                            $("#IdentificationStartedBy").html('<b>Started By: </b>' + isNull(inspectData.startedBy));
+                            $("#IdentificationMfgPartNumber").html('<b>Mfg Part Number: </b>' + isNull(inspectData.mfgPartNumber));
+                            $("#IdentificationRevisedBy").html('<b>Revised By: </b>' + isNull(inspectData.whoModified));
                             
-                            $("#IdentificationPartRevision").html('<b>Part Revision: </b>' + isNull(inspectionData.partRevision));
-                            $("#IdentificationPartGroup").html('<b>Part Group: </b>' + isNull(inspectionData.partGroup));
-                            $("#IdentificationLocationCode").html('<b>Location Code: </b>' + isNull(inspectionData.location));
-                            $("#IdentificationWorkOrder").html('<b>Work Order: </b>' + isNull(inspectionData.workOrder));
-                            $("#IdentificationCurrentOperationDescription").html('<b>Current Operation Description: </b>' + isNull(inspectionData.currentOperDesc));
-                            $("#IdentificationWorkCenter").html('<b>Work Center: </b>' + isNull(inspectionData.workCenter));
-                            $("#IdentificationProgramCode").html('<b>Program Code: </b>' + isNull(inspectionData.programCode));
-                            $("#IdentificationCustomerNumber").html('<b>Customer Number: </b>' + isNull(inspectionData.customerNumber));
-                            $("#IdentificationFracasIdentifier").html('<b>FRACAS Identifier: </b>' + isNull(inspectionData.fracasIdentifier));
-                            $("#IdentificationHostOrderNumber").html('<b>Host Order Number: </b>' + isNull(inspectionData.hostOrderNumber));
-                            $("#IdentificationDateCompletionScheduled").html('<b>Date Completion Scheduled: </b>' + isNull(inspectionData.dueDate));
-                            $("#IdentificationWorkSupervisor").html('<b>Work Supervisor: </b>' + isNull(inspectionData.workSupervisor));
-                            $("#IdentificationSupplierPartNumber").html('<b>Supplier Part Number: </b>' + isNull(inspectionData.supplierPartNumber));
-                            $("#IdentificationRevision").html('<b>Revision: </b>' + isNull(inspectionData.revision));
+                            $("#IdentificationPartRevision").html('<b>Part Revision: </b>' + isNull(inspectData.partRevision));
+                            $("#IdentificationPartGroup").html('<b>Part Group: </b>' + isNull(inspectData.partGroup));
+                            $("#IdentificationLocationCode").html('<b>Location Code: </b>' + isNull(inspectData.location));
+                            $("#IdentificationWorkOrder").html('<b>Work Order: </b>' + isNull(inspectData.workOrder));
+                            $("#IdentificationCurrentOperationDescription").html('<b>Current Operation Description: </b>' + isNull(inspectData.currentOperDesc));
+                            $("#IdentificationWorkCenter").html('<b>Work Center: </b>' + isNull(inspectData.workCenter));
+                            $("#IdentificationProgramCode").html('<b>Program Code: </b>' + isNull(inspectData.programCode));
+                            $("#IdentificationCustomerNumber").html('<b>Customer Number: </b>' + isNull(inspectData.customerNumber));
+                            $("#IdentificationFracasIdentifier").html('<b>FRACAS Identifier: </b>' + isNull(inspectData.fracasIdentifier));
+                            $("#IdentificationHostOrderNumber").html('<b>Host Order Number: </b>' + isNull(inspectData.hostOrderNumber));
+                            $("#IdentificationDateCompletionScheduled").html('<b>Date Completion Scheduled: </b>' + isNull(inspectData.dueDate));
+                            $("#IdentificationWorkSupervisor").html('<b>Work Supervisor: </b>' + isNull(inspectData.workSupervisor));
+                            $("#IdentificationSupplierPartNumber").html('<b>Supplier Part Number: </b>' + isNull(inspectData.supplierPartNumber));
+                            $("#IdentificationRevision").html('<b>Revision: </b>' + isNull(inspectData.revision));
                 
                             
                             if(getInspectionDetail.result.specificCriteriaDTOList.length > 0){
@@ -593,15 +606,193 @@
                 function openNcTypeSelectModal() {
                     $('#ncTypeSelectModal').modal('show');
                 }
+
+                function createNC () {
+                    var row = criteriaList[tableRow];
+                    let serials = [];
+                    if (row.serialNumber) {
+                        serials.push(row.serialNumber)
+                    }
+
+                    //Make a list of unique serial numbers for the TraceableElements.
+                    var traceableElements = [];
+                    if (inspectionData.serialList.length > 0) {
+                        serials.forEach( sn => {
+                            var serial = inspectionData.serialList.filter(row => row.serialNum === sn);
+                            traceableElements.push( {
+                                "businessUnit":      inspectionData.ipRec.businessUnit,
+                                "transactSn":        0,
+                                "serialNumber":      sn,
+                                "dateCode":          null,
+                                "heatCode":          null,
+                                "lotCode":           null,
+                                "traceCode":         null,
+                                "quantity":          1,
+                                "modLinkTransactSn": serial.ipTransactSn,
+                                "modLinkFrom":       "IP"
+                            } );
+                        } );
+                    }
+
+                    var defects = [];
+
+                    if ( row.instructions ) { //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
+                        const instruct = row.instructions;
+                        row.instructions = "";
+                        if ( inspectionData.ipTypeObj.critInstHeaderToNc === 'T' ) {
+                            row.instructions = "Criteria Instructions: \n";
+                        }
+                        let wrapped = $( "<div>" + instruct + "</div>" );
+                        wrapped.find( "meta" ).remove();
+                        wrapped.find( "title" ).remove();
+                        row.instructions = row.instructions.concat( wrapped.html() );
+                    } else {
+                        row.instructions = "";
+                    }
+                    let resultText = "";
+                    if ( inspectionData.ipTypeObj.critRmrkToNc === 'T' ) {
+                        if ( inspectionData.ipTypeObj.critRmrkHeaderToNc ) {
+                            resultText = "Remarks: \n";
+                        }
+                        resultText = resultText.concat( row.result ? row.result : "" );
+                    } //Pass serials for A or V measurementType.
+                    var critHeader = "";
+                    if ( row.measurementType === 'V' ) {
+                        //                serials = row.serials;
+                        critHeader = "Criteria Code: ".concat( row.critCode ).concat( " | Criteria Description: " )
+                            .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target )
+                            .concat( " | Max: " ).concat( row.specMax ).concat( "\n" );
+                        let measurements = inspectionData.specificCriteriaDTOList.filter( c => {
+                            return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
+                        } );
+                        measurements.forEach( m =>{
+                            if ( m.serialNumber ) {
+                                critHeader = critHeader.concat( "SN: " ).concat( m.serialNumber ).concat( " | " );
+                            }
+                            critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
+                                .concat( " |  Variable: " ).concat( m.measure ).concat( "\n" );
+                        } );
+                    }
+                    defects.push( {
+                        "critCode":        row.critCode,
+                        "critSN":          row.critSN,
+                        "critType":        row.critType,
+                        "defectCode":      row.defectCode,
+                        "failQty":         row.failQty,
+                        "instructions":    row.instructions,
+                        "defectLocation":  "",
+                        "remarks":         resultText,
+                        "measurementText": critHeader,
+                        "loginId":         inspectionData.ipRec.loginId,
+                        "modLinkFrom":     "IP",
+                        "modLinkSn":       inspectionData.ipRec.ipsn,
+                        "serials":         serials
+                    } );
+                    nonconformanceListDto = {
+                        "ncsn":                0,
+                        "modLinkSn":           inspectionData.ipRec.ipsn,
+                        "modLinkFrom":         "IP",
+                        "isSerialized":        inspectionData.ipRec.isSerialized == "T",
+                        "lotQty":              inspectionData.ipRec.lotQty,
+                        "ncType":              selectedNcType ? ncTypeList[selectedNcType].typeCode : "",
+                        "ncTypeRev":           selectedNcType ? ncTypeList[selectedNcType].typeRev : 0,
+                        "traceableElements":   traceableElements,
+                        "defects":             defects,
+                        "factoryCode":         inspectionData.ipRec.factoryCode, //JPC 4/12/16 ID#32343 use IP fields to create NC.
+                        "location":            inspectionData.ipRec.location,
+                        "programCode":         inspectionData.ipRec.programCode,
+                        "workCenter":          inspectionData.ipRec.workCenter,
+                        "contract":            inspectionData.ipRec.contract,
+                        "commRefNum":          inspectionData.ipRec.commRefNum,
+                        "project":             inspectionData.ipRec.project,
+                        "partCriticalityCode": inspectionData.ipRec.partCriticalityCode,
+                        "drawingRev":          inspectionData.ipRec.drawingRev
+                    };
+                    if ( inspectionData.serialList && inspectionData.serialList.length > 0 ) {
+                        //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
+                        saveNcToCreate();
+                    } else {
+                        //JPC 4/15/16 ID#32326 If non-serialized then
+                        // for a single criteria fail, the nc's qty nc is the fail qty of the single criteria.
+                        nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
+                        
+                        if ( nonconformanceListDto.lotQty == 1 ) {
+                            nonconformanceListDto.ncQty = 1;
+                            nonconformanceListDto.inspectionQty = 1;
+                            saveNcToCreate();
+                        } else {
+                            openNcQtySelectModal();
+                        }
+
+                        // this.entryStateParams.businessUnit = this.ipRecordData.businessUnit;
+                        // this.entryStateParams.ipsn = this.ipRecordData.ipsn;
+                    }
+                }
                 
                 function openNcQtySelectModal() {
                     $('#ncQtySelect').modal('show');
-                    $('#ncLotQty').val(inspectionData.lotQty);
-                    $('#ncInspectionQty').val(inspectionData.lotQty);
+                    $('#ncLotQty').val(inspectionData.ipRec.lotQty);
+                    $('#ncInspectionQty').val(inspectionData.ipRec.lotQty);
                     $("#ncQty").attr({
-                        "max" : inspectionData.lotQty,
+                        "max" : inspectionData.ipRec.lotQty,
                         "min" : 0
                     });
+                }
+                function ncQtySelectModalClickOk() {
+                    nonconformanceListDto.lotQty = $('#ncLotQty').val();
+                    nonconformanceListDto.inspectionQty = $('#ncInspectionQty').val();
+                    nonconformanceListDto.ncQty = $('#ncQty').val();
+                    createNewNCFromIP();
+                }
+                
+                function createNewNCFromIP () {
+                    let params = {
+                        "ncnumber":          "",
+                        "businessUnit":      inspectionData.ipRec.businessUnit,
+                        "loginId":           user,
+                        "modLinkFrom":       "IP",
+                        "modLinkSn":         inspectionData.ipRec.ipsn,
+                        "defects":           nonconformanceListDto.defects,
+                        "traceableElements": nonconformanceListDto.traceableElements,
+                        "operationCode":     inspectionData.ipRec.operationCode,
+                        "stepOrder":         inspectionData.ipRec.stepOrder,
+                        "stepOrderSub":      inspectionData.ipRec.stepOrderSub,
+                        "workOrder":         inspectionData.ipRec.workOrder,
+                        "ncPn":              inspectionData.ipRec.partNumber,
+                        "ncPnRev":           inspectionData.ipRec.partRevision,
+                        "ncType":            nonconformanceListDto.ncType,
+                        "ncTypeRev":         nonconformanceListDto.ncTypeRev,
+                        "ncQtyInsp":         nonconformanceListDto.lotQty,
+                        "ncQtyNc":           nonconformanceListDto.inspectionQty,
+                        "ncLotQty":          nonconformanceListDto.ncQty,
+                        "isFromSFE":         true,
+                        "isIPReinspect":     inspectionData.ipRec.reinspect == "T"
+                    };
+
+                    var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
+                    window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
+                    window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+
+                    if (!window.indexedDB) {
+                        window.alert(this.vari[0].BROWSER_DOESNT_SUPPORT_INDEXDB);
+                    }
+
+                    var ipsn = $('#ipsn').val();
+                    var open = indexedDB.open(ipsn,1);
+                    $('#criteriaCodes').empty();
+
+                    open.onsuccess = function(e) {
+                        var db = e.target.result;
+                        var tx = db.transaction(ipsn, "readwrite");
+                        var store = tx.objectStore(ipsn)
+
+                        var getInspectionDetail = store.get("inspectDetails");
+                        getInspectionDetail.onsuccess = function(){
+                            var inspectData =  getInspectionDetail.result;
+                            inspectData.nonconformanceListDto = params;
+                            var updateCriteria = store.put(inspectData,"inspectDetails");
+                        }
+                    }
                 }
 
             </script>

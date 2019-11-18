@@ -4,6 +4,7 @@ CACHE MANIFEST
 CACHE:
 offlineAuditFallback.html
 /app/components/ipInspect/offlineipInspect/offlineipInspectFallback.html
+/app/components/ipInspect/offlineipInspect/offlineIpInspect.html
 /images/default.png
 /assets/global/plugins/jquery.min.js
 /assets/global/plugins/bootstrap/js/bootstrap.min.js

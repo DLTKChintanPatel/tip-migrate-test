@@ -1,14 +1,14 @@
-// LINT_TAG 64547161A5B53F10655A6B1C75D0FE2370970FD7BE1AAD6F55E59F9B2AD8212
+// LINT_TAG EF5443E659CA28F20500AD93E69F026EF829C7102508CDC1ADEC75CA053B0870
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
-
+import lodash from 'lodash';
 class OfflineIpInspectController extends IpInspectController {
     constructor(offlineIpInspectService, dataService, $state, ipinspectdomain, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService) {
         super('offlineIpInspect', dataService, ipinspectdomain, offlineIpInspectService, $state, $stateParams, $q, $scope, $timeout, messageDialogBoxService, notificationService);
         this.offlineIpInspectService = offlineIpInspectService;
         this.isRecordViewOnly = false;
-        //this.userData = this.dataService.getUser().getUserData();
+        this.userData = this.dataService.getUser().getUserData();
         this.activate();
 
         $scope.$on('tip:logout', (event) => {
@@ -70,230 +70,274 @@ class OfflineIpInspectController extends IpInspectController {
     }
 
     saveIpInspect() {
-        // var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-        // window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
-        // window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
-
-        // var _this = this;
-
-        // var ipsn = $('#ipsn').val();
-        // if (ipsn != "Select Sequence Number") {
-        //     var open = indexedDB.open(ipsn, 1);
-
-        //     open.onsuccess = function(e) {
-        //         var db = e.target.result;
-        //         var tx = db.transaction(ipsn, "readwrite");
-        //         var store = tx.objectStore(ipsn);
-
-        //         var getUser = store.get("user");
-
-        //         getUser.onsuccess = function() {
-        //             if (_this.userData.loginId == getUser.result) {
-        //                 _this.checkRevision(ipsn);
-        //             } else {
-        //                 console.log("wrong user");
-        //             }
-        //         };
-        //     };
-        // }
-    }
-
-    saveRecord(amsn) {
-        var _this = this;
-
-        var open = indexedDB.open(amsn, 1);
-
-        open.onsuccess = function(e) {
-            var db = e.target.result;
-            var tx = db.transaction(amsn, "readwrite");
-            var store = tx.objectStore(amsn);
-
-            var getCriteria = store.get("criteria");
-
-            getCriteria.onsuccess = function() {
-                var getRemarks = store.get("ipInspectRemarks");
-
-                getRemarks.onsuccess = function(m) {
-                    let params = {
-                        "loginId":              _this.userData.loginId,
-                        "businessUnit":         getCriteria.result.ipInspectRecord.businessUnit,
-                        "amSn":                 getCriteria.result.ipInspectRecord.amsn,
-                        "inspMtsn":             getCriteria.result.ipInspectRecord.inspMtsn,
-                        "ipInspectRemarksText": m.target.result.text,
-                        "memoChanged":          m.target.result.isMemoChanged,
-                        "attachmentGrp":        getCriteria.result.ipInspectRecord.attachmentGrp
-                    };
-
-                    _this.offlineIpInspectService.saveIpInspectRecord(params).then(data =>{
-                        if (data.message) {
-                            _this.warningMessage = data.message;
-                            angular.element('#warningMess').modal('show');
-                        }
-                        //clear db
-                        _this.$state.go("app.ipinspect.ipinspectlist");
-                        var DBDeleteRequest = indexedDB.deleteDatabase(amsn, 1);
-
-                        var openType = indexedDB.open("offlineIpInspect", 1);
-
-                        openType.onsuccess = function(f) {
-                            var db2 = f.target.result;
-                            var tx2 = db2.transaction("offlineIpInspect", "readwrite");
-                            var store2 = tx2.objectStore("offlineIpInspect");
-
-                            var DBKeyDelete = store2.delete(parseInt(amsn));
-                        };
-                    });
-                };
-            };
-        };
-    }
-
-    saveCriteriaRows(amsn) {
-        //creation of _this is needed to reach class inside indexeddb
-        var _this = this;
-        var open = indexedDB.open(amsn, 1);
-        open.onsuccess = function(e) {
-            var db = e.target.result;
-            var tx = db.transaction(amsn, "readwrite");
-            var store = tx.objectStore(amsn);
-
-            var getCriteria = store.get("criteria");
-
-            getCriteria.onsuccess = function(c) {
-                for (var i = 0;i < getCriteria.result.criteriaDetailsResponseListDTO.length;i++) {
-                    let params = {
-                        "amsn":                getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.amsn,
-                        "critSn":              getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critSn,
-                        "critCode":            getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critCode,
-                        "critType":            getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.critType,
-                        "passFailCode":        getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.pfCode,
-                        "operationStatus":     getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.operationStatus,
-                        "caRequired":          getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.caRequired,
-                        "resultMtsn":          getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.resultMtsn,
-                        "resultMemoText":      getCriteria.result.criteriaDetailsResponseListDTO[i].memo.resultText,
-                        "resultAttachmentGrp": getCriteria.result.criteriaDetailsResponseListDTO[i].attachmentGrp,
-                        "businessUnit":        getCriteria.result.criteriaDetailsResponseListDTO[i].amResult.businessUnit
-                    };
-                    _this.offlineIpInspectService.saveCriteriaRow(params)
-                        .then(data => {
-                            if (data.message) {
-                                this.warningMessage = data.message;
-                                angular.element('#warningMess').modal('show');
-                            }
-                        });
-                }
-            };
-        };
-    }
-
-    checkRevision(amsn) {
         var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
         window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
         window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
 
-        var _this = this;
+        var ipsn = $('#ipsn').val();
+        var open = indexedDB.open(ipsn, 1);
 
-        var open = indexedDB.open(amsn, 1);
-
+        let self = this;
         open.onsuccess = function(e) {
             var db = e.target.result;
-            var tx = db.transaction(amsn, "readwrite");
-            var store = tx.objectStore(amsn);
+            var tx = db.transaction(ipsn, "readwrite");
+            var store = tx.objectStore(ipsn);
 
-            var getIdentification = store.get("identification");
+            var getInspectionDetail = store.get("inspectDetails");
+            getInspectionDetail.onsuccess = function () {
+                self.inspectionData = getInspectionDetail.result;
+                self.ipType = self.inspectionData.ipTypeObj;
+                var rows = self.inspectionData.specificCriteriaDTOList;
+                self.validateCriteria(rows, self).then( data => {
+                    $log.info("data: ", data);
+                    var saveDefer = self.saveMultiRow( rows );
+                    saveDefer.then( () => {
+                        if (self.inspectionData.nonconformanceListDto) {
+                            self.saveCreatedNc(self.inspectionData.nonconformanceListDto, self).then(data => {
+                                var DBDeleteRequest = indexedDB.deleteDatabase(ipsn, 1);
 
-            getIdentification.onsuccess = function() {
-                let request = {
-                    "amSn":              getIdentification.result.amRecord.amsn,
-                    "ipInspectTypeRev":  getIdentification.result.amRecord.ipInspectTypeRev,
-                    "loginId":           _this.userData.loginId,
-                    "businessUnit":      getIdentification.result.amRecord.businessUnit,
-                    "ipInspectTypeCode": getIdentification.result.amRecord.ipInspectType,
-                    "lockRecord":        false
-                };
-                if (request.amSn && request.ipInspectTypeRev && request.loginId && request.businessUnit && request.ipTypeCode) {
-                    _this.offlineIpInspectService.getIpInspectIdentificationData(request)
-                        .then(data => {
-                            $log.info('Received: ', data);
-                            if (data.message && data.messageType == 'ERROR') {
-                                _this.$state.go('error', { "data": data.message });
-                            } else {
-                                if (data.amRecord.revision <= getIdentification.result.amRecord.revision) {
-                                    _this.saveCriteriaRows(amsn);
-                                    _this.saveRecord(amsn);
-                                } else {
-                                    if (confirm('Current version of ip record is newer then offline version. Would you like to append ip record?')) {
-                                        _this.appendResultText(amsn);
-                                        _this.$state.go("app.ipinspect.ipinspectlist");
-                                    } else {
-                                    //do nothing
-                                    }
-                                }
-                            }
-                        });
-                }
-            };
-        };
-    }
+                                var openType = indexedDB.open("offlineIpInspect", 1);
 
-    appendResultText(amsn) {
-        var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
-        window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
-        window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
+                                openType.onsuccess = function(f) {
+                                    var db2 = f.target.result;
+                                    var tx2 = db2.transaction("offlineIpInspect", "readwrite");
+                                    var store2 = tx2.objectStore("offlineIpInspect");
 
-        var _this = this;
-
-        var open = indexedDB.open(amsn, 1);
-
-        open.onsuccess = function(e) {
-            var db = e.target.result;
-            var tx = db.transaction(amsn, "readwrite");
-            var store = tx.objectStore(amsn);
-
-            var getCriteria = store.get("criteria");
-
-            getCriteria.onsuccess = function() {
-                var q = 0;
-                for (var i = 0;i < getCriteria.result.criteriaDetailsResponseListDTO.length;i++) {
-                    //get updated Memo
-                    let resultMemoReqDto = {
-                        "mtsn":         getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultMtsn,
-                        "businessUnit": getCriteria.result.ipInspectRecord.businessUnit
-                    };
-                    if (resultMemoReqDto.mtsn != null && resultMemoReqDto.mtsn != 0) {
-                        _this.offlineIpInspectService.getMemoText(resultMemoReqDto)
-                            .then(data => {
-                                var appendedMemo = data.text;
-                                var timestamp = "<" + _this.userData.loginId + "> on " + Date();
-                                appendedMemo = timestamp + "\n" + getCriteria.result.criteriaDetailsResponseListDTO[q].memo.resultText + "\n---\n" + appendedMemo;
-
-                                data = getCriteria.result;
-                                data.criteriaDetailsResponseListDTO[q].memo.resultText = appendedMemo;
-
-                                var tx2 = db.transaction(amsn, "readwrite");
-                                var store2 = tx2.objectStore(amsn);
-
-                                // var updateResultText = store2.put(data, "criteria");
-
-                                if (q == (getCriteria.result.criteriaDetailsResponseListDTO.length) - 1) {
-                                    _this.saveCriteriaRows(amsn);
-                                    _this.saveRecord(amsn);
-                                }
-                                q++;
+                                    var DBKeyDelete = store2.delete(parseInt(ipsn));
+                                };
                             });
+                        } else {
+                            var DBDeleteRequest = indexedDB.deleteDatabase(ipsn, 1);
+
+                            var openType = indexedDB.open("offlineIpInspect", 1);
+
+                            openType.onsuccess = function(f) {
+                                var db2 = f.target.result;
+                                var tx2 = db2.transaction("offlineIpInspect", "readwrite");
+                                var store2 = tx2.objectStore("offlineIpInspect");
+
+                                var DBKeyDelete = store2.delete(parseInt(ipsn));
+                            };
+                        }
+                    });
+                }, reason => {
+                    $log.info("validateCriteria reason: ", reason);
+                    if (reason) {
+                        self.messageDialogBoxService.show(reason, self.enums.MESSAGE_DIALOG_BOX.OK);
+                    }
+                });
+            };
+        };
+
+        var openNonConformance = indexedDB.open("nonconformanceCreationDTO", 1);
+
+        openNonConformance.onsuccess = function(e) {
+            var db = e.target.result;
+            var tx = db.transaction(ipsn, "readwrite");
+            var store = tx.objectStore(ipsn);
+
+            var request = store.getAll();
+            request.onsuccess = function(e) {
+                var nonconformanceDtoList = request.result[0];
+                // for (var i=0;i<nonconformanceDtoList.length;i++){
+                self.saveCreatedNc(nonconformanceDtoList, self).then(data => {
+                    db.deleteObjectStore(ipsn);
+                });
+                // }
+            };
+        };
+    }
+
+    validateCriteria (rows, self) {
+        let plist = [];
+        let p = self.forceDefectValidation( self, rows );
+        plist.push(p);
+        p = self.requireTextValidation( self, rows );
+        plist.push(p);
+        // p = self.requirePassFailValidation( self, rows );
+        // plist.push(p);
+        // p = self.measurementsValidation( self, rows );
+        // plist.push(p);
+        p = self.duplicateSnCheckValidation( self );
+        plist.push(p);
+        return Promise.all(plist);
+    }
+
+    forceDefectValidation (self, rows) {
+        //Force Defect Code For Failed Criteria
+        return new Promise( ( resolve, reject ) => {
+            if ( self.ipType.frcDefectCodeFailCrit == "M" || self.ipType.frcDefectCodeFailCrit == "P" ) {
+                self.ipInspectInspectWarningData = [];
+
+                for ( var i = 0; i < rows.length; i++) {
+                    if ( rows[i].operationStatus == 'FAIL' && rows[i].defectCode == null ) {
+                        self.ipInspectInspectWarningData = rows[i].critCode;
                     }
                 }
-            };
-        };
+
+                if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.frcDefectCodeFailCrit == "M" ) {
+                    let message = self.vari[0].ENTER_DEFECT_ON_FAILED_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                    self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                        if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                            resolve( true );
+                        } else {
+                            reject( "" );
+                        }
+                    });
+                } else if ( self.ipInspectInspectWarningData.length > 0 && self.ipType.frcDefectCodeFailCrit == "P" ) {
+                    let message = self.vari[0].DEFECT_CODE_HAS_NOT_BEEN_ENTERED_ON_THE_FAILED_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                    reject( message );
+                } else {
+                    resolve( true );
+                }
+            } else {
+                resolve( true );
+            }
+        });
     }
 
-    unlockIpInspect(cleanup) {
-        let params = {
-            "businessUnit": this.userData.businessUnit,
-            "loginId":      this.userData.loginId,
-            "amSn":         this.amsn
+    requireTextValidation (self, rows) {
+        //Require Text to be entered in results feild
+        return new Promise( ( resolve, reject ) => {
+            self.ipInspectInspectWarningData = [];
+
+            for ( var i = 0; i < rows.length; i++) {
+                if ( rows[i].result == '' || rows[i].result == null ) {
+                    self.ipInspectInspectWarningData = rows[i].critCode;
+                }
+            }
+
+            if ( self.ipType.reqResultText == "M" && self.ipInspectInspectWarningData.length > 0 ) {
+                let message = self.vari[0].RESULT_TEXT_NOT_ENTERED_ON_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                self.messageDialogBoxService.show(message, self.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+                    if (response == self.enums.MESSAGE_DIALOG_BOX.YES) {
+                        resolve( true );
+                    } else {
+                        reject( "" );
+                    }
+                });
+            } else if ( self.ipType.reqResultText == "P" && self.ipInspectInspectWarningData > 0 ) {
+                let message = self.vari[0].ENTER_RESULT_TEXT_FOR_CRITERIA.replace( "%1%", self.ipInspectInspectWarningData );
+                reject( message );
+            } else {
+                resolve( true );
+            }
+        });
+    }
+
+    duplicateSnCheckValidation (self) {
+        //Duplicate SN Check on Crit
+        return new Promise( ( resolve, reject ) => {
+            self.ipInspectInspectWarningData = [];
+            if ( self.inspectionData.ipRec.isSerialized == 'T' ) {
+                if ( self.ipInspectInspectionGridData.length > 2 ) {
+                    for ( let i = 0; i <= self.ipInspectInspectionGridData.length - 1; i++ ) {
+                        for ( let a = 1; a <= self.ipInspectInspectionGridData.length - 1; a++ ) {
+                            if ( self.ipInspectInspectionGridData[i].pk == self.ipInspectInspectionGridData[a].pk && i != a) {
+                                if ( self.ipInspectInspectionGridData[i].serialNumber && self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].serialNumber == self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].piece != self.ipInspectInspectionGridData[a].piece ) {
+                                    self.ipInspectInspectWarningData.push( self.ipInspectInspectionGridData[i].serialNumber );
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            var warningmess = [];
+            $.each( self.ipInspectInspectWarningData, function ( j, col ) {
+                if ( $.inArray( col, warningmess ) === -1 ) {
+                    warningmess.push( col );
+                }
+            } );
+            self.ipInspectInspectWarningData = warningmess;
+            if ( self.ipInspectInspectWarningData.length > 0 ) {
+                let message = self.vari[0].SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace( "%1%", self.ipInspectInspectWarningData );
+                reject( message );
+            } else {
+                resolve( true );
+            }
+        });
+    }
+
+    saveMultiRow ( rowData ) {
+        $log.info( 'saveMultiRow' );
+
+        let saveInspectionRowRequestDTO = {
+            "ipsn":                this.inspectionData.ipRec.ipsn,
+            "businessUnit":        this.inspectionData.ipRec.businessUnit,
+            "isCompleting":        false,
+            "isSaving":            false,
+            "isCriteriaRowSaving": false,
+            "inspStatus":          this.inspectionData.ipRec.inspStatus,
+            "qtyAccepted":         this.inspectionData.ipRec.qtyAccepted,
+            "qtyRejected":         this.inspectionData.ipRec.qtyScrap,
+            "qtyMrb":              this.inspectionData.ipRec.qtyMrb,
+            "whoModified":         this.userData.loginId,
+            //dateModified: null,
+            "hostOrderNumber":     this.inspectionData.ipRec.hostOrganization,
+            "ipCrit":              [],
+            "serialNumbers":       this.inspectionData.serialList,
+            "inspBy":              this.inspectionData.ipRec.inspBy,
+            "isUpdatingOperation": true,
         };
-        this.dataService.unlockIpInspect(params, cleanup);
+
+        for ( let i = 0;i < rowData.length; i++ ) {
+            if ( rowData[i] ) {
+                var saveChecks = {
+                    "isNewCriteriaRow":             false,
+                    "isNewMeasurement":             false,
+                    "isTextRevised":                false,
+                    "isBlankInstRevised":           false,
+                    "isSuppressedCriteriaClearing": false
+                };
+                if ( !rowData[i].isNewCriteriaRow ) {
+                    rowData[i].isNewCriteriaRow = false;
+                }
+                if ( !rowData[i].isNewMeasurement ) {
+                    rowData[i].isNewMeasurement = false;
+                }
+                if ( !rowData[i].isTextRevised ) {
+                    rowData[i].isTextRevised = false;
+                }
+                if ( !rowData[i].isBlankInstRevised ) {
+                    rowData[i].isBlankInstRevised = false;
+                }
+                if ( !rowData[i].isSuppressedCriteriaClearing ) {
+                    rowData[i].isSuppressedCriteriaClearing = false;
+                }
+
+                this.processResultsRemarks( rowData[i] );
+
+                saveInspectionRowRequestDTO.isCriteriaRowSaving = true;
+
+                rowData[i] = lodash.merge( {}, saveChecks, rowData[i] ); //set some defaults.
+                saveInspectionRowRequestDTO.ipCrit.push( rowData[i] );
+            }
+            $log.info( 'this.saveInspectionRowRequestDTO', saveInspectionRowRequestDTO );
+            //$log.info('this.rowDelta', this.rowDelta); //could be useful
+        }
+
+        return this.offlineIpInspectService.ipInspectionSave( saveInspectionRowRequestDTO ).then( result =>{
+            this.$state.go( 'app.ipinspect.ipinspectinspect', {} );
+        } );
+    }
+
+    processResultsRemarks ( rowData ) {
+        rowData.isTextRevised = true;
+        //set text to all other criteria lines?  Work around for master/detail issue.
+        var critList = this.inspectionData.specificCriteriaDTOList.filter( c =>{
+            return ( c.pk === rowData.pk ) && ( c.critSN === rowData.critSN ) && ( c.critType === rowData.critType );
+        } );
+        critList.forEach( e => {
+            e.result = rowData.result;
+        } );
+    }
+
+    saveCreatedNc(nonconformanceDtoList, self) {
+        return self.dataService.nonconformanceCreateFromLinked( nonconformanceDtoList ).then( data =>{
+            if ( data.data.message ) {
+                self.messageDialogBoxService.show(message, data.data.message );
+            }
+        } );
     }
 }
 
