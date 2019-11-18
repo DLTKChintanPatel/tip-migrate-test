@@ -1,4 +1,4 @@
-// LINT_TAG 1246F45E54E3E145C65AAF48CC2AF068DD2ADD0B5DCAA15CAE78A7067AD0FB41
+// LINT_TAG C6D100C231C0ADC802A25C6AF3B1D54AC170FE43A55D95541748CC6A85458BC2
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from './../../receivingInspection.controller';
@@ -295,7 +295,7 @@ class RIAssociatedSubTierSuppliersListingController extends ReceivingInspectionC
         if (dataGrid) {
             currentSelectedRecord = dataGrid.getSelectedRowsData();
         }
-        return !(currentSelectedRecord && currentSelectedRecord.length == 1 && currentSelectedRecord[0].toSave === true);
+        return !(currentSelectedRecord && currentSelectedRecord.length == 1 && currentSelectedRecord[0].toSave === true && this.isCreatingNewRecord === false);
     }
 
     validSupplier() {
