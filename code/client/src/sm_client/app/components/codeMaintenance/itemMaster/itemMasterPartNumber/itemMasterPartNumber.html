@@ -17,7 +17,7 @@
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
-                            <label>{{vm.vari[0].ON_HOLD}} <span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partIsOnHold" ng-true-value="'T'" ng-false-value="'F'" ></span></label>
+                            <label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.partIsOnHold" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].ON_HOLD}}</span></label>
                         </div>
                     </div>
                 </div>
@@ -175,14 +175,13 @@
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12">
-                            <label >{{vm.vari[0].MANUFACTURING_PLAN_REQUIRED_FIELD}}</label>
-                            <span>
+                            <label>
                                 <input type="checkbox"
                                     ng-change="vm.manufacturingPlanRequiredChanged()"
                                     ng-model="vm.domain.headerData.manufacturingPlanRequired"
                                     ng-true-value="'yes'" 
-                                    ng-false-value="'no'">
-                            </span>
+                                    ng-false-value="'no'">{{vm.vari[0].MANUFACTURING_PLAN_REQUIRED_FIELD}}
+                            </label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
@@ -200,23 +199,21 @@
                         <span style="padding:0 !important">{{vm.vari[0].DURATION_ONLY}}</span>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12">
-                                <label>{{vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}}</label>
-                                <span><input type="checkbox" ng-change="vm.dataChanged()"
+                                <label><span><input type="checkbox" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.limitEditUserToChangeInventoryStatusOnly"
-                                        ng-true-value="'T'" ng-false-value="'F'"></span>
+                                        ng-true-value="'T'" ng-false-value="'F'">{{vm.vari[0].LIMIT_EDIT_USER_TO_CHANGE_INVENTORY_STATUS_ONLY}}</span></label>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-md-12">
-                                <label>{{vm.vari[0].TIME_CONTROLLED_ITEM}}</label>
-                                <span>
+                                <label><span>
                                     <input type="checkbox"
                                            ng-disabled="vm.isScreenReadOnly"
                                            ng-change="vm.dataChanged()"
                                            ng-model="vm.itemMasterRecord.timeControlledItem"
                                            ng-true-value="'T'" 
-                                           ng-false-value="'F'">
-                                </span>
+                                           ng-false-value="'F'">{{vm.vari[0].TIME_CONTROLLED_ITEM}}
+                                </label></span>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -258,15 +255,14 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-md-12">
-                                <span>
+                                <label><span>
                                     <input type="checkbox"
                                            ng-disabled="vm.isScreenReadOnly"
                                            ng-change="vm.dataChanged()"
                                            ng-model="vm.itemMasterRecord.requireManufactureDate"
                                            ng-true-value="'T'"
-                                           ng-false-value="'F'">
-                                </span>
-                                <label>{{vm.vari[0].REQUIRE_MANUFACTURE_DATE}}</label>
+                                           ng-false-value="'F'">{{vm.vari[0].REQUIRE_MANUFACTURE_DATE}}
+                                </span></label>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -281,15 +277,15 @@
                         </div>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-md-12">
-                                <label>{{vm.vari[0].TEMPERATURE_CONTROLLED_ITEM}}</label>
+                                <label>
                                 <span>
                                     <input type="checkbox"
                                            ng-disabled="vm.isScreenReadOnly"
                                            ng-change="vm.dataChanged()"
                                            ng-model="vm.itemMasterRecord.temperatureControlledItem"
                                            ng-true-value="'T'"
-                                           ng-false-value="'F'">
-                                </span>
+                                           ng-false-value="'F'">{{vm.vari[0].TEMPERATURE_CONTROLLED_ITEM}}
+                                </span></label>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -351,7 +347,7 @@
                             <div class="col-md-12 col-sm-12">
                                 <label class="ng-binding">{{ vm.vari[0].CURE_TYPE }}</label>
                                 <div class="col-md-12" style="border:1px solid #dddddd;">
-                                    <div class="col-md-3">
+                                    <div class="col-md-4">
                                         <label class="radio-inline">
                                             <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="N/A"
                                                    ng-change="vm.dataChanged()"
@@ -359,7 +355,7 @@
                                             {{vm.vari[0].N_A }}
                                         </label>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-4">
                                         <label class="radio-inline">
                                             <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="Single Cure"
                                                    ng-change="vm.dataChanged()"
@@ -367,7 +363,7 @@
                                             {{ vm.vari[0].SINGLE_CURE }}
                                         </label>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-md-4">
                                         <label class="radio-inline">
                                             <input type="radio" ng-model="vm.itemMasterRecord.cureType" value="Multiple Cure"
                                                    ng-change="vm.dataChanged()"
@@ -405,34 +401,34 @@
                 <span style="padding:0 !important">{{vm.vari[0].TRACE_BY}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].SERIAL_NUMBER}} </label><span> <input type="checkbox" style="margin-left:2px;" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceBySerialNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].HEAT_CODE}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByHeatCode" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByHeatCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].HEAT_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].LOT_CODE}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByLotCode" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByLotCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].LOT_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].TRACE_CODE}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByTraceCode" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByTraceCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].TRACE_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].DATE_CODE}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByDateCode" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByDateCode" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].DATE_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].WORK_ORDER}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByWorkOrder" ng-true-value="'T'" ng-false-value="'F'" ></span>
-                    </div>
-                    <div class="col-md-8 col-sm-8">
-                        <label>{{vm.vari[0].RECEIVER_NUMBER}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByReceiverNumber" ng-true-value="'T'" ng-false-value="'F'" ></span>
-                    </div>
-                    <div class="col-md-4 col-sm-4">
-                        <label>{{vm.vari[0].UID}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByUid" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByWorkOrder" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].WORK_ORDER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].SHELF_LIFE}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByShelfLife" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByReceiverNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].RECEIVER_NUMBER}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByUid" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].UID}}</label>
+                    </div>
+                    <div class="col-md-6 col-sm-6">
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByShelfLife" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].SHELF_LIFE}}</label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}} </label><span><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByInventoryItemNumber" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><input type="checkbox" ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()" ng-model="vm.itemMasterRecord.traceByInventoryItemNumber" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                     </div>
                 </div>
             </div>
@@ -465,28 +461,28 @@
                 <div class="margin-betn-divs">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].APPLIES_TO_FRACAS}}</label> <span><input type="checkbox"
+                            <label><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.appliesToFracas" ng-true-value="'T'"
-                                        ng-false-value="'F'"></span>
+                                        ng-false-value="'F'"> {{vm.vari[0].APPLIES_TO_FRACAS}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].CONFIGURATION_RECORD_REQUIRED}}</label> <span><input type="checkbox"
+                            <label><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.configurationRequired" ng-true-value="'T'"
-                                        ng-false-value="'F'"></span>
+                                        ng-false-value="'F'">{{vm.vari[0].CONFIGURATION_RECORD_REQUIRED}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].LINE_REPLACEABLE_UNIT}}</label> <span><input type="checkbox"
+                            <label><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.lineReplaceableUnit" ng-true-value="'T'"
-                                        ng-false-value="'F'"></span>
+                                        ng-false-value="'F'"> {{vm.vari[0].LINE_REPLACEABLE_UNIT}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].HAZMAT_CONTROLLED}}</label> <span><input type="checkbox"
+                            <label><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.hazmatControlled" ng-true-value="'T'"
-                                        ng-false-value="'F'"></span>
+                                        ng-false-value="'F'"> {{vm.vari[0].HAZMAT_CONTROLLED}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
                             <label>{{vm.vari[0].MSDS_NUMBER}}</label> <span><input type="text"
@@ -496,43 +492,43 @@
                                         autocomplete="off"></span>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].COTS_ITEM}}</label> <span><input type="checkbox"
+                            <label><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.cotsItem" ng-true-value="'T'"
-                                        ng-false-value="'F'"></span>
+                                        ng-false-value="'F'"> {{vm.vari[0].COTS_ITEM}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].CUSTOMER_REPORTABLE}}</label> <span><input type="checkbox"
+                            <label><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.customerReportable" ng-true-value="'T'"
-                                        ng-false-value="'F'"></span>
+                                        ng-false-value="'F'"> {{vm.vari[0].CUSTOMER_REPORTABLE}}</span></label>
                         </div>
                     </div>
                     <div class="row margin-btn-rows">
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
-                            <label>{{vm.vari[0].SOFTWARE_REQUIRED}}</label> <span><input type="checkbox"
+                            <label><span><input type="checkbox"
                                         ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
                                         ng-model="vm.itemMasterRecord.softwareRequired" ng-true-value="'T'"
-                                        ng-false-value="'F'"></span>
+                                        ng-false-value="'F'"> {{vm.vari[0].SOFTWARE_REQUIRED}}</span></label>
                         </div>
                         <div class="col-md-12 col-sm-12 margin-btn-rows">
                             <div class="margin-betn-divs">
                                 <span style="padding:0 !important">{{vm.vari[0].SOFTWARE_TYPE}}</span>
                                 <div class="row margin-btn-rows">
                                     <div class="col-md-4 col-sm-4">
-                                        <label>{{vm.vari[0].N_A}} <span><input type="radio" value="N"
+                                        <label><span><input type="radio" value="N"
                                                     ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
-                                                    ng-model="vm.itemMasterRecord.softwareType"></span></label>
+                                                    ng-model="vm.itemMasterRecord.softwareType"> {{vm.vari[0].N_A}}</span></label>
                                     </div>
                                     <div class="col-md-4 col-sm-4">
-                                        <label>{{vm.vari[0].CSC}} <span><input type="radio" value="C"
+                                        <label><span><input type="radio" value="C"
                                                     ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
-                                                    ng-model="vm.itemMasterRecord.softwareType"></span></label>
+                                                    ng-model="vm.itemMasterRecord.softwareType"> {{vm.vari[0].CSC}}</span></label>
                                     </div>
                                     <div class="col-md-4 col-sm-4">
-                                        <label>{{vm.vari[0].CSCI}} <span><input type="radio" value="I"
+                                        <label><span><input type="radio" value="I"
                                                     ng-disabled="vm.isScreenReadOnly" ng-change="vm.dataChanged()"
-                                                    ng-model="vm.itemMasterRecord.softwareType"></span></label>
+                                                    ng-model="vm.itemMasterRecord.softwareType">{{vm.vari[0].CSCI}}</span></label>
                                     </div>
                                 </div>
                             </div>
