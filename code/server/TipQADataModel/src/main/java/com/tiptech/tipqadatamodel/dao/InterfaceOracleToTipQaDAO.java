@@ -1,4 +1,4 @@
-// LINT_TAG 64A1466FC60163AF5FC364FB0D6E91B3FF0A44C13A42E5C24F0629ECFE388491
+// LINT_TAG 2B023920164DAE6E5461FAC62C46A542F0D43D6FEAE0DC3AE78B4863FC58CA78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2074,7 +2074,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         
-        if ("T".equals(buObject.getAutoCreateLotConfiguration()) && 
+        if ( itemMaster != null && "T".equals(buObject.getAutoCreateLotConfiguration()) &&
                 "T".equals(buObject.getWorkOrderAsLotCode()) &&
                 "T".equals(snSetup.getActivateTraceItemConfig()) &&
                 "T".equals(itemMaster.getConfigurationRequired()) && 
