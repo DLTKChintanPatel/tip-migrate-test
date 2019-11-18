@@ -1,4 +1,4 @@
-// LINT_TAG 804A67AB7722047C92B6907CCA53603052E2EC4EB0ECAFDDF071EC2F58D4DCE8
+// LINT_TAG B8841895DDD3FC875BD6D008501BEC56F0EED97E92F161766E55A447FAA2EE97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -48,6 +48,7 @@ import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -668,8 +669,15 @@ public class TCMInventoryMasterService {
                 if (allocationStatus.getTransactionType().equals("P")) {
                     SnLowerLevel insertSnLowerLevel = snLowerLevel;
                     SnLowerLevel newSnLowerLevel = new SnLowerLevel();
-                    insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
+                    SnLowerLevelExt newSnLowerLevelExt = new SnLowerLevelExt();
                     BeanUtils.copyProperties(insertSnLowerLevel, newSnLowerLevel);
+                    if(insertSnLowerLevel.getSnLowerLevelExt() != null) {
+                        PropertyHelper.copyProperties(insertSnLowerLevel.getSnLowerLevelExt(), newSnLowerLevelExt, new String[]{"snLowerLevelPk", "snLowerLevel"});
+                    } else {
+                        insertSnLowerLevel.setSnLowerLevelExt(new SnLowerLevelExt());
+                        insertSnLowerLevel.getSnLowerLevelExt().setSnLowerLevel(insertSnLowerLevel);
+                    }
+                    insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
                     insertSnLowerLevel.setLotCode(inventory.getLotCode());
                     insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeExpiration(inventory.getShelfLifeExpirationDate());
                     insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeWipExpiration(inventory.getShelfLifeWipExpirationDate());
@@ -679,7 +687,11 @@ public class TCMInventoryMasterService {
 
                     if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) > 0) {
                         newSnLowerLevel.setLlsn(0);
-                        newSnLowerLevel.getSnLowerLevelExt().setSnLowerLevelPk(0);
+                        newSnLowerLevel.setSnLowerLevelPk(0);
+                        if(newSnLowerLevel.getSnLowerLevelExt() != null) {
+                            newSnLowerLevel.setSnLowerLevelExt(newSnLowerLevelExt);
+                            newSnLowerLevelExt.setSnLowerLevel(newSnLowerLevel);
+                        }
                         newSnLowerLevel.setLlSerialNumber(null);
                         newSnLowerLevel.setLotCode(null);
                         tcmInventoryDAO.saveSnLowerLevel(newSnLowerLevel, true);    
