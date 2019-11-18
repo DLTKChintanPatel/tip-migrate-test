@@ -1,4 +1,4 @@
-// LINT_TAG C292B63CCA3E67026722484AADD4B5C70E8CEFCA6089C0114CF31D852BF99F5F
+// LINT_TAG 3896318528DC03F2BF258DA971A6D98D4D89113E931408D96FB410781601DEF9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1748,7 +1748,7 @@ public class InterfaceToTipQaDAO {
                     }
 
                     GItemMaster routingInfo = stgWorkOrderDAO.getRouteInfo(stgWorkOrder.getPartNumber(), businessUnit);
-                    boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(workOrder, routingInfo);
+                  //  boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(workOrder, routingInfo);
                     if (!routingExists && stgWorkOrder.getPartNumber() != null  && routingInfo != null) {
                           //  Long routeRev = stgWorkOrderDAO.getTemplateRouteRev(routingInfo.getRouteCodeSn(), businessUnit);
 
@@ -1761,7 +1761,7 @@ public class InterfaceToTipQaDAO {
                         workOrder.setWorkOrderType("P");
                         workOrder.setWorkOrderStatus("REL");
                         workOrder.setRouteType("S");
-                        workOrder.setRouteReleased("F");
+                        workOrder.setRouteReleased("T");
                         workOrder.setTemplateRouteNumberUsed(0L);
                         workOrder.setAdddate(dateUtils.getDate());
                         workOrder.setOrderQty(stgWorkOrder.getOrderQty());
@@ -1798,7 +1798,7 @@ public class InterfaceToTipQaDAO {
                         }
                         workOrder.setRouteRev(workOrder.getRouteRev() + 1);*/
                         
-                        if (!newRecord && shouldRunOperationStepsAgent) {
+                        if (!newRecord) {
                             workOrder.setRouteRev(workOrder.getRouteRev() + 1);
                             gWorkOrderOperationStepsDAO.updateRouteRev(workOrder.getWorkOrder(), workOrder.getRouteRev());
                         }
@@ -1849,7 +1849,7 @@ public class InterfaceToTipQaDAO {
                     GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
                     boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster);
-                    if (shouldRunOperationStepsAgent) {
+                    if (!shouldRunOperationStepsAgent) {
                         continue;
                     }
                     Boolean newWorkOrderRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
@@ -2137,7 +2137,7 @@ public class InterfaceToTipQaDAO {
     }
 
     private boolean shouldRunWoRoutingForMfg(GWorkOrders gWorkOrders, GItemMaster itemMaster) throws SQLException {
-        boolean shouldRunWORoutingForMfgPlan = true;
+        boolean shouldRunWORoutingForMfgPlan = false;
         
         List<String> businessUnitList = new ArrayList<>();
         businessUnitList.add(gWorkOrders.getBusinessUnit());
@@ -2145,7 +2145,6 @@ public class InterfaceToTipQaDAO {
 
         GItemMasterExt gItemMasterExt = itemDAO.getItemMasterExt(gWorkOrders.getPartNumber(), gWorkOrders.getBusinessUnit());
         if (itemMaster != null && gItemMasterExt != null && !StringHelper.isNullorEmpty(gItemMasterExt.getManufacturingPlanRequired()) && gItemMasterExt.getManufacturingPlanRequired().equals("T")) {
-            shouldRunWORoutingForMfgPlan = false;
             List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), gWorkOrders.getAlternate(), businessUnitList);
             if (!woManufacturingList.isEmpty()) {
                 WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
