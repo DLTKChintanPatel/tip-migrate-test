@@ -1,4 +1,4 @@
-// LINT_TAG 7F67B85BDB6500E5846FD19011E6595D171FA684468031DDC339F826FC022B18
+// LINT_TAG 82C353CE34EFC6AC1AF9C94E12FCE22FBA62767C1980031B677922B80D824A33
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -111,6 +111,7 @@ class DepartmentFindFormController {
     }
 
     clickDepartmentOkFunction() {
+        angular.element('#departmentQuery').modal('hide');
         let dataGrid = getGridInstance(this.departmentListGridContainer);
         let selectedRows = dataGrid.getSelectedRowsData();
         parentScope.departmentFindFormGridClickOK(selectedRows);
@@ -127,6 +128,7 @@ class DepartmentFindFormController {
 }
 
 export function openDepartmentFindForm(pageScope) {
+    angular.element('#departmentQuery').modal('show');
     angular.element('#departmentQuery').trigger('click');
     parentScope = pageScope;
     openTab(event, 'findDepartmentQuery');
