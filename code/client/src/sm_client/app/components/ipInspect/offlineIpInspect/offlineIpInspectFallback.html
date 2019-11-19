@@ -48,16 +48,16 @@
     <link href="/assets/global/plugins/bootstrap/css/bootstrap.min.css" rel="stylesheet" type="text/css" />
 	
     <script>
-            // var content = JSON.parse(localStorage.getItem("offlineIpInspect"));
-			// $('#offline').html(content);
-			// document.title = "offlineIpInspect";
-
+            var content = JSON.parse(localStorage.getItem("offlineIpInspect"));
+			$('#offline').html(content);
+		
+			// $('#offline').load('/app/components/ipInspect/offlineipInspect/offlineIpInspect.html');
+			document.title = "offlineIpInspect";
 
     	$(document).ready(function(){	 
-				$('#offline').load('/app/components/ipInspect/offlineipInspect/offlineIpInspect.html');
-
+			
 				$('#saveButton').click( function(){
-					if($('#amsn').val() != "Select Sequence Number"){
+					if($('#ipsn').val() != "Select Sequence Number"){
 						checkConnection();
 					}
 				});
@@ -69,7 +69,7 @@
 					var url = window.location.href;
 					var fields = url.split("/");
 					var loginUrl = '';
-					if (fields[1].toLowerCase() === 'localhost') {
+					if (fields[2].toLowerCase().startsWith('localhost')) {
 						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
 					} else {
 						loginUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/sm/login";
@@ -104,7 +104,7 @@
 					var fields = url.split("/");
 					var loginUrl = '';
 					var ipInspectUrl = '';
-					if (fields[1].toLowerCase() === 'localhost') {
+					if (fields[2].toLowerCase().startsWith('localhost')) {
 						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
 						ipInspectUrl = fields[0] + "//" + fields[1] + fields[2] + "/index.spa.html#!/app/ipinspect/offlineipinspect";
 					} else {
