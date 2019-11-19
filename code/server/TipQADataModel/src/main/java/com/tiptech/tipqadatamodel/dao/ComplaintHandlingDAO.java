@@ -1,4 +1,4 @@
-// LINT_TAG E635B57612BB71E923A7AF9A8953BDDEBC102E7C7DE78C39AC49595613395527
+// LINT_TAG A4A460AD6E2038F7A8D676F289565A2A67164582DD3C5905EF0E0EB8418A5388
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1325,7 +1325,7 @@ public class ComplaintHandlingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 73;
+                int i = 75;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
