@@ -1,4 +1,4 @@
-// LINT_TAG A2974805BE80D8A5E89541348162156BCF295C801C98CD3293B0732A05DBC169
+// LINT_TAG F10194E82E9662DC3C92468B3892FF1111CA8F15A9610D61813A78CD1A4FA6FA
 'use strict';
 
 class RiAuditTrailService {
@@ -299,6 +299,12 @@ class RiAuditTrailService {
             "alignment": 'center',
             "dataField": 'whoModified',
             "caption":   lang.REVISED_BY
+        },
+        {
+            "alignment": 'center',
+            "dataField": 'dateModified',
+            "dataType":  'datetime',
+            "caption":   lang.DATE_REVISED
         },
         {
             "alignment": 'center',
