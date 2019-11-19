@@ -372,8 +372,6 @@
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtMaster.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtMasterHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtMasterUsage.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtMemoHist.hbm.xml"/>
-    <mapping resource="com/tiptech/tipqadatamodel/domain/GtMemoText.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtPreventMaintenance.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtPreventMaintenanceHist.hbm.xml"/>
     <mapping resource="com/tiptech/tipqadatamodel/domain/GtProgramToLogin.hbm.xml"/>
@@ -688,7 +686,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWorkOrder.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgVendor.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgVendorSites.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GContract.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgAsl.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgAslStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgCustomerSiteContacts.hbm.xml"/>
@@ -711,7 +708,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWorkOrderRouteHeader.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IntSnTransTmp.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgWorkOrderOperationSteps.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/StgAslStatus.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgLocationCodes.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgReceiver.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/StgSerialNum.hbm.xml"/>
@@ -723,7 +719,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GLoggedInUsers.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcTracePopupHeader.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcTracePopupDetail.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GDllForms.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/MaterialExpirSupOverride.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpNumCustDataCalcHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/RiNumCustDataCalcHist.hbm.xml"/>
@@ -748,7 +743,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GLotTransactions.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GEmailMsgWeb.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/IpSampLevelHist.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/SfeWorkOrderPriority.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeRptTypeRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmTypeExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CfgWorkOrdersExclusion.hbm.xml"/>
