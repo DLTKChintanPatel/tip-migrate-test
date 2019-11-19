@@ -35,7 +35,7 @@
                     <label style="float:right">{{ vm.vari[0].ASSET_FAMILY}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6 has-feedback" ng-disabled="vm.domain.viewOnly">
-                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' ng-model="vm.domain.selectedListRow.toolFamily" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"><span ng-click="vm.openAssetFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
+                    <input type="text" ng-disabled='vm.userData.gtData.gtAccessMap.GTfrmGageRRAnalysis231.accessType != "E"' maxlength="80" ng-model="vm.domain.selectedListRow.toolFamily" class="form-control" capitalize="true" ng-change="vm.markChanged()" name="none" autocomplete="off"><span ng-click="vm.openAssetFamilyFindFormModal()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                 </div>
                 <div class="col-md-2 col-sm-6">
                     <label style="float:right">{{ vm.vari[0].CHARECTERISTIC}}</label>
