@@ -19,6 +19,7 @@ import java.util.Date;
  */
 public class GtLocationResponseDTO extends BaseDTO {
 
+    private long gtLocationPk;
     private String location;
     private String locationDesc;
     private String stockRoom;
@@ -121,5 +122,15 @@ public class GtLocationResponseDTO extends BaseDTO {
     public void setAlternateGtLocationContact(String alternateGtLocationContact) {
         this.alternateGtLocationContact = alternateGtLocationContact;
     }
+
+    public long getGtLocationPk() {
+        return gtLocationPk;
+    }
+
+    public void setGtLocationPk(long gtLocationPk) {
+        this.gtLocationPk = gtLocationPk;
+    }
+    
+    
 
 }

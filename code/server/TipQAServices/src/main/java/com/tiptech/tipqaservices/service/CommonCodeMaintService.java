@@ -2317,6 +2317,7 @@ public class CommonCodeMaintService {
             gtLocationResponseDTO.setDateRevised(sr.getDateRevised());
             gtLocationResponseDTO.setRevisedBy(sr.getRevisedBy());
             gtLocationResponseDTO.setBusinessUnit(sr.getBusinessUnit());
+            gtLocationResponseDTO.setGtLocationPk(sr.getGtLocationPk());
             stockroomList.add(gtLocationResponseDTO);
         }
         response.setGtLocationList(stockroomList);
@@ -2327,7 +2328,7 @@ public class CommonCodeMaintService {
         GtLocationResponseDTO response = new GtLocationResponseDTO();
         GtLocation gtLocation = null;
         List<String> businessUnits = businessUnitService.getChildrenOrParentBusinessUnits(req.getBusinessUnit());
-        gtLocation = gtLocationDAO.duplicateStockRoomLocation(req.getLocation(), businessUnits);
+        gtLocation = gtLocationDAO.duplicateStockRoomLocation(req.getLocation(), businessUnits, req.getGtype(), req.getStockRoom());
         if(gtLocation != null && req.isIsNew()) {
             response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
             response.setMessage("DUPLICATE_STOCK_ROOM_LOCATION_CODE");
@@ -2340,6 +2341,14 @@ public class CommonCodeMaintService {
                 gtLocation.setRevisedBy(userInfo.getLoginId());
                 gtLocationDAO.saveOrUpdateStockRoomLocation(gtLocation, req.isIsNew());
             } else {
+                GtLocation gtLocationFromDb = gtLocationDAO.getStockRoomLocation(req.getGtLocationPk());
+                if( !isNull(gtLocation) && (!gtLocationFromDb.getStockRoom().equals(gtLocation.getStockRoom()) 
+                        || !gtLocationFromDb.getGtype().equals(gtLocation.getGtype())) 
+                        && gtLocationFromDb.getGtLocationPk() != gtLocation.getGtLocationPk()){
+                        response.setMessageType(EnumTypes.MESSAGE_TYPE.INFO);
+                        response.setMessage("DUPLICATE_STOCK_ROOM_LOCATION_CODE");
+                        return response;
+                }
                 String[] ignoreProps = {"gtLocationPk"};
                 copyProperties(req, gtLocation, ignoreProps);
                 gtLocation.setRStatus(req.getStatus());
