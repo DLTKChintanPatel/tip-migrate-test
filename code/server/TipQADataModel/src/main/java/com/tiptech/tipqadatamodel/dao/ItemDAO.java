@@ -2039,6 +2039,10 @@ public class ItemDAO extends BaseDAO {
             sql.append(" AND (TRACE_BY_WORK_ORDER = :traceByWorkOrder) ");
         }
         
+        if(!isNullorEmpty(request.getTraceByShelfLife())){
+            sql.append(" AND (TRACE_BY_SHELF_LIFE = :traceByShelfLife) ");
+        }
+        
         if(!isNullorEmpty(request.getTraceByUid())){
             sql.append(" AND (TRACE_BY_UID = :traceByUid) ");
         }
