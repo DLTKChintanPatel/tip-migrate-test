@@ -1,4 +1,4 @@
-// LINT_TAG F0CDF826281B17E46E48D27C5CF12199429CAD415758DE1B1658BCBED1EEE038
+// LINT_TAG 3B5A2FE59F9390EC59624F45D6FEE808E805E8A072651722B55982579FCF75EF
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1850,13 +1850,14 @@ public class InterfaceToTipQaDAO {
 
                         gWorkOrder.setRoutingFromHost("T");
                         gWorkOrder.setRouteReleased("T");
-                        gWorkOrder.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed());
-                        //gWorkOrder.setTemplateRoutingSeqIdUsed(); // todo need to set this field
-                        gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
-                        gWorkOrder.setTemplateRouteNumberUsed(stgWorkOrderRouteHeader.getTemplateRouteNumberUsed());
-                        gWorkOrder.setMrpRouteRev(stgWorkOrderRouteHeader.getMrpRouteRev());
-                        gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
-                        gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+                        //need not to populate this fields
+                        //gWorkOrder.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed());
+                        //gWorkOrder.setTemplateRoutingSeqIdUsed();
+                        //gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
+                        //gWorkOrder.setTemplateRouteNumberUsed(stgWorkOrderRouteHeader.getTemplateRouteNumberUsed());
+                        //gWorkOrder.setMrpRouteRev(stgWorkOrderRouteHeader.getMrpRouteRev()); //todo need to populate this field
+                        //gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        //gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
 
                         Long routeRev =  gWorkOrder.getRouteRev();
                         gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
@@ -2162,7 +2163,6 @@ public class InterfaceToTipQaDAO {
         routeListDTO.setrStatus("A");
         List<RoutingListDTO> routeListResponse = gRouteCodeDAO.getRouteCodeQuery(routeListDTO, businessUnitList);
         if(!routeListResponse.isEmpty()) {
-            workOrderNew.setRoutingFromHost("T");
             workOrderNew.setRouteReleased("T");
             workOrderNew.setTemplateRouteCodeUsed(routeListResponse.get(0).getRouteCode());
             workOrderNew.setTemplateRoutingSeqIdUsed(routeListResponse.get(0).getRoutingSequenceId());
