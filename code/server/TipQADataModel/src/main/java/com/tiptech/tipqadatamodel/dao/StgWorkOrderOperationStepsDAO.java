@@ -1,4 +1,4 @@
-// LINT_TAG CF351111802BF9BEF40385F4EEB0F94F5BDD9481FA8CC00E15FC515042D205B8
+// LINT_TAG A95CEBB8508B5A1ADA0A42DA3D64D124E3AE307A0957CD9D908EEE8E718EE5AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
