@@ -313,9 +313,9 @@ class caListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'caEffectivity',
-                "dataType":  'string',
-                // "dataType":  "date",
+                "dataField": 'caDateEff',
+                // "dataType":  'string',
+                "dataType":  "date",
                 "caption":   lang.DATE_EFFECTIVE
             },
             {
