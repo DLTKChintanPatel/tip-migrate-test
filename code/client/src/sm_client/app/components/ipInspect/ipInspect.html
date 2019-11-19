@@ -8,7 +8,7 @@
                 : &nbsp; {{vm.domain.ipSelectRow.ipsn}}</div>
         
             <div class="pull-right">
-                <button id="offlineButton" ng-click="vm.clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" ng-disabled="vm.isOfflineDisabled()">
+                <button id="offlineButton" ng-click="vm.clickOfflineIpRecords()" class="btn btn-primary btn-md" name="button" ng-disabled="vm.isOfflineDisabled()" ng-if="vm.vari[0].IP_OFFLINE_ENABLED == 'TRUE'">
                     <i class="fa fa-dashboard"></i>
                 </button>
                 <button class="btn btn-md btn-primary" ng-attr-title="{{vm.vari[0].INITIATE}}" ng-disabled="!vm.domain.ipSelectRow || vm.domain.ipSelectRow.inspStatus != 'W' " ng-click="vm.initiateIPModal()">

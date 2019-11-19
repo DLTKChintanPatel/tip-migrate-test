@@ -1,4 +1,4 @@
-// LINT_TAG EF5443E659CA28F20500AD93E69F026EF829C7102508CDC1ADEC75CA053B0870
+// LINT_TAG 7A34566420AFF1EF290D320B1E229651AF0BA2535324DDD12C66CD745830392D
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -126,24 +126,6 @@ class OfflineIpInspectController extends IpInspectController {
                         self.messageDialogBoxService.show(reason, self.enums.MESSAGE_DIALOG_BOX.OK);
                     }
                 });
-            };
-        };
-
-        var openNonConformance = indexedDB.open("nonconformanceCreationDTO", 1);
-
-        openNonConformance.onsuccess = function(e) {
-            var db = e.target.result;
-            var tx = db.transaction(ipsn, "readwrite");
-            var store = tx.objectStore(ipsn);
-
-            var request = store.getAll();
-            request.onsuccess = function(e) {
-                var nonconformanceDtoList = request.result[0];
-                // for (var i=0;i<nonconformanceDtoList.length;i++){
-                self.saveCreatedNc(nonconformanceDtoList, self).then(data => {
-                    db.deleteObjectStore(ipsn);
-                });
-                // }
             };
         };
     }

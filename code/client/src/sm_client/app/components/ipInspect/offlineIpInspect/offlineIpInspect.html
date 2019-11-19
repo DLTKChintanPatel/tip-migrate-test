@@ -1,9 +1,14 @@
 
 <div id="offlineIpInspectParentId" class="white-bk">
-    <div  id="offline">
+    <div id="offline">
+        <style>
+            .highlight { background-color: #307abb; }
+            .capitalize { text-transform: uppercase; }
+        </style>
+        <div id="ipInspect">
             <div class="row">
                 <div id="type" class="col-xs-2">
-                    <img src="images/default.png" alt="logo" class="img-responsive">
+                    <img src="/images/default.png" alt="logo" class="img-responsive">
                     <div id="inspectionType"><b>Inspection Type:</b> </div>
                 </div>
                 <div  class="col-xs-3"></div>
@@ -129,7 +134,6 @@
                                 <th>Piece</th>
                                 <th>Variable Actual</th>
                                 <th>Pass/Fail</th>
-                                <th>FAI Complete</th>
                                 <th>Min</th>
                                 <th>Max Limit</th>
                                 <th>Target</th>
@@ -153,12 +157,6 @@
                 <div class="panel-heading text-center">Criteria Result Remarks</div>
                 <div class="panel-body white-bg">
                     <textarea style="width:100%;" rows="5" id="criteriaResults"></textarea>
-                </div>
-            </div>
-            <div class="panel panel-default">
-                <div class="panel-heading text-center">Result / Traceability No.</div>
-                <div class="panel-body white-bg">
-                    <textarea style="width:100%;" rows="1" id="criteriaResultsTraceabilityNo"></textarea>
                 </div>
             </div>
             <div class="panel panel-default">
@@ -188,7 +186,7 @@
                             <div id="inspectResultsQuantityNcrNew"><b>New Nonconforming Quantity:</b></div>
                             <div id="inspectResultsInspectedBy"><b>Inspected By:</b></div>
                         </div>
-                     </div>
+                    </div>
                 </div>
             </div>
             <div class="panel panel-default">
@@ -268,10 +266,460 @@
                     </div>
                 </div>
             </div>
+            <div class="fixed-footer-button">
+                <div class="div-display-inline"> 
+                    <button id="createNcButton" class="btn btn-primary btn-md" type="button" name="button" onclick="openNcTypeSelectModal()" disabled=true>Create NC</button>
+                </div>
+                <div class="div-display-inline"> 
+                    <button id="cancelButton" class="btn btn-primary btn-md" type="button" name="button" onclick="cancelIpInspect()" ng-click="vm.cancelIpInspect()">Cancel</button>
+                </div>
+                <div class="div-display-inline" style="margin-left:15px">
+                    <button id="saveButton" class="btn btn-primary btn-md" type="button" name="button" onclick="saveCriteriaRow()" ng-click="vm.saveIpInspect()">Save</button>
+                </div>
+            </div>
+        </div>
+        <div id="nc">
+            <div class="row">
+                <div id="type" class="col-xs-2">
+                    <img src="/images/default.png" alt="logo" class="img-responsive">
+                </div>
+                <button class="pull-right btn btn-md btn-primary" onclick="saveNcEdits()">
+                        DONE
+                </button>
+            </div>
+            <div class="Header-drawable-wrapper">
+                <ul class="nav nav-tabs" role="tablist">
+                    <li id="identification" role="presentation" ui-sref-active="active" style="max-width:12em">
+                        <a id="identificationA" class="inner_tab wrap-lablel"
+                            aria-controls="tab_disposition" role="tab">
+                                NC Identification
+                            </a>
+                    </li>
+                    <li id="discrepancy" role="presentation" ui-sref-active="active" style="max-width:12em">
+                        <a id="discrepancyA" class="inner_tab wrap-lablel"
+                            aria-controls="tab_disposition" role="tab">
+                                NC Discrepancy
+                            </a>
+                    </li>
+                </ul>
+            </div>
+            <div id="identificationTab">
+                <div class="panel panel-default">
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>NC Summary</label>
+                                <input id="ncSummary" class="form-control   input-sm" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Work Order</label>
+                                <input id="workOrder" class="form-control  input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Receiver Number</label>
+                                <input id="ncRecNum" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>PO Number</label>
+                                <input id="ncPo" class="form-control capitalize  input-sm" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>PO Line Number</label>
+                                <input type="number" id="ncLn" class="form-control   input-sm">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Release Number</label>
+                                <input type="number" id="releaseNum" class="form-control   input-sm">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Supplier</label>
+                                <input id="ncSupplier" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Site Code</label>
+                                <input id="siteCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Work Supervisor</label>
+                                <input id="workSupervisor" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Supplier Part Number</label>
+                                <input id="ncSupPn" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Mfg Part Number</label>
+                                <input id="mfgPartNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Operation Code</label>
+                                <input id="operationCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Step Order</label>
+                                <input type="number" id="stepOrder" class="form-control   input-sm" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Sub Step Order</label>
+                                <input type="number" id="stepOrderSub" class="form-control   input-sm" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Work Center</label>
+                                <input id="workCenter" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Work Center Description</label>
+                                <input id="workCenterDesc" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Author</label>
+                                <input id="ncInspector" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Date Created</label>
+                                <input type="date" id="ncDateCreat" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Due Date</label>
+                                <input type="date" id="dueDate" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Priority</label>
+                                <input id="ncDocumentPriority" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    
+                <div class="panel panel-default">
+                    <div class="panel-heading text-center">Quantity</div>
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Lot</label>
+                                <input type="number" id="ncLotQty" class="form-control   input-sm" maxlength="50" min=0>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Inspected</label>
+                                <input type="number" id="ncQtyInsp" class="form-control   input-sm" maxlength="50" min=0>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Nonconforming</label>
+                                <input type="number" id="ncQtyNc" class="form-control   input-sm" maxlength="50" min=0>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+        
+                <div class="panel panel-default">
+                    <div class="panel-heading text-center"><b>Item Details</b></div>
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Number</label>
+                                <input id="ncPn" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Description</label>
+                                <input id="ncPnDesc" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Revision</label>
+                                <input id="ncPnRev" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Commodity Code</label>
+                                <input id="ncCommodity" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>End Use Part/Model Number</label>
+                                <input id="ncModelNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Criticality</label>
+                                <input id="ncPartCriticality" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Family</label>
+                                <input id="partFamily" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Moisture Sensitivity</label>
+                                <input id="mslLevel" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Unit Of Measure</label>
+                                <input id="unitOfMeasure" class="form-control   input-sm" maxlength="50" readonly>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Product Group</label>
+                                <input id="productGroup" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Product Sub Group</label>
+                                <input id="productSubgroup" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>End Item Serial Number</label>
+                                <input id="ncEndItemSn" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Buyer</label>
+                                <input id="ncBuyer" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Planner</label>
+                                <input id="planner" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Customer</label>
+                                <input id="customerNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Customer NC Number</label>
+                                <input id="customerNcnumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Drawing Number</label>
+                                <input id="ncDrawNum" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Drawing Revision</label>
+                                <input id="ncDrawRev" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Reference Document</label>
+                                <input id="ncReferenceDoc" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Manufacturer</label>
+                                <input id="manufacturer" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Contract</label>
+                                <input id="ncContract" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Project</label>
+                                <input id="ncProject" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Priority Rating</label>
+                                <input id="ncPriority" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Sales Order Number</label>
+                                <input id="salesOrderNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Sales Order Line Number</label>
+                                <input id="salesOrderLineNumber" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Process Code</label>
+                                <input id="processCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>FRACAS Identifier</label>
+                                <input id="fracasIdentifier" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Program Code</label>
+                                <input id="ncProgramcode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Location Code</label>
+                                <input id="ncLocation" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Factory Code</label>
+                                <input id="ncFactoryCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Tool Number</label>
+                                <input id="ncToolNum" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Procedure Code</label>
+                                <input id="gtCommRefNum" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Bin Location Code</label>
+                                <input id="binLocationCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Failuer Chain</label>
+                                <input id="ncFailChain" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Failuer Chain Level</label>
+                                <input id="ncFailChainLvl" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Module Code</label>
+                                <input id="modLinkFrom" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Sequence Number</label>
+                                <input id="modLinkSn" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>DM Document Rev</label>
+                                <input id="dmDocRev" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Originating Work Order</label>
+                                <input id="originatingWorkOrder" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Split from NC number</label>
+                                <input id="splitFromNc" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div id="discrepancyTab">
+                <div class="panel panel-default">
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Letter</label>
+                                <input id="ncLetter" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Highest Letter</label>
+                                <input id="letterHighest" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Defect Code</label>
+                                <input id="defectCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Quantity</label>
+                                <input type="number" id="lineQty" class="form-control   input-sm">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Defect Quantity</label>
+                                <input type="number" id="defectQty" class="form-control   input-sm">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Predisposition</label>
+                                <input id="disposition" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Defect Location</label>
+                                <input id="defectLocation" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Cause Code</label>
+                                <input id="causeCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Process Code</label>
+                                <input id="processCode" class="form-control   input-sm capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>CA Number</label>
+                                <input id="canumber" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Revised By</label>
+                                <input id="loginid" class="form-control   input-sm capitalize" maxlength="50" readonly>
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Date Revised</label>
+                                <input type="ndate" id="operationCode" class="form-control   input-sm" maxlength="50" readonly>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                    
+                <div class="panel panel-default">
+                    <div class="panel-heading text-center">SUBASSY/COMPONENT PART INFORMATION</div>
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Part Number</label>
+                                <input id="dispPn" class="form-control input-sm  capitalize" maxlength="50">
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Serial Number</label>
+                                <input id="dispPnSn" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Reference Designator</label>
+                                <input id="referenceDesignator" class="form-control   input-sm capitalize" maxlength="50">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="panel panel-default">
+                    <div class="panel-body white-bg">
+                        <div class="row">
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Nonconformance Discrepancy Description</label>
+                                <textarea style="width:100%;" rows="5" id="ncDesc"></textarea>
+                            </div> 
+                            <div class="col-sm-12 col-md-3 col-lg-3">
+                                <label>Investigation</label>
+                                <textarea style="width:100%;" rows="5" id="ncInvestigation"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
             <script>
-               
-               
-                
+                $('#discrepancyTab').hide();
+                $('#identificationA').on('click', function(){
+                    console.log("Clicked I ");
+                    $('#identificationTab').show();
+                    $('#discrepancyTab').hide();
+                });
+                $('#discrepancyA').on('click', function(){
+                    console.log("Clicked D ");
+                    $('#identificationTab').hide();
+                    $('#discrepancyTab').show();
+				});
+            </script>
+        </div>
+        <script>
+            
+                $('#nc').hide();
                 var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
                 window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
                 window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
@@ -322,7 +770,7 @@
                 }
 
                 $("#ncTypeListTable").on('click', '.clickable-row',function(e){
-                    $(this).addClass('active').siblings().removeClass('active');
+                    $(this).addClass('highlight').siblings().removeClass('highlight');
                     selectedNcType = e.currentTarget.id;
                     $('#ncTypeListOk').attr("disabled", false);
                 });
@@ -337,7 +785,7 @@
 
 
                 $("#criteriaTable").on('click', '.clickable-row',function(e){
-                    $(this).addClass('active').siblings().removeClass('active');
+                    $(this).addClass('highlight').siblings().removeClass('highlight');
                     var target = e.currentTarget.id;
                     if(tableRow != null){
                         saveCriteriaRowInList(tableRow);
@@ -407,7 +855,6 @@
                     criteriaList[row].piece = $('#piece'+row).val();
                     criteriaList[row].measure = parseInt($('#variable'+row).val());
                     criteriaList[row].attribute = $('#passFail'+row).val();
-                    criteriaList[row].faiComplete = $('#faiComplete'+row).val() ? "T" : "F";
                     criteriaList[row].passQty = parseInt($('#passQty'+row).val());
                     criteriaList[row].failQty = parseInt($('#failQty'+row).val());
                     criteriaList[row].operationStatus = $('#operationStatus'+row).val();
@@ -440,7 +887,6 @@
                                 inspectData.specificCriteriaDTOList[row].piece = criteriaList[row].piece;
                                 inspectData.specificCriteriaDTOList[row].measure = criteriaList[row].measure;
                                 inspectData.specificCriteriaDTOList[row].attribute = criteriaList[row].attribute;
-                                inspectData.specificCriteriaDTOList[row].faiComplete = criteriaList[row].faiComplete;
                                 inspectData.specificCriteriaDTOList[row].passQty = criteriaList[row].passQty;
                                 inspectData.specificCriteriaDTOList[row].failQty = criteriaList[row].failQty;
                                 inspectData.specificCriteriaDTOList[row].operationStatus = criteriaList[row].operationStatus;
@@ -451,32 +897,34 @@
                     }
                     tableRow = null;
                     openCriteria();
-
                 }
 
-                // function openAuditRemarks(){
-                //     var amsn = $('#amsn').val();
-                //     var open = indexedDB.open(amsn,1);
+                    // function openAuditRemarks(){
+                    //     var amsn = $('#amsn').val();
+                    //     var open = indexedDB.open(amsn,1);
 
-                //     open.onsuccess = function(e) {
-                //         var db = e.target.result;
-                //         var tx = db.transaction(amsn, "readwrite");
-                //         var store = tx.objectStore(amsn)
+                    //     open.onsuccess = function(e) {
+                    //         var db = e.target.result;
+                    //         var tx = db.transaction(amsn, "readwrite");
+                    //         var store = tx.objectStore(amsn)
 
-                //         var getRemarks = store.get("auditRemarks");
-                        
-                //         getRemarks.onsuccess = function(){
+                    //         var getRemarks = store.get("auditRemarks");
                             
-                //             $('#auditRemarks').val(getRemarks.result.text);
-                //         }
-                        
+                    //         getRemarks.onsuccess = function(){
+                                
+                    //             $('#auditRemarks').val(getRemarks.result.text);
+                    //         }
+                            
 
-                //     }   
-                // }
+                    //     }   
+                    // }
 
                 function openCriteria(){
 
                     var ipsn = $('#ipsn').val();
+                    if(ipsn == "Select Sequence Number") {
+                        return;
+                    }
                     var open = indexedDB.open(ipsn,1);
                     $('#criteriaCodes').empty();
 
@@ -566,12 +1014,11 @@
                                     '</td><td>'+ '<input type="text" id="piece'+i+'" size="4" value='+ isNull(criteriaList[i].piece)+'>' +
                                     '</td><td>'+ '<input type="number" id="variable'+i+'" min="0" max="9999" value='+ isNumberNull(criteriaList[i].measure)+'>' +
                                     '</td><td>'+ '<select id="passFail'+i+'" class="form-control update-view"></select>' +
-                                    '</td><td>'+ '<input type="checkbox" id="faiComplete'+i+ '" value='+ isTrueFalse(criteriaList[i].faiComplete) +'>' +
                                     '</td><td>'+ isNull(criteriaList[i].specMin) +
                                     '</td><td>'+ isNull(criteriaList[i].specMax) +
                                     '</td><td>'+ isNull(criteriaList[i].target) +
-                                    '</td><td>'+ '<input type="number" id="passQty'+i+'" min="0" max="9999" value='+ isNumberNull(criteriaList[i].passQty)+'>' +
-                                    '</td><td>'+ '<input type="number" id="failQty'+i+'" min="0" max="9999" value='+ isNumberNull(criteriaList[i].failQty)+'>' +
+                                    '</td><td>'+ '<input type="number" id="passQty'+i+'" min="0" max="999" value='+ isNumberNull(criteriaList[i].passQty)+'>' +
+                                    '</td><td>'+ '<input type="number" id="failQty'+i+'" min="0" max="999" value='+ isNumberNull(criteriaList[i].failQty)+'>' +
                                     '</td><td>'+ '<select id="operationStatus'+i+'" class="form-control update-view"></select>' +
                                     '</td><td>'+ '<select id="defectCode'+i+'" class="form-control update-view"></select>' +
                                     '</td></tr>');
@@ -591,7 +1038,7 @@
                                 }
                                 var tableLength = $('#criteriaCodes').length;
                                 if(tableLength >= 1){
-                                    $('#0').addClass('active').siblings().removeClass('active');
+                                    $('#0').addClass('highlight').siblings().removeClass('highlight');
                                     fillMemoText(0);
                                 }
                             }
@@ -728,7 +1175,7 @@
                         // this.entryStateParams.ipsn = this.ipRecordData.ipsn;
                     }
                 }
-                
+                    
                 function openNcQtySelectModal() {
                     $('#ncQtySelect').modal('show');
                     $('#ncLotQty').val(inspectionData.ipRec.lotQty);
@@ -744,7 +1191,7 @@
                     nonconformanceListDto.ncQty = $('#ncQty').val();
                     createNewNCFromIP();
                 }
-                
+                    
                 function createNewNCFromIP () {
                     let params = {
                         "ncnumber":          "",
@@ -791,22 +1238,18 @@
                             var inspectData =  getInspectionDetail.result;
                             inspectData.nonconformanceListDto = params;
                             var updateCriteria = store.put(inspectData,"inspectDetails");
+                            openCriteria();
+                            $('#ipInspect').hide();
+                            $('#nc').show();
                         }
                     }
                 }
 
+                function saveNcEdits() {
+                    $('#nc').hide();
+                    $('#ipInspect').show();
+                }
             </script>
-        <div class="fixed-footer-button">
-            <div class="div-display-inline"> 
-                <button id="createNcButton" class="btn btn-primary btn-md" type="button" name="button" onclick="openNcTypeSelectModal()" disabled=true>Create NC</button>
-            </div>
-            <div class="div-display-inline"> 
-                <button id="cancelButton" class="btn btn-primary btn-md" type="button" name="button" onclick="cancelIpInspect()" ng-click="vm.cancelIpInspect()">Cancel</button>
-            </div>
-            <div class="div-display-inline" style="margin-left:15px">
-                <button id="saveButton" class="btn btn-primary btn-md" type="button" name="button" onclick="saveCriteriaRow()" ng-click="vm.saveIpInspect()">Save</button>
-            </div>
-        </div>
-        </div> 
-    </div>
+    </div> 
+</div>
 

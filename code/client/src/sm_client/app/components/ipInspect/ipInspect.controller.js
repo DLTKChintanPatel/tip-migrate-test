@@ -1,4 +1,4 @@
-// LINT_TAG 6DC55B016E8CF6AD6A1045989DB0EC46F8F6EDE3410CD1CCCF47F46D89EB423F
+// LINT_TAG BA1313509D8F5568E52AB60EAB53F4A53049C0FA59CB96FFCC1A03D273EA9692
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -49,6 +49,10 @@ class IpInspectController extends ComponentController {
         this.domain.IPAccess = this.userData.menuAccessMap.IPfrmIpInspect4.accessType;
         $log.info( "IPAccess: ", this.domain.IPAccess );
 
+        if (!this.vari) {
+            this.initLanguage($timeout);
+        }
+
         this.$stateParams = $stateParams;
         $log.info( "IPInspect Constructor for[", name, "]" );
         if ( this.$stateParams.ipSelectRow ) {
@@ -95,8 +99,10 @@ class IpInspectController extends ComponentController {
 
         this.ipInspectGridData = [];
         this.ncGridData = [];
-        this.ipInspectGridConfig = this.getMyGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
-        this.ncGridConfig = this.getMyGridConfig( this.getNCGridColumns( this.vari[0] ) );
+        this.timeout(() => {
+            this.ipInspectGridConfig = this.getMyGridConfig( this.getIPInspectGridColumns( this.vari[0] ) );
+            this.ncGridConfig = this.getMyGridConfig( this.getNCGridColumns( this.vari[0] ) );
+        }, 0);
     }
 
     getIpPwAdmin () {
