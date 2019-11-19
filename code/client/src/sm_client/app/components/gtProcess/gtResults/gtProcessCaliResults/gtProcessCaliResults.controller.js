@@ -95,7 +95,7 @@ class GtProcessCaliResultsController extends GtResultController {
         this.calibResultDataModified = false;
         this.calibResultDataModified = false;
         this.domain.recordEdited = false;
-        this.completeLabel = this.domain.gtType.calScreenDesc + " " + this.vari[0].COMPLETE;
+        this.completeLabel = this.domain.gtType.calScreenDesc ?  (this.domain.gtType.calScreenDesc + " " + this.vari[0].COMPLETE) : this.vari[0].COMPLETE;
         this.getNcPwadmin();
         this.loadData();
         this.getStandardToolNumbers();
@@ -1405,7 +1405,7 @@ class GtProcessCaliResultsController extends GtResultController {
                         this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
                         angular.element('#gtCalibResultsWarningModal').modal('show');
                     } else {
-                        if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete === "T") {
+                        if (data.gtCalRecord && data.gtCalRecord.calComplete && data.gtCalRecord.calComplete == "T") {
                             this.downloadCertReport();
                         } else {
                             this.warningMessage = this.vari[0].ENTER_VALID_CLOSED_GTSN;

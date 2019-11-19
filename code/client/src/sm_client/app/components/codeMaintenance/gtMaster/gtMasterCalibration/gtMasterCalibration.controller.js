@@ -648,7 +648,7 @@ class GTMasterCalibrationController extends GTMasterController {
             {
                 "id":                      "toolFamily",
                 "elementType":             "searchableinput",
-                "displayLabelID":          "TOOL_FAMILY",
+                "displayLabelID":          "ASSET_FAMILY",
                 "isVisible":               true,
                 "drawRedBorder":           false,
                 "isReadOnly":              false,

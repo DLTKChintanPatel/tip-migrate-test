@@ -6,7 +6,7 @@
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-12">
                         <div class="margin-btn-rows" style="margin-top:2px;margin-bottom: 30px"> 
-                            <label>{{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.proprietary" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                            <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.proprietary" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}</span></label>
                         </div>
                         <div class="margin-btn-rows has-feedback">
                             <label>{{vm.vari[0].COUNTRY_CODE}} </label><span><input type="text" class="form-control" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.countryCode" capitalize="true" name="none" autocomplete="off"><span ng-disabled="vm.isScreenReadOnly" ng-click="vm.openCountryCodeFind()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)" class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span></span>
@@ -29,7 +29,7 @@
                         </div>
                         <div class="margin-btn-rows has-feedback">
                             <div ng-hide="vm.itemMasterRecord.tcmOverConsumptionVld == 'N'">
-                                <label>{{vm.vari[0].SEND_PLANNER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.sendBuyerMatOverConsNotif" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                                <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.sendBuyerMatOverConsNotif" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].SEND_PLANNER_MATERIAL_OVER_CONSUMPTION_NOTIFICATION}}</span></label>
                             </div>
                         </div>
                     </div>
@@ -43,22 +43,22 @@
                 <span style="padding:0 !important">{{vm.vari[0].PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].OPEN_IP_TRANSACTION_EXIST}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenIp" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenIp" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].OPEN_IP_TRANSACTION_EXIST}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].OPEN_NCS_EXIST}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenNc" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseOpenNc" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].OPEN_NCS_EXIST}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseMissingConfig" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseMissingConfig" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseIncompConfig" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseIncompConfig" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseDeviceConfig" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseDeviceConfig" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseRoutedQty" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.prvntWoCloseRoutedQty" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}}</span></label>
                     </div>
                 </div>
             </div>
@@ -103,19 +103,19 @@
                 <span style="padding:0 !important">{{vm.vari[0].RI_PLANNING}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].MAKE}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemMake" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemMake" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].MAKE}}</span></label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].BUY}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemBuy" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemBuy" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].BUY}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].CFE_GFE}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemCfeGfe" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.itemCfeGfe" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].CFE_GFE}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].INSPECTION_REQUIRED}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.inspRequired" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.inspRequired" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].INSPECTION_REQUIRED}}</span></label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].RI_PLANNING_REQUIRED}} </label> <span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.riPlanningRequired" ng-true-value="'T'" ng-false-value="'F'" ></span>
+                        <label><span> <input type="checkbox" ng-change="vm.dataChanged()" ng-disabled="vm.isScreenReadOnly" ng-model="vm.itemMasterRecord.riPlanningRequired" ng-true-value="'T'" ng-false-value="'F'" >{{vm.vari[0].RI_PLANNING_REQUIRED}}</span></label>
                     </div>
                 </div>
             </div>

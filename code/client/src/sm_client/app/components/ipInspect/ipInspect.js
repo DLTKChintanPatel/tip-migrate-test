@@ -1,4 +1,4 @@
-// LINT_TAG 9873A322D41B3EACF615EB05C53EA9B7B18E47D49826C8B72DA9E202EA10C046
+// LINT_TAG 94E7D203431719F8FCEBA7E9B5516B9195A5A8D34C1788AE33B71A5294E9048A
 'use strict';
 import angular from 'angular';
 import 'angular-ui';
@@ -30,6 +30,7 @@ import ipInspectList from './ipInspectList/ipInspectList';
 import ipInspectIdent from './ipInspectIdent/ipInspectIdent';
 import ipInspectInspect from './ipInspectInspect/ipInspectInspect';
 import ipInspectResult from './ipInspectResult/ipInspectResult';
+import offlineIpInspect from './offlineIpInspect/offlineIpInspect';
 
 import ipInspectDomain from './ipInspect.domain';
 import ipInspectService from './ipInspect.svc';
@@ -45,7 +46,8 @@ let ipInspectModule = angular.module( 'app.ipinspect', [
     ipInspectInspect.name,
     ipInspectIdent.name,
     ipInspectList.name,
-    messageDialogBox.name
+    messageDialogBox.name,
+    offlineIpInspect.name
 ] )
     .config( ( $stateProvider, $urlRouterProvider )=>{
         $urlRouterProvider.otherwise( '/' );

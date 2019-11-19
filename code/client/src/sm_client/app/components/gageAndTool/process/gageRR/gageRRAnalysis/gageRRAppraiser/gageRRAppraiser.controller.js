@@ -174,7 +174,7 @@ class GageRRAppraiserController extends GageRRController {
     partNumberFindFormGridClickOK ( row ) {
         angular.element( '#partNumberQuery' ).modal( 'hide' );
         if(row && row[0].partNumber){
-            this.domain.headerData.partNumber = row[0].partNumber;
+            this.domain.details[this.idx].partNumber = row[0].partNumber;
         }
     }
 
