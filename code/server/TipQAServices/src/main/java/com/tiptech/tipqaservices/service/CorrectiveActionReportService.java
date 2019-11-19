@@ -1,4 +1,4 @@
-// LINT_TAG 6EFE6FE86E61E9590D6E65276625D7A1AC5346EEA351BCE7CB60E01257A6960D
+// LINT_TAG B26188402E9F42150A940DED2E4D75E26F8812C1D1AC43B71C49E3C81DE9D737
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -76,11 +76,11 @@ import com.tiptech.tipqaservices.dto.CaReportRequestDTO;
 import com.tiptech.tipqaservices.dto.CaTaskPlanReportDTO;
 import com.tiptech.tipqaservices.dto.CaTypesForReportResponseDTO;
 import com.tiptech.tipqaservices.dto.MemoRequestDTO;
-import com.tiptech.tipqaservices.dto.MemoResponseDTO;
 import com.tiptech.tipqaservices.dto.ReportResponseDTO;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.File;
+import java.io.FileInputStream;
 import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -263,8 +263,10 @@ public class CorrectiveActionReportService {
             reportType.setCloseText(StringHelper.filterMemoTextForPdf(memoService.getMemoText(session, new MemoRequestDTO("CA", "A", reportType.getCloseMtsn(), reportType.getBusinessUnit()), reportType.getBusinessUnit(), false).getMemoHtml()));
         }
         
+        String webAppContextPath = context.getRealPath("");
+        String allSentFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"AllSent.pdf";
+        
         if(request.getReportOption().equals("selectedCurCa") || ((request.getReportOption().equals("allCaInCq") && request.getCasnList().size() == 1) || (request.getReportOption().equals("selectedCa") && request.getCasnList().size() == 1))) {
-            String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
             HashMap<String, byte[]> attatchmentsList = new HashMap<>();
             JasperPrint jasperPrint = this.fillJasperReport(session, compiledReportFilePath, request, reportType, attatchmentsList); 
@@ -326,12 +328,14 @@ public class CorrectiveActionReportService {
                 }
                 if(!emailSent) {
                     response = responsePdf;
-                    unsent++;
+                } else {
+//                    FileInputStream allSent = new FileInputStream(allSentFilePath);
+//                    response.setAttachment(allSent.readAllBytes());
+                    response.setFilename("AllSent.pdf");            
                 }
             }
             
         } else if (request.getReportOption().equals("allCaInCq") || request.getReportOption().equals("selectedCa")) {            
-            String webAppContextPath = context.getRealPath("");
             String compiledReportFilePath = webAppContextPath + File.separator+"WEB-INF"+File.separator+"reports"+File.separator+"caProcessReport" + File.separator + "caProcessReport.jasper";
             String reportTempFolder = webAppContextPath + "WEB-INF"+File.separator+"reports"+File.separator+"CaProcReport";
             File parentFolder = new File(webAppContextPath + "WEB-INF"+File.separator+"reports");
@@ -399,6 +403,10 @@ public class CorrectiveActionReportService {
                     if (zipFile.exists()) {
                         FileUtils.forceDelete(zipFile);
                     }
+                } else {
+//                    FileInputStream allSent = new FileInputStream(allSentFilePath);
+//                    response.setAttachment(allSent.readAllBytes());
+                    response.setFilename("AllSent.pdf");    
                 }
             }            
         } else if(request.getReportOption().equals("listOfAllCa")) {

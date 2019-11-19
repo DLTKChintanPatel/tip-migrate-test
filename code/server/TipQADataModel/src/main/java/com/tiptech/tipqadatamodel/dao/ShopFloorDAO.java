@@ -1,4 +1,4 @@
-// LINT_TAG 78C04D58997082ED443A79B219BDAC09F26FFFCB9A3942E5F67B802FC4CD6584
+// LINT_TAG DF36490600A4807F72B8AB1DC7365CCBEF1186DB1BD8CEA4D645AE05B470DD1E
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1891,11 +1891,11 @@ public class ShopFloorDAO extends BaseDAO {
         cr.add(Restrictions.eq("component", request.getPartNumber()));
             cr.add(Restrictions.eq("workOrder", request.getWorkOrder()));
         cr.add(Restrictions.eq("llComponentBomConfigId", request.getLlComponentBomConfigId()));
-        if(!Objects.isNull(request.getHostOrganization())) {
-            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
-        } else {
-            cr.add(Restrictions.isNull("hostOrganization"));
-        }
+//        if(!Objects.isNull(request.getHostOrganization())) {
+//            cr.add(Restrictions.eq("hostOrganization", request.getHostOrganization()));
+//        } else {
+//            cr.add(Restrictions.isNull("hostOrganization"));
+//        }
         if (request.getProjectId() != null) {
             cr.add(Restrictions.eq("projectId", request.getProjectId()));
         }

@@ -44,5 +44,8 @@
         <property name="enableLowerTraceConfEmail" type="string">
             <column length="1" name="ENABLE_LOWER_TRACE_CONF_EMAIL" not-null="true" default="F"/>
         </property>
+        <property name="notifyTemplate" type="string">
+            <column length="100" name="NOTIFY_TEMPLATE"/>
+        </property>
     </class>
 </hibernate-mapping>

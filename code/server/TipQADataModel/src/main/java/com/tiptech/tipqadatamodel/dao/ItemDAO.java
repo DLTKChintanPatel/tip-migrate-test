@@ -1,4 +1,4 @@
-// LINT_TAG F1EB6F3925FD5CF7872E82ADB3AAE3A8A3A2B13F5BBF54D7541BC0E1D0700F22
+// LINT_TAG A50C7F5F75D8F574834841BF81256A5F32FE7CB31EF3F9E65D339CAC722FF846
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -296,7 +296,9 @@ public class ItemDAO extends BaseDAO {
         sb.append(" LEFT JOIN G_ITEM_MASTER_EXT ");
         sb.append("        ON (SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER)  ");
         sb.append("        AND (G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST))   ");
-        sb.append(" LEFT JOIN (SELECT BUSINESS_UNIT, LL_COMPONENT_BOM_CONFIG_ID, SUM(QTY_ISSUED) TOTAL_ISSUED_QUANTITY FROM G_WORK_ORDERS_PICK_LIST GROUP BY LL_COMPONENT_BOM_CONFIG_ID, BUSINESS_UNIT) G_WORK_ORDER_PICK_LIST_2 ");
+        sb.append(" LEFT JOIN (SELECT BUSINESS_UNIT, LL_COMPONENT_BOM_CONFIG_ID, SUM(QTY_ISSUED) TOTAL_ISSUED_QUANTITY FROM G_WORK_ORDERS_PICK_LIST"
+                                + " WHERE R_STATUS = 'A' "
+                                + " GROUP BY LL_COMPONENT_BOM_CONFIG_ID, BUSINESS_UNIT) G_WORK_ORDER_PICK_LIST_2 ");
         sb.append("        ON (SN_LOWER_LEVEL.LL_COMPONENT_BOM_CONFIG_ID = G_WORK_ORDER_PICK_LIST_2.LL_COMPONENT_BOM_CONFIG_ID)  ");
         sb.append("        AND (G_WORK_ORDER_PICK_LIST_2.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST))   ");
         return sb;
@@ -2904,7 +2906,8 @@ public class ItemDAO extends BaseDAO {
         Session session = sessionFactory.getCurrentSession();
         StringBuilder sql = new StringBuilder(200);
         sql.append(" SELECT up.UL_PART_NUMBER, item.PART_DESC, up.UL_PART_REV, item.EXTERNALLY_MANAGED, item.PART_CRITICALITY_CODE, up.WHO_MODIFIED, up.DATE_MODIFIED, up.BOM_REVISION, \n " +
-                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN, up.BUSINESS_UNIT \n " +
+                " up.HOST_ORGANIZATION, up.ALTERNATE, up.WORK_ORDER, up.BOM_CONFIG_ID, up.LINE_REPLACEABLE_UNIT, up.CUSTOMER_REPORTABLE, up.UL_PART_PLANNER, up.ULSN, up.BUSINESS_UNIT, \n " +
+                " up.UL_REV \n " +
                 " FROM SN_BOM_UPPER up \n " +
                 " LEFT JOIN G_ITEM_MASTER item ON item.PART_NUMBER = up.UL_PART_NUMBER and item.BUSINESS_UNIT = up.BUSINESS_UNIT \n " +
                 " WHERE 1 = 1 \n " +
@@ -2961,6 +2964,7 @@ public class ItemDAO extends BaseDAO {
             result.setUlPartPlanner((String) temp[14]);
             result.setUlsn(((Number) temp[15]).longValue());
             result.setBusinessUnit((String) temp[16]);
+            result.setUlRev(!isNull(temp[17]) ? new BigDecimal(temp[17].toString()) : null);
             response.add(result);
         }
         return response;
@@ -3489,7 +3493,7 @@ public class ItemDAO extends BaseDAO {
     }
     
     @Transactional
-    public List<SnBomLower> getSnBomLowersWithSameLLPart(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, String llRefDesignator, Long hostItemId) {
+    public List<SnBomLower> getSnBomLowersWithSameLLPart(long llUlsn, BigDecimal ulRev, String llPartNumber, BigDecimal llOrder, String businessUnit, Long hostItemId) {
         Session session = sessionFactory.getCurrentSession();
 
         Criteria cr = session.createCriteria(SnBomLower.class);
@@ -3497,12 +3501,6 @@ public class ItemDAO extends BaseDAO {
         cr.add(Restrictions.eq("ulRev", ulRev));
         cr.add(Restrictions.eq("llOrder", llOrder));
         cr.add(Restrictions.eq("llPartNumber", llPartNumber));
-
-        if (llRefDesignator == null) {
-            cr.add(Restrictions.isNull("llRefDesignator"));
-        } else {
-            cr.add(Restrictions.eq("llRefDesignator", llRefDesignator));
-        }
 
         cr.add(Restrictions.eq("businessUnit", businessUnit));
 

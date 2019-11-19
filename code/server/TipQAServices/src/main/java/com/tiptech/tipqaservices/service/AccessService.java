@@ -1,4 +1,4 @@
-// LINT_TAG D709308DD81791388B0EBD2FBCF7E67F5F96A8E6645E956E77EB3342AE770F37
+// LINT_TAG B018BC9F178AECECDED2A502EB288D5FC7639493531FDDFF5E135F42B024CC67
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -425,10 +425,10 @@ public class AccessService {
             mdPwadmin = new MdPwadmin();
             mdPwadmin.setBusinessUnit(request.getBusinessUnit());
             mdPwadmin.setSecurityGroup(request.getSecurityGroup());
-            mdPwadmin.setAlwEditMfgPlan("F");
-            mdPwadmin.setAlwPriorRlsPlan("F");
-            mdPwadmin.setAlwRmvHold("F");
-            mdPwadmin.setAlwAssocMfgPlan("F");
+//            mdPwadmin.setAlwEditMfgPlan("F");
+//            mdPwadmin.setAlwPriorRlsPlan("F");
+//            mdPwadmin.setAlwRmvHold("F");
+//            mdPwadmin.setAlwAssocMfgPlan("F");
             mdPwadmin.setAlwAddRequirement("F");
             mdPwadmin.setAllowApprovalOverride("F");
             mdPwadmin.setAlwEditWorkOrder("F");
