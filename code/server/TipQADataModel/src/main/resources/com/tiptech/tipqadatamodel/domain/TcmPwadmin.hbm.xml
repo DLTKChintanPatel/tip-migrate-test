@@ -34,13 +34,13 @@
             <column name="ALLOW_INVENTORY_ITEM_SPLIT" length="1" not-null="true"/>
         </property>
         <property name="allowTransAllocLabWork" type="string">
-            <column name="ALLOW_TRANS_ALLOC_LAB_WORK" length="1" not-null="true" default="F"/>
+            <column name="ALLOW_TRANS_ALLOC_LAB_WORK" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="allowEntryShelflifeExpdate" type="string">
-            <column name="ALLOW_ENTRY_SHELFLIFE_EXPDATE" length="1" not-null="true" default="F"/>
+            <column name="ALLOW_ENTRY_SHELFLIFE_EXPDATE" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="allowEntryRemRoomMins" type="string">
-            <column name="ALLOW_ENTRY_REM_ROOM_MINS" length="1" not-null="true" default="F"/>
+            <column name="ALLOW_ENTRY_REM_ROOM_MINS" length="1" not-null="true" default="'F'"/>
         </property>
     </class>
 </hibernate-mapping>
