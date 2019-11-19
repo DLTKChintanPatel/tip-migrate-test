@@ -177,7 +177,7 @@
                             <div class="col-sm-6">
                                 <input type="text" class="form-control"  ng-change="vm.dataChanged()" ng-disabled="!vm.domain.setScreenAccess()" ng-model="vm.domain.selectedListRow.notifyTemplate"/>
                                 <span ng-click="vm.openNotificationTemplateFind()"
-                                    ng-hide="vm.screenIsViewOnly"
+                                    ng-hide="!vm.domain.setScreenAccess()"
                                     style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                     class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                             </div>

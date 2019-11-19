@@ -1,4 +1,4 @@
-// LINT_TAG 78A19779046B5C94F4A1F13E8D616BAAEE9F32B225C0F297CED4FE6C8A34FC4
+// LINT_TAG 3AE83C378BA25BF9AE8B2158D6B1A131C415F3B2288FE793FE1A0BA4FB974ABE
 'use strict';
 import $log from 'hlog';
 import ReceivingInspectionController from '../../receivingInspection.controller';
@@ -15,7 +15,7 @@ let childScope;
 
 class RiAuditTrailController extends ReceivingInspectionController {
     constructor(RiAuditTrailService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $location, $timeout, receivingInspectionService, messageDialogBoxService) {
-        super("RiAuditTrail", RiAuditTrailService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout)
+        super("RiAuditTrail", RiAuditTrailService, dataService, $state, receivingInspectionDomain, $stateParams, $q, $scope, $timeout);
         this.scope = $scope;
         this.location = $location;
         this.$state = $state;
@@ -37,18 +37,21 @@ class RiAuditTrailController extends ReceivingInspectionController {
 
     viewAuditTrail() {
         let params = {
-            risn: this.modalParams.risn,
-            businessUnit: this.modalParams.businessUnit
+            "risn":         this.modalParams.risn,
+            "businessUnit": this.modalParams.businessUnit
         };
         this.RiAuditTrailService.getRiRecordAuditList(params).then(data => {
-            if(data.message) {
+            if (data.message) {
                 this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
                 this.riIdentAuditGridData = data.auditList;
-                let params1 = {
-                    receiverNum: this.modalParams.receiverNum,
-                    businessUnit: this.modalParams.businessUnit
+                for (let item of this.riIdentAuditGridData) {
+                    item.dateModified = item.dateModified ? this.frmtDateDetailedToDate(item.dateModified) : null;
                 }
+                let params1 = {
+                    "receiverNum":  this.modalParams.receiverNum,
+                    "businessUnit": this.modalParams.businessUnit
+                };
                 this.RiAuditTrailService.getRiTransactHistList(params1).then(data1 => {
                     if (data1.message) {
                         this.messageDialogBoxService.show(this.getVariMessage(data.message), this.enums.MESSAGE_DIALOG_BOX.OK);
@@ -73,7 +76,7 @@ class RiAuditTrailController extends ReceivingInspectionController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
         gridConfig.export = {
-            enabled: false
+            "enabled": false
         };
         gridConfig.grouping = {
             "autoExpandAll": false
@@ -82,12 +85,12 @@ class RiAuditTrailController extends ReceivingInspectionController {
             "visible": false
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
+            "mode": 'infinite'
+        };
         gridConfig.height = 250;
         gridConfig.width = "100%";
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource": 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -95,17 +98,16 @@ class RiAuditTrailController extends ReceivingInspectionController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.riIdentAuditGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
-            if(!selectedRows || selectedRows.length == 0) {
+            if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows(this.riIdentAuditGridData[0], false);
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( this, this.riIdentAuditGridContainer, this.riIdentAuditGenericName );
-        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(
-            e, 
-            this, 
-            this.riIdentAuditGridContainer, 
-            this.riIdentAuditGenericName, 
-            this.gridConfigList, 
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e,
+            this,
+            this.riIdentAuditGridContainer,
+            this.riIdentAuditGenericName,
+            this.gridConfigList,
             this.vari[0]);
 
         return gridConfig;
@@ -119,7 +121,7 @@ class RiAuditTrailController extends ReceivingInspectionController {
         gridConfig.wordWrapEnabled = true;
         gridConfig.allowColumnReordering = true;
         gridConfig.export = {
-            enabled: false
+            "enabled": false
         };
         gridConfig.grouping = {
             "autoExpandAll": false
@@ -128,12 +130,12 @@ class RiAuditTrailController extends ReceivingInspectionController {
             "visible": false
         };
         gridConfig.scrolling = {
-            mode: 'infinite'
-        }
+            "mode": 'infinite'
+        };
         gridConfig.height = 250;
         gridConfig.width = "100%";
         gridConfig.bindingOptions = {
-            dataSource: 'vm.results',
+            "dataSource": 'vm.results',
         };
         let superOnContentReady = gridConfig.onContentReady;
         gridConfig.onContentReady = (e) => {
@@ -141,17 +143,16 @@ class RiAuditTrailController extends ReceivingInspectionController {
             superOnContentReady(e);
             let dataGrid = getGridInstance(this.riTransactAuditGridContainer);
             let selectedRows = dataGrid.getSelectedRowsData();
-            if(!selectedRows || selectedRows.length == 0) {
+            if (!selectedRows || selectedRows.length == 0) {
                 dataGrid.selectRows(this.riTransactAuditGridData[0], false);
             }
-        }
+        };
         gridConfig.stateStoring = initGridStateStoring( this, this.riTransactAuditGridContainer, this.riTransactAuditGenericName );
-        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(
-            e, 
-            this, 
-            this.riTransactAuditGridContainer, 
-            this.riTransactAuditGenericName, 
-            this.gridConfigList, 
+        gridConfig.onToolbarPreparing = (e) => getToolBarConfig(e,
+            this,
+            this.riTransactAuditGridContainer,
+            this.riTransactAuditGenericName,
+            this.gridConfigList,
             this.vari[0]);
 
         return gridConfig;

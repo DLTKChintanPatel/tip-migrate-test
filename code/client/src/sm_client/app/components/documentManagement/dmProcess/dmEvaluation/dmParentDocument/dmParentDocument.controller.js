@@ -1,4 +1,4 @@
-// LINT_TAG 17F45735A101D91C9CAF78D39E142251F4EE31FC58472399C2F60B954D629806
+// LINT_TAG B96C11628DE0DD3EDB6E68CF47A57D6025B6A3126B89C60260CD2907CD0D277D
 'use strict';
 import $log from 'hlog';
 //import dmProcessController from '../../dmProcess.controller';
@@ -1120,7 +1120,7 @@ class DmParentDocumentController extends dmEvaluationController {
     allowCheckOut() {
         return (
             !this.screenIsViewOnly &&
-            this.domain.dmData && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout &&
+            this.domain.dmData && this.domain.dmData.dmRecord && !this.domain.dmData.dmRecord.dateCheckedout && this.domain.dmData.dmRecord.dmsn &&
             this.domain.pwAdmin && this.domain.pwAdmin.allowChkinChkout == 'T' &&
             !this.domain.screenViewOnly);
     }

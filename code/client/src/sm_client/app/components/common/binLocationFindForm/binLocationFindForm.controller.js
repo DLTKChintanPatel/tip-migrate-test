@@ -1,4 +1,4 @@
-// LINT_TAG 3C9E1E476F18931201134D2E857D271DA5DE077555B5B6C69AC2DD91B7F1303E
+// LINT_TAG BEE0C14EF4B2627D4362796501ABAAC37CBB1162E2F3A72202C988D753E74F92
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -98,12 +98,12 @@ class BinLocationFindFormController {
             {
                 "alignment": 'center',
                 "dataField": 'binLocationCode',
-                "caption":   lang.CUSTOMER
+                "caption":   lang.BIN_LOCATION
             },
             {
                 "alignment": 'center',
                 "dataField": 'binLocationCodeDesc',
-                "caption":   lang.CUSTOMER_NAME
+                "caption":   lang.DESCRIPTION
             }
 
         ];

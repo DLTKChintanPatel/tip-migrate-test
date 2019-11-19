@@ -187,7 +187,8 @@
                             <label class="wrap-lablel" style="width:95px">{{vm.vari[0].CONTENT}}</label>
                             <label ng-click="vm.openZoomMemoForm(vm.closureTextElement)" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px);line-height: 20px" class="form-control-feedback glyphicon glyphicon-fullscreen"></label>
                             </span>
-                            <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardClosureModalValue"></textarea>
+                            <div id="taclosuretext" ng-model="vm.standardClosureModalValue" class="form-control form-control-static" style="height:250px; overflow: auto;" contenteditable="false"></div>
+                            <!-- <textarea class="form-control form-control-static" resize="none" rows="4" readonly ng-model="vm.standardClosureModalValue"></textarea> -->
                         </div>
                     </div>
                 </div>
