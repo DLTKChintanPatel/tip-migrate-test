@@ -746,5 +746,27 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/CaTypeRptTypeRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/AmTypeExt.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/CfgWorkOrdersExclusion.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AcMenu.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AcMenuWeb.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AmAttachHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AmAttachments.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AmAuditReport.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AmCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AmGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaFollowupHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaStatus.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaSuprecPopDetail.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/CaSuprecPopHeader.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/DmCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/DmGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardUser.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardValue.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GDllCodetypes.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GDllFormcodeRel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GDpmResults.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GEmailAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GSkillsToEmpTest.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
