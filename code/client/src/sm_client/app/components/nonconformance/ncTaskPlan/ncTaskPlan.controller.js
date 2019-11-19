@@ -1,4 +1,4 @@
-// LINT_TAG 9ABC7D6221FE08DFF8F6D42FCDABDEC4CD14170B864D9D2805918CBCF3CA0BA0
+// LINT_TAG D59E03BDE50F9953B32A30B725F7B1E2A9844D3BBC8063BAAB5F85730C6F05B5
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -1045,6 +1045,9 @@ class NcTaskPlanController extends NonconformanceController {
             let selectedRowIndex = this.ncTaskPlanGridData.indexOf( selectedRows[dataIndex] );
             this.ncTaskPlanGridData.splice( selectedRowIndex, 1 );
         }
+        for (let i = 0; i < this.ncTaskPlanGridData.length; i++) {
+            this.ncTaskPlanGridData[i].taskSequence = i + 1;
+        }
         this.saveTaskPlans( true );
     }
 
@@ -1083,49 +1086,49 @@ class NcTaskPlanController extends NonconformanceController {
 
         for ( var i = 0; i < selectedRows.length; i++ ) {
             let taskObject = {
-                "index":                 0,
-                "assignTo":              null,
-                "attachGrpTaskPlan":     selectedRows[i].attachGrpTaskPlan,
-                "attachGrpResult":       0,
-                "businessUnit":          this.userData.businessUnit,
-                "completedBy":           null,
-                "dateActionDue":         null,
-                "dateCompleted":         null,
-                "dateExtended":          null,
-                "dateInspected":         null,
-                "dateModified":          null,
-                "escsn":                 null,
-                "extendedBy":            null,
-                "inspectedBy":           null,
-                "inspectComplete":       "F",
-                "inspectCompleteBool":   false,
-                "isResultTextRevised":   "F",
-                "isTaskPlanTextRevised": selectedRows[i].ncTaskCodeText ? "T" : "F",
-                "lastEscLoginid":        null,
-                "lineNumber":            this.lineNumber ? this.lineNumber : 1,
-                "ncsn":                  this.ncRecord.ncsn,
-                "ncLetter":              this.currentLetter ? this.currentLetter : 'A',
-                "ncLetterOrd":           0,
-                "nextEscDate":           null,
-                "parentTpsn":            0,
-                "predecessorId":         0,
-                "resultMtsn":            0,
-                "revision":              1,
-                "skillLevel":            selectedRows[i].skillLevel,
-                "taskCode":              selectedRows[i].taskCode,
-                "taskComplete":          "F",
-                "taskCompleteBool":      false,
-                "taskDesc":              selectedRows[i].taskDesc,
-                "taskId":                1,
-                "taskPlanMtsn":          0,
-                "taskSequence":          ++lastSequence,
-                "tpsn":                  0,
-                "whoModified":           this.userData.loginId,
-                "resultsText":           '',
-                "taskPlanText":          selectedRows[i].ncTaskCodeText,
-                "taskPlanType":          selectedRows[i].taskPlanType,
-                "isEditable":            true,
-		        "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq
+                "index":                   0,
+                "assignTo":                null,
+                "attachGrpTaskPlan":       selectedRows[i].attachGrpTaskPlan,
+                "attachGrpResult":         0,
+                "businessUnit":            this.userData.businessUnit,
+                "completedBy":             null,
+                "dateActionDue":           null,
+                "dateCompleted":           null,
+                "dateExtended":            null,
+                "dateInspected":           null,
+                "dateModified":            null,
+                "escsn":                   null,
+                "extendedBy":              null,
+                "inspectedBy":             null,
+                "inspectComplete":         "F",
+                "inspectCompleteBool":     false,
+                "isResultTextRevised":     "F",
+                "isTaskPlanTextRevised":   selectedRows[i].ncTaskCodeText ? "T" : "F",
+                "lastEscLoginid":          null,
+                "lineNumber":              this.lineNumber ? this.lineNumber : 1,
+                "ncsn":                    this.ncRecord.ncsn,
+                "ncLetter":                this.currentLetter ? this.currentLetter : 'A',
+                "ncLetterOrd":             0,
+                "nextEscDate":             null,
+                "parentTpsn":              0,
+                "predecessorId":           0,
+                "resultMtsn":              0,
+                "revision":                1,
+                "skillLevel":              selectedRows[i].skillLevel,
+                "taskCode":                selectedRows[i].taskCode,
+                "taskComplete":            "F",
+                "taskCompleteBool":        false,
+                "taskDesc":                selectedRows[i].taskDesc,
+                "taskId":                  1,
+                "taskPlanMtsn":            0,
+                "taskSequence":            ++lastSequence,
+                "tpsn":                    0,
+                "whoModified":             this.userData.loginId,
+                "resultsText":             '',
+                "taskPlanText":            selectedRows[i].ncTaskCodeText,
+                "taskPlanType":            selectedRows[i].taskPlanType,
+                "isEditable":              true,
+                "preventPriorTaskEditSeq": selectedRows[i].preventPriorTaskEditSeq
             };
             this.ncTaskPlanGridData.push( taskObject );
         }

@@ -64,7 +64,15 @@
 			  $("#loginButton").click(doLogin);
 
 				function checkConnection(){
-					$.ajax({url: 'http://localhost:8080/TipQAWeb/sm/login',
+					var url = window.location.href;
+					var fields = url.split("/");
+					var loginUrl = '';
+					if (fields[2].toLowerCase().startsWith('localhost')) {
+						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
+					} else {
+						loginUrl = fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/sm/login";
+					}
+					$.ajax({url: loginUrl,
 									type: "HEAD",
 									timeout:1000,
 									statusCode: {
@@ -94,7 +102,7 @@
 					var fields = url.split("/");
 					var loginUrl = '';
 					var auditUrl = '';
-					if (fields[1].toLowerCase() === 'localhost') {
+					if (fields[2].toLowerCase().startsWith('localhost')) {
 						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
 						auditUrl = fields[0] + "//" + fields[1] + fields[2] + "/index.spa.html#!/app/auditprocess/offlineaudit";
 					} else {

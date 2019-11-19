@@ -1,4 +1,4 @@
-// LINT_TAG 3F19667D0F15494F31301E883599605CC714DBB8C56026D829EE258C3C1E2539
+// LINT_TAG C24693F898F8B2D2A8AE35F64EBB3308788010C2D796A46551640E6FB75C2E3B
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8392,6 +8392,10 @@ class DataService {
 
     createOrUpdateGWorkOrdersPickListRecord(params) {
         return this.doPut("/sf/updateGWorkOrdersPickList", params);
+    }
+
+    getIpOfflineInspectionDetailList(qryParms) {
+        return this.doPut('ip/offlineInspectDetailList', qryParms);
     }
 
     static factory($q, $http, restService) {

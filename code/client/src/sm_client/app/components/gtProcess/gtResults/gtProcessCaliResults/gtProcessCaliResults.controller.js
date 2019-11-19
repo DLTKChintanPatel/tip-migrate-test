@@ -1137,7 +1137,7 @@ class GtProcessCaliResultsController extends GtResultController {
             "siteCode":      "siteCode",
             "ncContract":    "owningContract",
             "ncModelNumber": "modelNum",
-            "ncLocation":    "location",
+            "ncLocation":    "locationCode",
             "ncPo":          "poNumber",
             "ncLn":          "lineNumber",
             "modLinkSn":     "gtsn",
@@ -1179,6 +1179,7 @@ class GtProcessCaliResultsController extends GtResultController {
                 "parentLines":                 evaluations, //Object(s) from where you want to copy data to NC Discrepancy
                 "propertyMap":                 propertyMap, //Map which map properties of two module
                 "currentModule":               'GT', //Module in which you are currently in
+                "screenName":                  'GT_REPAIR',
                 //letterFieldName: 'ncLetter',    //Filled name of letter eg: ncLetter, chLetter
                 "allowLetterSelect":           false, //If you want to create CA using multiple letter then true, else false
                 "defaultLine":                 evaluations[0], //allowLetterSelect is false than set the current line as default line
