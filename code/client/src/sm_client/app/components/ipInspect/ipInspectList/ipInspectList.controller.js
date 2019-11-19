@@ -1,4 +1,4 @@
-// LINT_TAG 7EB73943F7721CE1677B03C4B810D0DBEACCE6F0A44B8BB06F2F100939D15BD5
+// LINT_TAG 87FC1458BD6113C7997D06C1D179CBA909F1480C0CAF6224DAEA23F0F235E65C
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -20,7 +20,7 @@ class IpInspectListController extends IpInspectController {
         this.domain.preventIPInspectionCreation = false;
         this.domain.preventIPInspectionCompletion = false;
         this.partHoldChecks = [ this.enums.ITEM_MASTER_HOLD.BEGINIPINSPECTION, this.enums.ITEM_MASTER_HOLD.COMPLETEIPINSPECTION ];
-
+        this.firstLoad = true;
         if ( this.domain.isShopFloorIP ) {
             this.domain.externalDomain = shopfloorexecutiondomain;
             if ( this.domain.externalDomain ) {
@@ -177,6 +177,9 @@ class IpInspectListController extends IpInspectController {
             'editing.allowDeleting': false,
             'editing.allowAdding':   false,
         };
+        gridConfig.selection = {
+            "mode": 'multiple'
+        };
         gridConfig.paginate = false;
         gridConfig.scrolling.columnRenderingMode = 'virtual';
         gridConfig.scrolling.rowRenderingMode = 'virtual';
@@ -200,9 +203,16 @@ class IpInspectListController extends IpInspectController {
                     self.domain.ipSelectRow = e.component.getSelectedRowsData( 0 )[0];
                     self.domain.currentIpRecordIndex = 0;
                 }
-            } else if ( lastSelectedRow ) {
-                e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
+            } else if ( lastSelectedRow && keys.length != 0) {
+                var keysSelected =  keys.filter(row => (row.ipsn === lastSelectedRow.ipsn));
+                if (keysSelected.length == 0) {
+                    this.domain.ipSelectRow = keys[0];
+                } else {
+                    e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
+                }
                 //self.setHeaderInfo(lastSelectedRow, this.parentScope);
+            } else if ( lastSelectedRow) {
+                e.component.selectRowsByIndexes( e.component.getRowIndexByKey( lastSelectedRow ) );
             }
 
             this.domain.ipMapSource.filter( filter ? filter : null );
@@ -215,11 +225,10 @@ class IpInspectListController extends IpInspectController {
                     .done( function ( items ) {
                         $log.info( 'My filtered datasource', items );
                         self.domain.currentIpGridResults = items;
-                        if ( !self.firstLoad ) {
+                        if ( self.firstLoad ) {
                             self.domain.currentIpRecordIndex = 0;
                             self.domain.ipSelectRow = self.domain.currentIpGridResults[self.domain.currentIpRecordIndex];
                             self.changeSelectedRow();
-                        } else {
                             self.firstLoad = false;
                         }
                     } );
@@ -231,7 +240,14 @@ class IpInspectListController extends IpInspectController {
         gridConfig.onRowClick = ( e ) => {
             $log.info( 'onRowClick', e );
             if ( e.key ) {
-                self.domain.ipSelectRow = e.key;
+                let dataGrid = getGridInstance( this.gridContainer );
+                var keys = dataGrid.getSelectedRowKeys();
+                var keysSelected =  keys.filter(row => (row.ipsn === e.key.ipsn));
+                if (keysSelected.length == 0) {
+                    this.domain.ipSelectRow = keys[0];
+                } else {
+                    self.domain.ipSelectRow = e.key;
+                }
                 //self.navigateToTab();
                 this.$scope.$parent.vm.userSelectedIpRow(gridDoubleClick(e));
             }
@@ -267,6 +283,7 @@ class IpInspectListController extends IpInspectController {
                         if ( self.domain.ipInspectListGridData.length > 0 ) {
                             self.domain.ipSelectRow = null;
                             self.domain.currentIpRecordIndex = 0;
+                            self.firstLoad = true;
                         }
                     }
                 } );
@@ -305,6 +322,7 @@ class IpInspectListController extends IpInspectController {
                     if (self.domain.ipInspectListGridData.length > 0) {
                         self.domain.ipSelectRow = null;
                         self.domain.currentIpRecordIndex = 0;
+                        self.firstLoad = true;
                     }
                 }
             });
@@ -316,6 +334,7 @@ class IpInspectListController extends IpInspectController {
             });
             self.domain.ipSelectRow = null;
             self.domain.currentIpRecordIndex = 0;
+            self.firstLoad = true;
         }
     }
 
