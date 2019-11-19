@@ -20,8 +20,6 @@ class StockRoomLocationController extends CodeMaintenanceController {
 
         if ($stateParams && $stateParams.accessType && $stateParams.accessType == "E") {
             this.domain.viewOnly = false;
-        } else {
-            this.domain.viewOnly = true;
         }
 
         let self = this;
@@ -51,6 +49,7 @@ class StockRoomLocationController extends CodeMaintenanceController {
         let params = {
             "isNew":                      record.newRecord,
             "location":                   record.location,
+            "gtLocationPk":               record.gtLocationPk || 0,
             "locationDesc":               record.locationDesc,
             "stockRoom":                  record.stockRoom,
             "gtype":                      record.gtype,
@@ -69,12 +68,12 @@ class StockRoomLocationController extends CodeMaintenanceController {
             .then( data => {
                 $log.info( 'saveUpdateStockRoomLocation: ', data );
                 if ( data.message ) {
-                    this.warningMessage = this.vari[0][data.message] ? this.vari[0][data.message] : data.message;
-                    angular.element('#warningMessStockRoomLocation').modal('show');
+                    this.warningMessage = this.vari[0][data.message] || data.message;
+                    angular.element('#warningMessStockRoomLocationFormView').modal('show');
                 } else {
                     this.domain.currentSelectedRecord = data;
                     if ( this.domain.newRecord == true ) {
-                        this.domain.originalGridData.push(params);
+                        this.domain.originalGridData.push(data);
                         this.domain.currentRecordIndex = ( this.domain.originalGridData.length - 1 );
                     } else {
                         this.domain.originalGridData[this.domain.currentRecordIndex] = this.domain.currentSelectedRecord;
