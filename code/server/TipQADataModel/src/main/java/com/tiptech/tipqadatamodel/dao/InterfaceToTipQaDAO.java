@@ -1,4 +1,4 @@
-// LINT_TAG EB8C8626D8F74512DECBC293E745A5DC06E1BA1E74A9C73C202B658C7D1A44B8
+// LINT_TAG F0CDF826281B17E46E48D27C5CF12199429CAD415758DE1B1658BCBED1EEE038
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1837,22 +1837,27 @@ public class InterfaceToTipQaDAO {
                     Boolean saveResult = false;
                     GWorkOrders gWorkOrder = stgWorkOrderDAO.getWorkOrder(businessUnit, stgWorkOrderRouteHeader.getWorkOrder());
                     GItemMaster gItemMaster = stgWorkOrderDAO.getRouteInfo(gWorkOrder.getPartNumber(), businessUnit);
-                    boolean shouldRunOperationStepsAgent = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster);
-                    if (!shouldRunOperationStepsAgent) {
+                    boolean shouldAssociateERPRoutingAndSteps = shouldRunWoRoutingForMfg(gWorkOrder, gItemMaster);
+                    if (!shouldAssociateERPRoutingAndSteps) {
+                        stgWorkOrderRouteHeader.setrStatus("C");
+                        stgWorkOrderRouteHeaderDAO.saveWorkOrderRouteHeader(stgWorkOrderRouteHeader, false, logId, agentInfo, logs);
+                        stgWorkOrderOperationStepsDAO.updateRStatusForRouteHeader(stgWorkOrderRouteHeader.getWorkOrderRouteHeaderId(), stgWorkOrderRouteHeader.getBusinessUnit());
                         continue;
                     }
                     Boolean newWorkOrderRecord = !(gWorkOrder.getGWorkOrdersPk() > 0L);
                     String[] nullPropertyNames = null;
                     if(!newWorkOrderRecord) {
-                        if(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed() != null) {
-                            gWorkOrder.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed());
-                        }
-                        if(stgWorkOrderRouteHeader.getTemplateRouteRevUsed()!= null) {
-                            gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
-                        }
-                        if(stgWorkOrderRouteHeader.getTemplateRouteNumberUsed() != null) {
-                            gWorkOrder.setTemplateRouteNumberUsed(stgWorkOrderRouteHeader.getTemplateRouteNumberUsed());
-                        }
+
+                        gWorkOrder.setRoutingFromHost("T");
+                        gWorkOrder.setRouteReleased("T");
+                        gWorkOrder.setTemplateRouteCodeUsed(stgWorkOrderRouteHeader.getTemplateRouteCodeUsed());
+                        //gWorkOrder.setTemplateRoutingSeqIdUsed(); // todo need to set this field
+                        gWorkOrder.setTemplateRouteRevUsed(stgWorkOrderRouteHeader.getTemplateRouteRevUsed());
+                        gWorkOrder.setTemplateRouteNumberUsed(stgWorkOrderRouteHeader.getTemplateRouteNumberUsed());
+                        gWorkOrder.setMrpRouteRev(stgWorkOrderRouteHeader.getMrpRouteRev());
+                        gWorkOrder.setWhoModifiedRouting(EnumTypes.LOG_MESSAGE.SYSTEM.getValue());
+                        gWorkOrder.setDateModifiedRouting(dateUtils.getCurrentDBDate());
+
                         Long routeRev =  gWorkOrder.getRouteRev();
                         gWorkOrder.setRouteRev( routeRev == null ? 1L : routeRev +1L);
                         try {
@@ -2143,8 +2148,8 @@ public class InterfaceToTipQaDAO {
             shouldRunWORoutingForMfgPlan = false;
             List<WorkOrderManufacturingDTO> woManufacturingList = workOrderDAO.getWorkOrderManufacturing(gWorkOrders.getPartNumber(), itemMaster.getPartRevision(), gWorkOrders.getAlternate(), businessUnitList);
             if (!woManufacturingList.isEmpty()) {
-                WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
-                shouldRunWORoutingForMfgPlan = ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus()));
+                //WorkOrderManufacturingDTO planWithMaxRevision = woManufacturingList.get(0);
+                //shouldRunWORoutingForMfgPlan = ("APPROVED".equals(planWithMaxRevision.getPlanApprovalStatus()));
             }
         }
         return shouldRunWORoutingForMfgPlan;

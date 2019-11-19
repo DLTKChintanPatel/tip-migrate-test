@@ -1,4 +1,4 @@
-// LINT_TAG B474B9096293E9635C44693D0DB698A560A038DE54B685D2DBBC4A9A687AF7F5
+// LINT_TAG CF351111802BF9BEF40385F4EEB0F94F5BDD9481FA8CC00E15FC515042D205B8
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -208,5 +208,21 @@ public class StgWorkOrderOperationStepsDAO {
         isSuccess = true;
 
         return isSuccess;
+    }
+
+    public void updateRStatusForRouteHeader(long routeHeaderId, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("UPDATE STG_WORK_ORDER_OPERATION_STEPS ");
+        sql.append("SET R_STATUS = :successRStatus ");
+        sql.append("WHERE WORK_ORDER_ROUTE_HEADER_ID = :routeHeaderId ");
+        sql.append("AND R_STATUS = 'A' ");
+        sql.append("AND BUSINESS_UNIT = :businessUnit ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("successRStatus", "C");
+        query.setParameter("routeHeaderId", routeHeaderId);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+
     }
 }
