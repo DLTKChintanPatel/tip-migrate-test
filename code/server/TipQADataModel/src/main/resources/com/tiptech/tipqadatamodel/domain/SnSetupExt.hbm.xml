@@ -12,37 +12,37 @@
         </id>
         <one-to-one name="snSetup" constrained="true"/>
         <property name="alwDvaprSerialAccept" type="string">
-            <column length="1" name="ALW_DVAPR_SERIAL_ACCEPT" not-null="true" default="F"/>
+            <column length="1" name="ALW_DVAPR_SERIAL_ACCEPT" not-null="true" default="'F'"/>
         </property>
         <property name="showAllNonUniqTraceByRi" type="string">
-            <column length="1" name="SHOW_ALL_NON_UNIQ_TRACE_BY_RI" not-null="true" default="F"/>
+            <column length="1" name="SHOW_ALL_NON_UNIQ_TRACE_BY_RI" not-null="true" default="'F'"/>
         </property>
         <property name="pvtDvaprSerialNoAcptRidis" type="string">
-            <column length="1" name="PVT_DVAPR_SERIAL_NO_ACPT_RIDIS" not-null="true" default="F"/>
+            <column length="1" name="PVT_DVAPR_SERIAL_NO_ACPT_RIDIS" not-null="true" default="'F'"/>
         </property>
         <property name="showAllNonUniqTraceByIp" type="string">
-            <column length="1" name="SHOW_ALL_NON_UNIQ_TRACE_BY_IP" not-null="true" default="F"/>
+            <column length="1" name="SHOW_ALL_NON_UNIQ_TRACE_BY_IP" not-null="true" default="'F'"/>
         </property>
         <property name="pvtDvaprSerialNoAcptIpdis" type="string">
-            <column length="1" name="PVT_DVAPR_SERIAL_NO_ACPT_IPDIS" not-null="true" default="F"/>
+            <column length="1" name="PVT_DVAPR_SERIAL_NO_ACPT_IPDIS" not-null="true" default="'F'"/>
         </property>
         <property name="showSerialSntestInspFail" type="string">
-            <column length="1" name="SHOW_SERIAL_SNTEST_INSP_FAIL" not-null="true" default="F"/>
+            <column length="1" name="SHOW_SERIAL_SNTEST_INSP_FAIL" not-null="true" default="'F'"/>
         </property>
         <property name="evlNonroutSpcFailAsExcept" type="string">
-            <column length="1" name="EVL_NONROUT_SPC_FAIL_AS_EXCEPT" not-null="true" default="F"/>
+            <column length="1" name="EVL_NONROUT_SPC_FAIL_AS_EXCEPT" not-null="true" default="'F'"/>
         </property>
         <property name="inventoryItemNumberValidate" type="string">
-            <column length="1" name="INVENTORY_ITEM_NUMBER_VALIDATE" not-null="true" default="O"/>
+            <column length="1" name="INVENTORY_ITEM_NUMBER_VALIDATE" not-null="true" default="'O'"/>
         </property>
         <property name="shelfLifeExpireValidate" type="string">
-            <column length="1" name="SHELF_LIFE_EXPIRE_VALIDATE" not-null="true" default="O"/>
+            <column length="1" name="SHELF_LIFE_EXPIRE_VALIDATE" not-null="true" default="'O'"/>
         </property>
         <property name="shelfLifeWipExpireValidate" type="string">
-            <column length="1" name="SHELF_LIFE_WIP_EXPIRE_VALIDATE" not-null="true" default="O"/>
+            <column length="1" name="SHELF_LIFE_WIP_EXPIRE_VALIDATE" not-null="true" default="'O'"/>
         </property>
         <property name="enableLowerTraceConfEmail" type="string">
-            <column length="1" name="ENABLE_LOWER_TRACE_CONF_EMAIL" not-null="true" default="F"/>
+            <column length="1" name="ENABLE_LOWER_TRACE_CONF_EMAIL" not-null="true" default="'F'"/>
         </property>
     </class>
 </hibernate-mapping>
