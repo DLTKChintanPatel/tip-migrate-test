@@ -1,5 +1,5 @@
 
-// LINT_TAG EB301DB53801B4B1552BE6758751C4B560CABB0CA37141B78124A8C24F140892
+// LINT_TAG 22D3B54A66B0AED6B9A0240BAD53105B57ACFA827A5E552B7FDCD3854CC7ED1
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -496,7 +496,9 @@ class AssetNumberFindFormController {
 
     assetFamilyFindFormGridClickOK(selectedRow) {
         angular.element( '#assetFamilyQuery' ).modal( 'hide' );
-        this.findForm.toolFamily = selectedRow.assetFamily;
+        if (selectedRow && selectedRow[0].toolFamily) {
+            this.findForm.toolFamily = selectedRow[0].toolFamily;
+        }
     }
 
     openStockRoomLocFindForm () {
