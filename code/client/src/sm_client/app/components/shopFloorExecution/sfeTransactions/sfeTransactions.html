@@ -3,14 +3,6 @@
         <div class="white-bk" id="panelTest">
             <div class="row">
                 <div class="col-md-10">
-                    <div class="tipitem margin-betn-divs" ui-sortable="vm.sortableOptionsStandardView" ng-model="vm.standardView"
-                        style="border:none !important;margin-top:0px !important">
-                        <div ng-class="{'form-group col-xs-10 col-sm-5 col-md-3': element.width == null && element.isVisible,'form-group {{element.width}}': element.width != null && element.isVisible}"
-                            ng-if="element.isVisible" ng-repeat="element in vm.standardView">
-                            <tipqaui element="element" lang="vm.vari[0]"></tipqaui>
-                        </div>
-                        <div style="clear: both;"></div>
-                    </div>
                 </div>
                 <div class="col-md-2">
                     <div class="pull-right">
