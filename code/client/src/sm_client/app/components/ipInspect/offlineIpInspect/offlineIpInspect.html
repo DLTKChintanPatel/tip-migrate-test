@@ -147,6 +147,20 @@
                         </tbody>
                     </table>
                 </div>
+                <div class="panel-body white-bg">
+                    <button id="firstIpButton" class="btn btn-default" onclick="firstIP()">
+                        First
+                    </button>
+                    <button id="prevIpButton" class="btn btn-default"  onclick="prevIP()">
+                        Previous
+                    </button>
+                    <button id="nextIpButton" class="btn btn-default" onclick="nextIP()">
+                        Next
+                    </button>
+                    <button id="lastIpButton" class="btn btn-default" onclick="lastIP()">
+                        Last
+                    </button>
+                </div>
             </div>
             <div class="panel panel-default">
                 <div class="panel-heading text-center">Criteria Instructions</div>
@@ -710,8 +724,7 @@
                 var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
                 window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || {READ_WRITE: "readwrite"}; 
                 window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
-
-
+               
                 var openType = indexedDB.open("offlineIpInspect",1);
                 var tableRow = null;
                 var qtyMrb = null;
@@ -725,6 +738,9 @@
                 var changesIdentification = {};
                 var changesDiscrepancy = {};
                 var nonconformanceListDtoFinal = {};
+                var currentPageNo = 0;
+                var totalPage = 0;
+                var pageSize = 6;
                 $("blankLine").html('  ');
 
                 openType.onsuccess = function(e){
@@ -794,6 +810,7 @@
                     $('#criteriaResults').val("");
                     $('#criteriaInstructions').html(criteriaList[id].instructions);
                     $('#criteriaResults').val(criteriaList[id].result);
+
                 }
 
                 function isNull(record)
@@ -1032,6 +1049,8 @@
                                     $('#0').addClass('highlight').siblings().removeClass('highlight');
                                     fillMemoText(0);
                                 }
+                                totalPage = Math.floor((criteriaList.length - 1) / pageSize);
+                                showPage();
                             }
                             
                         }
@@ -1042,6 +1061,7 @@
                 }
 
                 function openNcTypeSelectModal() {
+                    showPageAllNcTypeList();
                     $('#ncTypeSelectModal').modal('show');
                 }
 
@@ -1304,9 +1324,77 @@
                     $('#identificationTab').hide();
                     $('#discrepancyTab').show();
                     populateDiscrepancy();
-				});
+                });
+                
+                function firstIP () {
+                    currentPageNo = 0;
+                    showPage();
+                }
+                
+                function nextIP () {
+                    if(currentPageNo < totalPage) {
+                        currentPageNo += 1;
+                        showPage();
+                    }
+                }
+                
+                function prevIP () {
+                    if(currentPageNo > 0) {
+                        currentPageNo -= 1;
+                        showPage();
+                    }
+                }
+                
+                function lastIP () {
+                    currentPageNo = totalPage;
+                    showPage();
+                }
+                
+                function showPage() {
+                    var firstRow = true;
+                    for (var i = 0; i < criteriaList.length; i++) {
+                        $('#'+i).hide();
+
+                        if ( Math.floor(i/pageSize) === currentPageNo) {
+                            $('#'+i).show();
+                            if (firstRow) {
+                                firstRow = false;
+                                $('#'+i).addClass('highlight').siblings().removeClass('highlight');
+                                tableRow = i;
+                                fillMemoText(tableRow);
+                                if (criteriaList[tableRow].attribute === "FAIL" && qtyMrb> 0) { //&& criteriaList[row].qtyMrb > 0) {
+                                    $('#createNcButton').attr("disabled", false);
+                                } else {
+                                    $('#createNcButton').attr("disabled", true);
+                                }
+                            }
+                        }
+                    }
+                    if (currentPageNo == 0) {
+                        $('#firstIpButton').attr("disabled", true);
+                        $('#prevIpButton').attr("disabled", true);
+                    } else {
+                        $('#firstIpButton').attr("disabled", false);
+                        $('#prevIpButton').attr("disabled", false);
+                    }
+                    if (currentPageNo == totalPage) {
+                        $('#lastIpButton').attr("disabled", true);
+                        $('#nextIpButton').attr("disabled", true);
+                    } else {
+                        $('#lastIpButton').attr("disabled", false);
+                        $('#nextIpButton').attr("disabled", false);
+                    }
+                }
+
+                function showPageAllNcTypeList() {
+                    for (var i = 0; i < ncTypeList; i++) {
+                        $('#'+i).show();
+                    }
+                }
+
 
             </script>
     </div> 
+    
 </div>
 

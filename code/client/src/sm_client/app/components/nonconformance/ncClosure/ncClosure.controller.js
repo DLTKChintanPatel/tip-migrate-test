@@ -1,4 +1,4 @@
-// LINT_TAG 1A52ADFE7B8F385745A1F70314F5063F04BE59D1CF87013C26AFC1F16C687878
+// LINT_TAG 6372E59767B592206FBA24D04D3FA9A2297764FB2B56A33471660FE9BEE05CD3
 'use strict';
 import $log from 'hlog';
 import NonconformanceController from '../nonconformance.controller';
@@ -642,7 +642,7 @@ class ncClosureController extends NonconformanceController {
         };
         this.ncClosureService.processToNextNcStatus( params )
             .then( data => {
-                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                if ( data.message && data.message != "IP_MOD_LINK_CAN_NOT_BE_COMPLETED" && data.message != "RI_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                     if (data.message == "DISPOSITION_PREVENT_CLOSURE_ON_WCL") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].DISPOSITION_PREVENT_CLOSURE_ON_WCL);
                         angular.element('#warningMess').modal('show');
@@ -659,6 +659,10 @@ class ncClosureController extends NonconformanceController {
                 } else {
                     if (data.message == "IP_MOD_LINK_CAN_NOT_BE_COMPLETED") {
                         this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].IP_MOD_LINK_CAN_NOT_BE_COMPLETED);
+                        angular.element('#warningMess').modal('show');
+                    }
+                    if (data.message == "RI_MOD_LINK_CAN_NOT_BE_COMPLETED") {
+                        this.ncScope.$emit("SET_WARNING_MESS", this.vari[0].RI_MOD_LINK_CAN_NOT_BE_COMPLETED);
                         angular.element('#warningMess').modal('show');
                     }
                     let reqParams = {

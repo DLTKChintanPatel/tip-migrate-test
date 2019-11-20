@@ -149,15 +149,18 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
     }
 
     updatememoText(commentsId) {
-        if (commentsId == '#changeComments' && !this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.changeCommentsMemoText) {
+        if (commentsId == '#changeComments' && !this.loading && this.demoModel1 != this.domain.currentSelectedRecord.changeCommentsMemoText) {
             this.domain.changeCommentsTextEdited = true;
             this.domain.currentSelectedRecord.changeCommentsMemoText = this.demoModel1;
             this.domain.recordEdited = true;
-        } else if (commentsId == '#planComments' && !this.loading && $(commentsId).html() != this.domain.currentSelectedRecord.planCommentsMemoText) {
+        } else if (commentsId == '#planComments' && !this.loading && this.demoModel2 != this.domain.currentSelectedRecord.planCommentsMemoText) {
             this.domain.planCommentsTextEdited = true;
             this.domain.currentSelectedRecord.planCommentsMemoText = this.demoModel2;
             this.domain.recordEdited = true;
         }
+        setTimeout(() => {
+            this.scope.$apply();
+        });
     }
 
     loadManufacturingPlanComments(commentsId) {
@@ -179,9 +182,11 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                         if (commentsId == '#changeComments') {
                             this.domain.changeCommentsTextEdited = false;
                             this.domain.currentSelectedRecord.changeCommentsMemoText = data.memoHtml;
+                            this.demoModel1 = data.memoHtml;
                         } else {
                             this.domain.planCommentsTextEdited = false;
                             this.domain.currentSelectedRecord.planCommentsMemoText = data.memoHtml;
+                            this.demoModel2 = data.memoHtml;
                         }
                         $(commentsId).html(data.memoHtml);
                         setTimeout(() => {
@@ -193,9 +198,11 @@ class MdManufacturingPlanFormViewController extends MdManufacturingPlanControlle
                 if (commentsId == '#changeComments') {
                     this.domain.changeCommentsTextEdited = false;
                     this.domain.currentSelectedRecord.changeCommentsMemoText = '';
+                    this.demoModel1 = "";
                 } else {
                     this.domain.planCommentsTextEdited = false;
                     this.domain.currentSelectedRecord.planCommentsMemoText = '';
+                    this.demoModel2 = "";
                 }
                 $(commentsId).html('');
             }

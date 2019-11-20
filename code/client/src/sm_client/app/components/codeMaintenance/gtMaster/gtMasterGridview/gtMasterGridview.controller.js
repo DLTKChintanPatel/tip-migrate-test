@@ -1,4 +1,4 @@
-// LINT_TAG 4B41CACDA88184FC8354BE08B087FBE160E648EEF0521202B404AA8AAE0D1BD2
+// LINT_TAG 5F4EDB249A8548C6A2EBC6B4A9E03FC1F0EC7100E6BA0E5A791190BFA6F0F129
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -7,6 +7,7 @@ import { openContractFindForm } from '../../../common/contractFindForm/contractF
 import { openCustomerFindForm } from '../../../common/customerFindForm/customerFindForm.controller';
 import { getGridInstance, initGridStateStoring, getToolBarConfig, gridDoubleClick } from './../../../grid/grid.controller';
 import { openPartNumberFindForm } from '../../../common/partNumberFindForm/partNumberFindForm.controller';
+import { openAssetFamilyFindForm } from '../../../common/assetFamilyFindForm/assetFamilyFindForm.controller';
 
 class GTMasterGridViewController extends GTMasterController {
     constructor(gtMasterGridViewService, dataService, $state, gtmasterdomain, $stateParams, $q, $scope, $location, $timeout, $compile) {
@@ -675,13 +676,14 @@ class GTMasterGridViewController extends GTMasterController {
             "owningOrganization":     this.massUpdateOwningOrganization,
             "location":               this.massUpdateLocation,
             "partNumber":             this.massUpdatePartNumber,
+            "assetFamily":            this.massUpdateAssetFamily,
             "owningContractClean":    this.owningContractClean ? true : false,
             "contractAuthDocClean":   this.contractAuthDocClean ? true : false,
             "dateAuthDocClean":       this.dateAuthDocClean ? true : false,
             "customerClean":          this.customerClean ? true : false,
             "stockRoomLocationClean": this.stockRoomLocationClean ? true : false,
             "partNumClean":           this.partNumClean ? true : false,
-
+            "assetFamilyClean":       this.assetFamilyClean ? true : false
         };
 
         this.massUpdateGtMaster(params).then(data => {
@@ -757,6 +759,18 @@ class GTMasterGridViewController extends GTMasterController {
     partNumberFindFormGridClickOK(selectedRow) {
         angular.element('#partNumberQuery').modal('hide');
         this.massUpdatePartNumber = selectedRow[0].partNumber;
+    }
+
+    openAssetFamilyFindForm () {
+        angular.element( '#assetFamilyQuery' ).modal( 'show' );
+        openAssetFamilyFindForm(this);
+    }
+
+    assetFamilyFindFormGridClickOK(selectedRow) {
+        angular.element( '#assetFamilyQuery' ).modal( 'hide' );
+        if (selectedRow && selectedRow[0].toolFamily) {
+            this.massUpdateAssetFamily = selectedRow[0].toolFamily;
+        }
     }
 }
 
