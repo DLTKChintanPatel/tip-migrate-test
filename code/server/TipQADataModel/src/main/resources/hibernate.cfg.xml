@@ -798,5 +798,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnCritAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnDefectPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GAuditHourlyCnt.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
