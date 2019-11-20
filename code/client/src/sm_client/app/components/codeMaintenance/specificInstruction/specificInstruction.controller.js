@@ -1,4 +1,4 @@
-// LINT_TAG 5F9F9A4D14E71F8F64271B294D40095EF5028A3CFA8184F86242B37BF7DF1BEA
+// LINT_TAG A28521414A73F8CF206BC1B2D42C5BCB80C96000492244CA2E5D41371C125085
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -47,7 +47,7 @@ class SpecificInstructionController extends ComponentController {
             this.mdManufacturingPlanDomain = {};
             this.hideCurrentOpFilter = true;
             hideFirstPane('specificInstructionSplitter');
-        } 
+        }
 
         this.initStateForManufacturingPlan();
     }
@@ -394,6 +394,15 @@ class SpecificInstructionController extends ComponentController {
 
     setCurrentOpFilter(flag) {
         this.domain.showCurrentOperationSelected  = flag;
+    }
+
+    triggerDelete() {
+        let warningMessage = this.vari[0].DELETE_RECORD_CONFIRM;
+        this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.YESNO).then(response => {
+            if (response == this.enums.MESSAGE_DIALOG_BOX.YES) {
+                this.deleteSpecificInstruction();
+            }
+        });
     }
 }
 

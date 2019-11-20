@@ -104,7 +104,7 @@
 					var fields = url.split("/");
 					var loginUrl = '';
 					var ipInspectUrl = '';
-					if (fields[2].toLowerCase().startsWith('localhost')) {
+					if (fields[2].toLowerCase().startsWith('localhost:3000')) {
 						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
 						ipInspectUrl = fields[0] + "//" + fields[1] + fields[2] + "/index.spa.html#!/app/ipinspect/offlineipinspect";
 					} else {

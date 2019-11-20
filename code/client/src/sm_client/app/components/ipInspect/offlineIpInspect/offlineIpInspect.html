@@ -238,7 +238,7 @@
                                 <div class="col-sm-12 form-group">
                                     <label class="control-label col-sm-5 text-right">Lot Quantity</label>
                                     <div class="col-sm-2">
-                                        <input id="ncLotQty" class="form-control input-sm" readonly></input>
+                                        <input id="ncLotQtyForm" class="form-control input-sm" readonly></input>
                                     </div>
                                 </div>    
                             </div>
@@ -246,7 +246,7 @@
                                 <div class="col-sm-12 form-group">
                                     <label class="control-label col-sm-5 text-right">Inspected Quantity</label>
                                     <div class="col-sm-2">
-                                        <input id="ncInspectionQty" type="number" min="0" class="form-control input-sm" readonly></input>
+                                        <input id="ncInspectionQtyForm" type="number" min="0" class="form-control input-sm" readonly></input>
                                     </div>
                                 </div>
                             </div>       
@@ -254,7 +254,7 @@
                                 <div class="col-sm-12 form-group">
                                     <label class="control-label col-sm-5 text-right">Nonconforming Quantity</label>
                                     <div class="col-sm-2">
-                                        <input id="ncQty" type="number" min="0" class="form-control input-sm"></input>
+                                        <input id="ncQtyForm" type="number" min="0" class="form-control input-sm"></input>
                                     </div>
                                 </div>
                             </div>
@@ -703,19 +703,6 @@
                     </div>
                 </div>
             </div>
-            <script>
-                $('#discrepancyTab').hide();
-                $('#identificationA').on('click', function(){
-                    console.log("Clicked I ");
-                    $('#identificationTab').show();
-                    $('#discrepancyTab').hide();
-                });
-                $('#discrepancyA').on('click', function(){
-                    console.log("Clicked D ");
-                    $('#identificationTab').hide();
-                    $('#discrepancyTab').show();
-				});
-            </script>
         </div>
         <script>
             
@@ -734,8 +721,11 @@
                 var inspectionData = null;
                 var nonconformanceListDto = null;
                 var user = null;
+                var isInDiscrepancy = false;
+                var changesIdentification = {};
+                var changesDiscrepancy = {};
+                var nonconformanceListDtoFinal = {};
                 $("blankLine").html('  ');
-                            
 
                 openType.onsuccess = function(e){
                     var db = e.target.result;
@@ -946,6 +936,7 @@
                             inspectionData = getInspectionDetail.result;
                             var inspectData = getInspectionDetail.result.ipRec;
                             qtyMrb = inspectData.qtyMrb;
+                            $("#businessUnit").html('<b>Business Unit: </b>' + isNull(inspectData.businessUnit));
                             $("#inspectResultsInspectionQuantity").html('<b>Inspection Quantity: </b>' + isNull(inspectData.lotQty));
                             $("#inspectResultsOpenQuantity").html('<b>Open Quantity: </b>' + isNull(inspectData.openQuantity));
                             $("#inspectResultsQuantityAccepted").html('<b>Quantity Accepted: </b>' + isNull(inspectData.qtyAccepted));
@@ -1055,13 +1046,14 @@
                 }
 
                 function createNC () {
+                    //let failedCriteriaList = getAvailableNcCriteria();
+                
                     var row = criteriaList[tableRow];
                     let serials = [];
-                    if (row.serialNumber) {
+                    if (row.serialNumber && row.serialNumber != "0") {
                         serials.push(row.serialNumber)
                     }
 
-                    //Make a list of unique serial numbers for the TraceableElements.
                     var traceableElements = [];
                     if (inspectionData.serialList.length > 0) {
                         serials.forEach( sn => {
@@ -1157,7 +1149,7 @@
                     };
                     if ( inspectionData.serialList && inspectionData.serialList.length > 0 ) {
                         //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
-                        saveNcToCreate();
+                        createNewNCFromIP();
                     } else {
                         //JPC 4/15/16 ID#32326 If non-serialized then
                         // for a single criteria fail, the nc's qty nc is the fail qty of the single criteria.
@@ -1166,7 +1158,7 @@
                         if ( nonconformanceListDto.lotQty == 1 ) {
                             nonconformanceListDto.ncQty = 1;
                             nonconformanceListDto.inspectionQty = 1;
-                            saveNcToCreate();
+                            createNewNCFromIP();
                         } else {
                             openNcQtySelectModal();
                         }
@@ -1178,22 +1170,22 @@
                     
                 function openNcQtySelectModal() {
                     $('#ncQtySelect').modal('show');
-                    $('#ncLotQty').val(inspectionData.ipRec.lotQty);
-                    $('#ncInspectionQty').val(inspectionData.ipRec.lotQty);
-                    $("#ncQty").attr({
+                    $('#ncLotQtyForm').val(inspectionData.ipRec.lotQty);
+                    $('#ncInspectionQtyForm').val(inspectionData.ipRec.lotQty);
+                    $("#ncQtyForm").attr({
                         "max" : inspectionData.ipRec.lotQty,
                         "min" : 0
                     });
                 }
                 function ncQtySelectModalClickOk() {
-                    nonconformanceListDto.lotQty = $('#ncLotQty').val();
-                    nonconformanceListDto.inspectionQty = $('#ncInspectionQty').val();
-                    nonconformanceListDto.ncQty = $('#ncQty').val();
+                    nonconformanceListDto.lotQty = $('#ncLotQtyForm').val();
+                    nonconformanceListDto.inspectionQty = $('#ncInspectionQtyForm').val();
+                    nonconformanceListDto.ncQty = $('#ncQtyForm').val();
                     createNewNCFromIP();
                 }
                     
                 function createNewNCFromIP () {
-                    let params = {
+                    nonconformanceListDtoFinal = {
                         "ncnumber":          "",
                         "businessUnit":      inspectionData.ipRec.businessUnit,
                         "loginId":           user,
@@ -1209,13 +1201,22 @@
                         "ncPnRev":           inspectionData.ipRec.partRevision,
                         "ncType":            nonconformanceListDto.ncType,
                         "ncTypeRev":         nonconformanceListDto.ncTypeRev,
-                        "ncQtyInsp":         nonconformanceListDto.lotQty,
-                        "ncQtyNc":           nonconformanceListDto.inspectionQty,
-                        "ncLotQty":          nonconformanceListDto.ncQty,
+                        "ncQtyInsp":         nonconformanceListDto.inspectionQty,
+                        "ncQtyNc":           nonconformanceListDto.ncQty,
+                        "ncLotQty":          nonconformanceListDto.lotQty,
                         "isFromSFE":         true,
                         "isIPReinspect":     inspectionData.ipRec.reinspect == "T"
                     };
 
+                    
+                    $('#ipInspect').hide();
+                    $('#nc').show();
+                    $('#discrepancyTab').hide();
+                    populateIdentification();
+                    
+                }
+
+                function saveNcEdits() {
                     var indexedDB = window.indexedDB || window.mozIndexedDB || window.webkitIndexedDB || window.msIndexedDB;
                     window.IDBTransaction = window.IDBTransaction || window.webkitIDBTransaction || window.msIDBTransaction || { "READ_WRITE": "readwrite" };
                     window.IDBKeyRange = window.IDBKeyRange || window.webkitIDBKeyRange || window.msIDBKeyRange;
@@ -1236,19 +1237,75 @@
                         var getInspectionDetail = store.get("inspectDetails");
                         getInspectionDetail.onsuccess = function(){
                             var inspectData =  getInspectionDetail.result;
-                            inspectData.nonconformanceListDto = params;
+                            if (!inspectData.nonconformanceListDto) {
+                                inspectData.nonconformanceListDto = [];
+                            }
+                            inspectData.nonconformanceListDto.push(nonconformanceListDtoFinal);
                             var updateCriteria = store.put(inspectData,"inspectDetails");
                             openCriteria();
-                            $('#ipInspect').hide();
-                            $('#nc').show();
+                            isInDiscrepancy = false;
+                            $('#nc').hide();
+                            $('#ipInspect').show();
                         }
                     }
+
                 }
 
-                function saveNcEdits() {
-                    $('#nc').hide();
-                    $('#ipInspect').show();
+                function populateIdentification() {
+                    //$('#ncSummary').val(nonconformanceListDto.ncSum);
+                    $('#workOrder').val(inspectionData.ipRec.workOrder);
+                    $('#operationCode').val(inspectionData.ipRec.operationCode);
+                    $('#ncInspector').val(user);
+                    $('#ncLotQty').val(nonconformanceListDtoFinal.ncLotQty);
+                    $('#ncQtyNc').val(nonconformanceListDtoFinal.ncQtyNc);
+                    $('#ncQtyInsp').val(nonconformanceListDtoFinal.ncQtyInsp);
+                    $('#ncPn').val(inspectionData.ipRec.partNumber);
+                    $('#modLinkFrom').val("IP");
+                    $('#modLinkSn').val(inspectionData.ipRec.ipsn);
+                    $('#originatingWorkOrder').val(inspectionData.ipRec.workOrder);
                 }
+
+                function populateDiscrepancy() {
+                    //$('#ncSummary').val(nonconformanceListDto.ncSum);
+                    $('#ncLetter').val("A");
+                    $('#letterHighest').val(String.fromCharCode(64 + nonconformanceListDtoFinal.defects.length));
+                    $('#defectCode').val(nonconformanceListDtoFinal.defects[0].defectCode);
+                    $('#lineQty').val(nonconformanceListDtoFinal.defects[0].serials.length);
+                    $('#defectQty').val(nonconformanceListDtoFinal.defects[0].failQty);
+                    $('#ncDesc').val(nonconformanceListDtoFinal.defects[0].remarks);
+                    $('#loginid').val(user);
+                }
+
+                $(".input-sm").change(function(e){
+                    var fieldChanged = e.currentTarget.id;
+                    if (!fieldChanged.toLowerCase().endsWith("form") ) {
+                        if (!isInDiscrepancy) {
+                            nonconformanceListDtoFinal[fieldChanged] = $('#' + fieldChanged).val();
+                        } else {
+                            if (fieldChanged == "ncDesc") {
+                                nonconformanceListDtoFinal.defects[0].remarks= $('#' + fieldChanged).val();
+                            } else {    
+                                nonconformanceListDtoFinal.defects[0][fieldChanged] = $('#' + fieldChanged).val();
+                            }
+                        }
+                    }
+                });
+
+                $('#identificationA').on('click', function(){
+                    console.log("Clicked I ");
+                    isInDiscrepancy = false;
+                    $('#identificationTab').show();
+                    $('#discrepancyTab').hide();
+                    populateIdentification();
+                });
+                $('#discrepancyA').on('click', function(){
+                    console.log("Clicked D ");
+                    isInDiscrepancy = true;
+                    $('#identificationTab').hide();
+                    $('#discrepancyTab').show();
+                    populateDiscrepancy();
+				});
+
             </script>
     </div> 
 </div>

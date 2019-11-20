@@ -6,7 +6,7 @@
                     <div class="col-md-10 col-sm-12">
                             <label class="ng-binding">{{ vm.vari[0].INVENTORY_STATUS }}</label>
                             <input type="text"
-                                class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
+                                maxlength="20" class="form-control ng-pristine ng-untouched ng-valid ng-empty ng-valid-maxlength"
                                 ng-change="vm.valueChanged()" ng-disabled="vm.disabledState.inventoryStatus" ng-model="vm.record.title" capitalize="true" name="none" autocomplete="off">
                     </div>
                 </div>
