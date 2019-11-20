@@ -1,149 +1,85 @@
-// LINT_TAG 2A0496E97239B0B7BA3CE86655BB853FA6B7972491F91B1869B92AE6B2E6107C
+// LINT_TAG C1A57265726BF4AE6873D2C9F698D7EEB0AB4C9B7390D49F1BA19BE26616E20B
 package com.tiptech.tipqaweb.controller.codemaintenance;
 
-import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryStatusDTO;
 import com.tiptech.tipqadatamodel.util.EnumTypes;
-import com.tiptech.tipqaservices.error.ResourceNotFound;
-import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
+import com.tiptech.tipqaservices.dto.TCMInventoryStatusListRequestDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryStatusListResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMInventoryStatusResponseDTO;
 import com.tiptech.tipqaservices.service.TCMCodeMaintenanceService;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.exception.ConstraintViolationException;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.MethodArgumentNotValidException;
-import javax.validation.Valid;
-import java.util.ArrayList;
-import java.util.List;
-import org.springframework.web.bind.annotation.ExceptionHandler;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
-import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
 
-@Controller
-@ResponseBody
-@RequestMapping(path = "tcm/cm/inventoryStatus")
-@SuppressWarnings("Duplicates")
+@RestController(value = "TCMInventoryStatusController")
 public class TCMInventoryStatusController {
-    private final static Logger logger = LogManager.getLogger(TCMInventoryStatusController.class);
-    private final TCMCodeMaintenanceService service;
-
+    
+    final static Logger logger = LogManager.getLogger(TCMInventoryStatusController.class);
+    
     @Autowired
-    public TCMInventoryStatusController(TCMCodeMaintenanceService service) {
-        this.service = service;
-    }
+    private TCMCodeMaintenanceService TCMCodeMaintenanceService;
 
-    @PutMapping(path = "getStatusList")
-    public ResponseEntity getInventoryStatus(
-            @RequestBody BaseRequestDTO request) {
+    @RequestMapping(value = "/tcm/cm/inventoryStatus/getStatusList", method = RequestMethod.PUT)
+    public TCMInventoryStatusListResponseDTO getInventoryStatusList(@RequestBody TCMInventoryStatusListRequestDTO request) {
+        TCMInventoryStatusListResponseDTO response = null;
         try {
-            return ResponseEntity.status(200)
-                    .body(service.getInventoryStatus("A".equals(request.getrStatus())));
+            if (request != null && request.validate()) {
+                response = TCMCodeMaintenanceService.getInventoryStatusList(request);
+            }
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO<>(e));
+            response = new TCMInventoryStatusListResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
-    @PutMapping(path = "createInventoryStatus")
-    public ResponseEntity create(@Valid @RequestBody TCMInventoryStatusDTO dto) {
+    @RequestMapping(value = "/tcm/cm/inventoryStatus/createInventoryStatus", method = RequestMethod.PUT)
+    public TCMInventoryStatusResponseDTO createInventoryStatus(@RequestBody TCMInventoryStatusDTO request) {
+        TCMInventoryStatusResponseDTO response = null;
         try {
-            return ResponseEntity.status(201).body(service.create(dto));
-        } catch (ResourceNotFound e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
-        } catch (UnsupportedBusinessUnit e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
-        } catch (ConstraintViolationException e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(new Exception(e.getCause().getMessage())));
+            if (request != null && request.validate()) {
+                response = TCMCodeMaintenanceService.createInventoryStatus(request);
+            }
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
+            response = new TCMInventoryStatusResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
-    @PutMapping(path = "updateInventoryStatus/{id}")
-    public ResponseEntity update(
-            @PathVariable Long id,
-            @Valid @RequestBody TCMInventoryStatusDTO dto) {
-        dto.setId(id);
+    @RequestMapping(value = "/tcm/cm/inventoryStatus/updateInventoryStatus", method = RequestMethod.PUT)
+    public TCMInventoryStatusResponseDTO updateInventoryStatus(@RequestBody TCMInventoryStatusDTO request) {
+        TCMInventoryStatusResponseDTO response = null;
         try {
-            return ResponseEntity.status(200).body(service.patch(dto));
-        } catch (ResourceNotFound | UnsupportedBusinessUnit e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
-        } catch (ConstraintViolationException e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(new Exception(e.getCause().getMessage())));
+            if (request != null && request.validate()) {
+                response = TCMCodeMaintenanceService.updateInventoryStatus(request);
+            }
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
+            response = new TCMInventoryStatusResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
-    @PutMapping(path = "activateStatus/{id}")
-    public ResponseEntity activate(@PathVariable Long id) {
+    @RequestMapping(value = "/tcm/cm/inventoryStatus/activateOrDeactivateInventoryStatus", method = RequestMethod.PUT)
+    public TCMInventoryStatusResponseDTO activateOrDeactivateInventoryStatus(@RequestBody TCMInventoryStatusDTO request) {
+        TCMInventoryStatusResponseDTO response = null;
         try {
-            return ResponseEntity.status(200)
-                    .body(service.setInventoryActive(id, true));
-        } catch (ResourceNotFound | UnsupportedBusinessUnit e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
+            if (request != null && request.validate()) {
+                response = TCMCodeMaintenanceService.activateOrDeactivateInventoryStatus(request);
+            }
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
+            response = new TCMInventoryStatusResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
-    }
-
-    @PutMapping(path = "deactivateStatus/{id}")
-    public ResponseEntity deactivate(@PathVariable Long id) {
-        try {
-            return ResponseEntity.status(200)
-                    .body(service.setInventoryActive(id, false));
-        } catch (UnsupportedBusinessUnit e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
-        } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
-        }
-    }
-
-    @ResponseStatus(HttpStatus.BAD_REQUEST)
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseDTO handleValidationExceptions(MethodArgumentNotValidException e) {
-        List<String> errors = new ArrayList<>();
-        e.getBindingResult().getAllErrors().forEach((e1) -> {
-            String errorMessage = e1.getDefaultMessage();
-            errors.add(errorMessage);
-        });
-
-        ResponseDTO dto = new ResponseDTO<List<String>>();
-
-        dto.setMessage("Validation failed for one or more fields.");
-        dto.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
-        dto.setData(errors);
-        return dto;
+        return response;
     }
 }

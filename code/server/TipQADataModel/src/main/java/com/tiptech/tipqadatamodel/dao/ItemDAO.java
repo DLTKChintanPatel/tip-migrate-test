@@ -1,4 +1,4 @@
-// LINT_TAG A50C7F5F75D8F574834841BF81256A5F32FE7CB31EF3F9E65D339CAC722FF846
+// LINT_TAG 284D04C1750CA2FDF53F6DD1A43952DB3F8D7B83879BBB843103BD8FFC3EE37F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GAltItem;
@@ -296,11 +296,12 @@ public class ItemDAO extends BaseDAO {
         sb.append(" LEFT JOIN G_ITEM_MASTER_EXT ");
         sb.append("        ON (SN_LOWER_LEVEL.LL_PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER)  ");
         sb.append("        AND (G_ITEM_MASTER_EXT.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST))   ");
-        sb.append(" LEFT JOIN (SELECT BUSINESS_UNIT, LL_COMPONENT_BOM_CONFIG_ID, SUM(QTY_ISSUED) TOTAL_ISSUED_QUANTITY FROM G_WORK_ORDERS_PICK_LIST"
+        sb.append(" LEFT JOIN (SELECT BUSINESS_UNIT, LL_COMPONENT_BOM_CONFIG_ID, WORK_ORDER, SUM(QTY_ISSUED) TOTAL_ISSUED_QUANTITY FROM G_WORK_ORDERS_PICK_LIST"
                                 + " WHERE R_STATUS = 'A' "
-                                + " GROUP BY LL_COMPONENT_BOM_CONFIG_ID, BUSINESS_UNIT) G_WORK_ORDER_PICK_LIST_2 ");
+                                + " GROUP BY LL_COMPONENT_BOM_CONFIG_ID, BUSINESS_UNIT, WORK_ORDER) G_WORK_ORDER_PICK_LIST_2 ");
         sb.append("        ON (SN_LOWER_LEVEL.LL_COMPONENT_BOM_CONFIG_ID = G_WORK_ORDER_PICK_LIST_2.LL_COMPONENT_BOM_CONFIG_ID)  ");
-        sb.append("        AND (G_WORK_ORDER_PICK_LIST_2.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST))   ");
+        sb.append("        AND (G_WORK_ORDER_PICK_LIST_2.BUSINESS_UNIT IN (:BUSINESS_UNIT_LIST) ");
+        sb.append(" AND SN_LOWER_LEVEL.WORK_ORDER = G_WORK_ORDER_PICK_LIST_2.WORK_ORDER)   ");
         return sb;
     }
     
@@ -2037,6 +2038,10 @@ public class ItemDAO extends BaseDAO {
         
         if(!isNullorEmpty(request.getTraceByWorkOrder())){
             sql.append(" AND (TRACE_BY_WORK_ORDER = :traceByWorkOrder) ");
+        }
+        
+        if(!isNullorEmpty(request.getTraceByShelfLife())){
+            sql.append(" AND (TRACE_BY_SHELF_LIFE = :traceByShelfLife) ");
         }
         
         if(!isNullorEmpty(request.getTraceByUid())){
