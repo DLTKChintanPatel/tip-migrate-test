@@ -414,6 +414,10 @@ class MdManufacturingPlanController extends masterDataController {
         this.domain.recordEdited = true;
     }
 
+    isRecordChanged() {
+        return this.domain.recordEdited;
+    }
+
     openAuditHistory() {
         this.scope.$broadcast('GET_MANUFACTURING_PLAN_AUDITS');
     }
