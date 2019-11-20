@@ -1,4 +1,4 @@
-// LINT_TAG 5F0711916945D1E54BDA4F3047C7A0D8531E09E4A49F56CC5106DBBEC17CDAF8
+// LINT_TAG 3E5639099610978B16565F29CC56DBF22ACB13853182D5D8529351D9D9F7ADB1
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -751,7 +751,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                     let opStatus = self.inspectionData.operationStati.find( item => {
                         return item.statusCode == statusCode;
                     });
-                    if ( opStatus.suppressCriteriaMeasureRi == 'T') {
+                    if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
                         overrideNoEdit = true;
                     }
                 }
@@ -2354,7 +2354,7 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                                 let opStatus = this.inspectionData.operationStati.find(item => {
                                     return item.statusCode == statusCode;
                                 });
-                                if (opStatus.suppressCriteriaMeasureRi == 'T') {
+                                if (opStatus && opStatus.suppressCriteriaMeasureRi == 'T') {
                                     overrideNoEdit = true;
                                 }
                             }
