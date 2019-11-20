@@ -771,5 +771,9 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnTransHistTools.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/SpcCritAttach.hbm.xml" />
         <mapping resource="com/tiptech/tipqadatamodel/domain/SpcGrpToAttach.hbm.xml" />
+	<mapping resource="com/tiptech/tipqadatamodel/domain/TmMemoHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TmGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/TmCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ImSetup.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
