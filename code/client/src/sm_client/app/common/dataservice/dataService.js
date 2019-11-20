@@ -1,4 +1,4 @@
-// LINT_TAG 739BF78BB460CEDA31CB2F34C07E60FB67AC7BDAE545860C7C58F8194625622E
+// LINT_TAG ED3134631E7B72F384A395C88E7D7466483B625A0DE2EC4A6EF22AF8773DE754
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7732,10 +7732,8 @@ class DataService {
         return this.doPut('tcm/validateInventoryNumber', params);
     }
 
-    getAllInventoryStatusData() {
-        return this.doPut('tcm/cm/inventoryStatus/getStatusList', {
-            "rStatus": "A"
-        });
+    getAllInventoryStatusData(params) {
+        return this.doPut('tcm/cm/inventoryStatus/getStatusList', params);
     }
 
     createInventoryStatus(param) {
@@ -7743,11 +7741,11 @@ class DataService {
     }
 
     updateInventoryStatus(param) {
-        return this.doPut('tcm/cm/inventoryStatus/updateInventoryStatus/' + param.id, param);
+        return this.doPut('tcm/cm/inventoryStatus/updateInventoryStatus', param);
     }
 
-    deactivateInventoryStatus(param) {
-        return this.doPut('tcm/cm/inventoryStatus/deactivateStatus/' + param.id);
+    activateOrDeactivateInventoryStatus(param) {
+        return this.doPut('tcm/cm/inventoryStatus/activateOrDeactivateInventoryStatus', param);
     }
 
     requalifyInventory(params) {
@@ -7763,17 +7761,15 @@ class DataService {
     }
 
     saveOrUpdateAllocationStatus(params) {
-        if (params.id)
-            return this.doPut("tcm/cm/allocationStatus/updateAllocationStatus/" + params.id, params);
-        else
+        if (params.tcmAllocStatPk != null) {
+            return this.doPut("tcm/cm/allocationStatus/updateAllocationStatus", params);
+        } else {
             return this.doPut("tcm/cm/allocationStatus/createAllocationStatus", params);
+        }
     }
 
     deactivateOrActivateAllocationStatus(params) {
-        if (params.updatedStatus == 'deactivate')
-            return this.doPut("tcm/cm/allocationStatus/deactivateStatus/" + params.id);
-        else
-            return this.doPut("tcm/cm/allocationStatus/activateStatus/" + params.id);
+        return this.doPut("tcm/cm/allocationStatus/activateOrDeactivateAllocationStatus", params);
     }
 
     getInventoryStatusByStatusType(params) {

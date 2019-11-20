@@ -1,3 +1,4 @@
+// LINT_TAG 92C2BEB63661A4B1A0E8A3EC8305B0F306291AC8B31A1B5E875DA1345C89F635
 'use strict';
 
 class InventoryStatusService {
@@ -6,7 +7,7 @@ class InventoryStatusService {
     }
 
     deleteOrReactivateInventoryStatusRecord(param) {
-        return this.dataService.deactivateInventoryStatus(param).then(result => result.data);
+        return this.dataService.activateOrDeactivateInventoryStatus(param).then(result => result.data);
     }
 
     static factory ( dataService ) {

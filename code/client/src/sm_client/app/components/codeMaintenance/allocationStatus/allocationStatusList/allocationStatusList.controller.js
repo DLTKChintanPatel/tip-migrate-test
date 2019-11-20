@@ -1,4 +1,4 @@
-// LINT_TAG E00BDE3351FE10F8AD367FBA1CF8DF2730434DE9584CC91A4C551C7D5960BF66
+// LINT_TAG F46AAFF56A07389342825869B05F28D890EF5640242F47482CA69710DB26762D
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -161,7 +161,8 @@ class AllocationStatusListController extends AllocationStatusController {
         $log.info( 'queryData' );
 
         let params = {
-            'rStatus': "A"
+            'rStatus':      "A",
+            'businessUnit': this.userData.businessUnit
         };
 
         return this.allocationStatusListService.getAllocationStatusList(params)
@@ -172,12 +173,13 @@ class AllocationStatusListController extends AllocationStatusController {
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
                 } else {
                     let modifiedData;
-                    if (data.allocationStatusRecords != null) {
-                        modifiedData = data.allocationStatusRecords.map(row => {
+                    if (data.allocationStatusList != null) {
+                        modifiedData = data.allocationStatusList.map(row => {
                             //row.dateModifiedValue = this.dateToFrmtDateDetailed(row.dateModified);
                             row.preventMaterialUsage = (row.preventMaterialUsage == 'T') ? true : false;
                             row.defaultForNewAlloc = (row.defaultForNewAlloc == 'T') ? true : false;
-                            row.revisedAt = this.dateToFrmtDateDetailed(new Date(row.revisedAt));
+                            row.revisedAt = this.dateToFrmtDateDetailed(row.authoredAt);
+                            row.revisedBy = row.author;
                             return row;
                         });
                     }
