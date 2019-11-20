@@ -1,4 +1,4 @@
-// LINT_TAG BDC83A9AC417A766D0F1657D065664283BAFF608DCA2F2054A8AE915784927CE
+// LINT_TAG 5D73D2859F2C8F6C179AC993E115CD853183EA660BE67E5560ACA2AEE770B1F0
 'use strict';
 import angular from 'angular';
 import 'angular-ui-router';
@@ -10,6 +10,8 @@ import Grid from '../../grid/grid';
 import workOrderStepRelationComponent from './workOrderStepRelation.component';
 import workOrderStepRelationService from './workOrderStepRelation.svc';
 import operationFindForm from '../../common/operationFindForm/operationFindForm';
+import workCenterFindForm from '../../common/workCenterFindForm/workCenterFindForm';
+import departmentFindForm from '../../common/departmentFindForm/departmentFindForm';
 
 let workOrderStepRelation = angular.module('workOrderStepRelation', [
     'ui.router',
@@ -17,7 +19,9 @@ let workOrderStepRelation = angular.module('workOrderStepRelation', [
     'ngSanitize',
     'app.common',
     'grid',
-    operationFindForm.name
+    operationFindForm.name,
+    workCenterFindForm.name,
+    departmentFindForm.name
 ])
     .config(($stateProvider, $urlRouterProvider)=>{
         $urlRouterProvider.otherwise('/');

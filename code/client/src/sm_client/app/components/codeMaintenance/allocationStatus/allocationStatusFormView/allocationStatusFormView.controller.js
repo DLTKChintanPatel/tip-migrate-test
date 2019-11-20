@@ -1,4 +1,4 @@
-// LINT_TAG 4802D70BD9C821F8115FFC3703551FAEED42AC170F9FC7885862F7FFAA0C7CA4
+// LINT_TAG 75C4A80B77DCC5A83A596DF3E91314AE8AF95258332F69DFDBD3308A8F03E421
 'use strict';
 import $log from 'hlog';
 import AllocationStatusController from '../allocationStatus.controller';
@@ -79,7 +79,7 @@ class AllocationStatusFormViewController extends AllocationStatusController {
             let warningMessage = this.vari[0].ENTER_ALLOCATION_STATUS;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
-        } else if (!this.record.desc) {
+        } else if (!this.record.description) {
             let warningMessage = this.vari[0].PLEASE_ENTER_DESCRIPTION_BEFORE_CONTINUING;
             this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             return true;
@@ -93,11 +93,10 @@ class AllocationStatusFormViewController extends AllocationStatusController {
         }
         let params = {
             ...this.record,
-            "rStatus": this.domain.newRecord ? 'A' : this.record.rStatus
+            "active": this.domain.newRecord ? 'A' : this.domain.currentSelectedRecord.active
         };
+        delete params.authoredAt;
         delete params.revisedAt;
-        delete params.revisedBy;
-
         params.preventMaterialUsage = params.preventMaterialUsage ? 'T' : 'F';
         params.defaultForNewAlloc = params.defaultForNewAlloc ? 'T' : 'F';
 
@@ -107,17 +106,18 @@ class AllocationStatusFormViewController extends AllocationStatusController {
                 let message = data.message;
                 let warningMessage = this.vari[0].DUPLICATE;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-            } else if (data.data) {
-                let changedStatusRecordList = data.data;
+            } else if (data.tcmAllocationStatusList) {
+                let changedStatusRecordList = data.tcmAllocationStatusList;
                 changedStatusRecordList.forEach(changedRecord => {
                     changedRecord.preventMaterialUsage = (changedRecord.preventMaterialUsage == 'T') ? true : false;
-                    changedRecord.defaultForNewAlloc = (changedRecord.defaultForNewAlloc == 'T') ? true : false;
+                    changedRecord.defaultForNewAlloc = (changedRecord.defaultForNewAllocation == 'T') ? true : false;
 
-                    changedRecord.revisedAt = self.dateToFrmtDateDetailed(new Date(changedRecord.revisedAt));
-                    let index = self.domain.originalGridData.findIndex(item => item.id == changedRecord.id);
+                    changedRecord.revisedAt = self.dateToFrmtDateDetailed(new Date(changedRecord.authoredAt));
+                    changedRecord.revisedBy = changedRecord.author;
+                    let index = self.domain.originalGridData.findIndex(item => item.tcmAllocStatPk == changedRecord.tcmAllocStatPk);
                     if (index != -1) {
                         self.domain.originalGridData[index] = changedRecord;
-                        if (this.record.id == changedRecord.id) {
+                        if (this.record.tcmAllocStatPk == changedRecord.tcmAllocStatPk) {
                             self.domain.currentSelectedRecord = changedRecord;
                             self.changeRecordTo(changedRecord);
                         }

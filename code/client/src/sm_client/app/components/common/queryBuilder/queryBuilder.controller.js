@@ -1,4 +1,4 @@
-// LINT_TAG CA174B7C55B6E90266B7DB9E13946AA99D7720C8F6F33E4C4F0E926DC4FC0419
+// LINT_TAG F350217F3AF60F3F9DBEC6741C8869768A32FBED51FF74A4786C7235D87E8ADA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -144,6 +144,7 @@ class QueryBuilderController extends ComponentController {
         this.valsrc["criteria-1"] = "";
         this.buildFindElements();
         this.selectQueryId = "";
+        this.getSetup();
     }
 
     cloneQuery(query) {

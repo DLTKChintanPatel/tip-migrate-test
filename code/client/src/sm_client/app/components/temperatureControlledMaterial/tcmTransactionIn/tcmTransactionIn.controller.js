@@ -1,4 +1,4 @@
-// LINT_TAG 5854793814AA0CBD9FB412A0A1A0A0088B16FDB4FBAAA993FE2E142ECBB27EF9
+// LINT_TAG 9BDB29020B292784A0B0C4B1551A49F0AF3F8E61F1692959AC71C8BFAEE0BCD0
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../../components/components.controller';
@@ -342,6 +342,7 @@ class TcmTransactionInController extends ComponentController {
 
     clearInventoryItemNumber() {
         this.currentRecord.inventoryItemNumber = '';
+        this.currentRecord.partNumber = '';
     }
 
     showWarningMessage(msg, errorValue) {

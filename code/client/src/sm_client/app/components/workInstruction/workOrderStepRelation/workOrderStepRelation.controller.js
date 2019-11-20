@@ -1,4 +1,4 @@
-// LINT_TAG 759DD346A49D07C60375B181B1E25B0CD2B77B0245019D60C946406549325F68
+// LINT_TAG D456A2AF0FAE355EEFADAE583A5224526E8CEF6FC3B9C46631EDF63A3E877C02
 'use strict';
 import $log from 'hlog';
 //import MDWorkOrderController from '../mdWorkOrder.controller';
@@ -6,6 +6,8 @@ import WorkInstructionController from '../workInstruction.controller';
 import GridController from '../../grid/grid.controller';
 import { getGridInstance, gridDoubleClick, getToolBarConfig, initGridStateStoring } from '../../grid/grid.controller';
 import { openOperationFindForm } from '../../common/operationFindForm/operationFindForm.controller';
+import { openWorkCenterFindForm } from '../../common/workCenterFindForm/workCenterFindForm.controller';
+import { openDepartmentFindForm } from '../../common/departmentFindForm/departmentFindForm.controller';
 
 class WOOpStepRelController extends WorkInstructionController {
     constructor(dataService, workinstructiondomain, workOrderStepRelationService, $state, $stateParams, $q, $scope, $timeout, $compile) {
@@ -741,6 +743,72 @@ class WOOpStepRelController extends WorkInstructionController {
                         }
                     };
                 }
+                if ( col.dataField === 'deptCode' ) {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.deptCode) {
+                            container.append(`${options.data.deptCode}`);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.openDepartmentFind(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.deptCode,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.deptCode = e.value ? e.value.toUpperCase() : '';
+                                    self.opRecordedEdited = true;
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback"
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.openDepartmentFind(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
+                    };
+                }
+                if ( col.dataField === 'workCenter' ) {
+                    col.cellTemplate = (container, options) => {
+                        if (options.data.workCenter) {
+                            container.append(`${options.data.workCenter}`);
+                        } else {
+                            container.append(`${""} `);
+                        }
+                        container.append(self.$compile(`<i class="fa fa-ellipsis-v pull-right cell-findform" ng-click="vm.workCenterFind(${options.rowIndex})"></i>`)(self.scope));
+                    };
+                    col.editCellTemplate = (cellElement, options) => {
+                        $('<div>')
+                            .appendTo(cellElement)
+                            .dxTextBox({
+                                "value":     options.data.workCenter,
+                                "inputAttr": {
+                                    'style': "text-transform: uppercase"
+                                },
+                                "onValueChanged": (e) => {
+                                    if (!self.opRecordedEdited) {
+                                        self.selectedStepCopy = angular.copy(self.selectedStep);
+                                    }
+                                    options.setValue(e.value ? e.value.toUpperCase() : '');
+                                    options.data.workCenter = e.value ? e.value.toUpperCase() : '';
+                                    self.opRecordedEdited = true;
+                                }
+                            });
+                        let template = "";
+                        template += `<i class="fa fa-ellipsis-v pull-right form-control-feedback" 
+                            style="pointer-events: auto;cursor: pointer;margin-top: 5px; width: 20.57px; height: 25.74px; padding-right: 6px" ng-click="vm.workCenterFind(${options.rowIndex})">`;
+                        template += `</i>`;
+                        cellElement.append(self.$compile(template)(self.scope));
+                    };
+                }
             });
         };
 
@@ -966,6 +1034,62 @@ class WOOpStepRelController extends WorkInstructionController {
         this.selectedStep.stepOrderAttachmentGrp = grp;
         this.domain.recordEdited = true;
         this.opRecordedEdited = true;
+    }
+
+    workCenterFind(index) {
+        let datagrid = getGridInstance(this.workOrderStepGridContainer);
+        this.gridKey = datagrid.getKeyByRowIndex(index);
+        if (this.opRecordedEdited) {
+            if (this.selectedStep !== this.gridKey) {
+                return;
+            }
+        }
+        this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
+        this.selectedStep = this.gridKey;
+        datagrid.selectRows(this.selectedStep, false);
+        this.findFormLoaded.workCenterFindForm = true;
+        this.timeout(() => {
+            openWorkCenterFindForm(this);
+        }, 0);
+    }
+
+    workCenterFindFormGridClickOK(data) {
+        if (data && data.workCenter) {
+            if (!this.opRecordedEdited) {
+                this.selectedStepCopy = angular.copy(this.selectedStep);
+            }
+            this.gridKey.workCenter = data.workCenter;
+            this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
+        }
+    }
+
+    openDepartmentFind(index) {
+        let datagrid = getGridInstance(this.workOrderStepGridContainer);
+        this.gridKey = datagrid.getKeyByRowIndex(index);
+        if (this.opRecordedEdited) {
+            if (this.selectedStep !== this.gridKey) {
+                return;
+            }
+        }
+        this.selectedStepIndex = this.opStepListGridData.indexOf(this.gridKey);
+        this.selectedStep = this.gridKey;
+        datagrid.selectRows(this.selectedStep, false);
+        this.findFormLoaded.departmentFindForm = true;
+        this.timeout(() => {
+            openDepartmentFindForm(this);
+        }, 0);
+    }
+
+    departmentFindFormGridClickOK(rows) {
+        if (rows != null && rows.length > 0) {
+            if (!this.opRecordedEdited) {
+                this.selectedStepCopy = angular.copy(this.selectedStep);
+            }
+            this.gridKey.deptCode = rows[0].deptCode;
+            this.opRecordedEdited = true;
+            this.domain.recordEdited = true;
+        }
     }
 }
 

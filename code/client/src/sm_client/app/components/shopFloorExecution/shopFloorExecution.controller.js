@@ -1,4 +1,4 @@
-// LINT_TAG 323974B5864EC5D41ACA81EEDA003C3DD0A7F0AAE5930699FDD18C752578829
+// LINT_TAG 2DE5BD0A8E339E9E03C6211A82B1381282E5CE07B2931DFE1ADF3F1278DD8862
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -996,7 +996,7 @@ class ShopFloorExecutionController extends ComponentController {
                 if (data.data.message) {
                     this.warningMessage = data.data.message;
                     angular.element("#warningModalParent").modal("show");
-                    deferred.resolve();
+                    // deferred.resolve();
                 } else {
                     this.domain.setSfePwadmin(data.data.sfePwAdmin);
                     this.sfePwadmin = data.data.sfePwAdmin;
@@ -8127,11 +8127,26 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     calculateTransaction() {
+        var deleteBlankRowIfExists = () => {
+            var itemToRemove = this.tcLowerLevelList.find(x => x.stepOrder == this.currentLowerRecord.stepOrder
+                && x.stepOrderSub == this.currentLowerRecord.stepOrderSub
+                && x.llPartNumber == this.currentLowerRecord.llPartNumber
+                && x.snLowerLevelPk  != this.currentLowerRecord.snLowerLevelPk
+                && x.lotCode == null
+                && x.llSerialNumber == null);
+            var indexToRemove = this.tcLowerLevelList.indexOf(itemToRemove);
+            if (indexToRemove > -1) {
+                this.tcLowerLevelList.splice(indexToRemove, 1);
+            }
+        };
+
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             this.currentLowerRecord.issuedQuantity = this.currentLowerRecord.issuedQuantity - this.transactMaterialModalTransactionQuantity;
             if (this.currentLowerRecord.issuedQuantity === 0) {
                 this.currentLowerRecord.lotCode = null;
                 this.currentLowerRecord.llSerialNumber = null;
+                this.currentLowerRecord.shelfLifeExpiration = null;
+                deleteBlankRowIfExists();
             }
             this.transactCompleted = true;
             this.currentLowerRecord.isModified = true;
@@ -8147,6 +8162,7 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.lotCode = null;
                 newRecord.llSerialNumber = null;
                 newRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
+                deleteBlankRowIfExists();
                 this.tcLowerLevelList.push(newRecord);
             }
             this.currentLowerRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
@@ -8159,8 +8175,8 @@ class ShopFloorExecutionController extends ComponentController {
             this.traceabilityEdited = true;
             this.skipDupRowValidation = true;
             this.tcDetailService.commitRowChangesForValidate(this.tcLowerLevelGridContainer, this.skipDupRowValidation);
-            this.clickApplyChanges();
             this.updateTransaction();
+            this.clickApplyChanges();
             this.createTransactOutBoundRecord();
         }
     }

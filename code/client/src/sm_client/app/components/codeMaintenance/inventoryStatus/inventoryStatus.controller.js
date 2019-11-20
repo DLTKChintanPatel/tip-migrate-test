@@ -1,4 +1,4 @@
-// LINT_TAG 9CC9DDCB4374AF810532E9C63D7D688173C724373400E4E6F542900C51337346
+// LINT_TAG 2AE1F06E20089AAD46F79159ECCCEDD46CA8AAD74A80614E55D215894DD4E8AF
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -52,9 +52,9 @@ class InventoryStatusController extends ComponentController {
 
     deleteSelectedRecord() {
         let params = {
-            "id": this.domain.currentSelectedRecord.id,
+            "tcmInvStatPk": this.domain.currentSelectedRecord.tcmInvStatPk,
+            "businessUnit": this.domain.currentSelectedRecord.businessUnit
         };
-
         this.inventoryStatusService.deleteOrReactivateInventoryStatusRecord(params).then(response => {
             if (response.message) {
                 let warningMessage = response.message;
@@ -71,7 +71,7 @@ class InventoryStatusController extends ComponentController {
     }
 
     removeFromGrid(response) {
-        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item.id, response.data.id));
+        this.domain.originalGridData = this.domain.originalGridData.filter(item => !angular.equals(item.tcmInvStatPk, response.tcmInventoryStatus.tcmInvStatPk));
         this.domain.gridData = this.domain.originalGridData;
 
         this.setRecord( this.domain.originalGridData[this.domain.currentRecordIndex]);

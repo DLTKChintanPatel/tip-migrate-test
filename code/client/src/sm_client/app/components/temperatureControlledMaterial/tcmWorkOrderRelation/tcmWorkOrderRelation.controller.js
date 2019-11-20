@@ -1,4 +1,4 @@
-// LINT_TAG BB1F06A050C476856159808A4D5DB25784F510A4BB257617B79766EE4522638
+// LINT_TAG B44678D723F5E44EADCB0683215DDFB1F772F12B61D018DC5E8849BB0279C7DA
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -198,9 +198,10 @@ class TcmWorkOrderRelationController extends ComponentController {
             let parent = this.domain.currentInputField.parentWorkOrder;
             let changedChild = this.domain.currentInputField.childWorkOrder;
             let params = {
-                "parent":  parent,
-                "child":   changedChild,
-                "rStatus": 'A'
+                "parent":       parent,
+                "child":        changedChild,
+                "rStatus":      "A",
+                "businessUnit": this.userData.businessUnit,
             };
             this.dataService.validateTcmWorkOrderRelationData(params).then(result => {
                 let data = result.data;
@@ -214,7 +215,7 @@ class TcmWorkOrderRelationController extends ComponentController {
                     };
                     let updateIndex = null;
 
-                    let updatedRecord = angular.copy(data.data);
+                    let updatedRecord = angular.copy(data.tcmWoRelation);
 
                     for (let prop in updatedRecord) {
                         that.domain.currentSelectedRecord[prop] = updatedRecord[prop];
@@ -272,9 +273,10 @@ class TcmWorkOrderRelationController extends ComponentController {
             let parent = that.domain.currentInputField.parentWorkOrder;
             let child = that.domain.currentInputField.childWorkOrder;
             let params = {
-                "parent":  parent,
-                "child":   child,
-                "rStatus": 'A'
+                "parent":       parent,
+                "child":        child,
+                "rStatus":      'A',
+                "businessUnit": this.userData.businessUnit,
             };
             this.dataService.validateTcmWorkOrderRelationData(params).then(result => {
                 let data = result.data;
@@ -282,7 +284,7 @@ class TcmWorkOrderRelationController extends ComponentController {
                     // save to domain buffer. get other datas from DS and push the other datas into the buffer
                     this.domain.canSubmit = true;
                     let createObject = {
-                        ...data.data,
+                        ...data.tcmWoRelation,
                         "meta": {
                             "intent": 'C'
                         }
@@ -318,7 +320,10 @@ class TcmWorkOrderRelationController extends ComponentController {
     // clicked on SUBMIT button
     submitData() {
         let that = this;
-        let params = this.domain.currentBuffer;
+        let params = {
+            "businessUnit":   this.userData.businessUnit,
+            "tcmWoPatchList": this.domain.currentBuffer,
+        };
         let workOrder = this.domain.currentBuffer && this.domain.currentBuffer.length ? this.domain.currentBuffer[0].parentWorkOrder : '';
         this.dataService.patchTcmWorkOrderRelationList(params).then(result => {
             let data = result.data;

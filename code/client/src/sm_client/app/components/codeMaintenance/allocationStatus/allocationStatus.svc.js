@@ -1,4 +1,4 @@
-// LINT_TAG 2B9F502D916A3E358FC1366E0AE244A5579667D7305ED9C55FEBF4AF9315216E
+// LINT_TAG 9F5002A3BECC9E875F75B14F93F005ABAD54475E39FF158E8AF5F2A56A0FC75E
 'use strict';
 
 class AllocationStatusService {
@@ -7,7 +7,7 @@ class AllocationStatusService {
     }
 
     deleteOrReactivateAllocationStatusRecord(params) {
-        return this.dataService.saveOrUpdateAllocationStatus(params).then(result => result.data);
+        return this.dataService.deactivateOrActivateAllocationStatus(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

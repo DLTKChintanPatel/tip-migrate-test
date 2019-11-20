@@ -1,4 +1,4 @@
-// LINT_TAG 88A7D23C529E2C5DCBFCFA614E32E9703BFF6C2F7ACBBE76162A0D828D393285
+// LINT_TAG 4F8B3B42B8CAD481C6913F7351003EA8563D256AF328BC00FE0DAADDF04B73BF
 'use strict';
 import $log from 'hlog';
 import AuditObjectiveCommentsController from '../auditObjectiveComments.controller';
@@ -128,7 +128,7 @@ class AuditObjectiveCommentsListController extends AuditObjectiveCommentsControl
                 self.domain.aocListGridData = data.objectiveComments || [];
                 if (self.domain.aocListGridData && self.domain.aocListGridData.length) {
                     self.domain.currentRecordIndex = 0;
-                    self.domain.setCurrentAOC(self.domain.aocListGridData[self.domain.currentRecordIndex]);
+                    self.domain.setCurrentAOC(self.domain.aocListGridData[self.domain.currentRecordIndex], self.userData.businessUnit);
                 } else {
                     self.domain.currentRecordIndex = -1;
                     self.domain.clearCurrent();

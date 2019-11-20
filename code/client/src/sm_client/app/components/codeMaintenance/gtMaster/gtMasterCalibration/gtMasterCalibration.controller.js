@@ -1,4 +1,4 @@
-// LINT_TAG CD4144158E5AE0FCB4A81FCA3DC011083DE4767B57F15CF72AF5FDD25FCC1CD2
+// LINT_TAG 3B0DDB9AD60EC2F31C41C4C75863C32BCF39870E5142675DEEBBEB3794A8A430
 'use strict';
 import $log from 'hlog';
 import GTMasterController from '../gtMaster.controller';
@@ -660,7 +660,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               80,
             },
             {
                 "id":                      "passFail",

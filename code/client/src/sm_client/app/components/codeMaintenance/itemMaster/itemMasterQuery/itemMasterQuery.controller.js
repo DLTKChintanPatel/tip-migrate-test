@@ -1,4 +1,4 @@
-// LINT_TAG 6F69F381DF754C1FCBAD8C6049D1E112F18F3F9CA24D39A490F3D4D6BB33F6CE
+// LINT_TAG 3BDB96EC44B8942920A3713560DFE4EB98D26920961FE199A6A4A89014A5D567
 'use strict';
 import $log from 'hlog';
 import ItemMasterController from '../itemMaster.controller';
@@ -179,23 +179,37 @@ class ItemMasterQueryController extends ItemMasterController {
         params.itemMasterQueryObj.dateModifiedTo = this.itemmasterdomain.queryObj.dateModifiedTo ? this.dateToFrmtDate(this.itemmasterdomain.queryObj.dateModifiedTo) : this.itemmasterdomain.queryObj.dateModifiedTo;
         params.itemMasterQueryObj.maxRecordCount = this.userData.setupObj.maxRecordCount;
         this.convertCheckBoxToValues(params.itemMasterQueryObj);
+        this.itemMasterdata = [];
         this.itemMasterQueryService.getItemMasterList(params.itemMasterQueryObj).then(data =>{
             if (data.message && data.messageType != "INFO") {
                 this.warningMessage = this.getVariMessage(data.message);
                 angular.element("#warningMess").modal("show");
             } else {
                 if (data.message) {
+                    this.itemMasterdata = data;
                     this.warningMessage = this.getVariMessage(data.message);
                     angular.element("#warningMess").modal("show");
+                } else {
+                    this.itemmasterdomain.clear();
+                    this.itemmasterdomain.itemMasterGridData = data.itemMasterList;
+                    this.itemmasterdomain.newQueryExecuted = true;
+                    this.itemmasterdomain.modifiedItemMasterRecord = null;
+                    // this.itemmasterdomain.clear();
+                    this.$state.go( 'app.itemmaster.itemmasterlist' );
                 }
-                this.itemmasterdomain.clear();
-                this.itemmasterdomain.itemMasterGridData = data.itemMasterList;
-                this.itemmasterdomain.newQueryExecuted = true;
-                this.itemmasterdomain.modifiedItemMasterRecord = null;
-                // this.itemmasterdomain.clear();
-                this.$state.go( 'app.itemmaster.itemmasterlist' );
             }
         });
+    }
+
+    closeWarning() {
+        angular.element("#warningMess").modal("hide");
+        this.itemmasterdomain.clear();
+        this.itemmasterdomain.itemMasterGridData = this.itemMasterdata.itemMasterList;
+        this.itemmasterdomain.newQueryExecuted = true;
+        this.itemmasterdomain.modifiedItemMasterRecord = null;
+        this.itemMasterdata = [];
+        // this.itemmasterdomain.clear();
+        this.$state.go( 'app.itemmaster.itemmasterlist' );
     }
 
     convertCheckBoxToValues(queryParam) {

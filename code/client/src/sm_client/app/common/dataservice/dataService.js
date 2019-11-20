@@ -1,4 +1,4 @@
-// LINT_TAG C24693F898F8B2D2A8AE35F64EBB3308788010C2D796A46551640E6FB75C2E3B
+// LINT_TAG B68287AC84B3F5D2F921042F4246DBC08E5604D679BBA4A30CBD72461E52E3C8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -7732,10 +7732,8 @@ class DataService {
         return this.doPut('tcm/validateInventoryNumber', params);
     }
 
-    getAllInventoryStatusData() {
-        return this.doPut('tcm/cm/inventoryStatus/getStatusList', {
-            "rStatus": "A"
-        });
+    getAllInventoryStatusData(params) {
+        return this.doPut('tcm/cm/inventoryStatus/getStatusList', params);
     }
 
     createInventoryStatus(param) {
@@ -7743,11 +7741,11 @@ class DataService {
     }
 
     updateInventoryStatus(param) {
-        return this.doPut('tcm/cm/inventoryStatus/updateInventoryStatus/' + param.id, param);
+        return this.doPut('tcm/cm/inventoryStatus/updateInventoryStatus', param);
     }
 
-    deactivateInventoryStatus(param) {
-        return this.doPut('tcm/cm/inventoryStatus/deactivateStatus/' + param.id);
+    activateOrDeactivateInventoryStatus(param) {
+        return this.doPut('tcm/cm/inventoryStatus/activateOrDeactivateInventoryStatus', param);
     }
 
     requalifyInventory(params) {
@@ -7763,17 +7761,15 @@ class DataService {
     }
 
     saveOrUpdateAllocationStatus(params) {
-        if (params.id)
-            return this.doPut("tcm/cm/allocationStatus/updateAllocationStatus/" + params.id, params);
-        else
+        if (params.tcmAllocStatPk != null) {
+            return this.doPut("tcm/cm/allocationStatus/updateAllocationStatus", params);
+        } else {
             return this.doPut("tcm/cm/allocationStatus/createAllocationStatus", params);
+        }
     }
 
     deactivateOrActivateAllocationStatus(params) {
-        if (params.updatedStatus == 'deactivate')
-            return this.doPut("tcm/cm/allocationStatus/deactivateStatus/" + params.id);
-        else
-            return this.doPut("tcm/cm/allocationStatus/activateStatus/" + params.id);
+        return this.doPut("tcm/cm/allocationStatus/activateOrDeactivateAllocationStatus", params);
     }
 
     getInventoryStatusByStatusType(params) {
@@ -8396,6 +8392,10 @@ class DataService {
 
     getIpOfflineInspectionDetailList(qryParms) {
         return this.doPut('ip/offlineInspectDetailList', qryParms);
+    }
+
+    nonconformanceCreateMultipleFromLinked(request) {
+        return this.doPut('Nonconformances/CreateMultipleFromLinked', request);
     }
 
     static factory($q, $http, restService) {

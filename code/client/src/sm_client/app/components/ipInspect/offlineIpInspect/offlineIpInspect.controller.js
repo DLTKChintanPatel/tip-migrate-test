@@ -1,4 +1,4 @@
-// LINT_TAG 7A34566420AFF1EF290D320B1E229651AF0BA2535324DDD12C66CD745830392D
+// LINT_TAG C1CBC8A4D0C87863FF6275713792A2FAD915C1D83CD304A75CCADCA8AD2A4DC6
 'use strict';
 import $log from 'hlog';
 import IpInspectController from '../ipInspect.controller';
@@ -92,8 +92,12 @@ class OfflineIpInspectController extends IpInspectController {
                     $log.info("data: ", data);
                     var saveDefer = self.saveMultiRow( rows );
                     saveDefer.then( () => {
-                        if (self.inspectionData.nonconformanceListDto) {
-                            self.saveCreatedNc(self.inspectionData.nonconformanceListDto, self).then(data => {
+                        if (self.inspectionData.nonconformanceListDto && self.inspectionData.nonconformanceListDto.length > 0) {
+                            let params = {
+                                "nonconformanceDtoList": self.inspectionData.nonconformanceListDto,
+                                "businessUnit":          self.userData.businessUnit
+                            };
+                            self.saveCreatedNc(params, self).then(data => {
                                 var DBDeleteRequest = indexedDB.deleteDatabase(ipsn, 1);
 
                                 var openType = indexedDB.open("offlineIpInspect", 1);
@@ -140,8 +144,8 @@ class OfflineIpInspectController extends IpInspectController {
         // plist.push(p);
         // p = self.measurementsValidation( self, rows );
         // plist.push(p);
-        p = self.duplicateSnCheckValidation( self );
-        plist.push(p);
+        // p = self.duplicateSnCheckValidation( self );
+        // plist.push(p);
         return Promise.all(plist);
     }
 
@@ -207,38 +211,38 @@ class OfflineIpInspectController extends IpInspectController {
         });
     }
 
-    duplicateSnCheckValidation (self) {
-        //Duplicate SN Check on Crit
-        return new Promise( ( resolve, reject ) => {
-            self.ipInspectInspectWarningData = [];
-            if ( self.inspectionData.ipRec.isSerialized == 'T' ) {
-                if ( self.ipInspectInspectionGridData.length > 2 ) {
-                    for ( let i = 0; i <= self.ipInspectInspectionGridData.length - 1; i++ ) {
-                        for ( let a = 1; a <= self.ipInspectInspectionGridData.length - 1; a++ ) {
-                            if ( self.ipInspectInspectionGridData[i].pk == self.ipInspectInspectionGridData[a].pk && i != a) {
-                                if ( self.ipInspectInspectionGridData[i].serialNumber && self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].serialNumber == self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].piece != self.ipInspectInspectionGridData[a].piece ) {
-                                    self.ipInspectInspectWarningData.push( self.ipInspectInspectionGridData[i].serialNumber );
-                                }
-                            }
-                        }
-                    }
-                }
-            }
-            var warningmess = [];
-            $.each( self.ipInspectInspectWarningData, function ( j, col ) {
-                if ( $.inArray( col, warningmess ) === -1 ) {
-                    warningmess.push( col );
-                }
-            } );
-            self.ipInspectInspectWarningData = warningmess;
-            if ( self.ipInspectInspectWarningData.length > 0 ) {
-                let message = self.vari[0].SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace( "%1%", self.ipInspectInspectWarningData );
-                reject( message );
-            } else {
-                resolve( true );
-            }
-        });
-    }
+    // duplicateSnCheckValidation (self) {
+    //     //Duplicate SN Check on Crit
+    //     return new Promise( ( resolve, reject ) => {
+    //         self.ipInspectInspectWarningData = [];
+    //         if ( self.inspectionData.ipRec.isSerialized == 'T' ) {
+    //             if ( self.inspectionData.specificCriteriaDTOList.length > 2 ) {
+    //                 for ( let i = 0; i <= self.ipInspectInspectionGridData.length - 1; i++ ) {
+    //                     for ( let a = 1; a <= self.ipInspectInspectionGridData.length - 1; a++ ) {
+    //                         if ( self.ipInspectInspectionGridData[i].pk == self.ipInspectInspectionGridData[a].pk && i != a) {
+    //                             if ( self.ipInspectInspectionGridData[i].serialNumber && self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].serialNumber == self.ipInspectInspectionGridData[a].serialNumber && self.ipInspectInspectionGridData[i].piece != self.ipInspectInspectionGridData[a].piece ) {
+    //                                 self.ipInspectInspectWarningData.push( self.ipInspectInspectionGridData[i].serialNumber );
+    //                             }
+    //                         }
+    //                     }
+    //                 }
+    //             }
+    //         }
+    //         var warningmess = [];
+    //         $.each( self.ipInspectInspectWarningData, function ( j, col ) {
+    //             if ( $.inArray( col, warningmess ) === -1 ) {
+    //                 warningmess.push( col );
+    //             }
+    //         } );
+    //         self.ipInspectInspectWarningData = warningmess;
+    //         if ( self.ipInspectInspectWarningData.length > 0 ) {
+    //             let message = self.vari[0].SERIAL_NUMBER_RECORDED_ON_CRITERIA_WITH_DIFFERENT_PIECE_NUMBER.replace( "%1%", self.ipInspectInspectWarningData );
+    //             reject( message );
+    //         } else {
+    //             resolve( true );
+    //         }
+    //     });
+    // }
 
     saveMultiRow ( rowData ) {
         $log.info( 'saveMultiRow' );
@@ -315,7 +319,7 @@ class OfflineIpInspectController extends IpInspectController {
     }
 
     saveCreatedNc(nonconformanceDtoList, self) {
-        return self.dataService.nonconformanceCreateFromLinked( nonconformanceDtoList ).then( data =>{
+        return self.dataService.nonconformanceCreateMultipleFromLinked( nonconformanceDtoList ).then( data =>{
             if ( data.data.message ) {
                 self.messageDialogBoxService.show(message, data.data.message );
             }

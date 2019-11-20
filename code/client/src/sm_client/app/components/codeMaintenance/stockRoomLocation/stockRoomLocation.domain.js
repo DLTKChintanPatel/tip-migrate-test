@@ -1,4 +1,4 @@
-// LINT_TAG 9195F1BBC13DE697144C199D3687987462897B7F22AD1DC3FA4CB320D0D7D387
+// LINT_TAG 87C406D3424FC0607A31A416E80D51C58EF026420ABB30036A4276C708707136
 'use strict';
 import $log from 'hlog';
 
@@ -13,20 +13,21 @@ class StockRoomLocationDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.viewOnly = true;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class StockRoomLocationDomain {
 
     dumpToLog () {
         $log.info( 'StockRoomLocationDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new StockRoomLocationDomain();

@@ -1,4 +1,4 @@
-// LINT_TAG A3295FAE112AB94DFDDAA414768E6A9642E24EAC393D1E8734D25407F905C2D2
+// LINT_TAG C5C041630BB9BB33B7D4724386082749890C7E4E414CC69301CCA7354B62D540
 'use strict';
 
 class caListService {
@@ -313,9 +313,9 @@ class caListService {
             },
             {
                 "alignment": 'center',
-                "dataField": 'caEffectivity',
-                "dataType":  'string',
-                // "dataType":  "date",
+                "dataField": 'caDateEff',
+                // "dataType":  'string',
+                "dataType":  "date",
                 "caption":   lang.DATE_EFFECTIVE
             },
             {
