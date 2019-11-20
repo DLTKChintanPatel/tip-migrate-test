@@ -1,4 +1,4 @@
-// LINT_TAG FC070F5EAA6922C0582408B2C529C13D9EACFB121D34878699819C7D32E07DBD
+// LINT_TAG 2AEAB3528D67869986E947A0E3EC5F84C8F9DB554234438530C2738B41DB8369
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
@@ -9,6 +9,8 @@ import java.util.Date;
 
 public class AvailableMaterialRecordDTO {
     Long gSnTransactionPk;
+    Long gProjectTaskPk;
+    Long gWorkOrdersPk;
     String wareHouse;
     String partNumber;
     String partDesc;
@@ -47,6 +49,10 @@ public class AvailableMaterialRecordDTO {
         ++i;
         this.task = (String) item[i++];
         this.project = (String) item[i++];
+        this.gProjectTaskPk = item[i] == null ? 0 : ((Number) item[i]).longValue();
+        ++i;
+        this.gWorkOrdersPk = item[i] == null ? 0 : ((Number) item[i]).longValue();
+        ++i;
     }
 
     public Long getgSnTransactionPk() {
@@ -55,6 +61,22 @@ public class AvailableMaterialRecordDTO {
 
     public void setgSnTransactionPk(Long gSnTransactionPk) {
         this.gSnTransactionPk = gSnTransactionPk;
+    }
+
+    public Long getgProjectTaskPk() {
+        return gProjectTaskPk;
+    }
+
+    public void setgProjectTaskPk(Long gProjectTaskPk) {
+        this.gProjectTaskPk = gProjectTaskPk;
+    }
+
+    public Long getgWorkOrdersPk() {
+        return gWorkOrdersPk;
+    }
+
+    public void setgWorkOrdersPk(Long gWorkOrdersPk) {
+        this.gWorkOrdersPk = gWorkOrdersPk;
     }
 
     public String getWareHouse() {

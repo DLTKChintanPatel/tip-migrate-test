@@ -12,6 +12,7 @@ package com.tiptech.tipqadatamodel.dto;
  */
 public class GtLocationRequestDTO extends BaseRequestDTO {
 
+    private Long gtLocationPk;
     private String location;
     private String locationDesc;
     private String stockRoom;
@@ -104,5 +105,15 @@ public class GtLocationRequestDTO extends BaseRequestDTO {
     public void setAlternateGtLocationContact(String alternateGtLocationContact) {
         this.alternateGtLocationContact = alternateGtLocationContact;
     }
+
+    public Long getGtLocationPk() {
+        return gtLocationPk;
+    }
+
+    public void setGtLocationPk(Long gtLocationPk) {
+        this.gtLocationPk = gtLocationPk;
+    }
+    
+    
 
 }

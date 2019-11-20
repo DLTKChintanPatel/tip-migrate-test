@@ -1,4 +1,4 @@
-// LINT_TAG 45D7BC8EBBB65064822C5C83EA60E4C966F73CEDDA884AD139D72F1AF06DF5A1
+// LINT_TAG AE2C180FC4D792FA2461E49222D8C47469FEFE720E8AEEDCC892BE71F8852786
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1339,7 +1339,9 @@ public class ReceivingDAO extends BaseDAO {
         sql.append("  G_VENDOR.SR_CATEGORY, \n");
         sql.append("  RI_RECORD.RI_RECORD_PK, \n"); // 90
         sql.append("  G_ITEM_MASTER.PROPRIETARY, \n");
-        sql.append("  G_ITEM_MASTER.COUNTRY_CODE \n");
+        sql.append("  G_ITEM_MASTER.COUNTRY_CODE, \n");
+        sql.append("  RI_RECORD.WHO_RESP, \n");
+        sql.append("  RI_RECORD.DATE_SOURCE_INSP_DUE \n");
         // handle selection additions here
         for(SelectDTO s : selects) {
             sql.append(", \n");
@@ -1622,7 +1624,7 @@ public class ReceivingDAO extends BaseDAO {
             // additional fields?
             List<CustomDataDTO> addFields = new ArrayList<>();
             if(selects.size() > 0) {
-                int i = 93;
+                int i = 95;
                 for(SelectDTO s : selects) {
                     i++;
                     CustomDataDTO data = new CustomDataDTO();
@@ -1636,7 +1638,8 @@ public class ReceivingDAO extends BaseDAO {
             dto.setSrCategory((String) item[89]);
             dto.setProprietary((String) item[91]);
             dto.setCountryCode((String) item[92]);
-
+            dto.setWhoResp((String) item[93]);
+            dto.setDateSourceInspDue((Date) item[94]);
             results.add(dto);
         }
 
@@ -2029,6 +2032,18 @@ public class ReceivingDAO extends BaseDAO {
         );
         List<RiTransact> response = session.createQuery(criteria).getResultList();
 
+        return response;
+    }
+        
+    @Transactional
+    public RiTransact getRiTransactBySerial(String receiverNum, String beginningSn, String businessUnit) {  
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(RiTransact.class);
+        cr.add(Restrictions.eq("receiverNum", receiverNum));
+        cr.add(Restrictions.eq("RStatus", "A"));
+        cr.add(Restrictions.eq("businessUnit", businessUnit));
+        cr.add(Restrictions.eq("beginningSn", beginningSn));
+        RiTransact response = (RiTransact) cr.uniqueResult();
         return response;
     }
     
@@ -2796,12 +2811,13 @@ public class ReceivingDAO extends BaseDAO {
     }
     
     @Transactional
-    public RiSubTierAssociation getRiSubTierAssociation(long riRecordPk, String businessUnit, String subTierSupplierName) {
+    public RiSubTierAssociation getRiSubTierAssociation(long riRecordPk, String businessUnit, String subTierSupplierName, String subTierSupplierNumber) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(RiSubTierAssociation.class);
         cr.add(Restrictions.eq("businessUnit", businessUnit));
         cr.add(Restrictions.eq("subTierName", subTierSupplierName));
         cr.add(Restrictions.eq("riRecordPk", riRecordPk));
+        cr.add(Restrictions.eq("subTierNumber", subTierSupplierNumber));
         RiSubTierAssociation riSubTierAssociation = (RiSubTierAssociation) cr.uniqueResult();
         if(isNull(riSubTierAssociation)){
             return null;

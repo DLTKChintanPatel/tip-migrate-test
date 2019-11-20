@@ -1,4 +1,4 @@
-// LINT_TAG 878B39BB8C10FB30D580412B7CA0811F3B9F34696BEA0F0FAC1F9612D463E79C
+// LINT_TAG E8972A1205D793B0731DA8B6D0D47AE992A770EFE695E1584A186CED465666D2
 package com.tiptech.tipqadatamodel.dao;
 import com.tiptech.tipqadatamodel.domain.StgPersonnel;
 import com.tiptech.tipqadatamodel.domain.TmPersonnel;

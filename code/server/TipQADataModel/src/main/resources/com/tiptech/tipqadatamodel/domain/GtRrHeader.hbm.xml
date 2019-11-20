@@ -162,7 +162,7 @@
       </column>
     </property>
     <property name="toolFamily" type="string">
-      <column length="10" name="TOOL_FAMILY"/>
+      <column length="80" name="TOOL_FAMILY"/>
     </property>
   </class>
 </hibernate-mapping>

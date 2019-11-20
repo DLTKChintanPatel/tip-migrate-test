@@ -1,9 +1,8 @@
-// LINT_TAG E751A3C1CE42F3C6E6A3B0832AA3C2323275CD76DB11513935F6FC6E4C021562
+// LINT_TAG 9F7E26AD88D5AD18FF6740AE7D880FF760712E4BCA1FB30959A61C401F7D37D0
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GEmailMsgWeb;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
-import java.sql.SQLException;
 import java.util.List;
 import org.hibernate.HibernateException;
 import org.hibernate.Session;
@@ -66,16 +65,7 @@ public class EmailMsgWebDAO extends BaseDAO {
 
         query.addEntity(GEmailMsgWeb.class);
         List<GEmailMsgWeb> response = query.list();
-        for (GEmailMsgWeb element : response) {
-            if (element.getContent() == null) {
-                element.setContentText("");
-            } else {
-                try {
-                    element.setContentText(element.getContent().getSubString(1, (int) element.getContent().length()));
-                } catch (SQLException e) {
-                }
-            }
-        }
+        
 
         return response;
     }
@@ -95,11 +85,11 @@ public class EmailMsgWebDAO extends BaseDAO {
     }
     
     public boolean insertEmailMsgWebRecord(GEmailMsgWeb emailMsg) {
-        org.hibernate.Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.getCurrentSession();
         return insertEmailMsgWebRecord(session, emailMsg);
     }
 
-    public boolean insertEmailMsgWebRecord(org.hibernate.Session session, GEmailMsgWeb emailMsg) {
+    public boolean insertEmailMsgWebRecord(Session session, GEmailMsgWeb emailMsg) {
         boolean isSuccess = false;
         try {
             ZNextId msgId = getNext("G_EMAIL_MSG_WEB", emailMsg.getBusinessUnit(), "MSG_ID");
@@ -192,65 +182,8 @@ public class EmailMsgWebDAO extends BaseDAO {
 
     public boolean updateEmailMsgWebRecord(GEmailMsgWeb emailMsg) {
         boolean isSuccess = false;
-        try {
-            Session session = sessionFactory.getCurrentSession();
-            StringBuilder sb = new StringBuilder();
-            sb.append("UPDATE G_EMAIL_MSG_WEB \n"
-                    + "SET    RECIPIENT_CODE = :recipientCode, \n"
-                    + "       RECIPIENT_TYPE = :recipientType, \n"
-                    + "       RECIPNT_EMAIL_ADDR = :recipntEmailAddr, \n"
-                    + "       MESSAGE_TYPE = :messageType, \n"
-                    + "       MESSAGE_TEXT = :messageText, \n"
-                    + "       COMMENTS = :comments, \n"
-                    + "       ENTERED_DATE = :enteredDate, \n"
-                    + "       SENT_DATE = :sentDate, \n"
-                    + "       R_STATUS = :rStatus, \n"
-                    + "       MESSAGE_TEXT_2 = :messageText2, \n"
-                    + "       REPORT_TYPE = :reportType, \n"
-                    + "       PRIMARY_LOGINS = :primaryLogins, \n"
-                    + "       CC_LOGINS = :ccLogins, \n"
-                    + "       CC_EMAIL_ADDR = :ccEmailAddr, \n"
-                    + "       MESSAGE_MTSN = :messageMtsn, \n"
-                    + "       RECIPNT_EMAIL_ADDR2 = :recipntEmailAddr2, \n"
-                    + "       CC_EMAIL_ADDR2 = :ccEmailAddr2, \n"
-                    + "       DOCUMENT_SN = :documentSn, \n"
-                    + "       SITE_CODE = :siteCode, \n"
-                    + "       CONTENT = :content, \n"
-                    + "       SUBJECT = :subject, \n"
-                    + "       FROM_EMAIL = :fromEmail \n"
-                    + "WHERE  MSG_ID = :msgId AND BUSINESS_UNIT = :businessUnit ");
-
-            NativeQuery query = session.createNativeQuery(sb.toString());
-            query.setParameter("recipientCode", emailMsg.getRecipientCode());
-            query.setParameter("recipientType", emailMsg.getRecipientType());
-            query.setParameter("recipntEmailAddr", emailMsg.getRecipntEmailAddr());
-            query.setParameter("messageType", emailMsg.getMessageType());
-            query.setParameter("messageText", emailMsg.getMessageText());
-            query.setParameter("comments", emailMsg.getComments());
-            query.setParameter("enteredDate", emailMsg.getEnteredDate());
-            query.setParameter("sentDate", emailMsg.getSentDate());
-            query.setParameter("rStatus", emailMsg.getrStatus());
-            query.setParameter("messageText2", emailMsg.getMessageText2());
-            query.setParameter("reportType", emailMsg.getReportType());
-            query.setParameter("primaryLogins", emailMsg.getPrimaryLogins());
-            query.setParameter("ccLogins", emailMsg.getCcLogins());
-            query.setParameter("ccEmailAddr", emailMsg.getCcEmailAddr());
-            query.setParameter("messageMtsn", emailMsg.getMessageMtsn());
-            query.setParameter("recipntEmailAddr2", emailMsg.getRecipntEmailAddr2());
-            query.setParameter("ccEmailAddr2", emailMsg.getCcEmailAddr2());
-            query.setParameter("documentSn", emailMsg.getDocumentSn());
-            query.setParameter("siteCode", emailMsg.getSiteCode());
-            query.setParameter("content", emailMsg.getContentText());
-            query.setParameter("subject", emailMsg.getSubject());
-            query.setParameter("fromEmail", emailMsg.getFromEmail());
-            // unique key
-            query.setParameter("msgId", emailMsg.getMsgId());
-            query.setParameter("businessUnit", emailMsg.getBusinessUnit());
-            query.executeUpdate();
-            isSuccess = true;
-        } catch (HibernateException e) {
-            throw e;
-        }
+        Session session = sessionFactory.getCurrentSession();
+        session.update(emailMsg);
         return isSuccess;
     }
 

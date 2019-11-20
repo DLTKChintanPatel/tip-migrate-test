@@ -1,4 +1,4 @@
-// LINT_TAG 4B2B3812374D8A1EB7C70A5EBB7A91C6AEE10E875803CB5980175264C5F4CE88
+// LINT_TAG EFCB032515FD713D5DD3F6432E7F85FA5DE1D2C1A0586101BCFE045640243A48
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.AccessControlDAO;
@@ -24,6 +24,7 @@ import com.tiptech.tipqadatamodel.domain.GManufacturingPlan;
 import com.tiptech.tipqadatamodel.domain.GManufacturingPlanAudit;
 import com.tiptech.tipqadatamodel.domain.GOperation;
 import com.tiptech.tipqadatamodel.domain.GOperationExt;
+import com.tiptech.tipqadatamodel.domain.GOperationHist;
 import com.tiptech.tipqadatamodel.domain.GPlanAppr;
 import com.tiptech.tipqadatamodel.domain.GPlanApprTypeApprGrp;
 import com.tiptech.tipqadatamodel.domain.GPlanningType;
@@ -1050,6 +1051,28 @@ public class ManufacturingPlanService {
                     businessUnitList);
             
             if(routeCodeToInactive != null) {
+                List<GOperation> operationRecordsToDelete = operationDAO.getOperationListByPlanNumber(manufacturingPlanToCancel.getPlanNumber(),
+                    manufacturingPlanToCancel.getPlanRevision(),
+                    businessUnitList);
+                
+                List<GOperationHist> operationHistRecordsToDelete = operationDAO.getOperationHistListByPlanNumber(manufacturingPlanToCancel.getPlanNumber(),
+                    manufacturingPlanToCancel.getPlanRevision(),
+                    businessUnitList);
+                if(operationHistRecordsToDelete != null && !operationHistRecordsToDelete.isEmpty()) {
+                    objectsToDelete.addAll(operationHistRecordsToDelete);
+                }
+                if(operationRecordsToDelete != null && !operationRecordsToDelete.isEmpty()) {
+                    objectsToDelete.addAll(operationRecordsToDelete);
+                    List<GOperationExt> operationExtRecordsToDelete = new ArrayList();
+                    for(GOperation gOp : operationRecordsToDelete) {
+                        GOperationExt gOpExt = operationDAO.getOperationCodeExtensionForPlanNumber(gOp);
+                        if(gOpExt != null) {
+                            operationExtRecordsToDelete.add(gOpExt);
+                        }
+                    }
+                    objectsToDelete.addAll(operationExtRecordsToDelete);
+                }
+                  
                 List<GRouteOperationSteps> stepsToInactive = gRouteCodeDAO.getRouteOperationDetail(
                         routeCodeToInactive.getRouteCode(),
                         routeCodeToInactive.getRouteRev(),
@@ -1162,8 +1185,9 @@ public class ManufacturingPlanService {
             workOrderDTORequest.setPartRevision(request.getManufacturingPlan().getPartRevision());
             List<String> workOrders = shopFloorService.findWorkOrderList(workOrderDTORequest).getList()
                     .stream().map(SFEWorkOrderDTO::getWorkOrder).collect(Collectors.toList());
-
-            updateWorkOrderWithRouting(request.getManufacturingPlan(), workOrders, request.getBusinessUnit());
+            if(workOrders != null && workOrders.size() > 0) {
+                updateWorkOrderWithRouting(request.getManufacturingPlan(), workOrders, request.getBusinessUnit());
+            }
         }
         
         return response;

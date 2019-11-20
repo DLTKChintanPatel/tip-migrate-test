@@ -1,6 +1,10 @@
 // LINT_TAG FA95918993488D77C0BDE8B732C10D27329E29077AAFFCA301897B29811A0371
 package com.tiptech.tipqadatamodel.dto;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 import java.util.List;
@@ -25,6 +29,8 @@ public class ReceivingInspectionRecordDTO {
     private String manufacturer;
     private String mfgPartNumber;
     private String mfgCageCode;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dueDate;
     private String unitOfMeasure;
     private String poNumber;
@@ -97,6 +103,26 @@ public class ReceivingInspectionRecordDTO {
     private Long riRecordPk;
     private String proprietary;
     private String countryCode;
+    private String whoResp;
+    @JsonSerialize(using=JsonDateSerializer.class)
+    @JsonDeserialize(using=JsonDateDeserializer.class)
+    private Date dateSourceInspDue;
+
+    public Date getDateSourceInspDue() {
+        return dateSourceInspDue;
+    }
+
+    public void setDateSourceInspDue(Date dateSourceInspDue) {
+        this.dateSourceInspDue = dateSourceInspDue;
+    }
+
+    public String getWhoResp() {
+        return whoResp;
+    }
+
+    public void setWhoResp(String whoResp) {
+        this.whoResp = whoResp;
+    }
 
     public String getSrCategory() {
         return srCategory;

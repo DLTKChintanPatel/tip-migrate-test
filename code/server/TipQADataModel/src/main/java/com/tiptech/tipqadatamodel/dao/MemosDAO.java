@@ -1,4 +1,4 @@
-// LINT_TAG 226136CAC01D6BEEEB29453C9092D6EF8ECF9C115C591EA14D187B51328665C9
+// LINT_TAG BF2590735742C3180B829EB0AD37B86D23F708A083B010282A12757FFA56D772
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcMemoHist;
@@ -221,17 +221,19 @@ public class MemosDAO extends BaseDAO {
     @Transactional
     public long updateMemo(String moduleType, String text, String businessUnit, long mtsn) {
         //First delete the memo, if there is one
-        if(mtsn > 0) {
-            deleteMemo(sessionFactory.getCurrentSession(), moduleType, businessUnit, mtsn);
-        }
-
+        Session session = sessionFactory.getCurrentSession();
+        
         long memoSN = 0;
 
         if(text != null && !text.isEmpty()) {
             //Get a new memo sequence number
             memoSN = getMemoSN(moduleType, businessUnit);
             //Next insert the memo
-            insertMemo(sessionFactory.getCurrentSession(), moduleType, businessUnit, text, memoSN);
+            insertMemo(session, moduleType, businessUnit, text, memoSN);
+        }
+
+        if(mtsn > 0) {
+            deleteMemo(session, moduleType, businessUnit, mtsn);
         }
 
         //Based on the specs we don't do anything if the text is empty
@@ -240,16 +242,16 @@ public class MemosDAO extends BaseDAO {
 
     public long updateMemo(Session session, String moduleType, String text, String businessUnit, long mtsn) throws Exception {
         //First delete the memo, if there is one
-        if(mtsn > 0) {
-            deleteMemo(session, moduleType, businessUnit, mtsn);
-        }
-
         long memoSN = 0;
 
         if(StringUtils.isNotEmpty(text)) {
             //Get a new memo sequence number
             memoSN = getMemoSN(moduleType, businessUnit);
             insertMemo(session, moduleType, businessUnit, text, memoSN);
+        }
+
+        if(mtsn > 0) {
+            deleteMemo(session, moduleType, businessUnit, mtsn);
         }
 
         //Based on the specs we don't do anything if the text is empty

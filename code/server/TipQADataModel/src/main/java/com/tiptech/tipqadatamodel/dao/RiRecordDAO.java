@@ -1,4 +1,4 @@
-// LINT_TAG A5C4AB4B7EE6C20A601583BBBC33CFDFAD776884EA7D6DA43B4CB7AC52C0E0E
+// LINT_TAG 956DD25A3BFFE4C29EC481F628AC166971F18EDAE1CA77C57CAF485D692DF031
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -117,7 +117,8 @@ public class RiRecordDAO extends BaseDAO{
         sb.append("  G_CUSTOMER.CUSTOMER_NAME, \n");  //43
         sb.append("  G_ITEM_MASTER.PART_DESC, \n" );  //44
         sb.append("  G_ITEM_MASTER.PART_IS_ON_HOLD, \n" ); //45
-        sb.append(" RI_RECORD.BUSINESS_UNIT");  //46
+        sb.append(" RI_RECORD.BUSINESS_UNIT, \n");  //46
+        sb.append(" RI_RECORD.DATE_SOURCE_INSP_DUE");  //47
         
         // handle selection additions here
         for(SelectDTO s : selects) {
@@ -221,10 +222,13 @@ public class RiRecordDAO extends BaseDAO{
                 siRecord.setPartDescription((String) item[44]);
                 siRecord.setPartOnHold((String) item[45]);
                 siRecord.setBusinessUnit((String) item[46]);
+                if (item[47] != null) {
+                    siRecord.setDateSourceInspDue((Date) item[47]);
+                }
                 // additional fields?
                 List<CustomDataDTO> addFields = new ArrayList<>();
                 if ( selects.size() > 0 ) {
-                    int i = 46;
+                    int i = 47;
                     for ( SelectDTO s : selects ) {
                         i++;
                         CustomDataDTO data = new CustomDataDTO();

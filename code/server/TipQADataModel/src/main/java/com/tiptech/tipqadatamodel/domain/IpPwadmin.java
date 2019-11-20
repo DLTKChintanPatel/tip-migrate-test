@@ -37,12 +37,13 @@ public class IpPwadmin  extends DomainBase implements Pwadmin {
      private String allowInspectReverse;
      private String allowIpCriteriaImport;
      private String allowIpResultsImport;
+     private String allowInspDelete;
 
     public IpPwadmin() {
         super();                
     }
 
-    public void update(long ipPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String editClosedQty, String editClosedSerial, String businessUnit, String useTemplates, String insertCriteria, String allowEditKeyData, String allowOffline, String allowUnlockOffline, String allowConfigUpdate, String allowViewEditInspections, String allowEditInspectBy, String allowCompleteInspection, String allowUncheckFaiComplete, String allowCheckFaiRecComplete, String allowEditClsInspCrit, String allowConfigCreate, String allowInspectReverse, String allowIpCriteriaImport, String allowIpResultsImport) {
+    public void update(long ipPwadminPk, String securityGroup, String modSpecificHlp, String modSpecificMotd, String editClosedInsp, String editClosedQty, String editClosedSerial, String businessUnit, String useTemplates, String insertCriteria, String allowEditKeyData, String allowOffline, String allowUnlockOffline, String allowConfigUpdate, String allowViewEditInspections, String allowEditInspectBy, String allowCompleteInspection, String allowUncheckFaiComplete, String allowCheckFaiRecComplete, String allowEditClsInspCrit, String allowConfigCreate, String allowInspectReverse, String allowIpCriteriaImport, String allowIpResultsImport, String allowInspDelete) {
        this.ipPwadminPk = ipPwadminPk;
        this.securityGroup = securityGroup;
        this.modSpecificHlp = modSpecificHlp;
@@ -67,6 +68,7 @@ public class IpPwadmin  extends DomainBase implements Pwadmin {
        this.allowInspectReverse = allowInspectReverse;
        this.allowIpCriteriaImport = allowIpCriteriaImport;
        this.allowIpResultsImport = allowIpResultsImport;
+       this.allowInspDelete = allowInspDelete;
     }
    
     public long getIpPwadminPk() {
@@ -239,10 +241,18 @@ public class IpPwadmin  extends DomainBase implements Pwadmin {
     public void setAllowIpResultsImport(String allowIpResultsImport) {
         this.allowIpResultsImport = allowIpResultsImport;
     }
+    
+    public String getAllowInspDelete() {
+        return allowInspDelete;
+    }
+
+    public void setAllowInspDelete(String allowInspDelete) {
+        this.allowInspDelete = allowInspDelete;
+    }
 
     @Override
     public String toString() {
-        return "IpPwadmin{" + "ipPwadminPk=" + ipPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", useTemplates=" + useTemplates + ", insertCriteria=" + insertCriteria + ", allowEditKeyData=" + allowEditKeyData + ", allowOffline=" + allowOffline + ", allowUnlockOffline=" + allowUnlockOffline + ", allowConfigUpdate=" + allowConfigUpdate + ", allowViewEditInspections=" + allowViewEditInspections + ", allowEditInspectBy=" + allowEditInspectBy + ", allowCompleteInspection=" + allowCompleteInspection + ", allowUncheckFaiComplete=" + allowUncheckFaiComplete + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowEditClsInspCrit=" + allowEditClsInspCrit + ", allowConfigCreate=" + allowConfigCreate + ", allowInspectReverse=" + allowInspectReverse + ", allowIpCriteriaImport=" + allowIpCriteriaImport + ", allowIpResultsImport=" + allowIpResultsImport + '}';
+        return "IpPwadmin{" + "ipPwadminPk=" + ipPwadminPk + ", securityGroup=" + securityGroup + ", modSpecificHlp=" + modSpecificHlp + ", modSpecificMotd=" + modSpecificMotd + ", editClosedInsp=" + editClosedInsp + ", editClosedQty=" + editClosedQty + ", editClosedSerial=" + editClosedSerial + ", businessUnit=" + businessUnit + ", useTemplates=" + useTemplates + ", insertCriteria=" + insertCriteria + ", allowEditKeyData=" + allowEditKeyData + ", allowOffline=" + allowOffline + ", allowUnlockOffline=" + allowUnlockOffline + ", allowConfigUpdate=" + allowConfigUpdate + ", allowViewEditInspections=" + allowViewEditInspections + ", allowEditInspectBy=" + allowEditInspectBy + ", allowCompleteInspection=" + allowCompleteInspection + ", allowUncheckFaiComplete=" + allowUncheckFaiComplete + ", allowCheckFaiRecComplete=" + allowCheckFaiRecComplete + ", allowEditClsInspCrit=" + allowEditClsInspCrit + ", allowConfigCreate=" + allowConfigCreate + ", allowInspectReverse=" + allowInspectReverse + ", allowIpCriteriaImport=" + allowIpCriteriaImport + ", allowIpResultsImport=" + allowIpResultsImport + ", allowInspDelete=" + allowInspDelete + '}';
     }
 
 

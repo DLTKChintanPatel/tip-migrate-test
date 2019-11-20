@@ -1,4 +1,4 @@
-// LINT_TAG 3A057F41864E6ECE23A0F87E7F8013BDEE1261A9B249F44A3E429D13AFF95C8
+// LINT_TAG 594395C456E0781BF1897A4B98B144AC8EE64FDB3B3A090DA1776AF605FD15CE
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
@@ -21,8 +21,8 @@ public class SnTransHist  extends DomainBase {
      protected String serialnum;
      protected String partNumber;
      protected String operation;
-     @JsonSerialize(using=JsonDateSerializer.class)
-     @JsonDeserialize(using=JsonDateDeserializer.class)
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      protected Date opdatetime;
      protected String operator;
      protected String defectnum;
@@ -472,11 +472,11 @@ public class SnTransHist  extends DomainBase {
         this.dpmCounted = dpmCounted;
     }
     public Long getAttachmentGrp() {
-        return this.attachmentGrp;
+        return this.attachmentGrp == null ? 0L : this.attachmentGrp;
     }
     
     public void setAttachmentGrp(Long attachmentGrp) {
-        this.attachmentGrp = attachmentGrp;
+        this.attachmentGrp = attachmentGrp == null ? 0L : attachmentGrp;
     }
     public long getDefectPopupSn() {
         return this.defectPopupSn;

@@ -1,4 +1,4 @@
-// LINT_TAG A9D360C85ABC5ADF8E75E82A28F2E4A081001542033DCE7D15BEAF61B8D16AEA
+// LINT_TAG C1A69F3A121D7A5E03F0872A897191BF22F0985E9C711ECEE43AE789A15A8F42
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -259,7 +259,7 @@ public class SupplierMasterDAO {
         sql.append(" \n");
 
         sql.append("FROM G_VENDOR \n");
-        sql.append("Left JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
+        sql.append("LEFT JOIN G_VENDOR_SITES ON (G_VENDOR_SITES.V_NUMBER = G_VENDOR.V_NUMBER) \n");
         sql.append("    AND (G_VENDOR_SITES.BUSINESS_UNIT = G_VENDOR.BUSINESS_UNIT) \n");
         sql.append("    AND (G_VENDOR_SITES.R_STATUS = 'A') \n");
         sql.append("    AND (G_VENDOR_SITES.SITE_CODE <> 'N/A') \n");

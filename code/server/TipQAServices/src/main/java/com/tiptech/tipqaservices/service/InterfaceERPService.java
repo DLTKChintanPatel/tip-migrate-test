@@ -1,4 +1,4 @@
-// LINT_TAG 4DCBB44639A11A8FDED443924250AEEF9C171451C6CDB94CF38234E616790C23
+// LINT_TAG 5844EB015F413C0197416BBACE31B29C4C60E7A7ED3ED47D6B0E73B6994F7C4D
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -20,7 +20,6 @@ import com.tiptech.tipqaservices.dto.LicenseResponseDTO;
 import com.tiptech.tipqaservices.util.AgentUtil;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
-import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -30,6 +29,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.*;
 import javax.servlet.ServletContext;
+import org.hibernate.query.NativeQuery;
 
 /**
  * @author muntasir
@@ -72,6 +72,8 @@ public class InterfaceERPService extends BaseBackgroundService {
             agentStatusDAO.update(status);
 
             response = processAgent(request, agentInfo);
+            
+            status = agentStatusDAO.getStatusByPK(agentInfo.getAgentStatusPk());
 
             status.setAgentStatus(EnumTypes.BACKGROUND_AGENT_STATUS.STOPPED.getValue());
             agentStatusDAO.update(status);
@@ -124,7 +126,7 @@ public class InterfaceERPService extends BaseBackgroundService {
             queryString = "SELECT GETDATE()";
         }
 
-        SQLQuery query = session.createSQLQuery(queryString);
+        NativeQuery query = session.createNativeQuery(queryString);
         boolean response = true;
         try {
             query.uniqueResult();

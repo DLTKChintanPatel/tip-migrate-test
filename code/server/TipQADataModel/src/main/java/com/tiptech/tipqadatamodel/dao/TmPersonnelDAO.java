@@ -386,59 +386,59 @@ public class TmPersonnelDAO {
         
         if(!isNullorEmpty(firstname)){
              if(firstname.contains("%") || firstname.contains("_")){
-                sb.append(" AND TM_PERSONNEL.FIRSTNAME like :firstname) \n" );
+                sb.append(" AND TM_PERSONNEL.FIRSTNAME like :firstname \n" );
             }
             else{
-                sb.append(" AND TM_PERSONNEL.FIRSTNAME = :firstname) \n" );
+                sb.append(" AND TM_PERSONNEL.FIRSTNAME = :firstname \n" );
             }
         }
         
         if(!isNullorEmpty(lastname)){
              if(lastname.contains("%") || lastname.contains("_")){
-                sb.append(" AND TM_PERSONNEL.LASTNAME like :lastname) \n" );
+                sb.append(" AND TM_PERSONNEL.LASTNAME like :lastname \n" );
             }
             else{
-                sb.append(" AND TM_PERSONNEL.LASTNAME = :lastname) \n" );
+                sb.append(" AND TM_PERSONNEL.LASTNAME = :lastname \n" );
             }
         }
         
         if(!isNullorEmpty(deptNum)){
              if(deptNum.contains("%") || deptNum.contains("_")){
-                sb.append(" AND TM_PERSONNEL_BUM.DEPT_NUM like :deptNum) \n" );
+                sb.append(" AND TM_PERSONNEL_BUM.DEPT_NUM like :deptNum \n" );
             }
             else{
-                sb.append(" AND TM_PERSONNEL_BUM.DEPT_NUM = :deptNum) \n" );
+                sb.append(" AND TM_PERSONNEL_BUM.DEPT_NUM = :deptNum \n" );
             }
         }
         
         if(!isNullorEmpty(instructorType)){
-            sb.append(" AND TM_PERSONNEL_BUM.INSTRUCTOR_TYPE = :instructorType) \n" );
+            sb.append(" AND TM_PERSONNEL_BUM.INSTRUCTOR_TYPE = :instructorType \n" );
         }
         
         if(!isNullorEmpty(supervisor)){
              if(supervisor.contains("%") || supervisor.contains("_")){
-                sb.append(" AND TM_PERSONNEL_BUM.SUPERVISOR like :supervisor) \n" );
+                sb.append(" AND TM_PERSONNEL_BUM.SUPERVISOR like :supervisor \n" );
             }
             else{
-                sb.append(" AND TM_PERSONNEL_BUM.SUPERVISOR = :supervisor) \n" );
+                sb.append(" AND TM_PERSONNEL_BUM.SUPERVISOR = :supervisor \n" );
             }
         }
         
         if(!isNullorEmpty(supplier)){
              if(supplier.contains("%") || supplier.contains("_")){
-                sb.append(" AND TM_PERSONNEL_BUM.SUPPLIER like :supplier) \n" );
+                sb.append(" AND TM_PERSONNEL_BUM.SUPPLIER like :supplier \n" );
             }
             else{
-                sb.append(" AND TM_PERSONNEL_BUM.SUPPLIER = :supplier) \n" );
+                sb.append(" AND TM_PERSONNEL_BUM.SUPPLIER = :supplier \n" );
             }
         }
         
         if(!isNullorEmpty(jobCode)){
              if(jobCode.contains("%") || jobCode.contains("_")){
-                sb.append(" AND TM_PERSONNEL_BUM.JOB_CODE like :jobCode) \n" );
+                sb.append(" AND TM_PERSONNEL_BUM.JOB_CODE like :jobCode \n" );
             }
             else{
-                sb.append(" AND TM_PERSONNEL_BUM.JOB_CODE = :jobCode) \n" );
+                sb.append(" AND TM_PERSONNEL_BUM.JOB_CODE = :jobCode \n" );
             }
         }
 
@@ -456,7 +456,7 @@ public class TmPersonnelDAO {
             query.setParameter( "personnelId", personnelId );
         }
         if(!isNullorEmpty(firstname)){
-            query.setParameter( "firstName", firstname );
+            query.setParameter( "firstname", firstname );
         }
         if(!isNullorEmpty(lastname)){
             query.setParameter( "lastname", lastname );

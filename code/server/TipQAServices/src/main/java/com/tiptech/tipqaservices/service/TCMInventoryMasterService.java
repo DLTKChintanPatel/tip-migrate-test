@@ -1,4 +1,4 @@
-// LINT_TAG E07C01F74EDD59D1CAC2A3BDF883269E283A629CFCC75E512C139B3A45F9E8D3
+// LINT_TAG B8841895DDD3FC875BD6D008501BEC56F0EED97E92F161766E55A447FAA2EE97
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -39,13 +39,16 @@ import com.tiptech.tipqadatamodel.domain.MaterialExpirSupOverride;
 import com.tiptech.tipqadatamodel.domain.RiRecord;
 import com.tiptech.tipqadatamodel.domain.RiTransact;
 import com.tiptech.tipqadatamodel.domain.SnBomLower;
+import com.tiptech.tipqadatamodel.domain.SnBomUpper;
 import com.tiptech.tipqadatamodel.domain.SnLowerLevel;
+import com.tiptech.tipqadatamodel.domain.SnUpperLevel;
 import com.tiptech.tipqadatamodel.domain.TCMAllocationStatus;
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import com.tiptech.tipqadatamodel.domain.TcmInventory;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryHist;
 import com.tiptech.tipqadatamodel.domain.TcmInventoryRequalification;
 import com.tiptech.tipqadatamodel.domain.TcmPwadmin;
+import com.tiptech.tipqadatamodel.domain.SnLowerLevelExt;
 import com.tiptech.tipqadatamodel.dto.AttachmentRequestDTO;
 import com.tiptech.tipqadatamodel.dto.BaseDTO;
 import com.tiptech.tipqadatamodel.dto.BaseRequestDTO;
@@ -58,6 +61,7 @@ import com.tiptech.tipqadatamodel.dto.QueryOptionsDTO;
 import com.tiptech.tipqadatamodel.dto.QueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataRequestDTO;
 import com.tiptech.tipqadatamodel.dto.RequalificationDataResponseDTO;
+import com.tiptech.tipqadatamodel.dto.SnUpperLevelDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryDeleteOrReactivateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryFindFormQueryRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMInventoryListFindFormRecordDTO;
@@ -493,15 +497,19 @@ public class TCMInventoryMasterService {
         businessUnitList.add(request.getBusinessUnit());
         GWorkOrders workOrder = workOrderDAO.getActiveWorkOrder(request.getWorkOrder(), businessUnitList);
         TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, request.getPartNumber(), request.getInventoryItemNumber(), null);
-        SnBomLower snBomLower = snBomLowerDAO.getSnBomLowerByPartNumber(inventory.getPartNumber(), workOrder.getBusinessUnit());
-        SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+        SnBomLower snBomLower = getSnBomLowerForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+        if(snBomLower == null) {
+            throw new Exception("PART_NUMBER_NOT_FOUND_IN_WO_BOM");
+        }
+        List<SnUpperLevelDTO> tcmConfigurationForWo = traceableConfigurationListDAO.getTraceableConfigurationList(request.getBusinessUnit(), businessUnitList, request.getWorkOrder());
+        SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(workOrder.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
         /*validate that the Upper Level Work Order has a related Traceable Configuration*/
-        if (snLowerLevel == null) {
+        if (tcmConfigurationForWo == null || tcmConfigurationForWo.size() == 0) {
             throw new Exception("NO_TRACEABLE_CONFIGURATION_FOUND_FOR_WORK_ORDER");
         }
 
         /*Inventory Item Part Number doesn't exist on the Work Order Bill of Materials*/
-        if (snBomLower == null) {
+        if (snLowerLevel == null) {
             throw new Exception("LOW_LEVEL_PART_NUM_DOES_NOT_EXIST");
         }
 
@@ -576,7 +584,7 @@ public class TCMInventoryMasterService {
         for(ImMaterialAllocation materialAllocation : materialAllocations) {
             TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
             TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
-            SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+            SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
             if(allocationStatus.getTransactionType().equals("N") && transactionQuantity > snLowerLevel.getIssuedQuantity()) {
                 throw new Exception("CANNOT_DEALLOCATE_MORE_MATERIAL_THAN_HAS_BEEN_ISSUED");
             }
@@ -609,6 +617,34 @@ public class TCMInventoryMasterService {
         }
     }
     
+    private SnLowerLevel getSnLowerLevelForMatAlloc(String workOrder, String partNumber, List<String> businessUnitList) throws Exception {
+        SnLowerLevel snLowerLevel = null;
+        List<SnUpperLevel> snUpperLevelDtos = traceableConfigurationListDAO.getSnUpperrLevelList(workOrder, businessUnitList);
+        for(SnUpperLevel snUpperLevelDto : snUpperLevelDtos) {
+            List<SnLowerLevel> snLowerLevels = tcmInventoryDAO.getSnLowerLevelList(snUpperLevelDto.getUlsn(), snUpperLevelDto.getUlRev(), partNumber, businessUnitList);
+            if(snLowerLevels != null && snLowerLevels.size() > 0) {
+                snLowerLevel = snLowerLevels.get(0);
+                break;
+            }
+        }
+        
+        return snLowerLevel;
+    }
+    
+    private SnBomLower getSnBomLowerForMatAlloc(String workOrder, String partNumber, List<String> businessUnitList) throws Exception {
+        SnBomLower snBomLower = null;
+        List<SnBomUpper> snBomUpperList = traceableConfigurationListDAO.getSnBomUpperrList(workOrder, businessUnitList);
+        for(SnBomUpper snBomUpper : snBomUpperList) {
+            List<SnBomLower> snBomLowerLevels = snBomLowerDAO.getSnBomLowerList(snBomUpper.getUlsn(), snBomUpper.getUlRev(), partNumber, businessUnitList);
+            if(snBomLowerLevels != null && snBomLowerLevels.size() > 0) {
+                snBomLower = snBomLowerLevels.get(0);
+                break;
+            }
+        }
+        
+        return snBomLower;
+    }
+    
     public void saveMaterialAllocations(SaveMaterialAllocationRequestDTO request) throws Exception {
         List<ImMaterialAllocation> materialAllocations = request.getMaterialAllocationList();
         List<String> businessUnitList = businessUnitService.getChildrenOrParentBusinessUnits(userInfo.getBusinessUnit());
@@ -625,21 +661,40 @@ public class TCMInventoryMasterService {
             long transactionQuantity = request.getTransactionQuantity();
             for(ImMaterialAllocation materialAllocation: materialAllocations) {
                 TcmInventory inventory = tcmInventoryDAO.getTCMInventoryRecord(businessUnitList, materialAllocation.getInventoryItemNumber(), null);
-                SnLowerLevel snLowerLevel = tcmInventoryDAO.getSnLowerLevel(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
+                SnLowerLevel snLowerLevel = getSnLowerLevelForMatAlloc(materialAllocation.getWorkOrder(), inventory.getPartNumber(), businessUnitList);
                 TCMAllocationStatus allocationStatus = tCMAllocationStatusDAO.getAllocationStatus(materialAllocation.getAllocationStatus(), businessUnitList);
                 ValidateGLotTransResponseDTO gLotTransResponse = gLotTransactionsDAO.validateGLotTransactions(
                     new ValidateGLotTransRequestDTO(snLowerLevel.getLlPartNumber(), snLowerLevel.getLotCode())
                 );
                 if (allocationStatus.getTransactionType().equals("P")) {
                     SnLowerLevel insertSnLowerLevel = snLowerLevel;
+                    SnLowerLevel newSnLowerLevel = new SnLowerLevel();
+                    SnLowerLevelExt newSnLowerLevelExt = new SnLowerLevelExt();
+                    BeanUtils.copyProperties(insertSnLowerLevel, newSnLowerLevel);
+                    if(insertSnLowerLevel.getSnLowerLevelExt() != null) {
+                        PropertyHelper.copyProperties(insertSnLowerLevel.getSnLowerLevelExt(), newSnLowerLevelExt, new String[]{"snLowerLevelPk", "snLowerLevel"});
+                    } else {
+                        insertSnLowerLevel.setSnLowerLevelExt(new SnLowerLevelExt());
+                        insertSnLowerLevel.getSnLowerLevelExt().setSnLowerLevel(insertSnLowerLevel);
+                    }
                     insertSnLowerLevel.setIssuedQuantity(transactionQuantity);
+                    insertSnLowerLevel.setLotCode(inventory.getLotCode());
+                    insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeExpiration(inventory.getShelfLifeExpirationDate());
+                    insertSnLowerLevel.getSnLowerLevelExt().setShelfLifeWipExpiration(inventory.getShelfLifeWipExpirationDate());
+                    insertSnLowerLevel.getSnLowerLevelExt().setContainer(inventory.getContainer());
+                    insertSnLowerLevel.getSnLowerLevelExt().setInventoryItemNumber(inventory.getInventoryItemNumber());
                     tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, false);
 
                     if(snLowerLevel.getTotalQuantity().compareTo(new BigDecimal(transactionQuantity)) > 0) {
-                        insertSnLowerLevel.setLlsn(0);
-                        insertSnLowerLevel.setLlSerialNumber(null);
-                        insertSnLowerLevel.setLotCode(null);
-                        tcmInventoryDAO.saveSnLowerLevel(insertSnLowerLevel, true);    
+                        newSnLowerLevel.setLlsn(0);
+                        newSnLowerLevel.setSnLowerLevelPk(0);
+                        if(newSnLowerLevel.getSnLowerLevelExt() != null) {
+                            newSnLowerLevel.setSnLowerLevelExt(newSnLowerLevelExt);
+                            newSnLowerLevelExt.setSnLowerLevel(newSnLowerLevel);
+                        }
+                        newSnLowerLevel.setLlSerialNumber(null);
+                        newSnLowerLevel.setLotCode(null);
+                        tcmInventoryDAO.saveSnLowerLevel(newSnLowerLevel, true);    
                     }
                     
                     gLotTransactionsDAO.decrementTransactQuantity(snLowerLevel.getLotCode(),
