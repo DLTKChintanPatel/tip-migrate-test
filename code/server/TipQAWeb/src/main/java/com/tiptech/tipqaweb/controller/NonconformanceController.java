@@ -1,4 +1,4 @@
-// LINT_TAG 5A45794DBDD789417323ACDF8D3751ED0A59C11FB36A4DDA1B54B922F06CB4F8
+// LINT_TAG 29170065C93AB446D5A63326280310F7B0735E8F033965C121C76EC268FC6A5F
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -120,6 +120,7 @@ import com.tiptech.tipqaservices.dto.NcReportRequestDTO;
 import com.tiptech.tipqaservices.dto.NcTypeRecResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitLetterRequestDTO;
 import com.tiptech.tipqaservices.dto.NonconformSplitTraceRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceLinkedMultipleCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceSplitRequestDTO;
 import com.tiptech.tipqaservices.dto.UpdateTraceableQtyRequestDTO;
 import com.tiptech.tipqaservices.service.NcPopupService;
@@ -2146,6 +2147,23 @@ public class NonconformanceController {
             response = new NcTypesForReportResponseDTO();
             response.setMessage(e.getMessage());
             logger.error(e.getMessage(), e);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "/Nonconformances/CreateMultipleFromLinked", method = RequestMethod.PUT)
+    public @ResponseBody
+    CreateMultiNcDTO createMultipleNonconformanceFromLinked(@RequestBody NonconformanceLinkedMultipleCreateRequestDTO aRequest) {
+        CreateMultiNcDTO response = null;
+        try {
+            if (aRequest != null && aRequest.validate()) {
+                response = nonconformanceService.createMultipleNcFromOtherModule(aRequest);
+            }
+        } catch (Exception e) {
+            logger.error(e.getMessage(), e);
+            response = new CreateMultiNcDTO();
+            response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;
     }
