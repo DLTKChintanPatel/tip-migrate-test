@@ -1,4 +1,4 @@
-// LINT_TAG C24693F898F8B2D2A8AE35F64EBB3308788010C2D796A46551640E6FB75C2E3B
+// LINT_TAG 739BF78BB460CEDA31CB2F34C07E60FB67AC7BDAE545860C7C58F8194625622E
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -8396,6 +8396,10 @@ class DataService {
 
     getIpOfflineInspectionDetailList(qryParms) {
         return this.doPut('ip/offlineInspectDetailList', qryParms);
+    }
+
+    nonconformanceCreateMultipleFromLinked(request) {
+        return this.doPut('Nonconformances/CreateMultipleFromLinked', request);
     }
 
     static factory($q, $http, restService) {
