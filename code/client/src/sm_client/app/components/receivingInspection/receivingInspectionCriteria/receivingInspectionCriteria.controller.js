@@ -1,4 +1,4 @@
-// LINT_TAG AD6D7746B7B236751CF9EC3F28D19C0C20065118D523F3B71CFD750B00EF259A
+// LINT_TAG 5F0711916945D1E54BDA4F3047C7A0D8531E09E4A49F56CC5106DBBEC17CDAF8
 'use strict';
 import $log from 'hlog';
 import lodash from 'lodash';
@@ -620,34 +620,19 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 } else if (e.dataField == "measure") {
                     e.editorOptions.onKeyDown = (args) => {
                         if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
-                            var selKey = e.component.getSelectedRowKeys();
                             e.row.data.measure = args.event.target.value;
                             self.dataModified();
                             self.calculatePassFailQty(e.row.data);
-                            // e.setValue(args.event.target.value);
-                            e.component.saveEditData().done(() => {
-                                if (selKey.length) {
-                                    var currentKey = selKey[0];
-                                    var index = e.component.getRowIndexByKey(currentKey);
-                                    if (args.event.keyCode == 38) {
-                                        e.component.cancelEditData();
-                                        index--;
-                                        if (index >= 0) {
-                                            e.component.selectRowsByIndexes([ index ]);
-                                        }
-                                    } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
-                                        index++;
-                                        if (index < (e.component.totalCount() - 1)) {
-                                            e.component.selectRowsByIndexes([ index ]);
-                                            $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
-                                            e.component.focus(e.component.getCellElement(index, e.dataField));
-                                            e.component.editCell(index, e.dataField);
-                                        }
-                                    }
-                                }
-                            });
-                            args.event.preventDefault();
-                            args.event.stopPropagation();
+                            self.handleKeys(e, args);
+                        }
+                    };
+                } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
+                    e.editorOptions.onKeyDown = (args) => {
+                        if (args.event.keyCode == 38 || args.event.keyCode == 40 || args.event.keyCode == 13) {
+                            e.row.data[e.dataField] = args.event.target.value;
+                            self.dataModified();
+                            self.processRIResultFields(e.dataField, args.event.target.value, e);
+                            self.handleKeys(e, args);
                         }
                     };
                 }
@@ -2339,6 +2324,52 @@ class ReceivingInspectionCriteriaController extends ReceivingInspectionControlle
                 }
             }
         }
+    }
+
+    handleKeys(e, args) {
+        let selKey = e.component.getSelectedRowKeys();
+        e.component.saveEditData().done(() => {
+            if (selKey.length) {
+                var currentKey = selKey[0];
+                var index = e.component.getRowIndexByKey(currentKey);
+                if (args.event.keyCode == 38) {
+                    e.component.cancelEditData();
+                    index--;
+                } else if (args.event.keyCode == 40 || args.event.keyCode == 13) {
+                    e.component.cancelEditData();
+                    index++;
+                }
+                if (index >= 0 && index < e.component.totalCount()) {
+                    this.timeout(() => {
+                        e.component.beginUpdate();
+                        e.component.selectRowsByIndexes([ index ]);
+                        $log.info('Cell Component', e.component.getCellElement(index, e.dataField));
+                        e.component.focus(e.component.getCellElement(index, e.dataField));
+                        if (e.dataField == 'measure' && e.row.data.measurementType == 'V') {
+                            e.component.editCell(index, e.dataField);
+                        } else if (e.dataField == 'passQty' || e.dataField == 'failQty') {
+                            let overrideNoEdit = false;
+                            if (this.userData.consolidatedSecurityGroup.allowRiUseCriteriaStatus == 'T') {
+                                let statusCode = e.data.operationStatus;
+                                let opStatus = this.inspectionData.operationStati.find(item => {
+                                    return item.statusCode == statusCode;
+                                });
+                                if (opStatus.suppressCriteriaMeasureRi == 'T') {
+                                    overrideNoEdit = true;
+                                }
+                            }
+                            if (!((e.row.data.measurementType === 'V' || (e.row.data.measurementType === 'A' && (this.countRIResultRows(e.row.data.riResultPk) != 1 || e.row.data.sampleSize <= 1)))
+                                && !overrideNoEdit)) {
+                                e.component.editCell(index, e.dataField);
+                            }
+                        }
+                        e.component.endUpdate();
+                    }, 0);
+                }
+            }
+        });
+        args.event.preventDefault();
+        args.event.stopPropagation();
     }
 
     calculatePassFailQty(data) {
