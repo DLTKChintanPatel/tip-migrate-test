@@ -775,5 +775,28 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmGrpToAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmCritAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ImSetup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ChCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SrCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SrGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/ChGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GMinSample.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GModelToLoginidRel.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AcCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AcGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/AcMemoHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtResultToolUsage.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GtResultToolUsageHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/IpComponentUsageHist.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/IpCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/IpGrpToAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/NcActivityLog.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RiAttachments.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnCritAttach.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnDefectPopup.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/SnGrpToAttach.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
