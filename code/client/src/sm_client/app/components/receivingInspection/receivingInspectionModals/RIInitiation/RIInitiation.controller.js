@@ -1,4 +1,4 @@
-// LINT_TAG 23DF6B65D22B14B2C6D02FEC13FD589D7CE6A8C981A6E2029C3EDA7A188240CD
+// LINT_TAG CD6DA6398C7915BD63675E258DD374F9480D5DDEB8C6CC8EBA8C8EB750E72AFA
 'use strict';
 import $log from 'hlog';
 import { openFactoryFindForm } from '../../../common/factoryFindForm/factoryFindForm.controller';
@@ -489,6 +489,7 @@ class RIInitiationController extends ReceivingInspectionController {
                                         //this.domain.associatedSubtiers[i].businessUnit = this.userData.businessUnit;
                                         this.domain.associatedSubtiers[i].siteCode = this.domain.currentSelectedRI.siteCode;
                                         this.domain.riAssociatedSubTierSuppliersGridData.push(this.domain.associatedSubtiers[i]);
+                                        this.domain.associatedSubtiersIndices.push(this.domain.riAssociatedSubTierSuppliersGridData.length - 1);
                                     }
                                 }
                             }

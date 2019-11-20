@@ -20,6 +20,20 @@
             </div>
         </div>
     </div>
+    <div class="row" style="margin-top: 5px;">
+        <div class="col-md-2 col-sm-4">
+            <label class="pull-right" ng-attr-title="{{vm.vari[0].PROGRAM_CODE}}">{{vm.vari[0].PROGRAM_CODE}}</label>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <input type="text" class="form-control" readonly ng-model="vm.domain.selectedProgram.programCode"/>
+        </div>
+        <div class="col-md-2 col-sm-4">
+            <label class="pull-right" ng-attr-title="{{vm.vari[0].DESCRIPTION}}">{{vm.vari[0].DESCRIPTION}}</label>
+        </div>
+        <div class="col-md-3 col-sm-6">
+            <input type="text" class="form-control" readonly ng-model="vm.domain.selectedProgram.programDesc"/>
+        </div>
+    </div>
 </div>
 <div class="Header-drawable-wrapper">
     <div class="row">

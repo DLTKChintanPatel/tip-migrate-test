@@ -1,4 +1,4 @@
-// LINT_TAG F9ADD61FCDD5F5731B867B0568C60F6DB86335E9AFBC648ACB63B53FDECC4D87
+// LINT_TAG 5581140C2B1401530714DA0CE7CE1E2056C82DA4A37A2426FC5E3A706F40E218
 'use strict';
 import $log from 'hlog';
 import GridController from '../../grid/grid.controller';
@@ -105,6 +105,7 @@ class WorkCenterFindFormController {
     }
 
     workCenterGridClickOK() {
+        angular.element('#workCenterQuery').modal('hide');
         parentScope.workCenterFindFormGridClickOK(this.workCenterRowData);
     }
 

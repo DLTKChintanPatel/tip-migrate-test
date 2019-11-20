@@ -13,20 +13,21 @@ class StockRoomLocationDomain {
         this.newRecord = false;
         this.saveDataDisable = true;
         this.originalGridData = [];
+        this.viewOnly = true;
     }
 
-    createRecord(){
+    createRecord() {
         this.recordEdited = true;
         this.newRecord = true;
         this.saveDataDisable = false;
     }
 
-    recordIsEdited(){
+    recordIsEdited() {
         this.recordEdited = true;
         this.saveDataDisable = false;
     }
 
-    saveCancel(){
+    saveCancel() {
         this.recordEdited = false;
         this.newRecord = false;
         this.saveDataDisable = true;
@@ -38,7 +39,7 @@ class StockRoomLocationDomain {
 
     dumpToLog () {
         $log.info( 'StockRoomLocationDomain ', AP.get( this ) );
-    }  
+    }
 
     static factory () {
         return new StockRoomLocationDomain();

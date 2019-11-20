@@ -165,10 +165,10 @@
                             </div>
                             <div class="row margin-btn-rows" ng-if="!vm.isForTransfer">
                                 <div class="col-sm-3">
-                                    <label>{{vm.vari[0].TOOL_FAMILY}}</label>
+                                    <label>{{vm.vari[0].ASSET_FAMILY}}</label>
                                 </div>
                                 <div class="col-sm-9 input-group add-on">
-                                    <input type="text" capitalize="true" class="form-control" ng-model="vm.findForm.toolFamily"  name="none" autocomplete="off"/>
+                                    <input type="text" capitalize="true" maxlength="80" class="form-control" ng-model="vm.findForm.toolFamily"  name="none" autocomplete="off"/>
                                     <span ng-click="vm.openAssetFamilyFindForm()" style="pointer-events: auto;cursor:pointer;left: calc(100% - 46px)"
                                         class="form-control-feedback"><i class="fa fa-ellipsis-v"></i></span>
                                 </div>

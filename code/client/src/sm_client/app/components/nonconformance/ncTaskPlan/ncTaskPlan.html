@@ -1,6 +1,16 @@
 <div role="tabpanel" class="tab-pane active" id="tab_identification">
     <div id="NCTaskPlanParentId" class="white-bk">
-        <div class="tipitem margin-betn-divs">
+        <div class="tipitem">
+            <div class="row pull-right">
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAndNavBack()">{{vm.vari[0].OK}}</button>
+                <!-- <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button> -->
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openNcTaskCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATES}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>
+                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.reSeqDisable" ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
+            </div>
+        </div>
+        <div class="tipitem margin-betn-divs" style="margin-top: 40px;">
             <tipgrid id="taskPlanGrid" gridcontainer="vm.ncTaskPlanGridContainer" gridconfig="vm.ncTaskPlanGridConfig" results="vm.ncTaskPlanGridData" gridcanedit="vm.gridCanEdit"></tipgrid>
         </div>
         <div class="tipitem margin-betn-divs">
@@ -27,26 +37,6 @@
                         <attachmentbar class="dropdown" settings="vm.resultsAttachSettings" save-parent="vm.saveResultAttachments(attachmentGrp)"></attachmentbar>
                     </div>
                 </div>
-            </div>
-        </div>
-        <div class="fixed-footer-button">
-           <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.saveAndNavBack()">{{vm.vari[0].OK}}</button>
-            </div>
-            <!-- <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-click="vm.cancelAndNavBack()">{{vm.vari[0].CANCEL}}</button>
-            </div> -->
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button"  ng-disabled="vm.addDeleteDisable" ng-click="vm.openNcTaskCodeGrid()">{{vm.vari[0].INSERT_TASK}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.openTaskPlanTemplatesGrid()">{{vm.vari[0].TASK_PLAN_TEMPLATES}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button" ng-disabled="vm.addDeleteDisable" ng-click="vm.deleteTasks()">{{vm.vari[0].DELETE_TASKS}}</button>
-            </div>
-            <div class="div-display-inline">
-                <button class="btn btn-primary btn-md" type="button" name="button"  ng-disabled="vm.reSeqDisable" ng-click="vm.resequence()">{{vm.vari[0].RESEQUENCE_PLAN}}</button>
             </div>
         </div>
     </div>

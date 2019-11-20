@@ -26,7 +26,7 @@
                 <div class="col-md-3">
                     <div class="row margin-btn-rows">
                         <div class="col-md-12">
-                            <label>{{vm.vari[0].ON_HOLD}} <div id="partIsOnHold" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.itemmasterdomain.queryObj.partIsOnHold" ></div></label>
+                            <label><div id="partIsOnHold" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}' ng-model="vm.itemmasterdomain.queryObj.partIsOnHold" ></div> {{vm.vari[0].ON_HOLD}} </label>
                         </div>
                     </div>
                 </div>
@@ -100,7 +100,7 @@
                         <span style="padding:0 !important">{{vm.vari[0].DURATION_ONLY}}</span>
                         <div class="row margin-btn-rows">
                             <div class="col-md-12 col-md-12">
-                                <label>{{vm.vari[0].TIME_CONTROLLED_ITEM}} <div id="timeControlledItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.timeControlledItem"></div></label>
+                                <label> <div id="timeControlledItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.timeControlledItem"></div> {{vm.vari[0].TIME_CONTROLLED_ITEM}} </label>
                             </div>
                         </div>
                         <div class="row margin-btn-rows">
@@ -146,38 +146,38 @@
                 <span style="padding:0 !important">{{vm.vari[0].TRACE_BY}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].SERIAL_NUMBER}} <div id="traceBySerialNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.itemmasterdomain.queryObj.traceBySerialNumber"></div> </label>
+                        <label><div id="traceBySerialNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.itemmasterdomain.queryObj.traceBySerialNumber"></div> {{vm.vari[0].SERIAL_NUMBER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].HEAT_CODE}} <div id="traceByHeatCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.itemmasterdomain.queryObj.traceByHeatCode"></div></label>
+                        <label><div id="traceByHeatCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.itemmasterdomain.queryObj.traceByHeatCode"></div> {{vm.vari[0].HEAT_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].LOT_CODE}} <div id="traceByLotCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.itemmasterdomain.queryObj.traceByLotCode"></div></label>
+                        <label><div id="traceByLotCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'   ng-model="vm.itemmasterdomain.queryObj.traceByLotCode"></div> {{vm.vari[0].LOT_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].TRACE_CODE}} <div id="traceByTraceCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByTraceCode"></div></label>
+                        <label><div id="traceByTraceCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByTraceCode"></div> {{vm.vari[0].TRACE_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].DATE_CODE}} <div id="traceByDateCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByDateCode"></div></label>
+                        <label><div id="traceByDateCode" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByDateCode"></div> {{vm.vari[0].DATE_CODE}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].WORK_ORDER}} <div id="traceByWorkOrder" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByWorkOrder"></div></label>
+                        <label><div id="traceByWorkOrder" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByWorkOrder"></div> {{vm.vari[0].WORK_ORDER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].RECEIVER_NUMBER}} <div id="traceByReceiverNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByReceiverNumber"></div></label>
+                        <label><div id="traceByReceiverNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByReceiverNumber"></div> {{vm.vari[0].RECEIVER_NUMBER}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].UID}} <div id="traceByUid" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByUid"></div></label>
+                        <label><div id="traceByUid" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByUid"></div> {{vm.vari[0].UID}}</label>
                     </div>
                     <div class="col-md-6 col-sm-6">
-                        <label>{{vm.vari[0].SHELF_LIFE}} <div id="traceByShelfLife" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByShelfLife"></div></label>
+                        <label><div id="traceByShelfLife" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByShelfLife"></div> {{vm.vari[0].SHELF_LIFE}}</label>
                     </div>
                     <div class="col-md-12 col-sm-12">
                         <label style="padding-right:10px;">{{vm.vari[0].SHELF_LIFE_DAYS}} </label>
                         <span class="col-md-6 col-sm-6"><input type="number" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.shelfLife"></span>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].INVENTORY_ITEM_NUMBER}} <div id="traceByInventoryItemNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByInventoryItemNumber"></div></label>
+                        <label><div id="traceByInventoryItemNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.traceByInventoryItemNumber"></div> {{vm.vari[0].INVENTORY_ITEM_NUMBER}}</label>
                     </div>
                 </div>
             </div>
@@ -219,19 +219,19 @@
                         <span style="padding:0 !important">{{vm.vari[0].RI_PLANNING}}</span>
                         <div class="row margin-btn-rows">
                             <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].MAKE}} <div id="itemMake" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemMake"></div></label>
+                                <label><div id="itemMake" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemMake"></div> {{vm.vari[0].MAKE}}</label>
                             </div>
                             <div class="col-md-6 col-sm-6">
-                                <label>{{vm.vari[0].BUY}} <div id="itemBuy" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemBuy"></div></label>
+                                <label><div id="itemBuy" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemBuy"></div> {{vm.vari[0].BUY}}</label>
                             </div>
                             <div class="col-md-12 col-sm-12">
-                                <label>{{vm.vari[0].CFE_GFE}} <div id="itemCfeGfe" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemCfeGfe"></div></label>
+                                <label><div id="itemCfeGfe" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemCfeGfe"></div> {{vm.vari[0].CFE_GFE}}</label>
                             </div>
                             <div class="col-md-12 col-sm-12">
-                                <label>{{vm.vari[0].INSPECTION_REQUIRED}} <div id="inspRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.inspRequired"></div></label>
+                                <label><div id="inspRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.inspRequired"></div> {{vm.vari[0].INSPECTION_REQUIRED}}</label>
                             </div>
                             <div class="col-md-12 col-sm-12">
-                                <label>{{vm.vari[0].RI_PLANNING_REQUIRED}} <div id="riPlanningRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.riPlanningRequired"></div></label>
+                                <label><div id="riPlanningRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.riPlanningRequired"></div> {{vm.vari[0].RI_PLANNING_REQUIRED}}</label>
                             </div>
                         </div>
                     </div>
@@ -239,40 +239,40 @@
             </div>
             <div class="row margin-btn-rows">
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].APPLIES_TO_FRACAS}} <div id="appliesToFracas" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.appliesToFracas"></div></label>
+                    <label><div id="appliesToFracas" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.appliesToFracas"></div> {{vm.vari[0].APPLIES_TO_FRACAS}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].CONFIGURATION_RECORD_REQUIRED}} <div id="configurationRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.configurationRequired"></div></label>
+                    <label><div id="configurationRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.configurationRequired"></div> {{vm.vari[0].CONFIGURATION_RECORD_REQUIRED}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].LINE_REPLACEABLE_UNIT}} <div id="lineReplaceableUnit" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.lineReplaceableUnit"></div></label>
+                    <label><div id="lineReplaceableUnit" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.lineReplaceableUnit"></div> {{vm.vari[0].LINE_REPLACEABLE_UNIT}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].HAZMAT_CONTROLLED}} <div id="hazmatControlled" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.hazmatControlled"></div></label>
+                    <label><div id="hazmatControlled" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.hazmatControlled"></div> {{vm.vari[0].HAZMAT_CONTROLLED}}</label>
                 </div>
                 <div class="col-md-4 col-sm-6">
                     <label>{{vm.vari[0].MSDS_NUMBER}} </label><span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.msdsNumber" capitalize="true" name="none" autocomplete="off"></span>
                 </div>
                 <div class="col-md-4 col-sm-6">
-                    <label>{{vm.vari[0].COTS_ITEM}} <div id="cotsItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.cotsItem"></div></label>
+                    <label><div id="cotsItem" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.cotsItem"></div> {{vm.vari[0].COTS_ITEM}}</label>
                 </div>
             </div>
             <div class="row margin-btn-rows">
-                <div class="col-md-3 col-sm-6">
-                    <label>{{vm.vari[0].SOFTWARE_REQUIRED}} <div id="softwareRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareRequired"></div></label>
-                </div>
                 <div class="col-md-4 col-sm-6">
+                    <label><div id="softwareRequired" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareRequired"></div> {{vm.vari[0].SOFTWARE_REQUIRED}}</label>
+                </div>
+                <div class="col-md-6 col-sm-6">
                     <div class="margin-betn-divs">
                         <span style="padding:0 !important">{{vm.vari[0].SOFTWARE_TYPE}}</span>
                         <div class="row margin-btn-rows">
-                            <div class="col-md-2">
-                                <label>{{vm.vari[0].N_A}} <div id="softwareTypeNa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareTypeNa"></div></label>
+                            <div class="col-md-4">
+                                <label><div id="softwareTypeNa" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareTypeNa"></div> {{vm.vari[0].N_A}}</label>
                             </div>
-                            <div class="col-md-2">
-                                <label>{{vm.vari[0].CSC}} <div id="softwareTypeCsc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareTypeCsc"></div></label>
+                            <div class="col-md-4">
+                                <label><div id="softwareTypeCsc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareTypeCsc"></div> {{vm.vari[0].CSC}}</label>
                             </div>
-                            <div class="col-md-2">
-                                <label>{{vm.vari[0].CSCI}} <div id="softwareTypeCsci" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareTypeCsci"></div></label>
+                            <div class="col-md-4">
+                                <label><div id="softwareTypeCsci" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.softwareTypeCsci"></div> {{vm.vari[0].CSCI}}</label>
                             </div>
                         </div>
                     </div>
@@ -304,22 +304,22 @@
                 <span style="padding:0 !important">{{vm.vari[0].PREVENT_ASSOCIATED_WORK_ORDER_FROM_BEING_CLOSED_IF }}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].OPEN_IP_TRANSACTION_EXIST}} <div id="prvntWoCloseOpenIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseOpenIp"></div></label>
+                        <label><div id="prvntWoCloseOpenIp" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseOpenIp"></div> {{vm.vari[0].OPEN_IP_TRANSACTION_EXIST}}</label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].OPEN_NCS_EXIST}} <div id="prvntWoCloseOpenNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseOpenNc"></div></label>
+                        <label><div id="prvntWoCloseOpenNc" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseOpenNc"></div> {{vm.vari[0].OPEN_NCS_EXIST}}</label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}} <div id="prvntWoCloseMissingConfig" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseMissingConfig"></div></label>
+                        <label><div id="prvntWoCloseMissingConfig" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseMissingConfig"></div> {{vm.vari[0].PART_REQUIRES_A_CONFIGURATION_AND_NONE_EXIST}}</label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}} <div id="prvntWoCloseIncompConfig" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseIncompConfig"></div></label>
+                        <label><div id="prvntWoCloseIncompConfig" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseIncompConfig"></div> {{vm.vari[0].INCOMPLETE_CONFIGURATIONS_EXIST}}</label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}} <div id="prvntWoCloseDeviceConfig" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseDeviceConfig"></div></label>
+                        <label><div id="prvntWoCloseDeviceConfig" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseDeviceConfig"></div> {{vm.vari[0].DEVICE_APPROVAL_IS_NOT_COMPLETED}}</label>
                     </div>
                     <div class="col-md-12 col-sm-12">
-                        <label>{{vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}} <div id="prvntWoCloseRoutedQty" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseRoutedQty"></div></label>
+                        <label><div id="prvntWoCloseRoutedQty" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.prvntWoCloseRoutedQty"></div> {{vm.vari[0].EACH_ROUTED_OPERATION_CODE_DOES_NOT_HAVE_FULL_ORDER_QUANTITY_COMPLETE}}</label>
                     </div>
                 </div>
             </div>
@@ -327,16 +327,16 @@
                 <span style="padding:0 !important">{{vm.vari[0].ITEM_TYPE }}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-3 col-sm-3">
-                        <label>{{vm.vari[0].ENGINEERING}} <div id="itemTypeEng" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypeEng"></div></label>
+                        <label><div id="itemTypeEng" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypeEng"></div> {{vm.vari[0].ENGINEERING}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <label>{{vm.vari[0].MANUFACTURING}} <div id="itemTypeManf" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypeManf"></div></label>
+                        <label><div id="itemTypeManf" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypeManf"></div> {{vm.vari[0].MANUFACTURING}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <label>{{vm.vari[0].PHANTOM}} <div id="itemTypePhantom" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypePhantom"></div></label>
+                        <label><div id="itemTypePhantom" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypePhantom"></div> {{vm.vari[0].PHANTOM}}</label>
                     </div>
                     <div class="col-md-3 col-sm-3">
-                        <label>{{vm.vari[0].REPAIR}} <div id="itemTypeRepair" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypeRepair"></div></label>
+                        <label><div id="itemTypeRepair" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.itemTypeRepair"></div> {{vm.vari[0].REPAIR}}</label>
                     </div>
                 </div>
             </div>
@@ -348,7 +348,7 @@
                 <span style="padding:0 !important">{{vm.vari[0].EXPORT_CONTROL }}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}} <div id="proprietary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.proprietary"></div></label>
+                        <label><div id="proprietary" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.proprietary"></div> {{vm.vari[0].PROPRITERY_EXPORT_RESTRICTED}}</label>
                     </div>
                     <div class="col-md-6 col-sm-12">
                         <label>{{vm.vari[0].TARIFF_CODE}} </label><span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.tariffCode" name="none" autocomplete="off"></span>
@@ -371,7 +371,7 @@
                         <label>{{vm.vari[0].END_USE_PART_MODEL_NUMBER_LOGIN_ID}} </label><span><input type="text" class="form-control"  ng-model="vm.itemmasterdomain.queryObj.endUsePartModelNumberLoginId" name="none" autocomplete="off"></span>
                     </div>
                     <div class="col-md-6 col-sm-12">
-                        <label>{{vm.vari[0].EMAIL_RECEIPIENT}} <div id="emailReceipt" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.emailReceipt"></div></label>
+                        <label><div id="emailReceipt" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.emailReceipt"></div> {{vm.vari[0].EMAIL_RECEIPIENT}}</label>
                     </div>
                 </div>
             </div>
@@ -387,13 +387,13 @@
                             <span style="padding:0 !important">{{vm.vari[0].AUTO_GENERATE_SERIAL_NUMBERS }}</span>
                             <div class="row">
                                 <div class="col-md-4">
-                                    <label>{{vm.vari[0].OFF}} <div id="autoGenSnOff" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.autoGenSnOff"></div></label>
+                                    <label><div id="autoGenSnOff" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.autoGenSnOff"></div> {{vm.vari[0].OFF}}</label>
                                 </div>
                                 <div class="col-md-4">
-                                    <label>{{vm.vari[0].FROM_SCREEN}} <div id="autoGenSnScreen" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.autoGenSnScreen"></div></label>
+                                    <label><div id="autoGenSnScreen" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.autoGenSnScreen"></div> {{vm.vari[0].FROM_SCREEN}}</label>
                                 </div>
                                 <div class="col-md-4">
-                                    <label>{{vm.vari[0].FROM_INTERFACE}} <div id="autoGenSnInterface" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.autoGenSnInterface"></div></label>
+                                    <label><div id="autoGenSnInterface" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.autoGenSnInterface"></div> {{vm.vari[0].FROM_INTERFACE}}</label>
                                 </div>
                             </div>
                         </div>
@@ -415,18 +415,18 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-md-offset-2 col-md-8">
+                    <div class="col-md-offset-1 col-md-10">
                         <div class="margin-betn-divs">
                             <span style="padding:0 !important">{{vm.vari[0].SERIAL_NUMBER_UNIQUENESS_CONTROL }}</span>
                             <div class="row">
                                 <div class="col-md-4">
-                                    <label>{{vm.vari[0].PART_SERIAL_NUMBER}} <div id="serialNumUniqnessPn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.serialNumUniqnessPn"></div></label>
+                                    <label><div id="serialNumUniqnessPn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.serialNumUniqnessPn"></div> {{vm.vari[0].PART_SERIAL_NUMBER}}</label>
                                 </div>
                                 <div class="col-md-4">
-                                    <label>{{vm.vari[0].SERIAL_NUMBER_UNIQUE}} <div id="serialNumUniqnessSn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.serialNumUniqnessSn"></div></label>
+                                    <label><div id="serialNumUniqnessSn" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.serialNumUniqnessSn"></div> {{vm.vari[0].SERIAL_NUMBER_UNIQUE}}</label>
                                 </div>
                                 <div class="col-md-4">
-                                    <label>{{vm.vari[0].FROM_PART_FAMILY}} <div id="serialNumUniqnessFamily" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.serialNumUniqnessFamily"></div></label>
+                                    <label><div id="serialNumUniqnessFamily" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.serialNumUniqnessFamily"></div> {{vm.vari[0].FROM_PART_FAMILY}}</label>
                                 </div>
                             </div>
                         </div>
@@ -449,19 +449,19 @@
                 <span style="padding:0 !important">{{vm.vari[0].SERIAL_NUMBER_MANAGEMENT_PERIPHERAL}}</span>
                 <div class="row margin-btn-rows">
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT}} <div id="promptCustSnInfo" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.promptCustSnInfo"></div></label>
+                        <label><div id="promptCustSnInfo" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.promptCustSnInfo"></div> {{vm.vari[0].PROMPT_FOR_CUSTOMER_SN_INFO_DURING_SERIAL_NUMBER_ASSIGNMENT}}</label>
                     </div>
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].ALLOW_QUANTITIES_GREATER_THAN_ONE}} <div id="allowQtyGreaterThanOne" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.allowQtyGreaterThanOne"></div></label>
+                        <label><div id="allowQtyGreaterThanOne" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.allowQtyGreaterThanOne"></div> {{vm.vari[0].ALLOW_QUANTITIES_GREATER_THAN_ONE}}</label>
                     </div>
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].MANAGE_BY_ASSET_NUMBER}} <div id="manageByAssetNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.manageByAssetNumber"></div></label>
+                        <label><div id="manageByAssetNumber" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.manageByAssetNumber"></div> {{vm.vari[0].MANAGE_BY_ASSET_NUMBER}}</label>
                     </div>
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].EXTERNALLY_MANAGED}} <div id="externallyManaged" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.externallyManaged"></div></label>
+                        <label><div id="externallyManaged" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.externallyManaged"></div> {{vm.vari[0].EXTERNALLY_MANAGED}}</label>
                     </div>
                     <div class="col-md-12">
-                        <label>{{vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER}} <div id="allowSnSpecialChars" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.allowSnSpecialChars"></div></label>
+                        <label><div id="allowSnSpecialChars" dx-check-box='{value: undefined, onValueChanged: checkBoxToggled}'  ng-model="vm.itemmasterdomain.queryObj.allowSnSpecialChars"></div> {{vm.vari[0].ALLOW_SPECIAL_CHARACTER_SC_TO_BE_EMBEDDED_IN_A_SERIAL_NUMBER}}</label>
                     </div>
                 </div>
             </div>
