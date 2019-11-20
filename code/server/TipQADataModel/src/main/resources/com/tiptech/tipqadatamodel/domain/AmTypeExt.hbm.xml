@@ -13,11 +13,14 @@
 >
 
  <comment></comment>
-<id name="amTypePk" column="AM_TYPE_PK">
+
+<id name="amTypePk" type="long">
+    <column column="AM_TYPE_PK" precision="10" scale="0"/>
     <generator class="foreign">
         <param name="property">amType</param>
     </generator>
 </id>
+
  <one-to-one name="amType" constrained="true"/>
     
 <property name="businessUnit" type="string">
