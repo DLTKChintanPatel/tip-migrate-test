@@ -1,4 +1,4 @@
-// LINT_TAG B9D94B300303FCC4AD85D138A380B9E117111B45492A2C9538A6CA3E8F739750
+// LINT_TAG B05F36C9FFDAD841F68FA45E2B6CBFB931272AA5B186C57FDC8D1BC73CBEF77A
 //Matthew P Menze - Saturn Systems - 2015
 package com.tiptech.tipqaweb.controller;
 
@@ -80,6 +80,8 @@ import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupRequestDTO;
 import com.tiptech.tipqaservices.dto.IpTraceableConfigurationSetupResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistListResponseDTO;
 import com.tiptech.tipqaservices.dto.IPInspectionTraceHistRequestDTO;
+import com.tiptech.tipqaservices.dto.IPOfflineInspectDetailRequestDTO;
+import com.tiptech.tipqaservices.dto.IPOfflineInspectionListResponseDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListRequestDTO;
 import com.tiptech.tipqaservices.dto.IpCriteriaReqToolListResponseDTO;
 import com.tiptech.tipqaservices.dto.QIFUploadDTO;
@@ -1083,6 +1085,23 @@ public class IPInspectionController {
         } catch(Throwable e) {
             logger.error(e.getMessage(), e);
             response.setMessage(e.getMessage());
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+        }
+        return response;
+    }
+    
+    @RequestMapping(value = "ip/offlineInspectDetailList", method = RequestMethod.PUT)
+    public IPOfflineInspectionListResponseDTO getIPOfflineInspectDetailList(@RequestBody IPOfflineInspectDetailRequestDTO req) {
+        IPOfflineInspectionListResponseDTO response = null;
+        try {
+            if (req != null && req.validate()) {
+                response = inspectionService.getIpOfflineInspectDetailList(req);
+            }
+        } catch (Throwable th) {
+            System.out.println(req.toString());
+            logger.error("Exception Occured : " + th.getMessage(), th);
+            response = new IPOfflineInspectionListResponseDTO();
+            response.setMessage(th.getMessage());
             response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
         }
         return response;

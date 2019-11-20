@@ -1,4 +1,4 @@
-// LINT_TAG F59226F67C040DA6E5338A6FAD6F467F67926BA124CE4B5D483C7F2BB49C02EB
+// LINT_TAG 2B023920164DAE6E5461FAC62C46A542F0D43D6FEAE0DC3AE78B4863FC58CA78
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -2012,7 +2012,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
 
                     stgWoPickList.setHostLastImportDate(dateUtils.getDateTime());
                     String hostOrganization = (queryResult[index++].toString());
-                    stgWoPickList.setHostOrganization( orgIdCodeMap.get(hostOrganization));
+                    stgWoPickList.setHostOrganization(hostOrganization);
                     stgWoPickList.setHostLastModifiedDate(hostRecordDate);
                     stgWoPickList.setBusinessUnit(agentInfo.getBusinessUnit());
                     stgWoPickList.setHostMrpType(agentInfo.getMrpType());
@@ -2031,7 +2031,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
                     stgWoPickList.setSerialNumber((String) queryResult[index++]);
                     stgWoPickList.setLlComponentBomConfigId((queryResult[index]!=null)? queryResult[index].toString() : null);
                     index++;
-                    stgWoPickList.setWarehouse(stgWoPickList.getHostOrganization());
+                    stgWoPickList.setWarehouse(orgIdCodeMap.get(hostOrganization));
 
                     Long transQty = (queryResult[index] != null )? ((BigDecimal) queryResult[index]).longValue() : null;
                     index++;
@@ -2074,7 +2074,7 @@ public class InterfaceOracleToTipQaDAO extends InterfaceERPToTipQaDAO {
         GItemMaster itemMaster = stgWorkOrderDAO.getRouteInfo(workOrder.getPartNumber(), agentInfo.getBusinessUnit());
         GBusinessUnit buObject = businessUnitDAO.getGBusinessUnit(agentInfo.getBusinessUnit());
         
-        if ("T".equals(buObject.getAutoCreateLotConfiguration()) && 
+        if ( itemMaster != null && "T".equals(buObject.getAutoCreateLotConfiguration()) &&
                 "T".equals(buObject.getWorkOrderAsLotCode()) &&
                 "T".equals(snSetup.getActivateTraceItemConfig()) &&
                 "T".equals(itemMaster.getConfigurationRequired()) && 

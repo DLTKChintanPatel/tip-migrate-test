@@ -1,4 +1,4 @@
-// LINT_TAG D4B190442D4D5E950BA07F8C651A96A180C8128BFF14E975AD7563B606152A7A
+// LINT_TAG 50EF9A67F0EC0FDDA36B40B7B09B7CF6B9BA0F1E1B44F96352DB44490EB8B215
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -458,14 +458,14 @@ public class PurchasingDetailDAO extends BaseDAO {
         sql.append("GC.CLAUSE_DESC, GC.CLAUSE_MTSN, GC.ATTACHMENT_GRP, RC.RI_PO_LINE_ITEM_CLAUSE_PK, RC.SHIPMENT_NUM ");
         sql.append("from RI_PO_LINE_ITEM_CLAUSE RC, G_CLAUSE_CODE GC ");
         sql.append("where RC.CLAUSE_CODE = GC.CLAUSE_CODE and GC.BUSINESS_UNIT IN :businessUnits ");
-        sql.append("and RC.PO_NUMBER = :poNumber and RC.PO_LINE = :poLine and RC.RELEASE_NUM = :releaseNum ");
+        sql.append("and RC.PO_NUMBER = :poNumber and RC.RELEASE_NUM = :releaseNum ");
         sql.append("and RC.BUSINESS_UNIT IN :businessUnits ");
         sql.append("order by RC.CLAUSE_CODE");
 
         Session session = sessionFactory.getCurrentSession();
         SQLQuery query = session.createSQLQuery(sql.toString());
         query.setParameter("poNumber", poNumber);
-        query.setParameter("poLine", poLineNumber);
+//        query.setParameter("poLine", poLineNumber);
         query.setParameter("releaseNum", releaseNum);
         //query.setParameter("shipmentNum", shipmentNum);
         query.setParameterList("businessUnits", businessUnits);
