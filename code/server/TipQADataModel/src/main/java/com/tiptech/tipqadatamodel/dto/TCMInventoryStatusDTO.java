@@ -1,74 +1,167 @@
-// LINT_TAG B9F74FB1C72A8319A0D9C12BA673614F12274ED3638AD68DF34A4535E24C691E
+// LINT_TAG 10843FCDE164642848EFE90F77DF806D616CA72C5A7D034DB7C3200B39F0E13F
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
-import com.tiptech.tipqadatamodel.util.UnixDateDeserializer;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.Size;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
-@Getter
-@Setter
-@NoArgsConstructor
 public class TCMInventoryStatusDTO {
-    @JsonProperty("id")
-    private Long id;
-
+    
+    @JsonProperty("tcmInvStatPk")
+    private Long tcmInvStatPk;
     @JsonProperty(value = "title")
-    @Size(max = 20, message = "title exceeds max length of 20")
-    @NotBlank(message = "title is required")
     private String title;
-
     @JsonProperty(value = "desc")
-    @Size(max = 80, message = "desc exceeds max length of 80")
     private String description;
-
     @JsonProperty(value = "businessUnit")
-    @NotBlank(message = "businessUnit is required")
     private String businessUnit;
-
     private String status;
-
     @JsonProperty(value = "revisedBy")
     private String author;
-
     @JsonProperty(value = "revisedAt")
-    @JsonDeserialize(using = UnixDateDeserializer.class)
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date authoredAt;
-
     private String preventCheckIn;
     private String preventCheckOut;
     private String preReleaseState;
     private String defaultForNew;
     private String inActive;
-    @JsonProperty(value = "rStatus")
-    @NotBlank(message = "rStatus is required")
     private String active;
     private String dfltOpnCntnrTransVal;
-    
     private String alwTransAllocLabWorkOnly;
+    
+    public Long getTcmInvStatPk() {
+        return tcmInvStatPk;
+    }
 
-    public TCMInventoryStatusDTO(TCMInventoryStatus e) {
-        setId(e.getPk());
-        setTitle(e.getTitle());
-        setDescription(e.getDescription());
-        setBusinessUnit(e.getBusinessUnit());
-        setStatus(e.getStatus());
-        setAuthor(e.getAuthor());
-        setAuthoredAt(e.getAuthoredAt());
-        setPreventCheckIn(e.getPreventCheckIn());
-        setPreventCheckOut(e.getPreventCheckOut());
-        setPreReleaseState(e.getPreReleaseState());
-        setDefaultForNew(e.getDefaultForNew());
-        setInActive(e.getInActive());
-        setActive(e.getActive());
-        setDfltOpnCntnrTransVal(e.getDfltOpnCntnrTransVal());
-        setAlwTransAllocLabWorkOnly(e.getAlwTransAllocLabWorkOnly());
+    public void setTcmInvStatPk(Long tcmInvStatPk) {
+        this.tcmInvStatPk = tcmInvStatPk;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public Date getAuthoredAt() {
+        return authoredAt;
+    }
+
+    public void setAuthoredAt(Date authoredAt) {
+        this.authoredAt = authoredAt;
+    }
+
+    public String getPreventCheckIn() {
+        return preventCheckIn;
+    }
+
+    public void setPreventCheckIn(String preventCheckIn) {
+        this.preventCheckIn = preventCheckIn;
+    }
+
+    public String getPreventCheckOut() {
+        return preventCheckOut;
+    }
+
+    public void setPreventCheckOut(String preventCheckOut) {
+        this.preventCheckOut = preventCheckOut;
+    }
+
+    public String getPreReleaseState() {
+        return preReleaseState;
+    }
+
+    public void setPreReleaseState(String preReleaseState) {
+        this.preReleaseState = preReleaseState;
+    }
+
+    public String getDefaultForNew() {
+        return defaultForNew;
+    }
+
+    public void setDefaultForNew(String defaultForNew) {
+        this.defaultForNew = defaultForNew;
+    }
+
+    public String getInActive() {
+        return inActive;
+    }
+
+    public void setInActive(String inActive) {
+        this.inActive = inActive;
+    }
+
+    public String getActive() {
+        return active;
+    }
+
+    public void setActive(String active) {
+        this.active = active;
+    }
+
+    public String getDfltOpnCntnrTransVal() {
+        return dfltOpnCntnrTransVal;
+    }
+
+    public void setDfltOpnCntnrTransVal(String dfltOpnCntnrTransVal) {
+        this.dfltOpnCntnrTransVal = dfltOpnCntnrTransVal;
+    }
+
+    public String getAlwTransAllocLabWorkOnly() {
+        return alwTransAllocLabWorkOnly;
+    }
+
+    public void setAlwTransAllocLabWorkOnly(String alwTransAllocLabWorkOnly) {
+        this.alwTransAllocLabWorkOnly = alwTransAllocLabWorkOnly;
+    }
+    
+    public boolean validate() {
+        boolean result; //= super.validate(); //To change body of generated methods, choose Tools | Templates.
+        if (this.getBusinessUnit() == null) {
+            String message = "Request expects a value for the following : \nReceived the values :\nBusiness Unit : " + getBusinessUnit();
+            throw new IllegalArgumentException(message);
+        }
+        result = true;
+
+        return result;
     }
 }

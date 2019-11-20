@@ -1,21 +1,22 @@
-// LINT_TAG 56D23A8068E1B78DE4C864A7D9F9159BF726806480088AE9C474665CCFEFE978
+// LINT_TAG 708A90A316F7E232FCA8C1BEAF36E2DCE310107EC1739B5BF11622FAA0BBD975
 package com.tiptech.tipqadatamodel.domain;
 
-import lombok.Getter;
-import lombok.Setter;
-
-import java.io.Serializable;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
-@Getter
-@Setter
-public class TCMInventoryStatus extends DomainBase implements Serializable {
-    private long pk;
+public class TCMInventoryStatus extends DomainBase {
+    
+    private long tcmInvStatPk;
     private String title;
     private String status;
     private String description;
     private String businessUnit;
     private String author;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date authoredAt;
     private String preventCheckIn;
     private String preventCheckOut;
@@ -25,4 +26,124 @@ public class TCMInventoryStatus extends DomainBase implements Serializable {
     private String active;
     private  String dfltOpnCntnrTransVal;
     private String alwTransAllocLabWorkOnly;
+
+    public long getTcmInvStatPk() {
+        return tcmInvStatPk;
+    }
+
+    public void setTcmInvStatPk(long tcmInvStatPk) {
+        this.tcmInvStatPk = tcmInvStatPk;
+    }
+
+    public String getTitle() {
+        return title;
+    }
+
+    public void setTitle(String title) {
+        this.title = title;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public String getBusinessUnit() {
+        return businessUnit;
+    }
+
+    public void setBusinessUnit(String businessUnit) {
+        this.businessUnit = businessUnit;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public Date getAuthoredAt() {
+        return authoredAt;
+    }
+
+    public void setAuthoredAt(Date authoredAt) {
+        this.authoredAt = authoredAt;
+    }
+
+    public String getPreventCheckIn() {
+        return preventCheckIn;
+    }
+
+    public void setPreventCheckIn(String preventCheckIn) {
+        this.preventCheckIn = preventCheckIn;
+    }
+
+    public String getPreventCheckOut() {
+        return preventCheckOut;
+    }
+
+    public void setPreventCheckOut(String preventCheckOut) {
+        this.preventCheckOut = preventCheckOut;
+    }
+
+    public String getPreReleaseState() {
+        return preReleaseState;
+    }
+
+    public void setPreReleaseState(String preReleaseState) {
+        this.preReleaseState = preReleaseState;
+    }
+
+    public String getDefaultForNew() {
+        return defaultForNew;
+    }
+
+    public void setDefaultForNew(String defaultForNew) {
+        this.defaultForNew = defaultForNew;
+    }
+
+    public String getInActive() {
+        return inActive;
+    }
+
+    public void setInActive(String inActive) {
+        this.inActive = inActive;
+    }
+
+    public String getActive() {
+        return active;
+    }
+
+    public void setActive(String active) {
+        this.active = active;
+    }
+
+    public String getDfltOpnCntnrTransVal() {
+        return dfltOpnCntnrTransVal;
+    }
+
+    public void setDfltOpnCntnrTransVal(String dfltOpnCntnrTransVal) {
+        this.dfltOpnCntnrTransVal = dfltOpnCntnrTransVal;
+    }
+
+    public String getAlwTransAllocLabWorkOnly() {
+        return alwTransAllocLabWorkOnly;
+    }
+
+    public void setAlwTransAllocLabWorkOnly(String alwTransAllocLabWorkOnly) {
+        this.alwTransAllocLabWorkOnly = alwTransAllocLabWorkOnly;
+    }
 }
