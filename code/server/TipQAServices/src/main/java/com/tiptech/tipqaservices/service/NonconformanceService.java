@@ -6365,11 +6365,15 @@ public class NonconformanceService {
         RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
         riRequest.setRisn(nonconformRec.getModLinkSn());
         riRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
-        riRequest.setCompleteInspection(true);
+        // updated what closes ri 
+        if(riRecord.getQtyOpen() != null && riRecord.getQtyMrb() != null && riRecord.getQtyOpen().compareTo(BigDecimal.ZERO) == 0 && riRecord.getQtyMrb().compareTo(BigDecimal.ZERO) == 0) {
+            riRequest.setCompleteInspection(true);
+        }
         riRequest.setRiRecord(riRecord);
         riRequest.setRiFirstArticle(faInsp);
         riRequest.setUserAcceptedWarnings(new ArrayList<>());
         riRequest.setTransactList(riTransact);
+        riRequest.setUpdatedQtyFromNc(true);
         RiResultSaveResponseDTO saveRiResult = new RiResultSaveResponseDTO();
         try {
             saveRiResult = receivingInspectionService.saveRiResult(riRequest);

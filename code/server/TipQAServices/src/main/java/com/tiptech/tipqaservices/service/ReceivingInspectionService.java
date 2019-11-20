@@ -4483,7 +4483,10 @@ public class ReceivingInspectionService {
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 response.setMessage(tempMessage.trim());
-                return response;
+                //need to continue to save if ri qtys being updated from nc, just dont close
+                if(!req.isUpdatedQtyFromNc()){
+                    return response;
+                }
             }
         }
 
@@ -4496,7 +4499,8 @@ public class ReceivingInspectionService {
         //Save riRecord
         Date now = dateUtils.getCurrentDBDate();
 
-        if(req.isCompleteInspection()) {
+        //dont close if validation error but continue save so qty gets updated
+        if(req.isCompleteInspection() && isNullorEmpty(response.getMessage())) {
             riRecord.setInspBy(userInfo.getLoginId());
             riRecord.setDateCompleted(now);
             riRecord.setInspStatus("C"); //Completed
