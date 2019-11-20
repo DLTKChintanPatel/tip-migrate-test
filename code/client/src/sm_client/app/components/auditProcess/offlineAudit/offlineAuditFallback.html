@@ -102,7 +102,7 @@
 					var fields = url.split("/");
 					var loginUrl = '';
 					var auditUrl = '';
-					if (fields[2].toLowerCase().startsWith('localhost')) {
+					if (fields[2].toLowerCase().startsWith('localhost:3000')) {
 						loginUrl = 'http://localhost:8080/TipQAWeb/sm/login';
 						auditUrl = fields[0] + "//" + fields[1] + fields[2] + "/index.spa.html#!/app/auditprocess/offlineaudit";
 					} else {

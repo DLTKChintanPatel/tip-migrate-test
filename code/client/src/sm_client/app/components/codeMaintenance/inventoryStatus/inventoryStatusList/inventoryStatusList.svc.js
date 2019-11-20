@@ -1,3 +1,4 @@
+// LINT_TAG 5E8F34E14F7F0DEB31688F17291E27D2E1152D8215FECFB3B1F6D6320799C45
 'use strict';
 
 class InventoryStatusListService {
@@ -52,8 +53,8 @@ class InventoryStatusListService {
         return columns;
     }
 
-    getInventoryStatusListData() {
-        return this.dataService.getAllInventoryStatusData().then(result => result.data);
+    getInventoryStatusListData(params) {
+        return this.dataService.getAllInventoryStatusData(params).then(result => result.data);
     }
 
     static factory ( dataService ) {

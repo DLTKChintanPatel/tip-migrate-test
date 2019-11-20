@@ -1,4 +1,4 @@
-// LINT_TAG 413E04ED62846AEBB222AF71BE73C15EF18CFF8EBB5255D9D3BAD741C81DA37E
+// LINT_TAG 1963FBAB0B1F7E9B27C76103D77746932A9EB86D9C4B883CBC322EFA52C20435
 'use strict';
 import $log from 'hlog';
 import GridController from '../../../../../grid/grid.controller';
@@ -146,9 +146,15 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
                 "allowEditing": false,
             },
             {
-                "alignment":    'center',
-                "dataField":    'content',
-                "caption":      lang.MESSAGE_TEXT,
+                "alignment":          'center',
+                "dataField":          'content',
+                "caption":            lang.MESSAGE_TEXT,
+                "calculateCellValue": (rowData) => {
+                    if (rowData) {
+                        return $('<i>').html(rowData.messageText ? rowData.messageText : '').text();
+                    }
+                    return "";
+                },
                 "allowEditing": false,
             },
             {
@@ -175,7 +181,7 @@ class EmailIntegrationEventViewerController extends BusinessUnitEmailIntegration
                 "alignment":          'center',
                 "calculateCellValue": (rowData) => {
                     if (rowData) {
-                        return rowData.messageText + rowData.messageText2;
+                        return $('<i>').html(rowData.messageText ? rowData.messageText : '').text() + $('<i>').html(rowData.messageText2 ? rowData.messageText2 : '').text();
                     }
                     return "";
                 },

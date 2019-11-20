@@ -1,4 +1,4 @@
-// LINT_TAG 812075B6182E26DB1537EB1FB6E637E878744DB9E990F41716B5DD241E1031D7
+// LINT_TAG BDBC11BA6630317F94FA38BA312ADBE5EAE0F6D2514156072E817D562648840C
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -8127,12 +8127,26 @@ class ShopFloorExecutionController extends ComponentController {
     }
 
     calculateTransaction() {
+        var deleteBlankRowIfExists = () => {
+            var itemToRemove = this.tcLowerLevelList.find(x => x.stepOrder == this.currentLowerRecord.stepOrder
+                && x.stepOrderSub == this.currentLowerRecord.stepOrderSub
+                && x.llPartNumber == this.currentLowerRecord.llPartNumber
+                && x.snLowerLevelPk  != this.currentLowerRecord.snLowerLevelPk
+                && x.lotCode == null
+                && x.llSerialNumber == null);
+            var indexToRemove = this.tcLowerLevelList.indexOf(itemToRemove);
+            if (indexToRemove > -1) {
+                this.tcLowerLevelList.splice(indexToRemove, 1);
+            }
+        };
+
         if (this.currentLowerLevelTransactionType.transactionType === 'N') {
             this.currentLowerRecord.issuedQuantity = this.currentLowerRecord.issuedQuantity - this.transactMaterialModalTransactionQuantity;
             if (this.currentLowerRecord.issuedQuantity === 0) {
                 this.currentLowerRecord.lotCode = null;
                 this.currentLowerRecord.llSerialNumber = null;
                 this.currentLowerRecord.shelfLifeExpiration = null;
+                deleteBlankRowIfExists();
             }
             this.transactCompleted = true;
             this.currentLowerRecord.isModified = true;
@@ -8148,16 +8162,7 @@ class ShopFloorExecutionController extends ComponentController {
                 newRecord.lotCode = null;
                 newRecord.llSerialNumber = null;
                 newRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;
-                var itemToRemove = this.tcLowerLevelList.find(x => x.stepOrder == this.currentLowerRecord.stepOrder 
-                    && x.stepOrderSub == this.currentLowerRecord.stepOrderSub
-                    && x.llPartNumber == this.currentLowerRecord.llPartNumber
-                    && x.snLowerLevelPk  != this.currentLowerRecord.snLowerLevelPk 
-                    && x.lotCode == null
-                    && x.llSerialNumber == null);
-                var indexToRemove = this.tcLowerLevelList.indexOf(itemToRemove);
-                if (indexToRemove > -1) {
-                    this.tcLowerLevelList.splice(indexToRemove, 1);
-                }
+                deleteBlankRowIfExists();
                 this.tcLowerLevelList.push(newRecord);
             }
             this.currentLowerRecord.issuedQuantity = this.transactMaterialModalTransactionQuantity;

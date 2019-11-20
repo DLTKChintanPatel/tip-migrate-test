@@ -2,7 +2,7 @@
     <div class="col-sm-4" style="margin-right:60px;">
         <div class="equal-margin">
             <label>{{ vm.vari[0].ALLOCATION_STATUS }}</label>
-            <input type="text" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit || !vm.domain.newRecord" class="form-control input-sm" ng-disabled="" ng-model="vm.record.allocStatus" ng-change="vm.valueChanged()" capitalize="true" name="none" autocomplete="off">
+            <input maxlength="20" type="text" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit || !vm.domain.newRecord" class="form-control input-sm" ng-disabled="" ng-model="vm.record.allocStatus" ng-change="vm.valueChanged()" capitalize="true" name="none" autocomplete="off">
         </div><br>
         <div class="equal-margin">
             <input class="form-check-input" type="checkbox" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit" ng-model="vm.record.preventMaterialUsage" ng-change="vm.valueChanged()">
@@ -41,7 +41,7 @@
     <div class="col-sm-4">
         <div class="equal-margin">
             <label>{{ vm.vari[0].DESCRIPTION }}</label>
-            <input type="text" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit" class="form-control input-sm" maxlength="80" ng-model="vm.record.desc" ng-change="vm.valueChanged()" name="none" autocomplete="off">
+            <input type="text" ng-disabled="vm.readOnly || vm.record.rstatus == 'I' || vm.isDifferentBusinessUnit" class="form-control input-sm" maxlength="80" ng-model="vm.record.description" ng-change="vm.valueChanged()" name="none" autocomplete="off">
         </div>
         <div class="equal-margin">
             <label>{{ vm.vari[0].BUSINESS_UNIT }}</label>

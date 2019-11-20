@@ -1,4 +1,4 @@
-// LINT_TAG 939E765314B5C3CF3F4B9A67CEE221E3AB3DA7D02FD976930506850B174A5A8D
+// LINT_TAG F52D509B05B7BD7F5088EA91C42A085B7A994018D1185DBEF4957E2B9D57B5B0
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -226,9 +226,11 @@ class InventoryStatusFormViewController extends InventoryStatusController {
         }
         this.changeInventoryCheckboxFromBoolean();
         let params = {
-            ...this.record
+            ...this.record,
+            "active": this.newRecord ? "A" : this.record.active,
         };
-
+        delete params.authoredAt;
+        delete params.revisedAt;
         if (this.domain.newRecord) {
             this.inventorystatusFormViewService.createInventoryStatus(params).then(response => {
                 let self = this;
@@ -236,9 +238,9 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                     let message = response.message;
                     let warningMessage = this.vari[0].DUPLICATE_RECORD;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (response.data) {
+                } else if (response.tcmInventoryStatus) {
                     this.domain.formMode = this.enums.FROM_MODE_BROWSE;
-                    let inventoryStatusRecord = response.data;
+                    let inventoryStatusRecord = response.tcmInventoryStatus;
                     if (inventoryStatusRecord.defaultForNew === "T") {
                         self.domain.originalGridData.forEach(record => {
                             if (inventoryStatusRecord.status == record.status && inventoryStatusRecord.title != record.title) {
@@ -246,7 +248,9 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                             }
                         });
                     }
-                    inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.revisedAt);
+                    inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.authoredAt);
+                    inventoryStatusRecord.revisedBy = inventoryStatusRecord.author;
+                    inventoryStatusRecord.desc = inventoryStatusRecord.description;
                     self.domain.originalGridData.push(inventoryStatusRecord);
                     self.domain.currentSelectedRecord = inventoryStatusRecord;
                     self.domain.visibleItems.push(inventoryStatusRecord);
@@ -263,9 +267,9 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                     let message = response.message;
                     let warningMessage = this.vari[0].DUPLICATE_RECORD;
                     this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
-                } else if (response) {
+                } else if (response.tcmInventoryStatus) {
                     this.domain.formMode = this.enums.FROM_MODE_BROWSE;
-                    let inventoryStatusRecord = response.data;
+                    let inventoryStatusRecord = response.tcmInventoryStatus;
                     if (inventoryStatusRecord.defaultForNew === "T") {
                         self.domain.originalGridData.forEach(record => {
                             if (inventoryStatusRecord.status == record.status && inventoryStatusRecord.title != record.title) {
@@ -273,11 +277,13 @@ class InventoryStatusFormViewController extends InventoryStatusController {
                             }
                         });
                     }
-                    inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.revisedAt);
-                    let originalrRecordTobeUpdateIndex = self.domain.originalGridData.findIndex(item => item.id == response.data.id);
-                    let visibleItemsIndex = self.domain.visibleItems.findIndex(item => item.id == response.data.id);
-                    self.domain.originalGridData[originalrRecordTobeUpdateIndex] = response.data;
-                    self.domain.visibleItems[visibleItemsIndex] = response.data;
+                    inventoryStatusRecord.revisedAt = self.dateToFrmtDateDetailed(inventoryStatusRecord.authoredAt);
+                    inventoryStatusRecord.revisedBy = inventoryStatusRecord.author;
+                    inventoryStatusRecord.desc = inventoryStatusRecord.description;
+                    let originalrRecordTobeUpdateIndex = self.domain.originalGridData.findIndex(item => item.tcmInvStatPk == response.tcmInventoryStatus.tcmInvStatPk);
+                    let visibleItemsIndex = self.domain.visibleItems.findIndex(item => item.tcmInvStatPk == response.tcmInventoryStatus.tcmInvStatPk);
+                    self.domain.originalGridData[originalrRecordTobeUpdateIndex] = inventoryStatusRecord;
+                    self.domain.visibleItems[visibleItemsIndex] = inventoryStatusRecord;
                     self.domain.currentSelectedRecord = inventoryStatusRecord;
                     self.changeRecordTo(inventoryStatusRecord);
                     this.setFormBrowseMode();

@@ -1,4 +1,4 @@
-// LINT_TAG C89D9E7B8637E21801ADF90B4AD9632400BB0EA2F688D81287C749AB55AEE0F7
+// LINT_TAG B1FEFD9EC35FF6238A0E96F950AEC7297C3AC9728CE242B613E1FB7BCC01472F
 'use strict';
 
 class AllocationStatusListService {
@@ -9,32 +9,32 @@ class AllocationStatusListService {
     getListGridColumns(lang) {
         let columns = [
             {
-                alignment: 'center',
-                dataField: 'allocStatus',
-                caption: lang.ALLOCATION_STATUS
+                "alignment": 'center',
+                "dataField": 'allocStatus',
+                "caption":   lang.ALLOCATION_STATUS
             },
             {
-                alignment: 'center',
-                dataField: 'desc',
-                caption: lang.DISCRIPTION
+                "alignment": 'center',
+                "dataField": 'description',
+                "caption":   lang.DESCRIPTION
             },
             {
-                alignment: 'center',
-                dataField: 'businessUnit',
-                caption: lang.BUSINESS_UNIT
+                "alignment": 'center',
+                "dataField": 'businessUnit',
+                "caption":   lang.BUSINESS_UNIT
             },
             {
-                alignment: 'center',
-                dataField: 'revisedBy',
-                caption: lang.REVISED_BY
+                "alignment": 'center',
+                "dataField": 'revisedBy',
+                "caption":   lang.REVISED_BY
             },
             {
-                alignment: 'center',
-                dataField: 'revisedAt',
-                caption: lang.DATE_REVISED,
-                dataType: 'dateTime',
+                "alignment": 'center',
+                "dataField": 'revisedAt',
+                "caption":   lang.DATE_REVISED,
+                "dataType":  'dateTime',
             }
-        ]
+        ];
         return columns;
     }
 
@@ -47,5 +47,5 @@ class AllocationStatusListService {
     }
 }
 
-AllocationStatusListService.factory.$inject = ['dataService'];
+AllocationStatusListService.factory.$inject = [ 'dataService' ];
 export default AllocationStatusListService;

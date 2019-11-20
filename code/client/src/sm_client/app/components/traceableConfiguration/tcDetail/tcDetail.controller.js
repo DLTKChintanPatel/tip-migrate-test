@@ -665,7 +665,7 @@ class TcDetailController extends TraceableConfigurationController {
         } else {
             if ( self.checkSnUpperLevelFilterChange() ) {
                 self.updateOldSnUpperLevelFilter();
-                self.getTcLowerLevelList().then( () => {
+                self.getTcLowerLevelListForMassDataEntry().then( () => {
                     let dataGrid = getGridInstance( self.tcLowerLevelGridContainer );
                     if ( dataGrid ) {
                         dataGrid.filter( comboFilter );
@@ -1129,7 +1129,7 @@ class TcDetailController extends TraceableConfigurationController {
 
     getTcLowerLevelList () {
         let deferred = this.$q.defer();
-        if ( !this.massDataEntry ) {
+        // if ( !this.massDataEntry ) {
             this.isApplyClicked = false;
             if ( this.stateParams && this.stateParams.serialNum && this.stateParams.partNumber ) {
                 let params = {
@@ -1170,12 +1170,12 @@ class TcDetailController extends TraceableConfigurationController {
                 } );
             }
             this.isApplyClicked = false;
-            let deferred = this.$q.defer();
+            // let deferred = this.$q.defer();
             deferred.resolve( [] );
             return deferred.promise;
-        } else {
-            return this.getTcLowerLevelListForMassDataEntry();
-        }
+        // } else {
+        //     return this.getTcLowerLevelListForMassDataEntry();
+        // }
     }
 
     getTcLowerLevelListForMassDataEntry () {
