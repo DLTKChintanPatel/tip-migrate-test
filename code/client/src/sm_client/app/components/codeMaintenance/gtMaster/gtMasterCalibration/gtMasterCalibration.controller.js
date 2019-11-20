@@ -660,7 +660,8 @@ class GTMasterCalibrationController extends GTMasterController {
                 "isRequiredIconVisible":   false,
                 "isLookupIconVisible":     false,
                 "isNullIconVisible":       false,
-                "isValidationIconVisible": false
+                "isValidationIconVisible": false,
+                "maxlength":               80,
             },
             {
                 "id":                      "passFail",
