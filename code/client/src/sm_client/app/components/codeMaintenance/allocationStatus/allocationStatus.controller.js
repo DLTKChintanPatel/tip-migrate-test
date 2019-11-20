@@ -1,4 +1,4 @@
-// LINT_TAG FDDA06513213D30D53E21514AD076BED27FE9C361F0D26C93F0784D20E02787D
+// LINT_TAG A1DFCFFE69DBFE774EA0166A28CACE547F8B0ADB857822E61937938042AD5B08
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -11,6 +11,7 @@ class AllocationStatusController extends ComponentController {
         this.dataService = dataService;
         this.messageDialogBoxService = messageDialogBoxService;
         this.userData = this.dataService.getUser().getUserData();
+        this.domain.userData = this.userData;
         this.allocationStatusService = allocationStatusService;
         this.vari = this.dataService.returnLanguage();
         console.log("AllocationStatus:", this);
@@ -128,14 +129,13 @@ class AllocationStatusController extends ComponentController {
 
     reactivateSelectedRecord() {
         let params = {
-            "gAllocationStatus": {
-                ...this.domain.currentSelectedRecord,
-                "rstatus": 'A'
-            }
+            ...this.domain.currentSelectedRecord,
+            "active": this.domain.currentSelectedRecord.active
         };
-
+        delete params.authoredAt;
+        delete params.revisedAt;
         this.allocationStatusService.deleteOrReactivateAllocationStatusRecord(params).then(data => {
-            if (!data.success) {
+            if (!data.tcmAllocationStatus) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
@@ -147,15 +147,14 @@ class AllocationStatusController extends ComponentController {
     deleteSelectedRecord() {
         let params = {
             ...this.domain.currentSelectedRecord,
-            "rStatus": 'I'
+            "active": this.domain.currentSelectedRecord.active
         };
-
+        delete params.authoredAt;
         delete params.revisedAt;
         params.defaultForNewAlloc = params.defaultForNewAlloc ? "T" : "F";
         params.preventMaterialUsage = params.preventMaterialUsage ? "T" : "F";
-
         this.allocationStatusService.deleteOrReactivateAllocationStatusRecord(params).then(data => {
-            if (!data.data) {
+            if (!data.tcmAllocationStatus) {
                 let warningMessage = data.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {

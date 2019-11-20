@@ -1,4 +1,4 @@
-// LINT_TAG 648229B2D0051902A014D22B18403B4A3BACE9FFE7094DDEB4D6959D621708E4
+// LINT_TAG 3321BAD01FFCAAA133FF2309A61409418EFC18DF0827364FC6C679E498BADDFE
 'use strict';
 import $log from 'hlog';
 import InventoryStatusController from '../inventoryStatus.controller';
@@ -76,16 +76,22 @@ class InventoryStatusListController extends InventoryStatusController {
     }
 
     getAllInventoryStatusData() {
-        this.inventoryStatusListService.getInventoryStatusListData().then( response => {
+        let params = {
+            "rStatus":      "A",
+            "businessUnit": this.userData.businessUnit
+        };
+        this.inventoryStatusListService.getInventoryStatusListData(params).then( response => {
             if ( response.message ) {
                 let warningMessage = response.message;
                 this.messageDialogBoxService.show(warningMessage, this.enums.MESSAGE_DIALOG_BOX.OK);
             } else {
-                for (let invertoryStatus of response.data) {
-                    invertoryStatus.revisedAt = this.dateToFrmtDateDetailed(invertoryStatus.revisedAt);
+                for (let inventoryStatus of response.tcmInventoryStatusList) {
+                    inventoryStatus.revisedAt = this.dateToFrmtDateDetailed(inventoryStatus.authoredAt);
+                    inventoryStatus.revisedBy = inventoryStatus.author;
+                    inventoryStatus.desc = inventoryStatus.description;
                 }
-                this.domain.originalGridData = response.data;
-                this.domain.gridData = response.data;
+                this.domain.originalGridData = response.tcmInventoryStatusList;
+                this.domain.gridData = response.tcmInventoryStatusList;
             }
         } );
     }
