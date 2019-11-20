@@ -1,4 +1,4 @@
-// LINT_TAG 16CF17B68709AB4BEC710301BBD1A06FCE764E468F145AD099B2B8DEFF98EED
+// LINT_TAG A95CEBB8508B5A1ADA0A42DA3D64D124E3AE307A0957CD9D908EEE8E718EE5AA
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -28,6 +28,7 @@ import org.hibernate.SessionFactory;
 import org.hibernate.Transaction;
 import org.hibernate.criterion.Order;
 import org.hibernate.criterion.Restrictions;
+import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -208,5 +209,21 @@ public class StgWorkOrderOperationStepsDAO {
         isSuccess = true;
 
         return isSuccess;
+    }
+
+    public void updateRStatusForRouteHeader(long routeHeaderId, String businessUnit) {
+        StringBuilder sql = new StringBuilder(1024);
+        sql.append("UPDATE STG_WORK_ORDER_OPERATION_STEPS ");
+        sql.append("SET R_STATUS = :successRStatus ");
+        sql.append("WHERE WORK_ORDER_ROUTE_HEADER_ID = :routeHeaderId ");
+        sql.append("AND R_STATUS = 'A' ");
+        sql.append("AND BUSINESS_UNIT = :businessUnit ");
+        Session session = sessionFactory.getCurrentSession();
+        NativeQuery query = session.createNativeQuery(sql.toString());
+        query.setParameter("successRStatus", "C");
+        query.setParameter("routeHeaderId", routeHeaderId);
+        query.setParameter("businessUnit", businessUnit);
+        query.executeUpdate();
+
     }
 }

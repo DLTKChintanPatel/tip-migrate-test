@@ -1,4 +1,4 @@
-// LINT_TAG AE4020879CED2B444DF43324808BF797F62DF658A39D1F7B3D73CD0DE3644ADE
+// LINT_TAG 502CDB20942CCDA82682BAFF24C0C6F8A49F9DA4AFFEEBD5A9F9CA988C14699
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.AcIdsBum;
@@ -18,7 +18,7 @@ import org.springframework.stereotype.Repository;
 
 @Repository(value = "acIdsBumDAO")
 public class AcIdsBumDAO {
-    final static Logger logger = LogManager.getLogger(StgPersonnelBumDAO.class);
+    final static Logger logger = LogManager.getLogger(AcIdsBumDAO.class);
 
     @Autowired
     private SessionFactory sessionFactory;

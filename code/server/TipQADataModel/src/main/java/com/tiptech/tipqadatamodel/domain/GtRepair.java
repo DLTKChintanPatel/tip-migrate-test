@@ -46,6 +46,12 @@ public class GtRepair  extends DomainBase {
     @JsonSerialize(using=JsonDateSerializer.class)
     @JsonDeserialize(using=JsonDateDeserializer.class)
     private Date dateRevised;
+    
+    //non db fields
+    private String isCommentModified;
+     private String commentText;
+     private String ncNumber;
+     private String ncStatus;
      
 
     public GtRepair() {
@@ -247,6 +253,38 @@ public class GtRepair  extends DomainBase {
 
     public void setRStatus(String RStatus) {
         this.RStatus = RStatus;
+    }
+
+    public String getIsCommentModified() {
+        return isCommentModified;
+    }
+
+    public void setIsCommentModified(String isCommentModified) {
+        this.isCommentModified = isCommentModified;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+
+    public String getNcNumber() {
+        return ncNumber;
+    }
+
+    public void setNcNumber(String ncNumber) {
+        this.ncNumber = ncNumber;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
     }
 
     

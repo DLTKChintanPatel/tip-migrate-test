@@ -117,11 +117,21 @@ public class GtLocationDAO extends BaseDAO{
         GtLocation response = (GtLocation) cr.uniqueResult();
         return response;
     }
-    public GtLocation duplicateStockRoomLocation(String Location,List<String> businessUnits) {
+    public GtLocation duplicateStockRoomLocation(String Location,List<String> businessUnits, String gtype, String stockRoom) {
         Session session = sessionFactory.getCurrentSession();
         Criteria cr = session.createCriteria(GtLocation.class);
         cr.add(Restrictions.eq("location", Location));
+        cr.add(Restrictions.eq("gtype", gtype));
+        cr.add(Restrictions.eq("stockRoom", stockRoom));
         cr.add(Restrictions.in("businessUnit", businessUnits));
+        GtLocation response = (GtLocation) cr.uniqueResult();
+        return response;
+    }
+    
+    public GtLocation getStockRoomLocation(long gtLocationPk) {
+        Session session = sessionFactory.getCurrentSession();
+        Criteria cr = session.createCriteria(GtLocation.class);
+        cr.add(Restrictions.eq("gtLocationPk", gtLocationPk));
         GtLocation response = (GtLocation) cr.uniqueResult();
         return response;
     }

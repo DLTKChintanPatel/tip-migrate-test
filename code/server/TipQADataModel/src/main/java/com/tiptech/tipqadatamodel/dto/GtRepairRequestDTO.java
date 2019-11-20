@@ -7,6 +7,10 @@
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateSerializer;
 import java.math.BigDecimal;
 import java.util.Date;
 
@@ -18,8 +22,12 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
     
     
      private String toolNum;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class) 
      private Date repairStartDate;
      private String repairHrs;
+     @JsonSerialize(using=JsonDateSerializer.class)
+     @JsonDeserialize(using=JsonDateDeserializer.class) 
      private Date repairEndDate;
      private BigDecimal repairCost;
      private String repairCode;
@@ -39,6 +47,10 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
      @JsonProperty("RStatus")
      private String RStatus;
      private boolean isNew;
+     private String isCommentModified;
+     private String commentText;
+     private String ncNumber;
+     private String ncStatus;
 
     
 
@@ -212,5 +224,39 @@ public class GtRepairRequestDTO extends BaseRequestDTO{
     public void setIsNew(boolean isNew) {
         this.isNew = isNew;
     }
+
+    public String getIsCommentModified() {
+        return isCommentModified;
+    }
+
+    public void setIsCommentModified(String isCommentModified) {
+        this.isCommentModified = isCommentModified;
+    }
+
+    public String getCommentText() {
+        return commentText;
+    }
+
+    public void setCommentText(String commentText) {
+        this.commentText = commentText;
+    }
+
+    public String getNcNumber() {
+        return ncNumber;
+    }
+
+    public void setNcNumber(String ncNumber) {
+        this.ncNumber = ncNumber;
+    }
+
+    public String getNcStatus() {
+        return ncStatus;
+    }
+
+    public void setNcStatus(String ncStatus) {
+        this.ncStatus = ncStatus;
+    }
+    
+    
     
 }

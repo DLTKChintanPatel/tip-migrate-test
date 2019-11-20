@@ -1,4 +1,4 @@
-// LINT_TAG 14208260A4356728C8BB7F2A506ED0A50E16557ACD1C3F69F7ED860212FFB690
+// LINT_TAG ED0C56A116B7851739B1E98CB1286D7ED3879744080E351EC0D71843EAA134CE
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImMaterialAllocation;
@@ -642,7 +642,7 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       TCM_INVENTORY.CONTAINER, ");
         sql.append("       TCM_INVENTORY.SHELF_LIFE_EXPIRATION_DATE, ");
         sql.append("       TCM_INVENTORY.REMAINING_ROOM_MINUTES, ");
-        sql.append("       G_WORK_ORDERS.PART_NUMBER, ");
+        sql.append("       TCM_INVENTORY.PART_NUMBER, ");
         sql.append("       G_ITEM_MASTER.PART_DESC, ");
         sql.append("       G_ITEM_MASTER_EXT.SHELF_LIFE_WARNING_DAYS, ");
         sql.append("       TCM_TRANSACTION.PRE_RELEASE_NUMBER, ");
@@ -655,13 +655,13 @@ public class TcmInventoryDAO extends BaseDAO{
         sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN G_WORK_ORDERS G_WORK_ORDERS ");
         sql.append("       ON ( IM_MATERIAL_ALLOCATION.WORK_ORDER = G_WORK_ORDERS.WORK_ORDER ");
-        sql.append("       AND IM_MATERIAL_ALLOCATION.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN G_ITEM_MASTER G_ITEM_MASTER ");
-        sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
-        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       ON ( TCM_INVENTORY.PART_NUMBER = G_ITEM_MASTER.PART_NUMBER ");
+        sql.append("       AND G_ITEM_MASTER.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN G_ITEM_MASTER_EXT G_ITEM_MASTER_EXT ");
-        sql.append("       ON ( G_WORK_ORDERS.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
-        sql.append("       AND G_WORK_ORDERS.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
+        sql.append("       ON ( G_ITEM_MASTER.PART_NUMBER = G_ITEM_MASTER_EXT.PART_NUMBER ");
+        sql.append("       AND G_ITEM_MASTER_EXT.BUSINESS_UNIT IN ( :businessUnitList ) ) ");
         sql.append("       LEFT JOIN TCM_TRANSACTION TCM_TRANSACTION ");
         sql.append("       ON (TCM_TRANSACTION.INVENTORY_ITEM_NUMBER = IM_MATERIAL_ALLOCATION.INVENTORY_ITEM_NUMBER ");
         sql.append("       AND TCM_TRANSACTION.STATUS_TYPE = 'OUT' ");
@@ -1427,16 +1427,14 @@ public class TcmInventoryDAO extends BaseDAO{
     }
 
     @Transactional
-    public SnLowerLevel getSnLowerLevel(String workOrder, String llPartNumber, List<String> businessUnitList) {
-        SnLowerLevel response = null;
+    public List<SnLowerLevel> getSnLowerLevelList(long ulSn, BigDecimal ulRev, String llPartNumber, List<String> businessUnitList) {
+        List<SnLowerLevel> response = null;
         List<QueryCondition> conditions = new ArrayList<>();
-        conditions.add(new QueryCondition(ConditionType.EQ, "workOrder", workOrder));
+        conditions.add(new QueryCondition(ConditionType.EQ, "llUlsn", ulSn));
+        conditions.add(new QueryCondition(ConditionType.EQ, "ulRev", ulRev));
         conditions.add(new QueryCondition(ConditionType.EQ, "llPartNumber", llPartNumber));
         conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
-        List<SnLowerLevel> snLowerLevelList = queryList(SnLowerLevel.class, conditions);
-        if (snLowerLevelList.size() > 0) {
-            response = snLowerLevelList.get(0);
-        }
+        response = queryList(SnLowerLevel.class, conditions);
         return response;
     }
 

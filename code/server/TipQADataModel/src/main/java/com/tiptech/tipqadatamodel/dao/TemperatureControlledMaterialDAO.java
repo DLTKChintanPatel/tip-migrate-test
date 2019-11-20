@@ -1,4 +1,4 @@
-// LINT_TAG F530368984C9EDC9EBCB79F2F2124C9F4217ACA98DAE8A64475A1BC99B13E9C3
+// LINT_TAG 6BB94D10344CC51154CCA438D912597679A2823F4FE4AA858C03EFA39B54414F
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.ImSetup;
@@ -233,13 +233,15 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("                G_SN_TRANSACTIONS.TRANSACTION_QUANTITY, ");
         sql.append("                G_LOT_TRANSACTIONS.EXPIRATION_DATE, ");
         sql.append("                G_PROJECT_TASK.TASK_NAME, ");
-        sql.append("                G_WORK_ORDERS.PROJECT ");
+        sql.append("                G_WORK_ORDERS.PROJECT, ");
+        sql.append("                G_PROJECT_TASK.G_PROJECT_TASK_PK, ");
+        sql.append("                G_WORK_ORDERS.G_WORK_ORDERS_PK ");
         sql.append("FROM            G_SN_TRANSACTIONS ");
         sql.append("                LEFT JOIN G_PROJECT_TASK ");
-        sql.append("	   		ON (G_PROJECT_TASK.TASK_ID = :taskId ");
+        sql.append("	   		ON (G_PROJECT_TASK.TASK_ID = G_SN_TRANSACTIONS.TASK_ID ");
         sql.append("	   			 AND G_PROJECT_TASK.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append("                LEFT JOIN G_WORK_ORDERS ");
-        sql.append("	   		ON (G_WORK_ORDERS.PROJECT_ID = :projectId ");
+        sql.append("	   		ON (G_WORK_ORDERS.PROJECT_ID = G_SN_TRANSACTIONS.PROJECT_ID ");
         sql.append("	   			 AND G_WORK_ORDERS.BUSINESS_UNIT IN (:businessUnitList)) ");
         sql.append("                LEFT JOIN G_LOT_TRANSACTIONS ");
         sql.append("	   		ON (G_LOT_TRANSACTIONS.TASK_ID = G_SN_TRANSACTIONS.TASK_ID ");
@@ -247,19 +249,35 @@ public class TemperatureControlledMaterialDAO extends BaseDAO {
         sql.append("	   			 AND G_LOT_TRANSACTIONS.WAREHOUSE = G_SN_TRANSACTIONS.WAREHOUSE ");
         sql.append("	   			 AND G_LOT_TRANSACTIONS.PLANNING_GROUP = G_SN_TRANSACTIONS.PLANNING_GROUP ");
         sql.append("	   			 AND G_LOT_TRANSACTIONS.BUSINESS_UNIT = G_SN_TRANSACTIONS.BUSINESS_UNIT) ");
-        sql.append("WHERE          G_SN_TRANSACTIONS.WAREHOUSE = :wareHouse ");
-        sql.append("               AND G_SN_TRANSACTIONS.PLANNING_GROUP = :planningGroup ");
-        sql.append("               AND G_SN_TRANSACTIONS.TASK_ID = :taskId ");
-        sql.append("               AND G_SN_TRANSACTIONS.PROJECT_ID = :projectId ");
-        sql.append("               AND G_SN_TRANSACTIONS.BUSINESS_UNIT IN (:businessUnitList) ");
+        sql.append("WHERE          G_SN_TRANSACTIONS.BUSINESS_UNIT IN (:businessUnitList) ");
+        if (!StringHelper.isNullorEmpty(planningGroup)) {
+            sql.append("           AND G_SN_TRANSACTIONS.PLANNING_GROUP = :planningGroup ");
+        }
+        if (taskId != null) {
+            sql.append("           AND G_SN_TRANSACTIONS.TASK_ID = :taskId ");
+        }
+        if (projectId != null) {
+            sql.append("           AND G_SN_TRANSACTIONS.PROJECT_ID = :projectId ");
+        }
+        if (!StringHelper.isNullorEmpty(wareHouse)) {
+            sql.append("           AND G_SN_TRANSACTIONS.WAREHOUSE = :wareHouse ");
+        }
         
         Session session = sessionFactory.getCurrentSession();
         NativeQuery query = session.createNativeQuery(sql.toString());
-        query.setParameter("wareHouse", wareHouse);
-        query.setParameter("planningGroup", planningGroup);
-        query.setParameter("taskId", taskId);
-        query.setParameter("projectId", projectId);
         query.setParameterList("businessUnitList", businessUnitList);
+        if (!StringHelper.isNullorEmpty(planningGroup)) {
+            query.setParameter("planningGroup", planningGroup);
+        }
+        if (taskId != null) {
+            query.setParameter("taskId", taskId);
+        }
+        if (projectId != null) {
+            query.setParameter("projectId", projectId);
+        }
+        if (!StringHelper.isNullorEmpty(wareHouse)) {
+            query.setParameter("wareHouse", wareHouse);
+        }
         List<Object[]> records = query.list();
         
         List<AvailableMaterialRecordDTO> response = new ArrayList<>();

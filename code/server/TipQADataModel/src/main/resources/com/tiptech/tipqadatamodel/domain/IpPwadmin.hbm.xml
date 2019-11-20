@@ -116,5 +116,8 @@
     <property name="allowIpResultsImport" type="string">
       <column length="1" name="ALLOW_IP_RESULTS_IMPORT"/>
     </property>
+    <property name="allowInspDelete" type="string">
+      <column length="1" name="ALLOW_INSP_DELETE"/>
+    </property>
   </class>
 </hibernate-mapping>

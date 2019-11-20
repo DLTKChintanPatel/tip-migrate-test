@@ -1,10 +1,11 @@
-// LINT_TAG 27C5805771F10164A3DF4E388DAD1B8AD90E97A654CAA661610FF7A3D2956DE4
+// LINT_TAG 16525F87FA33E6C1843615D334586AACB026A4E68E7F2462CE4F58971B20EDD6
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.GLotTransactions;
 import com.tiptech.tipqadatamodel.domain.StgLotTransactions;
 import com.tiptech.tipqadatamodel.dto.ValidateGLotTransRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ValidateGLotTransResponseDTO;
+import com.tiptech.tipqadatamodel.util.StringHelper;
 import org.hibernate.Criteria;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
@@ -121,13 +122,13 @@ public class GLotTransactionsDAO {
             Session session = sessionFactory.getCurrentSession();
             StringBuilder sql = new StringBuilder(1024);
             sql.append(" SELECT * FROM G_LOT_TRANSACTIONS WHERE PART_NUMBER ");
-            if (request.getPartNumber() == null) {
+            if (StringHelper.isNullorEmpty(request.getPartNumber())) {
                 sql.append(" IS NULL ") ;
             } else {
                 sql.append(" = '" + request.getPartNumber() + "' ");
             }
             sql.append(" AND LOT_NUMBER ");
-            if (request.getLotNumber() == null) {
+            if (StringHelper.isNullorEmpty(request.getLotNumber())) {
                 sql.append(" IS NULL ");
             } else {
                 sql.append(" = '" + request.getLotNumber() + "' ");
@@ -158,7 +159,7 @@ public class GLotTransactionsDAO {
             sql.append(" SET TRANSACTION_QUANTITY = (TRANSACTION_QUANTITY - ");
             sql.append(transactionQuantity.doubleValue() + ") ");
             sql.append(" WHERE TRANSACTION_QUANTITY IS NOT NULL AND LOT_NUMBER ");
-            if (lotNumber == null) {
+            if (StringHelper.isNullorEmpty(lotNumber)) {
                 sql.append(" IS NULL ");
             } else {
                 sql.append(" = '" + lotNumber + "' ");

@@ -1,4 +1,4 @@
-// LINT_TAG 928B0E49B0AD572857A9A4F9D6E202A4E62A45CFE59461D5F840C4FD963812D4
+// LINT_TAG 816258AE1312AC0150E7CA820F5382162C07F07ABA0F92BC168838B878299BD2
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -88,6 +88,7 @@ import com.tiptech.tipqaservices.util.AgentUtil;
 import java.lang.reflect.Field;
 import java.util.ArrayList;
 import java.util.Arrays;
+import org.apache.commons.lang3.StringUtils;
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 import org.apache.logging.log4j.util.Strings;
@@ -448,7 +449,18 @@ public class InterfaceService {
             }
             String[] msgList = commonMessage.split("\n");
             commonMessage = msgList[0];
-
+            
+            String ccList = emailMsg.getCcEmailAddr();
+            if (ccList == null) {
+                ccList = "";
+            } else {
+                ccList = ccList.trim();
+            }
+            if (StringUtils.isNotEmpty(emailMsg.getCcEmailAddr2())) {
+                ccList = ccList + (ccList.endsWith(";") ? "" : ";" ) + emailMsg.getCcEmailAddr2().trim();
+                ccList = ccList.replaceAll(";", ",");
+            }
+        
             String successMessage = "Successfully Sent" + commonMessage.replace("Error Processing", "");
             String errorMsgHeader = commonMessage;
             try {
@@ -464,14 +476,16 @@ public class InterfaceService {
                         ),
                         emailMsg.getFromEmail(),
                         emailConfig.smtpUserName,
-                        emailMsg.getRecipntEmailAddr() != null ? emailMsg.getRecipntEmailAddr().split(";")[0] : "",
+                        emailMsg.getRecipntEmailAddr() != null ? emailMsg.getRecipntEmailAddr().replace(";", ",") : "",
+                        ccList,
                         emailMsg.getSubject(),
-                        emailMsg.getContentText(),
+                        emailMsg.getContent(),
                         today);
                 emailMsg.setrStatus("D");
                 emailMsg.setSentDate(today);
                 emailMsg.setBothMessageText(successMessage);
             } catch (Exception ex) {
+                ex.printStackTrace();
                 emailMsg.setrStatus("E");
                 emailMsg.setSentDate(today);
                 String errorMessage = "";

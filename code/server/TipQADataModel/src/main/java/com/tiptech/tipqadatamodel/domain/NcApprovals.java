@@ -1,8 +1,12 @@
-// LINT_TAG AE8953DBC41FD9A8EC2C53B7D2BA3C8B084A43FE933A9B7370A46470E9706E68
+// LINT_TAG 1F423EAB69A8E7060D9D2522F15CB8E6C5E2550FAD7D3124503AB4D11E878FD6
 package com.tiptech.tipqadatamodel.domain;
 // Generated Oct 27, 2015 7:59:27 AM by Hibernate Tools 4.3.1
 
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 /**
@@ -20,6 +24,8 @@ public class NcApprovals  extends DomainBase {
      private String applyToPopup;
      private String businessUnit;
      private String locateCode;
+     @JsonSerialize(using=JsonDateDetailedSerializer.class)
+     @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
      private Date dateModified;
      private String whoModified;
      //Non Db fields
