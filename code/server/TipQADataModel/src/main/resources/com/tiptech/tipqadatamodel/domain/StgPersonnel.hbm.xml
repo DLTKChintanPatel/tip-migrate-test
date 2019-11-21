@@ -165,7 +165,7 @@
         <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
         </property>
-        <property name="errorMsg" type="string">
+        <property name="errorMsgClob" type="clob">
             <column name="ERROR_MSG"/>
         </property>
         <property name="hostLastModifiedDate" type="timestamp">

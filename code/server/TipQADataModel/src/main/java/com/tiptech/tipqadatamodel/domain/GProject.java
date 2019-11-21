@@ -1,5 +1,6 @@
-// LINT_TAG 6D8DF6E68603995EE54208C7854B7528E8C3B653D57A124ED6570B269C93210E
+// LINT_TAG 397A1475B4ECFA8FBAD0EF04F5528AE4746B95C73F91C7993E3A9CA064B73AF8
 package com.tiptech.tipqadatamodel.domain;
+import java.sql.SQLException;
 import java.util.Date;
 
 
@@ -21,7 +22,7 @@ public class GProject extends StgMasterBase {
     private Date dateModified;
     
     
-    public GProject(long gProjectPK, long hostProjectId, String project, String projectDesc, long taskId, String taskNumber, String taskName, String contract, String contractType, String priorityRating, String appliesToFracas, String whoModified, Date dateModified, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType) {
+    public GProject(long gProjectPK, long hostProjectId, String project, String projectDesc, long taskId, String taskNumber, String taskName, String contract, String contractType, String priorityRating, String appliesToFracas, String whoModified, Date dateModified, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType) throws SQLException {
         this.gProjectPK = gProjectPK;
         this.hostProjectId = hostProjectId;
         this.project = project;
