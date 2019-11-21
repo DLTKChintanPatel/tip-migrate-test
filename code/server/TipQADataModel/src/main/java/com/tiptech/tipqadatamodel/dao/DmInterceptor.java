@@ -1,11 +1,11 @@
+// LINT_TAG C00753F69C3076DF2214600B2516A659928FCEC74F774C50702F7AF344CA2224
 package com.tiptech.tipqadatamodel.dao;
 
-import com.tiptech.tipqadatamodel.domain.DmTaskCode;
+import com.tiptech.tipqadatamodel.domain.GTaskCode;
 import java.io.Serializable;
 import java.util.Iterator;
 
 import org.hibernate.EmptyInterceptor;
-import org.hibernate.EntityMode;
 import org.hibernate.type.Type;
 
 public class DmInterceptor extends EmptyInterceptor {
@@ -32,7 +32,7 @@ public class DmInterceptor extends EmptyInterceptor {
                      Object[] previousState,
                      String[] propertyNames,
                      Type[] types) {
-       if ( entity instanceof DmTaskCode ) {
+       if ( entity instanceof GTaskCode ) {
           System.out.println(" Update Operation");
           return true; 
        }
@@ -61,7 +61,7 @@ public class DmInterceptor extends EmptyInterceptor {
                     Object[] state,
                     String[] propertyNames,
                     Type[] types) {
-       if ( entity instanceof DmTaskCode ) {
+       if ( entity instanceof GTaskCode ) {
           System.out.println(" Create Operation");
           return true; 
        }
