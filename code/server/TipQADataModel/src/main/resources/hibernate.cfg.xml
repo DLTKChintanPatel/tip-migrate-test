@@ -235,8 +235,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDmItemMasterRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GDmVendorRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GEmailMsg.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GEscalationDocument.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GEscalationDocumentHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GFactoryCode.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GFactoryOperationRel.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/GFctryDfctRel.hbm.xml"/>
@@ -774,7 +772,6 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmMemoHist.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmGrpToAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/TmCritAttach.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/ImSetup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/NcCritAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/ChCritAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SrCritAttach.hbm.xml"/>
