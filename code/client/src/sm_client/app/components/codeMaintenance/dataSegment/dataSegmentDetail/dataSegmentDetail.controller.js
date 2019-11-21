@@ -175,6 +175,7 @@ class DataSegmentDetailController extends DataSegmentController {
     }
 
     loadData() {
+        this.newRecord = false;
         if (this.domain.currentSelectedDataSegment) {
             this.segmentRecord = angular.copy(this.domain.currentSelectedDataSegment);
             let segmentTypeList = this.dataSegmentService.getSegmentTypeList(this.vari[0]);
@@ -216,7 +217,6 @@ class DataSegmentDetailController extends DataSegmentController {
         } else {
             this.segmentRecord = {};
         }
-        this.newRecord = false;
         this.setUserAccess();
     }
 
@@ -272,6 +272,7 @@ class DataSegmentDetailController extends DataSegmentController {
 
     initNew() {
         this.domain.elementType = "";
+        this.selectedElementType = {};
         this.domain.label = "";
         this.segmentRecord = {};
         this.segmentRecord.guiElementsPk = 0;
@@ -299,6 +300,7 @@ class DataSegmentDetailController extends DataSegmentController {
         this.isTimeLapseRowInsertEditing = false;
         this.domain.saveDataDisable = false;
         this.timeLapseEventListData = [];
+        this.customDataCaptureView = [];
         this.domain.customDataCalcGridData = [];
         this.currentCustomGrid = angular.copy(this.domain.customDataCalcGridData);
         this.numOfCurrentCustomRows = this.domain.customDataCalcGridData.length;
@@ -670,6 +672,8 @@ class DataSegmentDetailController extends DataSegmentController {
                 this.loadTimeLapseEventListGrid();
 
                 this.domain.saveDataDisable = true;
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
                     this.$state.go(this.redirectToState);
@@ -757,6 +761,8 @@ class DataSegmentDetailController extends DataSegmentController {
                     this.newRecord = false;
                 }
                 this.domain.saveDataDisable = true;
+                this.domain.createNewDisable = false;
+                this.domain.deleteDisable = false;
                 //Redirect to previsous state when needed
                 if (this.redirectToState) {
                     this.$state.go(this.redirectToState);
