@@ -1,4 +1,4 @@
-// LINT_TAG FCCDC2312AD020859AC02E524BB580885B6A899C2D4DF30F73CF650D6B00CBCF
+// LINT_TAG 5268DD5CC7EAB047546BEF3F19D796A9DEB994656DB6E1B81A451F3C54EB7B5B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -285,7 +285,9 @@ public class AgentUtil {
                 }
             default :
                 InterfaceAgentOptions agentOptions = agent.getAgentOptions().interfaceAgentOptions;
-                scheduleInterval = agentOptions.scheduleInterval;
+                if(agentOptions != null && agentOptions.scheduleInterval != null) {
+                    scheduleInterval = agentOptions.scheduleInterval;
+                }
                 break;
         }
         return scheduleInterval;
