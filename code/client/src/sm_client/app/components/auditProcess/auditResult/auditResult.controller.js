@@ -1,4 +1,4 @@
-// LINT_TAG 7D3E3D7005880050848265EF5FC82663EF362AF2268187030C3F9DC579D8F35C
+// LINT_TAG 49F0C484B0FD3A1410EC681268C2BA05428883530937CE245137463242A04875
 'use strict';
 import $log from 'hlog';
 import AuditProcessController from '../auditProcess.controller';
@@ -1501,6 +1501,7 @@ class AuditResultController extends AuditProcessController {
             "auditTypeRev":   amRecord.auditTypeRev,
             "revision":       1,
             "whoModified":    'system',
+            "summary":        amRecord.summary,
             "dateModified":   this.frmtDateDetailedToDate(new Date(currentDate), true),
             "auditStatus":    'W',
             "toBeAudited":    amRecord.toBeAudited,
