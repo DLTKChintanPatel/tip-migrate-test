@@ -1,4 +1,4 @@
-// LINT_TAG EB96D961465A7DF62731DBB61D5C6D5065B87FF4204B40A205D75C6B95079BC1
+// LINT_TAG AF5E67916FD17884C17790C4F6D03C169DA7968E87DA9597933306C5BE40BF69
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.tiptech.tipqadatamodel.dto.AgentInfoDTO;
 import com.tiptech.tipqadatamodel.dto.AgentLogDTO;
 import com.tiptech.tipqadatamodel.util.AgentLog;
@@ -13,9 +14,14 @@ import com.tiptech.tipqadatamodel.util.EnumTypes;
 import com.tiptech.tipqadatamodel.util.StringHelper;
 import java.io.IOException;
 import java.math.BigDecimal;
+import java.sql.Clob;
 import java.sql.SQLException;
 import java.util.Date;
 import java.util.List;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.FetchType;
+import javax.persistence.Lob;
 import javax.xml.bind.annotation.XmlRootElement;
 
 /**
@@ -31,6 +37,14 @@ public class StgBase extends DomainBase {
     private String rStatus;
     private String transType;
     private Integer errorCode;
+    
+    @JsonIgnore
+    @Lob
+    @Basic(fetch = FetchType.EAGER)
+    @Column(name = "ERROR_MSG", columnDefinition = "CLOB", nullable = true)
+    private Clob errorMsgClob;
+    
+    // Non-DB field
     private String errorMsg;
     
     public StgBase() {
@@ -136,8 +150,18 @@ public class StgBase extends DomainBase {
         return errorMsg;
     }
 
-    public void setErrorMsg(String errorMsg) {
+    public void setErrorMsg(String errorMsg) throws SQLException {
         this.errorMsg = errorMsg;
+        this.errorMsgClob = stringToClob(errorMsg);
+    }
+
+    public Clob getErrorMsgClob() {
+        return errorMsgClob;
+    }
+
+    public void setErrorMsgClob(Clob errorMsgClob) throws SQLException {
+        this.errorMsgClob = errorMsgClob;
+        this.errorMsg = clobToString(errorMsgClob);
     }
 
     public Long convertBigDecimalToLong(Object value) {
@@ -148,5 +172,21 @@ public class StgBase extends DomainBase {
 
         BigDecimal convertedValue = (BigDecimal) value;
         return convertedValue.longValue();
+    }
+    
+    public Clob stringToClob(String str) throws SQLException {
+        Clob clobObject = null;
+        if (str != null) {
+            clobObject = new javax.sql.rowset.serial.SerialClob(str.toCharArray());
+        }
+        return clobObject;
+    }
+
+    public String clobToString(Clob clobObject) throws SQLException {
+        String str = "";
+        if (clobObject != null) {
+            str = clobObject.getSubString(1, (int) clobObject.length());
+        }
+        return str;
     }
 }
