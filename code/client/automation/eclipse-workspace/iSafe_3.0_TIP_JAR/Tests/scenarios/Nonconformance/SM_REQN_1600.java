@@ -9,6 +9,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1600 extends ApplicationKeywords {
@@ -40,7 +41,7 @@ public class SM_REQN_1600 extends ApplicationKeywords {
 		
 		// -----------Verify Required Field for PO Number ---------------						
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		ncType = retrieve("NC_Type");
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -48,7 +49,7 @@ public class SM_REQN_1600 extends ApplicationKeywords {
 		ncSetup.deSelectLabelUIConfigurationMIcons( "PO Number", "lock");
 		ncSetup.SelectLabelUIConfigurationMIcons("PO Number", "shield");
 		
-		nonConformance.clickOnSaveConfigButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
@@ -66,7 +67,7 @@ public class SM_REQN_1600 extends ApplicationKeywords {
 		//Reset the Configuration for PO number field
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("UI Configuration");
@@ -75,7 +76,7 @@ public class SM_REQN_1600 extends ApplicationKeywords {
 		// -----------Verify Required Field for PO Line Number ---------------
 		ncSetup.deSelectLabelUIConfigurationMIcons("PO Line Number", "lock");
 		ncSetup.SelectLabelUIConfigurationMIcons("PO Line Number", "shield");
-		nonConformance.clickOnSaveConfigButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 		
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance");
@@ -92,12 +93,12 @@ public class SM_REQN_1600 extends ApplicationKeywords {
 		//Reset the Configuration for PO Line number field
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("UI Configuration");
 		ncSetup.deSelectLabelUIConfigurationMIcons("PO Line Number", "shield");
-		nonConformance.clickOnSaveConfigButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 
 		if (accessControl.testFailure || setup.testFailure|| nonConformance.testFailure || obj.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;

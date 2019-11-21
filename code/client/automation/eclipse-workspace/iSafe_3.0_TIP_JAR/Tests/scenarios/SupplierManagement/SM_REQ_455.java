@@ -3,15 +3,14 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Administration;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQ_455 extends ApplicationKeywords{
 	
 	BaseClass obj;
 	AccessControl accessControl;
-	Administration administration;
 	QueryPage queryPage;
+	SupplierManagement supplierManagement;
 	
 	public SM_REQ_455(BaseClass obj) {
 		super(obj);
@@ -21,9 +20,9 @@ public class SM_REQ_455 extends ApplicationKeywords{
 	public void sM_REQ_455()
 	{
 		obj.driver = driver;
-
 		accessControl = new AccessControl(obj);
 		queryPage = new QueryPage(obj);
+		supplierManagement = new SupplierManagement(obj);
 				
 		clickOnSideTab("Access Control");
 		clickOnModalTab("Login Id");	
@@ -32,14 +31,12 @@ public class SM_REQ_455 extends ApplicationKeywords{
 
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");
-		
-		queryPage.clickOnDropdownBox("-3");
-		queryPage.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		queryPage.clickOnDropdownBox("-2");
-		queryPage.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
+
+		supplierManagement.selectSupplierFindType("Supplier Number", false);
+		supplierManagement.selectSupplierFilterType("Which is not blank", false);
 		
 		clickOnButton("Find");
-		waitForLoadingSpinner();
+		clickOnButton("Find");
 		queryPage.verifyValuesInTableExist();
 		
 		queryPage.clickExportButton();
@@ -48,9 +45,10 @@ public class SM_REQ_455 extends ApplicationKeywords{
 		String filePath=windowsSaveDialogPopUpWindow("DataFile.xlsx", true);
 		int rowCount=getRowCountInFileLocation(filePath, "DataFile.xlsx");
 		System.out.println(rowCount);
-		deleteFile(filePath,true);
+//		TODO: "windowsSaveDialogPopUpWindow" method is not working properly, need to update.
+//		deleteFile(filePath,true);
 		
-		if(accessControl.testFailure || queryPage.testFailure) {
+		if(accessControl.testFailure || queryPage.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
 	}

@@ -15,6 +15,108 @@ import iSAFE.ApplicationKeywords;
 
 public class MasterData extends ApplicationKeywords {
 
+	//[Start]: Field names
+	public static final String actionCodeField = "Action Code";
+	public static final String descriptionField = "Description";
+	public static final String binLocationCodeField = "Bin Location Code";
+	public static final String causeCodeField = "Cause Code";
+	public static final String commodityCodeField = "Commodity Code";
+	public static final String complaintCodeField = "Complaint Code";
+	public static final String correctiveActionCodeField = "Corrective Action Code";
+	public static final String classificationCodeField = "Classification Code";
+	public static final String criteriaStatusField = "Criteria Status";
+	public static final String defectCodeField = "Defect Code";
+	public static final String defectLocationField = "Defect Location";
+	public static final String designAuthorityField = "Design Authority";
+	public static final String factoryCodeField = "Factory Code";
+	public static final String findingCodeField = "Finding Code";
+	public static final String fracasIdentifierField = "FRACAS Identifier";
+	public static final String locationCodeField = "Location Code";
+	public static final String machineField = "Machine";
+	public static final String approvalTypeField = "Approval Type";
+	public static final String partCriticalityCodeField = "Part Criticality Code";
+	public static final String partGroupField = "Part Group";
+	public static final String processCodeField = "Process Code";
+	public static final String productGroupField = "Product Group";
+	public static final String productSubgroupField = "Product Subgroup";
+	public static final String programCodeField = "Program Code";
+	public static final String planningTypeField = "Planning Type";
+	//[End]: Field names
+
+	//[Start]: Button names
+	public static final String newButton = "New";
+	public static final String saveButton = "Save";
+	public static final String deleteButton = "Delete";
+	public static final String yesButton = "Yes";
+	public static final String okButton = "Ok";
+	public static final String clearButton = "Clear";
+	public static final String reactivateButton = "Reactivate";
+	//[End]: Button names
+
+	//[Start]: Tab names
+	public static final String queryTab = "Query";
+	public static final String listTab = "List";
+	public static final String actionTab = "Action";
+	public static final String binLocationTab = "Bin Location";
+	public static final String causeCodeTab = "Cause Code";
+	public static final String formViewTab = "Form View";
+	public static final String complaintCodeTab = "Complaint Code";
+	public static final String correctiveActionCodeTab = "Corrective Action Code";
+	public static final String criteriaStatusTab = "Criteria Status";
+	public static final String defectCodeTab = "Defect Code";
+	public static final String defectLocationTab = "Defect Location";
+	public static final String designAuthorityTab = "Design Authority";
+	public static final String findingCodeTab = "Finding Code";
+	public static final String fracasIdentifierTab = "FRACAS Identifier";
+	public static final String locationCodeTab = "Location Code";
+	public static final String approvalTypeTab = "Approval Type";
+	public static final String partCriticalityCodeTab = "Part Criticality Code";
+	public static final String partGroupTab = "Part Group";
+	public static final String processCodeTab = "Process Code";
+	public static final String productGroupTab = "Product Group";
+	public static final String productSubgroupTab = "Product Subgroup";
+	public static final String programCodeTab = "Program Code";
+	public static final String planningTypeTab = "Planning Type";
+	//[End]: Tab names
+
+	//[Start]: Grid Column names
+	public static final String actionCodeColumn = "Action Code";
+	public static final String descriptionColumn = "Description";
+	public static final String binLocationColumn = "Bin Location";
+	public static final String causeCodeColumn = "Cause Code";
+	public static final String commodityCodeColumn = "Commodity Code";
+	public static final String complaintCodeColumn = "Complaint Code";
+	public static final String correctiveActionCodeColumn = "Corrective Action Code";
+	public static final String classificationCodeColumn = "Classification Code";
+	public static final String criteriaStatusColumn = "Criteria Status";
+	public static final String defectCodeColumn = "Defect Code";
+	public static final String defectLocationColumn = "Defect Location";
+	public static final String designAuthorityColumn = "Design Authority";
+	public static final String factoryCodeColumn = "Factory Code";
+	public static final String findingCodeColumn = "Finding Code";
+	public static final String fracasIdentifierColumn = "FRACAS Identifier";
+	public static final String locationCodeColumn = "Location Code";
+	public static final String machineColumn = "Machine";
+	public static final String approvalTypeColumn = "Approval Type";
+	public static final String partCriticalityColumn = "Part Criticality";
+	public static final String partGroupColumn = "Part Group";
+	public static final String processCodeColumn = "Process Code";
+	public static final String productGroupColumn = "Product Group";
+	public static final String productSubgroupColumn = "Product Subgroup";
+	public static final String programCodeColumn = "Program Code";
+	public static final String planningTypeColumn = "Planning Type";
+	//[End]: Grid Column names
+
+	//[Start]: Checkbox names
+	public static final String activeCheckbox = "Active";
+	//[End]: Checkbox names
+
+	//[Start]: Pop up text
+	public static final String deleteRecordPopup = "Delete Record?";
+	public static final String reactivatePopup = "This code is currently inactive. Would you like to reactivate?";
+	public static final String areYouSureDeletePopup = "Are you sure you wish to delete the selected record?";
+	//[End]: Pop up text
+
 	private static final String table = "Table#xpath=//tipgrid";
 	private static final String tableHeader = "Table Header Xpath#xpath=//div[@class='dx-treelist-headers']//tr//td";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
@@ -28,7 +130,7 @@ public class MasterData extends ApplicationKeywords {
 	private static final String Part_Number_Field = "Query page Part Number field#xpath=//input[@ng-model='vm.itemmasterdomain.queryObj.partNumber']";
 	private static final String TraceBy_CheckBox = "Query page checkbox#xpath=//div[@id='itemMasterPartNumber']//input[@ng-model='vm.itemMasterRecord.traceBy";
 	private static final String itemCountFromTable = "Count the items from table#xpath=//div[@id='mdDefectCodeToDefectRelationGridListContainer']//div[@class='dx-datagrid-content']/table/tbody/tr";
-	private static final String defectCodeField = "Defect Code field#xpath=//div[@id='mdDefectCodeToDefectRelationGridListContainer']//div[@class='dx-datagrid-content']/table/tbody/tr/td/i/..";
+	private static final String defectCodeFieldLocator = "Defect Code field#xpath=//div[@id='mdDefectCodeToDefectRelationGridListContainer']//div[@class='dx-datagrid-content']/table/tbody/tr/td/i/..";
 	private static final String defectCodeTextInputField = "Defect Code Input field#xpath=//div[@id='mdDefectCodeToDefectRelationGridListContainer']//div[@class='dx-datagrid-content']//input";
 	private static final String processCodeQueryInputField = "Defect Code Input field#xpath=//input[@ng-model='vm.queryData.processCode']";
 	private static final String itemCountFromPrecessCodeTable = "Count the items from table#xpath=//div[@id='gridListContainer']//div[@class='dx-datagrid-content']/table/tbody/tr";
@@ -40,6 +142,21 @@ public class MasterData extends ApplicationKeywords {
 	public static final String divIDitemMasterListGridContainer = "itemMasterListGridContainer";
 	public static final String divIDcommodityCodeListGridContainer = "commodityCodeListGridContainer";
 	public static final String divIDpartGroupListGridContainer = "partGroupListGridContainer";
+	public static final String pageContentDivId = "pageContent";
+	public static final String actionGridContainerDivId = "actionGridContainer";
+	public static final String gridListContainerDivId = "gridListContainer";
+	public static final String cmWarningDeleteDivId = "cmWarningDelete";
+	public static final String commodityCodeListGridContainerDivId = "commodityCodeListGridContainer";
+	public static final String printviewcontainerDivId = "print-view-container";
+	public static final String criteriaClassificationGridContainerDivId = "criteriaClassificationGridContainer";
+	public static final String riCriteriaStatusGridContainerDivId = "riCriteriaStatusGridContainer";
+	public static final String factoryCodeListGridContainerDivId = "factoryCodeListGridContainer";
+	public static final String findingCodeGridContainerDivId = "findingCodeGridContainer";
+	public static final String machineCodeGridContainerDivId = "machineCodeGridContainer";
+	public static final String planningApprovalTypeGridContainerGridDivId = "planningApprovalTypeGridContainer";
+	public static final String partCriticalityCodeGridContainerDivId = "partCriticalityCodeGridContainer";
+	public static final String partGroupListGridContainerDivId = "partGroupListGridContainer";
+	public static final String planningTypeGridContainerDivId = "planningTypeGridContainer";
 	String processCode1;
 	public MasterData(BaseClass obj) {
 		super(obj);
@@ -247,7 +364,7 @@ public class MasterData extends ApplicationKeywords {
 				for (WebElement tableRow: tableRows) {
 					actualResult = tableRow.findElement(By.xpath("//div[@id='"+tableId+"']//div[@class='dx-datagrid-headers']//tr//td[" + coloumnheaderIndex + "]")).getText().trim();
 					String columnHeader = headerName+" header#xpath=//div[@id='"+tableId+"']//div[@class='dx-datagrid-headers']//tr//td[" + coloumnheaderIndex +"]";
-						scrolltoGivenData(columnHeader);
+					scrolltoGivenData(columnHeader);
 					if (actualResult.equalsIgnoreCase(headerName)) {
 						testStepPassed("" + headerName + " is displayed in the column Header");
 						flag = true;
@@ -307,7 +424,7 @@ public class MasterData extends ApplicationKeywords {
 		String elipseIcon = null;
 		try {
 			elipseIcon = "ElipseIcon#xpath=//label[contains(text(),'" + fieldName + "')]/following-sibling::span//i[contains(@class, 'fa-ellipsis-v')]";
-				scrolltoGivenData(elipseIcon);
+			scrolltoGivenData(elipseIcon);
 			if (isElementDisplayed(elipseIcon)) {
 				clickOn(elipseIcon);
 			} else {
@@ -316,7 +433,7 @@ public class MasterData extends ApplicationKeywords {
 		} catch (Exception e) {
 			testStepFailed(fieldName+" is not present.");
 		}
-		
+
 	}
 
 	public void clickOnCheckbox(String fieldName) {
@@ -375,17 +492,17 @@ public class MasterData extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
-	
+
+
 	public void EnterValIntextbox(String title,String txt_val) {
 		try {
-			final String val="textbox#xpath=//label[@title='"+title+"']//following-sibling::input[@type='text']";  
+			final String val="textbox#xpath=//label[@title='"+title+"']//following-sibling::input[@type='text']";
 			typeIn(val, txt_val);
 			testStepPassed("Sucessfully entered data in "+title+" text field");
 		} catch (Exception e) {
-					e.printStackTrace();
-					testStepFailed("Failed to enter data in "+title+" text field");
-		}		
+			e.printStackTrace();
+			testStepFailed("Failed to enter data in "+title+" text field");
+		}
 	}
 	public void SelectDropDown(String  dropdownname,String dropdownval) {
 		try {
@@ -394,10 +511,10 @@ public class MasterData extends ApplicationKeywords {
 			selectFromDropdown(val, dropdownval);
 			testStepPassed("Succesfully  selected the "+dropdownname+"dropdown");
 		} catch (Exception e) {
-			
+
 			e.printStackTrace();
 			testStepFailed("Failed to select the "+dropdownname+"dropdown");
-		} 
+		}
 	}
 
 	public void VerifyDefaultAllDropdown(String dropdownvalue,String dropdownvalue1) {
@@ -408,7 +525,7 @@ public class MasterData extends ApplicationKeywords {
 			clickOnTab("Menu Item Access");
 			selectFromDropdown(DefaultAllDropdown, dropdownvalue1);
 			testStepPassed("Succesfully selected the DefaulytAll dropdown as "+dropdownvalue1);
-			
+
 		}
 		catch(Exception e) {
 			e.printStackTrace();
@@ -446,28 +563,28 @@ public class MasterData extends ApplicationKeywords {
 	public void checkboxSelection() {
 		int index=1;
 		try {
-			
+
 			List<WebElement> numberofCheckBox= driver.findElements(By.xpath("(//label[@class='ng-binding']//following-sibling::input)"));
 			int count =numberofCheckBox.size();
 			System.out.println(count);
-			
+
 			for (WebElement test : numberofCheckBox) {
 				String checkbox="Selecting the checkbox #xpath=(//label[@class='ng-binding']//following-sibling::input)["+index+"]";
-				
+
 				String classvalue= getAttributeValue(checkbox, "class");
-		           if(classvalue.contains("ng-empty")) {
-		        	   clickOn(checkbox);
-		        	   
-		        	   testStepPassed("Check box selected succesfully");
-		           }
-		           else {
-		        	  testStepInfo("Check Box already selected");
-		           }
-				
+				if(classvalue.contains("ng-empty")) {
+					clickOn(checkbox);
+
+					testStepPassed("Check box selected succesfully");
+				}
+				else {
+					testStepInfo("Check Box already selected");
+				}
+
 				index++;
-				
+
 			}
-			
+
 		} catch (Exception e) {
 			e.printStackTrace();
 			testStepFailed("checkboxSelection method failed");
@@ -496,13 +613,13 @@ public class MasterData extends ApplicationKeywords {
 			clickOnSpecialElement(Save_icon);
 			testStepPassed("Succesfully created processcode");
 		} catch (Exception e) {
-			
+
 			e.printStackTrace();
 			testStepFailed("Failed to create Process code");
 		}
 		return processCode1;
 	}
-	
+
 	public void verifyButtonisDisplayed(String buttonName) {
 
 		try {
@@ -513,29 +630,29 @@ public class MasterData extends ApplicationKeywords {
 			} else {
 				testStepFailed("[" + buttonName + "] button is not available");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed(e.getMessage());
 		}
 	}
-	
-	
+
+
 	public void clickOnActiveCheckboxtoMakeInactive(String fieldName) {
 		String checkBox = " Checkbox#xpath=//span[normalize-space(text()) ='" + fieldName+ "']/ancestor::div[@role='checkbox']";
 		try {
-		String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
+			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 			explicitWait(checkBox);
 			if (activeCheckbox.equals("true")) {
 				clickOn(checkBox);
 				testStepPassed(fieldName+" checkbox is clicked to make inactive");
 
 			}
-			
+
 			else {
 				testStepInfo("Already Checkbox is unchecked");
 			}
 		} catch (Exception e) {
-				String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
+			String activeCheckbox = findWebElement(checkBox).getAttribute("aria-checked");
 
 			if (activeCheckbox.equals("false")) {
 				testStepInfo("Already Checkbox is unchecked");
@@ -544,7 +661,7 @@ public class MasterData extends ApplicationKeywords {
 		}
 
 	}
-	
+
 	public void clickOnInActiveCheckboxtoMakeActive(String fieldName) {
 		String checkBox = " Checkbox#xpath=//span[normalize-space(text()) ='" + fieldName+ "']/ancestor::div[@role='checkbox']";
 		try {
@@ -576,7 +693,7 @@ public class MasterData extends ApplicationKeywords {
 			} else {
 				testStepFailed("[" + buttonName + "] button is not clicked");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed("[" + buttonName + "] button is not availabe."+e.getMessage());
 		}
@@ -595,13 +712,13 @@ public class MasterData extends ApplicationKeywords {
 			testStepFailed("Pop up with desired text and button could not be found.");
 		}
 	}
-	
+
 	public boolean veriftTableisNotEmpty(String headerName, String expectedResult) {
 		String tableID = tableIDGetter();
 		String table = "Table#xpath=//div[@id='"+tableID+"']";
 		String actualResult = null;
 		List<WebElement> tableRows =null;
-	
+
 		boolean flag = false;
 		try {
 			int coloumnheaderIndex = getTableColumnIndexs(tableID,table, warehouseTableHeader, headerName);
@@ -616,7 +733,7 @@ public class MasterData extends ApplicationKeywords {
 						break;
 					}
 					else {
-					 tableRows = getTableRows(table, tableRow);
+						tableRows = getTableRows(table, tableRow);
 						scrolltoGivenData(gridRow);
 						flag = false;
 						index++;
@@ -628,217 +745,218 @@ public class MasterData extends ApplicationKeywords {
 			if (!flag) {
 				testStepFailed("" + headerName + " : " + expectedResult+ " is not displayed in the list table, Instead we get [" + actualResult + "]");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed("Validate Grid Cointaining details functionality failed.ERROR :"+e.getMessage());
 		}
 		return flag;
 	}
-	
+
 	public void createNewLocationCode(boolean flag, String locationHeaderName,String locationCode,String descriptionHeaderName, String description) {
 		try {
-			
+
 			if(flag) {
 				clickOnConfigurationButton("New", "pageContent");
 				EnterValIntextbox(locationHeaderName, locationCode);
 				EnterValIntextbox(descriptionHeaderName, description);
+				clickOnConfigurationButton("Save", "pageContent");
 			}
 			else {
 				testStepInfo("Already Location code is created");
 			}
-			
+
 		} catch (Exception e) {
 			testStepFailed("Validate Input field Cointaining details functionality failed.ERROR :"+e.getMessage());
 		}
 	}
-	
+
 	/***
 	 * type write part number in part number text field
 	 * new implementation 01-07-2019
-	 * 
+	 *
 	 * @param existingPartNumber
 	 */
 	public void typePartNumber(String existingPartNumber) {
-   	 try {
-   		if(isElementDisplayed(Part_Number_Field)){
-  			typeIn(Part_Number_Field, existingPartNumber);
-          	testStepPassed("type on part number field");
-  		}
-  		else {
-  			testStepFailed("Unable to type on part number field");      		
- 			
- 		}
-   	 }catch (Exception e) {
- 			e.printStackTrace();
- 			testStepFailed("Unable to type on part number field");
- 		}
-    }
-	
+		try {
+			if(isElementDisplayed(Part_Number_Field)){
+				typeIn(Part_Number_Field, existingPartNumber);
+				testStepPassed("type on part number field");
+			}
+			else {
+				testStepFailed("Unable to type on part number field");
+
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to type on part number field");
+		}
+	}
+
 	/***
 	 * check the Traceby checkbox if it is not yet checked.
 	 * new implementation 01-07-2019
-	 * 
+	 *
 	 * @param checkBoxTitle
 	 */
 	public void selectTraceByCheckBox(String checkBoxTitle) {
-	   	 try {
-	   		String selectCheckBox = TraceBy_CheckBox + checkBoxTitle + "']";
-	   		if(isElementDisplayed(selectCheckBox)){
-	   			String classvalue= getAttributeValue(selectCheckBox, "class");
-		           if(classvalue.contains("ng-empty")) {
-			   			findWebElement(selectCheckBox).click();	
-			          	testStepPassed("Checkbox found");
-		           }
-		           else {
-		        	  testStepInfo("Check Box already selected");
-		           }
-	  		}
-	  		else {
-	  			testStepFailed("Unable to find Checkbox");      		
-	 			
-	 		}
-	   	 }catch (Exception e) {
-	 			e.printStackTrace();
-	 			testStepFailed("Unable to find Checkbox");
-	 		}
-	    }
-	
+		try {
+			String selectCheckBox = TraceBy_CheckBox + checkBoxTitle + "']";
+			if(isElementDisplayed(selectCheckBox)){
+				String classvalue= getAttributeValue(selectCheckBox, "class");
+				if(classvalue.contains("ng-empty")) {
+					findWebElement(selectCheckBox).click();
+					testStepPassed("Checkbox found");
+				}
+				else {
+					testStepInfo("Check Box already selected");
+				}
+			}
+			else {
+				testStepFailed("Unable to find Checkbox");
+
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to find Checkbox");
+		}
+	}
+
 	/***
 	 * Uncheck the Traceby checkbox if it is not yet unchecked.
 	 * new implementation 01-07-2019
-	 * 
+	 *
 	 * @param checkBoxTitle
 	 */
 	public void deselectTraceByCheckBox(String checkBoxTitle) {
-	   	 try {
-	   		String selectCheckBox = TraceBy_CheckBox + checkBoxTitle + "']";
-	   		if(isElementDisplayed(selectCheckBox)){
-	   			String classvalue= getAttributeValue(selectCheckBox, "class");
-		           if(classvalue.contains("ng-not-empty")) {
-			   			findWebElement(selectCheckBox).click();	
-			          	testStepPassed(checkBoxTitle+" Checkbox unchecked successfully");
-		           }
-		           else {
-		        	  testStepInfo(checkBoxTitle+" Checkbox already unchecked");
-		           }
-	  		}
-	  		else {
-	  			testStepFailed("Unable to find Checkbox "+checkBoxTitle);
-	 			
-	 		}
-	   	 }catch (Exception e) {
-	 			e.printStackTrace();
-	 			testStepFailed("Unable to find Checkbox");
-	 		}
-	    }
-	
+		try {
+			String selectCheckBox = TraceBy_CheckBox + checkBoxTitle + "']";
+			if(isElementDisplayed(selectCheckBox)){
+				String classvalue= getAttributeValue(selectCheckBox, "class");
+				if(classvalue.contains("ng-not-empty")) {
+					findWebElement(selectCheckBox).click();
+					testStepPassed(checkBoxTitle+" Checkbox unchecked successfully");
+				}
+				else {
+					testStepInfo(checkBoxTitle+" Checkbox already unchecked");
+				}
+			}
+			else {
+				testStepFailed("Unable to find Checkbox "+checkBoxTitle);
+
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to find Checkbox");
+		}
+	}
+
 	/***
 	 * Delete All data from table
 	 * new implementation 07-07-2019
-	 *  
+	 *
 	 */
 	public void deleteAllExistingDataFromDefectLocationTable() {
-	   	 try {
-	   		String itemCount = itemCountFromTable;
-	   		String warningYesButton = "Warning Yes button#xpath=//div[@id='yesNoDefectRelWarningModal']//button[text()='Yes']";
-	   		if(isElementDisplayed(itemCount)){
-	   			int itemNumber = findWebElements(itemCount).size() - 1;
-	   			for(int i = 0; i < itemNumber; i++)
-	   			{
-	   				clickOn(deleteIcon);
-	   				waitForLoadingSpinner();
-	   				clickOn(warningYesButton);
-	   			}
-	   			testStepPassed("Clear all data from the table.");
-	  		}
-	  		else {
-	  			testStepFailed("Unable to Clear all data from the table.");      		
-	 			
-	 		}
-	   	 }catch (Exception e) {
-	 			e.printStackTrace();
-	 			testStepFailed("Unable to find delete button");
-	 		}
-	    }
-	
+		try {
+			String itemCount = itemCountFromTable;
+			String warningYesButton = "Warning Yes button#xpath=//div[@id='yesNoDefectRelWarningModal']//button[text()='Yes']";
+			if(isElementDisplayed(itemCount)){
+				int itemNumber = findWebElements(itemCount).size() - 1;
+				for(int i = 0; i < itemNumber; i++)
+				{
+					clickOn(deleteIcon);
+					waitForLoadingSpinner();
+					clickOn(warningYesButton);
+				}
+				testStepPassed("Clear all data from the table.");
+			}
+			else {
+				testStepFailed("Unable to Clear all data from the table.");
+
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to find delete button");
+		}
+	}
+
 	/***
 	 * Insert A Test Defect Code 
 	 * new implementation 07-07-2019
-	 *  
+	 *
 	 */
 	public void insertDefectCode(String defectCode) {
-	   	 try {	   		
-	   		if(isElementDisplayed(Plus_icon)){	   			
-   				clickOn(Plus_icon);
-   				clickOn(defectCodeField);
-   				typeIn(defectCodeTextInputField, defectCode);
-   				clickOn(Save_icon);
-	   			testStepPassed("Able to add new defect code.");
-	  		}
-	  		else {
-	  			testStepFailed("Unable to add new defect code.");      		
-	 			
-	 		}
-	   	 }catch (Exception e) {
-	 			e.printStackTrace();
-	 			testStepFailed("Unable to find to add new defect code");
-	 		}
-	    }
-	
+		try {
+			if(isElementDisplayed(Plus_icon)){
+				clickOn(Plus_icon);
+				clickOn(defectCodeField);
+				typeIn(defectCodeTextInputField, defectCode);
+				clickOn(Save_icon);
+				testStepPassed("Able to add new defect code.");
+			}
+			else {
+				testStepFailed("Unable to add new defect code.");
+
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to find to add new defect code");
+		}
+	}
+
 	/***
 	 * Insert process code to query field 
 	 * new implementation 07-07-2019
-	 *  
+	 *
 	 */
 	public void insertProcessCodeInQueryField(String processCode) {
-	   	 try {	   		
-	   		if(isElementDisplayed(processCodeQueryInputField)){	 
-   				typeIn(processCodeQueryInputField, processCode);
-	   			testStepPassed("Able to add process code.");
-	  		}
-	  		else {
-	  			testStepFailed("Unable to add process code.");      		
-	 			
-	 		}
-	   	 }catch (Exception e) {
-	 			e.printStackTrace();
-	 			testStepFailed("Unable to find to add new defect code");
-	 		}
-	    }
-	
+		try {
+			if(isElementDisplayed(processCodeQueryInputField)){
+				typeIn(processCodeQueryInputField, processCode);
+				testStepPassed("Able to add process code.");
+			}
+			else {
+				testStepFailed("Unable to add process code.");
+
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to find to add new defect code");
+		}
+	}
+
 	/***
 	 * Delete All data from Process Code Defect Relation table
 	 * new implementation 07-07-2019
-	 *  
+	 *
 	 */
 	public void deleteAllExistingDataFromProcessCodeDefectRelationTable() {
-	   	 try {
-	   		String itemCount = itemCountFromPrecessCodeTable;
-	   		String warningYesButton = "Warning Yes button#xpath=//div[@id='yesNoDefectRelWarningModal']//button[text()='Yes']";
-	   		if(isElementDisplayed(itemCount)){
-	   			int itemNumber = findWebElements(itemCount).size();
-	   			for(int i = 0; i < itemNumber; i++)
-	   			{
-	   				clickOn(deleteIcon);
-	   				clickOn(warningYesButton);
-	   			}
-	   			testStepPassed("Clear all data from the table.");
-	  		}
-	  		else {
-	  			testStepFailed("Unable to Clear all data from the table.");      		
-	 			
-	 		}
-	   	 }catch (Exception e) {
-	 			e.printStackTrace();
-	 			testStepFailed("Unable to find delete button");
-	 		}
-	    }
-	
-	
+		try {
+			String itemCount = itemCountFromPrecessCodeTable;
+			String warningYesButton = "Warning Yes button#xpath=//div[@id='yesNoDefectRelWarningModal']//button[text()='Yes']";
+			if(isElementDisplayed(itemCount)){
+				int itemNumber = findWebElements(itemCount).size();
+				for(int i = 0; i < itemNumber; i++)
+				{
+					clickOn(deleteIcon);
+					clickOn(warningYesButton);
+				}
+				testStepPassed("Clear all data from the table.");
+			}
+			else {
+				testStepFailed("Unable to Clear all data from the table.");
+
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to find delete button");
+		}
+	}
+
+
 	/***
 	 * Insert A Test Process Defect Code 
 	 * new implementation 07-07-2019
-	 *  
+	 *
 	 */
 	public void insertPrecessDefectCode(String defectCode) {
 		try {
@@ -934,11 +1052,11 @@ public class MasterData extends ApplicationKeywords {
 			retievedValue = getTextFromElement(inputFieldLocator, true);
 			if (retievedValue.length() !=0){
 				retievedValue = retievedValue.trim();
+				testStepPassed("Successfully value retrieved from '"+inputFieldName+"' input field");
 			}
-			testStepPassed("Successfully set value into '"+inputFieldName+"' input field");
 		}catch (Exception e){
 			e.printStackTrace();
-			testStepFailed("Failed set value into '"+inputFieldName+"' input field");
+			testStepFailed("Failed to retrieve value from '"+inputFieldName+"' input field");
 		}finally {
 			testStepInfo("[End]: "+getMethodName());
 			return retievedValue;
@@ -995,7 +1113,7 @@ public class MasterData extends ApplicationKeywords {
 		checkboxStatusFieldLocator = "'Part Number Active' checkbox field locator#xpath=//div[@id='itemMasterQuery']//div[@ng-model='vm.itemmasterdomain.queryObj.activeDeactive']//input";
 		checkboxIconLocator = "'Part Number Active' checkbox field locator#xpath=//div[@id='itemMasterQuery']//div[@ng-model='vm.itemmasterdomain.queryObj.activeDeactive']//span[@class='dx-checkbox-icon']";
 		try{
-		boolean currentStatus = getCheckboxStatus(checkboxStatusFieldLocator, true);
+			boolean currentStatus = getCheckboxStatus(checkboxStatusFieldLocator, true);
 			if (currentStatus == expectedStatus){
 				if(currentStatus) {
 					testStepPassed("'Part Number Active' Checkbox is already checked");
@@ -1014,4 +1132,31 @@ public class MasterData extends ApplicationKeywords {
 		}
 	}
 
+	/***
+	 * Click On Query Button
+	 * @param buttonName button name
+	 */
+	public void clickOnQueryButton(String buttonName){
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String buttonLocator = buttonName+" button locator#xpath=//div[@class='pull-right']//button[normalize-space(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'))='"+buttonName.toLowerCase()+"']";
+			clickOnElement(buttonLocator,false,true);
+			testStepPassed("Successfully clicked on '" +buttonName+ "' button");
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Failed to click on '" +buttonName+ "' button");
+		}
+		testStepInfo("[End]: "+getMethodName());
+	}
+
+	/***
+	 * Select deselect checkbox in MasterData
+	 * @param checkboxName Checkbox name
+	 * @param checkboxName Checkbox status
+	 */
+	public void selectDeselectCheckboxInMasterData(String checkboxName, boolean checkStatus){
+		testStepInfo("[Start]: "+getMethodName());
+		selectDeselectCheckboxInMasterData("",checkboxName, checkStatus);
+		testStepInfo("[End]: "+getMethodName());
+	}
 }

@@ -10,7 +10,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
 public class QueryPage extends ApplicationKeywords {
-	
+
 	private static final String validate_SupplierTableDataExist = "Verify Data exist in table #xpath=//td/div[text()='Supplier']/../../../../../../following-sibling::div//tbody[@role='presentation']/tr";
 	private static final String glyphicon_SiteNavigation="Glyphicon to open Site Navigation tool #xpath=//a[@class='open-detail']/i";
 	private static final String glyphicon_StepBackward="Glyphicon to Step Backword #xpath=//i[contains(@class,'glyphicon-step-backward')]";
@@ -25,12 +25,12 @@ public class QueryPage extends ApplicationKeywords {
 	private static final String btn_Export="Export button #xpath=//i[contains(@class,'dx-icon-export-to')]";
 	private static final String btn_ExportAllData="Export All Data #xpath=//span[text()='Export all data']";
 	private static final String btn_ExportSelectedData="Export Selected Data #xpath=//span[text()='Export selected rows']";
-	
+
 	public QueryPage(BaseClass obj) {
 		super(obj);
 
 	}
-	
+
 	public void clickOnDropdownBox(String id) {
 		try {
 			String dropdownXpath = "Dropdown Box#xpath=//select[@id='"+id+"']";
@@ -41,50 +41,52 @@ public class QueryPage extends ApplicationKeywords {
 		}
 
 	}
-	
-	public void selectDropdownValueinSuppilerManagement(String id, String fieldName) {
 
+	public void selectDropdownValueinSuppilerManagement(String id, String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//select[@id='"+id+"']/option[text()='"+fieldName+"']";
 			clickOn(dropdownXpath);
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
-	
+
 	public void enterDatainInputBox(String id, String inputData) {
 		try {
-		String textbox = "Textbox#xpath=//div[@id='"+id+"']//input[@type='text']";
-		typeIn(textbox, inputData);
+			String textbox = "Textbox#xpath=//div[@id='"+id+"']//input[@type='text']";
+			typeIn(textbox, inputData);
 
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
 	}
-	catch(Exception e) {
-		e.printStackTrace();
-	}
-	}
-	
+
 
 	public void verifyGridContainingData(String fieldName, String id) {
 		try {
 
-		String gridRow = "grid data is present#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]";
-		if (isElementPresent(gridRow)) {
-			testStepPassed("Internal User is allow to query recored by using "+fieldName+"");
+			String gridRow = "grid data is present#xpath=//div[@id='" + id + "']//tr[contains(@class,'dx-data-row')]";
+			if (isElementPresent(gridRow)) {
+				testStepPassed("Internal User is allow to query recored by using "+fieldName+"");
 
-		} else {
-			testStepFailed("Internal User is not allow to query recored by using "+fieldName+"");
-			
-		
+			} else {
+				testStepFailed("Internal User is not allow to query recored by using "+fieldName+"");
 
-}
+
+
+			}
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
 	}
-	catch(Exception e) {
-		e.printStackTrace();
-	}
-	}
-	
+
 //	public void verifyDropdownValueisVisible() {
 //		try {
 //
@@ -96,7 +98,7 @@ public class QueryPage extends ApplicationKeywords {
 //		}
 //		
 //	}
-	
+
 	public void verifyValuesInTableExist()
 	{
 		try {
@@ -143,8 +145,8 @@ public class QueryPage extends ApplicationKeywords {
 		}
 		return columnIndex;
 	}
-	
-	
+
+
 	public int retrieveNonZeroValueInSupplierTable(String columnName,int columnIndex) {
 		int rowValue=0;
 		try {
@@ -174,7 +176,7 @@ public class QueryPage extends ApplicationKeywords {
 		}
 		return rowValue;
 	}
-	
+
 
 	public String retrieveValueInSupplierTable(String columnName,int columnIndex) {
 		String cellValue=null;
@@ -195,8 +197,8 @@ public class QueryPage extends ApplicationKeywords {
 		}
 		return cellValue;
 	}
-	
-	
+
+
 	public void clickSpecificRowDataInGridTable(int rowToBeSelect)
 	{
 		try {
@@ -214,8 +216,8 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
-	
+
+
 	public void clickFirstDataInGridTable()
 	{
 		try {
@@ -235,7 +237,7 @@ public class QueryPage extends ApplicationKeywords {
 			testStepInfo("[End]: "+getMethodName());
 		}
 	}
-	
+
 	public String[] retrieveGroupOfValuesInSupplierTable(String columnName,int columnIndex, int numberOfData) {
 		String[] specificColumnValues = new String[numberOfData];
 		try {
@@ -267,7 +269,7 @@ public class QueryPage extends ApplicationKeywords {
 		}
 		return specificColumnValues;
 	}
-	
+
 	public void selectDescriptionDropDownForSRCategory(String optionDescriptionValue) {
 		try {
 			if(isElementPresent("Description for SR Category #xpath=//div[@class='col-xs-12']/select")) {
@@ -283,7 +285,7 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickGlyphiconToOpenSiteNavigationTool()
 	{
 		try {
@@ -298,7 +300,7 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickGlyphiconToStepBackward()
 	{
 		try {
@@ -314,7 +316,7 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickGlyphiconToStepForward()
 	{
 		try {
@@ -330,7 +332,7 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickGlyphiconToStepLeftOnce()
 	{
 		try {
@@ -346,7 +348,7 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickGlyphiconToStepRightOnce()
 	{
 		try {
@@ -362,7 +364,7 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public String getSupplierInSiteNavigationTool()
 	{
 		String textSupplierName=null;
@@ -381,7 +383,7 @@ public class QueryPage extends ApplicationKeywords {
 		}
 		return textSupplierName;
 	}
-	
+
 	public String getSiteInSiteNavigationTool()
 	{
 		String textSiteName=null;
@@ -400,7 +402,7 @@ public class QueryPage extends ApplicationKeywords {
 		}
 		return textSiteName;
 	}
-	
+
 	public void verifySiteNavigationPresent() {
 		try {
 			if(isElementPresent(verify_SiteNavigationDisplay)) {
@@ -415,7 +417,7 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void verifySupplierWithIconInSiteNavigationPresent() {
 		try {
 			if(isElementPresent(verify_SupplierWithIconInSiteNavigation)) {
@@ -430,7 +432,7 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void validateSiteNavigationRefresh(int numberOfIteration) {
 		try {
 			boolean flagRefresh=false;
@@ -459,7 +461,7 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void validateSiteNavigationIsNotFocus()
 	{
 		try {
@@ -493,8 +495,8 @@ public class QueryPage extends ApplicationKeywords {
 			e.printStackTrace();
 		}
 	}
-	
-	
+
+
 	public void clickExportButton()
 	{
 		try {
@@ -513,7 +515,7 @@ public class QueryPage extends ApplicationKeywords {
 			testStepInfo("[End]: "+getMethodName());
 		}
 	}
-	
+
 	public void clickExportAllDataButton()
 	{
 		try {
@@ -532,9 +534,9 @@ public class QueryPage extends ApplicationKeywords {
 		finally {
 			testStepInfo("[End]: "+getMethodName());
 		}
-		
+
 	}
-	
+
 	public void clickExportSelectedDataButton()
 	{
 		try {

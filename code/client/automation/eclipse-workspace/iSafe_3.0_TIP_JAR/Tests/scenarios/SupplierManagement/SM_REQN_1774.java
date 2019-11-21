@@ -42,11 +42,6 @@ public class SM_REQN_1774 extends ApplicationKeywords{
 //		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");
-//		supplierManagement.clickOnDropdownBox("-3");
-//		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-//		waitLoadingSpinExist();
-//		supplierManagement.clickOnDropdownBox("-2");
-//		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
 		clickOnButton("Find");
 		clickOnButton("Find");
 		filterGridColumn("Supplier", "DEMO-SUPPLIER-1");

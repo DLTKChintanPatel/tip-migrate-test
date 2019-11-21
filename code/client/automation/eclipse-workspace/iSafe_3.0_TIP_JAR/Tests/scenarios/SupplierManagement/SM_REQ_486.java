@@ -25,7 +25,14 @@ public class SM_REQ_486 extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		supplierManagement = new SupplierManagement(obj);
-		
+
+		String CommodityHeaderName= retrieve("CommodityHeaderName");
+		String Approvalstatus= retrieve("Approvalstatus");
+		String Approvalheader=retrieve("Approvalheader");
+		String commoditydrpdown = retrieve("commoditydrpdown");
+		String anotherSupplierStatus = retrieve("anotherSupplierStatus");
+
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login Id");	
 		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
@@ -34,10 +41,10 @@ public class SM_REQ_486 extends ApplicationKeywords{
 		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
 		clickOnTab("Commodity Status");
-		supplierManagement.clickOnCommodityDropdownBox("dx-dropdowneditor-icon");
-		supplierManagement.clickOnCommodityBox("4");
-		supplierManagement.selectDropdownValueinCommodityStatus("APPROVED","APPROVED");
-		clickOnButton("Save");
+		supplierManagement.deleteExistingGridRows("smCommodityGridContainer");
+		supplierManagement.Addcomoditydropdownandsupplierstatus(commoditydrpdown, CommodityHeaderName, Approvalstatus, Approvalheader);
+		supplierManagement.selectDropdownValueinCommodityStatus(anotherSupplierStatus,Approvalstatus,Approvalheader);
+		clickOnElement(SupplierManagement.btn_StatusUpdate_Save,true,true);
 		
 		if(accessControl.testFailure || administration.testFailure||supplierManagement.testFailure) {
 			this.testFailure = true;

@@ -10,13 +10,11 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Setup;
-import pages.Login_Logout;
 
 public class TC012_02_Activationtab extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 	Setup setup;
 
@@ -27,27 +25,26 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 
 	}
 
-
 	public void activationTab()
-	{		obj.driver = driver;
+	{	
+		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
+		
 		String masterBusinessUnit = retrieve("MasterBusinessUnit");
-		String loginId = retrieve("LoginId");
 		String issuingAgencyCode = retrieve("IssuingAgencyCode");
 		String childBusinessUnit = retrieve("ChildBusinessUnit");
-		clickOnSideTab("Access Control");
 		String bussinessUnitType = retrieve("BussinessUnitType");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Login Id");	
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Business Unit");
-		waitTime(3);
 		setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
-		administration.clickOnTabs("Activation");
+		administration.clickOnTab("Activation");
 		
 		//WR-V-35484-0470.01
 		testStepInfo("WR-V-35484-0470.01");
@@ -121,7 +118,7 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		//WR-V-35484-0470.03
 		testStepInfo("WR-V-35484-0470.03");
 		setup.verifyActivationFieldValues("Administrator","Business Unit List","vm.domain.currentBuRecord.administrator","SAM");
-		administration.clickOnTabs("Activation");
+		administration.clickOnTab("Activation");
 		
 		//WR-V-35484-0470.10
 		testStepInfo("WR-V-35484-0470.10");
@@ -158,9 +155,9 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		//WR-V-35484-0470.42
 		testStepInfo("WR-V-35484-0470.42");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Allow Web Linking Attachments");
-		//WR-V-35484-0470.43
-		testStepInfo("WR-V-35484-0470.43");
-		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow the ability to Acquire a file using a Twain Compliant Device");
+//		WR-V-35484-0470.43
+//		testStepInfo("WR-V-35484-0470.43");
+//		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow the ability to Acquire a file using a Twain Compliant Device");
 		//WR-V-35484-0470.44
 		testStepInfo("WR-V-35484-0470.44");
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow ability to Obtain DM Templates");
@@ -170,10 +167,6 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		//WR-V-35484-0470.46
 		testStepInfo("WR-V-35484-0470.46");
 		setup.verifyBusinessUnitCheckboxDefaultingtoTrue("Allow ability to Link DM Templates on specific Maintenance Screens");
-
-		//WR-V-35484-0470.48
-		testStepInfo("WR-V-35484-0470.48");
-		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Active Time (Labor) Charging Data Collection");
 
 		//WR-V-35484-0470.32
 		testStepInfo("WR-V-35484-0470.32");
@@ -189,14 +182,10 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		
 		//WR-V-35484-0470.15
 		testStepInfo("WR-V-35484-0470.15");
-		administration.clickOnTabs("Business Unit List");
+		administration.clickOnTab("Business Unit List");
 		setup.clickonLeftMostSideButton("businessUnitSetupListGridContainer","Business Unit", masterBusinessUnit);
 		setup.clickOnExistingColumn("Business Unit",childBusinessUnit);
-		JavascriptExecutor js = (JavascriptExecutor) driver;
-		WebElement scrollBar = driver
-				.findElement(By.xpath("//a[@title='Activation']"));
-		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
-		administration.clickOnTabs("Activation");
+		administration.clickOnTab("Activation");
 		setup.verifyBusinessUnitCheckboxDefaultingtoFalse("Control Sampling, First Article and Skip Lot Inspection at the Master Business Unit Level");
 		
 		//WR-V-35484-0470.09
@@ -215,37 +204,5 @@ public class TC012_02_Activationtab extends ApplicationKeywords{
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

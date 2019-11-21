@@ -40,30 +40,22 @@ public class SM_REQ_466 extends ApplicationKeywords{
 		
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");	
-		supplierManagement.clickOnDropdownBox("-3");
 		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		supplierManagement.clickOnDropdownBox("-2");
 		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
 		clickOnButton("Find");
-
 		waitForLoadingSpinner();
 		clickOnTab("Process Capability");
-		waitForLoadingSpinner();
 		clickOnTab("Query");
-		waitForLoadingSpinner();
 		clickOnTab("Process Capability");
-		waitForLoadingSpinner();
-		supplierMaster.verifyCommentBoxDisplayed("Comments","vm.commentsText");
-		supplierMaster.enterIntoCommentBox("vm.commentsText", comment);
+		supplierMaster.verifyCommentBoxDisplayed("Comments");
+		supplierMaster.enterIntoCommentBox("Comments", comment);
 		clickOnConfigurationButton("Save","pageContent");
-		supplierMaster.verifyCommentSaved("Comments",comment,"vm.commentsText");
-		supplierMaster.enterIntoCommentBox("vm.commentsText", comment1);
+		supplierMaster.verifyCommentSaved("Comments",comment);
+		supplierMaster.enterIntoCommentBox("Comments", comment1);
 		clickOnConfigurationButton("Save","pageContent");
-		supplierMaster.verifyCommentSaved("Comments",comment1,"vm.commentsText");
+		supplierMaster.verifyCommentSaved("Comments",comment1);
 		supplierMaster.clickOnProcessCapabilityExistingRow(headerName,expectedResult,id);	
-		supplierMaster.clickOnProcessCapabilityExistingRow(headerName,expectedResult,id);
 		
-
 		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;
 		}

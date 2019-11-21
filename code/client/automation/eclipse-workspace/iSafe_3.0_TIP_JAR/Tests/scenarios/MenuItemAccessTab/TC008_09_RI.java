@@ -3,6 +3,7 @@ package scenarios.MenuItemAccessTab;
 import baseClass.BaseClass;
 
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
@@ -27,22 +28,22 @@ public class TC008_09_RI extends ApplicationKeywords{
         accessControl = new AccessControl(obj);
         accessControl_MenuItemAccess = new AccessControl_MenuItemAccess(obj);
 
-        String loginIdFieldName = retrieve("LoginIdFieldName");
-        String loginId = retrieve("LoginId");
         String fieldValue = retrieve("FieldValue");
-        String tabelColumndata = retrieve("TabelColumndata");
-//String checkBox=retrieve("checkBox1");
-//        clickOnSideTab("Access Control");
-//        clickOnAccessControlTab("Login ID");
-//        accessControl.enterQueryDetails(loginIdFieldName, loginId);
-//        clickOnButton("Ok");
-        clickOnSideTab("Access Control");
-        clickOnAccessControlTab("Menu Item Access");
-/*accessControl.selectDropdownMenuItemAccessValue("RI");
-clickOnTab("Menu Item Access");
-clickOnButton("Module Setup");*/
 
-//WR-V-35484-0020.01
+        String[] securityGroupList;
+        clickOnSideTab(GOR.accessControlMenu);
+        clickOnAccessControlTab(GOR.loginIDSubMenu);
+        accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+        clickOnButton(AccessControl.loginIdOkButton);
+        clickOnTab(AccessControl.securityGroupListTab);
+        securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
+
+        clickOnSideTab(GOR.accessControlMenu);
+        clickOnAccessControlTab(GOR.menuItemAccessSubMenu);
+        filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+        clickOnGridRow(AccessControl.divIDSecurityGroupListGrid, securityGroupList[0], false);
+
+        //WR-V-35484-0020.01
         testStepInfo("WR-V-35484-0020.01");
         accessControl.validateDropdownFields(fieldValue);
         accessControl.selectDropdownMenuItemAccessValue("RI");
@@ -83,7 +84,7 @@ clickOnButton("Module Setup");*/
         testStepInfo("WR-V-35484-0020.10");
         accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Receiving Inspection Setup","Allow Edit of Closed Inspections With the Exception of Quantities on the Lot Results Tab");
         accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow Edit of Quantities for Closed Inspections on the Lot Results Tab","false");
-        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow Edit of Closed Inspections With the Exception of Quantities on the Lot Results Tab","true");
+        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow Edit of Closed Inspections With the Exception of Quantities on the Lot Results Tab","false");
         accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Receiving Inspection Setup","Allow Edit of Quantities for Closed Inspections on the Lot Results Tab");
 
         testStepInfo("WR-V-35484-0020.11");
@@ -98,7 +99,7 @@ clickOnButton("Module Setup");*/
 
         testStepInfo("WR-V-35484-0020.14");
         accessControl_MenuItemAccess.verifyCheckboxisDisabled("Receiving Inspection Setup","Allow Edit of Quantities for Closed Inspections on the Lot Results Tab");
-        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow Edit of Closed Inspections With the Exception of Quantities on the Lot Results Tab","false");
+        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow Edit of Closed Inspections With the Exception of Quantities on the Lot Results Tab","true");
 
 
         testStepInfo("WR-V-35484-0020.15");
@@ -169,27 +170,26 @@ clickOnButton("Module Setup");*/
         accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Receiving Inspection Setup","Allow user to check First Article Inspection Complete");
 
 
-//WR-V-35484-0020.32
+        //WR-V-35484-0020.32
         testStepInfo("WR-V-35484-0020.32");
         accessControl.verifyCheckboxDefaultValueisTrue("Receiving Inspection Setup","Allow user to check First Article Inspection Complete");
-        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow user to check First Article Inspection Complete","true");
+        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow user to check First Article Inspection Complete","false");
         accessControl.clickOnButton1("Ok","receivingInspectionModule");
         clickOnButton("Module Setup");
         accessControl.verifyAccessControlSetupFormisDisplayed("Receiving Inspection Setup");
         accessControl.verifyCheckboxDefaultValueisFalse("Receiving Inspection Setup","Allow user to check First Article Inspection Complete");
 
 
-//WR-V-35484-0020.33
+        //WR-V-35484-0020.33
         testStepInfo("WR-V-35484-0020.33");
-        accessControl.verifyCheckboxDefaultValueisFalse("Receiving Inspection Setup","Allow user to check First Article Inspection Complete");
-        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow user to check First Article Inspection Complete","false");
+        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow user to check First Article Inspection Complete","true");
         accessControl.clickOnButton1("Cancel","receivingInspectionModule");
         clickOnButton("Module Setup");
         accessControl.verifyAccessControlSetupFormisDisplayed("Receiving Inspection Setup");
         accessControl.verifyCheckboxDefaultValueisFalse("Receiving Inspection Setup","Allow user to check First Article Inspection Complete");
 
         testStepInfo("To stablize the application");
-        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow user to check First Article Inspection Complete","false");
+        accessControl.clickOnCheckbox("Receiving Inspection Setup","Allow user to check First Article Inspection Complete","true");
         accessControl.clickOnButton1("Ok","receivingInspectionModule");
         clickOnButton("Module Setup");
         accessControl.verifyAccessControlSetupFormisDisplayed("Receiving Inspection Setup");

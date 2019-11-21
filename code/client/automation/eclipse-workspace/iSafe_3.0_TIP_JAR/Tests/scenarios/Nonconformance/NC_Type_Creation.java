@@ -9,6 +9,7 @@ import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.NonconformanceModule.Nonconformance.NC_CommonFunctionality;
+import iSAFE.GOR;
 public class NC_Type_Creation  extends ApplicationKeywords {
 
 
@@ -37,7 +38,7 @@ public class NC_Type_Creation  extends ApplicationKeywords {
 		nc_CommonFunctionality=new NC_CommonFunctionality(obj);
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nc_CommonFunctionality.nC_Type_Creation("QQ", "data new for NC", "SPR - Supervisor Review");
 		/*//nc_CommonFunctionality.verifyDataNotInGrid("NC Type", "VR", "ncTypeListGridContainer");
 		clickOnConfigurationButton("New", "pageContent");

@@ -2,6 +2,7 @@ package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.AccessControl_MenuItemAccess;
 
@@ -20,26 +21,24 @@ public class TC008_03_AM extends ApplicationKeywords {
         obj.driver = driver;
         accessControl = new AccessControl(obj);
         accesscontrol_menuitemaccess = new AccessControl_MenuItemAccess(obj);
-        String loginIdFieldName = "Login Id";
-        String loginId = getConfigProperty("UserName");
-        String ModuleDropdownValue = retrieve("ModuleDropdownValue");
+
         String[] securityGroupList;
+        clickOnSideTab(GOR.accessControlMenu);
+        clickOnAccessControlTab(GOR.loginIDSubMenu);
+        accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+        clickOnButton(AccessControl.loginIdOkButton);
+        clickOnTab(AccessControl.securityGroupListTab);
+        securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
 
-        clickOnSideTab("Access Control");
-        clickOnAccessControlTab("Login ID");
-        accessControl.enterQueryDetails(loginIdFieldName, loginId);
-        clickOnButton("Ok");
-        clickOnTab("Security Group List");
-        securityGroupList = getAllGridColumnValue("loginIdSecurityGroupListGridContainer", "Security Group");
-        clickOnSideTab("Access Control");
-        clickOnAccessControlTab("Menu Item Access");
+        clickOnSideTab(GOR.accessControlMenu);
+        clickOnAccessControlTab(GOR.menuItemAccessSubMenu);
+        filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+        clickOnGridRow(AccessControl.divIDSecurityGroupListGrid, securityGroupList[0], false);
 
-
+        //WR-V-35484-0012.01
         testStepInfo("WR-V-35484-0012.01");
-        accessControl.validateDropdownFields(ModuleDropdownValue);
-        accessControl.selectDropdownMenuItemAccessValue("AM");
-        filterGridColumn("Security Group", securityGroupList[0]);
-        clickOnGridRow(accessControl.divIDSecurityGroupListGrid, securityGroupList[0], false);
+        accessControl.validateDropdownFields("AC");
+        accessControl.selectDropdownMenuItemAccessValue("AC");
         clickOnTab("Menu Item Access");
 
         //WR-V-35484-0012.02
@@ -139,7 +138,7 @@ public class TC008_03_AM extends ApplicationKeywords {
 // WR-V-35484-0012.21
         testStepInfo("WR-V-35484-0012.21");
         accessControl.verifyCheckboxDefaultValueisTrue("Audit Management Setup","Allow Edit of Completed Audits");
-        accessControl.clickOnCheckbox("Audit Management Setup","Allow Edit of Completed Audits","true");
+        accessControl.clickOnCheckbox("Audit Management Setup","Allow Edit of Completed Audits","false");
         accessControl.clickOnButton1("Ok","auditManagementModule");
         clickOnButton("Module Setup");
         accessControl.verifyAccessControlSetupFormisDisplayed("Audit Management Setup");
@@ -148,14 +147,14 @@ public class TC008_03_AM extends ApplicationKeywords {
 //WR-V-35484-0012.22
         testStepInfo("WR-V-35484-0012.22");
         accessControl.verifyCheckboxDefaultValueisFalse("Audit Management Setup","Allow Edit of Completed Audits");
-        accessControl.clickOnCheckbox("Audit Management Setup","Allow Edit of Completed Audits","false");
+        accessControl.clickOnCheckbox("Audit Management Setup","Allow Edit of Completed Audits","true");
         accessControl.clickOnButton1("Cancel","auditManagementModule");
         clickOnButton("Module Setup");
         accessControl.verifyAccessControlSetupFormisDisplayed("Audit Management Setup");
         accessControl.verifyCheckboxDefaultValueisFalse("Audit Management Setup","Allow Edit of Completed Audits");
 
         testStepInfo("To stablize the application");
-        accessControl.clickOnCheckbox("Audit Management Setup","Allow Edit of Completed Audits","false");
+        accessControl.clickOnCheckbox("Audit Management Setup","Allow Edit of Completed Audits","true");
         accessControl.clickOnButton1("Ok","auditManagementModule");
         clickOnButton("Module Setup");
         accessControl.verifyAccessControlSetupFormisDisplayed("Audit Management Setup");

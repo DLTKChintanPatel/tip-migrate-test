@@ -39,6 +39,7 @@ public class SM_REQN_1580 extends ApplicationKeywords {
 		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
 		clickOnButton("Find");
+		clickOnGridRow("smListGridContainer", "1");
 		supplierMaster.generalTabFieldValidation();
 		clickOnConfigurationButton("Cancel","pageContent");
 		supplierMaster.addressTabFieldValidation();

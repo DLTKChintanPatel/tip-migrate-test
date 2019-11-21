@@ -1,4 +1,4 @@
-// LINT_TAG B44678D723F5E44EADCB0683215DDFB1F772F12B61D018DC5E8849BB0279C7DA
+// LINT_TAG AF1A6D53E6ADAF89A99F399C1325464F3EC0C8D8F142D989C50BC272FEC06CA6
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../../components.controller';
@@ -215,6 +215,10 @@ class TcmWorkOrderRelationController extends ComponentController {
                     };
                     let updateIndex = null;
 
+                    data.tcmWoRelation.dateScheduled = this.dateToFrmtDateDetailed(data.tcmWoRelation.dateScheduled);
+                    data.tcmWoRelation.dateReleased = this.dateToFrmtDateDetailed(data.tcmWoRelation.dateReleased);
+                    data.tcmWoRelation.revisedAt = this.dateToFrmtDateDetailed(data.tcmWoRelation.revisedAt);
+
                     let updatedRecord = angular.copy(data.tcmWoRelation);
 
                     for (let prop in updatedRecord) {
@@ -283,12 +287,18 @@ class TcmWorkOrderRelationController extends ComponentController {
                 if (data.message === null) {
                     // save to domain buffer. get other datas from DS and push the other datas into the buffer
                     this.domain.canSubmit = true;
+
+                    data.tcmWoRelation.dateScheduled = this.dateToFrmtDateDetailed(data.tcmWoRelation.dateScheduled);
+                    data.tcmWoRelation.dateReleased = this.dateToFrmtDateDetailed(data.tcmWoRelation.dateReleased);
+                    data.tcmWoRelation.revisedAt = this.dateToFrmtDateDetailed(data.tcmWoRelation.revisedAt);
+
                     let createObject = {
                         ...data.tcmWoRelation,
                         "meta": {
                             "intent": 'C'
                         }
                     };
+
                     that.domain.currentBuffer.push(createObject);
                     that.Scope.$broadcast('NEW_QUERY');
                     that.domain.mode = that.enums.FROM_MODE_BROWSE;

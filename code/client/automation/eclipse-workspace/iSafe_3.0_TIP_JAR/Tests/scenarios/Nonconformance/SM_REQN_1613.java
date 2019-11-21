@@ -9,6 +9,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1613 extends ApplicationKeywords {
@@ -36,7 +37,7 @@ public class SM_REQN_1613 extends ApplicationKeywords {
 		String ncType, ncNumber;
 
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		ncType = retrieve("NC_Type");
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);

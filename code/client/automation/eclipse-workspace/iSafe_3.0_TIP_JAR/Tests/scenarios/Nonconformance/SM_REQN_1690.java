@@ -12,6 +12,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQN_1690 extends ApplicationKeywords {
 
@@ -59,7 +60,7 @@ public class SM_REQN_1690 extends ApplicationKeywords {
         accessControl.selectNCSetupModalCheckbox("Allow Add, Delete and Sequencing of Task Plan");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Bypass Waiting Approval Status if Disposition Code has no related Approvals", true);
@@ -113,7 +114,7 @@ public class SM_REQN_1690 extends ApplicationKeywords {
         //Revert back 'Detail Task Planning Required'
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", "RI");
         nonConformance.clickOnNCListGridRowItem("RI", false);
         clickOnTab("Activation");

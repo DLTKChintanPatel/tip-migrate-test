@@ -4,14 +4,13 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import java.util.Arrays;
 
 public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 	Nonconformance nonConformance;
 
@@ -21,17 +20,55 @@ public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 		this.obj=obj;
 	}
 
-
 	public void approvalGroup_ApprovalGroup()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		nonConformance = new Nonconformance(obj);
-		String approvalGroup = retrieve("ApprovalGroup");
-		String approvalGroupDescription = retrieve("Description");
+        String[] securityGroups, approvalGroupRelations;
+        String approvalGroupname, approvalGroupDescription;
 		
 		//Setup Testing Environment Before Verification
+        clickOnSideTab("Access Control");
+        clickOnAccessControlTab("Login Id");
+        nonConformance.setValueInSpecificField("Login Id", getConfigProperty("UserName"));
+        nonConformance.clickOnAccessControlButton("Ok","reporting");
+        clickOnTab("Security Group List");
+        securityGroups = getAllGridColumnValue("loginIdSecurityGroupListGridContainer", "Security Group");
+
+        clickOnSideTab("Access Control");
+        clickOnAccessControlTab("Approval Group");
+        clickOnTab("Query");
+        clickOnButton("Ok");
+        clickOnTab("List");
+        approvalGroupname = getGridColumnValue(accessControl.arrovalGroupID, "Approval Group");
+		approvalGroupDescription = getGridColumnValue(accessControl.arrovalGroupID, "Description");
+
+        for(String specificSecurityGroup : securityGroups) {
+            clickOnSideTab("Access Control");
+            clickOnAccessControlTab("Security Group");
+            nonConformance.setValueInSpecificField("Security Group", specificSecurityGroup, false);
+            clickOnConfigurationButton("Ok", "pageContent");
+            clickOnTab("List", false);
+            clickOnGridRow(accessControl.divIDacSecurityGroupGridContainer, specificSecurityGroup, false);
+            clickOnTab("Approval Group Relation", false);
+            if(verifyGridIsEmpty("gridListContainer")){
+                clickOnConfigurationButton("New", "tab_secGrpToApproval");
+				sortGridColumn("gridListContainer", "Approval Group", "descending");
+                setValueIntoGridColumnFirstRow("gridListContainer", "Approval Group", approvalGroupname);
+                clickOnConfigurationButton("Save", "tab_secGrpToApproval");
+            }else{
+                approvalGroupRelations = getAllGridColumnValue("gridListContainer", "Approval Group");
+                if(Arrays.stream(approvalGroupRelations).noneMatch(approvalGroupname::equals)){
+                    clickOnConfigurationButton("New", "tab_secGrpToApproval");
+					sortGridColumn("gridListContainer", "Approval Group", "descending");
+                    setValueIntoGridColumnFirstRow("gridListContainer", "Approval Group", approvalGroupname);
+                    clickOnConfigurationButton("Save", "tab_secGrpToApproval");
+                }
+            }
+        }
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
 		clickOnTab("Query");
@@ -51,14 +88,14 @@ public class TC010_02_ApprovalGroup extends ApplicationKeywords{
 		//WR-V-35484-0310.01
 		testStepInfo("WR-V-35484-0310.01");
 		administration.verifyCodeMaintainanceTabMayPresent("Approval Group","print-view-container");
-		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
+		administration.enterDatainInputBox("Approval Group",approvalGroupname,"reporting");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
 		
 		//WR-V-35484-0310.02
 		testStepInfo("WR-V-35484-0310.02");
 		administration.clickOnApprovalGroupTab("Approval Group");
-		administration.verifyApprovalGroupHeader(approvalGroup, "col-md-4 col-sm-6");
+		administration.verifyApprovalGroupHeader(approvalGroupname, "col-md-4 col-sm-6");
 		//WR-V-35484-0310.03
 		testStepInfo("WR-V-35484-0310.03");
 		administration.verifyApprovalGroupHeader(approvalGroupDescription, "col-md-6 col-sm-6");

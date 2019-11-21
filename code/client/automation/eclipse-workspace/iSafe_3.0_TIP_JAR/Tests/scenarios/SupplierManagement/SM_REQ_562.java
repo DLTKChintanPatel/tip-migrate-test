@@ -33,19 +33,13 @@ public class SM_REQ_562 extends ApplicationKeywords {
 		nonconformance = new Nonconformance(obj);
 		supplierMaster = new SupplierMaster(obj);
 
-		String username = getConfigProperty("UserName"); 
-		String password = getConfigProperty("Password");
-		String loginId = retrieve("LoginId");
-
-		obj.login(username,password);
 		obj.clickOnSideTab("Access Control");
 		obj.clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails("LogIn Id", loginId);
+		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
 		obj.clickOnButton("Ok");
 		obj.clickOnSideTab("Supplier Management");
 		obj.clickOnAccessControlTab("Supplier Master");
-		nonconformance.selectQueryConditionOption("Equals");
-		nonconformance.insertDataInSearchField(supplierMaster.supplier.toUpperCase());
+		clickOnButton("Find");
 		clickOnButton("Find");
 		obj.verifytheSpecifiedTabisAvailable("Status Update");
 		SupplierManagement.supplierManagementPageNavigation("right");
@@ -57,7 +51,6 @@ public class SM_REQ_562 extends ApplicationKeywords {
         clickOnConfigurationButton("Save", "pageContent");
 		SupplierManagement.verifyMRPStatusandMRPDescriptionisinDisableStatus();
 		SupplierManagement.verifyReasonStatusChangedTextboxisDisplayed();
-		obj.logout();
 		
 		if (obj.testFailure || accessControl.testFailure || SupplierManagement.testFailure || nonconformance.testFailure || supplierMaster.testFailure) {
 			this.testFailure = true;

@@ -8,6 +8,7 @@ import iSAFE.ApplicationKeywords;
 import pages.Administration;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.SupplierManagementModule.GeneralTabPage;
+import iSAFE.GOR;
 
 
 public class SM_REQ_930 extends ApplicationKeywords {
@@ -36,7 +37,7 @@ public class SM_REQ_930 extends ApplicationKeywords {
         String ncType;
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -59,8 +60,8 @@ public class SM_REQ_930 extends ApplicationKeywords {
         nonConformance.verifyNcStatus("WCA");
         nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
-        administration.verifyFileMayInsert("Automation Test.txt");
+        generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation_Test.txt");
+        administration.verifyFileMayInsert("Automation_Test.txt");
         clickOnConfigurationButton("Save", "ncPageContainer");
 
         if (nonConformance.testFailure || administration.testFailure || generalTab.testFailure) {

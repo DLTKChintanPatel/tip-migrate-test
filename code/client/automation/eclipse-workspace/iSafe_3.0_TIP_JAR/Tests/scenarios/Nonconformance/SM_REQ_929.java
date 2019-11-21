@@ -8,6 +8,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQ_929 extends ApplicationKeywords {
 
@@ -34,12 +35,12 @@ public class SM_REQ_929 extends ApplicationKeywords {
 		//TEST1: defect location field status based on NC setup page
 		//TEST1: Nonconformance description field population for P
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		clickOnTab("Discrepancy");
 		ncSetup.SelectLabelUIConfigurationMIcons("Defect Location","lock");
-		clickOnButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnTab("Validation");
 		selectDropDownValue("Require Discrepancy Description", "P", false);
 		clickOnConfigurationButton("Save","pageContent");
@@ -51,7 +52,7 @@ public class SM_REQ_929 extends ApplicationKeywords {
 		nonConformance.clickOnPopupSave();
 		nonConformance.verifySelectFieldsDisabled("defectLocation");
 		selectDropDownValue("Predisposition", "", true);
-		nonConformance.enterDatainTextFields("ncDesc","UAT_TEST");
+		nonConformance.setValueInNonconformanceDiscrepancyDescription("UAT_TEST");
 		clickOnConfigurationButton("Save","ncPageContainer");
 		clickOnButton("Process");
 		assertEquals(nonConformance.getNcStatus(), "SPR", "Status has not been processed to SPR.");
@@ -62,13 +63,13 @@ public class SM_REQ_929 extends ApplicationKeywords {
 
 		//TEST2: Nonconformance description field population for M
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		clickOnTab("Discrepancy");
 		ncSetup.deSelectLabelUIConfigurationMIcons("Defect Location","lock");
 		ncSetup.SelectLabelUIConfigurationMIcons("Defect Location","eye");
-		clickOnButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnTab("Validation");
 		selectDropDownValue("Require Discrepancy Description", "M", false);
 		clickOnConfigurationButton("Save","pageContent");
@@ -80,7 +81,7 @@ public class SM_REQ_929 extends ApplicationKeywords {
 		nonConformance.clickOnPopupSave();
 		selectDropDownValue("Defect Location", "", true);
 		selectDropDownValue("Predisposition", "", true);
-		nonConformance.enterDatainTextFields("ncDesc","UAT_TEST");
+		nonConformance.setValueInNonconformanceDiscrepancyDescription("UAT_TEST");
 		clickOnConfigurationButton("Save","ncPageContainer");
 		clickOnButton("Process");
 		assertEquals(nonConformance.getNcStatus(), "SPR", "Status has not been processed to SPR.");
@@ -93,7 +94,7 @@ public class SM_REQ_929 extends ApplicationKeywords {
 		//Revert back  defect location field status
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Validation");
 		selectDropDownValue("Require Discrepancy Description", "N", false);
@@ -101,7 +102,7 @@ public class SM_REQ_929 extends ApplicationKeywords {
 		clickOnTab("UI Configuration");
 		clickOnTab("Discrepancy");
 		ncSetup.deSelectLabelUIConfigurationMIcons("Defect Location","eye");
-		clickOnButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 
 		if (nonConformance.testFailure ) {
 			this.testFailure = true;

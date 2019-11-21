@@ -41,7 +41,9 @@ public class TC003_03 extends ApplicationKeywords{
 		
 		accessControl.verifyIfCheckBoxIsDisplayedForOption(viewingScreen);
 		accessControl.verifyIfCheckBoxIsDisplayedForOption(printingReport);
-		
+
+		//WR-V-35484-0003.25 & WR-V-35484-0003.26
+		testStepInfo("WR-V-35484-0003.25 & WR-V-35484-0003.26");
 		clickOnDots("Department Number");
 		clickOnConfigurationButton("Query", "departmentQuery");
 		departmentNumber = getGridColumnValue("departmentListGridContainer","Department Number");
@@ -49,6 +51,8 @@ public class TC003_03 extends ApplicationKeywords{
 		clickOnConfigurationButton("Ok", "loginIdMassUpdateModal");
 		assertEquals(getGridColumnValue("accessControlLoginIdListGridContainer","Department Number"),departmentNumber,"Department Number is not saved");
 
+		//WR-V-35484-0003.27 & WR-V-35484-0003.28
+		testStepInfo("WR-V-35484-0003.27 & WR-V-35484-0003.28");
 		clickOnButton("Mass Update");
 		clickOnDots("Supervisor");
 		accessControl.setValueInFindLoginIDPopup("Login Id", getConfigProperty("secondUsername"));

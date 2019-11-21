@@ -33,7 +33,7 @@ public class SM_REQ_479 extends ApplicationKeywords{
 		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab(" Supplier Master ");
+		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
 		waitForLoadingSpinner();
 		clickOnTab("Commodity Status");

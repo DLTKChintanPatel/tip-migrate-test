@@ -2,6 +2,7 @@ package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
@@ -33,12 +34,19 @@ public class TC008_12_SPC extends ApplicationKeywords{
 		String title1=retrieve("title1");
 		String checkBox1=retrieve("checkBox1");
 		String checkBox2=retrieve("checkBox2");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
+
+		String[] securityGroupList;
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.loginIDSubMenu);
+		accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+		clickOnButton(AccessControl.loginIdOkButton);
+		clickOnTab(AccessControl.securityGroupListTab);
+		securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
+
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.menuItemAccessSubMenu);
+		filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+		clickOnGridRow(AccessControl.divIDSecurityGroupListGrid, securityGroupList[0], false);
 		
 		//WR-V-35484-0023.01
 		testStepInfo("WR-V-35484-0023.01");
@@ -64,11 +72,11 @@ public class TC008_12_SPC extends ApplicationKeywords{
 		accessControl.selectDropdownMenuItemAccessValue("SPC");
 		clickOnTab("Menu Item Access");
 		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue(" Statistical Process Control ","Maintain Module Specific Message of the Day");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue("Statistical Process Control","Maintain Module Specific Message of the Day");
 		
 		//WR-V-35484-0023.05
 		testStepInfo("WR-V-35484-0023.05");
-		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse(" Statistical Process Control ","Allow user to Re-Calculate Control Limits");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse("Statistical Process Control","Allow user to Re-Calculate Control Limits");
 		
 		//WR-V-35484-0023.06
 		testStepInfo("WR-V-35484-0023.06");
@@ -87,42 +95,5 @@ public class TC008_12_SPC extends ApplicationKeywords{
 		if(accessControl.testFailure||accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
-		
-		
-	
 	}
-	
-	
-	
-
-	public void login() {
-		
-		
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

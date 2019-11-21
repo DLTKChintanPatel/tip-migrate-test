@@ -57,7 +57,7 @@
         </div>
         <div class="row">
             <div id="resultInstructionsContainer" class="col-md-12">
-                <div id="opInstDiv" class="form-control" style='min-height: 100px'></div>
+                <div id="opInstDiv" class="form-control" style='min-height: 300px; overflow: auto;'></div>
                 <attachmentbar class="dropup" settings="vm.instructionAttachSettings"></attachmentbar>
                 <div ng-repeat="item in vm.instructionImage">
                     <tipzoomzoomimage fieldname="item.critAttachPk" visableimage="item.attachment" lang="vm.vari[0]" pagescope="vm"></tipzoomzoomimage>

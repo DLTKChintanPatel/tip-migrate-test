@@ -33,9 +33,7 @@ public class SM_REQ_461 extends ApplicationKeywords{
 
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");	
-		supplierManagement.clickOnDropdownBox("-3");
 		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		supplierManagement.clickOnDropdownBox("-2");
 		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
 		clickOnButton("Find");
 		

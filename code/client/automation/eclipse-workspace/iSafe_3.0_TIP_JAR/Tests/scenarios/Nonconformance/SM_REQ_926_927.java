@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQ_926_927 extends ApplicationKeywords {
@@ -40,7 +41,7 @@ public class SM_REQ_926_927 extends ApplicationKeywords {
 
         for (String appliesValue : appliesList) {
             clickOnSideTab("Nonconformance");
-            clickOnAccessControlTab("NC Type Setup");
+            clickOnAccessControlTab(GOR.ncTypeSubMenu);
             ncType = retrieve("NC_Type");
             filterGridColumn("NC Type", ncType);
             nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -50,7 +51,7 @@ public class SM_REQ_926_927 extends ApplicationKeywords {
             
 
             clickOnSideTab("Nonconformance");
-            clickOnAccessControlTab(" Nonconformance ");
+            clickOnAccessControlTab("Nonconformance");
             nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
             ncSetup.typeInputLabel("Lot", "QuantityView", "2");
             nonConformance.setValueInSpecificField("Nonconforming", "2");
@@ -77,7 +78,7 @@ public class SM_REQ_926_927 extends ApplicationKeywords {
 
         /* Revert back Applies to Value to C */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);

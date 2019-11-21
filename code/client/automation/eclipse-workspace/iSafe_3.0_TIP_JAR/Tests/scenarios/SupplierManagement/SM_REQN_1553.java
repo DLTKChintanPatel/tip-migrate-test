@@ -40,7 +40,7 @@ public class SM_REQN_1553 extends ApplicationKeywords {
 		
 	
 		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab(" Supplier Category");
+		clickOnAccessControlTab("Supplier Category");
 		clickOnTab("List");
 		gt.clickOnSuppilerMasterExistingRow("SR Category","DEFAULT","categoryListGridContainer");
 		sm.doubleclickonGrid();

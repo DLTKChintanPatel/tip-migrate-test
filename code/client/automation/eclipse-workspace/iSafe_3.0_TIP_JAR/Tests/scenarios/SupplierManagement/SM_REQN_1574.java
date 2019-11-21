@@ -18,25 +18,25 @@ public class SM_REQN_1574 extends ApplicationKeywords {
 		this.obj = obj;
 	}
 
-	public void sM_REQN_2019()
+	public void sM_REQN_1574()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster =new SupplierMaster(obj);
 		SupplierManagement = new SupplierManagement(obj);
 
-		String loginId = retrieve("LoginId");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails("LogIn Id", loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("LogIn Id");
+//		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
+//		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
+		clickOnButton("Find");
+		clickOnGridRow("smListGridContainer", "1");
 		SupplierManagement.navigatetoSpecificTabinSupplyManagement("Associated Sub-tiers");
-		/* Following steps will fail because there is no data in the grid */
 		SupplierManagement.existingdatacheck("Supplier Name", "Tier", "SMListParentId");
-		SupplierManagement.verifySupplierAssociateSubCategoryFieldsareNonEditable();
+		SupplierManagement.verifyOtherThan1TierUserCouldNotabletoDeleteOtherTiers("1");
 		SupplierManagement.existingdatacheck("Supplier Name", "Tier", "SMListParentId");
 
 		if ( accessControl.testFailure || SupplierManagement.testFailure || supplierMaster.testFailure) {

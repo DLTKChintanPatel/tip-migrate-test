@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQ_970 extends ApplicationKeywords {
@@ -37,7 +38,7 @@ public class SM_REQ_970 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		 
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Integration");
 		nonConformance.clickOnCheckBox("Allow Generation of Linked Corrective Actions");
@@ -57,7 +58,7 @@ public class SM_REQ_970 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save","pageContent");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -69,7 +70,7 @@ public class SM_REQ_970 extends ApplicationKeywords {
 		nonConformance.clickOnNonconformanceExistingRow("CA Type","IC","caTypeGridContainerLinkedCa");
 		nonConformance.clickOnOkButtonCAPopupWindow();
 		
-		ncSetup.typeInputLabel("Summary", "CriticalView", "Testing Enosis");
+		nonConformance.enterDatainTextFields("caSummary", "Testing Enosis");
 		
 		ncSetup.typeInputLabel("Date Submitted to Customer", "StandardView", "07072019");
 		
@@ -86,7 +87,7 @@ public class SM_REQ_970 extends ApplicationKeywords {
 
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Integration");
 		ncSetup.uncheckNCTypeActivationTabCheckbox("Corrective Action", "Require Linked CA to be Closed Before NC Document can be Closed");

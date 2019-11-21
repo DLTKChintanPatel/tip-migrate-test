@@ -3,18 +3,21 @@ package scenarios.Nonconformance;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import pages.SupplierManagementModule.QueryPage;
 import pages.SupplierManagementModule.SupplierManagement;
+import pages.SupplierManagementModule.SupplierMaster;
 import pages.Administration;
 
 public class SQM_35371_0507 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Nonconformance nonconformance;
 	SupplierManagement supplierManagement;
 	Administration administration;
+	SupplierMaster supplierMaster;
+	QueryPage queryPage;
+	
 	public SQM_35371_0507(BaseClass obj) 
 	{
 		super(obj);
@@ -27,12 +30,13 @@ public class SQM_35371_0507 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		nonconformance = new Nonconformance(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		//String id="ncApprovalsGridContainer";
+		administration = new Administration(obj);
+		supplierMaster = new SupplierMaster(obj);
+		queryPage = new QueryPage(obj);
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Menu Item Access");
@@ -42,59 +46,31 @@ public class SQM_35371_0507 extends ApplicationKeywords {
 		clickOnTab("Menu Item Access");
 		administration.clickonMenuItemAccessDropdownIcon("Access Type","Approvals","tab_identification","Tabsheet");
 		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
-		logout();
-		login();
+		
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("Menu Item Access");
+		filterGridColumn("Security Group", "ENGINEER");
+        accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
+		accessControl.selectDropdownMenuItemAccessValue("NC");
+		clickOnTab("Menu Item Access");
+		administration.clickonMenuItemAccessDropdownIcon("Access Type","Approvals","tab_identification","Tabsheet");
+		administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
+
+		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnModalTab("Nonconformance");
-		nonconformance.clickOnDropdownBox("-3");
-		nonconformance.selectDropdownValueinNonconformance("-3","NC Status");
-		nonconformance.clickOnDropdownBoxInNC("Waiting Approval");
+		clickOnAccessControlTab("Nonconformance");
+		queryPage.selectDropdownValueinSuppilerManagement("-3","NC Status");
+		queryPage.selectDropdownValueinSuppilerManagement("-2","Contained in List");
+		queryPage.selectDescriptionDropDownForSRCategory("WA");
 		clickOnButton("Find");
-		waitTime(6);
-		nonconformance.clickOnNCApprovalsExistingRow("NC Number","NJ00001338", "ncListGridContainer");
-		waitTime(6);
-		//waitLoadingSpinExist();
+		nonconformance.clickOnNonconformanceExistingRow("Status", "WA", "ncListGridContainer");
 		clickOnTab("Approvals");
 		nonconformance.isButtonPresent(btn_Comment);
 		clickOnButton("Comments");
-		waitTime(2);
 		nonconformance.verifyCommentModelDisplayed();
-		//doubleClick(btn_Comment);
 		
 		if(accessControl.testFailure||nonconformance.testFailure) {
 			this.testFailure = true;
 		}
 	}
-
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

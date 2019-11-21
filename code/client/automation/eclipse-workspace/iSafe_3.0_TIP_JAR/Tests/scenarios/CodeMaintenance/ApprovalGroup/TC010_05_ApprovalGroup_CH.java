@@ -22,28 +22,27 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 
 	public void approvalGroup_CH()
 	{
-		try {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
+		String approvalGroup , approvalGroupDescription;
+		String userName = getConfigProperty("UserName");
+		String secondUserName = getConfigProperty("secondUsername");
 		
-		String approvalGroup = retrieve("ApprovalGroup");
-		String approvalGroupDescription = retrieve("Description");
+
 		String inactiveLoginId = retrieve("InactiveLoginID");
 		String loginIDMissingEmail = retrieve("LoginIDMissingEmail");
 		String loginIdEmailNotConfigured = retrieve("LoginIDMissingEmail");
 		String loginIdwithMailID = retrieve("LoginIdwithMailID");
 		
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login Id");	
-		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
-		clickOnButton("Ok");
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
-		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
-		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
+		clickOnTab("List");
+		approvalGroup = getGridColumnValue(accessControl.arrovalGroupID, "Approval Group");
+		approvalGroupDescription = getGridColumnValue(accessControl.arrovalGroupID, "Description");
 		administration.clickOnApprovalGroupTab("Approval Group");
 		clickOnTab("CH Login ID Relation");
 
@@ -87,7 +86,7 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 
 		//WR-V-35484-0350.07
 		testStepInfo("WR-V-35484-0350.07");
-		administration.verifyApprovalRevisedByField("Revised By", getConfigProperty("UserName"));
+		administration.verifyApprovalRevisedByField("Revised By", userName);
 
 		//WR-V-35484-0350.08
 		testStepInfo("WR-V-35484-0350.08");
@@ -101,7 +100,7 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 		clickOnConfigurationButton("Cancel", "tab_secGrpToNcType");
 		//WR-V-35484-0350.13
 		testStepInfo("WR-V-35484-0350.13");
-		administration.clickOnExistingRow("Revised By", getConfigProperty("UserName"), "tab_secGrpToNcType");
+		administration.clickOnExistingRow("Revised By", userName, "tab_secGrpToNcType");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Primary CH Email Recipient");
 		//WR-V-35484-0350.14
 		testStepInfo("WR-V-35484-0350.14");
@@ -116,7 +115,7 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 		//WR-V-35484-0350.15
 		testStepInfo("WR-V-35484-0350.15");
-		administration.clickOnExistingRow("Revised By", getConfigProperty("UserName"), "tab_secGrpToNcType");
+		administration.clickOnExistingRow("Revised By", userName, "tab_secGrpToNcType");
 		administration.verifyUserMaytoChangeGridCheckboxValue("Use for CH Escalation");
 		//WR-V-35484-0350.17
 		testStepInfo("WR-V-35484-0350.17");
@@ -127,23 +126,23 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 		//WR-V-35484-0350.11
 		testStepInfo("WR-V-35484-0350.11");
 		administration.clickonRightScopeIcon("Login Id");
-		accessControl.enterQueryDetailsofProjectAccess("Login Id", getConfigProperty("secondUsername"));
+		accessControl.enterQueryDetailsofProjectAccess("Login Id", secondUserName);
 		clickOnButton("Query");
-		administration.clickOnApprovalGroupExistingRow("Login Id", getConfigProperty("secondUsername"), "loginIdQuery");
+		administration.clickOnApprovalGroupExistingRow("Login Id", secondUserName, "loginIdQuery");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		administration.verifyUserCanEditExistingRow("Login Id", getConfigProperty("secondUsername"), "tab_secGrpToNcType");
+		administration.verifyUserCanEditExistingRow("Login Id", secondUserName, "tab_secGrpToNcType");
 
 		//WR-V-35484-0350.16
 		testStepInfo("WR-V-35484-0350.16");
 		clickOnConfigurationButton("New","tab_secGrpToNcType");
 		administration.clickonRightScopeIcon("Login Id");
-		accessControl.enterQueryDetailsofProjectAccess("Login Id", getConfigProperty("UserName"));
+		accessControl.enterQueryDetailsofProjectAccess("Login Id", userName);
 		clickOnButton("Query");
-		administration.clickOnApprovalGroupExistingRow("Login Id", getConfigProperty("UserName"), "loginIdQuery");
+		administration.clickOnApprovalGroupExistingRow("Login Id", userName, "loginIdQuery");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		administration.verifyGridContainingApprovalCheckboxisDefaultValue(getConfigProperty("UserName"), "Use for CH Escalation", "false");
+		administration.verifyGridContainingApprovalCheckboxisDefaultValue(userName, "Use for CH Escalation", "false");
 
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
@@ -155,7 +154,7 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 
 		//WR-V-35484-0350.10
 		testStepInfo("WR-V-35484-0350.10");
-		administration.clickOnExistingColumn("gridListContainer", "Login Id", getConfigProperty("UserName"));
+		administration.clickOnExistingColumn("gridListContainer", "Login Id", userName);
 		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButton("Delete Record","Yes");
 		
@@ -221,11 +220,9 @@ public class TC010_05_ApprovalGroup_CH extends ApplicationKeywords{
 		clickOnConfigurationButton("Cancel","tab_secGrpToNcType");
 
 		//Out of Scope WR-V-35484-0350.18
-	} finally {
-		administration.clickOnExistingRow("Login Id", "indium", "tab_secGrpToNcType");
 		administration.deleteExistingApprovalGroupGridRow();
 
-	}
+
 
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

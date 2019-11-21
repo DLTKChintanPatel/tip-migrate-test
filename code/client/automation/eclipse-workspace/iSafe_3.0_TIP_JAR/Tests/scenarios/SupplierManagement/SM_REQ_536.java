@@ -59,7 +59,6 @@ public class SM_REQ_536 extends ApplicationKeywords {
 		supplierMaster.verifySelectAllColumnIsAdded();
 		selectDeselectGridColumnAllRowCheckbox(supplierMaster.divIDsmPartCertificationGridContainer, true);
 		clickOnConfigurationButton("Mass Update", "SMListParentId");
-		selectDropDownValue("Host Organization", "", true, true);
 		selectDropDownValue("Certified", "T", false, true);
 		clickOnConfigurationButton("Ok", "massUpdate");
 		supplierMaster.insertOrDeleteButton("minus", "SMListParentId");

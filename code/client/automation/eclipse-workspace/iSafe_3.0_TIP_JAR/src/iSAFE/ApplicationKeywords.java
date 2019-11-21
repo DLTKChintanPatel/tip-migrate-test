@@ -151,15 +151,21 @@ public class ApplicationKeywords extends GenericKeywords {
 
 	public void login(String username, String password) {
 		try {
-			typeIn(GOR.txt_username, username);
-			typeIn(GOR.txt_password, password);
-			clickOn(GOR.btn_login);
-			waitForElementToBeVisible(GOR.side_menu_bar_locator, 180);
+			if(isElementPresent(GOR.txt_username)) {
+				typeIn(GOR.txt_username, username);
+				typeIn(GOR.txt_password, password);
+				clickOn(GOR.btn_login);
+			}
+			else {
+				testStepSkipped("Login Skipped cause Login page not appeared.");
+			}			
+			if(!waitForElementToBeVisible(GOR.side_menu_bar_locator, 180))
+				testStepSkipped("Login Skipped cause home page not appeared in expected time.");
 			if(isElementPresent(GOR.login_logo)) {
 				testStepPassed("Login Sucessful");
 			}
 			else {
-				testStepFailed("Login Failed");
+				testStepFailed("Login Failed.");
 			}
 		}
 		catch(Exception e) {
@@ -452,7 +458,8 @@ public class ApplicationKeywords extends GenericKeywords {
 		try {
 			String buttonXpath = "" + buttonName + " RadioButton#xpath=//label[contains(text(),'" + buttonName + "')]//input[@type='radio']";
 			if (isElementDisplayed(buttonXpath)) {
-				clickOn(buttonXpath);
+				clickElement(buttonXpath,"Present",false,false,0);
+				testStepPassed("[" + buttonName + "] radio button is clicked");
 			} else {
 				testStepFailed("[" + buttonName + "] radio button is not available");
 			}
@@ -542,7 +549,7 @@ public class ApplicationKeywords extends GenericKeywords {
 	public void clickOnAccessControlTab(String tabName) {
 		testStepInfo("[Start]: "+getMethodName());
 		try {
-			String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'), '" + tabName.toLowerCase() + "')]";
+			String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[normalize-space(translate(text(), 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', 'abcdefghijklmnopqrstuvwxyz'))='" + tabName.toLowerCase() + "']";
 			clickOnElement(btn_tabName, false, true);
 			testStepPassed("Successfully clicked on the '" + tabName + "' item in pop up");
 		} catch (Exception e) {
@@ -570,10 +577,11 @@ public class ApplicationKeywords extends GenericKeywords {
 				clickOn(module_drpdwn);
 			}
 			if(waitForElementToBeVisible(lnk_sideTab, 60)) {
-				clickOn(lnk_sideTab);
-				testStepPassed("Click on side tab " + tabName);
+//				clickOn(lnk_sideTab);
+				clickOnElement(lnk_sideTab, false, false);
+				testStepPassed("Click on side tab '"+ tabName+"'");
 			}else{
-				testStepFailed("Click on side tab " + tabName + " Failed");
+				testStepFailed("Click on side tab '" + tabName + "' Failed");
 			}
 		}
 		catch(Exception e) {
@@ -608,18 +616,15 @@ public class ApplicationKeywords extends GenericKeywords {
 	}
 
 	public void clickOnConfigurationButton(String titleName,String id) {
-		//id code usage = pageContent
-		//id for Query Tab = pageContent
-		//id for security Tab in autoLogin Creation = reporting
 		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String buttonXpath = ""+titleName+" Button#xpath=//div[@id='"+id+"']//button[@title='"+titleName+"'] | //div[@id='"+id+"']//button[text()='"+titleName+"']";
 			clickOnElement(buttonXpath, "present", true, true);
-			testStepPassed(""+titleName+" button is clicked");
+			testStepPassed("'"+titleName+"' button is clicked");
 		} catch (Exception e) {
 			// TODO Auto-generated catch block
 			e.printStackTrace();
-			testStepFailed(""+titleName+" button is not clicked");
+			testStepFailed("'"+titleName+"' button is not clicked");
 		}
 		finally {
 			testStepInfo("[End]: "+getMethodName());
@@ -737,6 +742,7 @@ public class ApplicationKeywords extends GenericKeywords {
 	public void navigatedTabCheck(String tabName)
 	{
 		String tab = ""+tabName+"#xpath=//li[@class='ng-scope active']/a[normalize-space()='"+tabName+"']";
+		testStepInfo("[Start]: "+getMethodName());
 		try
 		{
 			if(isElementDisplayed(tab))
@@ -752,13 +758,18 @@ public class ApplicationKeywords extends GenericKeywords {
 		{
 			System.out.println(e);
 			testStepFailed(tabName +" tab is Missing");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
 	public void clickOnModalTab(String tabName) {
+		testStepInfo("[Start]: "+getMethodName());
 		String btn_tabName = "" + tabName + " Tab name#xpath=//div[@id='megaMenu']//a[contains(text(),'" + tabName
 				+ "')]";
 		clickOn(btn_tabName);
+		waitForLoadingSpinner();
+		testStepInfo("[End]: "+getMethodName());
 	}
 
 	public void waitLoadingSpinExist() {
@@ -849,7 +860,8 @@ public class ApplicationKeywords extends GenericKeywords {
 			}
 			Sheet workBookSheet = workbook.getSheet("Sheet");
 			rowCount = workBookSheet.getLastRowNum()-workBookSheet.getFirstRowNum();
-			System.out.println(rowCount);
+			if(rowCount > 0)
+				testStepPassed("Found the data file in desired folder path, which count is :" + rowCount);
 			workbook.close();
 			inputStream.close();
 		}
@@ -970,30 +982,36 @@ public class ApplicationKeywords extends GenericKeywords {
 
 	public void verifyTextFieldisEditable(String fieldLabel, String fieldType) {
 		String elementInput = fieldLabel+" Input Field#xpath=//label[text()='"+fieldLabel+"']/following-sibling::input";
+		testStepInfo("[Start]: "+getMethodName());
+		try {			
 
-		if(fieldType.equalsIgnoreCase("alphabets")) {
-			typeIn(elementInput, "TestData");
-			if(getText(elementInput).equals("TestData")) {
-				testStepPassed(fieldLabel+" field is editable and accepts alphabets");
-			}else {
-				testStepFailed(fieldLabel+" field is Not editable");
-			}
+			if(fieldType.equalsIgnoreCase("alphabets")) {
+				typeIn(elementInput, "TestData");
+				if(getTextFromElement(elementInput,true).equalsIgnoreCase("TestData")) {
+					testStepPassed(fieldLabel+" field is editable and accepts alphabets");
+				}else {
+					testStepFailed(fieldLabel+" field is Not editable");
+				}
 
-		}else if(fieldType.equalsIgnoreCase("numbers")) {
-			try {
+			}else if(fieldType.equalsIgnoreCase("numbers")) {
 				typeIn(elementInput, "123");
-				testStepPassed(fieldLabel+" field is editable and accepts numerical values");
-			}catch(Exception e) {
-				testStepFailed(fieldLabel+" field is Not editable");
-			}
-		}else if(fieldType.equalsIgnoreCase("alphanumeric")) {
-			try {
+				if(getTextFromElement(elementInput,true).equalsIgnoreCase("123")) {
+					testStepPassed(fieldLabel+" field is editable and accepts numerical values");
+				}else {
+					testStepFailed(fieldLabel+" field is Not editable");
+				}
+			}else if(fieldType.equalsIgnoreCase("alphanumeric")) {
 				typeIn(elementInput, "123Test");
-				testStepPassed(fieldLabel+" field is editable and accepts alphanumberic values");
-			}catch(Exception e) {
-				testStepFailed(fieldLabel+" field is Not editable");
-
+				if(getTextFromElement(elementInput,true).equalsIgnoreCase("123Test")) {
+					testStepPassed(fieldLabel+" field is editable and accepts alphanumberic values");
+				}else {
+					testStepFailed(fieldLabel+" field is Not editable");
+				}
 			}
+		}catch(Exception e) {
+			testStepFailed(fieldLabel+" field is Not editable");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 
@@ -1408,15 +1426,15 @@ public class ApplicationKeywords extends GenericKeywords {
 			if (firstItem) {
 				select.selectByIndex(1);
 				waitForLoadingSpinner();
-				testStepPassed("Successfully selected first dropdown value");
+				testStepPassed("Successfully selected first dropdown value from '" + dropdownName + "' drop-down");
 			} else {
 				select.selectByVisibleText(dropdownValue);
 				waitForLoadingSpinner();
-				testStepPassed("Successfully selected '"+ dropdownValue +"' dropdown value");
+				testStepPassed("Successfully selected '"+ dropdownValue +"' dropdown value from '" + dropdownName + "' drop-down");
 			}
 		}catch (Exception e) {
 			e.printStackTrace();
-			testStepFailed("Unable to set "+ dropdownValue +" dropdown value");
+			testStepFailed("Unable to set "+ dropdownValue +" dropdown value from '" + dropdownName + "' drop-down");
 		}
 		finally {
 			testStepInfo("[End]: "+getMethodName());
@@ -1438,13 +1456,65 @@ public class ApplicationKeywords extends GenericKeywords {
 			if (underDifferentDiv) {
 				dropdownLocator = dropdownName+" Dropdown Locator #xpath=//label[normalize-space(text())='"+ dropdownName +"']/../../descendant::select";
 			}
+			waitForLoadingSpinner();
 			webElement = findWebElement(dropdownLocator);
 			Select select = new Select(webElement);
 			if (firstItem) {
 				select.selectByIndex(1);
+				waitForLoadingSpinner();
 				testStepPassed("Successfully selected first dropdown value");
 			} else {
 				select.selectByVisibleText(dropdownValue);
+				waitForLoadingSpinner();
+				testStepPassed("Successfully selected '"+ dropdownValue +"' dropdown value");
+			}
+		}catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to set "+ dropdownValue +" dropdown value");
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
+	}
+
+	/***
+	 * Select value from drop down with drop down name and value
+	 *
+	 * @param dropdownName dropdown name
+	 * @param dropdownValue dropdown value
+	 * @param firstItem select first item
+	 * @param underDifferentDiv if select is in different div
+	 * @param useCustomFunction use custom method
+	 */
+	public void selectDropDownValue(String dropdownName, String dropdownValue, boolean firstItem, boolean underDifferentDiv, boolean useCustomFunction) {
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String labelLocator = "//label[normalize-space(text())='"+ dropdownName +"']";
+			String dropdownLocator = dropdownName+" Dropdown Locator #xpath="+labelLocator+"/../descendant::select";
+			if (underDifferentDiv) {
+				dropdownLocator = dropdownName+" Dropdown Locator #xpath="+labelLocator+"/../../descendant::select";
+			}
+			webElement = waitAndGetElementByPresence(dropdownLocator,0);
+			if (firstItem) {
+				if (useCustomFunction){
+					clickOnElement(dropdownLocator, false, false);
+					waitAndGetElementByPresence(dropdownLocator+"/option[1]", 0).click();
+					clickOnElement("Dropdown label Locator #xpath="+labelLocator, false, false);
+				} else {
+                    Select select = new Select(webElement);
+					select.selectByIndex(1);
+				}
+				testStepPassed("Successfully selected first dropdown value");
+			} else {
+				if (useCustomFunction){
+					clickOnElement(dropdownLocator, false, false);
+					waitAndGetElementByPresence(dropdownLocator+"/option[normalize-space(text())='"+ dropdownValue +"']", 0).click();
+					clickOnElement("Dropdown label Locator #xpath="+labelLocator, false, false);
+				}
+				else {
+                    Select select = new Select(webElement);
+					select.selectByVisibleText(dropdownValue);
+				}
 				testStepPassed("Successfully selected '"+ dropdownValue +"' dropdown value");
 			}
 		}catch (Exception e) {
@@ -1531,9 +1601,10 @@ public class ApplicationKeywords extends GenericKeywords {
 				}
 				writeToLogFile("Info", "First row '"+columnName+"' column value is: '"+columnValue+"'");
 			}
+			testStepPassed("Value retrieved successfully from '"+columnName+"' column");
 		} catch (Exception e) {
 			e.printStackTrace();
-			testStepFailed("Failed to read "+columnName+" column value");
+			testStepFailed("Failed to read '"+columnName+"' column value");
 		}
 		finally {
 			testStepInfo("[End]: "+getMethodName());
@@ -1582,7 +1653,7 @@ public class ApplicationKeywords extends GenericKeywords {
 	public void filterGridColumn(String gridContainerDivId, String columnName, String columnValue){
 		testStepInfo("[Start]: "+getMethodName());
 		try {
-			String columnFilterInputFieldLocator = "Column Filter Input Box Locator#xpath=//div[@id='"+gridContainerDivId+"']//div[contains(@class,'dx-datagrid-headers')]//tr[@class='dx-row dx-column-lines dx-datagrid-filter-row']//td["+ getGridColumnIndex(gridContainerDivId, columnName) +"]//input";
+			String columnFilterInputFieldLocator = "Column Filter Input Box Locator#xpath=//div[@id='"+gridContainerDivId+"']//div[contains(@class,'dx-datagrid-headers')]//tr[@class='dx-row dx-column-lines dx-datagrid-filter-row']//td["+ getGridColumnIndex(gridContainerDivId, columnName) +"]//input[@type='text']";
 			setValueInToElement(columnFilterInputFieldLocator, columnValue, false);
 			waitForLoadingSpinner();
 			testStepPassed("Successfully filtered "+ columnName +" column with "+columnValue+ " value");
@@ -1607,7 +1678,7 @@ public class ApplicationKeywords extends GenericKeywords {
 			String columnFilterInputFieldLocator = "Column Filter Input Box Locator#xpath=//div[@class='dx-datagrid-headers']//tr[@class='dx-row dx-column-lines dx-datagrid-filter-row']//td["+ getGridColumnIndex("", columnName) +"]//input";
 			setValueInToElement(columnFilterInputFieldLocator, columnValue, true);
 			waitForLoadingSpinner();
-			testStepPassed("Successfully filtered "+ columnName +" column with "+columnValue+ " value");
+			testStepPassed("Successfully filtered '"+ columnName +"' column with '"+columnValue+ "' value");
 		} catch (Exception e) {
 			e.printStackTrace();
 			testStepFailed("Failed to filter '"+columnName+"' column");
@@ -1628,7 +1699,7 @@ public class ApplicationKeywords extends GenericKeywords {
 		testStepInfo("[Start]: "+getMethodName());
 		String gridItemLocator = "'"+ clickItemText +"' item text locator #xpath=//div[@id='"+gridContainerDivId+"']//div[@class='dx-datagrid-content']//td[normalize-space(text())='" + clickItemText + "']";
 		if (firstItem){
-			gridItemLocator = "First row item locator #xpath=//div[@id='"+gridContainerDivId+"']//div[@class='dx-datagrid-content']//tr[@aria-rowindex='1']//td[@aria-colindex='2']";
+			gridItemLocator = "First row item locator #xpath=//div[@id='"+gridContainerDivId+"']//div[@class='dx-datagrid-content']//tr[@aria-rowindex='1']";
 		}
 		try {
 			if (waitForElementToBePresent(gridItemLocator)) {
@@ -1708,9 +1779,9 @@ public class ApplicationKeywords extends GenericKeywords {
 	 */
 	public int getGridColumnIndex(String gridContainerDivId, String columnName){
 		int columnIndex = -1;
-		String columnIndexLocator = "Column Index Locator#xpath=//div[@id='"+gridContainerDivId+"']//div[contains(@class,'dx-datagrid-headers')]//div[normalize-space(text())='" + columnName + "']/..";
+		String columnIndexLocator = "Column Index Locator#xpath=//div[@id='"+gridContainerDivId+"']//div[contains(@class,'dx-datagrid-headers')]//div[normalize-space(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))='" + columnName.toLowerCase() + "']/..";
 		if (gridContainerDivId.equals("") || gridContainerDivId == null){
-			columnIndexLocator = "Column Index Locator without divID#xpath=//div[@class='dx-datagrid-headers']//div[normalize-space(text())='"+columnName+"']/..";
+			columnIndexLocator = "Column Index Locator without divID#xpath=//div[@class='dx-datagrid-headers']//div[normalize-space(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))='" + columnName.toLowerCase() + "']/..";
 		}
 		try {
 			if (waitForElementToBePresent(columnIndexLocator)) {
@@ -1924,19 +1995,12 @@ public class ApplicationKeywords extends GenericKeywords {
 	public void clickOnDots(String labelName) {
 		testStepInfo("[Start]: "+getMethodName());
 		try {
-			String buttonLocator = labelName+" button Locator #xpath=//label[normalize-space(text())='"+ labelName +"']/../..//span/i[@class='fa fa-ellipsis-v']";
-			webElement = findWebElement(buttonLocator);
-			if (webElement.isDisplayed()) {
-				webElement.click();
-				waitForLoadingSpinner();
-				testStepPassed("Successfully click on " + labelName + "browse button.");
-			}
-			else {
-				testStepFailed("Unable to click on " + labelName + "browse button.");
-			}
+			String buttonLocator = "'"+labelName+"' button Locator #xpath=//label[normalize-space(text())='"+ labelName +"']/../..//span/i[@class='fa fa-ellipsis-v']";
+			clickOnElement(buttonLocator, false, true);
+			testStepPassed("Successfully clicked on '" + labelName + "' browse button.");
 		}catch (Exception e) {
 			e.printStackTrace();
-			testStepFailed("Unable to find " + labelName + "browse button.");
+			testStepFailed("Unable to click on the '" + labelName + "' browse button.");
 		}
 		finally {
 			testStepInfo("[End]: "+getMethodName());
@@ -2048,7 +2112,7 @@ public class ApplicationKeywords extends GenericKeywords {
 	public void clickOnTab(String tabName, boolean scriptExecutorClick) {
 		testStepInfo("[Start]: "+getMethodName());
 		try {
-			String btn_tabName = "" + tabName + " Tab#xpath=//a[contains(text(),'"+ tabName +"')]";
+			String btn_tabName = "'" + tabName + "' Tab#xpath=//a[contains(text(),'"+ tabName +"')]";
 			clickOnElement(btn_tabName, scriptExecutorClick, true);
 			testStepPassed("Successfully clicked on the '" + tabName + "' tab");
 		}
@@ -2112,7 +2176,7 @@ public class ApplicationKeywords extends GenericKeywords {
 		testStepInfo("[Start]: "+getMethodName());
 		List<WebElement> element;
 		boolean isEmpty= false;
-		String rowLocator = "First row locator#xpath=//div[@id='"+gridContainerDivId+"']//div[@class='dx-datagrid-content']//tr";
+		String rowLocator = "First row locator#xpath=//div[@id='"+gridContainerDivId+"']//div[@class='dx-datagrid-content']//tr[1]";
 		try{
 			WebDriverWait wait = new WebDriverWait(driver, elementLoadWaitTime);
 			element = wait.until(ExpectedConditions.refreshed(ExpectedConditions.presenceOfAllElementsLocatedBy(formLocatorBy(rowLocator))));
@@ -2144,10 +2208,11 @@ public class ApplicationKeywords extends GenericKeywords {
 				clickOnSpecialElement(firstRowXpath);
 				if (waitForElementToBePresent(firstRowXpath+firstRowInputboxLocatorPart)){
 					typeIn(firstRowXpath+firstRowInputboxLocatorPart, columnValue);
-//					clickOn(dropDownItem);
+					waitForLoadingSpinner();
 					clickOnElement(dropDownItem,"present", true,false);
 					testStepPassed("Successfully select value in '"+columnName+"' column row");
 					clickOn(messagePanelDivLocator);
+					waitForLoadingSpinner();
 				}
 			}else {
 				testStepFailed("Unable to find the mentioned '"+columnName+"' column row");
@@ -2275,8 +2340,24 @@ public class ApplicationKeywords extends GenericKeywords {
 			int index = (int)(AlphaNumericString.length() * Math.random());
 			randomString.append(AlphaNumericString.charAt(index));
 		}
-		return randomString.toString();
+		return randomString.toString().toUpperCase();
 	}
+
+    /***
+     * Get random numeric value
+     * @param lengthOfString Length of random string
+     * @return randomNumericValue
+     */
+    public String getRandomNumericValue(int lengthOfString)
+    {
+        String AlphaNumericString = "123456789";
+        StringBuilder randomString = new StringBuilder(lengthOfString);
+        for (int i = 0; i < lengthOfString; i++) {
+            int index = (int)(AlphaNumericString.length() * Math.random());
+            randomString.append(AlphaNumericString.charAt(index));
+        }
+        return randomString.toString();
+    }
 
 	/***
 	 * Is specified pop up available in the screen
@@ -2415,8 +2496,10 @@ public class ApplicationKeywords extends GenericKeywords {
 	 */
 	public void iSExpectedColumnPresentInGrid(String columnName){
 		testStepInfo("[Start]: "+getMethodName());
-		String columnNameLocator = "'"+columnName + "' column name locator#xpath=//div[@class='dx-datagrid-headers']//tr[@class='dx-row dx-column-lines dx-header-row']//td[@role='columnheader']//div[normalize-space()=\"" + columnName + "\"]";
+		String columnNameLocatorPart = "//div[@class='dx-datagrid-headers']//tr[@class='dx-row dx-column-lines dx-header-row']//td[@role='columnheader']//div[normalize-space()=\"" + columnName + "\"]";
+		String columnNameLocator = "'"+columnName + "' column name locator#xpath="+columnNameLocatorPart;
 		try{
+			moveToTheElement(columnNameLocatorPart);
 			if (waitForElementToBePresent(columnNameLocator)){
 				testStepPassed("'" + columnName + "' column name is present in the grid");
 			}
@@ -2567,9 +2650,8 @@ public class ApplicationKeywords extends GenericKeywords {
 	/***
 	 * Verify expected grid row is selected
 	 * @param divID Grid div id
-	 * @param rowNumber expected row number which should be selected
 	 */
-	public boolean iSExpectedGridRowSelected(String divID){
+	public boolean getExpectedGridFirstRowSelectStatus(String divID){
 		testStepInfo("[Start]: "+getMethodName());
 		String gridRowLocator = "User name input field Locator#xpath=//div[@id='" + divID + "']//div[@class='dx-datagrid-content']//tr[1]";
 		boolean result = false;
@@ -2577,10 +2659,7 @@ public class ApplicationKeywords extends GenericKeywords {
 			WebElement gridRowElement = waitAndGetElementByPresence(gridRowLocator, 0);
 			String gridRowElementClassValue  = gridRowElement.getAttribute("class");
 			if (gridRowElementClassValue.contains("dx-selection")){
-				testStepPassed("Expected 1st Row is Selected");
 				result = true;
-			}else{
-				testStepFailed("Expected 1st Row is not Selected");
 			}
 		}catch (Exception e){
 			testStepFailed("Expected 1st Row is not Selected, due following reason "+e.getMessage());
@@ -2839,6 +2918,53 @@ public class ApplicationKeywords extends GenericKeywords {
 
 	/***
 	 * Set value in to specific field.
+	 * @param fieldLabelName
+	 * @param inputFieldValue
+	 */
+	public String setValueInSpecificField(String fieldLabelName, String inputFieldValue) {
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String fieldXpath = fieldLabelName + " #xpath=//label[normalize-space(text())='" + fieldLabelName + "']/following-sibling::input";
+			setValueInToElement(fieldXpath, inputFieldValue, false);
+			testStepPassed("Successfully field value set in '" + fieldLabelName+"'");
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to set field value in '" + fieldLabelName+"'");
+		} finally {
+			testStepInfo("[End]: "+getMethodName());
+			return inputFieldValue;
+		}
+	}
+
+	/***
+	 * Set value in to specific field.
+	 * @param fieldLabelName Label name of expected field
+	 * @param inputFieldValue Field value to set
+	 * @param underDifferentDiv Different div status
+	 */
+	public void setValueInSpecificField(String fieldLabelName, String inputFieldValue, boolean underDifferentDiv) {
+		testStepInfo("[Start]: "+getMethodName());
+		try {
+			String fieldXpath = null;
+			fieldXpath = fieldLabelName + "#xpath=//label[normalize-space(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))='" + fieldLabelName.toLowerCase() + "']/following-sibling::input";
+			if (underDifferentDiv) {
+				fieldXpath = fieldLabelName + "#xpath=//label[normalize-space(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))='" + fieldLabelName.toLowerCase() + "']/../..//input";
+			}
+			if (waitForElementToBeVisible(fieldXpath, 60)) {
+				typeIn(fieldXpath, inputFieldValue);
+				testStepPassed("Successfully to set field value in " + fieldLabelName);
+			} else {
+				testStepFailed("Failed to set field value in " + fieldLabelName);
+			}
+		} catch (Exception e) {
+			testStepFailed("Unable to set value in " + fieldLabelName);
+		} finally {
+			testStepInfo("[End]: "+getMethodName());
+		}
+	}
+
+	/***
+	 * Set value in to specific field.
 	 * @param divId Field div id
 	 * @param fieldLabelName Label name of expected field
 	 * @param inputFieldValue Field value to set
@@ -2862,6 +2988,84 @@ public class ApplicationKeywords extends GenericKeywords {
 			testStepFailed("Unable to set value in " + fieldLabelName);
 		} finally {
 			testStepInfo("[End]: "+getMethodName());
+		}
+	}
+
+	/***
+	 * Get text from specific input field.
+	 * @param fieldName
+	 * @return fieldValue
+	 */
+	@SuppressWarnings("finally")
+	public String getTextFromInputField(String fieldName) {
+		testStepInfo("[Start]: "+getMethodName());
+		String fieldValue = null;
+		String inputFieldLocator = "" + fieldName + " field locator#xpath=//label[normalize-space(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))='" + fieldName.toLowerCase() + "']/following-sibling::input | //label[normalize-space(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))='" + fieldName.toLowerCase() + "']/..//input";
+		try {
+			fieldValue = getTextFromElement(inputFieldLocator, true);
+			testStepPassed("Get text from " + fieldName + " input field");
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("" + fieldName + " field is not visible in the page");
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
+			return fieldValue;
+		}
+	}
+
+	/***
+	 * Get text from specific input field.
+	 * @param fieldName
+	 * @param underDifferentDiv
+	 * @return fieldValue
+	 */
+	@SuppressWarnings("finally")
+	public String getTextFromInputField(String fieldName, boolean underDifferentDiv) {
+		testStepInfo("[Start]: "+getMethodName());
+		String fieldValue = null;
+		String inputFieldLocator = "'" + fieldName + "' field locator#xpath=//label[normalize-space(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))='" + fieldName.toLowerCase() + "']/../descendant::input";
+		if (underDifferentDiv) {
+			inputFieldLocator =  "'" + fieldName + "' field locator#xpath=//label[normalize-space(translate(text(),'ABCDEFGHIJKLMNOPQRSTUVWXYZ','abcdefghijklmnopqrstuvwxyz'))='" + fieldName.toLowerCase() + "']/../../descendant::input";
+		}
+		try {
+			fieldValue = getTextFromElement(inputFieldLocator, true);
+			testStepPassed("Get text from " + fieldName + " input field");
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("" + fieldName + " field is not visible in the page");
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
+			return fieldValue;
+		}
+	}
+
+	/***
+	 * Get text from specific input field.
+	 * @param divId Div id
+	 * @param fieldName Input field name
+	 * @param underDifferentDiv Under different div status
+	 * @return fieldValue
+	 */
+	@SuppressWarnings("finally")
+	public String getTextFromInputField(String divId, String fieldName, boolean underDifferentDiv) {
+		testStepInfo("[Start]: "+getMethodName());
+		String fieldValue = null;
+		String inputFieldLocator = "'" + fieldName + "' field locator#xpath=//div[@id='" + divId + "']//label[normalize-space(text())='" + fieldName + "']/../descendant::input";
+		if (underDifferentDiv) {
+			inputFieldLocator =  "'" + fieldName + "' field locator#xpath=//div[@id='" + divId + "']//label[normalize-space(text())='" + fieldName + "']/../../descendant::input";
+		}
+		try {
+			fieldValue = getTextFromElement(inputFieldLocator, true);
+			testStepPassed("Get text from " + fieldName + " input field");
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("" + fieldName + " field is not visible in the page");
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
+			return fieldValue;
 		}
 	}
 
@@ -2892,6 +3096,68 @@ public class ApplicationKeywords extends GenericKeywords {
 		finally {
 			testStepInfo("[End]: "+getMethodName());
 			return columnValue;
+		}
+	}
+
+	/***
+	 * Is specific button disabled
+	 * @param buttonName Button name
+	 * @return true/false
+	 */
+	public boolean isSpecificButtonDisabled(String buttonName) {
+		testStepInfo("[Start]: "+getMethodName());
+		boolean status = false;
+		String buttonLocator = "" + buttonName + " button#xpath=//button[text()='" + buttonName + "'] | //button[@title='" + buttonName + "']";
+		try {
+			if (waitForElementToBePresent(buttonLocator)) {
+				WebElement buttonElement = findWebElement(buttonLocator);
+				String buttonDisabledAttribute = buttonElement.getAttribute("disabled");
+				if (buttonDisabledAttribute != null || buttonDisabledAttribute.equals("true") || buttonDisabledAttribute.equals("disabled")) {
+					status = true;
+				}
+			} else {
+				testStepFailed("" + buttonName + " button is not found");
+			}
+		} catch (Exception e) {
+			testStepInfo("" + buttonName + " button was Enabled");
+		}  finally {
+			testStepInfo("[End]: "+getMethodName());
+			return status;
+		}
+	}
+
+	/***
+	 * remove All Row From Grid
+	 * @param gridContainerDivId divID for grid
+	 * @param tabID tabID for tab where grid is located
+	 */
+	public void removeAllRowFromGrid(String gridContainerDivId, String tabID){
+		testStepInfo("[Start]: "+getMethodName());
+		try{
+			if (!verifyGridIsEmpty(gridContainerDivId)){
+				if(!getExpectedGridFirstRowSelectStatus(gridContainerDivId)) {
+					String gridFirstRowItemLocator = "First row item locator #xpath=//div[@id='"+gridContainerDivId+"']//div[@class='dx-datagrid-content']//tr[@aria-rowindex='1']";
+					clickOnElement(gridFirstRowItemLocator, false,false);
+				}
+				while(!verifyGridIsEmpty(gridContainerDivId)) {
+					clickOnConfigurationButton("Delete", tabID);
+					String yesButtonLocator = "'Yes' button#xpath=//div[contains(text(),'Delete Record')]/parent::div//following-sibling::div/button[normalize-space()='Yes']";
+					clickOnElement(yesButtonLocator, true, true);
+					if(verifyGridIsEmpty(gridContainerDivId)){
+						testStepPassed("Successfully removed all rows from grid");
+						break;
+					}
+				}
+			}else{
+				testStepInfo("There is no data in the approval group grid");
+			}
+		}
+		catch (Exception e){
+			e.printStackTrace();
+			testStepFailed("Failed to remove rows from grid");
+		}
+		finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 }

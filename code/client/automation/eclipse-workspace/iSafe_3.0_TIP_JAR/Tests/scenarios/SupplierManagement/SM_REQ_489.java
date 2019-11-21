@@ -34,7 +34,6 @@ public class SM_REQ_489 extends ApplicationKeywords{
 		supplierManagement = new SupplierManagement(obj);
 		masterData = new MasterData(obj);
 
-		String loginId = retrieve("LoginId");
 		String commodityCode = "COM1";
 		int iterations = 0;
 
@@ -63,27 +62,27 @@ public class SM_REQ_489 extends ApplicationKeywords{
 
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails("LogIn Id", loginId);
+		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		nonconformance.selectQueryOption("Supplier Number");
-		nonconformance.selectQueryConditionOption("Equals");
-		nonconformance.insertDataInSearchField(supplierMaster.supplier.toUpperCase());
 		clickOnButton("Find");
+		waitForLoadingSpinner();
 		clickOnButton("Find");
+		waitForLoadingSpinner();
 		clickOnTab("Commodity Status");
+		waitForLoadingSpinner();
 		if(verifyGridIsEmpty("smCommodityGridContainer")){
 			iterations = 2;
 		}else{
 			iterations = 1;
 		}
-		for(int iteration=1; iteration<=iterations; iteration++){
+		
+		for(int iteration = 1; iteration < iterations; iteration++){
 			supplierManagement.clickOnPlusInSm();
 			selectDropdownValueIntoGridColumnFirstRow("smCommodityGridContainer", "Commodity Code", commodityCode);
 			clickOnButton("Save");
 		}
-		nonconformance.clickInWarningMessageButton("Ok", null);
 
 		if(accessControl.testFailure || supplierManagement.testFailure || supplierMaster.testFailure || masterData.testFailure || obj.testFailure || nonconformance.testFailure) {
 			this.testFailure = true;

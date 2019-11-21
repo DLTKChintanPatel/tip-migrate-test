@@ -49,7 +49,10 @@ public class SM_REQ_538 extends ApplicationKeywords {
 		clickOnGridRow(supplierMaster.divIDpartListGridContainer, txt_Value, true);
 		clickOnConfigurationButton("Ok", "partNumberFindForm");
 		selectDropDownValue("Host Organization", "", true, true);
-		clickOnFindFormOK();
+		clickOnConfigurationButton("Ok", "massUpdate");
+		if(waitForElementToBeVisible(supplierMaster.warningMessageOkButtonXpath, 10)) {
+			clickOnConfigurationButton("Ok", "warningMess");
+		}
 
 		supplierMaster.selectMultipleSelectionCheckbox();
 		supplierMaster.verifySelectAllColumnIsAdded();
@@ -57,6 +60,9 @@ public class SM_REQ_538 extends ApplicationKeywords {
 		clickOnConfigurationButton("Mass Update", "SMListParentId");
 		nonconformance.setValueInSpecificField("Cert Rev Code", supplierNameValue, true);
 		clickOnConfigurationButton("Ok", "massUpdate");
+		if(waitForElementToBeVisible(supplierMaster.warningMessageOkButtonXpath, 10)) {
+			clickOnConfigurationButton("Ok", "warningMess");
+		}
 		supplierMaster.insertOrDeleteButton("minus", "SMListParentId");
 
 

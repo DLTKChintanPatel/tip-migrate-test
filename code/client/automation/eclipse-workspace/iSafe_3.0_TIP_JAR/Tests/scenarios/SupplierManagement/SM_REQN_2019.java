@@ -34,6 +34,8 @@ public class SM_REQN_2019 extends ApplicationKeywords {
 		SupplierManagement.selectSupplierCategory("Supplier Number");
 		SupplierManagement.selectSupplierCategorySearchOptions("Which is not blank");
 		clickOnButton("Find");
+		clickOnButton("Find");
+		clickOnGridRow("smListGridContainer", "5");
 		SupplierManagement.navigatetoSpecificTabinSupplyManagement("Associated Sub-tiers");
 		SupplierManagement.existingdatacheck("Supplier Name", "Tier", "SMListParentId");
 		verifytheSpecifiedTabisSelectedandinActiveState("Associated Sub-tiers");

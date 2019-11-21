@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQ_979 extends ApplicationKeywords {
 	BaseClass obj;
@@ -29,7 +30,7 @@ public class SM_REQ_979 extends ApplicationKeywords {
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		waitTime(5);
 		nonconformance.clickOnNonConformanceExistingRow("NC Type", "NU", "tab_identification");
 		clickOnTab("UI Configuration");

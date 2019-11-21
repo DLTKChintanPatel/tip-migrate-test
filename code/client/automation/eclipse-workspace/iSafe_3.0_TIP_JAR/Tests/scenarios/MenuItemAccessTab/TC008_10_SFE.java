@@ -2,6 +2,7 @@ package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.AccessControl_MenuItemAccess;
 import pages.Login_Logout;
@@ -25,8 +26,7 @@ public class TC008_10_SFE extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		accessControl_MenuItemAccess = new AccessControl_MenuItemAccess(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+
 		String fieldValue = retrieve("FieldValue");
 		String mainTitle= "Shop Floor Execution Setup";
 		String subTitle1="Work Assignment Privileges";
@@ -40,14 +40,19 @@ public class TC008_10_SFE extends ApplicationKeywords{
 		String checkBox7="Inspection";
 		String checkBox8="Manufacturing";
 		String checkBox9="Other";
-		
-		String tabelColumndata = retrieve("TabelColumndata");
-//		clickOnSideTab("Access Control");
-//		clickOnAccessControlTab("Login ID");
-//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-//		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");	
+
+		String[] securityGroupList;
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.loginIDSubMenu);
+		accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+		clickOnButton(AccessControl.loginIdOkButton);
+		clickOnTab(AccessControl.securityGroupListTab);
+		securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
+
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.menuItemAccessSubMenu);
+		filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+		clickOnGridRow(AccessControl.divIDSecurityGroupListGrid, securityGroupList[0], false);
 		
 	//WR-V-35484-0021.01
 		testStepInfo("WR-V-35484-0021.01");
@@ -113,17 +118,23 @@ public class TC008_10_SFE extends ApplicationKeywords{
 		
 		//WR-V-35484-0021.15
 		testStepInfo("WR-V-35484-0021.15");
-		accessControl_MenuItemAccess.clickOnCheckBox(checkBox1);
+		accessControl.clickOnCheckbox(mainTitle,checkBox1,"false");
 		accessControl_MenuItemAccess.clickOnButton("Ok", "shopFloorExecutionModule");
 		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.clickOnCheckBox(checkBox1);
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse_SFE(mainTitle,checkBox1);
+		accessControl.clickOnCheckbox(mainTitle,checkBox1,"true");
+		accessControl_MenuItemAccess.clickOnButton("Cancel", "shopFloorExecutionModule");
+
+		clickOnButton("Module Setup");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisFalse_SFE(mainTitle,checkBox1);
+		accessControl.clickOnCheckbox(mainTitle,checkBox1,"true");
 		accessControl_MenuItemAccess.clickOnButton("Ok", "shopFloorExecutionModule");
 		
 		//WR-V-35484-0021.16
 		testStepInfo("WR-V-35484-0021.16");
 		clickOnButton("Module Setup");
-		accessControl_MenuItemAccess.clickOnCheckBox(checkBox1);
-		accessControl_MenuItemAccess.clickOnButton("Cancel", "shopFloorExecutionModule");
+		accessControl_MenuItemAccess.verifyCheckboxDefaultValueisTrue_SFE(mainTitle,checkBox1);
+		accessControl_MenuItemAccess.clickOnButton("Ok", "shopFloorExecutionModule");
 		
 		
 		if(accessControl.testFailure||accessControl_MenuItemAccess.testFailure) {

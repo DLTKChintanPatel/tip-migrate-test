@@ -46,7 +46,6 @@ public class SM_REQN_1571 extends ApplicationKeywords{
 		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
 		clickOnButton("Find");
-		filterGridColumn("Supplier", SupplierMaster.supplier);
 		clickOnGridRow("smListGridContainer", "1");
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");

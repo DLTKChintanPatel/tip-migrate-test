@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
+import pages.MasterData;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class TC010_01_General extends ApplicationKeywords{
@@ -28,6 +29,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		nonConformance = new Nonconformance(obj);
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		MasterData masterData = new MasterData(obj);
 		
 		String[] securityGroupList;
 		String approvalGroup = retrieve("ApprovalGroup");
@@ -113,9 +115,26 @@ public class TC010_01_General extends ApplicationKeywords{
 		clickOnSideTab("Access Control");
 		administration.verifyACTabMayPresent("Approval Group");
 		clickOnAccessControlTab("Approval Group");
+		masterData.selectDeselectCheckboxInMasterData("Active", true);
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		clickOnButton("Ok");
-		administration.verifyQueryDataisSameasinListTabinApproval("Approval Group", approvalGroup);
+		clickOnTab("List");
+		if (verifyGridIsEmpty("approvalGroupListGridContainer")){
+			clickOnTab("Query");
+			administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
+			masterData.selectDeselectCheckboxInMasterData("Active", false);
+			clickOnButton("Ok");
+			if (!verifyGridIsEmpty("approvalGroupListGridContainer")) {
+				clickOnButton("Reactivate");
+			}
+		}
+
+		clickOnTab("Query");
+		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
+		masterData.selectDeselectCheckboxInMasterData("Active", true);
+		clickOnButton("Ok");
+		clickOnTab("List");
+		assertEquals(getGridColumnValue("approvalGroupListGridContainer","Approval Group"), approvalGroup, "Both value should be same but they are not same");
 		
 		//WR-V-35484-0300.12
 		testStepInfo("WR-V-35484-0300.12");
@@ -135,9 +154,10 @@ public class TC010_01_General extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0300.13");
 		administration.clickOnExistingRow("Approval Group", newApprovalGroup, "tab_identification");
 		clickOnConfigurationButton("Delete","pageContent");
+		administration.clickonDeletePopupButtoninApprovalGroup("Delete Record?", "Yes");
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group",newApprovalGroup,"reporting");
-		administration.clickOnActiveCheckboxtoMakeInactive("Active");
+		masterData.selectDeselectCheckboxInMasterData("Active", false);
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","tab_identification");
 
@@ -174,7 +194,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0300.06");
 		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
 		clickOnButton("Ok");
-		administration.verifyQueryDataisSameasinListTabinApproval("Approval Group", approvalGroup);
+		assertEquals(getGridColumnValue("approvalGroupListGridContainer","Approval Group"), approvalGroup, "Both value should be same but they are not same");
 		
 		
 		//WR-V-35484-0300.07
@@ -182,7 +202,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
 		clickOnButton("Ok");
-		administration.verifyQueryDataisSameasinListTabinApproval("Description",approvalGroupDescription);
+		assertEquals(getGridColumnValue("approvalGroupListGridContainer","Description"), approvalGroupDescription, "Both value should be same but they are not same");
 		
 		//WR-V-35484-0300.16
 		testStepInfo("WR-V-35484-0300.16");
@@ -198,7 +218,7 @@ public class TC010_01_General extends ApplicationKeywords{
 		administration.enterDatainInputBox("Approval Group", newApprovalGroup,"reporting");
 		administration.enterDatainInputBox("Description", newApprovalGroupDescription,"reporting");
 		clickOnButton("Ok");
-		administration.verifyQueryDataisSameasinListTabinApproval("Business Unit", "PRD");
+		assertEquals(getGridColumnValue("approvalGroupListGridContainer","Business Unit"), "PRD", "Both value should be same but they are not same");
 
 
 		//WR-V-35484-0300.23
@@ -244,10 +264,11 @@ public class TC010_01_General extends ApplicationKeywords{
 		administration.enterDatainInputBox("Description", "TestForInActiveDescription","reporting");
 		clickOnConfigurationButton("Save","pageContent");
 		clickOnConfigurationButton("Delete","pageContent");
+		administration.clickonDeletePopupButtoninApprovalGroup("Delete Record?", "Yes");
 		clickOnTab("Query");
 		administration.enterDatainInputBox("Approval Group","","reporting");
 		administration.enterDatainInputBox("Description","","reporting");
-		administration.clickOnActiveCheckboxtoMakeInactive("Active");
+		masterData.selectDeselectCheckboxInMasterData("Active", false);
 		clickOnButton("Ok");
 		administration.verifyListRecords("InActive","tab_identification");
 

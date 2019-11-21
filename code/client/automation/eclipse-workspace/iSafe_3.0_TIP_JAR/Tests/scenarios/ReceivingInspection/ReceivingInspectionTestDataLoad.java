@@ -36,13 +36,12 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
     public void prerequisite() {
         obj.driver = driver;
         nonConformance = new Nonconformance(obj);
-        ncSetup = new NC_Type_Setup(obj);
         accessControl = new AccessControl(obj);
         masterData = new MasterData(obj);
         receivingInspection = new ReceivingInspection(obj);
         supplierMaster = new SupplierMaster(obj);
         supplierManagement = new SupplierManagement(obj);
-        
+        ncSetup = new NC_Type_Setup(obj);
 
         String[] commonCriteriaList = retrieve("CommonCriteriaList").split(",");
         String[] partNumberList = retrieve("PartNumberList").split(",");
@@ -62,13 +61,13 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
             nonConformance.setValueInSpecificField("print-view-container", "Commodity Code", commodityCode, false);
             clickOnConfigurationButton("Ok", "print-view-container");
             clickOnTab("List");
-            if (verifyGridIsEmpty(masterData.divIDcommodityCodeListGridContainer) || !commodityCode.equals(getGridColumnValue(masterData.divIDcommodityCodeListGridContainer, "Commodity Code", 10))){
+            if (verifyGridIsEmpty(masterData.divIDcommodityCodeListGridContainer) || !commodityCode.equalsIgnoreCase(getGridColumnValue(masterData.divIDcommodityCodeListGridContainer, "Commodity Code", 10))){
                 clickOnTab("Query");
                 masterData.selectDeselectCheckboxInMasterData("","Active", false);
                 nonConformance.setValueInSpecificField("print-view-container", "Commodity Code", commodityCode, false);
                 clickOnConfigurationButton("Ok", "print-view-container");
                 clickOnTab("List");
-                if (verifyGridIsEmpty(masterData.divIDcommodityCodeListGridContainer) || !commodityCode.equals(getGridColumnValue(masterData.divIDcommodityCodeListGridContainer, "Commodity Code", 10))){
+                if (verifyGridIsEmpty(masterData.divIDcommodityCodeListGridContainer) || !commodityCode.equalsIgnoreCase(getGridColumnValue(masterData.divIDcommodityCodeListGridContainer, "Commodity Code", 10))){
                     clickOnConfigurationButton("New", "pageContent");
                     masterData.setValueInSpecificField("print-view-container", "Commodity Code", commodityCode, false);
                     clickOnConfigurationButton("Save", "pageContent");
@@ -87,13 +86,13 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
             nonConformance.setValueInSpecificField("print-view-container", "Part Group", partGroup, false);
             clickOnConfigurationButton("Ok", "print-view-container");
             clickOnTab("List");
-            if (verifyGridIsEmpty(masterData.divIDpartGroupListGridContainer) || !partGroup.equals(getGridColumnValue(masterData.divIDpartGroupListGridContainer, "Part Group", 10))){
+            if (verifyGridIsEmpty(masterData.divIDpartGroupListGridContainer) || !partGroup.equalsIgnoreCase(getGridColumnValue(masterData.divIDpartGroupListGridContainer, "Part Group", 10))){
                 clickOnTab("Query");
                 masterData.selectDeselectCheckboxInMasterData("","Active", false);
                 nonConformance.setValueInSpecificField("print-view-container", "Part Group", partGroup, false);
                 clickOnConfigurationButton("Ok", "print-view-container");
                 clickOnTab("List");
-                if (verifyGridIsEmpty(masterData.divIDpartGroupListGridContainer) || !partGroup.equals(getGridColumnValue(masterData.divIDpartGroupListGridContainer, "Part Group", 10))){
+                if (verifyGridIsEmpty(masterData.divIDpartGroupListGridContainer) || !partGroup.equalsIgnoreCase(getGridColumnValue(masterData.divIDpartGroupListGridContainer, "Part Group", 10))){
                     clickOnConfigurationButton("New", "pageContent");
                     masterData.setValueInSpecificField("print-view-container","Part Group", partGroup, false);
                     clickOnConfigurationButton("Save", "pageContent");
@@ -112,13 +111,13 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
             masterData.setValueIntoItemMasterInputField("itemMasterQuery","Part Number", partNumberList[i]);
             clickOnConfigurationButton("Ok", "itemMasterQuery");
             clickOnTab("List");
-            if (verifyGridIsEmpty(masterData.divIDitemMasterListGridContainer) || !partNumberList[i].equals(getGridColumnValue(masterData.divIDitemMasterListGridContainer,"Part Number", 10))){
+            if (verifyGridIsEmpty(masterData.divIDitemMasterListGridContainer) || !partNumberList[i].equalsIgnoreCase(getGridColumnValue(masterData.divIDitemMasterListGridContainer,"Part Number", 10))){
                 clickOnTab("Query");
                 masterData.selectDeselectPartNumberActiveCheckboxInItemMaster(false);
                 masterData.setValueIntoItemMasterInputField("itemMasterQuery","Part Number", partNumberList[i]);
                 clickOnConfigurationButton("Ok", "itemMasterQuery");
                 clickOnTab("List");
-                if (verifyGridIsEmpty(masterData.divIDitemMasterListGridContainer) || !partNumberList[i].equals(getGridColumnValue(masterData.divIDitemMasterListGridContainer,"Part Number", 10))){
+                if (verifyGridIsEmpty(masterData.divIDitemMasterListGridContainer) || !partNumberList[i].equalsIgnoreCase(getGridColumnValue(masterData.divIDitemMasterListGridContainer,"Part Number", 10))){
                     clickOnConfigurationButton("New", "pageContent");
                     masterData.setValueIntoItemMasterInputField("itemMasterPartNumber","Part Number", partNumberList[i]);
                     masterData.setValueIntoItemMasterInputField("Part Revision","1");
@@ -145,7 +144,7 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
                 receivingInspection.selectDeselectCheckboxInReceivingInspection("Active", false);
                 nonConformance.setValueInSpecificField("Manufacturer", manufacture);
                 clickOnConfigurationButton("Ok", "print-view-container");
-                if(!getGridColumnValue("manufacturerCodeMaintenanceGridContainer", "Manufacturer", 5).equals(manufacture)){
+                if(verifyGridIsEmpty("manufacturerCodeMaintenanceGridContainer") || !getGridColumnValue("manufacturerCodeMaintenanceGridContainer", "Manufacturer", 5).equals(manufacture)){
                     clickOnConfigurationButton("New", "pageContent");
                     nonConformance.setValueInSpecificField("Manufacturer", manufacture);
                     ncSetup.clickOnTripleDot("Country");
@@ -168,7 +167,7 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
             nonConformance.selectQueryConditionOption("Equals");
             nonConformance.insertDataInSearchField(supplierNumber);
             clickOnButton("Find");
-            if(!getGridColumnValue("smListGridContainer", "Supplier", 5).equals(supplierNumber)){
+            if(verifyGridIsEmpty("smListGridContainer") || !getGridColumnValue("smListGridContainer", "Supplier", 5).equals(supplierNumber)){
                 clickOnConfigurationButton("Create", "pageContent");
                 nonConformance.setValueInSpecificField("Supplier", supplierNumber);
                 selectDropDownValue("SR Category", "DEFAULT", false);
@@ -198,7 +197,7 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
         for(String commonCriteria : commonCriteriaList){
             nonConformance.setValueInSpecificField("reporting","Common Criteria Code", commonCriteria, true);
             clickOnConfigurationButton("Ok", "reporting");
-            if(!getGridColumnValue("riCommonCriteriaListGridContainer", "Common Criteria Code", 5).equals(commonCriteria)){
+            if(verifyGridIsEmpty("riCommonCriteriaListGridContainer") || !getGridColumnValue("riCommonCriteriaListGridContainer", "Common Criteria Code", 5).equals(commonCriteria)){
                 clickOnConfigurationButton("New", "pageContent");
                 nonConformance.setValueInSpecificField("specificCritDetailScreen","Common Criteria Code", commonCriteria, true);
                 nonConformance.verifySelectDeselectCheckbox("First Article", true);
@@ -239,6 +238,7 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
                     clickOnButton("Insert Multiple");
                     nonConformance.setValueInSpecificField("findCommonCriteriaQuery", "Common Criteria Code", commonCriteria, true);
                     clickOnConfigurationButton("Query", "findCommonCriteriaQuery");
+                    clickOnGridRow("commonCriteriaListGridContainer", "", true);
                     clickOnConfigurationButton("Ok", "findCommonCriteriaQueryResult");
                     if (receivingInspection.isSpecificButtonDisplayed("partGroupCritWarningModal", "Ok")) {
                         clickOnConfigurationButton("Ok", "partGroupCritWarningModal");
@@ -271,6 +271,7 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
                     clickOnButton("Insert Multiple");
                     nonConformance.setValueInSpecificField("findCommonCriteriaQuery", "Common Criteria Code", commonCriteria, true);
                     clickOnConfigurationButton("Query", "findCommonCriteriaQuery");
+                    clickOnGridRow("commonCriteriaListGridContainer", "", true);
                     clickOnConfigurationButton("Ok", "findCommonCriteriaQueryResult");
                     if (receivingInspection.isSpecificButtonDisplayed("commodityCritWarningModal", "Ok")) {
                         clickOnConfigurationButton("Ok", "commodityCritWarningModal");
@@ -289,13 +290,13 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
             nonConformance.setValueInSpecificField("reporting", "Specific Criteria Code", specificCriteriaList[i], false);
             clickOnConfigurationButton("Ok", "reporting");
             clickOnTab("List");
-            if (verifyGridIsEmpty(receivingInspection.divIDriSpecificCriteriaListGridContainer) || !specificCriteriaList[i].equals(getGridColumnValue(receivingInspection.divIDriSpecificCriteriaListGridContainer,"Specific Criteria Code", 10))){
+            if (verifyGridIsEmpty(receivingInspection.divIDriSpecificCriteriaListGridContainer) || !specificCriteriaList[i].equalsIgnoreCase(getGridColumnValue(receivingInspection.divIDriSpecificCriteriaListGridContainer,"Specific Criteria Code", 10))){
                 clickOnTab("Query");
                 masterData.selectDeselectCheckboxInMasterData("","Active", false);
                 nonConformance.setValueInSpecificField("reporting", "Specific Criteria Code", specificCriteriaList[i], false);
                 clickOnConfigurationButton("Ok", "reporting");
                 clickOnTab("List");
-                if (verifyGridIsEmpty(receivingInspection.divIDriSpecificCriteriaListGridContainer) || !specificCriteriaList[i].equals(getGridColumnValue(receivingInspection.divIDriSpecificCriteriaListGridContainer,"Specific Criteria Code", 10))){
+                if (verifyGridIsEmpty(receivingInspection.divIDriSpecificCriteriaListGridContainer) || !specificCriteriaList[i].equalsIgnoreCase(getGridColumnValue(receivingInspection.divIDriSpecificCriteriaListGridContainer,"Specific Criteria Code", 10))){
                     clickOnTab("Specific Criteria");
                     clickOnConfigurationButton("New", "navBar");
                     nonConformance.clearSpecificInputField("Manufacturer", false);
@@ -318,7 +319,7 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
                     } else{
                         nonConformance.setValueInSpecificField("Part Number", partNumberList[1], false);
                         if(i!=5) {
-                            nonConformance.setValueInSpecificField("Supplier", supplierNumberList[0], false);
+                            nonConformance.setValueInSpecificField("Supplier", supplierNumberList[1], false);
                         }
                         if(i==4){
                             nonConformance.setValueInSpecificField("Manufacturer", manufacturerList[1]);
@@ -330,7 +331,7 @@ public class ReceivingInspectionTestDataLoad extends ApplicationKeywords {
                 }
             }
         }
-        if (nonConformance.testFailure || ncSetup.testFailure || obj.testFailure || accessControl.testFailure || masterData.testFailure) {
+        if (supplierMaster.testFailure || nonConformance.testFailure || ncSetup.testFailure || obj.testFailure || accessControl.testFailure || masterData.testFailure || supplierManagement.testFailure || receivingInspection.testFailure) {
             this.testFailure = true;
         }
     }

@@ -8,6 +8,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQ_963 extends ApplicationKeywords{
 
@@ -34,7 +35,7 @@ public class SM_REQ_963 extends ApplicationKeywords{
         String userName;
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncSetup.checkNCTypeActivationTabCheckbox("Task Planning", "Detail Task Planning Required");
@@ -92,7 +93,7 @@ public class SM_REQ_963 extends ApplicationKeywords{
         /* Revert back Activation settings in NC Type Setup */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncSetup.uncheckNCTypeActivationTabCheckbox("Task Planning", "Detail Task Planning Required");

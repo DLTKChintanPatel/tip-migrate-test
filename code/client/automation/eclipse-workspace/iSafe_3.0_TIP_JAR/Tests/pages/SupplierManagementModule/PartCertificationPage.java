@@ -11,18 +11,18 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
 public class PartCertificationPage extends ApplicationKeywords{
-	
+
 	private static final String btn_AddButton="\"+\" icon #xpath=//div[@id='SMListParentId']//button/span[@class='glyphicon glyphicon-plus']";
 	private static final String btn_MinusButton="\"-\" icon #xpath=//button/span[@class='glyphicon glyphicon-minus']";
 	private static final String btn_RemoveButton="\"x\" icon #xpath=//button/span[@class='glyphicon glyphicon-remove']";
 	private static final String text_CertRevCode="Cert Rev Code #xpath=//label[text()='Cert Rev Code']/../following-sibling::div/input";
 	private static final String checkBox_ClearExistingCert="Cert Rev Code checkbox #xpath=//label[text()='Clear Existing Cert Rev Code']/../following-sibling::div/input";
-	
+
 	public PartCertificationPage(BaseClass obj) {
 		// TODO Auto-generated constructor stub
 		super(obj);
 	}
-	
+
 	public int retrieveColumnPositionInPartCertificationTable(String columnName) {
 		int columnIndex=0;
 		int iterColumnName=0;
@@ -51,8 +51,8 @@ public class PartCertificationPage extends ApplicationKeywords{
 		}
 		return columnIndex;
 	}
-	
-	
+
+
 	public int retrieveExpectedValueInPartCertificationTable(String columnName,int columnIndex,String rowTextValue,String columnName2,int columnIndex2,String rowTextValue2) {
 		int rowValue=0;
 		try {
@@ -82,7 +82,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 		}
 		return rowValue;
 	}
-	
+
 	public void clickSpecificRowDataInGridTable(int rowToBeSelect)
 	{
 		try {
@@ -101,7 +101,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 		}
 	}
 
-	
+
 	public String retrieveValueInPartCertificationTable(String columnName,int columnIndex) {
 		String cellValue=null;
 		try {
@@ -121,7 +121,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 		}
 		return cellValue;
 	}
-	
+
 	public void clickOnButton(String buttonName) {
 		testStepInfo("[Start]: "+getMethodName());
 		try {
@@ -139,7 +139,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 		}
 
 	}
-	
+
 	public void clickAdditionButtonAboveGrid() {
 		testStepInfo("[Start]: "+getMethodName());
 		try {
@@ -158,7 +158,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 			testStepInfo("[End]: "+getMethodName());
 		}
 	}
-	
+
 	public void clickMinusButtonAboveGrid() {
 		try {
 			if(isElementPresent(btn_MinusButton)) {
@@ -173,7 +173,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 			e.getStackTrace();
 		}
 	}
-	
+
 	public void clickRemoveButtonAboveGrid() {
 		try {
 			if(isElementPresent(btn_RemoveButton)) {
@@ -188,7 +188,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 			e.getStackTrace();
 		}
 	}
-	
+
 	public int retrieveColumnHeaderInPartNumberDialogWindow(String headerName)
 	{
 		int headerIteration=0,columnLocation=0;
@@ -219,7 +219,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 		}
 		return columnLocation;
 	}
-	
+
 	public void clickCheckBoxInPartNumberDialogWindow(String rowValue,String columnHeader,int columnIndex)
 	{
 		try {
@@ -255,7 +255,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public String clickFirstCheckBoxInPartNumberDialogWindow(int columnIndex)
 	{
 		String retrievePartNumber=null;
@@ -291,7 +291,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 		}
 		return retrievePartNumber;
 	}
-	
+
 	public void clickButtonOnHostPopUpWindow(String labelName)
 	{
 		try {
@@ -308,7 +308,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void selectHostOrganization(String dropDownValue)
 	{
 		try {
@@ -326,7 +326,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void displayDropDownListHostOrganization()
 	{
 		try {
@@ -352,7 +352,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public String selectFirstDropDownListHostOrganization()
 	{
 		String hostOrganizationName=null;
@@ -363,18 +363,18 @@ public class PartCertificationPage extends ApplicationKeywords{
 				List<WebElement> dropDownList=dropDownHostOrg.getOptions();
 				if(dropDownList.size()!=0) {
 					for(int dropDownIteration=0;dropDownIteration<dropDownList.size();dropDownIteration++) {
-							hostOrganizationName=dropDownList.get(dropDownIteration).getText();
-							if(hostOrganizationName.isEmpty()) {
-								continue;
-							}
-							clickOn(xpathDropDownOfHostOrganization);
-							clickOn("\""+hostOrganizationName+"\" #xpath=//select[@id='hostOrganization']/option[text()='"+hostOrganizationName+"']");
-							clickOn(xpathDropDownOfHostOrganization);
+						hostOrganizationName=dropDownList.get(dropDownIteration).getText();
+						if(hostOrganizationName.isEmpty()) {
+							continue;
+						}
+						clickOn(xpathDropDownOfHostOrganization);
+						clickOn("\""+hostOrganizationName+"\" #xpath=//select[@id='hostOrganization']/option[text()='"+hostOrganizationName+"']");
+						clickOn(xpathDropDownOfHostOrganization);
 //							dropDownHostOrg.selectByValue(hostOrganizationName);
 //							JavascriptExecutor js = (JavascriptExecutor)driver;
 //							js.executeScript("arguments[0].click();", dropDownHostOrg.selectByValue(dropDownList.get(dropDownIteration)));
-							testStepPassed("Selected drop down value in Host Organization : "+dropDownList.get(dropDownIteration).getText());
-							break;
+						testStepPassed("Selected drop down value in Host Organization : "+dropDownList.get(dropDownIteration).getText());
+						break;
 					}
 				}
 				else {
@@ -391,7 +391,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 		}
 		return hostOrganizationName;
 	}
-	
+
 	public void enterCertRevCodeField(String textField)
 	{
 		try {
@@ -407,7 +407,7 @@ public class PartCertificationPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickClearExistCertRevCodeCheckBox()
 	{
 		try {

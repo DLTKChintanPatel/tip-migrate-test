@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQ_983 extends ApplicationKeywords {
@@ -37,7 +38,7 @@ public class SM_REQ_983 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type", "RI", "ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -59,7 +60,7 @@ public class SM_REQ_983 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save","pageContent");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -83,7 +84,7 @@ public class SM_REQ_983 extends ApplicationKeywords {
 		assertEquals(getSelectedTextFromDropDown("Predisposition"), "RR - Remove and Replace", "Given disposition value is not on the dropdown.");
 				
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Code Usage");
 		ncSetup.subTabCodeUsage("Code Usage");

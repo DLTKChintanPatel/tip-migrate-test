@@ -28,19 +28,13 @@ public class SM_REQ_564 extends ApplicationKeywords {
 		SupplierManagement = new SupplierManagement(obj);
 		nonconformance = new Nonconformance(obj);
 
-		String username = getConfigProperty("UserName"); 
-		String password = getConfigProperty("Password");
-		String loginId = retrieve("LoginId");
-
-		login(username,password);
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails("LogIn Id", loginId);
+		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		nonconformance.selectQueryConditionOption("Equals");
-		nonconformance.insertDataInSearchField(supplierMaster.supplier.toUpperCase());
+		clickOnButton("Find");
 		clickOnButton("Find");
 		verifytheSpecifiedTabisAvailable("Status Update");
 		SupplierManagement.supplierManagementPageNavigation("right");

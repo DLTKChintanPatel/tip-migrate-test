@@ -7,6 +7,52 @@ import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class ReceivingInspection extends ApplicationKeywords {
 
+    //[Start]: Button names
+    public static final String NewButtonTitle = "New";
+    public static final String saveButtonTitle = "Save";
+    public static final String deleteButtonTitle = "Delete";
+    public static final String OkButtonName = "Ok";
+    public static final String clearButtonName = "Clear";
+    public static final String reactivateButtonName = "Reactivate";
+    public static final String yesButtonName = "Yes";
+    //[End]: Button names
+
+    //[Start]: Label Names
+    public static final String clauseIDInputLabel = "Clause ID";
+    public static final String descriptionInputLabel = "Description";
+    //[End]: Label Names
+
+    //[Start]: Tab Names
+    public static final String listTabName = "List";
+    public static final String queryTabName = "Query";
+    public static final String clauseIDTabName = "Clause ID";
+    //[End]: Tab Names
+
+    //[End]: Column Names
+    public static final String clauseIDColumnName = "Clause ID";
+    public static final String descriptionColumnName = "Description";
+    //[End]: Column Names
+
+    //[Start]: Div IDs
+    public static final String divIDreceivingInspectionGridContainer = "receivingInspectionGridContainer";
+    public static final String divIDreceivingInspectionMaintenanceGridContainer = "riMaintenanceGridContainer";
+    public static final String divIDreceivingInspectionCriteriaGridContainer = "receivingInspectionCriteriaGridContainer";
+    public static final String setInspectionParametersPopupDivId = "riinitiationmodal";
+    public static final String popUpDivIDfindPartNumberQuery = "findPartNumberQuery";
+    public static final String addSerialsToAnInspectionPopUpDivId = "riserialnumber";
+    public static final String divIDriSpecificCriteriaListGridContainer = "riSpecificCriteriaListGridContainer";
+    public static final String riClauseGridContainerGridDivId = "riClauseGridContainer";
+    public static final String pageContentDivId = "pageContent";
+    //[End]: Div IDs
+
+    //[Start]: Confirmation messages
+    public static final String deleteRecordConfirmationMessage = "Delete Record?";
+    //[End]: Confirmation messages
+
+    //[Start]: Checkbox name
+    public static final String activeCheckboxName = "Active";
+    //[End]: Checkbox name
+
     BaseClass obj;
     Administration administration;
     Nonconformance nonConformance;
@@ -15,16 +61,6 @@ public class ReceivingInspection extends ApplicationKeywords {
         super(obj);
         this.obj = obj;
     }
-
-    //Start: Process -> Receiving Inspection locators
-    public static final String divIDreceivingInspectionGridContainer = "receivingInspectionGridContainer";
-    public static final String divIDreceivingInspectionMaintenanceGridContainer = "riMaintenanceGridContainer";
-    public static final String divIDreceivingInspectionCriteriaGridContainer = "receivingInspectionCriteriaGridContainer";
-    public static final String setInspectionParametersPopupDivId = "riinitiationmodal";
-    public static final String popUpDivIDfindPartNumberQuery = "findPartNumberQuery";
-    public static final String addSerialsToAnInspectionPopUpDivId = "riserialnumber";
-    public static final String divIDriSpecificCriteriaListGridContainer = "riSpecificCriteriaListGridContainer";
-    //End: Process -> Receiving Inspection locators
 
     /***
      * Click on specific button in warning pop up
@@ -35,13 +71,13 @@ public class ReceivingInspection extends ApplicationKeywords {
         testStepInfo("[Start]: "+getMethodName());
         String checkboxNameLocator = checkboxName+"' checkbox name locator#xpath=//span[normalize-space(text())='" + checkboxName + "']";
         moveToElement(checkboxNameLocator + "/..//span[@class='dx-checkbox-icon']");
-        boolean checkboxStatus = getCheckboxStatus(checkboxNameLocator + "/../..//input", true);
         try{
+            boolean checkboxStatus = getCheckboxStatus(checkboxNameLocator + "/../..//input", true);
             if (checkboxStatus == selectStatus){
                 if (checkboxStatus){
-                    testStepPassed(checkboxName + " Checkbox was already selected.");
+                    testStepPassed("'"+checkboxName + "' Checkbox was already selected.");
                 }else{
-                    testStepPassed(checkboxName + " Checkbox was already unselected.");
+                    testStepPassed("'"+checkboxName + "' Checkbox was already unselected.");
                 }
             } else{
                 clickOnElement(checkboxNameLocator + "/..//span[@class='dx-checkbox-icon']", true, false);
@@ -230,6 +266,30 @@ public class ReceivingInspection extends ApplicationKeywords {
         }finally {
             testStepInfo("[End]: "+getMethodName());
             return isDisplayed;
+        }
+    }
+
+    /***
+     * Verify specific text is available in input field
+     * @param fieldName Field label name
+     * @param isInputField Input field status
+     * @param expectedValue Expected value
+     */
+    public void isSpecificTextAvailableInInputField(String fieldName, boolean isInputField, String expectedValue){
+        testStepInfo("[Start]: "+getMethodName());
+        String inputFieldLocator = "'" + fieldName + "' field locator#xpath=//label[contains(text(),'" + fieldName + "')]/../descendant::input";
+        try{
+            String actualValue = getTextFromElement(inputFieldLocator, isInputField);
+            if(actualValue.trim().equalsIgnoreCase(expectedValue.trim())){
+                testStepPassed("Actual value: " + actualValue +" and Expected value: " + expectedValue+ " are same");
+            }else{
+                testStepFailed("Actual value: " + actualValue +" and Expected value: " + expectedValue+ " are not same");
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+            testStepFailed("" + fieldName + " field is not visible in the page");
+        }finally {
+            testStepInfo("[End]: "+getMethodName());
         }
     }
 }

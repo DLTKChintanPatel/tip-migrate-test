@@ -7,6 +7,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQ_932 extends ApplicationKeywords {
@@ -34,29 +35,27 @@ public class SM_REQ_932 extends ApplicationKeywords {
         codeMaintenance = new CodeMaintenance(obj);
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Disposition Code Relation");
         predispositionValue = getGridColumnValue("ncTypeDispCodeRelationListGridContainer", "Disposition Code")
         +" - "+getGridColumnValue("ncTypeDispCodeRelationListGridContainer", "Description");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
+        clickOnAccessControlTab("Nonconformance");
         nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
         ncSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save", "ncPageContainer");
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", predispositionValue, false);
         clickOnConfigurationButton("Save", "ncPageContainer");
-        ncStatus = nonConformance.getNcStatus();
-        assertEquals(ncStatus, "NEW", "NC Status should be NEW");
+        assertEquals(nonConformance.getNcStatus(), Nonconformance.newStatus, "NC Status should be NEW");
         clickOnButton("Process");
-        ncStatus = nonConformance.getNcStatus();
-        assertEquals(ncStatus, "SPR", "NC Status should be SPR");
+        assertEquals(nonConformance.getNcStatus(), Nonconformance.sprStatus, "NC Status should be SPR");
         clickOnButton("Process");
+        assertEquals(nonConformance.getNcStatus(), Nonconformance.wcaStatus, "NC Status should be WCA");
         clickOnButton("Process");
-        ncStatus = nonConformance.getNcStatus();
-        assertEquals(ncStatus, "WPD", "NC Status should be WPD");
+        assertEquals(nonConformance.getNcStatus(), Nonconformance.wpdStatus, "NC Status should be WPD");
 
         if (nonConformance.testFailure || ncSetup.testFailure) {
             this.testFailure = true;

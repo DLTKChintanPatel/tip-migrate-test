@@ -136,7 +136,9 @@ public class TC005_01 extends ApplicationKeywords{
         testStepInfo("WR-V-35484-0007.07");
         clickOnConfigurationButton("Delete","reporting");
         clickOnConfigurationButton("Save","pageContent");
-        accessControl.clickOnModalButton("Ok");
+        if(waitForElementToBeVisible(accessControl.btn_options, 5)) {
+            accessControl.clickOnModalButton("Ok");
+        }
 
         if(accessControl.testFailure || adminstration.testFailure) {
             this.testFailure = true;

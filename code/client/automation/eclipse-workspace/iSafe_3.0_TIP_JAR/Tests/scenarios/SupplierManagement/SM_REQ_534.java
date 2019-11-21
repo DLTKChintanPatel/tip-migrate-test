@@ -14,35 +14,30 @@ public class SM_REQ_534 extends ApplicationKeywords {
 	SupplierMaster supplierMaster;
 	Administration administration;
 	PartCertificationPage partCertification;
-	
+
 	public SM_REQ_534(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
 	}
-	
+
 	public void sM_REQ_534() {
-		
+
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
 		administration = new Administration(obj);
 		partCertification=new PartCertificationPage(obj);
-				
-	    String tableHeader = retrieve("tableHeader");
-	    String findForm = retrieve("findForm");
-	    String remove = retrieve("remove");
-	    String gridId = retrieve("Grid Id");
-	    	    
-//	    clickOnSideTab("Access Control");
-//		clickOnAccessControlTab("Login Id");	
-//		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
-//		clickOnButton("Ok");
+
+		String tableHeader = retrieve("tableHeader");
+		String findForm = retrieve("findForm");
+		String remove = retrieve("remove");
+		String gridId = retrieve("Grid Id");
+
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
-		waitForLoadingSpinner();
-		
-		clickOnGridRow("smListGridContainer", "4");
+		clickOnButton("Find");
+		accessControl.clickOnExistingGridColumn("Supplier","DEMO-SUPPLIER-1","smListGridContainer");
 		clickOnTab("Part Certification");
 		partCertification.clickAdditionButtonAboveGrid();
 		clickOnConfigurationButton("Query", "findPartQuery");
@@ -51,27 +46,34 @@ public class SM_REQ_534 extends ApplicationKeywords {
 		accessControl.enterQueryDetailsofProjectAccess(tableHeader, txt_Value);
 		clickOnConfigurationButton("Query", "findPartQuery");
 		accessControl.selectProjectClickOK(findForm, "Ok",txt_Value);
-		clickOnFindFormOK();
-		
+		selectDropDownValue("Certified", "T", true, true);
+		selectDropDownValue("Host Organization", "", true, true);
+		clickOnConfigurationButton("Ok", "massUpdate");
+
 		partCertification.clickAdditionButtonAboveGrid();
-		accessControl.enterQueryDetailsofProjectAccess(tableHeader, "SKG001");
+		accessControl.enterQueryDetailsofProjectAccess(tableHeader, "");
 		clickOnConfigurationButton("Query", "findPartQuery");
-		accessControl.selectProjectClickOK(findForm, "Ok", "SKG001");
-		clickOnFindFormOK();
-		
+		String txt_Value1 = supplierMaster.getValueFromQueryList("2");
+		clickOnFindFormQuery();
+		accessControl.enterQueryDetailsofProjectAccess(tableHeader, txt_Value1);
+		clickOnConfigurationButton("Query", "findPartQuery");
+		accessControl.selectProjectClickOK(findForm, "Ok",txt_Value1);
+		selectDropDownValue("Certified", "T", true, true);
+		selectDropDownValue("Host Organization", "", true, true);
+		clickOnConfigurationButton("Ok", "massUpdate");
+
 		supplierMaster.selectMultipleSelectionCheckbox();
 		supplierMaster.verifySelectAllColumnIsAdded();
-		supplierMaster.selectMultipleCheckBox();		
-		
+		supplierMaster.selectMultipleCheckBox();
+
 		supplierMaster.selectMultipleSelectionCheckbox();
 		supplierMaster.singleClickOnSuppilerMasterExistingRow(tableHeader, txt_Value, gridId);
 		supplierMaster.insertOrDeleteButton(remove);
-		supplierMaster.singleClickOnSuppilerMasterExistingRow(tableHeader, "SKG001", gridId);
-
+		supplierMaster.singleClickOnSuppilerMasterExistingRow(tableHeader, txt_Value1, gridId);
 		supplierMaster.insertOrDeleteButton(remove);
-		
+
 		if (accessControl.testFailure || supplierMaster.testFailure || partCertification.testFailure) {
 			this.testFailure = true;
-			}
 		}
+	}
 }

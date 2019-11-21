@@ -3,15 +3,19 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
+import pages.MasterData;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.SupplierManagementModule.*;
 
 public class SM_REQ_495 extends ApplicationKeywords {
 
 	BaseClass obj;
-	Login_Logout login_logout;
 	AccessControl accessControl;
 	SupplierMaster supplierMaster;
+	SupplierManagement supplierManagement;
+	MasterData masterData;
+	Nonconformance nonConformance;
+
 	public SM_REQ_495(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
@@ -21,39 +25,62 @@ public class SM_REQ_495 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
-		clickOnButton("Ok");
+		supplierManagement = new SupplierManagement(obj);
+		masterData = new MasterData(obj);
+		nonConformance = new Nonconformance(obj);
+
+		String CommodityHeaderName= retrieve("CommodityHeaderName");
+		String Approvalstatus= retrieve("Approvalstatus");
+		String Approvalheader=retrieve("Approvalheader");
+		String commoditydrpdown = retrieve("commoditydrpdown");
+		String anothercommoditydrpdown= retrieve("anothercommoditydrpdown");
+
+		String[] commodityCodeList = {commoditydrpdown, anothercommoditydrpdown};
+
+		clickOnSideTab("Master Data");
+		clickOnAccessControlTab("Commodity Code");
+		for (String commodityCode: commodityCodeList) {
+			clickOnTab("Query");
+			masterData.selectDeselectCheckboxInMasterData("", "Active", true);
+			nonConformance.setValueInSpecificField("print-view-container", "Commodity Code", commodityCode, false);
+			clickOnConfigurationButton("Ok", "print-view-container");
+			clickOnTab("List");
+			if (verifyGridIsEmpty(masterData.divIDcommodityCodeListGridContainer) || !commodityCode.equalsIgnoreCase(getGridColumnValue(masterData.divIDcommodityCodeListGridContainer, "Commodity Code", 10))) {
+				clickOnTab("Query");
+				masterData.selectDeselectCheckboxInMasterData("", "Active", false);
+				nonConformance.setValueInSpecificField("print-view-container", "Commodity Code", commodityCode, false);
+				clickOnConfigurationButton("Ok", "print-view-container");
+				clickOnTab("List");
+				if (verifyGridIsEmpty(masterData.divIDcommodityCodeListGridContainer) || !commodityCode.equalsIgnoreCase(getGridColumnValue(masterData.divIDcommodityCodeListGridContainer, "Commodity Code", 10))) {
+					clickOnConfigurationButton("New", "pageContent");
+					masterData.setValueInSpecificField("print-view-container", "Commodity Code", commodityCode, false);
+					clickOnConfigurationButton("Save", "pageContent");
+				} else {
+					clickOnButton("Reactivate");
+				}
+			}
+		}
+
 		clickOnSideTab("Supplier Management");
-		clickOnAccessControlTab("Supplier Master");	
-		supplierMaster.clickOnDropdownBox("-3");
+		clickOnAccessControlTab("Supplier Master");
 		supplierMaster.selectDropdownValueinSuppilerManagement("-3", "Commodity Code");
-		supplierMaster.clickOnDropdownBox("-2");
 		supplierMaster.selectDropdownValueinSuppilerManagement("-2", "Which is not blank");
 		clickOnButton("Find");
+		clickOnButton("Find");
+		clickOnGridRow("smListGridContainer", "5");
 		clickOnTab("Commodity Status");
+		supplierManagement.deleteExistingGridRows("smCommodityGridContainer");
 
-		int noOfRecords=15;
-		for(int i=1;i<=noOfRecords;i++)
-		{	
-				supplierMaster.insertOrDeleteButton("plus");
-				supplierMaster.clickOnCommodityDropdownBoxIcon("dx-dropdowneditor-icon");
-				supplierMaster.clickOnCommodityDropdownBox(""+i+"");
-				supplierMaster.clickOnCommodityTab("4" );
-				supplierMaster.clickOnCommodityDropdownBoxIcon("dx-dropdowneditor-icon");
-				supplierMaster.clickOnCommodityDropdownBox(""+i+"");
-				supplierMaster.clickOnCommodityTab("3" );
+		int noOfRecords=2;
+		for(String commodity : commodityCodeList)
+		{
+			supplierManagement.Addcomoditydropdownandsupplierstatus(commodity, CommodityHeaderName, Approvalstatus, Approvalheader);
 		}
-	
-	
-	clickOnButton("Save");
-	supplierMaster.calGridcontainingRecords(noOfRecords);
+		String[] gridcolumnValue = getAllGridColumnValue("smCommodityGridContainer", "Commodity Code");
+		assertEquals(String.valueOf(gridcolumnValue.length), "2", "Commodity status grid should contains two rows");
 
-
-
-	if (login_logout.testFailure || accessControl.testFailure || supplierMaster.testFailure) {
-		this.testFailure = true;
+		if (accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure || masterData.testFailure) {
+			this.testFailure = true;
 		}
 	}
 }

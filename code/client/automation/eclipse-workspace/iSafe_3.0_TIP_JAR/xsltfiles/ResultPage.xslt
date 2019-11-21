@@ -76,6 +76,11 @@
 				<font class="ReportInfo"><xsl:value-of select="@Message" /></font>
 			</td>
 			</xsl:if>
+			<xsl:if test="@Status='Skip'">
+			<td style='width: 80%'>
+				<font class="ReportSkip"><xsl:value-of select="@Message" /></font>
+			</td>
+			</xsl:if>
 		</tr>
 		<xsl:if test="@Status='Fail'">
 			<tr>
@@ -100,6 +105,17 @@
 			</tr>
 		</xsl:if>
 		<xsl:if test="@Status='Info'">
+			<tr>
+				<td style='width: 10%'></td>
+				<td style='width: 80%'></td>
+				<td style='width: 10%'>     
+					<xsl:if test="@ScreenShotName!=''">
+						<a href="{@ScreenShotName}.png"> <img src="{@ScreenShotName}.png" width="100" height="150"/> </a>
+					</xsl:if>
+				</td>
+			</tr>
+		</xsl:if>
+		<xsl:if test="@Status='Skip'">
 			<tr>
 				<td style='width: 10%'></td>
 				<td style='width: 80%'></td>

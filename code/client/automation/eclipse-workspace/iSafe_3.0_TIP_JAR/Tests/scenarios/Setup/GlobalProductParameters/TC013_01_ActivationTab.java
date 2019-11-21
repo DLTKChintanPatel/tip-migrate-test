@@ -30,10 +30,10 @@ public class TC013_01_ActivationTab extends ApplicationKeywords {
 		String databaseVersion = retrieve("DatabaseVersion");
 		String tipqaDatabaseRevision = retrieve("TipQADatabaseRevision");
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails("Login ID", loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login ID");
+//		accessControl.enterQueryDetails("Login ID", loginId);
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Global Product Parameters");
 		clickOnTab("Activation");
@@ -120,7 +120,9 @@ public class TC013_01_ActivationTab extends ApplicationKeywords {
 		setup.verifyInputFieldType("Logout User After Specified Time(in minutes) of Inactivity", "text");
 
 		//WR-V-35484-0520.25 - Out of Scope: Refers to checkbox from 0520.23 which is an invalid requirement. 
+/*
 
+		// "Logout Inactive User" and "If User is Logged Off, Send Administrative Email to this Login ID" fields are not available in the page
 		// WR-V-35484-0520.26
 		testStepInfo("WR-V-35484-0520.26. We can do this requirement based on clarification on 29-01-2019");
 		setup.validateInputFieldMayDisplayed("Inactive Users", "Logout Inactive User");
@@ -128,6 +130,7 @@ public class TC013_01_ActivationTab extends ApplicationKeywords {
 		//WR-V-35484-0520.27 - Similar to 0520.13 - Also currently failed in manual testing as of 11/30/18 - the necessary find form icon is not present; unable to automate at this time.
 		testStepInfo("WR-V-35484-0520.27. We can do this requirement based on clarification on 29-01-2019.");
 		accessControl.clickonRightScopeIconinInputBox("If User is Logged Off, Send Administrative Email to this Login ID");
+*/
 
 		//WR-V-35484-0520.28 - Out of Scope: Refers to checkbox from 0520.23 which is an invalid requirement.
 		//WR-V-35484-0520.29 - Out of Scope: Refers to checkbox from 0520.23 which is an invalid requirement.

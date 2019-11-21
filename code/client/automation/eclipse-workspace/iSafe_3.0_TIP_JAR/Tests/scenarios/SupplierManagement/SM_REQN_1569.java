@@ -25,25 +25,17 @@ public class SM_REQN_1569 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		supplierManagement =new SupplierManagement(obj);
 
-
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-
 //		clickOnSideTab("Access Control");
 //		clickOnAccessControlTab("LogIn Id");
 //		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 //		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-//		waitTime(2);
 		clickOnButton("Find");
-		clickOnButton("Find");
-		filterGridColumn("Supplier", SupplierMaster.supplier);
 		clickOnGridRow("smListGridContainer", "1");
-		/*waitLoadingSpinExist();*/
 		clickOnTab("Part Status");
 		supplierManagement.navigatedTabCheck("Part Status");
-		//supplierManagement.deleteDetailsinGrid();
+		supplierManagement.deleteDetailsinGrid();	
 		supplierManagement.insertOrDeleteButton("plus", "SMPartStatusParentId");
 		clickOnButton("Query");
 		clickOnGridRow("partNumberListGridContainer","2");

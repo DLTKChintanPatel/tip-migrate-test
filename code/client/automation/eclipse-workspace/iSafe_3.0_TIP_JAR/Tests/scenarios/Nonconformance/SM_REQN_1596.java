@@ -8,6 +8,7 @@ import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQN_1596 extends ApplicationKeywords{
 	
@@ -57,14 +58,14 @@ public class SM_REQN_1596 extends ApplicationKeywords{
 			accessControl.enterQueryDetails(loginIdFieldName, loginId);
 			clickOnButton("Ok");
     		clickOnSideTab("Nonconformance");
-    		clickOnAccessControlTab("NC Type Setup");
+    		clickOnAccessControlTab(GOR.ncTypeSubMenu);
     		nonconformance.ncTypesDataCheck(ncName, value1, ncName1, value5, value2, value);
     		nonconformance.clickOnNonConformanceExistingRow(headerName, expectedResult, id);
     		nonconformance.textvalues();
     		logout();
     		login(username, password);
     		clickOnSideTab("Nonconformance");
-    		clickOnAccessControlTab("NC Type Setup");
+    		clickOnAccessControlTab(GOR.ncTypeSubMenu);
     		nonconformance.clickOnNonConformanceExistingRow(headerName, expectedResult, id);
     		nonconformance.textvalues();
     		nonconformance.clickOnNonConformanceExistingRow(headerName, expectedResult2, id);
