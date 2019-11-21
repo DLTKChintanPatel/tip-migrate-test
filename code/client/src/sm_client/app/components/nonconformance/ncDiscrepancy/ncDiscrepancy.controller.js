@@ -58,6 +58,7 @@ class ncDiscrepancyController extends NonconformanceController {
             this.domain.clear();
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType( this.nctypesetupdomain.ncType );
+            this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
         }
         this.creatingNC = false;
         this.caChanged = new Set();
@@ -1674,6 +1675,7 @@ class ncDiscrepancyController extends NonconformanceController {
                         this.domain.setNcData(this.ncData);
                         this.ncType = data.data.ncType;
                         this.domain.setNcType(  this.ncType );
+                        this.domain.ncTypeObject = this.ncType;
                         this.dataService.tempNcType = this.ncType;
                         this.dataService.tempNcData = this.ncData;
                         this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
@@ -1800,6 +1802,7 @@ class ncDiscrepancyController extends NonconformanceController {
             }
             if ( pass ) {
                 this.domain.setNcType( ncType );
+                this.domain.ncTypeObject = ncType;
                 this.dataService.tempNcType = this.ncType;
                 this.dataService.tempNcData = this.ncData;
                 this.dataService.tempNcData.ncLetter = this.ncLineItem.ncLetter;
@@ -2633,6 +2636,7 @@ class ncDiscrepancyController extends NonconformanceController {
         // this.saveNcType().then( success => {
         //     if (success) {
         this.domain.setNcType(this.nctypesetupdomain.ncType);
+        this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
         this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
@@ -3163,7 +3167,9 @@ class ncDiscrepancyController extends NonconformanceController {
                         // this.updateMemosTextForLetter();
                     }
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -3181,7 +3187,9 @@ class ncDiscrepancyController extends NonconformanceController {
                     if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (this.ncRecord) {
+                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        }
                     }
                     doLogout = false;
                     //}, () => {

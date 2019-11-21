@@ -1,4 +1,4 @@
-// LINT_TAG 453D17FF5C66AF88844BE6C6296AEB68AAF4A66A45EF376AB9668020DD18C008
+// LINT_TAG A243C5A703CCD148152F0D8F4D242905CB1AE9E6878CC263802F51A86A6D8A77
 'use strict';
 import $log from 'hlog';
 import ComponentController from './../../components.controller';
@@ -238,6 +238,10 @@ class LoginIdController extends ComponentController {
     }
 
     saveData() {
+        if ((!this.domain.securityGroupGridData || !this.domain.securityGroupGridData.length) && (this.domain.currentBusinessUnitDetail.allowBuAccessValue == true)) {
+            this.messageDialogBoxService.show(this.vari[0].PLEASE_ENTER_A_VALID_SECURITY_GROUP_BEFORE_CONTINUING, this.enums.MESSAGE_DIALOG_BOX.OK);
+            return;
+        }
         if ((this.domain.loginIdDataModified || this.domain.currentBusinessUnitDataModified || this.domain.countryCodeDataModified)) {
             this.saveLoginIdData();
         }
