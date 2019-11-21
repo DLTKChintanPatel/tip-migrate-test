@@ -1,4 +1,4 @@
-// LINT_TAG BF1B673B705C4D34C39E5F45F4CA9FB221D3EA29F8A8B6E53E91CC177F8428B0
+// LINT_TAG E8D57D02FEF8DEA752502AE46FE780ABD85AD5B918A59A86D73C60F4D1E2C561
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -444,8 +444,12 @@ public class ConfigurationService {
                 response.setgAppClass(surveyClass);
             }
         }
-        response.setIsSuccess(false);
-        response.setMessage("SURVEY_NOT_FOUND");
+        
+        if(surveyApprovalList.size() == 0){
+            response.setIsSuccess(false);
+            response.setMessage("SURVEY_NOT_FOUND");
+        }
+               
         return response;
     }
 

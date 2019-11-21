@@ -1,47 +1,42 @@
-// LINT_TAG 9ECD6090AA7235C96378A759634453619FC1FEDAB629E291C2EEE70ABBF517F7
+// LINT_TAG D078477CF4130D89AEACA12C65B32E10B5C4FCB8D8E9FF54E0CD5CA1A45D4419
 package com.tiptech.tipqadatamodel.dto;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import com.tiptech.tipqadatamodel.dao.GWorkOrdersWithPartDescription;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
-
-import java.math.BigDecimal;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
-@Getter
-@Setter
-@NoArgsConstructor
 public class TCMWORelationDTO extends TCMWORelationChildDTO {
-    private long id;
+    private long tcmWoRelationPk;
     @JsonProperty(value = "parentWorkOrder")
     private String parentName;
     @JsonProperty(value = "revisedBy")
     private String author;
     @JsonProperty(value = "revisedAt")
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date authoredAt;
-
+    
+    public TCMWORelationDTO() { 
+    } 
+    
     public TCMWORelationDTO(TCMWORelation e) {
-        setId(e.getId());
-        setParentName(e.getParentName());
-        setChildName(e.getChildName());
-        setPartNumber(e.getPartNumber());
-        setDescription(e.getDescription());
-        setQuantity(new BigDecimal(e.getQuantity()));
-        setScheduledDate(e.getScheduledDate());
-        setReleaseDate(e.getReleaseDate());
-        setAuthor(e.getAuthor());
-        setAuthoredAt(e.getAuthoredAt());
-        setActive(e.getActive());
+        super(e);
+        this.tcmWoRelationPk = e.getTcmWoRelationPk();
+        this.parentName = e.getParentName();
+        this.author = e.getAuthor();
+        this.authoredAt = e.getAuthoredAt();
     }
 
     public void setParent(GWorkOrders parent) {
         setParentName(parent.getWorkOrder());
     }
-
+    
     public void setChild(GWorkOrdersWithPartDescription child) {
         setChildName(child.getWorkOrder());
         setPartNumber(child.getPartNumber());
@@ -49,5 +44,37 @@ public class TCMWORelationDTO extends TCMWORelationChildDTO {
         setQuantity(child.getOrderQty());
         setScheduledDate(child.getSchCompleteDate());
         setReleaseDate(child.getJobdate());
+    }
+
+    public long getTcmWoRelationPk() {
+        return tcmWoRelationPk;
+    }
+
+    public void setTcmWoRelationPk(long tcmWoRelationPk) {
+        this.tcmWoRelationPk = tcmWoRelationPk;
+    }
+
+    public String getParentName() {
+        return parentName;
+    }
+
+    public void setParentName(String parentName) {
+        this.parentName = parentName;
+    }
+
+    public String getAuthor() {
+        return author;
+    }
+
+    public void setAuthor(String author) {
+        this.author = author;
+    }
+
+    public Date getAuthoredAt() {
+        return authoredAt;
+    }
+
+    public void setAuthoredAt(Date authoredAt) {
+        this.authoredAt = authoredAt;
     }
 }

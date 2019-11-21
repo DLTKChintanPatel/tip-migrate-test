@@ -6,13 +6,13 @@
     <class name="com.tiptech.tipqadatamodel.domain.TCMAllocationStatus"
            table="TCM_ALLOC_STAT">
 
-        <id name="pk" type="long">
+        <id name="tcmAllocStatPk" type="long">
             <column name="TCM_ALLOC_STAT_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">TCM_ALLOC_STAT_SEQ</param>
             </generator>
         </id>
-        <property name="title" type="string">
+        <property name="allocStatus" type="string">
             <column length="20" name="ALLOCATION_STATUS" not-null="true"/>
         </property>
         <property name="description" type="string">

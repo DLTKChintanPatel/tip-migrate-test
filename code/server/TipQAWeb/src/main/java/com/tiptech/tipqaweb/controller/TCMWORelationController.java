@@ -1,109 +1,91 @@
-// LINT_TAG 8E64301EBDC1B45BE4613B4E548E10A23DD5076A0B1FECEE91D9454E08CC79A8
+// LINT_TAG A8A154A1CC7EF015B63CEE1454BEEC753597F7FDCA738D14510DFA5C03692036
 package com.tiptech.tipqaweb.controller;
 
 // import com.tiptech.tipqadatamodel.dto.*;
 import com.tiptech.tipqadatamodel.dto.TCMWOChildRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationsRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWOValidateRequestDTO;
-import com.tiptech.tipqadatamodel.dto.TCMWOPatchRequestDTO;
-import com.tiptech.tipqadatamodel.dto.ResponseDTO;
-import com.tiptech.tipqaservices.error.ResourceNotFound;
+import com.tiptech.tipqadatamodel.dto.TCMWOPatchRelationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOPatchRelationsResponseDTO;
+import com.tiptech.tipqadatamodel.util.EnumTypes;
+import com.tiptech.tipqaservices.dto.TCMWORelationChildResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMWORelationsResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMWOValidateResponseDTO;
 import com.tiptech.tipqaservices.service.TCMWORelationsService;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import com.tiptech.tipqaweb.controller.codemaintenance.TCMInventoryStatusController;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.ResponseEntity;
-import org.springframework.stereotype.Controller;
-import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
+import org.apache.logging.log4j.LogManager;
 import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.ResponseBody;
-
-import java.util.List;
-import java.util.Objects;
+import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RestController;
 
 
-@Controller
-@ResponseBody
-@RequestMapping(value = "tcm/proc/woRelation")
+@RestController(value = "TCMWORelationController")
 public class TCMWORelationController {
-    private final TCMWORelationsService service;
-    private final Logger logger;
-
+    
+    final static org.apache.logging.log4j.Logger logger = LogManager.getLogger(TCMInventoryStatusController.class);
+    
     @Autowired
-    TCMWORelationController(TCMWORelationsService service) {
-        this.service = service;
-        this.logger = LoggerFactory.getLogger(TCMWORelationController.class);
-    }
-
-    @PutMapping(path = "getChildWorkOrder")
-    public ResponseEntity getChildWorkOrder(@RequestBody TCMWOChildRequestDTO request) {
+    private TCMWORelationsService TCMWORelationsService;
+    
+    @RequestMapping(value = "/tcm/proc/woRelation/getRelationsList", method = RequestMethod.PUT)
+    public TCMWORelationsResponseDTO getRelationsList(@RequestBody TCMWORelationsRequestDTO request) {
+        TCMWORelationsResponseDTO response = null;
         try {
-            final TCMWORelationChildDTO response = service.getByChild(request.getChildIdentifier());
-
-            if (Objects.isNull(response)) {
-                return ResponseEntity.status(404).body(null);
+            if (request != null && request.validate()) {
+                response = TCMWORelationsService.getRelationsList(request);
             }
-            return ResponseEntity.status(200).body(new ResponseDTO<>(response));
-        } catch (ResourceNotFound e) {
-            logger.error(e.getMessage());
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
+            response = new TCMWORelationsResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
-
-    @PutMapping(path = "getRelationsList")
-    public ResponseEntity getRelationsList(@RequestBody TCMWORelationsRequestDTO request) {
+    
+    @RequestMapping(value = "/tcm/proc/woRelation/getChildWorkOrder", method = RequestMethod.PUT)
+    public TCMWORelationChildResponseDTO getChildWorkOrder(@RequestBody TCMWOChildRequestDTO request) {
+        TCMWORelationChildResponseDTO response = null;
         try {
-            return ResponseEntity.status(200).body(
-                    new ResponseDTO<>(
-                            service.getRelationsList(
-                                    request.getParentIdentifier(),
-                                    "A".equals(request.getrStatus()
-                                    )
-                            )
-                    )
-            );
+            if (request != null && request.validate()) {
+                response = TCMWORelationsService.getByChild(request);
+            }
         } catch (Exception e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
+            response = new TCMWORelationChildResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
-    @PutMapping("validateRelation")
-    public ResponseEntity validateRelation(@RequestBody TCMWOValidateRequestDTO request) {
+    @RequestMapping(value = "/tcm/proc/woRelation/validateRelation", method = RequestMethod.PUT)
+    public TCMWOValidateResponseDTO validateRelation(@RequestBody TCMWOValidateRequestDTO request) {
+        TCMWOValidateResponseDTO response = null;
         try {
-            return ResponseEntity.status(200).body(
-                    new ResponseDTO<>(
-                            service.validate(
-                                    request.getParent(),
-                                    request.getChild(),
-                                    "A".equals(request.getrStatus())
-                            )
-                    )
-            );
-        } catch (Error e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
+            if (request != null && request.validate()) {
+                response = TCMWORelationsService.validate(request);
+            }
+        } catch (Exception e) {
+            response = new TCMWOValidateResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 
-    @PutMapping("patchRelations")
-    public ResponseEntity patchRelations(@RequestBody List<TCMWOPatchRequestDTO> request) {
+    @RequestMapping(value = "/tcm/proc/woRelation/patchRelations", method = RequestMethod.PUT)
+    public TCMWOPatchRelationsResponseDTO patchRelations(@RequestBody TCMWOPatchRelationsRequestDTO request) {
+        TCMWOPatchRelationsResponseDTO response = null;
         try {
-            service.patchRelations(request);
-            return ResponseEntity.status(200).body(new ResponseDTO<>());
-        } catch (Error e) {
-            logger.error(e.getMessage(), e);
-            return ResponseEntity.status(200)
-                    .body(new ResponseDTO(e));
+            if (request != null && request.validate()) {
+                response = TCMWORelationsService.patchRelations(request);
+            }
+        } catch (Exception e) {
+            response = new TCMWOPatchRelationsResponseDTO();
+            response.setMessageType(EnumTypes.MESSAGE_TYPE.ERROR);
+            response.setMessage(e.getMessage());
         }
+        return response;
     }
 }

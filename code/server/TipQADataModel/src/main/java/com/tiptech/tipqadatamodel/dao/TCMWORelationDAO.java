@@ -1,33 +1,25 @@
-// LINT_TAG AB7B206ED18BD3A3667372FEC7492870E00361D8B28BA307A90FBA41A7F50B02
+// LINT_TAG 8CAD5662AD7FF1A0FE7F254A1093FD884A34942982EA792298C84FF1FF05D473
 package com.tiptech.tipqadatamodel.dao;
 
+import com.tiptech.tipqadatamodel.dao.BaseDAO.ConditionType;
+import com.tiptech.tipqadatamodel.dao.BaseDAO.QueryCondition;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
+import java.util.ArrayList;
 import org.hibernate.SQLQuery;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
 import java.util.List;
 
-@Repository
+@Repository(value = "TCMWORelationDAO")
 @Transactional
-@SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
-public class TCMWORelationDAO {
-    private static final Logger logger = LogManager.getLogger(TCMWORelationDAO.class);
-    private final SessionFactory factory;
+public class TCMWORelationDAO extends BaseDAO {
 
     @Autowired
-    public TCMWORelationDAO(SessionFactory factory) {
-        this.factory = factory;
-    }
+    private SessionFactory factory;
 
     Session getSession() {
         return factory.getCurrentSession();
@@ -70,69 +62,27 @@ public class TCMWORelationDAO {
         }
     }
 
-    public List<TCMWORelation> getRelationsList(String parent, boolean active, List<String> businessUnits) {
-        if (businessUnits.isEmpty()) {
-            throw new IllegalArgumentException("Business Unit can't be empty");
-        }
-
-        CriteriaBuilder b = getCriteriaBuilder();
-        CriteriaQuery<TCMWORelation> c = b.createQuery(TCMWORelation.class);
-        Root<TCMWORelation> r = c.from(TCMWORelation.class);
-
-        Query<TCMWORelation> q = getSession().createQuery(
-                c.select(r).where(
-                        b.equal(r.get("parentName"), parent),
-                        b.equal(r.get("active"), active ? "A":"I"),
-                        r.get("businessUnit").in(businessUnits)
-                )
-        );
-
-        logger.debug("sending query to store");
-        logger.debug(q.getQueryString());
-
-        return q.getResultList();
+    public List<TCMWORelation> getRelationsList(String parent, String active, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "parentName", parent));
+        conditions.add(new QueryCondition(ConditionType.EQ, "active", active));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TCMWORelation.class, conditions);
     }
 
-    public TCMWORelation getRelation(String parent, String child, boolean active, List<String> businessUnits) {
-        if (businessUnits.isEmpty()) {
-            throw new IllegalArgumentException("Business Unit can't be empty");
-        }
-
-        CriteriaBuilder b = getCriteriaBuilder();
-        CriteriaQuery<TCMWORelation> c = b.createQuery(TCMWORelation.class);
-        Root<TCMWORelation> r = c.from(TCMWORelation.class);
-
-        Query<TCMWORelation> q = getSession().createQuery(
-                c.select(r).where(
-                        b.equal(r.get("parentName"), parent),
-                        b.equal(r.get("childName"), child),
-                        b.equal(r.get("active"), active ? "A": "I"),
-                        r.get("businessUnit").in(businessUnits)
-                )
-        );
-
-        logger.debug("sending query to store");
-        logger.debug(q.getQueryString());
-
-        return getSingleOrNull(q);
+    public TCMWORelation getRelation(String parent, String child, String active, List<String> businessUnitList) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "parentName", parent));
+        conditions.add(new QueryCondition(ConditionType.EQ, "active", active));
+        conditions.add(new QueryCondition(ConditionType.EQ, "childName", child));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return querySingle(TCMWORelation.class, conditions);
     }
     
     public TCMWORelation getRelationByChildName(String child) {
-        CriteriaBuilder builder = getCriteriaBuilder();
-        CriteriaQuery <TCMWORelation> crQuery = builder.createQuery(TCMWORelation.class);
-        Root <TCMWORelation> root = crQuery.from(TCMWORelation.class);
-        
-        Query<TCMWORelation> query = getSession().createQuery(
-                crQuery.select(root).where(
-                        builder.equal(root.get("childName"), child)
-                )
-        );
-        
-        logger.debug("sending query to store");
-        logger.debug(query.getQueryString());
-
-        return getSingleOrNull(query);
-        
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "childName", child));
+        return querySingle(TCMWORelation.class, conditions);
     }
 
     public TCMWORelation createRelation(TCMWORelation e) {
@@ -145,17 +95,9 @@ public class TCMWORelationDAO {
         return e;
     }
 
-     public TCMWORelation deleteRelation(TCMWORelation e) {
+    public TCMWORelation deleteRelation(TCMWORelation e) {
         getSession().delete(e);
         return e;
-    }
-    
-    <T> T getSingleOrNull(Query<T> query) {
-        try {
-            return query.getSingleResult();
-        } catch (Exception e) {
-            return null;
-        }
     }
 }
 

@@ -1,4 +1,4 @@
-// LINT_TAG 7BC24B561BDAD1B6BC1C1295957804A984E41D4A4EEFE4FEDC35537FC88CCF28
+// LINT_TAG 4686B8E4BEE1A75EE77A0E4979EB8356E9F18E4AB9B26116AD01F5DB1718614A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -22,6 +22,8 @@ public class PurchasingDetailClause extends DomainBase {
     private long attachmentGrp;
     private long riPoLineItemClausePk;
     private long shipmentNumber;
+    private long releaseNumber;
+    private long poLine;
     
     public PurchasingDetailClause(Object[] queryResult) {
         this.businessUnit = (String)queryResult[0];
@@ -38,6 +40,8 @@ public class PurchasingDetailClause extends DomainBase {
         }
         this.riPoLineItemClausePk = ((BigDecimal)queryResult[6]).longValue();
         this.shipmentNumber = ((BigDecimal)queryResult[7]).longValue();
+        this.poLine = ((BigDecimal)queryResult[8]).longValue();
+        this.releaseNumber = ((BigDecimal)queryResult[9]).longValue();
     }
     
     public PurchasingDetailClause(String businessUnit, String clauseCode, String origBusinessUnit, String clauseDesc, long clauseMtsn, long attachmentGrp, long riPoLineItemClausePk, long shipmentNumber) {
@@ -114,5 +118,20 @@ public class PurchasingDetailClause extends DomainBase {
     public void setShipmentNumber(long shipmentNumber) {
         this.shipmentNumber = shipmentNumber;
     }
-        
+
+    public long getReleaseNumber() {
+        return releaseNumber;
+    }
+
+    public void setReleaseNumber(long releaseNumber) {
+        this.releaseNumber = releaseNumber;
+    }
+
+    public long getPoLine() {
+        return poLine;
+    }
+
+    public void setPoLine(long poLine) {
+        this.poLine = poLine;
+    }
 }
