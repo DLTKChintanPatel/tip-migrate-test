@@ -29,6 +29,7 @@ class PlanningApprovalTypeFormViewService {
                 "alignment":    'center',
                 "dataField":    'asmntOrder',
                 "caption":      lang.ASSIGN_ORDER,
+                'dataType':     'number',
                 "allowEditing": true
             },
             {
@@ -49,10 +50,9 @@ class PlanningApprovalTypeFormViewService {
                 "alignment":    'center',
                 "dataField":    'dateModified',
                 "caption":      lang.DATE_REVISED,
-                "format":       'MM/dd/yyyy hh:mm',
                 "allowEditing": false,
                 "cssClass":     'readonly',
-                'dataType':     'date'
+                'dataType':     'datetime'
             },
 
         ];
