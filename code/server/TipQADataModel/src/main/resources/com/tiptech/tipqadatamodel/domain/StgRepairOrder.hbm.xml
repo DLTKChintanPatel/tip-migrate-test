@@ -82,7 +82,7 @@
         <property name="hostLastImportDate" type="timestamp">
             <column name="HOST_LAST_IMPORT_DATE" length="8"/>
         </property>
-        <property name="hostMrpType" type="string" not-null="true">
+        <property name="hostMrpType" type="string">
             <column name="HOST_MRP_TYPE" length="12"/>
         </property>
         <property name="hostOrganization" type="string">
