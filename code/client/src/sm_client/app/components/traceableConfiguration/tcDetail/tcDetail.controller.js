@@ -1684,6 +1684,9 @@ class TcDetailController extends TraceableConfigurationController {
         gridInstance.columnOption( "traceCode", "caption", !activateMassUpdate ? this.vari[0].TRACE_CODE : this.vari[0].LOWER_LEVEL_TRACE_CODE );
         gridInstance.endUpdate();
         this.massDataEntry = true;
+        if( activateMassUpdate ) {
+            this.tcLowerLevelList =[];
+        }
     }
 
     getSnSetUp () {
