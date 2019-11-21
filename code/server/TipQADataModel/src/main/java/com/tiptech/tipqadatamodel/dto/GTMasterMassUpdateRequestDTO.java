@@ -1,3 +1,4 @@
+// LINT_TAG D8BB5335066D650EF89600C68857F36EE8E509BBD944191A4DE77FA8D0F1BDE0
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -17,12 +18,14 @@ public class GTMasterMassUpdateRequestDTO {
     private boolean customerClean;
     private boolean stockRoomLocationClean;
     private boolean partNumClean;
+    private boolean assetFamilyClean;
     private String owningContract;
     private String contractAuthDoc;
     private Date contractAuthDate;
     private String owningOrganization;
     private String location;
     private String partNumber;
+    private String assetFamily;
 
     public List<GtMaster> getSelectedGtMasters() {
         return selectedGtMasters;
@@ -127,5 +130,22 @@ public class GTMasterMassUpdateRequestDTO {
     public void setPartNumber(String partNumber) {
         this.partNumber = partNumber;
     }
-           
+
+    public boolean isAssetFamilyClean() {
+        return assetFamilyClean;
+    }
+
+    public void setAssetFamilyClean(boolean assetFamilyClean) {
+        this.assetFamilyClean = assetFamilyClean;
+    }
+
+    public String getAssetFamily() {
+        return assetFamily;
+    }
+
+    public void setAssetFamily(String assetFamily) {
+        this.assetFamily = assetFamily;
+    }
+    
+    
 }

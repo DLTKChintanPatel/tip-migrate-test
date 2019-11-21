@@ -1,4 +1,4 @@
-// LINT_TAG 3B6967A3A70300E74436778A08B209B4514ED8BA0C4ADE97DE44F22ECE2AFD9
+// LINT_TAG ED9B8B0CA6C7DC3E76036DD3E484834B17FE7F0D7F2C39CEA3993CF9C8BAFC10
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -365,7 +365,11 @@ public class GtMasterDAO extends BaseDAO {
                 }else if(!StringHelper.isNullorEmpty(request.getPartNumber())){
                     gtMasterData.setPartNumber(request.getPartNumber());
                 }
-                
+                if(request.isAssetFamilyClean()) {
+                    gtMasterData.setToolFamily("");
+                } else if(!StringHelper.isNullorEmpty(request.getAssetFamily())) {
+                    gtMasterData.setToolFamily(request.getAssetFamily());
+                }
 
                 gtMasterData.setDateModified(dateUtils.getCurrentDBDate());
                 gtMasterData.setWhoModified(revisedBy);
