@@ -1,7 +1,9 @@
-// LINT_TAG 58A69B7E0B54E4756B80668322E3003CCEBD535EA5F9F0BF37AF613CC8EA289F
+// LINT_TAG 119E4385EA4972FAF94C0EB25EE53E266037E32DF419E3337D54A3300E0C69C1
 
 'use strict';
 import ChPersonOrApprovalGroupController from '../chPersonOrApprovalGroup.controller';
+import { openLoginIdFindForm } from '../../../common/loginIdFindForm/loginIdFindForm.controller';
+import { openDepartmentFindForm } from '../../../common/departmentFindForm/departmentFindForm.controller';
 
 class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupController {
     constructor ( dataService, chPersonOrApprovalGroupDomain, chPersonOrApprovalGroupService, chPersonOrApprovalGroupQueryService, $state, $stateParams, $q, $scope, messageDialogBoxService) {
@@ -79,6 +81,30 @@ class ChPersonOrApprovalGroupQueryController extends ChPersonOrApprovalGroupCont
             },
             "approvalGroup": {}
         };
+    }
+
+    openLoginIdFindForm() {
+        openLoginIdFindForm(this, false);
+        angular.element('#loginIdQuery').modal('show');
+    }
+
+    loginIdFindFormGridClickOK(rows) {
+        angular.element('#loginIdQuery').modal('hide');
+        if (rows && rows[0] && rows[0].loginId) {
+            this.domain.query.person.loginId = rows[0].loginId;
+        }
+    }
+
+    openDepartmentFindForm() {
+        angular.element('#departmentQuery').modal('show');
+        openDepartmentFindForm(this);
+    }
+
+    departmentFindFormGridClickOK(selectedRows) {
+        if (selectedRows && selectedRows[0] && selectedRows[0].deptNumber) {
+            this.domain.query.person.deptNum = selectedRows[0].deptNumber;
+        }
+        angular.element('#departmentQuery').modal('hide');
     }
 }
 
