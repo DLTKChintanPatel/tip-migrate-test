@@ -241,10 +241,10 @@
                     </div>
                 </div> 
                 <div class="row">
-                    <div class="col-xs-12" style="height: 300px">
+                    <div class="col-xs-12">
                         <tipgrid 
                             gridcontainer= "vm.gtCriteriaGridContainer" 
-                            gridconfig= "vm.gtToolCriteriaGridConfig" 
+                            gridconfig= "vm.gtToolCriteriaGridConfigForTool" 
                             results= "vm.gtToolCriteriaGridData" 
                             gridcanedit= "vm.gtToolCriteriagridCanEdit"
                             lang= "vm.vari[0]"
@@ -253,7 +253,7 @@
                     </div>
                 </div>   
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-12" style="height: 300px">
+                    <div class="col-sm-12">
                         <tipgrid 
                             gridcontainer= "vm.gtToolUsageGridContainer" 
                             gridconfig= "vm.gtToolUsageGridConfiguration" 
@@ -265,7 +265,7 @@
                     </div>
                 </div>
                 <div class="row margin-btn-rows">
-                    <div class="col-sm-12" style="height: 300px">
+                    <div class="col-sm-12">
                         <label>Required Tools Listing</label>
                         <tipgrid
                          gridcontainer="vm.gtToolListingGridContainer"
@@ -279,7 +279,7 @@
                 </div>
            </div>
            <div class="modal-footer">
-                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteTool()" >{{vm.vari[0].DELETE_SELECTED_TOOLS }}</button>
+                <button type="button" class="btn btn-sm btn-primary" ng-click="vm.deleteToolNumEntered()" >{{vm.vari[0].DELETE_SELECTED_TOOLS }}</button>
                 <!-- ng-disabled="vm.recordIsViewOnly" -->
                 <button type="button" class="btn btn-sm btn-primary" data-dismiss="modal" >{{vm.vari[0].OK }}</button>
            </div>
