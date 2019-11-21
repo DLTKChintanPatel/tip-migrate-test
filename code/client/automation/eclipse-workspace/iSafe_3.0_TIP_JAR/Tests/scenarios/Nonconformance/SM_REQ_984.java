@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQ_984 extends ApplicationKeywords {
@@ -37,7 +38,7 @@ public class SM_REQ_984 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		 
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Code Usage");
 		ncSetup.subTabCodeUsage("Code Usage");
@@ -71,7 +72,7 @@ public class SM_REQ_984 extends ApplicationKeywords {
 		accessControl.selectNCSetupModalCheckbox("Allow Split NC at Disposition");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "2");
 		ncSetup.typeInputLabel("Inspected", "QuantityView", "1");

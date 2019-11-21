@@ -17,9 +17,8 @@ public class GeneralTabPage extends ApplicationKeywords {
 
 	private static final String tableHeader = "Table Header Xpath#xpath=//tr[contains(@class,'dx-header-row')]//div[contains(@class,'dx-datagrid-text-content')]";
 	private static final String tableRow = "List Table Rows#xpath=//tr[contains(@class,'dx-data-row')]";
-	private static final String supplierInputBox = "Supplier input box#xpath=//input[@id='supplier']"; 
+	private static final String supplierInputBox = "Supplier input box#xpath=//input[@id='supplier']";
 	private static final String primaryValue="Primary Value box#xpath=//input[@id='internalContact']";
-	
 
 	public GeneralTabPage(BaseClass obj) {
 		super(obj);
@@ -35,25 +34,25 @@ public class GeneralTabPage extends ApplicationKeywords {
 
 		try {
 			if (waitForElementToBeVisible(configButton, 60)){
-				clickOnElement(configButton, false, false);
-				clickOnElement(radioButton, false, false);
-				clickOnElement(okButton, false, false);
+				clickOnElement(configButton, false, true);
+				clickOnElement(radioButton, false, true);
+				clickOnElement(okButton, false, true);
 				String currentDirectory = System.getProperty("user.dir");
 				String[] inputArguments= {currentDirectory + "\\AutoIt\\fileupload.exe", currentDirectory + "\\ToUpload\\"+fileName};
 				Process p = Runtime.getRuntime().exec(inputArguments);
 				p.waitFor();
 				testStepPassed("Successfully set the attcehment");
-				}else{
-					testStepFailed("Expected attcehment button is missing");
-					}
-			} catch (Exception e) {
-				e.printStackTrace();
-				testStepFailed("Unable to set attachement");
-				}
+			}else{
+				testStepFailed("Expected attcehment button is missing");
+			}
+		} catch (Exception e) {
+			e.printStackTrace();
+			testStepFailed("Unable to set attachement");
+		}
 		finally {
 			testStepInfo("[End]: "+getMethodName());
-			}
 		}
+	}
 
 	public void deleteAttachedFile(String option, String fieldValue) {
 		String radioButton = "" + option + " radio Button name#xpath=//div[@id='pageContent']//div[@class='btn-group dropdown open']//label[normalize-space(text()) ='" + option + "']/preceding-sibling::input[@type='radio']";
@@ -92,7 +91,7 @@ public class GeneralTabPage extends ApplicationKeywords {
 			System.out.println(e);
 			testStepFailed(tabName+" Click Failed");
 		}
-	}	
+	}
 
 	public void clickOnSuppilerMasterExistingRow(String headerName, String expectedResult, String id) {
 		String ColumnField = null;
@@ -109,12 +108,12 @@ public class GeneralTabPage extends ApplicationKeywords {
 					if(!actualResult.equals("")) 		 {
 						clickOn(ColumnField);
 						clickOn(ColumnField);
-					
+
 						Actions action = new Actions(driver);
 						WebElement ele = driver.findElement(By.xpath("//div[@id='"+id+"']//tr[contains(@class,'dx-data-row')]["+rowindex+"]//td["+coloumnheaderIndex+"]"));
 						action.doubleClick(ele).build().perform();
-						
-					break;
+
+						break;
 					}
 					else
 					{
@@ -161,29 +160,39 @@ public class GeneralTabPage extends ApplicationKeywords {
 
 	public void labelsCheck(String Setoflabels)
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		String GeneralLabels[] = Setoflabels.split(";");
 		int labelsize = GeneralLabels.length;
-		if(labelsize==0)
-		{
-			testStepFailed("Enter the Vaild Data set");
-		}
-		else
-		{
-			for(int i = 0 ;i<labelsize;i++)
+		try {
+			if(labelsize==0)
 			{
-				String labels = "Label #xpath=//label[text()='"+GeneralLabels[i]+"']";
+				testStepFailed("Enter the Vaild Data set");
+			}
+			else
+			{
+				for(int i = 0 ;i<labelsize;i++)
+				{
+					String labels = "Label #xpath=//label[text()='"+GeneralLabels[i]+"']";
 
-				if(isElementPresent(labels))
-				{
-					String labelName = getText(labels);
-					testStepPassed(labelName+" Label is Present");
-				}
-				else 
-				{
-					testStepFailed(GeneralLabels[i]+" Label is not  Present");
+					if(isElementPresent(labels))
+					{
+						String labelName = getText(labels);
+						testStepPassed(labelName+" Label is Present");
+					}
+					else 
+					{
+						testStepFailed(GeneralLabels[i]+" Label is not  Present");
+					}
 				}
 			}
+		}catch(Exception e)
+		{
+			System.out.println(e);
+			testStepFailed("Label Missing");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
+		
 	}
 	public void verifyLabelField(String value)
 	{
@@ -235,7 +244,7 @@ public class GeneralTabPage extends ApplicationKeywords {
 
 	public void verifyDropdownValueisVisible(String labelName) {
 		try {
-
+			testStepInfo("[Start]: "+getMethodName());
 			String dropdown = "Dropdown#xpath=//select[@id='"+labelName+"']";
 			List<WebElement> dropdownOptions = findWebElements(dropdown);
 			int dropdownSize = dropdownOptions.size();
@@ -249,6 +258,8 @@ public class GeneralTabPage extends ApplicationKeywords {
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 
 	}
@@ -266,15 +277,16 @@ public class GeneralTabPage extends ApplicationKeywords {
 	}
 
 	public void selectDropdownValueinSuppilerManagement(String id, String fieldName) {
-
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String dropdownXpath = "Dropdown Box value " + fieldName + "#xpath=//select[@id='"+id+"']/option[text()='"+fieldName+"']";
 			clickOn(dropdownXpath);
 		}
 		catch(Exception e) {
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
-
 	}
 
 	public void checkBoxVerification(String value, String checkoruncheck)
@@ -292,15 +304,15 @@ public class GeneralTabPage extends ApplicationKeywords {
 		 }*/
 		String checkBox ="CheckBox #xpath=//input[@id='"+value+"']";
 		switch (checkoruncheck) {
-		case "Select":
-			verifyCheckBoxIsChecked(checkBox);
-			break;
+			case "Select":
+				verifyCheckBoxIsChecked(checkBox);
+				break;
 
-		case "Unselect":
-			verifyCheckBoxIsUnChecked(checkBox);
-			break;
-		default:
-			break;
+			case "Unselect":
+				verifyCheckBoxIsUnChecked(checkBox);
+				break;
+			default:
+				break;
 		}
 
 	}
@@ -325,15 +337,15 @@ public class GeneralTabPage extends ApplicationKeywords {
 			for(int i = 0 ;i<labelsize;i++)
 			{
 				switch (Section) {
-				case "Part Status":
-					labels = "Label #xpath=//div[text()='"+GeneralLabels[i]+"']";
-					break;
-				case "General Section":
-					labels = "Label #xpath=//label[text()='"+GeneralLabels[i]+"']";
-					break;
-				default:
-					testStepFailed("Intialize which Section as to be verified");
-					break;
+					case "Part Status":
+						labels = "Label #xpath=//div[text()='"+GeneralLabels[i]+"']";
+						break;
+					case "General Section":
+						labels = "Label #xpath=//label[text()='"+GeneralLabels[i]+"']";
+						break;
+					default:
+						testStepFailed("Intialize which Section as to be verified");
+						break;
 				}
 
 				if(isElementPresent(labels))
@@ -533,25 +545,25 @@ public class GeneralTabPage extends ApplicationKeywords {
 	public String getSupplierNumber_value() {
 		String value=null;
 		try {
-			
-	 value=	getAttributeValue(supplierInputBox,"value");
-		 }
-		 catch(Exception e) {
-			 e.printStackTrace();
-		 }
-		 return value;
-	 }
+
+			value=	getAttributeValue(supplierInputBox,"value");
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+		return value;
+	}
 
 	public String getPrimaryValue() {
 		String value=null;
 		try {
-			
-	 value=	getAttributeValue(primaryValue,"value");
-		 }
-		 catch(Exception e) {
-			 e.printStackTrace();
-		 }
-		 return value;
-	 }
+
+			value=	getAttributeValue(primaryValue,"value");
+		}
+		catch(Exception e) {
+			e.printStackTrace();
+		}
+		return value;
+	}
 
 }

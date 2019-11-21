@@ -47,7 +47,7 @@ public class SM_REQ_484 extends ApplicationKeywords{
 		supplierManagement.navigatedTabCheck("General");  
 		gt.verifyLabelField("comments");
         gt.fieldEntry("comments","Testing","value");
-        generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
+        generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation_Test.txt");
 
 
 		if(accessControl.testFailure || login_logout.testFailure || supplierManagement.testFailure || gt.testFailure) {

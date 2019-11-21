@@ -39,7 +39,7 @@ public class SM_REQ_954 extends ApplicationKeywords {
 		String ncType;
 							
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		ncType = retrieve("NC_Type");
 		nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
 		nonConformance.setValueInSpecificField("Part Number", "test001");

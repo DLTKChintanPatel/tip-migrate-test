@@ -1,10 +1,7 @@
 package TestCases;
 
-import java.io.File;
-import java.io.FileOutputStream;
 import java.io.IOException;
 import java.lang.reflect.Method;
-import java.util.Properties;
 
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.AfterMethod;
@@ -16,9 +13,15 @@ import org.testng.annotations.Test;
 import automationFramework.GenericKeywords;
 import baseClass.BaseClass;
 import DataCreation.Scenarios.autoLogin_generation;
-import DataCreation.pages.LoginID_Tabs;
 import de.sstoehr.harreader.HarReaderException;
+import pages.ComplaintHandling;
+import sanityTestSuites.SanityAccessControl;
+import sanityTestSuites.SanityMasterData;
+import sanityTestSuites.SanityAuditManagement;
 import sanityTestSuites.SanityTestSuite;
+import sanityTestSuites.SanityTrainingManagement;
+import sanityTestSuites.SanityDocumentManagement;
+import sanityTestSuites.*;
 import scenarios.LoginID.TC001_01_LoginId;
 import scenarios.LoginID.TC001_02_CBU;
 import scenarios.LoginID.TC001_03_SuppilerAccess;
@@ -100,6 +103,7 @@ import scenarios.MasterData.Warehouse.TC014_01_QueryTab;
 import scenarios.AccessControl.General.RecordLock.TC014_01_MenuItemAccess;
 import scenarios.AccessControl.General.RecordLock.TC014_02_Query_ListTabs;
 import scenarios.AccessControl.General.RecordLock.TC014_03_RecordLockTab;
+import scenarios.AccessControl.ACPrerequisites;
 import scenarios.CodeMaintenance.Department.TC015_01_General;
 import scenarios.CodeMaintenance.SubscriptionIdentifier.TC016_01_General;
 import scenarios.CodeMaintenance.Title_Occupation.TC017_01_General;
@@ -226,6 +230,22 @@ public class TestCases {
 		obj.navigateTo(getConfigProperty("AppURL"));
 	}
 
+	@Test(alwaysRun = true)
+	public void TC_AC_PreRequisites(Method method) {
+
+		TestStart(method.getName());
+		ACPrerequisites acprerequisites = new ACPrerequisites(obj);
+		acprerequisites.login();
+		for (int i = 0; i < acprerequisites.iterationCount.size(); i++) {
+
+			acprerequisites.dataRowNo = Integer.parseInt(acprerequisites.iterationCount.get(i).toString());
+			acprerequisites.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			acprerequisites.prerequisites();
+		}
+		obj.testFailure = acprerequisites.testFailure;
+		acprerequisites.logout();
+		TestEnd();
+	}
 
 	@Test(alwaysRun = true)
 	public void TC001_01_LoginId(Method method) {
@@ -314,7 +334,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_922(Method method) {
 
@@ -350,8 +369,6 @@ public class TestCases {
 		//sM_REQ_919_TC_1.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_2101(Method method) {
@@ -407,9 +424,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_560(Method method) {
 
@@ -428,13 +442,12 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_562(Method method) {
 
 		TestStart(method.getName());
 		SM_REQ_562 sM_REQ_562 = new SM_REQ_562(obj);
-		//sM_REQN_1573.login();
+		sM_REQ_562.login();
 		for (int i = 0; i < sM_REQ_562.iterationCount.size(); i++) {
 
 			sM_REQ_562.dataRowNo = Integer.parseInt(sM_REQ_562.iterationCount.get(i).toString());
@@ -443,11 +456,9 @@ public class TestCases {
 			sM_REQ_562.sM_REQ_562();
 		}
 		obj.testFailure = sM_REQ_562.testFailure;
-		//sM_REQN_1573.logout();
+		sM_REQ_562.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_563(Method method) {
@@ -467,13 +478,12 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_564 (Method method) {
 
 		TestStart(method.getName());
 		SM_REQ_564 sM_REQ_564 = new SM_REQ_564(obj);
-		//sM_REQN_1573.login();
+		sM_REQ_564.login();
 		for (int i = 0; i < sM_REQ_564.iterationCount.size(); i++) {
 
 			sM_REQ_564.dataRowNo = Integer.parseInt(sM_REQ_564.iterationCount.get(i).toString());
@@ -482,18 +492,16 @@ public class TestCases {
 			sM_REQ_564.sM_REQ_564();
 		}
 		obj.testFailure = sM_REQ_564.testFailure;
-		//sM_REQN_1573.logout();
+		sM_REQ_564.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_565 (Method method) {
 
 		TestStart(method.getName());
 		SM_REQ_565 sM_REQ_565 = new SM_REQ_565(obj);
-		//sM_REQN_1573.login();
+		sM_REQ_565.login();
 		for (int i = 0; i < sM_REQ_565.iterationCount.size(); i++) {
 
 			sM_REQ_565.dataRowNo = Integer.parseInt(sM_REQ_565.iterationCount.get(i).toString());
@@ -502,18 +510,16 @@ public class TestCases {
 			sM_REQ_565.sM_REQ_565();
 		}
 		obj.testFailure = sM_REQ_565.testFailure;
-		//sM_REQN_1573.logout();
+		sM_REQ_565.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_566 (Method method) {
 
 		TestStart(method.getName());
 		SM_REQ_566 sM_REQ_566 = new SM_REQ_566(obj);
-		//sM_REQN_1573.login();
+		sM_REQ_566.login();
 		for (int i = 0; i < sM_REQ_566.iterationCount.size(); i++) {
 
 			sM_REQ_566.dataRowNo = Integer.parseInt(sM_REQ_566.iterationCount.get(i).toString());
@@ -522,7 +528,7 @@ public class TestCases {
 			sM_REQ_566.sM_REQ_566();
 		}
 		obj.testFailure = sM_REQ_566.testFailure;
-		//sM_REQN_1573.logout();
+		sM_REQ_566.logout();
 		TestEnd();
 	}
 
@@ -544,14 +550,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
-
-
-
-
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_567(Method method) {
 
@@ -569,7 +567,6 @@ public class TestCases {
 		//sM_REQN_1573.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_568(Method method) {
@@ -589,13 +586,12 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_2019(Method method) {
 
 		TestStart(method.getName());
 		SM_REQN_2019 sM_REQN_2019 = new SM_REQN_2019(obj);
-		//sM_REQN_1573.login();
+		sM_REQN_2019.login();
 		for (int i = 0; i < sM_REQN_2019.iterationCount.size(); i++) {
 
 			sM_REQN_2019.dataRowNo = Integer.parseInt(sM_REQN_2019.iterationCount.get(i).toString());
@@ -604,7 +600,7 @@ public class TestCases {
 			sM_REQN_2019.sM_REQN_2019();
 		}
 		obj.testFailure = sM_REQN_2019.testFailure;
-		//sM_REQN_1573.logout();
+		sM_REQN_2019.logout();
 		TestEnd();
 	}
 
@@ -626,7 +622,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_2018(Method method) {
 
@@ -644,7 +639,6 @@ public class TestCases {
 		//sM_REQN_1573.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1575(Method method) {
@@ -664,8 +658,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1574(Method method) {
 
@@ -677,14 +669,12 @@ public class TestCases {
 			sM_REQN_1574.dataRowNo = Integer.parseInt(sM_REQN_1574.iterationCount.get(i).toString());
 			sM_REQN_1574.testStepInfo(
 					"################################DataSet: " + (i + 1) + "################################");
-			sM_REQN_1574.sM_REQN_2019();
+			sM_REQN_1574.sM_REQN_1574();
 		}
 		obj.testFailure = sM_REQN_1574.testFailure;
 		sM_REQN_1574.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void TC001_04_ProjectAccess(Method method) {
@@ -808,7 +798,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void TC003_02(Method method) {
 
@@ -826,7 +815,6 @@ public class TestCases {
 		queryAccessControl.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void TC003_03(Method method) {
@@ -863,7 +851,6 @@ public class TestCases {
 		loginID.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void TC003_05(Method method) {
@@ -1008,6 +995,7 @@ public class TestCases {
 		menuItemAccess_AM.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_04_CA(Method method) {
 
@@ -1025,6 +1013,7 @@ public class TestCases {
 		menuItemAccess_CA.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_05_CH(Method method) {
 
@@ -1042,6 +1031,7 @@ public class TestCases {
 		menuItemAccess_CH.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_06_GT(Method method) {
 
@@ -1056,7 +1046,7 @@ public class TestCases {
 			menuItemAccess_GT.menuItemAccess_GT();
 		}
 		obj.testFailure = menuItemAccess_GT.testFailure;
-		//menuItemAccess_GT.logout();
+		menuItemAccess_GT.logout();
 		TestEnd();
 	}
 
@@ -1077,6 +1067,7 @@ public class TestCases {
 		sM_REQ_496.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_928(Method method) {
 
@@ -1112,6 +1103,7 @@ public class TestCases {
 		sQM_35371_0455.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_550(Method method) {
 
@@ -1166,7 +1158,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1560(Method method) {
 
@@ -1185,7 +1176,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void TC008_07_IP(Method method) {
 
@@ -1203,6 +1193,7 @@ public class TestCases {
 		menuItemAccess_IP.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_08_NC(Method method) {
 
@@ -1220,6 +1211,7 @@ public class TestCases {
 		menuItemAccess_NC.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_09_RI(Method method) {
 
@@ -1237,6 +1229,7 @@ public class TestCases {
 		menuItemAccess_RI.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_10_SFE(Method method) {
 
@@ -1254,6 +1247,7 @@ public class TestCases {
 		menuItemAccess_SFE.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_11_SN(Method method) {
 
@@ -1271,6 +1265,7 @@ public class TestCases {
 		menuItemAccess_SN.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_12_SPC(Method method) {
 
@@ -1288,6 +1283,7 @@ public class TestCases {
 		menuItemAccess_SPC.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_13_SR(Method method) {
 
@@ -1305,6 +1301,7 @@ public class TestCases {
 		menuItemAccess_SR.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_14_TM(Method method) {
 
@@ -1322,6 +1319,7 @@ public class TestCases {
 		menuItemAccess_TM.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_15_MD(Method method) {
 
@@ -1339,6 +1337,7 @@ public class TestCases {
 		menuItemAccess_MD.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC008_16_DM(Method method) {
 
@@ -1410,6 +1409,7 @@ public class TestCases {
 		securityViewTab.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC009_04_LoginIDListTab(Method method) {
 
@@ -1445,6 +1445,7 @@ public class TestCases {
 		approvalGroupRelation.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC009_08_CA_Type_RelationTab(Method method) {
 
@@ -1480,6 +1481,7 @@ public class TestCases {
 		chTypeRelationTab.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC009_10_NC_Type_RelationTab(Method method) {
 
@@ -1497,6 +1499,7 @@ public class TestCases {
 		ncTypeRelationTab.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC009_11_AM_Type_RelationTab(Method method) {
 
@@ -1515,6 +1518,7 @@ public class TestCases {
 		TestEnd();
 
 	}
+
 	@Test(alwaysRun = true)
 	public void TC009_12_DM_Type_RelationTab(Method method) {
 
@@ -1533,6 +1537,7 @@ public class TestCases {
 		TestEnd();
 
 	}
+
 	@Test(alwaysRun = true)
 	public void TC009_13_NC_Disposition_RelationTab(Method method) {
 
@@ -1569,7 +1574,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void TC010_02_ApprovalGroup(Method method) {
 
@@ -1605,6 +1609,7 @@ public class TestCases {
 		approvalGroup_AM.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC010_04_ApprovalGroup_CA(Method method) {
 
@@ -1622,6 +1627,7 @@ public class TestCases {
 		approvalGroup_CA.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC010_05_ApprovalGroup_CH(Method method) {
 
@@ -1639,6 +1645,7 @@ public class TestCases {
 		approvalGroup_CH.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC010_06_ApprovalGroup_DM(Method method) {
 
@@ -1656,6 +1663,7 @@ public class TestCases {
 		approvalGroup_DM.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC010_07_ApprovalGroup_NC(Method method) {
 
@@ -1692,7 +1700,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void TC010_09_ApprovalGroup_Approval(Method method) {
 
@@ -1710,6 +1717,7 @@ public class TestCases {
 		approvalGroup_Approval.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC011_01_Query(Method method) {
 
@@ -1854,7 +1862,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void TC012_03_Integration(Method method) {
 
@@ -1872,7 +1879,6 @@ public class TestCases {
 		integration.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void TC012_04_BusinessSetup(Method method) {
@@ -1927,6 +1933,7 @@ public class TestCases {
 		activationTab.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC013_02_CompanySetupTab(Method method) {
 
@@ -1944,6 +1951,7 @@ public class TestCases {
 		companySetupTab.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC013_03_PasswordRequirementsTab(Method method) {
 
@@ -1961,6 +1969,7 @@ public class TestCases {
 		passwordRequirementsTab.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void TC013_04_History(Method method) {
 
@@ -2014,7 +2023,6 @@ public class TestCases {
 		applicationWide.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_529(Method method) {
@@ -2070,7 +2078,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_534(Method method) {
 
@@ -2088,9 +2095,6 @@ public class TestCases {
 		sM_REQ_534.logout();
 		TestEnd();
 	}
-
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_535(Method method) {
@@ -2110,7 +2114,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_536(Method method) {
 
@@ -2129,8 +2132,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_538(Method method) {
 
@@ -2148,7 +2149,6 @@ public class TestCases {
 		sM_REQ_538.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_539(Method method) {
@@ -2186,8 +2186,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_479(Method method) {
 
@@ -2205,7 +2203,6 @@ public class TestCases {
 		applicationWide.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void TC013_05_MenuItemAccess(Method method) {
@@ -2405,7 +2402,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void sM_REQ_496(Method method) {
 
@@ -2441,6 +2437,7 @@ public class TestCases {
 		//sM_REQN_1573.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQN_1464(Method method) {
 
@@ -2458,10 +2455,6 @@ public class TestCases {
 
 		TestEnd();
 	}
-
-
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_453(Method method) {
@@ -2715,8 +2708,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1566(Method method) {
 
@@ -2752,7 +2743,6 @@ public class TestCases {
 		sM_REQN_1567.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1569(Method method) {
@@ -2807,7 +2797,6 @@ public class TestCases {
 		sM_REQN_1461.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_458(Method method) {
@@ -2881,7 +2870,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1578(Method method) {
 
@@ -2917,7 +2905,6 @@ public class TestCases {
 		tC_SM_REQN_1581.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1582(Method method) {
@@ -2973,7 +2960,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1585(Method method) {
 
@@ -2991,7 +2977,6 @@ public class TestCases {
 		tC_SM_REQN_1585.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_503(Method method) {
@@ -3011,7 +2996,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_540(Method method) {
 
@@ -3030,7 +3014,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1586(Method method) {
 
@@ -3048,7 +3031,6 @@ public class TestCases {
 		tC_SM_REQN_1586.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1588(Method method) {
@@ -3084,7 +3066,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_544(Method method) {
 		TestStart(method.getName());
@@ -3119,7 +3100,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_546(Method method) {
 		TestStart(method.getName());
@@ -3137,7 +3117,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_547(Method method) {
 		TestStart(method.getName());
@@ -3154,8 +3133,6 @@ public class TestCases {
 		tC_SM_REQ_547.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_548(Method method) {
@@ -3191,8 +3168,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_509(Method method) {
 		TestStart(method.getName());
@@ -3210,8 +3185,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1463(Method method) {
 		TestStart(method.getName());
@@ -3228,7 +3201,6 @@ public class TestCases {
 		tC_SM_REQ_1463.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_461(Method method) {
@@ -3248,9 +3220,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_462(Method method) {
 
@@ -3268,6 +3237,7 @@ public class TestCases {
 		sm_req_462.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_463(Method method) {
 
@@ -3285,6 +3255,7 @@ public class TestCases {
 		sm_req_463.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_464(Method method) {
 
@@ -3302,6 +3273,7 @@ public class TestCases {
 		sm_req_464.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_465(Method method) {
 
@@ -3319,6 +3291,7 @@ public class TestCases {
 		sm_req_465.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_466(Method method) {
 
@@ -3336,6 +3309,7 @@ public class TestCases {
 		sm_req_466.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQN_1774(Method method) {
 
@@ -3353,6 +3327,7 @@ public class TestCases {
 		sm_reqn_1774.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQN_1777(Method method) {
 
@@ -3370,6 +3345,7 @@ public class TestCases {
 		sm_reqn_1777.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQN_1778(Method method) {
 
@@ -3387,6 +3363,7 @@ public class TestCases {
 		sm_reqn_1778.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQN_1779(Method method) {
 
@@ -3404,7 +3381,6 @@ public class TestCases {
 		sm_reqn_1779.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1782(Method method) {
@@ -3442,7 +3418,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1564(Method method) {
 
@@ -3460,6 +3435,7 @@ public class TestCases {
 		sm_reqn_1564.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SQM_35371_0442(Method method) {
 
@@ -3477,8 +3453,6 @@ public class TestCases {
 		sqm_35371_0442.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_519(Method method) {
@@ -3575,7 +3549,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_559(Method method) {
 
@@ -3650,7 +3623,6 @@ public class TestCases {
 		sM_REQ_457.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_2020(Method method) {
@@ -3762,7 +3734,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_507(Method method) {
 
@@ -3781,7 +3752,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_508(Method method) {
 
@@ -3799,8 +3769,6 @@ public class TestCases {
 		sM_REQ_508.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SQM_35371_0431(Method method) {
@@ -4099,7 +4067,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_487(Method method) {
 
@@ -4134,7 +4101,6 @@ public class TestCases {
 		SM.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_489(Method method) {
@@ -4351,7 +4317,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1788(Method method) {
 
@@ -4426,7 +4391,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_491(Method method) {
 
@@ -4462,8 +4426,6 @@ public class TestCases {
 		SM_REQ_528.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_494(Method method) {
@@ -4553,7 +4515,6 @@ public class TestCases {
 		sM_REQ_521.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_523(Method method) {
@@ -4681,7 +4642,7 @@ public class TestCases {
 	}
 
 	@Test(alwaysRun = true)
-	public void SM_REQ_474(Method method) {
+	public void TC_NC_474(Method method) {
 
 		TestStart(method.getName());
 		SM_REQ_474 tC_SM_REQ_474 = new SM_REQ_474(obj);
@@ -4700,26 +4661,7 @@ public class TestCases {
 	}
 
 	@Test(alwaysRun = true)
-	public void SM_REQN_1550_1(Method method) {
-
-		TestStart(method.getName());
-		SM_REQN_1550_1 tC_SM_REQN_1550_1 = new SM_REQN_1550_1(obj);
-		tC_SM_REQN_1550_1.login();
-		System.out.println(tC_SM_REQN_1550_1.iterationCount.size());
-		for (int i = 0; i < tC_SM_REQN_1550_1.iterationCount.size(); i++) {
-
-			tC_SM_REQN_1550_1.dataRowNo = Integer.parseInt(tC_SM_REQN_1550_1.iterationCount.get(i).toString());
-			tC_SM_REQN_1550_1.testStepInfo(
-					"################################DataSet: " + (i + 1) + "################################");
-			tC_SM_REQN_1550_1.sM_REQN_1550();
-		}
-		obj.testFailure = tC_SM_REQN_1550_1.testFailure;
-		tC_SM_REQN_1550_1.logout();
-		TestEnd();
-	}
-
-	@Test(alwaysRun = true)
-	public void SM_REQN_1592(Method method) {
+	public void TC_NC_1592(Method method) {
 
 		TestStart(method.getName());
 		SM_REQN_1592 tC_SM_REQN_1592 = new SM_REQN_1592(obj);
@@ -4738,7 +4680,7 @@ public class TestCases {
 	}
 
 	@Test(alwaysRun = true)
-	public void SM_REQN_1593(Method method) {
+	public void TC_NC_1593(Method method) {
 
 		TestStart(method.getName());
 		SM_REQN_1593 tC_SM_REQN_1593 = new SM_REQN_1593(obj);
@@ -4757,7 +4699,7 @@ public class TestCases {
 	}
 
 	@Test(alwaysRun = true)
-	public void SM_REQN_1762(Method method) {
+	public void TC_NC_1762(Method method) {
 
 		TestStart(method.getName());
 		SM_REQN_1762_CompletedNC tC_SM_REQN_1762 = new SM_REQN_1762_CompletedNC(obj);
@@ -4776,7 +4718,7 @@ public class TestCases {
 	}
 
 	@Test(alwaysRun = true)
-	public void SQM_35371_0501(Method method) {
+	public void TC_NC_35371_0501(Method method) {
 
 		TestStart(method.getName());
 		SQM_35371_0501 tC_SQM_35371_0501 = new SQM_35371_0501(obj);
@@ -4793,7 +4735,6 @@ public class TestCases {
 		tC_SQM_35371_0501.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_1004(Method method) {
@@ -4958,8 +4899,6 @@ public class TestCases {
 		tc_sM_REQ_858.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_1597(Method method) {
@@ -5147,9 +5086,8 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
-	public void SQM_35371_0507(Method method) {
+	public void TC_NC_35371_0507(Method method) {
 
 		TestStart(method.getName());
 		SQM_35371_0507 tC_SQM_35371_0507 = new SQM_35371_0507(obj);
@@ -5203,8 +5141,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_881(Method method) {
 
@@ -5240,7 +5176,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_969(Method method) {
 		TestStart(method.getName());
@@ -5257,7 +5192,6 @@ public class TestCases {
 		SM_REQ_969.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_860(Method method) {
@@ -5293,9 +5227,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_863(Method method) {
 		TestStart(method.getName());
@@ -5312,7 +5243,6 @@ public class TestCases {
 		SM_REQ_863.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1599(Method method) {
@@ -5365,7 +5295,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1641(Method method) {
 		TestStart(method.getName());
@@ -5382,8 +5311,6 @@ public class TestCases {
 		sM_REQN_1641.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1651(Method method) {
@@ -5419,10 +5346,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
-
-
 	@Test(alwaysRun = true)
 	public void P2SM_REQ_493(Method method) {
 
@@ -5439,8 +5362,6 @@ public class TestCases {
 		SM.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_1490(Method method) {
@@ -5459,7 +5380,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1544(Method method) {
 
@@ -5476,7 +5396,6 @@ public class TestCases {
 		SM.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1568(Method method) {
@@ -5513,7 +5432,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1596(Method method) {
 
@@ -5530,8 +5448,6 @@ public class TestCases {
 		SM.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SQM_35371_0433(Method method) {
@@ -5550,7 +5466,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1612(Method method) {
 		TestStart(method.getName());
@@ -5567,7 +5482,6 @@ public class TestCases {
 		sM_REQN_1612.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1609(Method method) {
@@ -5726,8 +5640,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1625(Method method) {
 
@@ -5761,6 +5673,7 @@ public class TestCases {
 		//SM.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQN_1653(Method method) {
 
@@ -5777,6 +5690,7 @@ public class TestCases {
 		//SM.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_571(Method method) {
 
@@ -5793,6 +5707,7 @@ public class TestCases {
 		//SM.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQ_471(Method method) {
 
@@ -5826,6 +5741,7 @@ public class TestCases {
 		//SM.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void SM_REQN_1775(Method method) {
 
@@ -5861,7 +5777,6 @@ public class TestCases {
 	}
 
 	@Test(alwaysRun = true)
-
 	public void SM_REQN_1642(Method method) {
 		TestStart(method.getName());
 		SM_REQN_1642 sM_REQN_1642 = new SM_REQN_1642(obj);
@@ -5878,6 +5793,7 @@ public class TestCases {
 		TestEnd();
 	}
 
+	@Test(alwaysRun = true)
 	public void SM_REQN_1628(Method method) {
 
 		TestStart(method.getName());
@@ -5893,7 +5809,6 @@ public class TestCases {
 		SM_REQN_1628.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1672(Method method) {
@@ -5913,10 +5828,8 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
-	public void SM_REQN_1602(Method method) {
+	public void TC_NC_1602(Method method) {
 
 
 		TestStart(method.getName());
@@ -5935,14 +5848,13 @@ public class TestCases {
 	}
 
 	@Test(alwaysRun = true)
-	public void SM_REQN_2103(Method method) {
+	public void TC_NC_2103(Method method) {
 
 		TestStart(method.getName());
 		SM_REQN_2103 SM = new SM_REQN_2103(obj);
-		//	SM.login();
+		SM.login();
 		for (int i = 0; i < SM.iterationCount.size(); i++) {
 			SM.dataRowNo = Integer.parseInt(SM.iterationCount.get(i).toString());
-
 			SM.testStepInfo(
 					"################################DataSet: " + (i + 1) + "################################");
 			SM.sM_REQN_2103();
@@ -5952,10 +5864,8 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
-	public void SM_REQN_1658(Method method) {
+	public void TC_NC_1658(Method method) {
 
 		TestStart(method.getName());
 		SM_REQN_1658 SM = new SM_REQN_1658(obj);
@@ -5990,14 +5900,12 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
-	public void SM_REQ_947(Method method) {
+	public void TC_NC_947(Method method) {
 
 		TestStart(method.getName());
 		SM_REQ_947 SM = new SM_REQ_947(obj);
-		//	SM.login();
+		SM.login();
 		for (int i = 0; i < SM.iterationCount.size(); i++) {
 			SM.dataRowNo = Integer.parseInt(SM.iterationCount.get(i).toString());
 
@@ -6010,9 +5918,8 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
-	public void SM_REQN_1675(Method method) {
+	public void TC_NC_1675(Method method) {
 
 		TestStart(method.getName());
 		SM_REQN_1675 SM = new SM_REQN_1675(obj);
@@ -6029,11 +5936,8 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
-
 	@Test(alwaysRun = true)
-	public void SM_REQN_1676(Method method) {
+	public void TC_NC_1676(Method method) {
 
 		TestStart(method.getName());
 		SM_REQN_1676 SM = new SM_REQN_1676(obj);
@@ -6049,9 +5953,6 @@ public class TestCases {
 		SM.logout();
 		TestEnd();
 	}
-
-
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_2014(Method method) {
@@ -6104,8 +6005,6 @@ public class TestCases {
 		sM_REQN_1607.logout();
 		TestEnd();
 	}
-
-
 
 	@Test(alwaysRun = true)
 	public void SQM_35371_0451(Method method) {
@@ -6280,8 +6179,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_1553(Method method) {
 
@@ -6299,7 +6196,6 @@ public class TestCases {
 		sM_REQN_1553.logout();
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQ_1489(Method method) {
@@ -6336,10 +6232,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
-
-
-
 	@Test(alwaysRun = true)
 	public void SM_REQ_569(Method method) {
 
@@ -6357,7 +6249,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	@Test(alwaysRun = true)
 	public void SM_REQN_2017(Method method) {
 
@@ -6373,7 +6264,6 @@ public class TestCases {
 		obj.testFailure = sM_REQN_2017.testFailure;
 		TestEnd();
 	}
-
 
 	@Test(alwaysRun = true)
 	public void SM_REQN_1786(Method method) {
@@ -6409,29 +6299,23 @@ public class TestCases {
 		fillAndValidateQueryDetails.logout();
 		TestEnd();
 	}
+
 	@Test(alwaysRun = true)
 	public void autoLogin_generation(Method method) throws IOException {
-		Properties properties = new Properties();
-		File file = new File("./config/AutoLoginCreatedDetails.properties");
-		FileOutputStream fileOut = new FileOutputStream(file);
 		TestStart(method.getName());
 		autoLogin_generation ag = new autoLogin_generation(obj);
-		LoginID_Tabs loginTabs = new LoginID_Tabs(obj);
 		ag.login();
 		for (int i = 0; i < ag.iterationCount.size(); i++) {
 			ag.dataRowNo = Integer.parseInt(ag.iterationCount.get(i).toString());
 			ag.testStepInfo(
 					"################################DataSet: " + (i + 1) + "################################");
+			ag.autoLogin_Generation();
 		}
-
-
-
-
-
 		obj.testFailure = ag.testFailure;
 		ag.logout();
 		TestEnd();
 	}
+
 	/***
 	 * [TQ-112][SM_REQN_1591] The Application shall not allow any portal user NC access if the PS module Menu Item access is set to "N"
 	 * ReqNumber SM_REQN_1591
@@ -6506,7 +6390,6 @@ public class TestCases {
 		sM_REQN_1606.logout();
 		TestEnd();
 	}
-
 
 	/***
 	 * [TQ-117][SM_REQN_1601] The Application shall populate the Part Number, Part Revision, Commodity Code, End Use Part/Model Number, Part Criticality,
@@ -6681,7 +6564,6 @@ public class TestCases {
 		sM_REQ_975.logout();
 		TestEnd();
 	}
-
 
 	/***
 	 * [TQ-142][SM_REQ_936] The Application shall allow the portal user to remove the highest letter from NC if no additional data exist such as Disposition and Closure records at a NC status = NEW only
@@ -6890,7 +6772,6 @@ public class TestCases {
 		sM_REQ_929_.logout();
 		TestEnd();
 	}
-
 
 	/***
 	 * [TQ-152][SM_REQN_1622] The Application shall filter the predisposition list based on the NC Type disposition relation
@@ -8894,7 +8775,6 @@ public class TestCases {
 		TestEnd();
 	}
 
-
 	/***
 	 * [TQ-406][SQM_35371_0469] The Application shall insert a NC Action History record for each 'Reassign' transaction
 	 * [TQ-407][SQM_35371_0470] The Application shall set the 'Before Status', 'After Status', 'After Resp', 'After Dept', 'Date of Action', 'Date of Previous Action', 'Action Delay Time', 'Action By', 'Revision', 'Has Comments' when inserting an Action History Record
@@ -9290,7 +9170,6 @@ public class TestCases {
 		nonconformances.logout();
 		TestEnd();
 	}
-
 
 	/***
 	 * [TQ-423][SQM_35371_0506] The Application shall reassign the NC to the first Approval row that has not been marked with a Date/Time Approved
@@ -9912,14 +9791,14 @@ public class TestCases {
 		wR_VI_35484_0097_03.logout();
 		TestEnd();
 	}
-	
+
 	/***
 	 * [TQ-867][WR-VI-35484-0097.89] The Application shall place a red * on the 'Contract' field if the RI Parameters Contract validation field = 'V'
-     * [TQ-901][WR-VI-35484-0097.99] The Application shall place a red * on the PO Number, PO Release Number, PO Line Number fields RI Parameters PO Numbervalidation field = 'V'
-     * [TQ-913]WR-VI-35484-0097.113] The Application shall place a red * on the Part Family function if the RI Parameters Part Familyvalidation field = 'V'
-     * [TQ-928][WR-VI-35484-0097.08] The Application shall place a red * on the Supplier Number if the RI Parameter Supplier validation field = 'V'
-     * [TQ-943][WR-VI-35484-0097.59] The Application shall place a red * on the 'Program Code' field if the RI Parameters Program Code validation field = 'V'
-     * [TQ-949][WR-VI-35484-0097.29] The Application shall place a red * on the Manufacturer function RI Parameters Manufacturervalidation field = 'V'
+	 * [TQ-901][WR-VI-35484-0097.99] The Application shall place a red * on the PO Number, PO Release Number, PO Line Number fields RI Parameters PO Numbervalidation field = 'V'
+	 * [TQ-913]WR-VI-35484-0097.113] The Application shall place a red * on the Part Family function if the RI Parameters Part Familyvalidation field = 'V'
+	 * [TQ-928][WR-VI-35484-0097.08] The Application shall place a red * on the Supplier Number if the RI Parameter Supplier validation field = 'V'
+	 * [TQ-943][WR-VI-35484-0097.59] The Application shall place a red * on the 'Program Code' field if the RI Parameters Program Code validation field = 'V'
+	 * [TQ-949][WR-VI-35484-0097.29] The Application shall place a red * on the Manufacturer function RI Parameters Manufacturervalidation field = 'V'
 	 * @param method method name
 	 */
 	@Test(alwaysRun = true)
@@ -9974,7 +9853,7 @@ public class TestCases {
 		prerequisite.logout();
 		TestEnd();
 	}
-	
+
 	@Test(alwaysRun = true)
 	public void TC_Create_RI_WithPreloaded_TestData(Method method) {
 
@@ -9989,6 +9868,1742 @@ public class TestCases {
 		}
 		obj.testFailure = creatingRI.testFailure;
 		creatingRI.logout();
+		TestEnd();
+	}
+	/***
+	 * [TQ-956][WR-VI-35484-0097.126] The Application shall populate the 'Part Revision' field on the 'Set Inspection Parameters' Part Revision field if populated on the associated Inspection
+	 * [TQ-957][WR-VI-35484-0097.127] The Application shall allow edit (Type Over) of the 'Part Revision field if the RI Parameters parameter 'Allow type over of Part Revision' is checked
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void TC_RI_35484_0097_126(Method method) {
+		TestStart(method.getName());
+		Process wR_VI_35484_0097_126 = new Process(obj);
+		wR_VI_35484_0097_126.login();
+		for (int i = 0; i < wR_VI_35484_0097_126.iterationCount.size(); i++) {
+			wR_VI_35484_0097_126.dataRowNo = Integer.parseInt(wR_VI_35484_0097_126.iterationCount.get(i).toString());
+			wR_VI_35484_0097_126.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			wR_VI_35484_0097_126.wR_VI_35484_0097_126();
+		}
+		obj.testFailure = wR_VI_35484_0097_126.testFailure;
+		wR_VI_35484_0097_126.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-930][WR-VI-35484-0097.38] The Application shall display and not perform any Location Code validation if the RI Parameters Location Code validation field = 'O'
+	 * [TQ-931][WR-VI-35484-0097.39] The Application shall place a red * on the Location Code function if the RI Parameters Location Code validation field = 'V'
+	 * [TQ-932][WR-VI-35484-0097.40] The Application shall prevent warn 'PREVENT-UM-0066' if the 'Location Code ' entered is not a valid active Location Code if the RI Parameters Location Code validation field = 'N'
+	 * [TQ-933][WR-VI-35484-0097.41] The Application shall prevent warn 'PREVENT-UM-0066' if the 'Location Code' entered is not a valid active Location Code if the RI Parameters Location Code validation field = 'V'
+	 * [TQ-934][WR-VI-35484-0097.43] The Application shall soft warn 'SOFT-UM-0067' if the 'Location Code' entered is not a valid active Location Code if the RI Parameters Location Code validation field = 'L'
+	 * [TQ-935][WR-VI-35484-0097.45] The Application shall accept the Location Code field value when the 'Yes' function is selected on the 'SOFT-UM-0067'
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void TC_RI_35484_0097_38(Method method) {
+		TestStart(method.getName());
+		Process process = new Process(obj);
+		process.login();
+		for (int i = 0; i < process.iterationCount.size(); i++) {
+			process.dataRowNo = Integer.parseInt(process.iterationCount.get(i).toString());
+			process.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			process.wR_VI_35484_0097_38();
+		}
+		obj.testFailure = process.testFailure;
+		process.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-953][WR-VI-35484-0097.28] The Application shall display and not perform any Manufacturer validation if the RI Parameters Manufacturer validation field = 'O'
+	 */
+	@Test(alwaysRun = true)
+	public void TC_RI_35484_0097_28(Method method) {
+		TestStart(method.getName());
+		Process process = new Process(obj);
+		process.login();
+		for (int i = 0; i < process.iterationCount.size(); i++) {
+			process.dataRowNo = Integer.parseInt(process.iterationCount.get(i).toString());
+			process.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			process.wR_VI_35484_0097_28();
+		}
+		obj.testFailure = process.testFailure;
+		process.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-961][WR-VI-35484-0097.129] The Application shall not check the Part Revision against the Item Master's Part Revision associated to the populated Part Number if the RI Parameter'Check Part Number Revision Against Item Master only when its Part...='N'
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void TC_RI_35484_0097_129(Method method) {
+		TestStart(method.getName());
+		Process process = new Process(obj);
+		process.login();
+		for (int i = 0; i < process.iterationCount.size(); i++) {
+			process.dataRowNo = Integer.parseInt(process.iterationCount.get(i).toString());
+			process.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			process.wR_VI_35484_0097_129();
+		}
+		obj.testFailure = process.testFailure;
+		process.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Approval Group sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Approval_Group(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.approvalGroupSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Country code sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Country_Code(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.countryCodeSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Action sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Action(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.actionSubmenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Bin Location sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Bin_Location(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.binLocationSubmenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Department sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Department(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.departmentSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Export Classification sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Export_Classification(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.exportClassificationSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1481] Sanity test case for 'Code Maintenance' sub menu items of Audit Management module[Audit Objective Comments]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AM_Audit_Objective_Comments(Method method) {
+		TestStart(method.getName());
+		SanityAuditManagement auditObjectiveComments = new SanityAuditManagement(obj);
+		auditObjectiveComments.login();
+		for (int i = 0; i < auditObjectiveComments.iterationCount.size(); i++) {
+			auditObjectiveComments.dataRowNo = Integer.parseInt(auditObjectiveComments.iterationCount.get(i).toString());
+			auditObjectiveComments.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			auditObjectiveComments.auditObjectiveComments();
+		}
+		obj.testFailure = auditObjectiveComments.testFailure;
+		auditObjectiveComments.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1481] Sanity test case for 'Code Maintenance' sub menu items of Audit Management module[Pass or Fail Code]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AM_Pass_Or_Fail_Code(Method method) {
+		TestStart(method.getName());
+		SanityAuditManagement PassOrFailCode = new SanityAuditManagement(obj);
+		PassOrFailCode.login();
+		for (int i = 0; i < PassOrFailCode.iterationCount.size(); i++) {
+			PassOrFailCode.dataRowNo = Integer.parseInt(PassOrFailCode.iterationCount.get(i).toString());
+			PassOrFailCode.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			PassOrFailCode.passOrFailCode();
+		}
+		obj.testFailure = PassOrFailCode.testFailure;
+		PassOrFailCode.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Cause Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Cause_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.causeCodeSubmenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Commodity Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Commodity_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.commodityCodeSubmenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1485] Sanity test case for 'Job Code' sub menu items of Training Management module
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TM_Job_Code(Method method) {
+		TestStart(method.getName());
+		SanityTrainingManagement sanityTrainingManagement = new SanityTrainingManagement(obj);
+		sanityTrainingManagement.login();
+		for (int i = 0; i < sanityTrainingManagement.iterationCount.size(); i++) {
+			sanityTrainingManagement.dataRowNo = Integer.parseInt(sanityTrainingManagement.iterationCount.get(i).toString());
+			sanityTrainingManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTrainingManagement.jobCode();
+		}
+		obj.testFailure = sanityTrainingManagement.testFailure;
+		sanityTrainingManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1485] Sanity test case for 'Personnel Class' sub menu items of Training Management module
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TM_Personnel_Class(Method method) {
+		TestStart(method.getName());
+		SanityTrainingManagement sanityTrainingManagement = new SanityTrainingManagement(obj);
+		sanityTrainingManagement.login();
+		for (int i = 0; i < sanityTrainingManagement.iterationCount.size(); i++) {
+			sanityTrainingManagement.dataRowNo = Integer.parseInt(sanityTrainingManagement.iterationCount.get(i).toString());
+			sanityTrainingManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTrainingManagement.personnelClass();
+		}
+		obj.testFailure = sanityTrainingManagement.testFailure;
+		sanityTrainingManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1485] Sanity test case for 'Personnel Type' sub menu items of Training Management module
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TM_Personnel_Type(Method method) {
+		TestStart(method.getName());
+		SanityTrainingManagement sanityTrainingManagement = new SanityTrainingManagement(obj);
+		sanityTrainingManagement.login();
+		for (int i = 0; i < sanityTrainingManagement.iterationCount.size(); i++) {
+			sanityTrainingManagement.dataRowNo = Integer.parseInt(sanityTrainingManagement.iterationCount.get(i).toString());
+			sanityTrainingManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTrainingManagement.personnelType();
+		}
+		obj.testFailure = sanityTrainingManagement.testFailure;
+		sanityTrainingManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1485] Sanity test case for 'Skill Classification' sub menu items of Training Management module
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TM_Skill_Classification(Method method) {
+		TestStart(method.getName());
+		SanityTrainingManagement sanityTrainingManagement = new SanityTrainingManagement(obj);
+		sanityTrainingManagement.login();
+		for (int i = 0; i < sanityTrainingManagement.iterationCount.size(); i++) {
+			sanityTrainingManagement.dataRowNo = Integer.parseInt(sanityTrainingManagement.iterationCount.get(i).toString());
+			sanityTrainingManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTrainingManagement.skillClassification();
+		}
+		obj.testFailure = sanityTrainingManagement.testFailure;
+		sanityTrainingManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1485] Sanity test for Survey Follow-up Frequency sub-menu in Training Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TM_Survey_Follow_up_Frequency(Method method) {
+		TestStart(method.getName());
+		SanityTrainingManagement sanityTrainingManagement = new SanityTrainingManagement(obj);
+		sanityTrainingManagement.login();
+		for (int i = 0; i < sanityTrainingManagement.iterationCount.size(); i++) {
+			sanityTrainingManagement.dataRowNo = Integer.parseInt(sanityTrainingManagement.iterationCount.get(i).toString());
+			sanityTrainingManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTrainingManagement.surveyFollowUpFrequency();
+		}
+		obj.testFailure = sanityTrainingManagement.testFailure;
+		sanityTrainingManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1485] Sanity test for Training Method sub-menu in Training Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TM_Training_Method(Method method) {
+		TestStart(method.getName());
+		SanityTrainingManagement sanityTrainingManagement = new SanityTrainingManagement(obj);
+		sanityTrainingManagement.login();
+		for (int i = 0; i < sanityTrainingManagement.iterationCount.size(); i++) {
+			sanityTrainingManagement.dataRowNo = Integer.parseInt(sanityTrainingManagement.iterationCount.get(i).toString());
+			sanityTrainingManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTrainingManagement.trainingMethod();
+		}
+		obj.testFailure = sanityTrainingManagement.testFailure;
+		sanityTrainingManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1485] Sanity test for Training Room Setup sub-menu in Training Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TM_Training_Room_Setup(Method method) {
+		TestStart(method.getName());
+		SanityTrainingManagement sanityTrainingManagement = new SanityTrainingManagement(obj);
+		sanityTrainingManagement.login();
+		for (int i = 0; i < sanityTrainingManagement.iterationCount.size(); i++) {
+			sanityTrainingManagement.dataRowNo = Integer.parseInt(sanityTrainingManagement.iterationCount.get(i).toString());
+			sanityTrainingManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTrainingManagement.trainingRoomSetup();
+		}
+		obj.testFailure = sanityTrainingManagement.testFailure;
+		sanityTrainingManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1485] Sanity test for Training Type sub-menu in Training Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TM_Training_Type(Method method) {
+		TestStart(method.getName());
+		SanityTrainingManagement sanityTrainingManagement = new SanityTrainingManagement(obj);
+		sanityTrainingManagement.login();
+		for (int i = 0; i < sanityTrainingManagement.iterationCount.size(); i++) {
+			sanityTrainingManagement.dataRowNo = Integer.parseInt(sanityTrainingManagement.iterationCount.get(i).toString());
+			sanityTrainingManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTrainingManagement.trainingType();
+		}
+		obj.testFailure = sanityTrainingManagement.testFailure;
+		sanityTrainingManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1484] Sanity test case for 'Code Maintenance' sub menu items of Document Management module[DM Category]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_DM_DM_Category(Method method) {
+		TestStart(method.getName());
+		SanityDocumentManagement dMCategory = new SanityDocumentManagement(obj);
+		dMCategory.login();
+		for (int i = 0; i < dMCategory.iterationCount.size(); i++) {
+			dMCategory.dataRowNo = Integer.parseInt(dMCategory.iterationCount.get(i).toString());
+			dMCategory.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			dMCategory.dMCategory();
+		}
+		obj.testFailure = dMCategory.testFailure;
+		dMCategory.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1484] Sanity test case for 'Code Maintenance' sub menu items of Document Management module[Keyword]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_DM_Keyword(Method method) {
+		TestStart(method.getName());
+		SanityDocumentManagement keyword = new SanityDocumentManagement(obj);
+		keyword.login();
+		for (int i = 0; i < keyword.iterationCount.size(); i++) {
+			keyword.dataRowNo = Integer.parseInt(keyword.iterationCount.get(i).toString());
+			keyword.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			keyword.keyword();
+		}
+		obj.testFailure = keyword.testFailure;
+		keyword.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1484] Sanity test case for 'Code Maintenance' sub menu items of Document Management module[Task Code]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_DM_Task_Code(Method method) {
+		TestStart(method.getName());
+		SanityDocumentManagement taskCode = new SanityDocumentManagement(obj);
+		taskCode.login();
+		for (int i = 0; i < taskCode.iterationCount.size(); i++) {
+			taskCode.dataRowNo = Integer.parseInt(taskCode.iterationCount.get(i).toString());
+			taskCode.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			taskCode.taskCode();
+		}
+		obj.testFailure = taskCode.testFailure;
+		taskCode.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1489] Sanity test for Disposition Code sub-menu in Nonconformance
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_NC_Disposition_Code(Method method) {
+		TestStart(method.getName());
+		SanityNonconformance sanityNonconformance = new SanityNonconformance(obj);
+		sanityNonconformance.login();
+		for (int i = 0; i < sanityNonconformance.iterationCount.size(); i++) {
+			sanityNonconformance.dataRowNo = Integer.parseInt(sanityNonconformance.iterationCount.get(i).toString());
+			sanityNonconformance.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityNonconformance.dispositionCode();
+		}
+		obj.testFailure = sanityNonconformance.testFailure;
+		sanityNonconformance.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1489] Sanity test for Standard Closure sub-menu in Nonconformance
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_NC_Standard_Closure(Method method) {
+		TestStart(method.getName());
+		SanityNonconformance sanityNonconformance = new SanityNonconformance(obj);
+		sanityNonconformance.login();
+		for (int i = 0; i < sanityNonconformance.iterationCount.size(); i++) {
+			sanityNonconformance.dataRowNo = Integer.parseInt(sanityNonconformance.iterationCount.get(i).toString());
+			sanityNonconformance.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityNonconformance.standardClosure();
+		}
+		obj.testFailure = sanityNonconformance.testFailure;
+		sanityNonconformance.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1489] Sanity test for Standard Disposition sub-menu in Nonconformance
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_NC_Standard_Disposition(Method method) {
+		TestStart(method.getName());
+		SanityNonconformance sanityNonconformance = new SanityNonconformance(obj);
+		sanityNonconformance.login();
+		for (int i = 0; i < sanityNonconformance.iterationCount.size(); i++) {
+			sanityNonconformance.dataRowNo = Integer.parseInt(sanityNonconformance.iterationCount.get(i).toString());
+			sanityNonconformance.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityNonconformance.standardDisposition();
+		}
+		obj.testFailure = sanityNonconformance.testFailure;
+		sanityNonconformance.logout();
+		TestEnd();
+	}
+
+	/***
+	 [TQ-1489] Sanity test for Task Code sub-menu in Nonconformance
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_NC_Task_Code(Method method) {
+		TestStart(method.getName());
+		SanityNonconformance sanityNonconformance = new SanityNonconformance(obj);
+		sanityNonconformance.login();
+		for (int i = 0; i < sanityNonconformance.iterationCount.size(); i++) {
+			sanityNonconformance.dataRowNo = Integer.parseInt(sanityNonconformance.iterationCount.get(i).toString());
+			sanityNonconformance.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityNonconformance.taskCode();
+		}
+		obj.testFailure = sanityNonconformance.testFailure;
+		sanityNonconformance.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Export License sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Export_License(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.exportLicenseSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Job Code sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Job_Code(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.jobCodeSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Complaint Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Complaint_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.complaintCodeSubmenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Corrective Action sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Corrective_Action(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.correctiveActionCodeSubmenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Personnel Class sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Personnel_Class(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.personnelClassSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Personnel Type sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Personnel_Type(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.personnelTypeSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1493] Sanity test case for 'Code Maintenance' sub menu items of Serialized Test & Inspection module
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_STI_Specific_Instructions(Method method) {
+		TestStart(method.getName());
+		SanitySerializedTestInspection sanitySerializedTestInspection = new SanitySerializedTestInspection(obj);
+		sanitySerializedTestInspection.login();
+		for (int i = 0; i < sanitySerializedTestInspection.iterationCount.size(); i++) {
+			sanitySerializedTestInspection.dataRowNo = Integer.parseInt(sanitySerializedTestInspection.iterationCount.get(i).toString());
+			sanitySerializedTestInspection.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanitySerializedTestInspection.sTISpecificInstructions();
+		}
+		obj.testFailure = sanitySerializedTestInspection.testFailure;
+		sanitySerializedTestInspection.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1488] Sanity test case for 'Code Maintenance' sub menu items of Receiving Inspection module
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_RI_Clause(Method method) {
+		TestStart(method.getName());
+		SanityReceivingInspection sanityReceivingInspection = new SanityReceivingInspection(obj);
+		sanityReceivingInspection.login();
+		for (int i = 0; i < sanityReceivingInspection.iterationCount.size(); i++) {
+			sanityReceivingInspection.dataRowNo = Integer.parseInt(sanityReceivingInspection.iterationCount.get(i).toString());
+			sanityReceivingInspection.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityReceivingInspection.clause();
+		}
+		obj.testFailure = sanityReceivingInspection.testFailure;
+		sanityReceivingInspection.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Subscription Identifier sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Subscription_Identifier(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.subscriptionIdentifierSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Title/Occupation sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Title_Occupation(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.titleOccupationSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Criteria Classification sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Criteria_Classification(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.criteriaClassificationSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Criteria Status sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Criteria_Status(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.criteriaStatusSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1487] Sanity test for Capability Code sub-menu in Supplier Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_SM_Capability_Code(Method method) {
+		TestStart(method.getName());
+		SanitySupplierManagement sanityTest = new SanitySupplierManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.capabilityCode();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1487] Sanity test for Qualitative Indicator sub-menu in Supplier Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_SM_Qualitative_Indicator(Method method) {
+		TestStart(method.getName());
+		SanitySupplierManagement sanityTest = new SanitySupplierManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.qualitativeIndicator();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1487] Sanity test for Supplier Type sub-menu in Supplier Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_SM_Supplier_Type(Method method) {
+		TestStart(method.getName());
+		SanitySupplierManagement sanityTest = new SanitySupplierManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.supplierType();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1487] Sanity test for Supplier Status sub-menu in Supplier Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_SM_Supplier_Status(Method method) {
+		TestStart(method.getName());
+		SanitySupplierManagement sanityTest = new SanitySupplierManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.supplierStatus();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1487] Sanity test for Survey Approval Class sub-menu in Supplier Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_SM_Survey_Approval_Class(Method method) {
+		TestStart(method.getName());
+		SanitySupplierManagement sanityTest = new SanitySupplierManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.surveyApprovalClass();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Defect Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Defect_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.defectCodeSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Defect Location sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Defect_Location(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.defectLocationSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1480] Sanity test case for Work Shift sub-menu in Access Control
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_AC_Work_Shift(Method method) {
+		TestStart(method.getName());
+		SanityAccessControl sanityTest = new SanityAccessControl(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.workShiftSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1482] Sanity test case for Category sub-menu in Corrective Action
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CA_Category(Method method) {
+		TestStart(method.getName());
+		SanityCorrectiveAction sanityTest = new SanityCorrectiveAction(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.categorySanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1482] Sanity test case for Human Factor Category sub-menu in Corrective Action
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CA_Human_Factor_Category(Method method) {
+		TestStart(method.getName());
+		SanityCorrectiveAction sanityTest = new SanityCorrectiveAction(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.humanFactorCategorySanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test for Asset Category sub-menu in Gage/Tool Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Asset_Category(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityTest = new SanityGageToolManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.assetCategory();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test for Asset Classification sub-menu in Gage/Tool Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Asset_Classification(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityTest = new SanityGageToolManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.assetClassification();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test for Asset Criticality Code sub-menu in Gage/Tool Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Asset_Criticality_Code(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityTest = new SanityGageToolManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.assetCriticalityCode();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test for Asset Limitation sub-menu in Gage/Tool Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Asset_Limitation(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityTest = new SanityGageToolManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.assetLimitation();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [[TQ-1494] Sanity test case for 'Code Maintenance' sub menu items of Temperature Controlled Material module[Allocation Status]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TCM_Allocation_Status(Method method) {
+		TestStart(method.getName());
+		SanityTemperatureControlledMaterial sanityTemperatureControlledMaterial = new SanityTemperatureControlledMaterial(obj);
+		sanityTemperatureControlledMaterial.login();
+		for (int i = 0; i < sanityTemperatureControlledMaterial.iterationCount.size(); i++) {
+			sanityTemperatureControlledMaterial.dataRowNo = Integer.parseInt(sanityTemperatureControlledMaterial.iterationCount.get(i).toString());
+			sanityTemperatureControlledMaterial.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTemperatureControlledMaterial.allocationStatus();
+		}
+		obj.testFailure = sanityTemperatureControlledMaterial.testFailure;
+		sanityTemperatureControlledMaterial.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [[TQ-1494] Sanity test case for 'Code Maintenance' sub menu items of Temperature Controlled Material module[Inventory Status]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_TCM_Inventory_Status(Method method) {
+		TestStart(method.getName());
+		SanityTemperatureControlledMaterial sanityTemperatureControlledMaterial = new SanityTemperatureControlledMaterial(obj);
+		sanityTemperatureControlledMaterial.login();
+		for (int i = 0; i < sanityTemperatureControlledMaterial.iterationCount.size(); i++) {
+			sanityTemperatureControlledMaterial.dataRowNo = Integer.parseInt(sanityTemperatureControlledMaterial.iterationCount.get(i).toString());
+			sanityTemperatureControlledMaterial.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTemperatureControlledMaterial.inventoryStatus();
+		}
+		obj.testFailure = sanityTemperatureControlledMaterial.testFailure;
+		sanityTemperatureControlledMaterial.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test case for 'Code Maintenance' sub menu items of Gage/Tool Management module[Industrial Security Classification]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Industrial_Security_Classification(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityGageToolManagement = new SanityGageToolManagement(obj);
+		sanityGageToolManagement.login();
+		for (int i = 0; i < sanityGageToolManagement.iterationCount.size(); i++) {
+			sanityGageToolManagement.dataRowNo = Integer.parseInt(sanityGageToolManagement.iterationCount.get(i).toString());
+			sanityGageToolManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityGageToolManagement.industrialSecurityClassification();
+		}
+		obj.testFailure = sanityGageToolManagement.testFailure;
+		sanityGageToolManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Design Authority sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Design_Authority(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.designAuthoritySubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Factory Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Factory_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.factoryCodeSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+/***
+	 * [TQ-1482] Sanity test case for Risk Assessment Level sub-menu in Corrective Action
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CA_Risk_Assessment_Level(Method method) {
+		TestStart(method.getName());
+		SanityCorrectiveAction sanityTest = new SanityCorrectiveAction(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.riskAssessmentLevelSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1483] Sanity test case for Cost / Work Type sub-menu in Complaint Handling
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CH_Cost_Work_Type(Method method) {
+		TestStart(method.getName());
+		SanityComplaintHandling sanityTest = new SanityComplaintHandling(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.costWorkTypeSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1483] Sanity test case for Customer Type sub-menu in Complaint Handling
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CH_Customer_Type(Method method) {
+		TestStart(method.getName());
+		SanityComplaintHandling sanityTest = new SanityComplaintHandling(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.customerTypeSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test for Asset Status sub-menu in Gage/Tool Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Asset_Status(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityTest = new SanityGageToolManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.assetStatus();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test for Federal Supply Classification sub-menu in Gage/Tool Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Federal_Supply_Classification(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityTest = new SanityGageToolManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.federalSupplyClassification();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test for Federal Supply Code sub-menu in Gage/Tool Management
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Federal_Supply_Code(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityTest = new SanityGageToolManagement(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.federalSupplyCode();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test case for 'Code Maintenance' sub menu items of Gage/Tool Management module[Interval Type]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Interval_Type(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityGageToolManagement = new SanityGageToolManagement(obj);
+		sanityGageToolManagement.login();
+		for (int i = 0; i < sanityGageToolManagement.iterationCount.size(); i++) {
+			sanityGageToolManagement.dataRowNo = Integer.parseInt(sanityGageToolManagement.iterationCount.get(i).toString());
+			sanityGageToolManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityGageToolManagement.intervalType();
+		}
+		obj.testFailure = sanityGageToolManagement.testFailure;
+		sanityGageToolManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test case for 'Code Maintenance' sub menu items of Gage/Tool Management module[Procedure Code]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Procedure_Code(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityGageToolManagement = new SanityGageToolManagement(obj);
+		sanityGageToolManagement.login();
+		for (int i = 0; i < sanityGageToolManagement.iterationCount.size(); i++) {
+			sanityGageToolManagement.dataRowNo = Integer.parseInt(sanityGageToolManagement.iterationCount.get(i).toString());
+			sanityGageToolManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityGageToolManagement.procedureCode();
+		}
+		obj.testFailure = sanityGageToolManagement.testFailure;
+		sanityGageToolManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test case for 'Code Maintenance' sub menu items of Gage/Tool Management module[Repair]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Repair(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityGageToolManagement = new SanityGageToolManagement(obj);
+		sanityGageToolManagement.login();
+		for (int i = 0; i < sanityGageToolManagement.iterationCount.size(); i++) {
+			sanityGageToolManagement.dataRowNo = Integer.parseInt(sanityGageToolManagement.iterationCount.get(i).toString());
+			sanityGageToolManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityGageToolManagement.repair();
+		}
+		obj.testFailure = sanityGageToolManagement.testFailure;
+		sanityGageToolManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Finding Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Finding_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.findingCodeSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for FRACAS Identifier sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_FRACAS_Identifier(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.fracasIdentifierSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1508] Sanity test for Operation Code sub-menu in Shop Floor Execution
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_SFE_Operation_Code(Method method) {
+		TestStart(method.getName());
+		obj.navigateTo(getConfigProperty("AppURL_SFE"));
+		SanityShopFloorExecution sanityTest = new SanityShopFloorExecution(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.operationCode();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Location Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Location_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.locationCodeSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Machine Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Machine_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.machineCodeSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test case for 'Code Maintenance' sub menu items of Gage/Tool Management module[Stock Room]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Stock_Room(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityGageToolManagement = new SanityGageToolManagement(obj);
+		sanityGageToolManagement.login();
+		for (int i = 0; i < sanityGageToolManagement.iterationCount.size(); i++) {
+			sanityGageToolManagement.dataRowNo = Integer.parseInt(sanityGageToolManagement.iterationCount.get(i).toString());
+			sanityGageToolManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityGageToolManagement.stockRoom();
+		}
+		obj.testFailure = sanityGageToolManagement.testFailure;
+		sanityGageToolManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1486] Sanity test case for 'Code Maintenance' sub menu items of Gage/Tool Management module[Stock Room Location]
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_GT_Stock_Room_Location(Method method) {
+		TestStart(method.getName());
+		SanityGageToolManagement sanityGageToolManagement = new SanityGageToolManagement(obj);
+		sanityGageToolManagement.login();
+		for (int i = 0; i < sanityGageToolManagement.iterationCount.size(); i++) {
+			sanityGageToolManagement.dataRowNo = Integer.parseInt(sanityGageToolManagement.iterationCount.get(i).toString());
+			sanityGageToolManagement.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityGageToolManagement.stockRoomLocation();
+		}
+		obj.testFailure = sanityGageToolManagement.testFailure;
+		sanityGageToolManagement.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1483] Sanity test case for Environment sub-menu in Complaint Handling
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CH_Environment(Method method) {
+		TestStart(method.getName());
+		SanityComplaintHandling sanityTest = new SanityComplaintHandling(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.environmentSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1483] Sanity test case for Event Location sub-menu in Complaint Handling
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CH_Event_Location(Method method) {
+		TestStart(method.getName());
+		SanityComplaintHandling sanityTest = new SanityComplaintHandling(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.eventLocationSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1508] Sanity test for Specific Instructions sub-menu in Shop Floor Execution
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_SFE_Specific_Instructions(Method method) {
+		TestStart(method.getName());
+		obj.navigateTo(getConfigProperty("AppURL_SFE"));
+		SanityShopFloorExecution sanityTest = new SanityShopFloorExecution(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.specificInstructions();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1508] Sanity test for SFE Work Order Priority sub-menu in Shop Floor Execution
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_SFE_SFE_Work_Order_Priority(Method method) {
+		TestStart(method.getName());
+		obj.navigateTo(getConfigProperty("AppURL_SFE"));
+		SanityShopFloorExecution sanityTest = new SanityShopFloorExecution(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.sfeWorkOrderPriority();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1483] Sanity test case for Manufacturer Site sub-menu in Complaint Handling
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CH_Manufacturer_Site(Method method) {
+		TestStart(method.getName());
+		SanityComplaintHandling sanityTest = new SanityComplaintHandling(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.manufacturerSiteSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1483] Sanity test case for Source Code sub-menu in Complaint Handling
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CH_Source_Code(Method method) {
+		TestStart(method.getName());
+		SanityComplaintHandling sanityTest = new SanityComplaintHandling(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.sourceCodeSanityTest();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for 'Planning Approval Type' Code sub-menu in 'Master Data'
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Planning_Approval_Type(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.planningApprovalType();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Part Criticality Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Part_Criticality_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.partCriticalityCodeSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Part Group sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Part_Group(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityMasterData = new SanityMasterData(obj);
+		sanityMasterData.login();
+		for (int i = 0; i < sanityMasterData.iterationCount.size(); i++) {
+			sanityMasterData.dataRowNo = Integer.parseInt(sanityMasterData.iterationCount.get(i).toString());
+			sanityMasterData.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityMasterData.partGroupSubMenu();
+		}
+		obj.testFailure = sanityMasterData.testFailure;
+		sanityMasterData.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Process Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Process_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityTest = new SanityMasterData(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.processCode();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Product Group sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Product_Group(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityTest = new SanityMasterData(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.productGroup();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Product Subgroup sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Product_Subgroup(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityTest = new SanityMasterData(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.productSubgroup();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Program Code sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Program_Code(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityTest = new SanityMasterData(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.programCode();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * [TQ-1479] Sanity test for Planning Type sub-menu in Master Data
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_MD_Planning_Type(Method method) {
+		TestStart(method.getName());
+		SanityMasterData sanityTest = new SanityMasterData(obj);
+		sanityTest.login();
+		for (int i = 0; i < sanityTest.iterationCount.size(); i++) {
+			sanityTest.dataRowNo = Integer.parseInt(sanityTest.iterationCount.get(i).toString());
+			sanityTest.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			sanityTest.planningTypeSubMenu();
+		}
+		obj.testFailure = sanityTest.testFailure;
+		sanityTest.logout();
+		TestEnd();
+	}
+
+	/***
+	 * Sanity test prerequisite for the sub menu items of Code Maintenance
+	 * @param method method name
+	 */
+	@Test(alwaysRun = true)
+	public void ST_CM_PreRequisites(Method method) {
+		TestStart(method.getName());
+		SanityTestPrerequisite prerequisites = new SanityTestPrerequisite(obj);
+		prerequisites.login();
+		for (int i = 0; i < prerequisites.iterationCount.size(); i++) {
+			prerequisites.dataRowNo = Integer.parseInt(prerequisites.iterationCount.get(i).toString());
+			prerequisites.testStepInfo("################################DataSet: " + (i + 1) + "################################");
+			prerequisites.sanityTestPrerequisite();
+		}
+		obj.testFailure = prerequisites.testFailure;
+		prerequisites.logout();
 		TestEnd();
 	}
 }

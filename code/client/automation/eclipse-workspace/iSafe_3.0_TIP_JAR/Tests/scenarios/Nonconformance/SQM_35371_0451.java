@@ -7,6 +7,7 @@
 		import pages.Administration;
 		import pages.Login_Logout;
 		import pages.NonconformanceModule.Nonconformance.*;
+		import iSAFE.GOR;
 		
 		
 		public class SQM_35371_0451 extends ApplicationKeywords {
@@ -38,7 +39,7 @@
 				clickOnButton("Ok");	
 		
 				clickOnSideTab("Nonconformance");
-				clickOnAccessControlTab(" NC Type Setup ");
+				clickOnAccessControlTab(GOR.ncTypeSubMenu);
 				clickOnTab("Activation");
 				clickOnTab("Auto Assign");
 			//	nonConformance.verifyApprovalbuyercheckbox("Author");
@@ -47,7 +48,7 @@
 		
 		
 				clickOnSideTab("Nonconformance");
-				clickOnAccessControlTab(" Nonconformance ");
+				clickOnAccessControlTab("Nonconformance");
 				clickOnConfigurationButton("New", "ncPageContainer");
 				nonConformance.clickOnNonconformanceExistingRow("NC Type", "VR", "NcTypeSelect");
 				nonConformance.enterText("Lot","1" );	

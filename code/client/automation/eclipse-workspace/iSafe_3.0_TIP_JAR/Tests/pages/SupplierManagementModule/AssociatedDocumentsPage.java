@@ -11,19 +11,19 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
 public class AssociatedDocumentsPage extends ApplicationKeywords{
-	
+
 	private static final String clickFirstRowInGridAssociatedDocuments="First row value in Grid in Associated Documents page #xpath=//div[@id='smAssociatedDocumentsGridContainer']//tr[contains(@class,'dx-data-row')][1]/td[1]";
 	private static final String btn_SubmitDocuments="Submit Document #xpath=//div[text()='Submit Document(s)']";
 	private static final String btn_SelectFiles="Select Files #xpath=//button[text()='Select Files']";
 	private static final String btn_Submit="Submit #xpath=//button[text()='Submit']";
 	private static final String text_PONumber="PO Number field #xpath=//label[text()='PO Number']/../span/i";
 	private static final String clickFirstRowInGridFindPONumber="First row in Grid Supplier Master Find PO Number window #xpath=//div[@id='poNumberListGridContainer']//tr[contains(@class,'dx-data-row')][1]/td[1]";
-	
+
 	public AssociatedDocumentsPage(BaseClass obj) {
 		// TODO Auto-generated constructor stub
 		super(obj);
 	}
-	
+
 	public int retrieveColumnPositionInAssociatedDocuments(String columnName) {
 		int columnIndex=0;
 		int iterColumnName=0;
@@ -70,7 +70,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickSpecificRowDataInGridTable(int rowToBeSelect)
 	{
 		try {
@@ -88,7 +88,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public String retrieveValueInAssociatedDocumentsTable(String columnName,int columnIndex) {
 		String cellValue=null;
 		try {
@@ -108,7 +108,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 		}
 		return cellValue;
 	}
-	
+
 	public String retrieveValueInAssociatedDocumentsTable(String columnName,int columnIndex,int rowIndex) {
 		String cellValue=null;
 		try {
@@ -128,7 +128,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 		}
 		return cellValue;
 	}
-	
+
 	public int associatedDocumentsListCount()
 	{
 		int totalData=0;
@@ -149,7 +149,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 		}
 		return totalData;
 	}
-	
+
 	public void clickSubmitDocuments()
 	{
 		try {
@@ -165,7 +165,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickSelectFiles()
 	{
 		try {
@@ -181,7 +181,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickSubmit()
 	{
 		try {
@@ -197,12 +197,13 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickFirstDataInGridTable()
 	{
 		try {
 			if(isElementPresent(clickFirstRowInGridAssociatedDocuments)) {
 				clickOn(clickFirstRowInGridAssociatedDocuments);
+				waitForLoadingSpinner();
 			}
 			else {
 				testStepFailed("Data in Associated Documents grid fail to display");
@@ -213,7 +214,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public String selectFirstDropDownListDocumentType()
 	{
 		String documentTypeName=null;
@@ -225,17 +226,17 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 				if(dropDownList.size()!=0) {
 					for(int dropDownIteration=0;dropDownIteration<dropDownList.size();dropDownIteration++) {
 						documentTypeName=dropDownList.get(dropDownIteration).getText();
-							if(documentTypeName.isEmpty()) {
-								continue;
-							}
-							clickOn(xpathDropDownOfDocumentType);
-							clickOn("\""+documentTypeName+"\" #xpath=//label[text()='Document Type']/following-sibling::select/option[text()='"+documentTypeName+"']");
-							clickOn(xpathDropDownOfDocumentType);
+						if(documentTypeName.isEmpty()) {
+							continue;
+						}
+						clickOn(xpathDropDownOfDocumentType);
+						clickOn("\""+documentTypeName+"\" #xpath=//label[text()='Document Type']/following-sibling::select/option[text()='"+documentTypeName+"']");
+						clickOn(xpathDropDownOfDocumentType);
 //							dropDownHostOrg.selectByValue(hostOrganizationName);
 //							JavascriptExecutor js = (JavascriptExecutor)driver;
 //							js.executeScript("arguments[0].click();", dropDownHostOrg.selectByValue(dropDownList.get(dropDownIteration)));
-							testStepPassed("Selected drop down value in Host Organization : "+dropDownList.get(dropDownIteration).getText());
-							break;
+						testStepPassed("Selected drop down value in Host Organization : "+dropDownList.get(dropDownIteration).getText());
+						break;
 					}
 				}
 				else {
@@ -252,7 +253,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 		}
 		return documentTypeName;
 	}
-	
+
 	public String selectDropDownListDocumentType(String documentTypeSelection)
 	{
 		String documentTypeName=documentTypeSelection;
@@ -292,8 +293,8 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 		}
 		return documentTypeName;
 	}
-	
-	
+
+
 	public void clickPONumberfield()
 	{
 		try {
@@ -309,7 +310,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public int retrieveColumnHeaderInPONumberDialogWindow(String headerName)
 	{
 		int headerIteration=0,columnLocation=0;
@@ -340,7 +341,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 		}
 		return columnLocation;
 	}
-	
+
 	public void clickOnButton(String buttonName) {
 		try {
 			String buttonXpath = "" + buttonName + " Button#xpath=//div[@id='poNumberQuery']//button[normalize-space()='" + buttonName + "']";
@@ -355,7 +356,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 		}
 
 	}
-	
+
 	public String retrieveValueInFindPONumberTable(String columnName,int columnIndex) {
 		String cellValue=null;
 		try {
@@ -375,7 +376,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 		}
 		return cellValue;
 	}
-	
+
 	public void clickSpecificRowDataInFindPONumber(int rowToBeSelect)
 	{
 		try {
@@ -393,7 +394,7 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public int retrieveExpectedValueInFindPONumberTable(String columnName,int columnIndex,String rowTextValue) {
 		int rowValue=0;
 		try {
@@ -420,8 +421,8 @@ public class AssociatedDocumentsPage extends ApplicationKeywords{
 		}
 		return rowValue;
 	}
-	
-	
+
+
 	public void clickFirstDataInFindPONumber()
 	{
 		try {

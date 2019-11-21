@@ -3,32 +3,28 @@ package scenarios.SupplierManagement;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Setup;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.SupplierManagementModule.SupplierManagement;
+import pages.SupplierManagementModule.SupplierMaster;
 
 public class SM_REQ_458 extends ApplicationKeywords {
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Setup setup;
 	SupplierManagement supplierManagement;
-	
+	Nonconformance nonconformance;
 
 	public SM_REQ_458(BaseClass obj) {
 		super(obj);
 		this.obj = obj;
-
 	}
-
 
 	public void tC_SM_REQ_458() {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
-		setup = new Setup(obj); 
 		supplierManagement =new SupplierManagement(obj);
-		
-		String suppilerName = retrieve("SuppilerName");
-		
+		nonconformance = new Nonconformance(obj);
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Login Id");
 		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
@@ -36,13 +32,22 @@ public class SM_REQ_458 extends ApplicationKeywords {
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
 
+		clickOnConfigurationButton("Create", "pageContent");
+		String supplier = getConfigProperty("TestDataPrefix")+getRandomString(4);
+		nonconformance.setValueInSpecificField("Supplier", supplier.toUpperCase());
+		nonconformance.setValueInSpecificField("Parent Supplier ID",getConfigProperty("TestDataPrefix")+getRandomString(4));
+		nonconformance.selectDropDownValue("SR Category",null,true);
+		clickOnConfigurationButton("Save", "pageContent");
+
+		clickOnSideTab("Supplier Management");
+		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
-		waitForLoadingSpinner();
-		filterGridColumn("smListGridContainer", "Supplier Name", suppilerName);
-		supplierManagement.clickOnSuppilerMasterExistingRow("Supplier Name", suppilerName, "smListGridContainer");
+		clickOnButton("Find");
+		filterGridColumn("smListGridContainer", "Supplier", supplier.toUpperCase());
+		supplierManagement.clickOnSuppilerMasterExistingRow("Supplier", supplier.toUpperCase(), "smListGridContainer");
 		supplierManagement.navigatedTabCheck("General");
 		
-		if (accessControl.testFailure || setup.testFailure || supplierManagement.testFailure) {
+		if (accessControl.testFailure || supplierManagement.testFailure || nonconformance.testFailure) {
 			this.testFailure = true;
 		}
 	}

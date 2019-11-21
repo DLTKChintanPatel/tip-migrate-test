@@ -7,6 +7,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1629 extends ApplicationKeywords {
@@ -33,7 +34,7 @@ public class SM_REQN_1629 extends ApplicationKeywords {
 
         for (String appliesValue : appliesList) {
             clickOnSideTab("Nonconformance");
-            clickOnAccessControlTab(" NC Type Setup ");
+            clickOnAccessControlTab(GOR.ncTypeSubMenu);
             nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
             clickOnTab("Validation");
             selectDropDownValue("Applies to", appliesValue, false);
@@ -41,14 +42,14 @@ public class SM_REQN_1629 extends ApplicationKeywords {
 
             for (String typeCode : typeCodeSetupList) {
                 clickOnSideTab("Nonconformance");
-                clickOnAccessControlTab(" NC Type Setup ");
+                clickOnAccessControlTab(GOR.ncTypeSubMenu);
                 nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
                 clickOnTab("UI Configuration");
                 ncSetup.SelectLabelUIConfigurationMIcons("Part Number", typeCode);
-                nonConformance.SaveConfigurationButton();
+                clickOnConfigurationButton("Save", "pageContent");
 
                 clickOnSideTab("Nonconformance");
-                clickOnAccessControlTab(" Nonconformance ");
+                clickOnAccessControlTab("Nonconformance");
                 nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
                 ncSetup.typeInputLabel("Lot", "QuantityView", "1");
                 clickOnConfigurationButton("Save", "ncPageContainer");
@@ -81,14 +82,14 @@ public class SM_REQN_1629 extends ApplicationKeywords {
 
         /*Revert back NC Type Settings*/
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnExistingGridColumn("NC Type", "NC", "ncTypeListGridContainer");
         clickOnTab("Validation");
         selectDropDownValue("Applies to", "C", false);
         clickOnConfigurationButton("Save", "pageContent");
         clickOnTab("UI Configuration");
         ncSetup.deSelectLabelUIConfigurationMIcons("Part Number", "check-circle-o");
-        nonConformance.SaveConfigurationButton();
+        clickOnConfigurationButton("Save", "pageContent");
 
         if (nonConformance.testFailure || ncSetup.testFailure) {
             this.testFailure = true;

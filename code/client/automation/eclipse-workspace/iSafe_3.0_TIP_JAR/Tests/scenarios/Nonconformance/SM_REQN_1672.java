@@ -47,7 +47,7 @@ public class SM_REQN_1672 extends ApplicationKeywords {
 		String txt_QuantityValue=retrieve("Quantity_value");
 		
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab(" Menu Item Access ");
+		clickOnAccessControlTab("Menu Item Access");
 		accessControl.clickOnExistingGridColumn("Security Group","PS_E","tab_identification");
 		
 		accessControl.selectDropdownMenuItemAccessValue("NC");

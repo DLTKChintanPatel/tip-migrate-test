@@ -5,6 +5,7 @@
 	import iSAFE.ApplicationKeywords;
 	import pages.AccessControl;
 	import pages.Administration;
+	import pages.NonconformanceModule.Nonconformance.Nonconformance;
 	import pages.ReceivingInspectionModule.ReceivingInspection;
 
 	public class TC015_01_General extends ApplicationKeywords{
@@ -13,6 +14,7 @@
 		AccessControl accessControl;
 		Administration administration;
 		ReceivingInspection receivingInspection;
+		Nonconformance nonConformance;
 	
 		public TC015_01_General(BaseClass obj) {
 			super(obj);
@@ -25,23 +27,23 @@
 			accessControl = new AccessControl(obj);
 			administration = new Administration(obj);
 			receivingInspection = new ReceivingInspection(obj);
+			nonConformance = new Nonconformance(obj);
 
 			String loginId = retrieve("LoginId");
 			String departmentNumber = retrieve("DepartmentNumber");
 			String departmentCode = retrieve("DepartmentCode");
 			String departmentName = retrieve("DepartmentName");
 			int iteration = 1;
+			String SheetloginId = getConfigProperty("UserName");
+			String[] securityGroupList;
 
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Login ID");	
-			accessControl.enterQueryDetails("Login ID", loginId);
-			administration.clickOnButton("Ok");
 			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Department");
 			
 			//WR-35484-MK0030.04
 			testStepInfo("WR-35484-MK0030.04");
 			setValueInSpecificField("print-view-container", "Department Number", departmentNumber, false);
+			receivingInspection.selectDeselectCheckboxInReceivingInspection("Active", true);
 			clickOnConfigurationButton("Ok","print-view-container");
 			if(verifyGridIsEmpty("CodeMaintenanceDepartmentListGridContainer")) {
 				clickOnTab("Query");
@@ -49,38 +51,36 @@
 				receivingInspection.selectDeselectCheckboxInReceivingInspection("Active", false);
 				clickOnConfigurationButton("Ok","print-view-container");
 				if(verifyGridIsEmpty("CodeMaintenanceDepartmentListGridContainer")){
-					iteration = 2;
+					clickOnConfigurationButton("New", "pageContent");
+					administration.verifyCurrentTab("Department");
+					administration.verifyInputFieldEnabled("Department Number");
+					administration.enterdepartmentcodeI1("Department Number", departmentNumber);
+					administration.enterdepartmentcodeI1("Department Code", departmentCode);
+					administration.enterdepartmentcodeI1("Department  Name", departmentName);
+					clickOnConfigurationButton("Save", "pageContent");
 				}else{
 					administration.clickOnButtonTitle("Reactivate");
 				}
 			}
-			for(int i=1; i<=iteration; i++) {
-				clickOnConfigurationButton("New", "pageContent");
-				administration.verifyCurrentTab("Department");
-				administration.verifyInputFieldEnabled("Department Number");
-				administration.enterdepartmentcodeI1("Department Number", departmentNumber);
-				administration.enterdepartmentcodeI1("Department Code", departmentCode);
-				administration.enterdepartmentcodeI1("Department  Name", departmentName);
-				clickOnConfigurationButton("Save", "pageContent");
-			}
-			administration.verifyDataisAlreadyCreated("Country Code","A duplicate record exists. Please re-enter.","A duplicate inactive record already exists in the database. Please re-enter.", "Ok", departmentNumber);
-			clickOnConfigurationButton("Save","pageContent");
 			clickOnTab("Query");
+			setValueInSpecificField("print-view-container", "Department Number", departmentNumber, false);
+			receivingInspection.selectDeselectCheckboxInReceivingInspection("Active", true);
 			administration.clickok("Ok");
 			clickOnTab("List");
 			filterGridColumn("Department Number", departmentNumber);
+            clickOnTab("List");
 			administration.verifyuserMayCreateRecord("CodeMaintenanceDepartmentListGridContainer", departmentNumber,"Department Number");
 	
 			//WR-35484-MK0030.20
 			testStepInfo("WR-35484-MK0030.20");
-			administration.clickOnExistingRow("Department Number", departmentNumber, "CodeMaintenanceDepartmentListGridContainer");
+			clickOnGridRow("CodeMaintenanceDepartmentListGridContainer", departmentNumber, false);
 			administration.movetobutton("Delete");
 			administration.clickonPopupButton("Delete Record?", "No");
 			administration.verifyTableContains("Department Number", departmentNumber, "CodeMaintenanceDepartmentListGridContainer");
 
 			//WR-35484-MK0030.05
 			testStepInfo("WR-35484-MK0030.05");
-			administration.clickOnExistingRow("Department Number", departmentNumber, "CodeMaintenanceDepartmentListGridContainer");
+			clickOnGridRow("CodeMaintenanceDepartmentListGridContainer", departmentNumber, false);
 			administration.movetobutton("Delete");
 			administration.clickonDeletePopupButton("Delete Record?", "Yes");
 
@@ -94,7 +94,7 @@
 	
 			//WR-35484-MK0030.06
 			testStepInfo("WR-35484-MK0030.06");
-			administration.clickOnExistingRow("Department Number", departmentNumber, "CodeMaintenanceDepartmentListGridContainer");
+			clickOnGridRow("CodeMaintenanceDepartmentListGridContainer", departmentNumber, false);
 			scrollToTop();
 			scrollToTop();
 			administration.clickOnButton("Reactivate");
@@ -179,48 +179,50 @@
 			//WR-35484-MK0030.01
 			testStepInfo("WR-35484-MK0030.01");
 			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("Menu Item Access");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			filterGridColumn("Security Group", "SUPERUSER");
-			accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
-			clickOnTab("Menu Item Access");
-			administration.selectMenuItemProcessAccessType("Access Type", "Department","Form","N");
-			clickOnAccessControlButton("Save","tab_identification");
-
+			clickOnAccessControlTab("Login Id");
+			nonConformance.setValueInSpecificField("Login Id", SheetloginId);
+			nonConformance.clickOnAccessControlButton("Ok","reporting");
+			isSpecificColumnPresent("accessControlLoginIdListGridContainer","Login Id");
 			clickOnTab("Security Group List");
-			filterGridColumn("Security Group", "ENGINEER");
-			accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
-			clickOnTab("Menu Item Access");
-			administration.selectMenuItemProcessAccessType("Access Type", "Department","Form","N");
-			clickOnAccessControlButton("Save","tab_identification");
+			isSpecificColumnPresent("loginIdSecurityGroupListGridContainer","Security Group");
+			securityGroupList = getAllGridColumnValue("loginIdSecurityGroupListGridContainer", "Security Group");
 
-			logout();
-			login();
+			clickOnSideTab("Access Control");
+			clickOnAccessControlTab("Menu Item Access");
+			selectDropDownValue("Module", "AC", false, true);
+			for (String securityGroup : securityGroupList) {
+				clickOnTab("Menu Item Access");
+				clickOnTab("Security Group List");
+				filterGridColumn("Security Group", securityGroup);
+				accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+				clickOnTab("Menu Item Access");
+				administration.selectMenuItemProcessAccessType("Access Type", "Department","Form","N");
+				clickOnTab("Menu Item Access", false);
+				clickOnAccessControlButton("Save","tab_identification");
+				clickOnTab("Security Group List");
+			}
 
+			reLogin();
 			clickOnSideTab("Access Control");
 			administration.verifyACTabMayNotPresent("Department");
 	
 			//WR-35484-MK0030.02
 			testStepInfo("WR-35484-MK0030.02");
-			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Menu Item Access");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			filterGridColumn("Security Group", "SUPERUSER");
-			accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
-			clickOnTab("Menu Item Access");
-			administration.selectMenuItemProcessAccessType("Access Type", "Department","Form","V");
-			clickOnAccessControlButton("Save","tab_identification");
+			selectDropDownValue("Module", "AC", false, true);
+			for (String securityGroup : securityGroupList) {
+				clickOnTab("Menu Item Access");
+				clickOnTab("Security Group List");
+				filterGridColumn("Security Group", securityGroup);
+				accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+				clickOnTab("Menu Item Access");
+				administration.selectMenuItemProcessAccessType("Access Type", "Department","Form","V");
+				clickOnTab("Menu Item Access", false);
+				clickOnAccessControlButton("Save","tab_identification");
+				clickOnTab("Security Group List");
+			}
 
-			clickOnTab("Security Group List");
-			filterGridColumn("Security Group", "ENGINEER");
-			accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
-			clickOnTab("Menu Item Access");
-			administration.selectMenuItemProcessAccessType("Access Type", "Department","Form","V");
-			clickOnAccessControlButton("Save","tab_identification");
-
-			logout();
-			login();
-
+			reLogin();
 			clickOnSideTab("Access Control");
 			administration.verifyACTabMayPresent("Department");
 			clickOnAccessControlTab("Department");
@@ -230,28 +232,20 @@
 			testStepInfo("WR-35484-MK0030.03");
 			clickOnSideTab("Access Control");
 			clickOnAccessControlTab("Menu Item Access");
-			accessControl.selectDropdownMenuItemAccessValue("AC");
-			filterGridColumn("Security Group", "SUPERUSER");
-			accessControl.clickOnSecurityGroupListGridItem("SUPERUSER", false);
-			clickOnTab("Menu Item Access");
-			administration.selectMenuItemProcessAccessType("Access Type", "Department","Form","E");
-			accessControl.SelectValueFromDropdownMenuItemAccess("E");
-			clickOnButton("Default All");
-			clickOnAccessControlButton("Save","tab_identification");
-			clickOnAccessControlButton("Save","tab_identification");
+			selectDropDownValue("Module", "AC", false, true);
+			for (String securityGroup : securityGroupList) {
+				clickOnTab("Menu Item Access");
+				clickOnTab("Security Group List");
+				filterGridColumn("Security Group", securityGroup);
+				accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+				clickOnTab("Menu Item Access");
+				administration.selectMenuItemProcessAccessType("Access Type", "Department","Form","E");
+				clickOnTab("Menu Item Access", false);
+				clickOnAccessControlButton("Save","tab_identification");
+				clickOnTab("Security Group List");
+			}
 
-			clickOnTab("Security Group List");
-			filterGridColumn("Security Group", "ENGINEER");
-			accessControl.clickOnSecurityGroupListGridItem("ENGINEER", false);
-			clickOnTab("Menu Item Access");
-			administration.selectMenuItemProcessAccessType("Access Type", "Department","Form","E");
-			accessControl.SelectValueFromDropdownMenuItemAccess("E");
-			clickOnButton("Default All");
-			clickOnAccessControlButton("Save","tab_identification");
-
-			logout();
-			login();
-
+			reLogin();
 			clickOnSideTab("Access Control");
 			administration.verifyACTabMayPresent("Department");
 			clickOnAccessControlTab("Department");
@@ -271,7 +265,7 @@
 			//TODO: WR-35484-MK0030.12 - Must be logged in to MBU for this one
 			//WR-35484-MK0030.19 - Out of Scope: Requirement related to Report Printing.
 
-			if(accessControl.testFailure || administration.testFailure || receivingInspection.testFailure) {
+			if(accessControl.testFailure || administration.testFailure || receivingInspection.testFailure ||nonConformance.testFailure ||obj.testFailure) {
 				this.testFailure = true;
 			}
 		}

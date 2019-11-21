@@ -11,6 +11,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQ_1636 extends ApplicationKeywords {
 
@@ -42,7 +43,7 @@ public class SM_REQ_1636 extends ApplicationKeywords {
         //TEST1: Total NC Letter quantity does not equal the nonconforming quantity
         //TEST1: Total NC Letter traceable elements have not been accounted for on at least one NC letter
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type", "RI", "ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);

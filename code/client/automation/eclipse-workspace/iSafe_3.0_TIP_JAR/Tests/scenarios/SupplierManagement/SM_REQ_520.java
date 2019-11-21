@@ -36,8 +36,8 @@ public class SM_REQ_520 extends ApplicationKeywords{
 		clickOnAccessControlTab("Supplier Master");	
 		clickOnButton("Find");
 		waitForLoadingSpinner();
-		
-		clickOnGridRow("smListGridContainer", "4");
+
+		accessControl.clickOnExistingGridColumn("Supplier","DEMO-SUPPLIER-1","smListGridContainer");
 		clickOnTab("Rating History");
 		supplierMaster.tableListCheck();
 		

@@ -6,6 +6,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
+import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.Setup;
 
 public class TC012_04_BusinessSetup extends ApplicationKeywords{
@@ -28,7 +29,7 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
-		String loginId = getConfigProperty("UserName");
+
 		String licenseRegistration = retrieve("LicenseRegistration");
 		String numberofUsers = retrieve("NumberofUsers");
 		String licenseExpirationDate = retrieve("LicenseExpirationDate");
@@ -37,10 +38,10 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		String fileName=retrieve("fileName");
 		String fileName1=retrieve("fileName1");
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails("Login ID", loginId);
-		clickOnButton("Ok");
+//		clickOnSideTab("Access Control");
+//		clickOnAccessControlTab("Login Id");
+//		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
+//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Business Unit");
 		setup.clickOnBusinessUnitGridFirstRow();
@@ -84,23 +85,23 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 
 		//WR-V-35484-0490.11
 		testStepInfo("WR-V-35484-0490.11");
-		clickOnButton("Get Image");
+		clickOnButton("Get Image", false);
 		setup.uploadtextFileInsteadofImage();
-		setup.verifyWarningPopupMayDisplayed("modal-content","warningMess");
+//		setup.verifyWarningPopupMayDisplayed("modal-content","warningMess");
 		administration.clickOnpopupOkButton("Ok", "warningMess");
 
 		testStepInfo("WR-V-35484-0490.12");
-		clickOnButton("Get Image");
+		clickOnButton("Get Image", false);
 		setup.uploadImage(fileName);
 		setup.verifySelectedFileDispalyed(fileName);
 
 		testStepInfo("WR-V-35484-0490.14");
-		clickOnButton("Get Image");
+		clickOnButton("Get Image", false);
 		setup.overWriteImage(fileName1);
 		setup.verifySelectedFileDispalyed(fileName1);
 		clickOnButton("Remove Image");
 
-		//WR-V-35484-0490.15  william may say to put this case on hold because it's functionality is different that what we are refer in spreadsheet. updated on 21/12/2018 
+		//WR-V-35484-0490.15  william may say to put this case on hold because it's functionality is different that what we are refer in spreadsheet. updated on 21/12/2018
 		//testStepInfo("WR-V-35484-0490.15 william may say to put this case on hold because it's functionality is different that what we are refer in spreadsheet. updated on 21/12/2018");
 		//setup.buttonIsDisabled("Remove Image");
 
@@ -151,7 +152,8 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		String imageName2 = administration.getTextImageName();
 		administration.verifyOverwriteImage(imageName1, imageName2);
 
-
+/*
+		// These fields are not available in the page
 		//WR-V-35484-0490.22
 		testStepInfo("WR-V-35484-0490.22");
 		administration.verifyCheckboxHeaderLabel("Registration");
@@ -192,7 +194,7 @@ public class TC012_04_BusinessSetup extends ApplicationKeywords{
 		//WR-V-35484-0490.32
 		testStepInfo("WR-V-35484-0490.32");
 		setup.verifyRegistrationInputFindFormData(sqmLicenseSuppliers, "SQM License Suppliers");
-
+*/
 
 		if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;

@@ -43,7 +43,7 @@ public class SQM_35371_0433 extends ApplicationKeywords {
 		clickOnButton("Ok");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonconformance.clickOnDropdownBox("-3");
 		nonconformance.selectDropdownValueinNC("-3",nonConformanceCategory);
 		nonconformance.clickOnDropdownBox("-2");

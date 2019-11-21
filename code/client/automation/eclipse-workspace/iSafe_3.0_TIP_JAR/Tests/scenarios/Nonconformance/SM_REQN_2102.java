@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import iSAFE.GOR;
 
 public class SM_REQN_2102 extends ApplicationKeywords{
 
@@ -29,7 +30,7 @@ public class SM_REQN_2102 extends ApplicationKeywords{
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		//String nctype=retrieve("NCType");
 		nonconformance.clickOnNonconformanceExistingRow("NC Type", "JW", "ncTypeListGridContainer");
 		//nonconformance.Select_NC_Type(nctype);

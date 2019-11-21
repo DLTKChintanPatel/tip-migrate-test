@@ -1,27 +1,15 @@
 package utilities;
 
-
-
-
-
-import java.io.BufferedReader;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
-import java.io.InputStream;
-import java.io.InputStreamReader;
 import java.io.PrintWriter;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Date;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
-import org.apache.http.HttpEntity;
-import org.apache.http.HttpResponse;
-import org.apache.http.client.methods.HttpGet;
-import org.apache.http.impl.client.DefaultHttpClient;
 import org.json.simple.JSONValue;
 import org.testng.IExecutionListener;
 import org.testng.ITestResult;
@@ -29,16 +17,15 @@ import org.testng.TestListenerAdapter;
 
 import automationFramework.GenericKeywords;
 
-
-
-
 public class HtmlReport extends TestListenerAdapter implements IExecutionListener  {
 
 	public static int couchDBDocRows=1;
 	public static String backgroudColour="";
 	public static int totalTCSuccess=0;
 	public static int totalTCFail=0;
+	public static int tcFail=0;
 	public static int totalTCSkip=0;
+	public static boolean skipFailFlag = false;
 	String projectName="";
 	String clientLogoPath="/Logos/client_logo.jpg";
 	String indiumSoftwareLogo="./Logos/Indium-Software-Logo.jpg";
@@ -80,6 +67,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 		   Date date = new Date();
 		  return dateFormat.format(date);
 	}
+	
 	public String addTblRowInSummaryPage()
 	{
 		
@@ -171,6 +159,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 				+ "			type: 'column',					name: 'Pass',				legendText: 'Pass',				showInLegend: true, 				"+addBarChartDetails("pass")+"			},		{				type: 'column',					name: 'Fail',				legendText: 'Fail',				axisYType: 'secondary',				showInLegend: true,				"+addBarChartDetails("fail")+"			},			{				type: 'column',					name: 'Skip',				legendText: 'Skip',				axisYType: 'secondary',				showInLegend: true,				"+addBarChartDetails("skip")+"			}"
 								+ "			],          legend:{            cursor:'pointer',            itemclick: function(e){              if (typeof(e.dataSeries.visible) === 'undefined' || e.dataSeries.visible) {              	e.dataSeries.visible = false;              }              else {                e.dataSeries.visible = true;              }            	chart.render();            }          },        });chart.render();}</script>  <script type='text/javascript' src='./Extras/canvasjs.min.js'></script></script>";		return script;
 	}
+	
 	private static String addTitleInBarChart()
 	{
 		String titleTXt="";
@@ -188,6 +177,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 		}
 		return titleTXt;
 	}
+	
 	private static String addBarChartDetails(String status)
 	{
 		String temp="";
@@ -313,6 +303,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 	        } 
 		return "dataPoints:["+a+"]";
 	}*/
+	
 	public  void createCoverPageHtmlReport(String path)
 	{
 		
@@ -339,6 +330,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 			System.out.println(e.toString());
 		}
 	}
+	
 	public String addReportLink()
 	{
 		String txt="";
@@ -348,6 +340,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 		//}
 		return txt;
 	}
+	
 	public static String addCssLink()
 	{
 		String txt="";
@@ -448,6 +441,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 				System.out.println(e.toString());
 			}
 	}
+	
 	public String failureTcs()
 	{
 		String txt=addCssLink()+"<table>";
@@ -459,6 +453,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 		return txt+"</table>";
 		
 	}
+	
 	public void updateReport(ITestResult result)
 	{
 	
@@ -480,8 +475,7 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 		 }*/
 		 
 	}
-	
-	
+		
 	public String getTestSuitePath(String machineName)
 	{
 		String path="";
@@ -494,50 +488,55 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 			   		
 			   }
 		   }
-		return path;
-		 
+		return path;		 
 	}
-   @Override
+   
+	@Override   
    public void onTestFailure(ITestResult result) 
-   {
-	   
-	   totalTCFail++;
-	   if(PropertiesFile.lowTc.containsKey(result.getMethod().getMethodName()))
-	   {
-		   lowTcFailure++;
+   {	   
+	   tcFail++;
+	   totalTCFail = tcFail - totalTCSkip;	   
+	   if(skipFailFlag == true) {
+		   updateReportVariables(result);
+		   int percentage=(int) (((double)totalTCSkip/totalTC)*100);
+		   totalSkipPercentage=percentage;
+		   tcStatus.put(result.getMethod().getMethodName(),"Skip");
+		   updateReport(result);
+		   skipFailFlag = false;
 	   }
-	   else if(PropertiesFile.mediumTc.containsKey(result.getMethod().getMethodName()))
-	   {
-		   mediumTcFailure++;
-	   }
-	   else if(PropertiesFile.hardTc.containsKey(result.getMethod().getMethodName()))
-	   {
-		 hardTcFailure++;   
-	   }
-	   else
-	   {
-		   System.out.println(PropertiesFile.lowTc+" doesn't contain key name -"+result.getMethod().getMethodName());
-	   }
-	   updateReportVariables(result);
-	   int percentage=(int) (((double)totalTCFail/totalTC)*100);
-	   totalFailPercentage=percentage;
-	   tcStatus.put(result.getMethod().getMethodName(), "Fail");
-	   updateReport(result);
-
+	   else {
+		   if(PropertiesFile.lowTc.containsKey(result.getMethod().getMethodName()))
+		   {
+			   lowTcFailure++;
+		   }
+		   else if(PropertiesFile.mediumTc.containsKey(result.getMethod().getMethodName()))
+		   {
+			   mediumTcFailure++;
+		   }
+		   else if(PropertiesFile.hardTc.containsKey(result.getMethod().getMethodName()))
+		   {
+			 hardTcFailure++;   
+		   }
+		   else
+		   {
+			   System.out.println(PropertiesFile.lowTc+" doesn't contain key name -"+result.getMethod().getMethodName());
+		   }
+		   updateReportVariables(result);
+		   int percentage=(int) (((double)totalTCFail/totalTC)*100);
+		   totalFailPercentage=percentage;
+		   tcStatus.put(result.getMethod().getMethodName(), "Fail");
+		   updateReport(result);
+	   }	   
    }
    
    @Override
-   public void onTestSuccess(ITestResult result) {
-	  
+   public void onTestSuccess(ITestResult result) {	  
 	   totalTCSuccess++;
 	   updateReportVariables(result);
 	   int percentage=(int) (((double)totalTCSuccess/totalTC)*100);
 	   totalPassPercentage=percentage;
 	   tcStatus.put(result.getMethod().getMethodName(), "Pass");
 	   updateReport(result);
-
-	   
-	   
    }
    
    @Override
@@ -659,10 +658,10 @@ public class HtmlReport extends TestListenerAdapter implements IExecutionListene
 		 }
        
    }
-@Override
-public void onExecutionStart() {
-	// TODO Auto-generated method stub
 	
-}
-
+   @Override
+	public void onExecutionStart() {
+		// TODO Auto-generated method stub
+		
+	}
 }

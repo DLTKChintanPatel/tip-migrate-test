@@ -1,18 +1,15 @@
 package scenarios.Setup.BussinessUnit;
 
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
 import pages.Setup;
-import pages.Login_Logout;
 
 public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 	Setup setup;
 
@@ -20,9 +17,7 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	{
 		super(obj);
 		this.obj=obj;
-
 	}
-
 
 	public void businessUnitListTab()
 	{		
@@ -30,17 +25,16 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	accessControl = new AccessControl(obj);
 	administration = new Administration(obj);
 	setup = new Setup(obj);
-	String loginIdFieldName = retrieve("LoginIdFieldName");
-	String loginId = retrieve("LoginId");
+
 	String Description = retrieve("Description");
 	String masterBusinessUnit = retrieve("MasterBusinessUnit");
 	String childBussinessUnit = retrieve("ChildBussinessUnit");
 	String bussinessUnitType = retrieve("BussinessUnitType");
-	//String newBusinessUnit = retrieve("NewBusinessUnit");
-	clickOnSideTab("Access Control");
-	clickOnAccessControlTab("Login ID");	
-	accessControl.enterQueryDetails(loginIdFieldName, loginId);
-	clickOnButton("Ok");
+
+//	clickOnSideTab("Access Control");
+//	clickOnAccessControlTab("Login Id");
+//	accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
+//	clickOnButton("Ok");
 	clickOnSideTab("Access Control");
 	clickOnAccessControlTab("Business Unit");
 
@@ -133,12 +127,13 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 
 	setup.enteredAddBusinessUnit("Business Unit", "vm.addBusinessUnit.businessUnit",masterBusinessUnit,"MASTER");
 	administration.clickOnOkButton("Ok","buCreateModal");
+	//administration.clickOnOkCreateBusinessUnit();
 
 
-	administration.clickOnTabs("Activation");
+	administration.clickOnTab("Activation");
 	setup.enterDatainDescription("Description", "vm.domain.currentBuRecord.businessUnitDesc", Description);		
-	clickOnConfigurationButton("Save","pageContent");
-	administration.clickOnTabs("Business Unit List");
+	clickOnConfigurationButton("Cancel","pageContent");
+	administration.clickOnTab("Business Unit List");
 
 	//WR-V-35484-0460.07
 	setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
@@ -153,51 +148,44 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	//WR-V-35484-0460.12
 	accessControl.verifyConfigurationButtonisPresent("History");
 
-	//WR-V-35484-0460.11
-	setup.clickOnElipse("Revised By");
-	setup.verifyElipseData(loginId, "Revised By","OK");
-
 	//WR-V-35484-0460.13
 	clickOnConfigurationButton("New","pageContent");
 	setup.verifyTextboxCharacterMaxLength("Business Unit", "vm.addBusinessUnit.businessUnit");
-	clickOnConfigurationButton("Ok","buCreateModal");
-
-
+	clickOnConfigurationButton("Cancel","buCreateModal");
 
 	//WR-V-35484-0460.14
-	setup.clickOnExistingColumn("Business Unit","EX4");
+	setup.clickOnExistingColumn("Business Unit","PRD");
 	administration.scrollUp("Save");
-	administration.clickOnTabs("Activation");
-	setup.verifyBusinessUnitListGridValue("vm.domain.currentBuRecord.businessUnitDesc","Description","Business Unit List","EX4");
-
+	administration.clickOnTab("Activation");
+	setup.verifyBusinessUnitListGridValue("vm.domain.currentBuRecord.businessUnitDesc","Description","Business Unit List","PRD");
 
 	//WR-V-35484-0460.15
 	administration.scrollUp("Save");
-	administration.clickOnTabs("Activation");
-	setup.verifyBusinessUnitListGridValue("vm.domain.currentBuRecord.administrator","Administrator", "Business Unit List","EX4");
+	administration.clickOnTab("Activation");
+	setup.verifyBusinessUnitListGridValue("vm.domain.currentBuRecord.administrator","Administrator", "Business Unit List","PRD");
 
 
 	//WR-V-35484-0460.16
-	setup.verifyBusinessUnitListGridValues("Revision","vm.domain.currentBuRecord.businessUnitRev", "EX4");
+	setup.verifyBusinessUnitListGridValues("Revision","vm.domain.currentBuRecord.businessUnitRev", "PRD");
 
 	//WR-V-35484-0460.17
-	setup.verifyBusinessUnitListGridValues("Revised By","vm.domain.currentBuRecord.revisedBy", "EX4");
+	setup.verifyBusinessUnitListGridValues("Revised By","vm.domain.currentBuRecord.revisedBy", "PRD");
 
 	//WR-V-35484-0460.18
-	setup.verifyBusinessUnitListGridValues("Date Revised","vm.domain.currentBuRecord.dateRevised", "EX4");
+  	setup.verifyBusinessUnitListGridValues("Date Revised","vm.domain.currentBuRecord.dateRevised", "PRD");
 
-	setup.verifyGridContainingCheckbox("Set this Business Unit as the Master Business Unit", "EX4");
+	setup.verifyGridContainingCheckbox("Master Business Unit", "PRD");
 
 	//WR-V-35484-0460.20
 	setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
-	administration.clickOnTabs("Activation");
-	setup.verifyBusinessUnitMasterUnitCheckboxisSelected(masterBusinessUnit,"vm.currentBuType","Set this Business Unit as the Master Business Unit" ,"Business Unit Type", "Business Unit List", "true");
+	administration.clickOnTab("Activation");
+	setup.verifyBusinessUnitMasterUnitCheckboxisSelected(masterBusinessUnit,"vm.currentBuType","Master Business Unit" ,"Business Unit Type", "Business Unit List", "true");
 
 	//WR-V-35484-0460.22
-	setup.verifyLeftMostSideButtonMayDisplayed("Set this Business Unit as the Master Business Unit", "Business Unit",masterBusinessUnit , "dx-treelist-empty-space dx-treelist", "true");
+	setup.verifyLeftMostSideButtonMayDisplayed("Master Business Unit", "Business Unit",masterBusinessUnit , "dx-treelist-empty-space", "true");
 
 	//WR-V-35484-0460.21
-	setup.verifyLeftMostSide("Business Unit",masterBusinessUnit , "collapsed");
+	setup.verifyLeftMostSide("Business Unit",masterBusinessUnit , "dx-treelist-empty-space");
 
 	////WR-V-35484-0460.23
 	setup.clickonLeftMostSideButton("businessUnitSetupListGridContainer","Business Unit", masterBusinessUnit);
@@ -205,20 +193,21 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 
 	//WR-V-35484-0460.24
 	setup.clickonLeftMostSideButton("businessUnitSetupListGridContainer","Business Unit", masterBusinessUnit);
-	setup.verifyChildBusinessUnitNotDisplayed("Business Unit",masterBusinessUnit,"collapsed");
+	administration.clickOnTab("Business Unit List");
+	setup.verifyChildBusinessUnitNotDisplayed("Business Unit",masterBusinessUnit, "dx-treelist-empty-space");
 	
 
 	
 	//No requirement id:3
 	clickOnConfigurationButton("New","pageContent");
 	setup.enteredAddBusinessUnit("Business Unit", "vm.addBusinessUnit.businessUnit",masterBusinessUnit,"MASTER");
-	administration.clickOnOkButton("Ok","buCreateModal");
-	//administration.clickOnTabs("Business Unit List");
+	administration.clickOnOkButton("Cancel","buCreateModal");
+	//administration.clickOnTab("Business Unit List");
 	setup.clickOnExistingColumn("Business Unit",masterBusinessUnit);
 	
-	administration.clickOnTabs("Activation");
+	administration.clickOnTab("Activation");
 	clickOnConfigurationButton("Delete","pageContent");
-	administration.clickonDeletePopupButton("Delete the Business Unit?","Yes");
+	administration.clickonDeletePopupButton("Delete the Business Unit?","No");
 	
 	//No requirement id:4
 	clickOnConfigurationButton("New","pageContent");
@@ -226,79 +215,32 @@ public class TC012_01_BusinessUnitList extends ApplicationKeywords{
 	//No requirement id:5
 	setup.verifyDropdownMayDisplayed("Business Unit Type");
 	
-	clickOnConfigurationButton("Ok","buCreateModal");
 	//No requirement id:6
 	setup.validateDropDownOptions("Business Unit Type",bussinessUnitType);
 	//No requirement id:7
-	setup.enteredAddBusinessUnitChild("Business Unit", "vm.addBusinessUnit.businessUnit",childBussinessUnit,"CHILD");
+	setup.enteredAddBusinessUnit("Business Unit", "vm.addBusinessUnit.businessUnit",childBussinessUnit,"CHILD");
 	setup.verifyDropdownMayDisplayed("Master Business Unit");
 	//No requirement id:8
 	setup.verifyButton("buCreateModal", "Ok");
 	setup.verifyButton("buCreateModal", "Cancel");
 	
 	//No requirement id :10//No requirement id :13
-	setup.verifyButton("buCreateModal", "Cancel");
-	clickOnButton("Cancel");
+	clickOnConfigurationButton("Cancel","buCreateModal");
+	administration.clickOnTab("Activation");
 	setup.verifychangesaborted();
 	
 	//No requirement id :11//No requirement id :14
-	setup.verifyButton("buCreateModal", "Ok");
-	clickOnButton("Ok");
-	clickOnButton("Cancel");
-	administration.getReadOnlyText("Business Unit");
-	setup.verifychangesSaved("vm.domain.currentBuRecord.businessUnit",childBussinessUnit);
+	administration.getReadOnlyText("vm.domain.currentBuRecord.businessUnit");
+	setup.verifychangesSaved("vm.domain.currentBuRecord.businessUnit",masterBusinessUnit);
 	
-	
-    
-	
-	
-	
-
-
 	/*		setup.clickOnExistingColumn("Business Unit",bussinessUnit);
 		accessControl.clickonConfigurationButton("pageContent", "Delete");
 		accessControl.clickonConfigurationButton("menuItemBuWarningYesNoModal","Yes");
 	 */
-
-
-
-
-
 
 	if(accessControl.testFailure || administration.testFailure || setup.testFailure) {
 		this.testFailure = true;
 	}
 
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

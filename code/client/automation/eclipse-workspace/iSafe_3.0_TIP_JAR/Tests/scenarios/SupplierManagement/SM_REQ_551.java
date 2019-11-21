@@ -63,7 +63,7 @@ public class SM_REQ_551 extends ApplicationKeywords{
 		associatedDocumentsPage.clickSubmitDocuments();
 		String selectedDocumentType=associatedDocumentsPage.selectFirstDropDownListDocumentType();
 		associatedDocumentsPage.clickSelectFiles();
-		windowsOpenDialogPopUpWindow("Automation Test.txt");
+		windowsOpenDialogPopUpWindow("Automation_Test.txt");
 	//	waitTime(3);
 		associatedDocumentsPage.clickSubmit();
 		waitTime(5);
@@ -76,10 +76,10 @@ public class SM_REQ_551 extends ApplicationKeywords{
 		String valDmNumber=associatedDocumentsPage.retrieveValueInAssociatedDocumentsTable("DM Number", colDmNumber);
 		int colDocument=associatedDocumentsPage.retrieveColumnPositionInAssociatedDocuments("Document");
 		String valDocument=associatedDocumentsPage.retrieveValueInAssociatedDocumentsTable("Document", colDocument);
-		obj.validateActualWithExpected("Automation Test.txt", valDocument);
+		obj.validateActualWithExpected("Automation_Test.txt", valDocument);
 		int colTitle=associatedDocumentsPage.retrieveColumnPositionInAssociatedDocuments("Title");
 		String valTitle=associatedDocumentsPage.retrieveValueInAssociatedDocumentsTable("Title", colTitle);
-		obj.validateActualWithExpected("Automation Test.txt", valTitle);
+		obj.validateActualWithExpected("Automation_Test.txt", valTitle);
 		int colRevision=associatedDocumentsPage.retrieveColumnPositionInAssociatedDocuments("Doc Revision");
 		String valRevision=associatedDocumentsPage.retrieveValueInAssociatedDocumentsTable("Doc Revision", colRevision);
 		int colStatus=associatedDocumentsPage.retrieveColumnPositionInAssociatedDocuments("DM Status");

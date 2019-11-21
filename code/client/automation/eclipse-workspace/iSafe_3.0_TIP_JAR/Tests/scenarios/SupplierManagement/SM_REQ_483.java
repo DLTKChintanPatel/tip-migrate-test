@@ -41,6 +41,8 @@ public class SM_REQ_483 extends ApplicationKeywords
 			clickOnSideTab("Supplier Management");
 			clickOnAccessControlTab("Supplier Master");
 			clickOnButton("Find");
+			clickOnButton("Find");
+			clickOnGridRow("smListGridContainer", "5");
 			clickOnTab("Commodity Status");
 
 			supplierManagement.Addcomoditydropdownandsupplierstatus(commoditydropdown, CommodityHeaderName, Approvalstatus, Approvalheader);

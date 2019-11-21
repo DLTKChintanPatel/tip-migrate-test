@@ -1,9 +1,5 @@
 package scenarios.SupplierManagement;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
@@ -35,12 +31,9 @@ public class SM_REQN_2020 extends ApplicationKeywords{
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");	
 		clickOnButton("Find");
-		clickOnGridRow("smListGridContainer", "", true);
-		JavascriptExecutor js = (JavascriptExecutor) driver;
-		WebElement scrollBar = driver.findElement(By.xpath("//a[@title='Rating History']"));
-		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
+		clickOnGridRow("smListGridContainer", "5");
 		clickOnTab("Associated Sub-tiers");
-		clickOnTab("Associated Document");
+		clickOnTab("Associated Documents");
 		clickOnTab("Associated Sub-tiers");
 		supplierMaster.deleteExistingRow();
 		

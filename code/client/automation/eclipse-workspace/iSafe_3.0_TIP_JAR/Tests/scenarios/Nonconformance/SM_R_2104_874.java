@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_R_2104_874 extends ApplicationKeywords {
@@ -36,34 +37,34 @@ public class SM_R_2104_874 extends ApplicationKeywords {
 		nonConformance =new Nonconformance(obj);
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 
 		ncSetup.SelectLabelUIConfigurationMIcons("PO Number", "lock");
 		ncSetup.SelectLabelUIConfigurationMIcons("Lot", "lock");
-		nonConformance.clickOnSaveConfigButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 				
 		//verification of fields
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		
 		nonConformance.isReadOnly("ncPo", "PO Number");
 		nonConformance.isReadOnly("ncLotQty", "Lot"); // This line will cause failure cause Lot number field will be always accessible
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNCPopupSaveBtn();
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		ncSetup.deSelectLabelUIConfigurationMIcons("PO Number", "lock");
 		ncSetup.deSelectLabelUIConfigurationMIcons( "Lot", "lock");
-		nonConformance.clickOnSaveConfigButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 				
 		//verification of fields
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("PO Number", "CriticalView", "1");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");

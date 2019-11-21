@@ -2,16 +2,15 @@ package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.AccessControl_MenuItemAccess;
-import pages.Login_Logout;
 import pages.Setup;
 
 public class TC008_08_NC extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Setup setup;
 	AccessControl_MenuItemAccess accessControl_MenuItemAccess;
 	public TC008_08_NC(BaseClass obj) 
@@ -20,26 +19,31 @@ public class TC008_08_NC extends ApplicationKeywords{
 		this.obj=obj;
 	}
 
-
 	public void menuItemAccess_NC()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		accessControl_MenuItemAccess = new AccessControl_MenuItemAccess(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+
+		String loginId = getConfigProperty("UserName");
 		String fieldValue = retrieve("FieldValue");
-		String tabelColumndata = retrieve("TabelColumndata");
 		String radioButtonName1=retrieve("radioButtonName1");
 		String radioButtonName2=retrieve("radioButtonName2");
-//		clickOnSideTab("Access Control");
-//		clickOnAccessControlTab("Login ID");
-//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-//		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
+		String[] securityGroupList;
+
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.loginIDSubMenu);
+		accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+		clickOnButton(AccessControl.loginIdOkButton);
+		clickOnTab(AccessControl.securityGroupListTab);
+		securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
 
 		//WR-V-35484-0018.01
+		clickOnSideTab(GOR.accessControlMenu);
+		clickOnAccessControlTab(GOR.menuItemAccessSubMenu);
+		filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+		accessControl.clickOnSecurityGroupListGridItem(securityGroupList[0], false);
+
 		testStepInfo("WR-V-35484-0018.01");
 		accessControl.validateDropdownFields(fieldValue);
 		accessControl.selectDropdownMenuItemAccessValue("NC");
@@ -55,7 +59,6 @@ public class TC008_08_NC extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0018.04");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
-		waitTime(2);
 
 		//WR-V-35484-0018.05
 		testStepInfo("WR-V-35484-0018.05");
@@ -334,8 +337,7 @@ public class TC008_08_NC extends ApplicationKeywords{
 
 		//WR-V-35484-0018.70
 		testStepInfo("WR-V-35484-0018.70");
-		accessControl.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Requirements to be Added");
-		accessControl.clickOnCheckbox("Nonconformance Setup","Allow Requirements to be Added","true");
+		accessControl.clickOnCheckbox("Nonconformance Setup","Allow Requirements to be Added","false");
 		accessControl.clickOnButton1("Ok","nonConformanceModule");
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
@@ -343,25 +345,21 @@ public class TC008_08_NC extends ApplicationKeywords{
 
 		//WR-V-35484-0018.71
 		testStepInfo("WR-V-35484-0018.71");
-		accessControl.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Requirements to be Added");
-		accessControl.clickOnCheckbox("Nonconformance Setup","Allow Requirements to be Added","false");
+		accessControl.clickOnCheckbox("Nonconformance Setup","Allow Requirements to be Added","true");
 		accessControl.clickOnButton1("Cancel","nonConformanceModule");
+
 		clickOnButton("Module Setup");
 		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
 		accessControl.verifyCheckboxDefaultValueisFalse("Nonconformance Setup","Allow Requirements to be Added");
-		accessControl.clickOnCheckbox("Nonconformance Setup","Allow Requirements to be Added","false");
-		accessControl.clickOnButton1("Ok","nonConformanceModule");
 
 		testStepInfo("To stablize for the application");
-		clickOnButton("Module Setup");
-		accessControl.verifyAccessControlSetupFormisDisplayed("Nonconformance Setup");
-		accessControl.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Requirements to be Added");
+		accessControl.clickOnCheckbox("Nonconformance Setup","Allow Requirements to be Added","true");
 		accessControl.clickOnButton1("Ok","nonConformanceModule");
+		clickOnButton("Module Setup");
+		accessControl.verifyCheckboxDefaultValueisTrue("Nonconformance Setup","Allow Requirements to be Added");
+		accessControl.clickOnButton1("Cancel","nonConformanceModule");
 
-
-
-
-		if(accessControl.testFailure) {
+		if(accessControl.testFailure || accessControl_MenuItemAccess.testFailure) {
 			this.testFailure = true;
 		}
 	}

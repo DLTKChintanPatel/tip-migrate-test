@@ -14,6 +14,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQN_1695 extends ApplicationKeywords{
 
@@ -69,7 +70,7 @@ public class SM_REQN_1695 extends ApplicationKeywords{
         accessControl.selectNCSetupModalCheckbox("Allow to Mark Task Complete");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", true);
@@ -182,7 +183,7 @@ public class SM_REQN_1695 extends ApplicationKeywords{
         //Revert back "Require Task Code(s) to include Assigned to Information before completing" to N
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);

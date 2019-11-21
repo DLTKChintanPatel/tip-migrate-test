@@ -8,6 +8,7 @@ import iSAFE.ApplicationKeywords;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SQM_35371_0434 extends ApplicationKeywords {
@@ -33,7 +34,7 @@ public class SQM_35371_0434 extends ApplicationKeywords {
         String dispositionCodeAppGroup = "INDIUM";
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncSetup.verifySelectDeselectCheckboxInNCSetup("Bypass Waiting Approval Status if Disposition Code has no related Approvals", false);
@@ -51,7 +52,7 @@ public class SQM_35371_0434 extends ApplicationKeywords {
         }
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" Nonconformance ");
+        clickOnAccessControlTab("Nonconformance");
         nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
         ncSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save","ncPageContainer");
@@ -75,7 +76,7 @@ public class SQM_35371_0434 extends ApplicationKeywords {
         /* Revert back Activation settings in NC Type Setup */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Approval Group");
         ncSetup.deleteAllExistingDataFromApprovalGroupTable();

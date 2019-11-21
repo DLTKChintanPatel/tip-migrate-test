@@ -6,6 +6,7 @@ package scenarios.Nonconformance;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
@@ -33,10 +34,21 @@ public class SM_REQN_1601 extends ApplicationKeywords {
 		obj.driver = driver;
 		ncSetup = new NC_Type_Setup(obj);
 		nonConformance =new Nonconformance(obj);
+		String ncType = "RI";
+
+		//Lock 'Part Revision' field from 'NC Type Setup'
+		testStepInfo("===[Start] Lock 'Part Revision' field from 'NC Type Setup'===");
+		clickOnSideTab(GOR.nonconformanceMenu);
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
+		clickOnGridRow(NC_Type_Setup.divIDncTypeListGridContainer,ncType,false); //Clickable item is not first item in the grid
+		clickOnTab(NC_Type_Setup.UIConfigurationTab);
+		ncSetup.SelectLabelUIConfigurationMIcons(NC_Type_Setup.partRevisionField,NC_Type_Setup.lockIcon);
+		clickOnConfigurationButton(NC_Type_Setup.saveButton,NC_Type_Setup.divIDPageContent);
+		testStepInfo("===[End] Lock 'Part Revision' field from 'NC Type Setup'===");
 							
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
-		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
+		clickOnAccessControlTab("Nonconformance");
+		nonConformance.createNewNC("NC Type", ncType, "NcTypeSelect");
 		
 		//Part Number is enabled so provide value
 		ncSetup.typeInputLabel("Part Number","PartView", "SKG001");
@@ -74,6 +86,16 @@ public class SM_REQN_1601 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save","ncPageContainer");
 		nonConformance.clickOnPopupSave();
 		
+		//Revert back of Lock 'Part Revision' field from 'NC Type Setup'
+		testStepInfo("===[Start] Unlock 'Part Revision' field from 'NC Type Setup'===");
+		reLogin();
+		clickOnSideTab(GOR.nonconformanceMenu);
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
+		clickOnGridRow(NC_Type_Setup.divIDncTypeListGridContainer,ncType,false); //Clickable item is not first item in the grid
+		clickOnTab(NC_Type_Setup.UIConfigurationTab);
+		ncSetup.deSelectLabelUIConfigurationMIcons(NC_Type_Setup.partRevisionField,NC_Type_Setup.lockIcon);
+		clickOnConfigurationButton(NC_Type_Setup.saveButton,NC_Type_Setup.divIDPageContent);
+		testStepInfo("===[End] Unlock 'Part Revision' field from 'NC Type Setup'===");
 
 		if (nonConformance.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;

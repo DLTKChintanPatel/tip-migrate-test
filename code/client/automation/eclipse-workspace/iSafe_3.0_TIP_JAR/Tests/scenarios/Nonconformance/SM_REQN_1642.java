@@ -34,7 +34,7 @@ public class SM_REQN_1642 extends ApplicationKeywords {
 		sManagement = new SupplierManagement(obj);
 		login("presup1", "presup1");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		clickOnConfigurationButton("New", "ncPageContainer");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		ncSetup.typeInputLabel("NC Summary", "CriticalView", "Automation Test");

@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQ_1621 extends ApplicationKeywords {
 	BaseClass obj;
@@ -35,7 +36,7 @@ public class SM_REQ_1621 extends ApplicationKeywords {
 
 		//[SM_REQ_1621] Defect Code based on NC Type parameter to require a Defect Code at Status = NEW, SPR or WPD
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -72,7 +73,7 @@ public class SM_REQ_1621 extends ApplicationKeywords {
 		/* Revert back code usage settings */
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Code Usage");
 		nonConformance.verifySelectDeselectCheckbox("Status NEW", "Defect Code", false);

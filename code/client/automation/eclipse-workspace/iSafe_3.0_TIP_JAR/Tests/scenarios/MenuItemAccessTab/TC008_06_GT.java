@@ -2,15 +2,14 @@ package scenarios.MenuItemAccessTab;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.AccessControl_MenuItemAccess;
-import pages.Login_Logout;
 
 public class TC008_06_GT extends ApplicationKeywords{
 
     BaseClass obj;
     AccessControl accessControl;
-    Login_Logout login_logout;
     AccessControl_MenuItemAccess accesscontrol_menuitemaccess;
 
     public TC008_06_GT(BaseClass obj)
@@ -25,46 +24,36 @@ public class TC008_06_GT extends ApplicationKeywords{
         obj.driver = driver;
         accessControl = new AccessControl(obj);
         accesscontrol_menuitemaccess = new AccessControl_MenuItemAccess(obj);
-        String loginIdFieldName = retrieve("LoginIdFieldName");
-        String loginId = retrieve("LoginId");
-        String fieldValue = retrieve("FieldValue");
-        String tabelColumndata = retrieve("TabelColumndata");
+
         String value=retrieve("Value");
-        String value2=retrieve("Value2");
-//	String secgroup=retrieve("security");
-//	String supuser=retrieve("user");
+
+        String[] securityGroupList;
+        clickOnSideTab(GOR.accessControlMenu);
+        clickOnAccessControlTab(GOR.loginIDSubMenu);
+        accessControl.enterQueryDetails(AccessControl.loginIdFieldName, getConfigProperty("UserName"));
+        clickOnButton(AccessControl.loginIdOkButton);
+        clickOnTab(AccessControl.securityGroupListTab);
+        securityGroupList = getAllGridColumnValue(AccessControl.loginIdSecurityGroupListGridContainer, AccessControl.loginIdSecurityGroupColumn);
 
         clickOnSideTab("Access Control");
-//clickOnAccessControlTab(" LogIn Id ");	
-//	accessControl.enterQueryDetails(loginIdFieldName, loginId);
-//	clickOnButton("Ok");
-//	clickOnSideTab("Access Control");
         clickOnAccessControlTab("Menu Item Access");
+        filterGridColumn(AccessControl_MenuItemAccess.securityGroupColumn, securityGroupList[0]);
+        accessControl.clickOnSecurityGroupListGridItem(securityGroupList[0], false);
 
 //WR-V-35484-0016.01
         testStepInfo("WR-V-35484-0016.01");
-        accessControl.validateDropdownFields(fieldValue);
+        accessControl.validateDropdownFields("GT");
         accessControl.selectDropdownMenuItemAccessValue("GT");
         clickOnTab("Menu Item Access");
 
 //WR-V-35484-0016.02
         testStepInfo("WR-V-35484-0016.02");
-        clickOnSideTab("Access Control");
-        clickOnAccessControlTab("Menu Item Access");
-// accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-        clickOnTab("Security Group List");
-//menutab("Security Group List");	
-        accessControl.clickOnExistingGridColumn("Security Group", "SUPERUSER", "tab_identification");
-        accessControl.selectDropdownMenuItemAccessValue("SN");
-        accessControl.selectDropdownMenuItemAccessValue("GT");
-        clickOnTab("Menu Item Access");
         accesscontrol_menuitemaccess.VerifyElementPresent("step-backward noMargin");
         accesscontrol_menuitemaccess.VerifyElementPresent("backward noMargin");
         accesscontrol_menuitemaccess.VerifyElementPresent("forward noMargin");
         accesscontrol_menuitemaccess.VerifyElementPresent("step-forward noMargin");
         accesscontrol_menuitemaccess.Verifyalldata("Gage and Tool","DFLT,Default Serialized Gage and Tool");
         accesscontrol_menuitemaccess.Verifyalldata("Stock Room","01,Preventive Maintenance");
-//clickOnAccessControlTab("Menu Item Access");
 
 
 //WR-V-35484-0016.03 Base Script Developed We want to insert Model Name not yet Tested. Developed on 16/1/2019

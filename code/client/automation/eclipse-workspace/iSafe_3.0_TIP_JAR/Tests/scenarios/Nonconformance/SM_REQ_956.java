@@ -7,6 +7,7 @@ package scenarios.Nonconformance;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
@@ -39,7 +40,7 @@ public class SM_REQ_956 extends ApplicationKeywords {
 		String ncType;
 
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		ncType = retrieve("NC_Type");
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -79,11 +80,11 @@ public class SM_REQ_956 extends ApplicationKeywords {
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save","ncPageContainer");
 		nonConformance.ChangeStatus();
-		nonConformance.verifyNcStatus("WCL");
+		nonConformance.verifyNcStatus("WA");
 
         //Disable all the Active Status
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		ncType = retrieve("NC_Type");
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -109,7 +110,7 @@ public class SM_REQ_956 extends ApplicationKeywords {
         /* Revert back Activation settings in NC Type Setup */
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		ncType = retrieve("NC_Type");
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);

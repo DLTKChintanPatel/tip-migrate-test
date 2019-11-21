@@ -8,6 +8,7 @@ import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.SupplierManagementModule.SupplierManagement;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1863 extends ApplicationKeywords {
@@ -36,7 +37,7 @@ public class SM_REQN_1863 extends ApplicationKeywords {
 		login("presup1", "presup1");
 		clickOnSideTab("Nonconformance");
 		waitTime(3);
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		scrollToTop();
 		clickOnTab("Code Usage");
@@ -49,7 +50,7 @@ public class SM_REQN_1863 extends ApplicationKeywords {
 		////
 		clickOnSideTab("Nonconformance");
 		waitTime(3);
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		clickOnTab("Cause Code Relation");
 // Have to check		clickOnConfigurationButton("New", "ncPageContainer");
  		int columnHeaderLocator  = nonConformance.getColumnIndex("Cause Code");
@@ -78,7 +79,7 @@ public class SM_REQN_1863 extends ApplicationKeywords {
 		
 		////
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		clickOnConfigurationButton("New", "ncPageContainer");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		//ok needed

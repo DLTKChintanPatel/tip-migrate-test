@@ -27,74 +27,14 @@ public class TC013_02_CompanySetupTab extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		setup = new Setup(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("login Id");
-		String title = retrieve("title");
-		String title1 = retrieve("title1");
-		String fieldName = retrieve("fieldName");
-		String fieldName1 = retrieve("fieldName1");
-		String label = retrieve("label");
-		String label1 = retrieve("label1");
-		String label2 = retrieve("label2");
-		String label3 = retrieve("label3");
-		String label4 = retrieve("label4");
-		String label5 = retrieve("label5");
-		String label6 = retrieve("label6");
-		String label7 = retrieve("label7");
-		String label8 = retrieve("label8");
-		String label9 = retrieve("label9");
-		String label10 = retrieve("label10");
-		String label11 = retrieve("label11");
-		String label12 = retrieve("label12");
-		String label13 = retrieve("label13");
-//String label14=retrieve("label14");
-		String label15 = retrieve("label15");
-		String label16 = retrieve("label16");
-		String label17 = retrieve("label17");
-		String label18 = retrieve("label18");
-		String label19 = retrieve("label19");
-		String label20 = retrieve("label20");
-		String labelname = retrieve("labelname");
-		String labelname1 = retrieve("labelname1");
-		String labelname2 = retrieve("labelname2");
-		String Gridlabel = retrieve("Gridlabel");
-		String GridlabelContent = retrieve("GridlabelContent");
-		String Gridlabel1 = retrieve("Gridlabel1");
-		String Gridlabel2 = retrieve("Gridlabel2");
-		String Gridlabel3 = retrieve("Gridlabel3");
-		String Gridlabel4 = retrieve("Gridlabel4");
-		String Gridlabel5 = retrieve("Gridlabel5");
-		String Gridlabel6 = retrieve("Gridlabel6");
-		String Gridlabel7 = retrieve("Gridlabel7");
-		String Gridlabel8 = retrieve("Gridlabel8");
-		String Gridlabel9 = retrieve("Gridlabel9");
-		String Gridlabel10 = retrieve("Gridlabel10");
-		String Gridlabel11 = retrieve("Gridlabel11");
-		String Gridlabel12 = retrieve("Gridlabel12");
-		String GridlabelContent1 = retrieve("GridlabelContent1");
-		String GridlabelContent2 = retrieve("GridlabelContent2");
-		String GridlabelContent3 = retrieve("GridlabelContent3");
-		String GridlabelContent4 = retrieve("GridlabelContent4");
-		String GridlabelContent5 = retrieve("GridlabelContent5");
-		String GridlabelContent6 = retrieve("GridlabelContent6");
-		String GridlabelContent7 = retrieve("GridlabelContent7");
-		String GridlabelContent8 = retrieve("GridlabelContent8");
-		String GridlabelContent9 = retrieve("GridlabelContent9");
-		String GridlabelContent10 = retrieve("GridlabelContent10");
-		String GridlabelContent11 = retrieve("GridlabelContent11");
-		String GridlabelContent12 = retrieve("GridlabelContent12");
-		String fieldname = retrieve("fieldname");
-		String fieldname1 = retrieve("fieldname1");
-		String fieldname2 = retrieve("fieldname");
-		String actionfieldname = retrieve("actionfieldname");
 
 		/*
 		 * String companyCode = retrieve("CompanyCode"); String companyName =
 		 * retrieve("CompanyName"); String location = retrieve("Location");
 		 */
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Login Id");
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Global Product Parameters");
@@ -123,7 +63,7 @@ public class TC013_02_CompanySetupTab extends ApplicationKeywords {
 //WR-V-35484-0530.05
 		testStepInfo("WR-V-35484-0530.05");
 		setup.validateInputFieldMayDisplayed("General", "Location");
-		setup.verifyInputFieldDisabledI1("Location", "Location");
+		setup.verifyInputFieldEnabledI1("Location");
 		setup.validateInputFieldContainsI2("Location", "Pewaukee", "Location");
 
 //WR-V-35484-0530.06
@@ -149,134 +89,133 @@ public class TC013_02_CompanySetupTab extends ApplicationKeywords {
 //	Vasanth 25-03-2019
 
 		testStepInfo("WR-V-35484-0530.09");
-		accessControl.borderText(title);
+		accessControl.borderText("Registration");
 
 		testStepInfo("WR-V-35484-0530.22");
-		accessControl.borderText(title1);
+		accessControl.borderText("Registered Modules and Interfaces");
 
 		testStepInfo("WR-V-35484-0530.20");
 		accessControl.exceededNumberCheckbox();
 
 		testStepInfo("WR-V-35484-0530.10");
-		accessControl.isReadOnly(fieldName);
+//		accessControl.isReadOnly("Licensed Number of TIPSFE Users");
+		setup.verifyInputFieldDisabledI1("Licensed Number of TIPSFE Users", "Licensed Number of TIPSFE Users");
 
 		testStepInfo("WR-V-35484-0530.14");
-		accessControl.isReadOnly(fieldName1);
+//		accessControl.isReadOnly("Licensed Number of Suppliers");
+		setup.verifyInputFieldDisabledI1("Licensed Number of Suppliers", "Licensed Number of Suppliers");
 
 		testStepInfo("WR-V-35484-0530.23");
-		accessControl.moduleCheckBox(label);
+		accessControl.moduleCheckBox("AC");
 
 		testStepInfo("WR-V-35484-0530.24");
-		accessControl.moduleCheckBox(label1);
+		accessControl.moduleCheckBox("GT");
 
 		testStepInfo("WR-V-35484-0530.25");
-		accessControl.moduleCheckBox(label2);
+		accessControl.moduleCheckBox("SPC");
 
 		testStepInfo("WR-V-35484-0530.26");
-		accessControl.moduleCheckBox(label3);
+		accessControl.moduleCheckBox("SQM");
 
 		testStepInfo("WR-V-35484-0530.27");
-		accessControl.moduleCheckBox(label4);
+		accessControl.moduleCheckBox("ORACLE");
 
 		testStepInfo("WR-V-35484-0530.28");
-		accessControl.moduleCheckBox(label5);
+		accessControl.moduleCheckBox("AM");
 
 		testStepInfo("WR-V-35484-0530.29");
-		accessControl.moduleCheckBox(label6);
+		accessControl.moduleCheckBox("IP");
 
 		testStepInfo("WR-V-35484-0530.30");
-		accessControl.moduleCheckBox(label7);
+		accessControl.moduleCheckBox("SR");
 
 		testStepInfo("WR-V-35484-0530.31");
-		accessControl.moduleCheckBox(label8);
+		accessControl.moduleCheckBox("INFOR");
 
 		testStepInfo("WR-V-35484-0530.32");
-		accessControl.moduleCheckBox(label9);
+		accessControl.moduleCheckBox("SAP");
 
 		testStepInfo("WR-V-35484-0530.33");
-		accessControl.moduleCheckBox(label10);
+		accessControl.moduleCheckBox("CA");
 
 		testStepInfo("WR-V-35484-0530.34");
-		accessControl.moduleCheckBox(label11);
+		accessControl.moduleCheckBox("NC");
 
 		testStepInfo("WR-V-35484-0530.35");
-		accessControl.moduleCheckBox(label12);
+		accessControl.moduleCheckBox("TM");
 
 		testStepInfo("WR-V-35484-0530.36");
-		accessControl.moduleCheckBox(label13);
+		accessControl.moduleCheckBox("DELTEK");
 		
 		/*	 Commneted becuasue TI field is not available 
 		 testStepInfo("WR-V-35484-0530.37");
 		accessControl.moduleCheckBox(label14);
 	*/	
-
-
-		
 		testStepInfo("WR-V-35484-0530.38");
-		accessControl.moduleCheckBox(label15);
+		accessControl.moduleCheckBox("TIPQA");
 
 		testStepInfo("WR-V-35484-0530.39");
-		accessControl.moduleCheckBox(label16);
+		accessControl.moduleCheckBox("CH");
 
 		testStepInfo("WR-V-35484-0530.40");
-		accessControl.moduleCheckBox(label17);
+		accessControl.moduleCheckBox("RI");
 
 		testStepInfo("WR-V-35484-0530.41");
-		accessControl.moduleCheckBox(label18);
+		accessControl.moduleCheckBox("SN");
 
 		testStepInfo("WR-V-35484-0530.42");
-		accessControl.moduleCheckBox(label19);
+		accessControl.moduleCheckBox("TCM");
 
 		testStepInfo("WR-V-35484-0530.43");
-		accessControl.moduleCheckBox(label20);
+		accessControl.moduleCheckBox("DM");
 
 		testStepInfo("WR-V-35484-0530.45");
-		accessControl.gridTextCheck(labelname);
+		accessControl.gridTextCheck("Module");
 
 		testStepInfo("WR-V-35484-0530.46");
-		accessControl.gridTextCheck(labelname1);
+		accessControl.gridTextCheck("Description");
 
 		testStepInfo("WR-V-35484-0530.47");
-		accessControl.gridTextCheck(labelname2);
+		accessControl.gridTextCheck("Enabled");
 
 		testStepInfo("WR-V-35484-0530.48");
-		accessControl.gridContentCheck(Gridlabel, GridlabelContent);
+		accessControl.gridContentCheck("AM", "Audit Management");
 
 		testStepInfo("WR-V-35484-0530.49");
-		accessControl.gridContentCheck(Gridlabel1, GridlabelContent1);
+		accessControl.gridContentCheck("CA", "Corrective Action");
 
 		testStepInfo("WR-V-35484-0530.50");
-		accessControl.gridContentCheck(Gridlabel2, GridlabelContent2);
+		accessControl.gridContentCheck("CH", "Complaint Handling");
 
 		testStepInfo("WR-V-35484-0530.51");
-		accessControl.gridContentCheck(Gridlabel3, GridlabelContent3);
+		accessControl.gridContentCheck("DM", "Document Management");
 
 		testStepInfo("WR-V-35484-0530.52");
-		accessControl.gridContentCheck(Gridlabel4, GridlabelContent4);
+		accessControl.gridContentCheck("GT", "Gage and Tool Tracking");
 
 		testStepInfo("WR-V-35484-0530.53");
-		accessControl.gridContentCheck(Gridlabel5, GridlabelContent5);
+		accessControl.gridContentCheck("IP", "In-Process Inspection");
 
 		testStepInfo("WR-V-35484-0530.54");
-		accessControl.gridContentCheck(Gridlabel6, GridlabelContent6);
+		accessControl.gridContentCheck("NC", "Nonconformance Tracking");
 
 		testStepInfo("WR-V-35484-0530.55");
-		accessControl.gridContentCheck(Gridlabel7, GridlabelContent7);
+		accessControl.gridContentCheck("RI", "Receiving Inspection");
 
 		testStepInfo("WR-V-35484-0530.56");
-		accessControl.gridContentCheck(Gridlabel8, GridlabelContent8);
+		accessControl.gridContentCheck("SN", "Serialized Test & Inspection");
 
 		testStepInfo("WR-V-35484-0530.57");
-		accessControl.gridContentCheck(Gridlabel9, GridlabelContent9);
+		accessControl.gridContentCheck("SPC", "Software Process Control");
 
 		testStepInfo("WR-V-35484-0530.58");
-		accessControl.gridContentCheck(Gridlabel10, GridlabelContent10);
+		accessControl.gridContentCheck("SR", "Supplier Rating");
 
 		testStepInfo("WR-V-35484-0530.59");
-		accessControl.gridContentCheck(Gridlabel11, GridlabelContent11);
+		accessControl.gridContentCheck("TM", "Training Management");
 
 		testStepInfo("WR-V-35484-0530.60");
-		accessControl.gridContentCheck(Gridlabel12, GridlabelContent12);
+		accessControl.gridContentCheck("TCM", "Temperature Controlled Material");
 
 		testStepInfo("WR-V-35484-0530.16");
 		accessControl.isReadOnly("sfe", "SFE");
@@ -297,48 +236,17 @@ public class TC013_02_CompanySetupTab extends ApplicationKeywords {
 
 		testStepInfo("WR-V-35484-0480.NR1");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Login Id");
+		accessControl.enterQueryDetails("Login Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Business Unit");
-		accessControl.actionBusinessUnit(actionfieldname);
+		accessControl.actionBusinessUnit("New");
 		accessControl.businessUnit();
 		accessControl.verifyReadOnlyBusinessUnit();
 
 		if (accessControl.testFailure || administration.testFailure || setup.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

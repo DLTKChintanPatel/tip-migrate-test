@@ -43,6 +43,7 @@ public class SM_REQ_553 extends ApplicationKeywords{
 		queryPage.clickFirstDataInGridTable();
 		clickOnTab("Associated Documents");
 		navigatedTabCheck("Associated Documents");
+		waitForLoadingSpinner();
 		associaDoc.clickFirstDataInGridTable();
 		
 		queryPage.clickExportButton();

@@ -4,6 +4,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
+import java.util.Arrays;
 
 public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 
@@ -23,21 +24,16 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
+		String[] countryCodeList;
 
 		String exportLicense = retrieve("ExportLicense");
 		String countryCode = retrieve("countryCode");
 		String countryName=retrieve("countryName");
 
-//		clickOnSideTab("Access Control");
-//		clickOnAccessControlTab("Login ID");	
-//		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-//		clickOnButton("Ok");
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Export License");
-		administration.enterDatainInputBox("Export License",exportLicense,"reporting");
-		clickOnButton("Ok");		
-		administration.clickOnExistingColumn("gridListContainer","Export License",exportLicense);
-		administration.doubleClickOnElement("Export License",exportLicense);
+		clickOnButton("Ok");
+		clickOnGridRow(accessControl.divIDgridListContainer, "", true);
 		clickOnTab("Country Code Relation");
 
 		//WR-V-35484-0450.01
@@ -48,30 +44,47 @@ public class TC011_06_CountryCode_Relation extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0450.02");
 		administration.verifyGridMayPresent("countryCodeExportRelListGridContainer");
 
-		//WR-V-35484-0450.03
-		testStepInfo("WR-V-35484-0450.03");
-		administration.verifyExportLicenseGridContainingCountryCode("Country Code","Country Code",countryCode , "countryCodeExportRelListGridContainer", "countryCodeQuery");
-		
-		//WR-V-35484-0450.04
-		testStepInfo("WR-V-35484-0450.04");
-		administration.verifyExportLicenseGridContainingCountryName("Country Name","Country Name",countryName , "countryCodeExportRelListGridContainer", "countryCodeQuery");
-		
 		//WR-V-35484-0450.08
 		testStepInfo("WR-V-35484-0450.08");
 		administration.isInsertMultipleButtonPresentinGridHeader("countryCodeExportRelListGridContainer");
-		administration.clickonGridButton("pageContent","Insert Multiple");
-		waitTime(2);
-		clickOnButton("Clear");
-		administration.enterQueryDetailsfindForm("Country Code", countryCode);
-		clickOnButton("Query");
-		administration.clickOnExistingGridColumns("Country Code", countryCode, "findCountryCodeQueryResult");
-		clickOnConfigurationButton("Ok", "findCountryCodeQueryResult");
-		
-		clickOnConfigurationButton("Save","pageContent");
-		
-		
+
+		//WR-V-35484-0450.03
+		testStepInfo("WR-V-35484-0450.03");
+		countryCodeList = getAllGridColumnValue("countryCodeExportRelListGridContainer", "Country Code");
+        if (Arrays.stream(countryCodeList).noneMatch(countryCode::equals)){
+        	administration.clickonGridButton("pageContent", "Insert Multiple");
+        	clickOnButton("Clear");
+        	setValueInSpecificField("findCountryCodeQuery","Country Code", countryCode, true);
+        	clickOnButton("Query");
+        	clickOnGridRow("countryCodeListGridContainer", countryCode, false);
+        	clickOnConfigurationButton("Ok", "findCountryCodeQueryResult");
+        }
+		clickOnGridRow("countryCodeExportRelListGridContainer", countryCode, false);
+		administration.deleteExistingGridRowFromCountryCodeTab("Country Code", "countryCodeExportRelListGridContainer", "Delete", "Do you want to Delete the Record?", "Yes");
+
+		//WR-V-35484-0450.04
+		testStepInfo("WR-V-35484-0450.04");
+		countryCodeList = getAllGridColumnValue("countryCodeExportRelListGridContainer", "Country Code");
+		if (Arrays.stream(countryCodeList).noneMatch(countryName::equals)){
+			administration.clickonGridButton("pageContent", "Insert Multiple");
+			clickOnButton("Clear");
+			setValueInSpecificField("findCountryCodeQuery","Country Name", countryName, true);
+			clickOnButton("Query");
+			clickOnGridRow("countryCodeListGridContainer", countryName, false);
+			clickOnConfigurationButton("Ok", "findCountryCodeQueryResult");
+		}
+		clickOnGridRow("countryCodeExportRelListGridContainer", countryName, false);
+		administration.deleteExistingGridRowFromCountryCodeTab("Country Code", "countryCodeExportRelListGridContainer", "Delete", "Do you want to Delete the Record?", "Yes");
+
 		//WR-V-35484-0450.05
 		testStepInfo("WR-V-35484-0450.05");
+        administration.isInsertMultipleButtonPresentinGridHeader("countryCodeExportRelListGridContainer");
+        administration.clickonGridButton("pageContent","Insert Multiple");
+		clickOnButton("Clear");
+        clickOnButton("Query");
+        clickOnGridRow("countryCodeListGridContainer", countryCode, false);
+        clickOnConfigurationButton("Ok", "findCountryCodeQueryResult");
+        clickOnConfigurationButton("Save","pageContent");
 		administration.verifyCountryCodeRelationDataWithExportLicensePage("Country Code","Revision",countryCode , "countryCodeExportRelListGridContainer","auditExportLicenseGridContainer");
 		
 		//WR-V-35484-0450.06

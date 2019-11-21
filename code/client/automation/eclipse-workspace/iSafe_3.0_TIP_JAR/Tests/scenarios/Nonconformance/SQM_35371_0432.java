@@ -6,6 +6,7 @@ import pages.AccessControl;
 import pages.Administration;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SQM_35371_0432  extends ApplicationKeywords{
 	BaseClass obj;
@@ -36,7 +37,7 @@ public class SQM_35371_0432  extends ApplicationKeywords{
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");	
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		clickOnTab("Activation");
 		nonconformance.verifyCheckbox("WCA - Waiting Corrective Action,SPR - Supervisor Review,WPD - Waiting Predisposition,WD - Waiting Disposition,WA - Waiting Approval,WCL - Waiting Closure");
 		clickOnConfigurationButton("Save", "pageContent");

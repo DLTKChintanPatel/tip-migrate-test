@@ -27,23 +27,18 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
 		nonConformance = new Nonconformance(obj);
-		String currentDate, futureDateValue, gridValue;
-		
-		String approvalGroup = retrieve("ApprovalGroup");
-		String approvalGroupDescription = retrieve("Description");
+		String currentDate, futureDateValue, gridValue, username, secondUsername;
+
+		username = getConfigProperty("UserName");
+		secondUsername = getConfigProperty("secondUsername");
 		String inactiveLoginId = retrieve("InactiveLoginID");
 		String loginIDMissingEmail = retrieve("LoginIDMissingEmail");
-		
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login Id");	
-		nonConformance.setValueInSpecificField("Login Id", getConfigProperty("UserName"));
-        nonConformance.clickOnAccessControlButton("Ok","reporting");
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("Approval Group");
-		administration.clickOnApprovalGroupTab("Query");
-		administration.enterDatainInputBox("Approval Group",approvalGroup,"reporting");
-		administration.enterDatainInputBox("Description",approvalGroupDescription,"reporting");
+		clickOnTab("Query");
 		clickOnButton("Ok");
+		clickOnTab("List");
 		administration.clickOnApprovalGroupTab("Approval Group");
 		clickOnTab("AM Login ID Relation");
 
@@ -62,17 +57,17 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		//WR-V-35484-0330.07
 		testStepInfo("WR-V-35484-0330.07");
 		administration.clickonRightScopeIcon("Login Id");
-		accessControl.enterQueryDetailsofProjectAccess("Login Id", getConfigProperty("UserName"));
+		accessControl.enterQueryDetailsofProjectAccess("Login Id", username);
 		clickOnButton("Query");
-		administration.clickOnApprovalGroupExistingRow("Login Id", getConfigProperty("UserName"), "findLoginIdQueryResult");
+		administration.clickOnApprovalGroupExistingRow("Login Id", username, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		verifyRecordIsInserted("Login Id", getConfigProperty("UserName"), "gridListContainer");
+		verifyRecordIsInserted("Login Id", username, "gridListContainer");
 
 		//WR-V-35484-0330.19
 		testStepInfo("WR-V-35484-0330.19");
 		administration.clickOnelipseIcon("Login Id", "right");
-		administration.verifyDataMayPresentinElipse("Login Id", getConfigProperty("UserName"));
+		administration.verifyDataMayPresentinElipse("Login Id", username);
 		administration.clickonElipseOkButton("OK");
 
 		//WR-V-35484-0330.03
@@ -84,12 +79,12 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		//WR-V-35484-0330.06
 		testStepInfo("WR-V-35484-0330.06");
 		administration.clickonRightScopeIcon("Login Id");
-		accessControl.enterQueryDetailsofProjectAccess("Login Id", getConfigProperty("secondUsername"));
+		accessControl.enterQueryDetailsofProjectAccess("Login Id", secondUsername);
 		clickOnButton("Query");
-		administration.clickOnApprovalGroupExistingRow("Login Id", getConfigProperty("secondUsername"), "findLoginIdQueryResult");
+		administration.clickOnApprovalGroupExistingRow("Login Id", secondUsername, "findLoginIdQueryResult");
 		accessControl.clickOnOkButtonForFindProject("loginIdQuery","Ok");
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		administration.verifyUserCanEditExistingRow("Login Id", getConfigProperty("secondUsername"), "tab_secGrpToNcType");
+		administration.verifyUserCanEditExistingRow("Login Id", secondUsername, "tab_secGrpToNcType");
 
 		//WR-V-35484-0330.15
 		//WR-V-35484-0330.18
@@ -99,16 +94,16 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		//WR-V-35484-0330.16
 		testStepInfo("WR-V-35484-0330.16");
 		administration.clickOnelipseIcon("Login Id", "right");
-		administration.verifyDataMayPresentinElipse("Login Id", getConfigProperty("secondUsername"));	
+		administration.verifyDataMayPresentinElipse("Login Id", secondUsername);
 		administration.clickonElipseOkButton("OK");
 
 		//WR-V-35484-0330.02
 		testStepInfo("WR-V-35484-0330.02");
-		administration.verifyApprovedGroupGridData("Login Id", getConfigProperty("secondUsername"));
+		administration.verifyApprovedGroupGridData("Login Id",secondUsername);
 
 		//WR-V-35484-0330.20
 		testStepInfo("WR-V-35484-0330.20");
-		administration.verifyApprovalRevisedByField("Revised By", getConfigProperty("UserName"));
+		administration.verifyApprovalRevisedByField("Revised By", username);
 		//WR-V-35484-0330.21
 		testStepInfo("WR-V-35484-0330.21");
 		gridValue = getGridColumnValue("gridListContainer", "Date Revised");
@@ -130,7 +125,7 @@ public class TC010_03_ApprovalGroup_AM extends ApplicationKeywords{
 		clickOnConfigurationButton("Save", "tab_secGrpToNcType");
 		//WR-V-35484-0330.05
 		testStepInfo("WR-V-35484-0330.05");
-		administration.clickOnExistingColumn("gridListContainer","Login Id", getConfigProperty("secondUsername"));
+		administration.clickOnExistingColumn("gridListContainer","Login Id", secondUsername);
 		clickOnConfigurationButton("Delete","tab_secGrpToNcType");
 		administration.clickonDeletePopupButtoninApprovalGroup("Delete Record","Yes");
 

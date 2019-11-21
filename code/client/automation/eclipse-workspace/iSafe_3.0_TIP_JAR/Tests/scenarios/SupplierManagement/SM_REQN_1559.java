@@ -24,64 +24,22 @@ public class SM_REQN_1559 extends ApplicationKeywords {
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		supplierManagement = new SupplierManagement(obj);
-		administration = new Administration(obj);
 
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
-		String leftMenu = retrieve("leftMenu");
-		String fieldLoginId = retrieve("fieldLoginId");
-		String button = retrieve("button");	
-		String leftMenu1 = retrieve("leftMenu1");
-		String subMenu = retrieve("subMenu");
-		String find = retrieve("find");
-		String tabName = retrieve("tabname");
-
-
-		clickOnSideTab(leftMenu);
-		clickOnAccessControlTab(fieldLoginId);	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
-		clickOnButton(button);
-		clickOnSideTab(leftMenu1);
-		clickOnAccessControlTab(subMenu);	
-		clickOnButton(find);
-		clickOnTab(tabName);
+		clickOnSideTab("Access Control");
+		clickOnAccessControlTab("LogIn Id");
+		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
+		clickOnButton("Ok");
+		clickOnSideTab("Supplier Management");
+		clickOnAccessControlTab("Supplier Master");
+		clickOnButton("Find");
+		clickOnButton("Find");
+		clickOnGridRow("smListGridContainer", "5");
+		clickOnTab("Part Certification");
 		supplierManagement.verifyCommentbox("Comments");
 
 		if (accessControl.testFailure||supplierManagement.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }
 
