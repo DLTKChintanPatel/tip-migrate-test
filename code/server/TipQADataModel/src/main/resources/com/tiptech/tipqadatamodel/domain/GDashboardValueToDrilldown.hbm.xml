@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class mutable="true" name="com.tiptech.tipqadatamodel.domain.GDashboardValueToDrilldown" optimistic-lock="version" table="G_DASHBOARD_VALUE_TO_DRILLDOWN">
+        <composite-id>
+            <key-property name="gDashboardValuePk" type="long">
+                <column precision="10" scale="0" name="G_DASHBOARD_VALUE_PK" not-null="true" />
+            </key-property>
+            <key-property name="drilldownTablePk" type="long">
+                <column precision="10" scale="0" name="DRILLDOWN_TABLE_PK" not-null="true" />
+            </key-property>
+            <key-property name="businessUnit" type="string">
+                <column length="3" name="BUSINESS_UNIT" />
+            </key-property>
+        </composite-id>
+    </class>
+</hibernate-mapping>
+

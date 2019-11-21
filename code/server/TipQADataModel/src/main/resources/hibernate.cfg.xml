@@ -795,6 +795,11 @@
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnCritAttach.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnDefectPopup.hbm.xml"/>
         <mapping resource="com/tiptech/tipqadatamodel/domain/SnGrpToAttach.hbm.xml"/>
-        <mapping resource="com/tiptech/tipqadatamodel/domain/GAuditHourlyCnt.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GAuditHourlyCnt.hbm.xml"/> 
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GUserSettingsToSecurity.hbm.xml"/> 
+        <mapping resource="com/tiptech/tipqadatamodel/domain/QTypeQuickfield.hbm.xml"/> 
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GDashboardValueToDrilldown.hbm.xml"/>  
+        <mapping resource="com/tiptech/tipqadatamodel/domain/RiDateCode.hbm.xml"/>
+        <mapping resource="com/tiptech/tipqadatamodel/domain/GStandardDeviation.hbm.xml"/>
     </session-factory>
 </hibernate-configuration>
