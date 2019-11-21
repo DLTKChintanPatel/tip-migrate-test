@@ -105,6 +105,7 @@ class NcIdentificationController extends NonconformanceController {
             this.domain.clear();
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType(this.nctypesetupdomain.ncType);
+            this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
         }
         this.isTraceBySerialDisabled = false;
         this.isTraceByLotDateHeatDisabled = false;
@@ -263,6 +264,7 @@ class NcIdentificationController extends NonconformanceController {
                         this.ncData = this.domain.getNcData();
                         this.ncType = this.ncData.ncTypeObject ? this.ncData.ncTypeObject : this.domain.getNcType();
                         this.domain.setNcType(this.ncType);
+                        this.domain.ncTypeObject = this.ncType;
                         this.ncRecord = this.ncData.ncRecord;
                         this.setHoldRelData();
                         super.setHeaderInfo( this.ncRecord, this.parentScope );
@@ -3477,6 +3479,7 @@ class NcIdentificationController extends NonconformanceController {
         // this.saveNcType().then(success => {
         // if (success) {
         this.domain.setNcType(this.nctypesetupdomain.ncType);
+        this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
         this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let ncType = this.ncType.typeCode;
@@ -4128,7 +4131,9 @@ class NcIdentificationController extends NonconformanceController {
                         this.domain.previousState = null;
                     }
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -4141,7 +4146,9 @@ class NcIdentificationController extends NonconformanceController {
                     if (this.ncRecord && this.ncRecord.ncsn > 0) {
                         this.saveNcDataToDb(true);
                         super.unlockNc(this.ncRecord.ncsn, true);
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (this.ncRecord) {
+                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        }
                     }
                     doLogout = false;
                     break;
@@ -5533,6 +5540,7 @@ class NcIdentificationController extends NonconformanceController {
             if ( selectedRows.length > 0 ) {
                 let ncType = selectedRows[0];
                 this.domain.setNcType( ncType );
+                this.domain.ncTypeObject = ncType;
                 // this.navigateToIdentification( null, true);
                 this.ncRecord.ncnumber = this.ncRecord.ncnumber.replace(this.ncRecord.ncType, ncType.typeCode);
                 this.ncRecord.ncType = ncType.typeCode;
@@ -5688,6 +5696,7 @@ class NcIdentificationController extends NonconformanceController {
         this.domain.setSelectedListRow(null);
         this.domain.clear();
         this.domain.setNcType(this.stateParams.ncType);
+        this.domain.ncTypeObject = this.stateParams.ncType;
     }
 
     assignDatafromOtherModToNc() {

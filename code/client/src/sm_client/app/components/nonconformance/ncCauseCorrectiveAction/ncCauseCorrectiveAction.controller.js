@@ -31,6 +31,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
             this.domain.clear();
             this.nctypesetupdomain = nctypesetupdomain;
             this.domain.setNcType( this.nctypesetupdomain.ncType );
+            this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
         }
         this.defaultContacts = [];
         this.hasDependency = true;
@@ -1176,6 +1177,7 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
         // this.saveNcType().then( success => {
         //     if (success) {
         this.domain.setNcType(this.nctypesetupdomain.ncType);
+        this.domain.ncTypeObject = this.nctypesetupdomain.ncType;
         this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
         this.updateRecordsToElementsRelation();
         let NCDrawerView = this.getViewWithoutDataSources( this.NCDrawerView );
@@ -1316,7 +1318,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                         // this.updateMemosTextForLetter();
                     }
                     this.domain.lockedByOther = false;
-                    this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    if (this.ncRecord) {
+                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                    }
                     doLogout = false;
                     break;
                 case "tip:download":
@@ -1332,7 +1336,9 @@ class ncCauseCorrectiveActionController extends NonconformanceController {
                     if ( this.ncRecord && this.ncRecord.ncsn > 0 ) {
                         this.saveData( true );
                         super.unlockNc(this.ncRecord.ncsn, true);
-                        this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        if (this.ncRecord) {
+                            this.notificationService.unsubscribe(this.ncRecord.ncsn + this.userData.businessUnit, this);
+                        }
                     }
                     doLogout = false;
                     break;
