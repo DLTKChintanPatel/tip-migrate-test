@@ -909,7 +909,9 @@ class CaClosureController extends CorrectiveActionController {
                     this.updateMemosTextForLetter();
                 }
                 this.domain.lockedByOther = false;
-                this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                if (this.caRecord) {
+                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                }
                 doLogout = false;
                 break;
             case "tip:download":
@@ -924,7 +926,9 @@ class CaClosureController extends CorrectiveActionController {
                 if ( this.caRecord && this.caRecord.casn > 0 ) {
                     this.saveData( true );
                     super.unlockCa( this.caRecord.casn );
-                    this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                    if (this.caRecord) {
+                        this.notificationService.unsubscribe("CA" + this.caRecord.casn + this.userData.businessUnit, this);
+                    }
                 }
                 doLogout = false;
                 break;

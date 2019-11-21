@@ -691,6 +691,7 @@ class NonconformanceController extends ComponentController {
                 .then(data => {
                     if (!data.data.message || data.data.messageType === 'INFO') {
                         this.domain.setNcData(data.data);
+                        this.domain.ncTypeObject = data.data.ncTypeObject;
                         this.setHeaderInfo(data.data.ncRecord, scope);
                         this.clearSelectedLetterAndLine();
                         this.ncscope.$broadcast('NC_RECORD_CHANGED');
@@ -1052,10 +1053,16 @@ class NonconformanceController extends ComponentController {
             if (pass) {
                 this.domain.isNcCreateInit = true;
                 this.domain.setNcType(ncType);
+                this.domain.ncTypeObject = ncType;
                 this.clearSelectedLetterAndLine();
                 this.navigateToIdentification(null, true);
             }
         }
+    }
+
+    isMoveWcaToCls() {
+        let ncType = this.domain.ncTypeObject;
+        return ncType && ncType.moveCcaToCls == "T";
     }
 
     ncTypeSelectCancelClick() {
@@ -2935,6 +2942,7 @@ class NonconformanceController extends ComponentController {
                 if (data.data.ncType) {
                     this.nctypesetupdomain.saveNcTypeCallback(data.data.ncType, params.newNcType);
                     this.domain.setNcType(data.data.ncType);
+                    this.domain.ncTypeObject = data.data.ncType;
                     this.ncType = this.domain.ncData.ncTypeObject ? this.domain.ncData.ncTypeObject : this.domain.getNcType();
                 }
                 return true;
