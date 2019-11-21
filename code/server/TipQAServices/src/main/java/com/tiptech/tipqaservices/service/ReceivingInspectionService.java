@@ -1,4 +1,4 @@
-// LINT_TAG 83D2ABDFCBFCA2AA6210AD57BF628FA3C6FDAA03B6F2C131F84E1B95B34DA2D3
+// LINT_TAG FD41ED3B905FBB9520C424F14B22160265EC9E252A72CD072BEEEBA8FF8FE1B9
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -1102,7 +1102,7 @@ public class ReceivingInspectionService {
         
         List<SrReceiver> deliveryDateDetail = srReceiverDAO.getSrReceiverList(riRecord.getReceiverNum(), buList);
         
-        List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), buList);
+        List<RiTransactDTO> tlist = receivingDAO.getRiTransactList(riRecord.getReceiverNum(), riRecord.getLotNumber(), buList);
         if("F".equals(riRecord.getIsSerialized())) {
             List<LinkedNcDTO> linkedNcRecords = nonconformanceDAO.getLinkedNcRecords(req.getBusinessUnit(), "RI", riRecord.getRisn());
             response.setLinkedNcRecords(linkedNcRecords);
@@ -4483,7 +4483,10 @@ public class ReceivingInspectionService {
             if(fails.size() > 0) {
                 String tempMessage = new ObjectMapper().writeValueAsString(fails);
                 response.setMessage(tempMessage.trim());
-                return response;
+                //need to continue to save if ri qtys being updated from nc, just dont close
+                if(!req.isUpdatedQtyFromNc()){
+                    return response;
+                }
             }
         }
 
@@ -4496,7 +4499,8 @@ public class ReceivingInspectionService {
         //Save riRecord
         Date now = dateUtils.getCurrentDBDate();
 
-        if(req.isCompleteInspection()) {
+        //dont close if validation error but continue save so qty gets updated
+        if(req.isCompleteInspection() && isNullorEmpty(response.getMessage())) {
             riRecord.setInspBy(userInfo.getLoginId());
             riRecord.setDateCompleted(now);
             riRecord.setInspStatus("C"); //Completed

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class name="com.tiptech.tipqadatamodel.domain.GUserSettingsToSecurity" optimistic-lock="version" table="G_USER_SETTINGS_TO_SECURITY">
+        <comment>G table for mappping TIPQA User Settings to Security</comment>
+        <composite-id>
+            <key-many-to-one name="gUserSettingsPk" class="com.tiptech.tipqadatamodel.domain.GUserSettings" foreign-key="FK_USERSETTINGS" >
+                <column name="G_USER_SETTINGS_PK" precision="10" scale="0"/>
+            </key-many-to-one>
+            <key-many-to-one name="acSecurityGroupPk" class="com.tiptech.tipqadatamodel.domain.AcSecurityGroup" foreign-key="FK_SECURITYGROUP" >
+                <column name="AC_SECURITY_GROUP_PK" precision="10" scale="0"/>
+            </key-many-to-one>
+        </composite-id>
+    </class>
+</hibernate-mapping>
+

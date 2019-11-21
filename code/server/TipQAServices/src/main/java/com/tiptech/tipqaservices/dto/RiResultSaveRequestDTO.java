@@ -33,8 +33,18 @@ public class RiResultSaveRequestDTO extends RequestDTO {
     private List<RiFirstArticleTransact> faTransList;
 
     private List<String> userAcceptedWarnings;
+    
+    private boolean updatedQtyFromNc;
 
     public RiResultSaveRequestDTO() {
+    }
+
+    public boolean isUpdatedQtyFromNc() {
+        return updatedQtyFromNc;
+    }
+
+    public void setUpdatedQtyFromNc(boolean updatedQtyFromNc) {
+        this.updatedQtyFromNc = updatedQtyFromNc;
     }
 
     public Long getRisn() {

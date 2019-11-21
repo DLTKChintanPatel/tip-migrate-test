@@ -1,4 +1,4 @@
-// LINT_TAG 5BE79118FF58D0B4F24100D5EF9EBA1FB91D07F3D9D1833C9F0C30268BB9D013
+// LINT_TAG B53D2182F82D605916702AFCB3A107EC5A8B5F9FA5659594EC30380D1FBEEFE9
 package com.tiptech.tipqaservices.service;
 
 import com.tiptech.tipqadatamodel.dao.GWorkOrderDAO;
@@ -7,13 +7,20 @@ import com.tiptech.tipqadatamodel.dao.TCMWORelationDAO;
 import com.tiptech.tipqadatamodel.domain.GWorkOrders;
 import com.tiptech.tipqadatamodel.domain.TCMWORelation;
 import com.tiptech.tipqadatamodel.dto.MaterialInfoQueryResultDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOChildRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOPatchRelationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOPatchRelationsResponseDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWOPatchRequestDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationChildDTO;
 import com.tiptech.tipqadatamodel.dto.TCMWORelationDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWORelationsRequestDTO;
+import com.tiptech.tipqadatamodel.dto.TCMWOValidateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.WOMaterialInfoResponseDTO;
 import com.tiptech.tipqadatamodel.util.DateUtils;
 import com.tiptech.tipqadatamodel.util.StringHelper;
-import com.tiptech.tipqaservices.error.Conflict;
+import com.tiptech.tipqaservices.dto.TCMWORelationChildResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMWORelationsResponseDTO;
+import com.tiptech.tipqaservices.dto.TCMWOValidateResponseDTO;
 import com.tiptech.tipqaservices.error.ResourceNotFound;
 import com.tiptech.tipqaservices.error.UnsupportedBusinessUnit;
 import java.util.ArrayList;
@@ -21,6 +28,7 @@ import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
 import java.util.StringJoiner;
+import java.util.stream.Collectors;
 import org.apache.logging.log4j.util.Strings;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
@@ -29,140 +37,142 @@ import org.hibernate.exception.ConstraintViolationException;
 import org.hibernate.query.NativeQuery;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.context.annotation.Scope;
 
-import java.util.stream.Collectors;
-
-@Service
+@Service(value = "TCMWORelationsService")
+@Scope("singleton")
 public class TCMWORelationsService {
-    private final TCMWORelationDAO relationDAO;
-    private final GWorkOrderDAO workOrderDAO;
-    private final BusinessUnitService unitService;
-    private final UserInfo userInfo;
-    private final SessionFactory factory;
-    private final DateUtils dateUtils;
-
+    
     @Autowired
-    public TCMWORelationsService(
-            TCMWORelationDAO relationDAO,
-            BusinessUnitService unitService,
-            GWorkOrderDAO workOrderDAO,
-            SessionFactory factory,
-            UserInfo userInfo,
-            DateUtils dateUtils
-    ) {
-        this.relationDAO = relationDAO;
-        this.unitService = unitService;
-        this.userInfo = userInfo;
-        this.workOrderDAO = workOrderDAO;
-        this.factory = factory;
-        this.dateUtils = dateUtils;
-    }
+    private TCMWORelationDAO tCMWORelationDAO;
+    
+    @Autowired
+    private GWorkOrderDAO workOrderDAO;
+    
+    @Autowired
+    private BusinessUnitService businessUnitService;
+    
+    @Autowired
+    private UserInfo userInfo;
+    
+    @Autowired
+    private SessionFactory factory;
+    
+    @Autowired
+    private DateUtils dateUtils;
 
     List<String> getBusinessUnits() {
-        return unitService.getBusinessUnitList(
-                userInfo.getBusinessUnit()
-        );
+        return businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit());
     }
 
-    public TCMWORelationChildDTO getByChild(String uniqueName) {
-
-        final GWorkOrdersWithPartDescription workOrder = relationDAO.getGWorkOrderWithPartDetails(uniqueName, true, getBusinessUnits());
-
+    public TCMWORelationChildResponseDTO getByChild(TCMWOChildRequestDTO request) throws Exception {
+        TCMWORelationChildResponseDTO response = new TCMWORelationChildResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        GWorkOrdersWithPartDescription workOrder = tCMWORelationDAO.getGWorkOrderWithPartDetails(request.getChildIdentifier(), true,  businessUnitList);
         if (Objects.isNull(workOrder)) {
-            throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+            throw new Exception("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
         }
-
-        return new TCMWORelationChildDTO(workOrder);
+        response.setTcmWoRelationChild(new TCMWORelationChildDTO(workOrder));
+        return response;
     }
 
-    public List<TCMWORelationDTO> getRelationsList(String parent, boolean active) {
-        return this.relationDAO.getRelationsList(parent, active, getBusinessUnits())
-                .stream()
-                .map(TCMWORelationDTO::new)
-                .collect(Collectors.toList());
+    public TCMWORelationsResponseDTO getRelationsList(TCMWORelationsRequestDTO request) {
+        TCMWORelationsResponseDTO response = new TCMWORelationsResponseDTO();
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
+        List<TCMWORelation> tcmWoRelationList = tCMWORelationDAO.getRelationsList(request.getParentIdentifier(), request.getrStatus(), businessUnitList);
+        List<TCMWORelationDTO> tcmWoRelDtoList = new ArrayList<TCMWORelationDTO>();
+        for (TCMWORelation tcmWoRelation : tcmWoRelationList) {
+            tcmWoRelDtoList.add(new TCMWORelationDTO(tcmWoRelation));
+        }
+        response.setTcmWoRelationList(tcmWoRelDtoList);
+        return response;
     }
 
-    public TCMWORelationDTO validate(String parent, String child, boolean active) {
-        final List<String> units = getBusinessUnits();
-        units.removeAll(java.util.Collections.singleton(null));
-
+    public TCMWOValidateResponseDTO validate(TCMWOValidateRequestDTO request) throws Exception {
+        List<String> businessUnitList = businessUnitService.getBusinessUnitList(request.getBusinessUnit());
         Transaction transaction;
         TCMWORelationDTO result = new TCMWORelationDTO();
-
+        TCMWOValidateResponseDTO response = new TCMWOValidateResponseDTO();
         try (Session session = factory.openSession()) {
                 transaction = session.beginTransaction();
                 transaction.setTimeout(1000);
 
-                final GWorkOrders parentWorkOrder = workOrderDAO.getByWorkOrder(parent, true, units);
-
+                final GWorkOrders parentWorkOrder = workOrderDAO.getByWorkOrder(request.getParent(), true, businessUnitList);
                 if (Objects.isNull(parentWorkOrder)) {
-                    throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+                    throw new Exception("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
                 }
 
-                final GWorkOrdersWithPartDescription childWorkOrder = relationDAO.getGWorkOrderWithPartDetails(child, active, units);
-
+                final GWorkOrdersWithPartDescription childWorkOrder = tCMWORelationDAO.getGWorkOrderWithPartDetails(request.getChild(), ("A").equals(request.getrStatus()), businessUnitList);
                 if (Objects.isNull(childWorkOrder)) {
-                    throw new ResourceNotFound("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
+                    throw new Exception("PLEASE_ENTER_A_VALID_WORK_ORDER_NUMBER");
                 }
 
-                final TCMWORelation relation = relationDAO.getRelation(parent, child, active, units);
-
+                final TCMWORelation relation = tCMWORelationDAO.getRelation(request.getParent(), request.getChild(), request.getrStatus(), businessUnitList);
                 if (!Objects.isNull(relation)) {
-                    throw new Conflict("THE_TARGET_COMBINATION_ALREADY_EXISTS");
+                    throw new Exception("THE_TARGET_COMBINATION_ALREADY_EXISTS");
                 }
-                final TCMWORelation children = relationDAO.getRelationByChildName(child);
-
-                if(!Objects.isNull(children)) {
-                    throw new Conflict("The Child Work Order entered is already associated to a Parent Work Order ( "+children.getParentName()+" )");
+                
+                final TCMWORelation children = tCMWORelationDAO.getRelationByChildName(request.getChild());
+                if (!Objects.isNull(children)) {
+                    throw new Exception("The Child Work Order entered is already associated to a Parent Work Order ( "+children.getParentName()+" )");
                 }
-
+                
                 result.setParent(parentWorkOrder);
                 result.setChild(childWorkOrder);
                 result.setActive("A");
             }
-
-        return result;
+        response.setTcmWoRelation(result);
+        return response;
     }
-
-    public void patchRelations(List<TCMWOPatchRequestDTO> patch) {
+    
+    public TCMWOPatchRelationsResponseDTO patchRelations(TCMWOPatchRelationsRequestDTO request) throws Exception {
         Transaction transaction;
+        List<TCMWOPatchRequestDTO> patch = request.getTcmWoPatchList();
+        TCMWOPatchRelationsResponseDTO response = new TCMWOPatchRelationsResponseDTO();
         try (Session session = factory.openSession()) {
             transaction = session.beginTransaction();
             transaction.setTimeout(2000);
-
             try {
-                patch.stream()
+                List<TCMWORelation> createList = patch.stream()
                         .filter(it -> "C".equals(it.getMeta().getIntent()))
                         .map(this::mapToEntity)
                         .map(this::setAuthor)
                         .map(this::activateRelation)
-                        .forEach(relationDAO::createRelation);
+                        .collect(Collectors.toList());
+                
+                tCMWORelationDAO.saveOrUpdateObjects(createList);
 
-                patch.stream()
+                List<TCMWORelation> updateList = patch.stream()
                         .filter(it -> "U".equals(it.getMeta().getIntent()))
                         .map(this::fetchEffectiveId)
                         .map(this::mapToEntity)
                         .map(this::setAuthor)
                         .map(this::validateBusinessUnit)
-                        .forEach(relationDAO::updateRelation);
+                        .collect(Collectors.toList());
+                
+                tCMWORelationDAO.saveOrUpdateObjects(updateList);
 
-                patch.stream()
+                List<TCMWORelation> deleteList = patch.stream()
                         .filter(it -> "D".equals(it.getMeta().getIntent()))
                         .map(this::fetchEffectiveId)
                         .map(this::mapToEntity)
                         .map(this::setAuthor)
                         .map(this::deactivateRelation)
                         .map(this::validateBusinessUnit)
-                        .forEach(relationDAO::deleteRelation);
+                        .collect(Collectors.toList());
+                
+                tCMWORelationDAO.deleteObjects(deleteList);
+                
             } catch (ConstraintViolationException e) {
-                throw new Conflict("THE_TARGET_CHILD_ALREADY_EXISTS");
+                throw new Exception("THE_TARGET_CHILD_ALREADY_EXISTS");
             }
         }
+        return response;
     }
 
     private TCMWORelation mapToEntity(TCMWOPatchRequestDTO c) {
         TCMWORelation e = new TCMWORelation();
-        e.setId(c.getId());
+        e.setTcmWoRelationPk(c.getTcmWoRelationPk());
         e.setBusinessUnit(userInfo.getBusinessUnit());
         e.setParentName(c.getParentName());
         e.setChildName(c.getChildName());
@@ -172,30 +182,24 @@ public class TCMWORelationsService {
         e.setScheduledDate(c.getScheduledDate());
         e.setReleaseDate(c.getReleaseDate());
         e.setActive(c.getActive());
-
         return e;
     }
 
     private TCMWOPatchRequestDTO fetchEffectiveId(TCMWOPatchRequestDTO c) {
-        final String previousChild = c.getMeta().getTarget();
+        final String previousChild = c.getMeta().getChildWorkOrder();
         final String currentChild = c.getChildName();
-
         final String targetChild = !Strings.isBlank(previousChild) ? previousChild : currentChild;
-
-        final TCMWORelation e = relationDAO.getRelation(c.getParentName(), targetChild, "A".equals(c.getActive()), getBusinessUnits());
-
+        final TCMWORelation e = tCMWORelationDAO.getRelation(c.getParentName(), targetChild, c.getActive(), getBusinessUnits());
         if (Objects.isNull(e)) {
             throw new ResourceNotFound("THE_TARGET_RELATION_DOES_NOT_EXIST");
         }
-
-        c.setId(e.getId());
+        c.setTcmWoRelationPk(e.getTcmWoRelationPk());
         return c;
     }
 
     private TCMWORelation setAuthor(TCMWORelation c) {
         c.setAuthor(userInfo.getLoginId());
         c.setAuthoredAt(dateUtils.getDateTime());
-
         return c;
     }
 
@@ -203,7 +207,6 @@ public class TCMWORelationsService {
         if (!e.getBusinessUnit().equals(userInfo.getBusinessUnit())) {
             throw new UnsupportedBusinessUnit("Expected {" + userInfo.getBusinessUnit() + "}, Found " + e.getBusinessUnit());
         }
-
         return e;
     }
 
@@ -216,7 +219,9 @@ public class TCMWORelationsService {
         c.setActive("I");
         return c;
     }
-
+    
+    // WO Material Info
+    
     public WOMaterialInfoResponseDTO getMaterialInfo(String parentWorkOrder, boolean active) {
         StringJoiner sql = new StringJoiner(" ");
         sql.add("SELECT DISTINCT")
@@ -265,10 +270,9 @@ public class TCMWORelationsService {
         WOMaterialInfoResponseDTO result = new WOMaterialInfoResponseDTO();
         try(Session session = factory.openSession()) {
             NativeQuery query = session.createNativeQuery(sql.toString());
-
             query.setParameter("workOrder", parentWorkOrder);
             query.setParameter("rStatus", active ? "A" : "I");
-            query.setParameterList("businessUnits", unitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {
@@ -304,7 +308,7 @@ public class TCMWORelationsService {
         return result;
     }
     
-     public WOMaterialInfoResponseDTO getMaterialInfoForMaterialAllocation(String parentWorkOrder, boolean active) {
+    public WOMaterialInfoResponseDTO getMaterialInfoForMaterialAllocation(String parentWorkOrder, boolean active) {
         StringJoiner sql = new StringJoiner(" ");
         sql.add("SELECT DISTINCT")
                 .add("IM_MATERIAL_ALLOCATION.WORK_ORDER PARENT_WORK_ORDER,")
@@ -358,7 +362,7 @@ public class TCMWORelationsService {
             NativeQuery query = session.createNativeQuery(sql.toString());
 
             query.setParameter("workOrder", parentWorkOrder);
-            query.setParameterList("businessUnits", unitService.getBusinessUnitList(userInfo.getBusinessUnit()));
+            query.setParameterList("businessUnits", businessUnitService.getBusinessUnitList(userInfo.getBusinessUnit()));
 
             List<MaterialInfoQueryResultDTO> results = new ArrayList<>();
             for (Object item : query.getResultList()) {

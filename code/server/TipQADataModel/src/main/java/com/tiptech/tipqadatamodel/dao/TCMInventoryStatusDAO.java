@@ -1,40 +1,28 @@
-// LINT_TAG BA735F2993AE002BCB96C8EE7E3BFDA694E39EB030DFFF859F451BE29127D7D4
+// LINT_TAG 8729584A490B8D820C980B51D666A3C3BBFA3EB145DF9AF6E7B97D4F3B5887E9
 package com.tiptech.tipqadatamodel.dao;
 
 import com.tiptech.tipqadatamodel.domain.TCMInventoryStatus;
 import java.util.ArrayList;
-import org.apache.logging.log4j.LogManager;
-import org.apache.logging.log4j.Logger;
 import org.hibernate.Session;
 import org.hibernate.SessionFactory;
-import org.hibernate.query.Query;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
-
 import javax.persistence.criteria.CriteriaBuilder;
-import javax.persistence.criteria.CriteriaQuery;
-import javax.persistence.criteria.Root;
 import java.util.List;
 
-@SuppressWarnings("SpringJavaInjectionPointsAutowiringInspection")
-@Repository
+@Repository(value = "TCMInventoryStatusDAO")
 @Transactional
 public class TCMInventoryStatusDAO extends BaseDAO {
-    private static final Logger logger = LogManager.getLogger(SupplierPerformanceRIQualityDAO.class);
-    private final SessionFactory factory;
-
+    
     @Autowired
-    public TCMInventoryStatusDAO(SessionFactory factory) {
-        this.factory = factory;
-    }
+    private SessionFactory factory;
 
     public Session getSession() {
         Session s = factory.getCurrentSession();
         if (!s.isConnected()) {
             return factory.openSession();
         }
-
         return s;
     }
 
@@ -42,26 +30,12 @@ public class TCMInventoryStatusDAO extends BaseDAO {
         return factory.getCriteriaBuilder();
     }
 
-    public List<TCMInventoryStatus> getInventoryRecords(List<String> businessUnits, boolean active) {
-        if (businessUnits.isEmpty()) {
-            throw new IllegalArgumentException("Business Unit can't be empty");
-        }
-
-        CriteriaBuilder b = getCriteriaBuilder();
-        CriteriaQuery<TCMInventoryStatus> c = b.createQuery(TCMInventoryStatus.class);
-        Root<TCMInventoryStatus> r = c.from(TCMInventoryStatus.class);
-
-        Query<TCMInventoryStatus> q = getSession().createQuery(
-                c.select(r).where(
-                        b.equal(r.get("active"), active ? "A" : "I"),
-                        r.get("businessUnit").in(businessUnits)
-                )
-        );
-
-        logger.debug("sending query to store");
-        logger.debug(q.getQueryString());
-
-        return q.getResultList();
+    //TODO: USe QueryCondition and rStatus as String
+    public List<TCMInventoryStatus> getInventoryRecords(List<String> businessUnitList, String active) {
+        List<QueryCondition> conditions = new ArrayList<>();
+        conditions.add(new QueryCondition(ConditionType.EQ, "active", active));
+        conditions.add(new QueryCondition(ConditionType.IN, "businessUnit", businessUnitList));
+        return queryList(TCMInventoryStatus.class, conditions);
     }
 
     public TCMInventoryStatus getByPk(long id) {

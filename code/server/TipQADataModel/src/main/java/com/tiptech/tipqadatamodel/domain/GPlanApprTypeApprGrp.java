@@ -2,6 +2,10 @@
 
 package com.tiptech.tipqadatamodel.domain;
 
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedDeserializer;
+import com.tiptech.tipqadatamodel.util.JsonDateDetailedSerializer;
 import java.util.Date;
 
 public class GPlanApprTypeApprGrp extends DomainBase {
@@ -12,6 +16,8 @@ public class GPlanApprTypeApprGrp extends DomainBase {
     private String businessUnit;
     private String origBusinessUnit;
     private String whoModified;
+    @JsonSerialize(using=JsonDateDetailedSerializer.class)
+    @JsonDeserialize(using=JsonDateDetailedDeserializer.class)
     private Date dateModified;
 
     public GPlanApprTypeApprGrp() {

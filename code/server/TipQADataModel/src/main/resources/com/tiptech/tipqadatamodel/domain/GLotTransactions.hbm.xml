@@ -76,7 +76,7 @@
             <column name="PLANNING_GROUP" length="30"/>
         </property>
         <property name="transactionQuantity" type="big_decimal">
-            <column name="TRANSACTION_QUANTITY" precision="22" scale="12"/>
+            <column name="TRANSACTION_QUANTITY" precision="22" scale="10"/>
         </property>
         <property name="rStatus" type="string">
             <column name="R_STATUS" length="1" not-null="true"/>

@@ -6,7 +6,7 @@
     <class name="com.tiptech.tipqadatamodel.domain.TCMInventoryStatus"
            table="TCM_INV_STAT">
 
-        <id name="pk" type="long">
+        <id name="tcmInvStatPk" type="long">
             <column name="TCM_INV_STAT_PK" precision="10" scale="0"/>
             <generator class="native">
                 <param name="sequence">TCM_INV_STAT_SEQ</param>

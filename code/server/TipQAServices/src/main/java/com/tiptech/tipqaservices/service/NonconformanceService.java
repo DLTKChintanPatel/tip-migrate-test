@@ -1,4 +1,4 @@
-// LINT_TAG CAD91F60CDF1D928C1B8851F8A33CB65B802559042A7B5148761B45040829833
+// LINT_TAG 9526CD7A44FF831CEE4353F52B99939E62F6D4545EF9AC817154E233969E7CDC
 package com.tiptech.tipqaservices.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -208,6 +208,7 @@ import com.tiptech.tipqadatamodel.dto.NcClsLetterResponseDTO;
 import com.tiptech.tipqadatamodel.dto.NcSerialDataDTO;
 import com.tiptech.tipqaservices.dto.NonconformListResponseDTO;
 import com.tiptech.tipqaservices.dto.NonconformanceGetRequestDTO;
+import com.tiptech.tipqaservices.dto.NonconformanceLinkedMultipleCreateRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcRequestDTO;
 import com.tiptech.tipqaservices.dto.ReassignNcResponseDTO;
 import com.tiptech.tipqaservices.dto.RecordLockingResponseDTO;
@@ -6365,11 +6366,15 @@ public class NonconformanceService {
         RiResultSaveRequestDTO riRequest = new RiResultSaveRequestDTO();
         riRequest.setRisn(nonconformRec.getModLinkSn());
         riRequest.setBusinessUnit(nonconformRec.getBusinessUnit());
-        riRequest.setCompleteInspection(true);
+        // updated what closes ri 
+        if(riRecord.getQtyOpen() != null && riRecord.getQtyMrb() != null && riRecord.getQtyOpen().compareTo(BigDecimal.ZERO) == 0 && riRecord.getQtyMrb().compareTo(BigDecimal.ZERO) == 0) {
+            riRequest.setCompleteInspection(true);
+        }
         riRequest.setRiRecord(riRecord);
         riRequest.setRiFirstArticle(faInsp);
         riRequest.setUserAcceptedWarnings(new ArrayList<>());
         riRequest.setTransactList(riTransact);
+        riRequest.setUpdatedQtyFromNc(true);
         RiResultSaveResponseDTO saveRiResult = new RiResultSaveResponseDTO();
         try {
             saveRiResult = receivingInspectionService.saveRiResult(riRequest);
@@ -6602,5 +6607,17 @@ public class NonconformanceService {
         }
         isSuccessFull = true;
         response.setIsSuccessful(isSuccessFull);
+    }
+    
+    public CreateMultiNcDTO createMultipleNcFromOtherModule(NonconformanceLinkedMultipleCreateRequestDTO aRequest) throws Exception {
+        CreateMultiNcDTO response = new CreateMultiNcDTO();
+        List<NonconformanceDTO> ncList = new ArrayList<>();
+        if (!isNull(aRequest.getNonconformanceDtoList()) &&  aRequest.getNonconformanceDtoList().size() > 0) {
+            for (NonconformanceLinkedCreateRequestDTO req :  aRequest.getNonconformanceDtoList()) {
+                ncList.add(createNcFromOtherModule(req));
+            }
+        } 
+        response.setNcList(ncList);
+        return response;
     }
 }

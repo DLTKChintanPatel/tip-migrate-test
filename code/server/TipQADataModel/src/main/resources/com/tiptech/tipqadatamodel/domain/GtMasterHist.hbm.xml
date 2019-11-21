@@ -472,7 +472,7 @@
       </column>
     </property>
     <property name="toolFamily" type="string">
-      <column length="80" name="TOOL_FAMILY"/>
+      <column length="10" name="TOOL_FAMILY"/>
     </property>
     <property name="industrialSecClass" type="string">
       <column length="20" name="INDUSTRIAL_SEC_CLASS"/>

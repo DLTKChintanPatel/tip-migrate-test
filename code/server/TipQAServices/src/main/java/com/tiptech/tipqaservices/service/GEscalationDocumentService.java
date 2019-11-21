@@ -1,4 +1,4 @@
-// LINT_TAG 7EFEBD104DC58194D1521196DB5630B6F935933B8706C28F461CDB46E6E8852A
+// LINT_TAG F42702D393A3CCC9F1D47B666420E49AA448572B470F6966F95B4478CC2A734A
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -16,10 +16,10 @@ import com.tiptech.tipqadatamodel.dao.SecurityDAO;
 import com.tiptech.tipqadatamodel.dao.UserDAO;
 import com.tiptech.tipqadatamodel.domain.AcIds;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
+import com.tiptech.tipqadatamodel.domain.DmDocument;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
 import com.tiptech.tipqadatamodel.domain.DmType;
 import com.tiptech.tipqadatamodel.domain.GEmailMsg;
-import com.tiptech.tipqadatamodel.domain.GEscalationDocument;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateRequestDTO;
 import com.tiptech.tipqadatamodel.dto.ApplyDMTemplateResponseDTO;
 import com.tiptech.tipqadatamodel.dto.AttachmentResponseDTO;
@@ -145,7 +145,7 @@ public class GEscalationDocumentService {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
 
         //Get a parent level dm document
-        GEscalationDocument upperLevel = gEscalationDocumentDAO.getupperLevelDocument( req.getBusinessUnit(), req.getDmsn() );
+        DmDocument upperLevel = gEscalationDocumentDAO.getupperLevelDocument( req.getBusinessUnit(), req.getDmsn() );
 
         DocumentFamilyViewResponseDTO tempResponse = documentFamilyViews( upperLevel );
 
@@ -163,7 +163,7 @@ public class GEscalationDocumentService {
         return response;
     }
     
-    public DocumentFamilyViewResponseDTO documentFamilyViews ( GEscalationDocument req ) throws IllegalAccessException, InvocationTargetException {
+    public DocumentFamilyViewResponseDTO documentFamilyViews ( DmDocument req ) throws IllegalAccessException, InvocationTargetException {
         DocumentFamilyViewResponseDTO response = new DocumentFamilyViewResponseDTO();
         DocumentFamilyNodeView responseChart = new DocumentFamilyNodeView();
         DocumentFamilyNodeView childChart = new DocumentFamilyNodeView();
@@ -175,7 +175,7 @@ public class GEscalationDocumentService {
         if ( dMChildDocs != null ) {
             List<DMLowerLevelDocumentResponseDTO> lowerList = gEscalationDocumentDAO.getDMLowerLevelDocuments( req.getBusinessUnit(), req.getDmsn(), userInfo.getLoginId(), dMChildDocs.getChildUseGroup() );
             for ( DMLowerLevelDocumentResponseDTO lowerList1 : lowerList ) {
-                GEscalationDocument upperLevel = gEscalationDocumentDAO.getupperLevelDocument( lowerList1.getBusinessUnit(), lowerList1.getChildDmsn() );
+                DmDocument upperLevel = gEscalationDocumentDAO.getupperLevelDocument( lowerList1.getBusinessUnit(), lowerList1.getChildDmsn() );
                 DocumentFamilyNodeView tempChart = new DocumentFamilyNodeView();
                 DocumentFamilyTreeView tempTree = new DocumentFamilyTreeView();
 
@@ -307,7 +307,7 @@ public class GEscalationDocumentService {
     }
     
     
-    private String getDocumentApprovalEmailText ( GEscalationDocument document, String by, String fullName, String email ) {
+    private String getDocumentApprovalEmailText ( DmDocument document, String by, String fullName, String email ) {
         String msgText = null;
         String base = null;
 
@@ -332,7 +332,7 @@ public class GEscalationDocumentService {
     }
     
     
-    private String getDocumentNotifyEmailText ( GEscalationDocument document /*, String by, String fullName, String email*/ ) {
+    private String getDocumentNotifyEmailText ( DmDocument document /*, String by, String fullName, String email*/ ) {
         String msgText = null;
         String base = null;
 
@@ -357,7 +357,7 @@ public class GEscalationDocumentService {
     }
     
     
-    public boolean sendDocumentEmail ( String to_loginId, String type, GEscalationDocument document, Session session ) throws Exception {
+    public boolean sendDocumentEmail ( String to_loginId, String type, DmDocument document, Session session ) throws Exception {
         AcIds user = userDAO.getAcIds( to_loginId );
         if ( user == null || !"T".equals( user.getReceiveDmEmail() ) || StringUtils.isEmpty( user.getEmail() ) ) {
             return false;

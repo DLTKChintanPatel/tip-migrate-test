@@ -33,27 +33,27 @@
       </column>
     </property>
     <property name="alwAddEditInterfaceProfile" type="string">
-      <column length="1"  name="ALW_ADD_EDIT_INTERFACE_PROFILE" not-null="true" default="F">
+      <column length="1"  name="ALW_ADD_EDIT_INTERFACE_PROFILE" not-null="true" default="'F'">
         <comment>Allow User to Add/Edit Interface Profile.</comment>
       </column>
     </property>
     <property name="alwDeleteInterfaceProfile" type="string">
-      <column length="1"  name="ALW_DELETE_INTERFACE_PROFILE" not-null="true" default="F">
+      <column length="1"  name="ALW_DELETE_INTERFACE_PROFILE" not-null="true" default="'F'">
         <comment>Allow User to Delete Interface Profile.</comment>
       </column>
     </property>
     <property name="alwAccessConfigureSchema" type="string">
-      <column length="1"  name="ALW_ACCESS_CONFIGURE_SCHEMA" not-null="true" default="F">
+      <column length="1"  name="ALW_ACCESS_CONFIGURE_SCHEMA" not-null="true" default="'F'">
         <comment>Allow User to Access Configure Schema.</comment>
       </column>
     </property>
     <property name="alwApplyView" type="string">
-      <column length="1"  name="ALW_APPLY_VIEW" not-null="true" default="F">
+      <column length="1"  name="ALW_APPLY_VIEW" not-null="true" default="'F'">
         <comment>Allow User to Apply View.</comment>
       </column>
     </property>
     <property name="alwPreviewViewResults" type="string">
-      <column length="1"  name="ALW_PREVIEW_VIEW_RESULTS" not-null="true" default="F">
+      <column length="1"  name="ALW_PREVIEW_VIEW_RESULTS" not-null="true" default="'F'">
         <comment>Allow User to Preview View Results.</comment>
       </column>
     </property>

@@ -586,7 +586,7 @@
       </column>
     </property>
     <property name="toolFamily" type="string">
-      <column length="80" name="TOOL_FAMILY"/>
+      <column length="10" name="TOOL_FAMILY"/>
     </property>
     <property name="toolFamilyValidate" type="string">
       <column length="1" name="TOOL_FAMILY_VALIDATE" not-null="true"/>

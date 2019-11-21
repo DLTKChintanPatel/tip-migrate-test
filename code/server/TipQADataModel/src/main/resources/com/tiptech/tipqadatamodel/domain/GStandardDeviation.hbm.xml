@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class mutable="true" name="com.tiptech.tipqadatamodel.domain.GStandardDeviation" optimistic-lock="version" table="G_STANDARD_DEVIATION">
+        <composite-id>
+            <key-property name="sampleCode" type="string">
+                <column length="2" name="SAMPLE_CODE" />
+            </key-property>
+            <key-property name="inspectionLevel" type="string">
+                <column length="40" name="INSPECTION_LEVEL" />
+            </key-property>
+            <key-property name="businessUnit" type="string">
+                <column length="6" name="BUSINESS_UNIT" />
+            </key-property>
+        </composite-id>
+        <property name="sampleSize" type="long">
+            <column name="SAMPLE_SIZE" precision="10" scale="0"/>
+        </property>
+        <property name="kvalue" type="big_decimal">
+            <column name="KVALUE" precision="8" scale="4"/>
+        </property>
+        <property name="fvalue" type="big_decimal">
+            <column name="FVALUE" precision="8" scale="4"/>
+        </property>
+    </class>
+</hibernate-mapping>
+

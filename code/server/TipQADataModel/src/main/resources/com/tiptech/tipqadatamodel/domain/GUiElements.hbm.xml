@@ -74,7 +74,7 @@
             <column name="DATA_CAPTURE_LEVEL" length="1"/>
         </property>
         <property name="carryForwardData" type="string">
-            <column name="CARRY_FORWARD_DATA" length="1" not-null="true" default="F"/>
+            <column name="CARRY_FORWARD_DATA" length="1" not-null="true" default="'F'"/>
         </property>
         <property name="machineCapable" type="string">
             <column length="1" name="MACHINE_CAPABLE"/>
