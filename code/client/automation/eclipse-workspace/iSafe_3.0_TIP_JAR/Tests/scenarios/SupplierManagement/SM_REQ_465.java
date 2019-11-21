@@ -40,26 +40,20 @@ public class SM_REQ_465 extends ApplicationKeywords{
 		
 		clickOnSideTab("Supplier Management");
 		clickOnModalTab("Supplier Master");	
-		supplierManagement.clickOnDropdownBox("-3");
 		supplierManagement.selectDropdownValueinSuppilerManagement("-3","Supplier Number");
-		supplierManagement.clickOnDropdownBox("-2");
 		supplierManagement.selectDropdownValueinSuppilerManagement("-2","Which is not blank");
-		clickOnButton("Find");
-		
+		clickOnButton("Find");		
 		waitForLoadingSpinner();
 		clickOnTab("Process Capability");
-		waitForLoadingSpinner();
 		clickOnTab("Query");
-		waitForLoadingSpinner();
 		clickOnTab("Process Capability");
-		waitForLoadingSpinner();
-		supplierMaster.verifyCommentBoxDisplayed("Comments","vm.commentsText");
-		supplierMaster.enterIntoCommentBox("vm.commentsText", comment);
+		supplierMaster.verifyCommentBoxDisplayed("Comments");
+		supplierMaster.enterIntoCommentBox("Comments", comment);
 		clickOnConfigurationButton("Save","pageContent");
 		supplierMaster.clickOnProcessCapabilityExistingRow(headerName,expectedResult,id);
 		supplierMaster.clickOnProcessCapabilityExistingRow(headerName,expectedResult1,id);
 		supplierMaster.clickOnProcessCapabilityExistingRow(headerName,expectedResult,id);
-		supplierMaster.verifyCommentDisplayed("Comments",comment,"vm.commentsText");
+		supplierMaster.verifyCommentDisplayed("Comments",comment);
 		
 		if(accessControl.testFailure || supplierMaster.testFailure || supplierManagement.testFailure) {
 			this.testFailure = true;

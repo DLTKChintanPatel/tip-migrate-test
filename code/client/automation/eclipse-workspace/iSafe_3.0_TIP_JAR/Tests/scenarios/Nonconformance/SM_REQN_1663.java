@@ -12,6 +12,7 @@ import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.SupplierManagementModule.GeneralTabPage;
 import pages.Administration;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1663 extends ApplicationKeywords {
@@ -43,7 +44,7 @@ public class SM_REQN_1663 extends ApplicationKeywords {
 		administration = new Administration(obj);
 		 
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.UncheckbeforeProcessingFollowingStatus("Status Activation", "WCA - Waiting Corrective Action");
@@ -51,7 +52,7 @@ public class SM_REQN_1663 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save","pageContent");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -67,13 +68,13 @@ public class SM_REQN_1663 extends ApplicationKeywords {
 		nonConformance.clickOnAddLetterButton();
 		
 		nonConformance.enterDatainTextFields("dispDescription", "Enosis Testing Text");
-		generalTab.uploadAttachment("Insert File", "Ok", "Yes", "Automation Test.txt");        
-		administration.verifyFileMayInsert("Automation Test.txt");
+		generalTab.uploadAttachment("Insert File", "Ok", "Yes", "Automation_Test.txt");        
+		administration.verifyFileMayInsert("Automation_Test.txt");
 		
 		clickOnConfigurationButton("Save","ncPageContainer");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.checkbeforeProcessingFollowingStatus("Status Activation", "WCA - Waiting Corrective Action");

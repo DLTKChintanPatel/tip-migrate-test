@@ -29,22 +29,18 @@ public class SM_REQN_1586 extends ApplicationKeywords{
 		accessControl = new AccessControl(obj);
 		supplierManagement =new SupplierManagement(obj);
 		gt = new GeneralTabPage(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String suppilerName = retrieve("SuppilerName");
-		String loginId = retrieve("LoginId");
 		
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
-		waitTime(5);
 		clickOnButton("Find");
-		waitLoadingSpinExist();
+		waitForLoadingSpinner();
 		clickOnTab("General");
 		supplierManagement.navigatedTabCheck("General");  
-		supplierManagement.manipulation();
+		clickOnConfigurationButton("Create", "pageContent");
         gt.labelsCheck("Sub-tier Type;");
         gt.verifyDropdownValueisVisible("subtierType");
         gt.selectDropdownValueinSuppilerManagement("subtierType", "Sub-tier");
@@ -54,38 +50,5 @@ public class SM_REQN_1586 extends ApplicationKeywords{
 		if (accessControl.testFailure || supplierManagement.testFailure || gt.testFailure) {
 			this.testFailure = true;
 		}
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-
 }

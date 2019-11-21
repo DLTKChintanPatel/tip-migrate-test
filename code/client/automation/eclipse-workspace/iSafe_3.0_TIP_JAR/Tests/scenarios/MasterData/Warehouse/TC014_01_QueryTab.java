@@ -114,9 +114,17 @@ public class TC014_01_QueryTab extends ApplicationKeywords{
 		administration.enterDatainInputBox("Location Code", locationCode);
 		clickOnConfigurationButton("Ok","print-view-container");
 		boolean verifyLocationCodeisEmpty = verifyGridIsEmpty("gridListContainer");
+		if (verifyLocationCodeisEmpty){
+			clickOnTab("Query");
+			accessControl.clickOnActiveCheckboxtoMakeInactive("Active");
+			administration.enterDatainInputBox("Location Code", locationCode);
+			clickOnConfigurationButton("Ok","print-view-container");
+			verifyLocationCodeisEmpty = verifyGridIsEmpty("gridListContainer");
+			if(!verifyLocationCodeisEmpty){
+				administration.clickOnButtonTitle("Reactivate");
+			}
+		}
 		masterData.createNewLocationCode(verifyLocationCodeisEmpty,"Location Code", locationCode,"Description", description);
-		clickOnConfigurationButton("Save", "pageContent");
-
 
 		clickOnSideTab("Master Data");
 		administration.verifyACTabMayPresent("Warehouse");

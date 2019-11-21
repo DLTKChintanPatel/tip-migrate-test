@@ -11,6 +11,7 @@ import pages.Administration;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.SupplierManagementModule.GeneralTabPage;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1659 extends ApplicationKeywords {
@@ -59,13 +60,13 @@ public class SM_REQN_1659 extends ApplicationKeywords {
 		accessControl.selectNCSetupModalCheckbox("Allow Process from WCA");	
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.verifySelectDeselectCheckboxInNCSetup("WPD - Waiting Predisposition", false);
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -99,7 +100,7 @@ public class SM_REQN_1659 extends ApplicationKeywords {
 		accessControl.deselectNCSetupModalCheckbox("Allow Process from WCA");		
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -133,7 +134,7 @@ public class SM_REQN_1659 extends ApplicationKeywords {
 		accessControl.selectNCSetupModalCheckbox("Allow Process from WCA");	
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.verifySelectDeselectCheckboxInNCSetup("WPD - Waiting Predisposition", true);

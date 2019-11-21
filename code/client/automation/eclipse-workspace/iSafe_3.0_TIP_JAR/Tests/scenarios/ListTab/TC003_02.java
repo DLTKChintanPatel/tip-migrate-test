@@ -24,12 +24,13 @@ public class TC003_02 extends ApplicationKeywords{
 		String newlogin1=retrieve("newlogin1");
 
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
+		clickOnAccessControlTab("Login Id");
 		clickOnButton("Ok");
 
 		testStepInfo("WR-V-35484-0003.21");
-		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
-		accessControl.loginIdMultiClickcheckbox(newlogin1);
+		filterGridColumn("accessControlLoginIdListGridContainer","Login Id",newLogin);
+		accessControl.clickOnLoginIdExistingRow("Login Id", newLogin, "accessControlLoginIdListGridContainer");
+		//accessControl.loginIdMultiClickcheckbox(newLogin);
 
 		//WR-V-35484-0003.22
 		testStepInfo("WR-V-35484-0003.22");
@@ -41,7 +42,7 @@ public class TC003_02 extends ApplicationKeywords{
 		clickOnButton("Default All");
 		clickOnButton("Save");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
+		clickOnAccessControlTab("Login Id");
 		clickOnButton("Ok");
 		accessControl.clickOnButton("Mass Update");
 		clickOnConfigurationButton("Cancel", "loginIdMassUpdateModal");
@@ -49,16 +50,19 @@ public class TC003_02 extends ApplicationKeywords{
 		//WR-V-35484-0003.23
 		testStepInfo("WR-V-35484-0003.23");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
+		clickOnAccessControlTab("Login Id");
 		clickOnButton("Clear");
 		clickOnButton("Ok");
-		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
-		accessControl.loginIdMultiClickcheckbox(newlogin1);
+		filterGridColumn("accessControlLoginIdListGridContainer","Login Id",newLogin);
+		accessControl.clickOnLoginIdExistingRow("Login Id", newLogin, "accessControlLoginIdListGridContainer");
+		//accessControl.loginIdMultiClickcheckbox(newLogin);
 		accessControl.clickOnButton("Mass Update");
 		accessControl.clickOnMassUpdateCheckbox("When Viewing a Screen");
 		clickOnConfigurationButton("Ok", "loginIdMassUpdateModal");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
+		clickOnAccessControlTab("Login Id");
+		clickOnButton("Ok");
+		filterGridColumn("accessControlLoginIdListGridContainer","Login Id",newLogin);
 		accessControl.clickOnLoginIdTabs("Current Business Unit", "pageContent");
 		accessControl.clickOnMassUpdateCheckbox("When Viewing a Screen");
 		clickOnConfigurationButton("Save", "pageContent");
@@ -66,76 +70,22 @@ public class TC003_02 extends ApplicationKeywords{
 		//WR-V-35484-0003.24
 		testStepInfo("WR-V-35484-0003.24");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
+		clickOnAccessControlTab("Login Id");
 		clickOnButton("Clear");
 		clickOnButton("Ok");
-		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
-		accessControl.loginIdMultiClickcheckbox(newlogin1);
+		filterGridColumn("accessControlLoginIdListGridContainer","Login Id",newLogin);
+		accessControl.clickOnLoginIdExistingRow("Login Id", newLogin, "accessControlLoginIdListGridContainer");
+		//accessControl.loginIdMultiClickcheckbox(newLogin);
 		accessControl.clickOnButton("Mass Update");
 		accessControl.clickOnMassUpdateCheckbox("When Printing a Report");
 		clickOnConfigurationButton("Ok", "loginIdMassUpdateModal");
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
+		clickOnAccessControlTab("Login Id");
+		clickOnButton("Ok");
+		filterGridColumn("accessControlLoginIdListGridContainer","Login Id",newLogin);
 		accessControl.clickOnLoginIdTabs("Current Business Unit", "pageContent");
 		accessControl.clickOnMassUpdateCheckbox("When Printing a Report");
 		clickOnConfigurationButton("Save", "pageContent");
-
-		//WR-V-35484-0003.25
-		testStepInfo("WR-V-35484-0003.25");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		clickOnButton("Clear");
-		clickOnButton("Ok");
-		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
-		accessControl.loginIdMultiClickcheckbox(newlogin1);
-		accessControl.clickOnButton("Mass Update");
-		accessControl.clickOnDepartmentQuery("Department Number");
-		clickOnButton("Query");
-		clickOnButton("Ok");
-		clickOnButton("Ok");
-
-		//WR-V-35484-0003.26
-		testStepInfo("WR-V-35484-0003.26");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		clickOnButton("Clear");
-		clickOnButton("Ok");
-		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
-		accessControl.loginIdMultiClickcheckbox(newlogin1);
-		accessControl.clickOnButton("Mass Update");
-		accessControl.clickOnDepartmentQuery("Department Number");
-		clickOnButton("Query");
-		clickOnButton("Ok");
-		clickOnButton("Ok");
-
-		//WR-V-35484-0003.27
-		testStepInfo("WR-V-35484-0003.27");
-
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		clickOnButton("Clear");
-		clickOnButton("Ok");
-		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
-		accessControl.loginIdMultiClickcheckbox(newlogin1);
-		accessControl.clickOnButton("Mass Update");
-		accessControl.clickOnDepartmentQuery("Supervisor");	
-		clickOnButton("Query");
-		clickOnButton("Ok");
-		clickOnButton("Ok");
-
-		//WR-V-35484-0003.28
-		testStepInfo("WR-V-35484-0003.28");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");
-		clickOnButton("Clear");
-		clickOnButton("Ok");
-		accessControl.clickOnLoginIdExistingRow("Login ID", newLogin, "accessControlLoginIdListGridContainer");
-		accessControl.loginIdMultiClickcheckbox(newlogin1);
-		accessControl.clickOnButton("Mass Update");
-		accessControl.clickOnDepartmentQuery("Department Number");
-		clickOnButton("Query");
-		clickOnButton("Ok");
-		clickOnButton("Ok");
 
 		if(accessControl.testFailure) {
 			this.testFailure = true;

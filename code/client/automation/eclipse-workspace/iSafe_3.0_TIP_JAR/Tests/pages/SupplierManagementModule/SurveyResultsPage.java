@@ -12,7 +12,7 @@ public class SurveyResultsPage extends ApplicationKeywords{
 	private static final String field_Comment="\"Comments\" field #xpath=//label[text()='Comments']";
 	private static final String btn_Attachment="Attachment button icon #xpath=//div[@class='col-sm-12']//button[@id='attachment-management']";
 	private static final String btn_Save="Save button #xpath=//div[@class='fixed-footer-button']//button[text()='Save']";
-	private static final String text_CommentField="Comment field #xpath=//label[text()='Comments']/../textarea[@id='comments']";
+	private static final String text_CommentField="Comment field #xpath=//label[text()='Comments']/../*[@id='comments']";
 	
 	public SurveyResultsPage(BaseClass obj) {
 		// TODO Auto-generated constructor
@@ -84,10 +84,10 @@ public class SurveyResultsPage extends ApplicationKeywords{
 	
 	public void enterValueFieldLabelsName(String fieldLabelName,String fieldValue) {
 		try {
+			testStepInfo("[Start]: "+getMethodName());
 			String xpathFieldLabelName=fieldLabelName+" value #xpath=//label[text()='"+fieldLabelName+"']/following-sibling::input";
 			if(isElementPresent(xpathFieldLabelName)) {
 				typeIn(xpathFieldLabelName, fieldValue);
-//				driver.findElement(By.xpath("//label[text()='"+fieldLabelName+"']/following-sibling::input")).sendKeys(fieldValue);
 				testStepPassed("Enter \""+fieldValue+"\" in \""+fieldLabelName+"\" field in Survey Result page");
 			}
 			else {
@@ -95,13 +95,16 @@ public class SurveyResultsPage extends ApplicationKeywords{
 			}
 		}	
 		catch (Exception e) {
-			// TODO: handle exception
+			testStepFailed("\""+fieldLabelName+"\" field value is fail to display");
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
 	public void checkCertifiedSupplyCheckbox()
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String xpathCheckBox="Certified Supplier #xpath=//label[text()='Certified Supplier']/following-sibling::input";
 			if(isElementPresent(xpathCheckBox)) {
@@ -115,6 +118,8 @@ public class SurveyResultsPage extends ApplicationKeywords{
 		catch (Exception e) {
 			// TODO: handle exception
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
@@ -137,6 +142,7 @@ public class SurveyResultsPage extends ApplicationKeywords{
 	
 	public void enterCommentTextfield(String stringComment)
 	{
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			if(isElementPresent(text_CommentField)) {
 				typeIn(text_CommentField, stringComment);
@@ -149,13 +155,15 @@ public class SurveyResultsPage extends ApplicationKeywords{
 		catch (Exception e) {
 			// TODO: handle exception
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	
 	public void enterDateinInputBox(String fieldName, String inputValues) {
 		try {
 			String[] date = inputValues.split("/");
-
+			testStepInfo("[Start]: "+getMethodName());
 			for (int index = 0; index < date.length; index++) {
 				//typeIn(fieldLabel, date[index]);
 				WebElement dateField = driver.findElement(By.xpath("//label[text()='"+fieldName+"']/..//input"));
@@ -168,6 +176,8 @@ public class SurveyResultsPage extends ApplicationKeywords{
 		catch (Exception e) {
 			// TODO: handle exception
 			e.printStackTrace();
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 }

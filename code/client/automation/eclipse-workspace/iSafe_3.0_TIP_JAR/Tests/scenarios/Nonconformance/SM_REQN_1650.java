@@ -11,6 +11,7 @@ import pages.Administration;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQN_1650 extends ApplicationKeywords {
 	BaseClass obj;
@@ -38,7 +39,7 @@ public class SM_REQN_1650 extends ApplicationKeywords {
 		administration = new Administration(obj);
 
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type", "RI", "ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -59,7 +60,7 @@ public class SM_REQN_1650 extends ApplicationKeywords {
 		accessControl.selectNCSetupModalCheckbox("Allow Process from PRE");		
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -91,7 +92,7 @@ public class SM_REQN_1650 extends ApplicationKeywords {
 		accessControl.deselectNCSetupModalCheckbox("Allow Process from PRE");		
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");

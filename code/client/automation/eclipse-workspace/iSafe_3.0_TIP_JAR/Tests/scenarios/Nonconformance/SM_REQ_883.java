@@ -10,6 +10,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQ_883 extends ApplicationKeywords {
 
@@ -54,7 +55,7 @@ public class SM_REQ_883 extends ApplicationKeywords {
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnExistingGridColumn("NC Type", "VR","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		ncSetup.SelectLabelUIConfigurationMIcons("Manufacturer","lock");
@@ -72,7 +73,7 @@ public class SM_REQ_883 extends ApplicationKeywords {
 		logout();
 		login("ex12","ex12");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnExistingGridColumn("NC Type", "VR","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		ncSetup.deSelectLabelUIConfigurationMIcons("Manufacturer","lock");

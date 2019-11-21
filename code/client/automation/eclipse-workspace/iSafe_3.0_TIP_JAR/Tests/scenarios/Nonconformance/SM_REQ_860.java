@@ -9,6 +9,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQ_860 extends ApplicationKeywords {
 
@@ -65,7 +66,7 @@ public class SM_REQ_860 extends ApplicationKeywords {
 		
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnExistingGridColumn("NC Type", "VR","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		

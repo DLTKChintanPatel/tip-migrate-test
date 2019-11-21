@@ -35,7 +35,20 @@ public class NC_Type_Setup extends ApplicationKeywords{
 
 	public static final String divIDApprovalGroupGrid = "approvalGroupNcTypeListGridContainer";
 	public static final String divIDdefectCodeListGridContainer = "defectCodeListGridContainer";
+	public static final String divIDncTypeListGridContainer = "ncTypeListGridContainer";
+	public static final String divIDPageContent = "pageContent";
 
+	//Tab names
+	public static final String UIConfigurationTab = "UI Configuration";
+
+	//Field Names
+	public static final String partRevisionField = "Part Revision";
+
+	//Label UI configuration icons
+	public static final String lockIcon = "lock";
+
+	//Button names
+	public static final String saveButton = "Save";
 
 	public void setLabelVerifications(String table,String labelName,String iconName)
 	{
@@ -186,7 +199,9 @@ public class NC_Type_Setup extends ApplicationKeywords{
 		boolean labelIsMandatory = true;
 		testStepInfo("[Start]: "+getMethodName());
 		try {
+
 			String labelCheck = ""+labelName+"+ check #xpath=//label[text()='"+labelName+"']/parent::div/span[@class='required']";
+			moveToTheElement("//label[normalize-space()='" + labelName + "']");
 			if(isElementPresent(labelCheck))
 			{
 				testStepPassed(""+labelName+" is Mandatory as Excepted");
@@ -355,18 +370,17 @@ public class NC_Type_Setup extends ApplicationKeywords{
 	}
 	
 	public void clickOnTripleDot(String fieldLabel) {
+		testStepInfo("[Start]: "+getMethodName());
 		try {
 			String tripleDot = "Triple Dot#xpath=//label[text()='"+fieldLabel+"']/following-sibling::input/parent::div/span/i[@class='fa fa-ellipsis-v']";
-			if(isElementDisplayed(tripleDot)) {
-				clickOn(tripleDot);
-				testStepPassed(fieldLabel+" input field triple dot is clicked");
-			}
-			else {
-				testStepFailed("No any triple dot is available for "+fieldLabel+"");
-			}
+			clickOnElement(tripleDot, false, true);
+			testStepPassed(fieldLabel+" input field triple dot is clicked");
 		}
 		catch (Exception e) {
 			testStepFailed(e.getMessage());
+			testStepFailed("No any triple dot is available for "+fieldLabel+"");
+		}finally {
+			testStepInfo("[End]: "+getMethodName());
 		}
 	}
 	

@@ -8,6 +8,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQN_1671 extends ApplicationKeywords {
 
@@ -32,7 +33,7 @@ public class SM_REQN_1671 extends ApplicationKeywords {
         //TEST1: Verify the Allocate / Deallocate Traceable Item button is enabled
         //TEST1: Verify the Portal user would not be able to update any data on the Disposition Screen for a NC at the Status: WD
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -69,12 +70,12 @@ public class SM_REQN_1671 extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Login ID", getConfigProperty("UserName"), true);
         clickOnConfigurationButton("Query","findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
-        nonConformance.verifyNcStatus("WCL");
+        nonConformance.verifyNcStatus("WA");
 
         // Revert back Activation status
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Activate Disposition Manager", false);

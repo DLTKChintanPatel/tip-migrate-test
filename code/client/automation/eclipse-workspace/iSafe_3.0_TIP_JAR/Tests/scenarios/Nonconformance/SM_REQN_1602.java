@@ -3,14 +3,12 @@ package scenarios.Nonconformance;
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.NC_Type_Setup;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
 
 public class SM_REQN_1602 extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Nonconformance nonconformance;
 	NC_Type_Setup nc_Type_Setup;
 
@@ -24,15 +22,11 @@ public class SM_REQN_1602 extends ApplicationKeywords {
 
 		try {
 			obj.driver = driver;
-			login_logout = new Login_Logout(obj);
 			accessControl = new AccessControl(obj);
 			nonconformance = new Nonconformance(obj);
 			nc_Type_Setup = new NC_Type_Setup(obj);
-			String loginIdFieldName = retrieve("LoginIdFieldName");
-			String loginId = retrieve("LoginId");
-			String headerName = retrieve("headerName");
-			String expectedResult = retrieve("expectedResult");
-			String id = retrieve("id");
+
+			String ncType = retrieve("expectedResult");
 			String id2 = retrieve("id2");
 			String id3 = retrieve("id3");
 			String id4 = retrieve("id4");
@@ -40,20 +34,38 @@ public class SM_REQN_1602 extends ApplicationKeywords {
 			String id6 = retrieve("id6");
 			String id7 = retrieve("id7");
 			String id8 = retrieve("id8");
-			String id9= retrieve("id9");
-			
+			String id9= retrieve("id9");			
 			String labelName = retrieve("labelName");
 			String uisortableValue = retrieve("uisortableValue");
 			String inputValue= retrieve("inputValue");
-			clickOnSideTab("Access Control");
-			clickOnAccessControlTab("LogIn Id");
-			accessControl.enterQueryDetails(loginIdFieldName, loginId);
-			clickOnButton("Ok");
+			String ncNumber;
+			
+//			clickOnSideTab("Access Control");
+//			clickOnAccessControlTab("LogIn Id");
+//			accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
+//			clickOnButton("Ok");
 			clickOnSideTab("Nonconformance");
-			clickOnAccessControlTab(" Nonconformance ");
-			nonconformance.nCAddtionCheckWithLogin(headerName, expectedResult, id);
+			clickOnAccessControlTab("Nonconformance");
+			nonconformance.createNewNC("NC Type", ncType, "NcTypeSelect");
 			nc_Type_Setup.typeInputLabel(labelName, uisortableValue, inputValue);
-			//nonconformance.enterTab();
+			nc_Type_Setup.typeInputLabel("Lot","QuantityView", "1");
+			clickOnConfigurationButton("Save","ncPageContainer");
+			nonconformance.clickOnPopupSave();
+			selectDropDownValue("Predisposition", "", true);
+			nonconformance.verifySelectDeselectCheckbox("Detail Task Planning Required for this line item", false);
+			clickOnConfigurationButton("Save","ncPageContainer");
+			ncNumber = nonconformance.GetStatus("NC Number");
+			clickOnButton("Process");
+			clickOnButton("Process");
+			clickOnButton("Process");
+			clickOnButton("Process");
+			
+			clickOnSideTab("Nonconformance");
+			clickOnAccessControlTab("Nonconformance");
+			nonconformance.selectQueryOption("NC Number");
+			nonconformance.selectQueryConditionOption("Equals");
+			nonconformance.insertDataInSearchField(ncNumber);
+			clickOnButton("Find");
 			nonconformance.verifyFieldsDisabled(id2);
 			nonconformance.verifyFieldsDisabled(id3);
 			nonconformance.verifyFieldsDisabled(id4);
@@ -61,46 +73,14 @@ public class SM_REQN_1602 extends ApplicationKeywords {
 			nonconformance.verifyFieldsDisabled(id6);
 			nonconformance.verifyFieldsDisabled(id7);
 			nonconformance.verifyFieldsDisabled(id8);
-			nonconformance.verifyFieldsDisabled(id9);
+			nonconformance.verifyFieldsDisabled(id9);			
 			
-			
-			if(obj.testFailure ||login_logout.testFailure|| accessControl.testFailure || nonconformance.testFailure ) {
+			if(obj.testFailure || accessControl.testFailure || nonconformance.testFailure ) {
 				this.testFailure = true;
-			}
-			
+			}		
 
 		} catch (Exception e) {
 			e.printStackTrace();
 		}
 	}
-	
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if (login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-}
 }

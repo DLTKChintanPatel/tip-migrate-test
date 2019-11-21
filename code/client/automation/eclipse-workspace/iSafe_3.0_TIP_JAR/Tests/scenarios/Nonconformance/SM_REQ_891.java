@@ -7,6 +7,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQ_891 extends ApplicationKeywords  {
 
@@ -30,11 +31,11 @@ public class SM_REQ_891 extends ApplicationKeywords  {
 
 		//TEST1: Reference Document field is Mandatory
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		ncSetup.SelectLabelUIConfigurationMIcons("Reference Document","registered");
-		clickOnButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type","RI","ncTypeListGridContainer");
@@ -48,11 +49,11 @@ public class SM_REQ_891 extends ApplicationKeywords  {
 		
 		//TEST2: Reference Document field is not Mandatory
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		ncSetup.deSelectLabelUIConfigurationMIcons("Reference Document","registered");
-		clickOnButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type","RI","ncTypeListGridContainer");

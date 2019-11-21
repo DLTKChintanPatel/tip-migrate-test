@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.NonconformanceModule.Nonconformance.NC_Type_Setup;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import iSAFE.GOR;
 
 public class Prerequisites extends ApplicationKeywords {
 
@@ -30,7 +31,7 @@ public class Prerequisites extends ApplicationKeywords {
 
         clickOnSideTab("Nonconformance");
         // For NC Type (RI)
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", "RI");
         nonConformance.clickOnNCListGridRowItem("RI", false);
         clickOnTab("Activation");
@@ -100,7 +101,7 @@ public class Prerequisites extends ApplicationKeywords {
                 ncTypeSetup.deSelectLabelUIConfigurationMIcons(label, icon);
             }
         }
-        nonConformance.SaveConfigurationButton();
+        clickOnConfigurationButton("Save","pageContent");
 
         clickOnTab("Void / Revision / Reassignment");
         for (String status : allowVoidFromStatusList){
@@ -182,7 +183,7 @@ public class Prerequisites extends ApplicationKeywords {
                 ncTypeSetup.deSelectLabelUIConfigurationMIcons(label, icon);
             }
         }
-        nonConformance.SaveConfigurationButton();
+        clickOnConfigurationButton("Save","pageContent");
 
         clickOnTab("Void / Revision / Reassignment");
         for (String status : allowVoidFromStatusList){
@@ -205,6 +206,7 @@ public class Prerequisites extends ApplicationKeywords {
         filterGridColumn("Security Group", "SUPERUSER");
         clickOnTab("Menu Item Access");
         clickOnButton("Module Setup");
+        accessControl.selectNCSetupModalCheckbox("Allow Creation of NC documents", false);
         accessControl.selectNCSetupModalCheckbox("Allow Requirements to be Added", false);
         accessControl.selectNCSetupModalCheckbox("Allow Editing of Detail Task Planning Required Check Box", false);
         accessControl.selectNCSetupModalCheckbox("Allow to Unmark Task / Inspection Complete", false);
@@ -223,6 +225,7 @@ public class Prerequisites extends ApplicationKeywords {
         filterGridColumn("Security Group", "ENGINEER");
         clickOnTab("Menu Item Access");
         clickOnButton("Module Setup");
+        accessControl.selectNCSetupModalCheckbox("Allow Creation of NC documents", false);
         accessControl.selectNCSetupModalCheckbox("Allow Requirements to be Added", false);
         accessControl.selectNCSetupModalCheckbox("Allow Editing of Detail Task Planning Required Check Box", false);
         accessControl.selectNCSetupModalCheckbox("Allow to Unmark Task / Inspection Complete", false);

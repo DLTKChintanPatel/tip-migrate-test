@@ -252,7 +252,7 @@ public class TC016_01_General extends ApplicationKeywords{
 		clickOnButton("Ok");
 		administration.clickOnExistingRow("Subscription Identifier", subscriptionIdentifier, "CodeMaintenanceSubscriptionIdentifierGridContainer");
 		administration.movetobutton("Delete");
-		administration.clickonDeletePopupButton("Delete Record?", "Yes");
+		administration.clickonDeletePopupButton("Delete Record?", "No");
 
 		//TODO: WR-35484-MK0040.10 - Must be logged in to MBU for this one
 		//TODO: WR-35484-MK0040.11 - Must be logged in to MBU for this one

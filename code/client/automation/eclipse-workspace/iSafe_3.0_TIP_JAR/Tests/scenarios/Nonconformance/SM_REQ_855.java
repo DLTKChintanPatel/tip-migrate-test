@@ -56,7 +56,7 @@ public class SM_REQ_855 extends ApplicationKeywords {
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		clickOnConfigurationButton("New", "ncPageContainer");
 		//nonConformance.addButton();
 		
@@ -72,7 +72,7 @@ public class SM_REQ_855 extends ApplicationKeywords {
 		waitTime(5);
 		nonConformance.clickOnSaveButton("Save");
 		waitTime(5);
-		nonConformance.clickOnDropDown("DEFECT - Demonstration Defect");
+		selectDropDownValue("Predisposition", "", true);
 		//nonConformance.enterText(txt_Quantity, txt_QuantityValue);
 		clickOnConfigurationButton("Save","ncPageContainer");
 		clickOnTab("List");

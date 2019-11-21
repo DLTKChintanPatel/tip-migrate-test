@@ -52,16 +52,16 @@ public class SM_REQN_1579 extends ApplicationKeywords{
 		clickOnTab("General");
 		navigatedTabCheck("General");
 		
-		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation Test.txt");
-		administration.verifyFileMayInsert("Automation Test.txt");	
-//		administration.clickOnFileInsertToDownload("Automation Test.txt");
+		generalTab.uploadAttachment("Insert File", "Ok", "Yes","Automation_Test.txt");
+		administration.verifyFileMayInsert("Automation_Test.txt");	
+//		administration.clickOnFileInsertToDownload("Automation_Test.txt");
 		
-//		String filePath=windowsSaveDialogPopUpWindow("Automation Test.txt", true);
+//		String filePath=windowsSaveDialogPopUpWindow("Automation_Test.txt", true);
 //		deleteFile(filePath,true);
 		
 		generalTab.deleteAttachedFile("Remove Attachment", "Ok");
 		waitTime(1);
-		administration.verifyFileInsertIsDelete("Automation Test.txt");
+		administration.verifyFileInsertIsDelete("Automation_Test.txt");
 		
 		if(obj.testFailure || administration.testFailure || generalTab.testFailure) {
 			this.testFailure = true;

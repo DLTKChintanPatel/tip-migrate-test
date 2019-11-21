@@ -34,7 +34,7 @@ public class SM_REQ_435 extends ApplicationKeywords{
 		clickOnButton("Find");
 		waitLoadingSpinExist();
 		queryPage.verifyValuesInTableExist();
-		clickOnGridRow("smListGridContainer", "4");
+		accessControl.clickOnExistingGridColumn("Supplier","DEMO-SUPPLIER-1","smListGridContainer");
 		clickOnTab("Rating History");
 		navigatedTabCheck("Rating History");
 		

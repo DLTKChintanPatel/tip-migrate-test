@@ -7,9 +7,67 @@ import org.openqa.selenium.WebElement;
 public class CodeMaintenance extends ApplicationKeywords {
 	
 	BaseClass obj;
+
+	//Start: Button names
+	public static final String okButton = "Ok";
+	public static final String clearButton = "Clear";
+	public static final String deleteButton = "Delete";
+	public static final String reactivateButton = "Reactivate";
+	public static final String addNewButton = "New";
+	public static final String saveButton = "Save";
+	public static final String yesButton = "Yes";
+	//End: Button names
+
+	//End: Field names
+	public static final String dispositionCodeLabel = "Disposition Code";
+	public static final String descriptionLabel = "Description";
+	public static final String commentsLabel = "Comments";
+	public static final String taskCodeLabel = "Task Code";
+	public static final String dispositionTaskInstructionsLabel = "Disposition Task Instructions";
+	//End: Field names
+
+	//Start: Tab names
+	public static final String queryTab = "Query";
+	public static final String listTab = "List";
+	public static final String dispositionCodeTab = "Disposition Code";
+	public static final String standardClosureTab = "Standard Closure";
+	public static final String standardDispositionTab = "Standard Disposition";
+	public static final String taskCodeTab = "Task Code";
+	//End: Tab names
+
+    //Start: Checkbox names
+    public static final String activeCheckbox = "Active";
+    //End: Checkbox names
+
+	//Start: Grid column headers
+	public static final String dispositionCodeColumn = "Disposition Code";
+	public static final String descriptionColumn = "Description";
+	public static final String mrpDispositionCodeColumn =  "MRP Disposition Code";
+	public static final String taskCodeColumn = "Task Code";
+	//End: Grid column headers
+
+	//Start: divIds
+	public static final String divIdPageContent = "pageContent";
+	public static final String divIdPrintViewContainer = "print-view-container";
+	//End: divIds
+
+	//Start: drop-down names
+	public static final String mrpDispositionCodeDropDown = "MRP Disposition Code";
+	//End: drop-down names
+
+	//Start: drop-down selections
+	public static final String dropDownItemA = "A";
+    public static final String dropDownItemD = "D";
+	//End: drop-down selections
+
+	//Start: Confirmation messages
+	public static final String deleteConfirmationMessage = "Are you sure you wish to delete the selected record?";
+	//End: Confirmation messages
+
+
 	private static final String plusButton = "Button Plus#xpath=//i[@class='glyphicon glyphicon-plus noMargin']//parent::button[@title='New']";
-	private static final String saveButton = "Button Save#xpath=//i[@class='glyphicon glyphicon-ok noMargin']//parent::button[@title='Save']";
-	private static final String okButton = "Button Save#xpath=//button[text() = 'Ok']";
+	private static final String saveButtonLocator = "Button Save#xpath=//i[@class='glyphicon glyphicon-ok noMargin']//parent::button[@title='Save']";
+	private static final String okButtonLocator = "Button Save#xpath=//button[text() = 'Ok']";
 	private static final String divIDTaskCodeGrid = "gridListContainer";
     
     public CodeMaintenance(BaseClass obj) {
@@ -47,7 +105,7 @@ public class CodeMaintenance extends ApplicationKeywords {
             	waitForLoadingSpinner(30);
             	typeIn(taskCodeTextBox, taskCode);
             	typeIn(taskCodeDescriptionTextBox, taskDescription);
-            	findWebElement(saveButton).click();
+            	findWebElement(saveButtonLocator).click();
             	waitForLoadingSpinner(30);
             	testStepPassed("New Task Code has been added.");
             }
@@ -64,7 +122,7 @@ public class CodeMaintenance extends ApplicationKeywords {
     public void findTaskCodeListIsEmpty() {
     	try {
     		String tableData = "Table list of TaskCode#xpath=//div[@id='gridListContainer']//div[@class='dx-datagrid-content']//tbody/tr";
-    		findWebElement(okButton).click();
+    		findWebElement(okButtonLocator).click();
     		waitForLoadingSpinner(60);
     		waitTime(5);
     		waitForElementToBePresent(tableData, 60);    		

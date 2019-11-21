@@ -8,6 +8,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQ_975 extends ApplicationKeywords {
@@ -37,7 +38,7 @@ public class SM_REQ_975 extends ApplicationKeywords {
 		
 		//TEST1: Predisposition, Process Code and Cause Code are auto populate
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		waitForLoadingSpinner();
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Code Usage");
@@ -73,7 +74,7 @@ public class SM_REQ_975 extends ApplicationKeywords {
 		
 		//TEST2: Predisposition, Process Code and Cause Code are not auto populate
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		waitForLoadingSpinner();
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Code Usage");

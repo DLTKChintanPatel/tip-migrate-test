@@ -4,16 +4,16 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 
 public class AccessControl_BusinessUnit extends ApplicationKeywords{
-	
+
 	private static final String chkBox_ActivateSupplierManagement="Select \"Activate Supplier Management By Site Code\" checkbox #xpath=//label[normalize-space(text())='Activate Supplier Management By Site Code']//input";
 	private static final String glyphicon_Ok="Glyphicon OK #xpath=//i[contains(@class,'glyphicon-ok')]";
-	
+
 	public AccessControl_BusinessUnit(BaseClass obj) {
 		// TODO Auto-generated constructor stub
 		super(obj);
 	}
-	
-	
+
+
 	public void selectNavigationTab(String tabName) {
 		try {
 			String xpathTabName="\""+tabName+"\" tab #xpath=//a[normalize-space(text())='"+tabName+"']";
@@ -29,7 +29,7 @@ public class AccessControl_BusinessUnit extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickGlyphiconOk() {
 		try {
 			if(isElementPresent(glyphicon_Ok)) {
@@ -44,7 +44,7 @@ public class AccessControl_BusinessUnit extends ApplicationKeywords{
 			e.printStackTrace();
 		}
 	}
-	
+
 	public void clickActivateSupplierCheckBox() {
 		try {
 			if(isElementPresent(chkBox_ActivateSupplierManagement)) {

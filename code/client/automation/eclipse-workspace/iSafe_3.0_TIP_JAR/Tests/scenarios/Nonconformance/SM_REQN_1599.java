@@ -7,6 +7,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQN_1599 extends ApplicationKeywords {
 	BaseClass obj;
@@ -35,14 +36,14 @@ public class SM_REQN_1599 extends ApplicationKeywords {
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","VR","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		ncSetup.deSelectLabelUIConfigurationMIcons( "PO Number", "lock");
 		ncSetup.SelectLabelUIConfigurationMIcons("PO Number", "shield");
 		nonConformance.clickOnButton("Save Configuration");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		clickOnTab("Identification");
 		clickOnConfigurationButton("Save","ncPageContainer");
 		warningVerification("Please enter a valid PO Number before continuing");
@@ -53,7 +54,7 @@ public class SM_REQN_1599 extends ApplicationKeywords {
 		ncSetup.warningkOk();
 		//Reset the Configuration
 		clickOnSideTab("Nonconformance");	
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		ncSetup.ClickYesorNo("Yes");
 		nonConformance.clickOnNonconformanceExistingRow("NC Type", "VR", "ncTypeListGridContainer");
 		clickOnTab("UI Configuration");

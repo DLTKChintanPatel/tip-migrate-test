@@ -8,6 +8,7 @@ import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.MasterData;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1610 extends ApplicationKeywords {
@@ -35,7 +36,7 @@ public class SM_REQN_1610 extends ApplicationKeywords {
 		String[] ncModuleCriticalLabelList, ncModuleQuantityLabelList, ncModulePartLabelList, ncModuleStandardLabelList;
 									
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		filterGridColumn("NC Type", "RI");
         nonConformance.clickOnNCListGridRowItem("RI", false);
 		clickOnTab("UI Configuration");
@@ -46,7 +47,7 @@ public class SM_REQN_1610 extends ApplicationKeywords {
 		uiConfigStandardLabelList = ncSetup.listOfVisibleLabelsUIConfiguration("StandardView");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		nonConformance.enterLOT_QTY("1");
         clickOnConfigurationButton("Save", "ncPageContainer");

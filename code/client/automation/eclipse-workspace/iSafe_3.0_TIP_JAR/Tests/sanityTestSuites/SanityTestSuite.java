@@ -4,6 +4,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import iSAFE.GOR;
 
 public class SanityTestSuite extends ApplicationKeywords {
 
@@ -175,7 +176,7 @@ public class SanityTestSuite extends ApplicationKeywords {
 
         /* Start: NC Type Setup Submenu */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         isSpecificColumnPresent("ncTypeListGridContainer", "NC Type");
         clickOnTab("Activation");
         assertEquals(nonConformance.isSpecificInputFieldVisible("Description", 1, true),true,"Description input field is not visible");
@@ -224,7 +225,7 @@ public class SanityTestSuite extends ApplicationKeywords {
         clickOnTab("Escalation");
         assertEquals(nonConformance.isSpecificInputFieldVisible("NEW", 1, true),true,"NEW input field is not visible");
         clickOnTab("Comments");
-        isTabContentPresent("commentsText");
+        isTabContentPresent("commentsTextContainer");
         clickOnTab("History");
         isSpecificColumnPresent("ncTypeHistoryListGridContainer","NC Type");
         /* End: NC Type Setup Submenu */
@@ -243,7 +244,7 @@ public class SanityTestSuite extends ApplicationKeywords {
 
         /* Start: Defect Location to Defect Relation Submenu */
         clickOnSideTab("Master Data");
-        clickOnAccessControlTab("Defect Location to Defect Relation");
+        clickOnAccessControlTab(GOR.defectLocationToDefectSubMenu);
         assertEquals(nonConformance.isSpecificInputFieldVisible("Defect Location", 1),true,"Defect Location input field is not visible");
         clickOnTab("List");
         isSpecificColumnPresent("gridListContainer","Defect Location");

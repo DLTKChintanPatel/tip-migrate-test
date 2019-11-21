@@ -7,8 +7,10 @@ package scenarios.Nonconformance;
 
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
+import iSAFE.GOR;
 import pages.AccessControl;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1644 extends ApplicationKeywords {
@@ -69,7 +71,7 @@ public class SM_REQN_1644 extends ApplicationKeywords {
 		accessControl.selectNCSetupModalCheckbox("Allow Editing of Detail Task Planning Required Check Box");
 
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		ncType = retrieve("NC_Type");
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -91,7 +93,7 @@ public class SM_REQN_1644 extends ApplicationKeywords {
 		nonConformance.ChangeStatus();
 		nonConformance.verifyNcStatus("SPR");
 		// TQ-189: This step is failing as supervisor is not 'Assigned To' NC owner.
-		assertEquals(nonConformance.GetStatus("Assigned To"), getConfigProperty("secondUsername"), "On Assigned to supervisor name in not matched.");
+		assertEquals(nonConformance.GetStatus("Assigned To"), getConfigProperty("UserName"), "On Assigned to supervisor name in not matched.");
 		nonConformance.verifySelectDeselectCheckbox("Detail Task Planning Required for this line item", false);
 		nonConformance.ChangeStatus();
 		nonConformance.verifyNcStatus("WCA");
@@ -106,7 +108,7 @@ public class SM_REQN_1644 extends ApplicationKeywords {
 		/* Revert back Activation settings in NC Type Setup */
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		ncType = retrieve("NC_Type");
 		filterGridColumn("NC Type", ncType);
 		nonConformance.clickOnNCListGridRowItem(ncType, false);

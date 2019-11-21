@@ -61,7 +61,7 @@ public class SM_REQN_1551 extends ApplicationKeywords {
 		supplierManagement.insertOrDeleteButton("plus", "SMListParentId");
 		supplierMaster.clickOnCommodityDropdownBoxIcon("dx-dropdowneditor-icon");
 	    supplierMaster.selectItemFromCommodityDropdownBox("", comCode);
-		supplierManagement.insertOrDeleteButton("plus", "SMListParentId");
+		clickOnGridColumnFirstRowIcon("smCommodityGridContainer", "Supplier Status", true);
 		String description = getGridColumnValue("smCommodityGridContainer", "Description");
 		assertEquals(description.toLowerCase(), comCodeDescription.toLowerCase(), "Both com code is not same");
 		

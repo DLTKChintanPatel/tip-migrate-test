@@ -1,49 +1,42 @@
 package scenarios.Nonconformance;
 
-import org.openqa.selenium.By;
-import org.openqa.selenium.JavascriptExecutor;
-import org.openqa.selenium.WebElement;
-
 import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
-import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import pages.SupplierManagementModule.QueryPage;
 
 
 public class SM_REQN_1762_CompletedNC extends ApplicationKeywords {
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Nonconformance nonconformance;
+	QueryPage queryPage;
 	
 	public SM_REQN_1762_CompletedNC(BaseClass obj) 
 	{
 		super(obj);
 		this.obj=obj;
 	}
-	private static final String btn = "Column Chooser#xpath=//div[@id='ncApprovalsGridContainer']//i[@class='dx-icon dx-icon-column-chooser']";
-
+	
 	public void sM_REQN_1762()
 	{
 		obj.driver = driver;
 		accessControl = new AccessControl(obj);
 		nonconformance = new Nonconformance(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+		queryPage = new QueryPage(obj);
+
 		clickOnSideTab("Access Control");
 		clickOnAccessControlTab("LogIn Id");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		accessControl.enterQueryDetails("LogIn Id", getConfigProperty("UserName"));
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
 		clickOnAccessControlTab("Nonconformance");	
+		queryPage.selectDropdownValueinSuppilerManagement("-3","NC Status");
+		queryPage.selectDropdownValueinSuppilerManagement("-2","Contained in List");
+		queryPage.selectDescriptionDropDownForSRCategory("CLS");
 		clickOnButton("Find");
-		waitTime(5);
-		nonconformance.clickOnNonconformanceExistingRow("Status", "CLS", "ncListGridContainer");
-		JavascriptExecutor js = (JavascriptExecutor) driver;
-		WebElement scrollBar = driver
-				.findElement(By.xpath("//a[@title='Approvals']"));
-		js.executeScript("arguments[0].scrollIntoView(false);", scrollBar);
+		clickOnGridRow(Nonconformance.divIDNCListGrid, Nonconformance.clsStatus, true);
 		clickOnTab("Identification");
 		testStepInfo("Identification Tab Fields");
 		nonconformance.verifyTextareaFieldsDisabled("ncSummary");
@@ -99,7 +92,6 @@ public class SM_REQN_1762_CompletedNC extends ApplicationKeywords {
 		nonconformance.verifyFieldsDisabled("originatingWorkOrder");
 		
 		clickOnTab("Discrepancy");
-		//nonconformance.navigatedTabCheck("Discrepancy");
 		testStepInfo("Discrepancy Tab Fields");
 		nonconformance.verifyFieldsDisabled("ncLetter");
 		nonconformance.verifyFieldsDisabled("letterHighest");
@@ -116,9 +108,7 @@ public class SM_REQN_1762_CompletedNC extends ApplicationKeywords {
 		nonconformance.verifyTextareaFieldsDisabled("ncDesc");
 		nonconformance.verifyTextareaFieldsDisabled("ncInvestigation");
 		
-		
-		clickOnTab("Cause / Corrective Action");
-		//nonconformance.navigatedTabCheck("Cause / Corrective Action");
+		clickOnTab("Cause/Corrective Action");
 		testStepInfo("Cause / Corrective Action Tab Fields");
 		nonconformance.verifyFieldsDisabled("ncLetter");
 		nonconformance.verifyFieldsDisabled("letterHighest");
@@ -130,11 +120,7 @@ public class SM_REQN_1762_CompletedNC extends ApplicationKeywords {
 		nonconformance.verifyTextareaFieldsDisabled("causeDescription");
 		nonconformance.verifyTextareaFieldsDisabled("correctiveActionDescription");
 		
-		
-		
-		
 		clickOnTab("Disposition");
-		//nonconformance.navigatedTabCheck("Disposition");
 		testStepInfo("Disposition Tab Fields");
 		nonconformance.verifyFieldsDisabled("letterAndLine");
 		nonconformance.verifyFieldsDisabled("letterHighest");
@@ -150,10 +136,8 @@ public class SM_REQN_1762_CompletedNC extends ApplicationKeywords {
 		nonconformance.verifyFieldsDisabled("referenceDesignator");
 		nonconformance.verifyTextareaFieldsDisabled("dispDescription");
 		nonconformance.verifyTextareaFieldsDisabled("ncInvestigation");
-		
-		
+				
 		clickOnTab("Closure");
-		//nonconformance.navigatedTabCheck("Closure");
 		testStepInfo("Closure Tab Fields");
 		nonconformance.verifyFieldsDisabled("letterAndLine");
 		nonconformance.verifyFieldsDisabled("letterHighest");
@@ -162,50 +146,9 @@ public class SM_REQN_1762_CompletedNC extends ApplicationKeywords {
 		nonconformance.verifyFieldsDisabled("lineQty");
 		nonconformance.verifyFieldsDisabled("physicalQty");
 		nonconformance.verifyTextareaFieldsDisabled("clsCommentsText");
-
-		
-		
-		
-		
-		
-		
 		
 		if(accessControl.testFailure || nonconformance.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

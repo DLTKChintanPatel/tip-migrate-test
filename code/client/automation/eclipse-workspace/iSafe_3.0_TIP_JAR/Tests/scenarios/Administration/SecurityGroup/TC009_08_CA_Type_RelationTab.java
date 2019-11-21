@@ -5,13 +5,11 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 
 public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 
 	public TC009_08_CA_Type_RelationTab(BaseClass obj) 
@@ -21,34 +19,24 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 
 	}
 
-
 	public void caTypeRelationTab()
 	{
 		obj.driver = driver;
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
+
 		String dropdownOptions = retrieve("DropdownOptions");
-		String securityGroup = retrieve("SecurityGroup");
 		String caType = retrieve("CA_Type");
-		String caDescription = retrieve("CA_Description");
-		String securityGroupDescription = retrieve("Description");
-		String inactiveCAType = retrieve("InactiveCAType");
-		
 		String caType2 = retrieve("CA_Type2");
+		String caDescription = retrieve("CA_Description");
+		String inactiveCAType = retrieve("InactiveCAType");
+
 
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Security Group");
 		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Security Group");	
-		//administration.enterDatainInputBox("Security Group",securityGroup);
-		//administration.enterDatainInputBox("Description",securityGroupDescription);
-		clickOnButton("Ok");
-		waitTime(5);
+		clickOnGridRow(accessControl.divIDacSecurityGroupGridContainer, "", true);
 		clickOnTab("CA Type Relation");
 
 		//To delete all existing Rows	
@@ -92,8 +80,9 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 		administration.clickonDropdownIcon("CA Type");
 		administration.clickonDropdownOption("CA Type", caType);
 		clickOnConfigurationButton( "Save","tab_secGrpToCaType");
+		clickOnTab("CA Type Relation", false);
+		assertEquals(caType, getGridColumnValue("gridListContainer", "CA Type"),"'"+caType+"' is not selected in the grid");
 
-		verifyRecordIsInserted("CA Type", caType, "tab_secGrpToCaType");
 		//..WR-V-35484-0160.13
 		testStepInfo("WR-V-35484-0160.13");
 		administration.verifyFindFormData("tab_secGrpToCaType","Description",caDescription);
@@ -146,7 +135,6 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 		administration.verifyUserMaytoChangeGridCheckboxValue("Allow Ability To Close");
 
 
-
 		//WR-V-35484-0160.26
 		testStepInfo("WR-V-35484-0160.26");
 		administration.clickOnExistingColumn("gridListContainer","CA Type",caType);
@@ -161,7 +149,6 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 		administration.clickonDropdownIcon("CA Type");
 		administration.validateDropdownOptionNotPresent("CA Type", inactiveCAType);
 		clickOnConfigurationButton( "Cancel","tab_secGrpToCaType");
-
 
 
 		//WR-V-35484-0160.22
@@ -180,44 +167,8 @@ public class TC009_08_CA_Type_RelationTab extends ApplicationKeywords{
 		testStepInfo("WR-V-35484-0160.25");
 		administration.validateTypeAccessDropDownOption("Type Access",dropdownOptions );
 
-
-
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

@@ -23,25 +23,25 @@ public class SM_REQN_1550 extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		supplierMaster = new SupplierMaster(obj);
 		administration = new Administration(obj);
-		String loginId = retrieve("LoginId");
+		
 		String businessUnit;
-
+		
 		testStepInfo("The Application shall allow the user to edit records for the currently logged in Business Unit for available tabs");
 //		clickOnSideTab("Access Control");
 //		clickOnAccessControlTab("LogIn Id");
 //		accessControl.enterQueryDetails("LogIn Id", loginId);
 //		clickOnButton("Ok");
-//		selectFromSettingsDropDown("Change Business Unit");
-//		filterGridColumn("selectBU","Default BU ?","Yes");
-//		businessUnit = getGridColumnValue("selectBU","Business Unit");
-//		clickOnGridRow("selectBU",businessUnit,false);
-//		clickOnConfigurationButton("Submit","selectBU");
+		
+		selectFromSettingsDropDown("Change Business Unit");
+		filterGridColumn("selectBU","Default BU ?","Yes");
+		businessUnit = getGridColumnValue("selectBU","Business Unit");
+		clickOnGridRow("selectBU",businessUnit,false);
+		administration.popupOkAndCancelButton("Select data to change the Business Unit", "Submit");
 
 		clickOnSideTab("Supplier Management");
 		clickOnAccessControlTab("Supplier Master");
 		clickOnButton("Find");
 		clickOnButton("Find");
-		filterGridColumn("Supplier", supplierMaster.supplier);
 		clickOnGridRow("smListGridContainer", "1");
 		supplierMaster.generalTabFieldValidation();
 		clickOnConfigurationButton("Cancel","pageContent");

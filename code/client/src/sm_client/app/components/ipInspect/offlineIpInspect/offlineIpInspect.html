@@ -4,11 +4,19 @@
         <style>
             .highlight { background-color: #307abb; }
             .capitalize { text-transform: uppercase; }
+            .scrolly{
+                width: 1000px;
+                height: 380px;
+                overflow: auto;
+                overflow-y: hidden;
+                margin: 0 auto;
+                white-space: nowrap
+            }
         </style>
         <div id="ipInspect">
             <div class="row">
                 <div id="type" class="col-xs-2">
-                    <img src="/images/default.png" alt="logo" class="img-responsive">
+                    <img src="images/default.png" alt="logo" class="img-responsive">
                     <div id="inspectionType"><b>Inspection Type:</b> </div>
                 </div>
                 <div  class="col-xs-3"></div>
@@ -124,8 +132,8 @@
             </div>
             <div class="panel panel-default">
                 <div class="panel-heading text-center">Inspection Criteria</div>
-                <div class="panel-body white-bg">
-                    <table class="table" id="criteriaTable">
+                <div class="panel-body white-bg scrolly">
+                    <table class="table" style="white-space: nowrap;" id="criteriaTable">
                         <thread>
                             <tr>
                                 <th>Criteria Code</th>
@@ -323,19 +331,19 @@
                         <div class="row">
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label>NC Summary</label>
-                                <input id="ncSummary" class="form-control   input-sm" maxlength="50">
+                                <input id="ncSummary" class="form-control input-sm" maxlength="50">
                             </div> 
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label>Work Order</label>
-                                <input id="workOrder" class="form-control  input-sm capitalize" maxlength="50">
+                                <input id="workOrder" class="form-control input-sm capitalize" maxlength="50">
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label>Receiver Number</label>
-                                <input id="ncRecNum" class="form-control   input-sm capitalize" maxlength="50">
+                                <input id="ncRecNum" class="form-control input-sm capitalize" maxlength="50">
                             </div>
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label>PO Number</label>
-                                <input id="ncPo" class="form-control capitalize  input-sm" maxlength="50">
+                                <input id="ncPo" class="form-control input-sm capitalize" maxlength="50">
                             </div>
                         </div>
                         <div class="row">
@@ -626,6 +634,20 @@
             <div id="discrepancyTab">
                 <div class="panel panel-default">
                     <div class="panel-body white-bg">
+                        <button id="firstDiscrepancyButton" class="btn btn-default" onclick="firstDiscrepancy()">
+                            First
+                        </button>
+                        <button id="prevDiscrepancyButton" class="btn btn-default"  onclick="prevDiscrepancy()">
+                            Previous
+                        </button>
+                        <button id="nextDiscrepancyButton" class="btn btn-default" onclick="nextDiscrepancy()">
+                            Next
+                        </button>
+                        <button id="lastDiscrepancyButton" class="btn btn-default" onclick="lastDiscrepancy()">
+                            Last
+                        </button>
+                    </div>
+                    <div class="panel-body white-bg">
                         <div class="row">
                             <div class="col-sm-12 col-md-3 col-lg-3">
                                 <label>Letter</label>
@@ -741,6 +763,8 @@
                 var currentPageNo = 0;
                 var totalPage = 0;
                 var pageSize = 6;
+                var currentDiscrepancy = 0;
+                var totalDiscrepancy = 0;
                 $("blankLine").html('  ');
 
                 openType.onsuccess = function(e){
@@ -786,7 +810,7 @@
                     tableRow = null;
                     $('#selectAudit').hide();
                     openCriteria();
-                    // openAuditRemarks();
+                    tableRow = 0;
                 });
 
 
@@ -798,11 +822,7 @@
                     }
                     fillMemoText(target);
                     tableRow = target;
-                    if (criteriaList[tableRow].attribute === "FAIL" && qtyMrb> 0) { //&& criteriaList[row].qtyMrb > 0) {
-                        $('#createNcButton').attr("disabled", false);
-                    } else {
-                        $('#createNcButton').attr("disabled", true);
-                    }
+                    checkNcbuttonEnable();
                 });
 
                 function fillMemoText(id){    
@@ -1066,18 +1086,21 @@
                 }
 
                 function createNC () {
-                    //let failedCriteriaList = getAvailableNcCriteria();
-                
-                    var row = criteriaList[tableRow];
+                    let failedCriteriaList = getAvailableNcCriteria();
+                    
                     let serials = [];
-                    if (row.serialNumber && row.serialNumber != "0") {
-                        serials.push(row.serialNumber)
-                    }
+                    failedCriteriaList.forEach( row =>{
+                        if ( row.serialNumber ) {
+                            serials.push( row.serialNumber );
+                        }
+                    } );
+                    serials = serials.filter((x, i, a) => a.indexOf(x) == i);
 
+                    //Make a list of unique serial numbers for the TraceableElements.
                     var traceableElements = [];
-                    if (inspectionData.serialList.length > 0) {
-                        serials.forEach( sn => {
-                            var serial = inspectionData.serialList.filter(row => row.serialNum === sn);
+                    serials.forEach( sn => {
+                        const transactSN = inspectionData.serialList.findIndex(row=>row.serialNum === sn);
+                        if (transactSN != -1) {
                             traceableElements.push( {
                                 "businessUnit":      inspectionData.ipRec.businessUnit,
                                 "transactSn":        0,
@@ -1087,66 +1110,80 @@
                                 "lotCode":           null,
                                 "traceCode":         null,
                                 "quantity":          1,
-                                "modLinkTransactSn": serial.ipTransactSn,
+                                "modLinkTransactSn": inspectionData.serialList[transactSN].ipTransactSn,
                                 "modLinkFrom":       "IP"
                             } );
-                        } );
-                    }
+                        }
+                    } );
 
                     var defects = [];
 
-                    if ( row.instructions ) { //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
-                        const instruct = row.instructions;
-                        row.instructions = "";
-                        if ( inspectionData.ipTypeObj.critInstHeaderToNc === 'T' ) {
-                            row.instructions = "Criteria Instructions: \n";
-                        }
-                        let wrapped = $( "<div>" + instruct + "</div>" );
-                        wrapped.find( "meta" ).remove();
-                        wrapped.find( "title" ).remove();
-                        row.instructions = row.instructions.concat( wrapped.html() );
-                    } else {
-                        row.instructions = "";
-                    }
-                    let resultText = "";
-                    if ( inspectionData.ipTypeObj.critRmrkToNc === 'T' ) {
-                        if ( inspectionData.ipTypeObj.critRmrkHeaderToNc ) {
-                            resultText = "Remarks: \n";
-                        }
-                        resultText = resultText.concat( row.result ? row.result : "" );
-                    } //Pass serials for A or V measurementType.
-                    var critHeader = "";
-                    if ( row.measurementType === 'V' ) {
-                        //                serials = row.serials;
-                        critHeader = "Criteria Code: ".concat( row.critCode ).concat( " | Criteria Description: " )
-                            .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target )
-                            .concat( " | Max: " ).concat( row.specMax ).concat( "\n" );
-                        let measurements = inspectionData.specificCriteriaDTOList.filter( c => {
-                            return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
-                        } );
-                        measurements.forEach( m =>{
-                            if ( m.serialNumber ) {
-                                critHeader = critHeader.concat( "SN: " ).concat( m.serialNumber ).concat( " | " );
+                    
+                    failedCriteriaList.forEach(row => {
+                        if ( row.instructions ) { //null because this.ipRecordData.ipTypeObj.critInstToNc is "F"alse.
+                            const instruct = row.instructions;
+                            row.instructions = "";
+                            if ( inspectionData.ipTypeObj.critInstHeaderToNc === 'T' ) {
+                                row.instructions = "Criteria Instructions: \n";
                             }
-                            critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
-                                .concat( " |  Variable: " ).concat( m.measure ).concat( "\n" );
-                        } );
-                    }
-                    defects.push( {
-                        "critCode":        row.critCode,
-                        "critSN":          row.critSN,
-                        "critType":        row.critType,
-                        "defectCode":      row.defectCode,
-                        "failQty":         row.failQty,
-                        "instructions":    row.instructions,
-                        "defectLocation":  "",
-                        "remarks":         resultText,
-                        "measurementText": critHeader,
-                        "loginId":         inspectionData.ipRec.loginId,
-                        "modLinkFrom":     "IP",
-                        "modLinkSn":       inspectionData.ipRec.ipsn,
-                        "serials":         serials
-                    } );
+                            let wrapped = $( "<div>" + instruct + "</div>" );
+                            wrapped.find( "meta" ).remove();
+                            wrapped.find( "title" ).remove();
+                            row.instructions = row.instructions.concat( wrapped.html() );
+                        } else {
+                            row.instructions = "";
+                        }
+
+                        let resultText = "";
+                        if ( inspectionData.ipTypeObj.critRmrkToNc === 'T' ) {
+                            if ( inspectionData.ipTypeObj.critRmrkHeaderToNc ) {
+                                resultText = "Remarks: \n";
+                            }
+                            resultText = resultText.concat( row.result ? row.result : "" );
+                        } 
+                        var currentCriteria = failedCriteriaList.filter( r =>{
+                                return ( r.critCode === row.critCode ) && ( r.critSN === row.critSN ) && ( r.critType === row.critType ) && ( r.serialNumber );
+                            } );
+                            var serials_ = [];
+                            if ( this.traceableRecord ) {
+                                currentCriteria.forEach( r =>{
+                                    serials_.push( r.serialNumber );
+                                } );
+                                serials_ = serials_.filter((x, i, a) => a.indexOf(x) == i);
+                            }
+                            var critHeader = "";
+                            if ( row.measurementType === 'V' ) {
+                                critHeader = "Criteria Code: ".concat( row.critCode ).concat( " | Criteria Description: " )
+                                    .concat( row.critDesc ).concat( " | Min: " ).concat( row.specMin ).concat( " | Target: " ).concat( row.target )
+                                    .concat( " | Max: " ).concat( row.specMax ).concat( "\n" );
+                                let measurements = inspectionData.specificCriteriaDTOList.filter( c => {
+                                    return c.critCode === row.critCode && c.critSN === row.critSN && c.critType === row.critType;
+                                } );
+                                measurements.forEach( m =>{
+                                    if ( m.serialNumber ) {
+                                        critHeader = critHeader.concat( "SN: " ).concat( m.serialNumber ).concat( " | " );
+                                    }
+                                    critHeader = critHeader.concat( "Piece: " ).concat( m.piece )
+                                        .concat( " |  Variable: " ).concat( m.measure ).concat( "\n" );
+                                } );
+                            }
+                            defects.push( {
+                                "critCode":        row.critCode,
+                                "critSN":          row.critSN,
+                                "critType":        row.critType,
+                                "defectCode":      row.defectCode,
+                                "failQty":         row.failQty,
+                                "instructions":    row.instructions,
+                                "defectLocation":  "",
+                                "remarks":         resultText,
+                                "measurementText": critHeader,
+                                "loginId":         inspectionData.ipRec.loginId,
+                                "modLinkFrom":     "IP",
+                                "modLinkSn":       inspectionData.ipRec.ipsn,
+                                "serials":         serials_
+                            } );
+                    });
+
                     nonconformanceListDto = {
                         "ncsn":                0,
                         "modLinkSn":           inspectionData.ipRec.ipsn,
@@ -1171,9 +1208,16 @@
                         //mwi 6/6/2016 #31965 - if we are trying to update an NC then call updateNC otherwise open the NC create screen
                         createNewNCFromIP();
                     } else {
-                        //JPC 4/15/16 ID#32326 If non-serialized then
-                        // for a single criteria fail, the nc's qty nc is the fail qty of the single criteria.
-                        nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
+                        if ( nonconformanceListDto.defects.length === 1) {
+                            nonconformanceListDto.ncQty = nonconformanceListDto.defects[0].failQty;
+                        } else {
+                            let failedFullQty = nonconformanceListDto.defects.some( defect =>{
+                                return defect.failQty == this.inspectionData.ipRec.lotQty;
+                            } );
+                            if ( failedFullQty ) {
+                                nonconformanceListDto.ncQty = this.inspectionData.ipRec.lotQty;
+                            }
+                        }
                         
                         if ( nonconformanceListDto.lotQty == 1 ) {
                             nonconformanceListDto.ncQty = 1;
@@ -1205,6 +1249,20 @@
                 }
                     
                 function createNewNCFromIP () {
+                    let ncQtyNc = 0;
+                    let ncLotQty = 0;
+                    let ncInspQty = 0;
+                    if ( inspectionData.ipRec.isSerialized == "T" ) {
+                        for ( let i = 0; i < nonconformanceListDto.defects.length ;i++ ) {
+                            ncQtyNc = ncQtyNc + nonconformanceListDto.defects[i].failQty;
+                        }
+                        ncLotQty = nonconformanceListDto.lotQty;
+                        ncInspQty = ncQtyNc;
+                    } else {
+                        ncQtyNc = nonconformanceListDto.ncQty;
+                        ncInspQty = nonconformanceListDto.inspectionQty;
+                        ncLotQty = nonconformanceListDto.lotQty;
+                    }
                     nonconformanceListDtoFinal = {
                         "ncnumber":          "",
                         "businessUnit":      inspectionData.ipRec.businessUnit,
@@ -1221,9 +1279,9 @@
                         "ncPnRev":           inspectionData.ipRec.partRevision,
                         "ncType":            nonconformanceListDto.ncType,
                         "ncTypeRev":         nonconformanceListDto.ncTypeRev,
-                        "ncQtyInsp":         nonconformanceListDto.inspectionQty,
-                        "ncQtyNc":           nonconformanceListDto.ncQty,
-                        "ncLotQty":          nonconformanceListDto.lotQty,
+                        "ncQtyInsp":         ncInspQty,
+                        "ncQtyNc":           ncQtyNc,
+                        "ncLotQty":          ncLotQty,
                         "isFromSFE":         true,
                         "isIPReinspect":     inspectionData.ipRec.reinspect == "T"
                     };
@@ -1232,6 +1290,7 @@
                     $('#ipInspect').hide();
                     $('#nc').show();
                     $('#discrepancyTab').hide();
+                    totalDiscrepancy = nonconformanceListDtoFinal.defects.length - 1;
                     populateIdentification();
                     
                 }
@@ -1287,28 +1346,53 @@
 
                 function populateDiscrepancy() {
                     //$('#ncSummary').val(nonconformanceListDto.ncSum);
-                    $('#ncLetter').val("A");
-                    $('#letterHighest').val(String.fromCharCode(64 + nonconformanceListDtoFinal.defects.length));
-                    $('#defectCode').val(nonconformanceListDtoFinal.defects[0].defectCode);
-                    $('#lineQty').val(nonconformanceListDtoFinal.defects[0].serials.length);
-                    $('#defectQty').val(nonconformanceListDtoFinal.defects[0].failQty);
-                    $('#ncDesc').val(nonconformanceListDtoFinal.defects[0].remarks);
+                    $('#ncLetter').val(String.fromCharCode(65 + currentDiscrepancy));
+                    $('#letterHighest').val(String.fromCharCode(65 + totalDiscrepancy));
+                    $('#defectCode').val(nonconformanceListDtoFinal.defects[currentDiscrepancy].defectCode);
+                    $('#lineQty').val(nonconformanceListDtoFinal.defects[currentDiscrepancy].serials.length);
+                    $('#defectQty').val(nonconformanceListDtoFinal.defects[currentDiscrepancy].failQty);
+                    $('#ncDesc').val(nonconformanceListDtoFinal.defects[currentDiscrepancy].remarks);
                     $('#loginid').val(user);
+
+                    if (currentDiscrepancy == 0) {
+                        $('#firstDiscrepancyButton').attr("disabled", true);
+                        $('#prevDiscrepancyButton').attr("disabled", true);
+                    } else {
+                        $('#firstDiscrepancyButton').attr("disabled", false);
+                        $('#prevDiscrepancyButton').attr("disabled", false);
+                    }
+                    if (currentDiscrepancy == totalDiscrepancy) {
+                        $('#lastDiscrepancyButton').attr("disabled", true);
+                        $('#nextDiscrepancyButton').attr("disabled", true);
+                    } else {
+                        $('#lastDiscrepancyButton').attr("disabled", false);
+                        $('#nextDiscrepancyButton').attr("disabled", false);
+                    }
                 }
 
                 $(".input-sm").change(function(e){
                     var fieldChanged = e.currentTarget.id;
                     if (!fieldChanged.toLowerCase().endsWith("form") ) {
-                        if (!isInDiscrepancy) {
-                            nonconformanceListDtoFinal[fieldChanged] = $('#' + fieldChanged).val();
+                        var changedVal = null;
+                        if (e.currentTarget.classList.contains('capitalize')) {
+                            changedVal = $('#' + fieldChanged).val().toUpperCase();
                         } else {
-                            if (fieldChanged == "ncDesc") {
-                                nonconformanceListDtoFinal.defects[0].remarks= $('#' + fieldChanged).val();
-                            } else {    
-                                nonconformanceListDtoFinal.defects[0][fieldChanged] = $('#' + fieldChanged).val();
-                            }
+                            changedVal= $('#' + fieldChanged).val();
+                        }
+                        if (!isInDiscrepancy) {
+                            nonconformanceListDtoFinal[fieldChanged] = changedVal;
+                        } else { 
+                            nonconformanceListDtoFinal.defects[currentDiscrepancy][fieldChanged] = changedVal;
                         }
                     }
+                });
+
+                $("#ncDesc").change(function(e){ 
+                    nonconformanceListDtoFinal.defects[currentDiscrepancy].remarks = $('#' + fieldChanged).val();
+                });
+
+                $("#ncInvestigation").change(function(e){ 
+                    nonconformanceListDtoFinal.defects[currentDiscrepancy].ncInvestigation = $('#' + fieldChanged).val();
                 });
 
                 $('#identificationA').on('click', function(){
@@ -1349,6 +1433,30 @@
                     currentPageNo = totalPage;
                     showPage();
                 }
+
+                function firstDiscrepancy () {
+                    currentDiscrepancy = 0;
+                    populateDiscrepancy();
+                }
+                
+                function nextDiscrepancy () {
+                    if(currentDiscrepancy < totalDiscrepancy) {
+                        currentDiscrepancy += 1;
+                        populateDiscrepancy();
+                    }
+                }
+                
+                function prevDiscrepancy () {
+                    if(currentDiscrepancy > 0) {
+                        currentDiscrepancy -= 1;
+                        populateDiscrepancy();
+                    }
+                }
+                
+                function lastDiscrepancy () {
+                    currentDiscrepancy = totalDiscrepancy;
+                    populateDiscrepancy();
+                }
                 
                 function showPage() {
                     var firstRow = true;
@@ -1362,11 +1470,7 @@
                                 $('#'+i).addClass('highlight').siblings().removeClass('highlight');
                                 tableRow = i;
                                 fillMemoText(tableRow);
-                                if (criteriaList[tableRow].attribute === "FAIL" && qtyMrb> 0) { //&& criteriaList[row].qtyMrb > 0) {
-                                    $('#createNcButton').attr("disabled", false);
-                                } else {
-                                    $('#createNcButton').attr("disabled", true);
-                                }
+                                checkNcbuttonEnable();
                             }
                         }
                     }
@@ -1392,6 +1496,67 @@
                     }
                 }
 
+                function getAvailableNcCriteria () {
+                    var ncExists = false;
+                    var failedCriteriaTemp = [];
+                    var failedCriteria = [];
+                    //Create list of all failed criteria not already used in a NC.
+                    let critList = criteriaList.filter( c => {
+                        let serialAvailable = false;
+                        //JPC 4/7/16 ID#31949 if serialized then find the criteria's serial number in seriallist
+                        if ( inspectionData.serialList && inspectionData.serialList.length > 0 ) {
+                            //if the serial number doesn't have a childncsn then the criteria can be used for nc generation.
+                            let childNcsn = 0;
+                            let found = false;
+                            for ( let i = 0; i < inspectionData.serialList.length && !found; i++ ) {
+                                if ( inspectionData.serialList[i].serialNum === c.serialNumber ) {
+                                    found = true;
+                                    childNcsn = inspectionData.serialList[i].childNcsn;
+                                    if (childNcsn == null) {
+                                        childNcsn = 0;
+                                    }
+                                }
+                            }
+                            serialAvailable = childNcsn <= 0 ;
+                        }
+                        //set ncExists parameter to true if there is a NC associated to the criteria
+                        if ( c.childNcsn > 0 ) {
+                            ncExists = true;
+                        }
+                        let criteriaHasNoChildNcsn = c.childNcsn == null || c.childNcsn <= 0;
+                        //return c.defectCode && c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable ) && !c.failed; //JPC 4/6/16 ID#31949
+                        if (c.failQty > 0 && ( criteriaHasNoChildNcsn || serialAvailable )) {
+                            failedCriteriaTemp.push(c);
+                        }
+                    } );
+                    //this.failedCritList = critList;
+                    let prevCrit = {};
+                    //Only one row per criteria.  So only unique serialNumber, critCode, critSN, and critType combinations.
+                    failedCriteriaTemp.forEach( c => {
+                        let crit = {
+                            "critCode":   c.critCode,
+                            "critSN":     c.critSN,
+                            "critType":   c.critType,
+                            "critSerial": c.serialNumber
+                        };
+                        let diff = JSON.stringify(crit) !== JSON.stringify(prevCrit) 
+                        if ( diff ) {
+                            prevCrit = crit;
+                            c.consumed = false; //Mark criteria as not yet used in a NC.
+                            failedCriteria.push( c );
+                        }
+                    } );
+                    return failedCriteria;
+                }
+
+                function checkNcbuttonEnable() {
+                    let failIndex = criteriaList.findIndex(row => row.attribute === "FAIL");
+                    if (failIndex < 0) {
+                        $('#createNcButton').attr("disabled", true);
+                    } else {
+                        $('#createNcButton').attr("disabled", false);
+                    }
+                }
 
             </script>
     </div> 

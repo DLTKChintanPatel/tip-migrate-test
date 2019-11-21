@@ -61,8 +61,12 @@ public class SM_REQ_549 extends ApplicationKeywords {
 		clickOnConfigurationButton("Mass Update", "SMPartStatusParentId");
 		selectDropDownValue("Status", "APPROVED", false, true);
 		clickOnConfigurationButton("Ok", "massUpdate");
-		selectDropdownValueIntoGridColumnFirstRow(supplierMaster.divIDsmPartStatusGridContainer, "Supplier Status", "UNAPPROVED");
-		clickOnConfigurationButton("Save", "pageContent");
+		supplierMaster.selectMultipleSelectionCheckbox();
+		selectDeselectGridColumnAllRowCheckbox(supplierMaster.divIDsmPartStatusGridContainer, true);
+		clickOnConfigurationButton("Mass Update", "SMPartStatusParentId");
+		selectDropDownValue("Status", "UNAPPROVED", false, true);
+		clickOnConfigurationButton("Ok", "massUpdate");
+		clickOnConfigurationButton("Cancel", "pageContent");
 		supplierMaster.selectMultipleSelectionCheckbox();
 		selectDeselectGridColumnAllRowCheckbox(supplierMaster.divIDsmPartStatusGridContainer, true);
 		supplierMaster.insertOrDeleteButton("minus", "SMPartStatusParentId");

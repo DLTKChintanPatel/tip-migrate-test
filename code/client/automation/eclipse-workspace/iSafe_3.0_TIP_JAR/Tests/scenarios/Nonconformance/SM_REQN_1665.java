@@ -12,6 +12,7 @@ import pages.AccessControl;
 import pages.Setup;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1665 extends ApplicationKeywords {
@@ -44,7 +45,7 @@ public class SM_REQN_1665 extends ApplicationKeywords {
 		
 		// Application shall allow portal user to mark task plan as required at a NC status of WPD based on the Menu Item Access module
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type", "NC", "ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -73,7 +74,7 @@ public class SM_REQN_1665 extends ApplicationKeywords {
 		accessControl.selectNCSetupModalCheckbox("Allow Editing of Detail Task Planning Required Check Box");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.uncheckNCTypeActivationTabCheckbox("Status Activation", "WD - Waiting Disposition");
@@ -82,11 +83,11 @@ public class SM_REQN_1665 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save","pageContent");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Task Code ");
+		clickOnAccessControlTab("Task Code");
 		codeMaintain.findTaskCodeListIsEmpty();
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -112,7 +113,7 @@ public class SM_REQN_1665 extends ApplicationKeywords {
 		
 		// Application shall require detail task planning by default, if it is setup to do so.
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.checkNCTypeActivationTabCheckbox("Status Activation", "WD - Waiting Disposition");
@@ -120,7 +121,7 @@ public class SM_REQN_1665 extends ApplicationKeywords {
 		clickOnConfigurationButton("Save","pageContent");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot", "QuantityView", "1");
 		clickOnConfigurationButton("Save","ncPageContainer");
@@ -164,7 +165,7 @@ public class SM_REQN_1665 extends ApplicationKeywords {
 		accessControl.deselectNCSetupModalCheckbox("Allow Editing of Detail Task Planning Required Check Box");
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncSetup.uncheckNCTypeActivationTabCheckbox("Task Planning", "Detail Task Planning Required");

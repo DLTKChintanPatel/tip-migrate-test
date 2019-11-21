@@ -8,6 +8,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 
 public class SM_REQN_1606 extends ApplicationKeywords {
@@ -34,14 +35,14 @@ public class SM_REQN_1606 extends ApplicationKeywords {
 		String currentDate = getCurrentDate("yyyy-MM-dd");
 								
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		ncSetup.SelectLabelUIConfigurationMIcons("Date Created", "lock");
 		
-		nonConformance.clickOnSaveConfigButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
 		ncSetup.typeInputLabel("Lot","QuantityView", "1");
 		nonConformance.isReadOnly("ncDateCreat", "Date Created");
@@ -54,11 +55,11 @@ public class SM_REQN_1606 extends ApplicationKeywords {
 		//Reset the Configuration for PO Line number field
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("UI Configuration");
 		ncSetup.deSelectLabelUIConfigurationMIcons("Date Created", "lock");
-		nonConformance.clickOnSaveConfigButton("Save Configuration");
+		clickOnConfigurationButton("Save","pageContent");
 
 		if (nonConformance.testFailure || ncSetup.testFailure ) {
 			this.testFailure = true;

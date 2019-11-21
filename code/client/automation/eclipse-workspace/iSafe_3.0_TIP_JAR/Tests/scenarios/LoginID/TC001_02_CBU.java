@@ -41,6 +41,8 @@ public class TC001_02_CBU extends ApplicationKeywords{
 			clickOnAccessControlTab("Menu Item Access");
 			selectDropDownValue("Module", "AC", false, true);
 			for (String securityGroup : securityGroups) {
+				clickOnTab("Menu Item Access");
+				clickOnTab("Security Group List");
 				filterGridColumn("Security Group", securityGroup);
 				accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
 				clickOnTab("Menu Item Access");
@@ -88,6 +90,8 @@ public class TC001_02_CBU extends ApplicationKeywords{
 		clickOnAccessControlTab("Menu Item Access");
 		selectDropDownValue("Module", "AC", false, true);
 		for (String securityGroup : securityGroups) {
+			clickOnTab("Menu Item Access");
+			clickOnTab("Security Group List");
 			filterGridColumn("Security Group", securityGroup);
 			accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
 			clickOnTab("Menu Item Access");

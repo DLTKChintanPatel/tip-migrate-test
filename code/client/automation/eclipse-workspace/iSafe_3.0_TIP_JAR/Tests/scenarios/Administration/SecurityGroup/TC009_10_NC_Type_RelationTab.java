@@ -27,25 +27,16 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
-		String securityGroup = retrieve("SecurityGroup");
-		String securityGroupDescription = retrieve("Description");
 		String ncType = retrieve("NC_Type");
 		String ncType2 = retrieve("NC_Type2");
 		String ncDescription = retrieve("NC_Description");
 		String inactiveNCType = retrieve("InactiveNCType");
+
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Security Group");
 		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Security Group");	
-		administration.enterDatainInputBox("Security Group",securityGroup);
-		//administration.enterDatainInputBox("Description",securityGroupDescription);
-		waitTime(2);
-		clickOnButton("Ok");
+		clickOnGridRow(accessControl.divIDacSecurityGroupGridContainer, "", true);
 		clickOnTab("NC Type Relation");
 
 		//To delete all existing Rows	
@@ -84,7 +75,9 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		administration.clickonDropdownIcon("NC Type");
 		administration.clickonDropdownOption("NC Type", ncType);
 		clickOnConfigurationButton("Save","tab_secGrpToNcType");
-		verifyRecordIsInserted("NC Type", ncType, "tab_secGrpToNcType");
+		clickOnTab("NC Type Relation", false);
+		assertEquals(ncType, getGridColumnValue("gridListContainer", "NC Type"),"'"+ncType+"' is not selected in the grid");
+		//verifyRecordIsInserted("NC Type", ncType, "tab_secGrpToNcType");
 
 		//WR-V-35484-0180.13
 		testStepInfo("WR-V-35484-0180.13");
@@ -186,39 +179,5 @@ public class TC009_10_NC_Type_RelationTab extends ApplicationKeywords{
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

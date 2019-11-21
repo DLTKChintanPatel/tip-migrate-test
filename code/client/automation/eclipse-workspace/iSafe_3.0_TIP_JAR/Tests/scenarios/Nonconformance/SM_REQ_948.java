@@ -11,6 +11,7 @@ import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.Administration;
 import pages.SupplierManagementModule.GeneralTabPage;
+import iSAFE.GOR;
 
 public class SM_REQ_948 extends ApplicationKeywords {
 
@@ -42,7 +43,7 @@ public class SM_REQ_948 extends ApplicationKeywords {
         //TEST1: Comments using standard closure comments
         //TEST1: Auto populate the Serial Number(s) (SNs) to the Letter Line
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("SPR - Supervisor Review", true);
@@ -74,8 +75,8 @@ public class SM_REQ_948 extends ApplicationKeywords {
         clickOnButton("Mark As Approved");
         clickOnConfigurationButton("Yes", "markAsApproval");
         assertEquals(nonConformance.getNcStatus(), "WCL", "Status has not been processed to WCL.");
-        generalTab.uploadAttachment("Insert File", "Ok", "Yes", "Automation Test.txt");
-        administration.verifyFileMayInsert("Automation Test.txt");
+        generalTab.uploadAttachment("Insert File", "Ok", "Yes", "Automation_Test.txt");
+        administration.verifyFileMayInsert("Automation_Test.txt");
         clickOnButton("Standard Closure");
         nonConformance.selectCommentFromStandardClosure("", true);
         nonConformance.enterDataincommentField("clsCommentsText","Test Comment");
@@ -86,7 +87,7 @@ public class SM_REQ_948 extends ApplicationKeywords {
         // Revert back Activation status
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("WPD - Waiting Predisposition", true);

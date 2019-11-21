@@ -19,7 +19,7 @@
  * [TQ-731][WR-VI-35484-0093.10] The Application shall dynamically set the header of the 'Set Inspection Parameters' window to = '** Periodic Inspection **' if the 'Inspection Type' = 'P'
  * [TQ-726][WR-VI-35484-0093.04] The Application shall present the 'Set Inspection Parameters' function to the user when the 'Initiate Function is selected as depicted in the Legacy Screen Show wireframeincluding the appropriate find forms
  * [TQ-728][WR-VI-35484-0093.07] The application shall provide a dropdown select of including 'F', 'L', 'P', and 'E' where the user can change from the default
- * [TQ-741][WR-VI-35484-0094.35] The Application shall display and not perform any Manufacturervalidation if the RI Parameters Manufacturer validation field = 'O'
+ * [TQ-741][WR-VI-35484-0094.35] The Application shall display and not perform any Manufacturer validation if the RI Parameters Manufacturer validation field = 'O'
  * [TQ-732][WR-VI-35484-0093.11] The Application shall dynamically set the header of the 'Set Inspection Parameters' window to = '** Engineering Inspection **' if the 'Inspection Type' = 'E'
  * [TQ-733][WR-VI-35484-0093.12] The Application shall allow the user to cancel and close the 'Set Inspection Parameters' window
  * [TQ-727][WR-VI-35484-0093.06] The Application shall default the 'Inspection Type' field using the RI Parameter 'Default' Tab 'Default Inspection Type' value
@@ -76,12 +76,22 @@
  * [TQ-948][WR-VI-35484-0097.33] The Application shall soft warn 'SOFT-UM-0111' if the 'Manufacturer' entered is not a valid active Manufacturer if the RI Parameters Manufacturer validation field = 'L'
  * [TQ-950][WR-VI-35484-0097.30] The Application shall prevent warn 'PREVENT-UM-0110' if the 'Manufacturer ' entered is not a valid active Manufacturer if the RI Parameters Manufacturer validation field = 'N'
  * [TQ-952][WR-VI-35484-0097.31] The Application shall prevent warn 'PREVENT-UM-0110' if the 'Manufacturer' entered is not a valid active Manufacturer if the RI Parameters Manufacturer validation field = 'V'
- * [TQ-942][WR-VI-35484-0097.58] The Application shall display and not perform any Program Codevalidation if the RI Parameters Program Code validation field = 'O'
+ * [TQ-942][WR-VI-35484-0097.58] The Application shall display and not perform any Program Code validation if the RI Parameters Program Code validation field = 'O'
  * [TQ-944][WR-VI-35484-0097.60] The Application shall prevent warn 'PREVENT-UM-0056' if the 'Program Code' entered is not a valid active Program Code if the RI Parameters Program Code validation field = 'N'
  * [TQ-945][WR-VI-35484-0097.61] The Application shall prevent warn 'PREVENT-UM-0056' if the 'Program Code' entered is not a valid active Program Code if the RI Parameters Program Code validation field = 'V'
  * [TQ-863][WR-VI-35484-0097.81] The Application shall soft warn 'SOFT-UM-0061' if the 'Project' entered is not a valid active Project if the RI Parameters Project validation field = 'L'
  * [TQ-864][WR-VI-35484-0097.86] The Application shall set the 'Contract' field to read-only if the RI Parameter 'Lock' is checked
  * [TQ-866][WR-VI-35484-0097.88] The Application shall display and not perform any Contract validation if the RI Parameters Contract validation field = 'O'
+ * [TQ-956][WR-VI-35484-0097.126] The Application shall populate the 'Part Revision' field on the 'Set Inspection Parameters' Part Revision field if populated on the associated Inspection
+ * [TQ-957][WR-VI-35484-0097.127] The Application shall allow edit (Type Over) of the 'Part Revision field if the RI Parameters parameter 'Allow type over of Part Revision' is checked
+ * [TQ-930][WR-VI-35484-0097.38] The Application shall display and not perform any Location Code validation if the RI Parameters Location Code validation field = 'O'
+ * [TQ-931][WR-VI-35484-0097.39] The Application shall place a red * on the Location Code function if the RI Parameters Location Code validation field = 'V'
+ * [TQ-932][WR-VI-35484-0097.40] The Application shall prevent warn 'PREVENT-UM-0066' if the 'Location Code ' entered is not a valid active Location Code if the RI Parameters Location Code validation field = 'N'
+ * [TQ-933][WR-VI-35484-0097.41] The Application shall prevent warn 'PREVENT-UM-0066' if the 'Location Code' entered is not a valid active Location Code if the RI Parameters Location Code validation field = 'V'
+ * [TQ-934][WR-VI-35484-0097.43] The Application shall soft warn 'SOFT-UM-0067' if the 'Location Code' entered is not a valid active Location Code if the RI Parameters Location Code validation field = 'L'
+ * [TQ-935][WR-VI-35484-0097.45] The Application shall accept the Location Code field value when the 'Yes' function is selected on the 'SOFT-UM-0067'
+ * [TQ-953][WR-VI-35484-0097.28] The Application shall display and not perform any Manufacturer validation if the RI Parameters Manufacturer validation field = 'O'
+ * [TQ-961][WR-VI-35484-0097.129] The Application shall not check the Part Revision against the Item Master's Part Revision associated to the populated Part Number if the RI Parameter'Check Part Number Revision Against Item Master only when its Part...='N'
  */
 package scenarios.ReceivingInspection;
 
@@ -93,6 +103,7 @@ import pages.MasterData;
 import pages.NonconformanceModule.Nonconformance.NC_Type_Setup;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
 import pages.ReceivingInspectionModule.ReceivingInspection;
+import pages.SupplierManagementModule.SupplierMaster;
 
 public class Process extends ApplicationKeywords {
     BaseClass obj;
@@ -102,6 +113,7 @@ public class Process extends ApplicationKeywords {
     ReceivingInspection receivingInspection;
     NC_Type_Setup ncTypeSetup;
     MasterData masterData;
+    SupplierMaster supplierMaster;
 
     public Process(BaseClass obj) {
         super(obj);
@@ -215,54 +227,59 @@ public class Process extends ApplicationKeywords {
 		accessControl = new AccessControl(obj);
 		nonConformance =new Nonconformance(obj);
 		administration = new Administration(obj);
-		
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.filterGridColumn("Security Group","SUPERUSER");
-		clickOnGridRow("securityGroupListGridContainer", null, true);
-		accessControl.selectDropdownMenuItemAccessValue("RI");
-		clickOnTab("Menu Item Access");
-		
-		nonConformance.selectDropdownMenu("N");
-		clickOnButton("Default All");
-		clickOnButton("Save");
 
-		clickOnTab("Security Group List");
-		accessControl.filterGridColumn("Security Group","ENGINEER");
-		clickOnGridRow("securityGroupListGridContainer", null, true);
-		accessControl.selectDropdownMenuItemAccessValue("RI");
-		clickOnTab("Menu Item Access");
+        String loginId = getConfigProperty("UserName");
+        String[] securityGroupList;
 
-		nonConformance.selectDropdownMenu("N");
-		clickOnButton("Default All");
-		clickOnButton("Save");
+        clickOnSideTab("Access Control");
+        clickOnAccessControlTab("Login Id");
+        nonConformance.setValueInSpecificField("Login Id", loginId);
+        nonConformance.clickOnAccessControlButton("Ok","reporting");
+        isSpecificColumnPresent("accessControlLoginIdListGridContainer","Login Id");
+        clickOnTab("Security Group List");
+        isSpecificColumnPresent("loginIdSecurityGroupListGridContainer","Security Group");
+        securityGroupList = getAllGridColumnValue("loginIdSecurityGroupListGridContainer", "Security Group");
+
+        clickOnSideTab("Access Control");
+        clickOnAccessControlTab("Menu Item Access");
+        selectDropDownValue("Module", "RI", false, true);
+        for (String securityGroup : securityGroupList) {
+            clickOnTab("Menu Item Access");
+            clickOnTab("Security Group List");
+            filterGridColumn("Security Group", securityGroup);
+            accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+            clickOnTab("Menu Item Access");
+            nonConformance.selectDropdownMenu("N");
+            clickOnButton("Default All", false);
+            clickOnTab("Menu Item Access", false);
+            clickOnAccessControlButton("Save","tab_identification");
+            clickOnTab("Security Group List");
+        }
+
 		reLogin();
-		administration.verifySideTabNotPresent("Receiving Inspection");
+		administration.verifyACTabMayNotPresent("Receiving Inspection");
 		
 		// Enable RI menu
+        clickOnSideTab("Access Control");
+        clickOnAccessControlTab("Menu Item Access");
+        selectDropDownValue("Module", "RI", false, true);
+        for (String securityGroup : securityGroupList) {
+            clickOnTab("Menu Item Access");
+            clickOnTab("Security Group List");
+            filterGridColumn("Security Group", securityGroup);
+            accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
+            clickOnTab("Menu Item Access");
+            nonConformance.selectDropdownMenu("E");
+            clickOnButton("Default All", false);
+            clickOnTab("Menu Item Access", false);
+            clickOnAccessControlButton("Save","tab_identification");
+            clickOnTab("Security Group List");
+        }
 
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Menu Item Access");
-		accessControl.filterGridColumn("Security Group","SUPERUSER");
-		clickOnGridRow("securityGroupListGridContainer", null, true);
-		accessControl.selectDropdownMenuItemAccessValue("RI");
-		clickOnTab("Menu Item Access");
-
-		nonConformance.selectDropdownMenu("E");
-		clickOnButton("Default All");
-		clickOnButton("Save");
-
-		clickOnTab("Security Group List");
-		accessControl.filterGridColumn("Security Group","ENGINEER");
-		clickOnGridRow("securityGroupListGridContainer", null, true);
-		accessControl.selectDropdownMenuItemAccessValue("RI");
-		clickOnTab("Menu Item Access");
-
-		nonConformance.selectDropdownMenu("E");
-		clickOnButton("Default All");
-		clickOnButton("Save");
-		reLogin();
-		administration.verifySideTabPresent("Receiving Inspection");
+        reLogin();
+        clickOnSideTab("Receiving Inspection");
+		administration.verifyACTabMayPresent("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection");
 
 		if (accessControl.testFailure || administration.testFailure || nonConformance.testFailure || obj.testFailure) {
 			this.testFailure = true;
@@ -403,9 +420,10 @@ public class Process extends ApplicationKeywords {
             clickOnSideTab("Receiving Inspection");
             clickOnAccessControlTab("RI Parameters");
             clickOnTab("Default");
-            selectDropDownValue("Default Inspection Type", defaultInspectionType, false);
+            selectDropDownValue("Default Inspection Type", defaultInspectionType, false, false, true);
             clickOnConfigurationButton("Save","pageContent");
 
+            reLogin();
             clickOnSideTab("Receiving Inspection");
             clickOnAccessControlTab("Receiving Inspection Maintenance");
             clickOnConfigurationButton("New","pageContent");
@@ -760,7 +778,7 @@ public class Process extends ApplicationKeywords {
         ncTypeSetup = new NC_Type_Setup(obj);
 
         String receiverNumber;
-        String partRevision;
+        String partNumber, partRevision;
 
         clickOnSideTab("Receiving Inspection");
         clickOnAccessControlTab("RI Parameters");
@@ -771,8 +789,9 @@ public class Process extends ApplicationKeywords {
         clickOnSideTab("Master Data");
         clickOnAccessControlTab("Item Master");
         clickOnTab("Query");
-        masterData.typePartNumber("TESTING001");
         nonConformance.clickOnQueryOkButton();
+        masterData.clickOnItemMasterListGridRow("", true);
+        partNumber = masterData.getItemMasterListGridColumnValue("Part Number");
         clickOnTab("Part Number");
         partRevision = nonConformance.getTextFromInputField("Part Revision");
 
@@ -783,7 +802,7 @@ public class Process extends ApplicationKeywords {
         clickOnConfigurationButton("Ok", "createRiModal");
         receiverNumber = getConfigProperty("TestDataPrefix") + getRandomString(6);
         nonConformance.setValueInSpecificField("Receiver Number", receiverNumber, false);
-        nonConformance.setValueInSpecificField("Part Number", "TESTING001", false);
+        nonConformance.setValueInSpecificField("Part Number", partNumber, false);
         nonConformance.setValueInSpecificField("Lot Quantity", "1", false);
         clickOnDots("Supplier");
         clickOnConfigurationButton("Query", "findSupplierQuery");
@@ -1530,13 +1549,15 @@ public class Process extends ApplicationKeywords {
             clickOnAccessControlTab("Menu Item Access");
             selectDropDownValue("Module", "RI", false, true);
             for (String securityGroup : securityGroups) {
+                clickOnTab("Menu Item Access");
+                clickOnTab("Security Group List");
                 filterGridColumn("Security Group", securityGroup);
                 accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
                 clickOnTab("Menu Item Access");
                 administration.clickonMenuItemAccessDropdownIcon("Access Type", "Purchasing Detail", "tab_identification", "Form");
                 administration.clickonMenuItemAccessDropdownOption("Access Type", option);
                 administration.scrollUpMenuItemAccess();
-                administration.clickOnTabs("Menu Item Access");
+                clickOnTab("Menu Item Access", false);
                 clickOnAccessControlButton("Save", "tab_identification");
                 clickOnTab("Security Group List");
             }
@@ -1570,13 +1591,15 @@ public class Process extends ApplicationKeywords {
         clickOnAccessControlTab("Menu Item Access");
         selectDropDownValue("Module", "RI", false, true);
         for (String securityGroup : securityGroups) {
+            clickOnTab("Menu Item Access");
+            clickOnTab("Security Group List");
             filterGridColumn("Security Group", securityGroup);
             accessControl.clickOnSecurityGroupListGridItem(securityGroup, false);
             clickOnTab("Menu Item Access");
             administration.clickonMenuItemAccessDropdownIcon("Access Type", "Purchasing Detail", "tab_identification", "Form");
             administration.clickonMenuItemAccessDropdownOption("Access Type", "E");
             administration.scrollUpMenuItemAccess();
-            administration.clickOnTabs("Menu Item Access");
+            clickOnTab("Menu Item Access", false);
             clickOnAccessControlButton("Save", "tab_identification");
             clickOnTab("Security Group List");
         }
@@ -1600,7 +1623,7 @@ public class Process extends ApplicationKeywords {
 
         clickOnSideTab("Master Data");
         clickOnAccessControlTab("Item Master");
-        clickOnAccessControlButton("Ok", "itemMasterQuery");
+        clickOnConfigurationButton("Ok", "itemMasterQuery");
         filterGridColumn("On Hold", "F");
         partNumber = masterData.getItemMasterListGridColumnValue("Part Number");
         masterData.clickOnItemMasterListGridRow(partNumber, false);
@@ -1947,7 +1970,7 @@ public class Process extends ApplicationKeywords {
         masterData = new MasterData(obj);
         receivingInspection = new ReceivingInspection(obj);
         ncTypeSetup = new NC_Type_Setup(obj);
-        String receiverNumber;
+        String receiverNumber,manufacturer;
         String partNumber;
         String lotQuantity = "1";
 
@@ -1989,6 +2012,7 @@ public class Process extends ApplicationKeywords {
         nonConformance.insertDataInSearchField(receiverNumber.toUpperCase());
         clickOnButton("Find");
         clickOnButton("Find");
+        clickOnGridRow("receivingInspectionGridContainer",receiverNumber.toUpperCase(),true);
         clickOnTab("Identification");
         clickOnConfigurationButton("Initiate","pageContent");
         clickOnAccessControlButton("Ok", "riinitiationmodal");
@@ -2017,11 +2041,14 @@ public class Process extends ApplicationKeywords {
         receivingInspection.selectDeselectCheckboxInReceivingInspection("Started Inspection", true);
         clickOnButton("Find");
         clickOnButton("Find");
+        clickOnGridRow("receivingInspectionGridContainer",receiverNumber.toUpperCase(),true);
         clickOnTab("Identification");
         isSpecificFieldEnabled("Site Code", true);
         // End: [TQ-927][WR-VI-35484-0097.07]
         clickOnConfigurationButton("Save","pageContent");
-        nonConformance.setValueInSpecificField("Manufacturer", "  ", false);
+        manufacturer = getConfigProperty("TestDataPrefix")+getRandomString(6);
+        nonConformance.setValueInSpecificField("Manufacturer", manufacturer.toUpperCase(), false);
+        nonConformance.setValueInSpecificField("Manufacturer", " ", false);
         clickOnConfigurationButton("Save","pageContent");
         nonConformance.iSSpecficPopUpDisplayed("Please enter a valid Manufacturer before continuing", "riinspwarningmodal", true);
         clickOnConfigurationButton("Ok","riinspwarningmodal");
@@ -2042,8 +2069,10 @@ public class Process extends ApplicationKeywords {
         receivingInspection.selectDeselectCheckboxInReceivingInspection("Started Inspection", true);
         clickOnButton("Find");
         clickOnButton("Find");
+        clickOnGridRow("receivingInspectionGridContainer",receiverNumber.toUpperCase(),true);
         clickOnTab("Identification");
-        nonConformance.setValueInSpecificField("Manufacturer", "  ", false);
+        nonConformance.setValueInSpecificField("Manufacturer", manufacturer.toUpperCase(), false);
+        nonConformance.setValueInSpecificField("Manufacturer", " ", false);
         clickOnConfigurationButton("Save","pageContent");
         nonConformance.iSSpecficPopUpDisplayed("The Manufacturer entered is not valid. Do you wish to continue?", "riconfirmmodal", true);
         clickOnConfigurationButton("No","riconfirmmodal");
@@ -2083,6 +2112,7 @@ public class Process extends ApplicationKeywords {
         receivingInspection.selectDeselectCheckboxInReceivingInspection("Started Inspection", true);
         clickOnButton("Find");
         clickOnButton("Find");
+        clickOnGridRow("receivingInspectionGridContainer",receiverNumber.toUpperCase(),true);
         clickOnTab("Identification");
         nonConformance.setValueInSpecificField("Project", "  ", false);
         clickOnConfigurationButton("Save","pageContent");
@@ -2124,6 +2154,7 @@ public class Process extends ApplicationKeywords {
         receivingInspection.selectDeselectCheckboxInReceivingInspection("Started Inspection", true);
         clickOnButton("Find");
         clickOnButton("Find");
+        clickOnGridRow("receivingInspectionGridContainer",receiverNumber.toUpperCase(),true);
         clickOnTab("Identification");
         nonConformance.isReadOnly("contract", "Contract");
         // End: [TQ-864][WR-VI-35484-0097.86]
@@ -2152,6 +2183,7 @@ public class Process extends ApplicationKeywords {
         receivingInspection.selectDeselectCheckboxInReceivingInspection("Started Inspection", true);
         clickOnButton("Find");
         clickOnButton("Find");
+        clickOnGridRow("receivingInspectionGridContainer",receiverNumber.toUpperCase(),true);
         clickOnTab("Identification");
         nonConformance.setValueInSpecificField("Contract", "  ", false);
         clickOnConfigurationButton("Save","pageContent");
@@ -2353,6 +2385,378 @@ public class Process extends ApplicationKeywords {
         clickOnConfigurationButton("Save", "pageContent");
         assertEquals(nonConformance.getTextFromInputField("Program Code",true), "","Program Code field should be empty");
         /* End: [TQ-942][WR-VI-35484-0097.58] */
+
+        if (nonConformance.testFailure || obj.testFailure || ncTypeSetup.testFailure || receivingInspection.testFailure) {
+            this.testFailure = true;
+        }
+    }
+
+    /***
+     * [TQ-956][WR-VI-35484-0097.126] The Application shall populate the 'Part Revision' field on the 'Set Inspection Parameters' Part Revision field if populated on the associated Inspection
+     * [TQ-957][WR-VI-35484-0097.127] The Application shall allow edit (Type Over) of the 'Part Revision field if the RI Parameters parameter 'Allow type over of Part Revision' is checked
+     */
+    public void wR_VI_35484_0097_126(){
+        obj.driver = driver;
+        nonConformance = new Nonconformance(obj);
+        receivingInspection = new ReceivingInspection(obj);
+        supplierMaster = new  SupplierMaster(obj);
+        masterData = new MasterData(obj);
+        String receiverNumber, partNumber, partRevisionNumber;
+
+        /* Start: [TQ-957][WR-VI-35484-0097.127] */
+        clickOnSideTab("Master Data");
+        clickOnAccessControlTab("Item Master");
+        clickOnAccessControlButton("Ok", "itemMasterQuery");
+        partNumber = masterData.getItemMasterListGridColumnValue("Part Number");
+        partRevisionNumber = masterData.getItemMasterListGridColumnValue("Part Revision");
+        System.out.println("partNumber :"+ partNumber);
+        System.out.println("partRevisionNumber :"+ partRevisionNumber);
+
+        /* Start: [TQ-956][WR-VI-35484-0097.126] */
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("RI Parameters");
+        clickOnTab("Validation");
+        nonConformance.verifySelectDeselectCheckbox("Allow Type Over of Part Revision", true);
+        clickOnConfigurationButton("Save","pageContent");
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection Maintenance");
+        clickOnConfigurationButton("New","pageContent");
+        clickOnRadioButton("Receiving Inspection", true);
+        clickOnConfigurationButton("Ok", "createRiModal");
+        receiverNumber = getConfigProperty("TestDataPrefix")+getRandomString(6).toUpperCase();
+        nonConformance.setValueInSpecificField("Receiver Number", receiverNumber, false);
+        clickOnDots("Part Number");
+        nonConformance.setValueInSpecificField("partNumberQuery", "Part Number", partNumber, true);
+        clickOnConfigurationButton("Query", "findPartNumberQuery");
+        clickOnGridRow(supplierMaster.divIDpartNumberListGridContainer, partNumber, false);
+        clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
+        nonConformance.setValueInSpecificField("Lot Quantity", "1", false);
+        clickOnDots("Supplier");
+        clickOnConfigurationButton("Query", "findSupplierQuery");
+        clickOnConfigurationButton("Ok", "findSupplierQueryResult");
+        clickOnTab("Date Detail");
+        nonConformance.setValueInSpecificField("Date Received", nonConformance.getCurrentDate("MM/dd/yyyy"), false);
+        nonConformance.setValueInSpecificField("Date MRP Needed", nonConformance.getFutureDate(30,"MM/dd/yyyy"), false);
+        clickOnConfigurationButton("Save","pageContent");
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection");
+        nonConformance.selectQueryOption("Receiver Number");
+        nonConformance.selectQueryConditionOption("Equals");
+        nonConformance.insertDataInSearchField(receiverNumber);
+        clickOnButton("Find");
+        clickOnButton("Find");
+
+        clickOnTab("Identification");
+        clickOnConfigurationButton("Initiate","pageContent");
+        assertEquals(partRevisionNumber, nonConformance.getTextFromInputField("Part Revision"),"Both part revision number is not same");
+        /* End: [TQ-956][WR-VI-35484-0097.126] */
+        nonConformance.setValueInSpecificField("RIInitiationParentId","Part Revision", "3", false);
+        /* End: [TQ-957][WR-VI-35484-0097.127] */
+        clickOnAccessControlButton("Cancel", "riinitiationmodal");
+
+        reLogin();
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("RI Parameters");
+        clickOnTab("Validation");
+        nonConformance.verifySelectDeselectCheckbox("Allow Type Over of Part Revision", false);
+        clickOnConfigurationButton("Save","pageContent");
+
+        if (nonConformance.testFailure || obj.testFailure || receivingInspection.testFailure || supplierMaster.testFailure) {
+            this.testFailure = true;
+        }
+    }
+    
+    /***
+     * [TQ-930][WR-VI-35484-0097.38] The Application shall display and not perform any Location Code validation if the RI Parameters Location Code validation field = 'O'
+     * [TQ-931][WR-VI-35484-0097.39] The Application shall place a red * on the Location Code function if the RI Parameters Location Code validation field = 'V'
+     * [TQ-932][WR-VI-35484-0097.40] The Application shall prevent warn 'PREVENT-UM-0066' if the 'Location Code ' entered is not a valid active Location Code if the RI Parameters Location Code validation field = 'N'
+     * [TQ-933][WR-VI-35484-0097.41] The Application shall prevent warn 'PREVENT-UM-0066' if the 'Location Code' entered is not a valid active Location Code if the RI Parameters Location Code validation field = 'V'
+     * [TQ-934][WR-VI-35484-0097.43] The Application shall soft warn 'SOFT-UM-0067' if the 'Location Code' entered is not a valid active Location Code if the RI Parameters Location Code validation field = 'L'
+     * [TQ-935][WR-VI-35484-0097.45] The Application shall accept the Location Code field value when the 'Yes' function is selected on the 'SOFT-UM-0067'
+     */
+    public void wR_VI_35484_0097_38(){
+        obj.driver = driver;
+        nonConformance = new Nonconformance(obj);
+        ncTypeSetup = new NC_Type_Setup(obj);
+        receivingInspection = new ReceivingInspection(obj);
+        String receiverNumber, receiver2ndNumber,randomNumberValue, randomNumber2ndValue;
+
+        // Start: [TQ-930][WR-VI-35484-0097.38]
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("RI Parameters");
+        clickOnTab("UI Configuration");
+        ncTypeSetup.deSelectLabelUIConfigurationMIcons("Location Code", "check-circle-o");
+        ncTypeSetup.deSelectLabelUIConfigurationMIcons("Location Code", "eye");
+        ncTypeSetup.deSelectLabelUIConfigurationMIcons("Location Code", "shield");
+        clickOnConfigurationButton("Save","pageContent");
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection Maintenance");
+        clickOnConfigurationButton("New","pageContent");
+        clickOnRadioButton("Receiving Inspection", true);
+        clickOnConfigurationButton("Ok", "createRiModal");
+        randomNumberValue = getRandomString(6).toUpperCase();
+        receiverNumber = getConfigProperty("TestDataPrefix")+ randomNumberValue;
+        nonConformance.setValueInSpecificField("Receiver Number", receiverNumber, false);
+        clickOnDots("Part Number");
+        clickOnConfigurationButton("Query", "findPartNumberQuery");
+        clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
+        clickOnDots("Supplier");
+        clickOnConfigurationButton("Query", "findSupplierQuery");
+        clickOnConfigurationButton("Ok", "findSupplierQueryResult");
+        nonConformance.setValueInSpecificField("Lot Quantity", "1", false);
+        nonConformance.setValueInSpecificField("Location Code", randomNumberValue, false);
+        clickOnTab("Date Detail");
+        nonConformance.setValueInSpecificField("Date Received", nonConformance.getCurrentDate("MM/dd/yyyy"), false);
+        nonConformance.setValueInSpecificField("Date MRP Needed", nonConformance.getCurrentDate("MM/dd/yyyy"), false);
+        clickOnConfigurationButton("Save","pageContent");
+        clickOnTab("Identification");
+        assertEquals(nonConformance.getTextFromInputField("Location Code", false), randomNumberValue, "Project is not same as expected");
+        // End: [TQ-930][WR-VI-35484-0097.38]
+
+        // Start: [TQ-932][WR-VI-35484-0097.40]
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection Maintenance");
+        clickOnConfigurationButton("New","pageContent");
+        clickOnRadioButton("Receiving Inspection", true);
+        clickOnConfigurationButton("Ok", "createRiModal");
+        randomNumber2ndValue = getRandomString(6).toUpperCase();
+        receiver2ndNumber = getConfigProperty("TestDataPrefix")+ randomNumber2ndValue;
+        nonConformance.setValueInSpecificField("Receiver Number", receiver2ndNumber, false);
+        clickOnDots("Part Number");
+        clickOnConfigurationButton("Query", "findPartNumberQuery");
+        clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
+        clickOnDots("Supplier");
+        clickOnConfigurationButton("Query", "findSupplierQuery");
+        clickOnConfigurationButton("Ok", "findSupplierQueryResult");
+        nonConformance.setValueInSpecificField("Lot Quantity", "1", false);
+        clickOnTab("Date Detail");
+        nonConformance.setValueInSpecificField("Date Received", nonConformance.getCurrentDate("MM/dd/yyyy"), false);
+        nonConformance.setValueInSpecificField("Date MRP Needed", nonConformance.getCurrentDate("MM/dd/yyyy"), false);
+        clickOnConfigurationButton("Save","pageContent");
+        
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("RI Parameters");
+        clickOnTab("UI Configuration");
+        ncTypeSetup.SelectLabelUIConfigurationMIcons("Location Code", "check-circle-o");
+        clickOnConfigurationButton("Save","pageContent");
+        
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection");
+        nonConformance.selectQueryOption("Receiver Number");
+        nonConformance.selectQueryConditionOption("Equals");
+        nonConformance.insertDataInSearchField(receiver2ndNumber.toUpperCase());
+        receivingInspection.selectDeselectCheckboxInReceivingInspection("Waiting Inspection", false);
+        clickOnButton("Find");
+        clickOnButton("Find");  
+        waitForLoadingSpinner();
+        clickOnTab("Identification");
+        clickOnConfigurationButton("Initiate", "pageContent");
+        clickOnAccessControlButton("Ok", "riinitiationmodal");
+        clickOnTab("Identification");
+        nonConformance.setValueInSpecificField("Location Code", randomNumber2ndValue, false);
+        clickOnConfigurationButton("Save","pageContent");
+        nonConformance.iSSpecficPopUpDisplayed("Please enter a valid Location Code before continuing", "riinspwarningmodal", true);
+        clickOnConfigurationButton("Ok","riinspwarningmodal");
+        // End: [TQ-932][WR-VI-35484-0097.40]
+        
+        reLogin();
+        
+        // Start: [TQ-931][WR-VI-35484-0097.39]
+        // Start: [TQ-933][WR-VI-35484-0097.41]
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("RI Parameters");
+        clickOnTab("UI Configuration");
+        ncTypeSetup.deSelectLabelUIConfigurationMIcons("Location Code", "check-circle-o");
+        ncTypeSetup.SelectLabelUIConfigurationMIcons("Location Code", "shield");
+        clickOnConfigurationButton("Save","pageContent");
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection");
+        nonConformance.selectQueryOption("Receiver Number");
+        nonConformance.selectQueryConditionOption("Equals");
+        nonConformance.insertDataInSearchField(receiver2ndNumber.toUpperCase());
+        receivingInspection.selectDeselectCheckboxInReceivingInspection("Waiting Inspection", false);
+        clickOnButton("Find");
+        clickOnButton("Find");        
+        clickOnTab("Identification");
+        assertEquals(ncTypeSetup.labelFieldMandatoryVerifications("Location Code"), true, "Location Code Label is not Mandatory");
+        nonConformance.setValueInSpecificField("Location Code", randomNumber2ndValue + "AGAIN", false);
+        clickOnConfigurationButton("Save","pageContent");
+        nonConformance.iSSpecficPopUpDisplayed("Please enter a valid Location Code before continuing", "riinspwarningmodal", true);
+        clickOnConfigurationButton("Ok","riinspwarningmodal");
+        // End: [TQ-931][WR-VI-35484-0097.39]
+        // End: [TQ-933][WR-VI-35484-0097.41]
+        
+        reLogin();
+        
+        // Start: [TQ-934][WR-VI-35484-0097.43]
+        // Start: [TQ-935][WR-VI-35484-0097.45]
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("RI Parameters");
+        clickOnTab("UI Configuration");
+        ncTypeSetup.deSelectLabelUIConfigurationMIcons("Location Code", "shield");
+        ncTypeSetup.SelectLabelUIConfigurationMIcons("Location Code", "eye");
+        clickOnConfigurationButton("Save","pageContent");
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection");
+        nonConformance.selectQueryOption("Receiver Number");
+        nonConformance.selectQueryConditionOption("Equals");
+        nonConformance.insertDataInSearchField(receiver2ndNumber.toUpperCase());
+        receivingInspection.selectDeselectCheckboxInReceivingInspection("Waiting Inspection", false);
+        clickOnButton("Find");
+        clickOnButton("Find");        
+        clickOnTab("Identification");
+        nonConformance.setValueInSpecificField("Location Code", randomNumber2ndValue + "AGAIN", false);
+        clickOnConfigurationButton("Save","pageContent");
+        nonConformance.iSSpecficPopUpDisplayed("The Location Code entered is not valid. Do you wish to continue?", "riconfirmmodal", true);
+        clickOnConfigurationButton("No","riconfirmmodal");
+        // End: [TQ-934][WR-VI-35484-0097.43]
+        // End: [TQ-935][WR-VI-35484-0097.45]
+        
+        // Revert settings
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("RI Parameters");
+        clickOnTab("UI Configuration");
+        ncTypeSetup.deSelectLabelUIConfigurationMIcons("Location Code", "eye");
+        clickOnConfigurationButton("Save","pageContent");
+
+        if (nonConformance.testFailure || obj.testFailure || ncTypeSetup.testFailure) {
+            this.testFailure = true;
+        }
+    }
+
+    /***
+     * [TQ-953][WR-VI-35484-0097.28] The Application shall display and not perform any Manufacturer validation if the RI Parameters Manufacturer validation field = 'O'
+     */
+    public void wR_VI_35484_0097_28() {
+        obj.driver = driver;
+        nonConformance = new Nonconformance(obj);
+        ncTypeSetup = new NC_Type_Setup(obj);
+        receivingInspection = new ReceivingInspection(obj);
+        String receiverNumber, manufacturer, updatedManufacturer;
+        String[] configIcons = {"shield", "eye", "check-circle-o"};
+
+        // Start: [TQ-953][WR-VI-35484-0097.28]
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("RI Parameters");
+        clickOnTab("UI Configuration");
+
+        for(String configIcon : configIcons) {
+            ncTypeSetup.deSelectLabelUIConfigurationMIcons("Manufacturer", configIcon);
+        }
+        clickOnConfigurationButton("Save", "pageContent");
+
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection Maintenance");
+        clickOnConfigurationButton("New", "pageContent");
+        clickOnRadioButton("Receiving Inspection", true);
+        clickOnConfigurationButton("Ok", "createRiModal");
+        receiverNumber = getConfigProperty("TestDataPrefix") + getRandomString(6).toUpperCase();
+        nonConformance.setValueInSpecificField("Receiver Number", receiverNumber, false);
+        nonConformance.setValueInSpecificField("Lot Quantity", "1", false);
+        manufacturer = getConfigProperty("TestDataPrefix") + getRandomString(6).toUpperCase();
+        nonConformance.setValueInSpecificField("Manufacturer", manufacturer, false);
+        clickOnDots("Part Number");
+        clickOnConfigurationButton("Query", "findPartNumberQuery");
+        clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
+
+
+        clickOnTab("Date Detail");
+        nonConformance.setValueInSpecificField("Date Received", nonConformance.getCurrentDate("MM/dd/yyyy"), false);
+        nonConformance.setValueInSpecificField("Date MRP Needed", nonConformance.getCurrentDate("MM/dd/yyyy"), false);
+        clickOnConfigurationButton("Save", "pageContent");
+
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection");
+        nonConformance.selectQueryOption("Receiver Number");
+        nonConformance.selectQueryConditionOption("Equals");
+        nonConformance.insertDataInSearchField(receiverNumber);
+        clickOnButton("Find");
+
+        receivingInspection.clickOnReceivingInspectionGridRow("1");
+        clickOnTab("Identification");
+        clickOnConfigurationButton("Initiate", "pageContent");
+        clickOnConfigurationButton("Ok", "riinitiationmodal");
+        clickOnTab("Identification");
+        updatedManufacturer = getConfigProperty("TestDataPrefix") + getRandomString(6).toUpperCase();
+        nonConformance.setValueInSpecificField("Manufacturer", updatedManufacturer, false);
+        clickOnConfigurationButton("Save", "pageContent");
+
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection");
+        nonConformance.selectQueryOption("Receiver Number");
+        receivingInspection.selectDeselectCheckboxInReceivingInspection("Waiting Inspection", false);
+        nonConformance.selectQueryConditionOption("Equals");
+        nonConformance.insertDataInSearchField(receiverNumber);
+        clickOnButton("Find");
+
+        receivingInspection.clickOnReceivingInspectionGridRow("1");
+        clickOnTab("Identification");
+
+        assertEquals(nonConformance.getTextFromInputField("Manufacturer",true), updatedManufacturer,"Manufacturer should be updated successfully");
+        /* End: [TQ-953][WR-VI-35484-0097.28] */
+
+        if (nonConformance.testFailure || obj.testFailure || ncTypeSetup.testFailure || receivingInspection.testFailure) {
+            this.testFailure = true;
+        }
+    }
+
+    /***
+     * [TQ-961][WR-VI-35484-0097.129] The Application shall not check the Part Revision against the Item Master's Part Revision associated to the populated Part Number if the RI Parameter'Check Part Number Revision Against Item Master only when its Part...='N'
+     */
+    public void wR_VI_35484_0097_129() {
+        obj.driver = driver;
+        nonConformance = new Nonconformance(obj);
+        ncTypeSetup = new NC_Type_Setup(obj);
+        receivingInspection = new ReceivingInspection(obj);
+        String dropdownValue, receiverNumber, partRevision;
+        String[] configIcons = {"shield", "eye", "check-circle-o"};
+
+        //Start: [TQ-961][WR-VI-35484-0097.129]
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("RI Parameters");
+        clickOnTab("Validation");
+        selectDropDownValue("Check Part Number Revision Against Item Master Only When Its Part Revision is Not Null","N",false, false);
+        clickOnConfigurationButton("Save", "pageContent");
+
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection Maintenance");
+        clickOnConfigurationButton("New", "pageContent");
+        clickOnRadioButton("Receiving Inspection", true);
+        clickOnConfigurationButton("Ok", "createRiModal");
+
+        receiverNumber = getConfigProperty("TestDataPrefix") + getRandomString(6);
+        nonConformance.setValueInSpecificField("Receiver Number", receiverNumber.toUpperCase(), false);
+        clickOnDots("Part Number");
+        clickOnConfigurationButton("Query", "findPartNumberQuery");
+        clickOnConfigurationButton("Ok", "findPartNumberQueryResult");
+        nonConformance.setValueInSpecificField("Lot Quantity", "1", false);
+        partRevision = getConfigProperty("TestDataPrefix") + getRandomString(6);
+        nonConformance.setValueInSpecificField("Part Revision", partRevision.toUpperCase(), false);
+        clickOnTab("Date Detail");
+        nonConformance.setValueInSpecificField("Date Received", nonConformance.getCurrentDate("MM/dd/yyyy"), false);
+        nonConformance.setValueInSpecificField("Date MRP Needed", nonConformance.getCurrentDate("MM/dd/yyyy"), false);
+        clickOnConfigurationButton("Save", "pageContent");
+
+        clickOnSideTab("Receiving Inspection");
+        clickOnAccessControlTab("Receiving Inspection");
+        nonConformance.selectQueryOption("Receiver Number");
+        nonConformance.selectQueryConditionOption("Equals");
+        nonConformance.insertDataInSearchField(receiverNumber);
+        clickOnButton("Find");
+
+        receivingInspection.clickOnReceivingInspectionGridRow("1");
+        clickOnTab("Identification");
+        assertEquals(nonConformance.getTextFromInputField("Part Revision",true), partRevision,"Part Revision number which was set earlier should be displayed");
+        // End: [TQ-961][WR-VI-35484-0097.129]
 
         if (nonConformance.testFailure || obj.testFailure || ncTypeSetup.testFailure || receivingInspection.testFailure) {
             this.testFailure = true;

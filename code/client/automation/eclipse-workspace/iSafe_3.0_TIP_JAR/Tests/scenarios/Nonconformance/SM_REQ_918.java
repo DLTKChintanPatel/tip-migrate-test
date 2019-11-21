@@ -7,6 +7,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class SM_REQ_918 extends ApplicationKeywords {
 
@@ -30,7 +31,7 @@ public class SM_REQ_918 extends ApplicationKeywords {
 		
 		//TEST1, TEST2, TEST3: Identification and discrepancy tabs are availableclickOnSideTab("Nonconformance");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type", "RI", "ncTypeListGridContainer");
 		clickOnTab("Activation");
 		ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);

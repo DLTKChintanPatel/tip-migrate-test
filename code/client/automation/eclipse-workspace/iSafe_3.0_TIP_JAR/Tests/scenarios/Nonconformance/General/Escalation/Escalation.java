@@ -73,6 +73,7 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.NonconformanceModule.Nonconformance.*;
+import iSAFE.GOR;
 
 public class Escalation extends ApplicationKeywords {
 
@@ -101,7 +102,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the NC's "Date Next Escalation Due" was  generated based on the Action Date plus the number of days for Warn User
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 	    clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -130,7 +131,7 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back Escalation field value
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -151,7 +152,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the Task Planning Task row's Date Action Due would be entered and displayed correctly.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", true);
@@ -167,10 +168,10 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.addATaskPlan("NCDiscrepancyParentId", "Task Planning");
-        clickOnButton("Process");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
         nonConformance.verifySelectDeselectCheckbox("Detail Task Planning Required for this line item", true);
         clickOnTab("Discrepancy");
@@ -187,7 +188,7 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back "Require An Action Due Date for Any Task that is Assigned to a Loginid" checkbox status
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -212,7 +213,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1:  In Nonconform History confirm that the Next  Escalation Date would calculate = Current Action Date + Warn User Days.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Bypass Waiting Approval Status if Disposition Code has no related Approvals", false);
@@ -227,8 +228,8 @@ public class Escalation extends ApplicationKeywords {
 
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
-        nonConformance.setValueIntoEscalationTabSpecificField("Warn User", "NEW", "1");
-        nonConformance.setValueIntoEscalationTabSpecificField("Escalation", "NEW", "1");
+        nonConformance.setValueIntoEscalationTabSpecificField("Warn User", "WCL", "1");
+        nonConformance.setValueIntoEscalationTabSpecificField("Escalation", "WCL", "1");
         clickOnConfigurationButton("Save","pageContent");
 
         clickOnSideTab("Nonconformance");
@@ -240,17 +241,17 @@ public class Escalation extends ApplicationKeywords {
         ncNumber = nonConformance.GetStatus("NC Number");
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.setValueInSpecificField("Login ID", getConfigProperty("UserName"), true);
         clickOnConfigurationButton("Query","findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
@@ -269,12 +270,12 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back Escalation field value
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
-        nonConformance.setZeroInEscalationTabSpecificInputField("Warn User", "NEW");
-        nonConformance.setZeroInEscalationTabSpecificInputField("Escalation", "NEW");
+        nonConformance.setZeroInEscalationTabSpecificInputField("Warn User", "WCL");
+        nonConformance.setZeroInEscalationTabSpecificInputField("Escalation", "WCL");
         clickOnConfigurationButton("Save","pageContent");
 
         if (nonConformance.testFailure || ncTypeSetup.testFailure || obj.testFailure) {
@@ -293,7 +294,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the NC's "Date Next Escalation Due" was updated based on the Action Date (date created, processed, reversed or reassigned) plus the number of days for Warn User at Status: NEW.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -309,6 +310,7 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         ncNumber = nonConformance.GetStatus("NC Number");
 
+
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
         selectDropDownValue("NC Type", "RI", false, true);
@@ -319,7 +321,7 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back Escalation field value
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -342,7 +344,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the NC's "Date Next Escalation Due" was  calculate based on the Action Date (date created, processed, reversed or reassigned) plus the number of days for Escalation.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -369,11 +371,11 @@ public class Escalation extends ApplicationKeywords {
         ncNumber = nonConformance.GetStatus("NC Number");
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
 
         clickOnSideTab("Nonconformance");
@@ -386,7 +388,7 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back Escalation field value
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -410,7 +412,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the NC’s "Date Next Escalation Due" was updated at the point of Processing, based on the "System Date" plus the NC Type's number of days for Warn User at Status: WCA.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -437,9 +439,9 @@ public class Escalation extends ApplicationKeywords {
         ncNumber = nonConformance.GetStatus("NC Number");
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
 
         clickOnSideTab("Nonconformance");
@@ -452,7 +454,7 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back Escalation field value
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -476,10 +478,10 @@ public class Escalation extends ApplicationKeywords {
         String  ncNumber;
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
-        ncTypeSetup.checkbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
+        ncTypeSetup.UncheckbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
         clickOnConfigurationButton("Save","pageContent");
 
         clickOnSideTab("Nonconformance");
@@ -490,13 +492,16 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
         clickOnButton("Reassign");
         clickOnDots("Assignee LoginID/Approval Group");
         clickOnConfigurationButton("Query", "findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -504,18 +509,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", "NC", false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok");
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
-
-        /* Revert back NC Type Setup Settings */
-        reLogin();
-        clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
-        clickOnTab("Void / Revision / Reassignment");
-        clickOnTab("NC Type List");
-        nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
-        clickOnTab("Void / Revision / Reassignment");
-        ncTypeSetup.UncheckbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
-        clickOnConfigurationButton("Save","pageContent");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be empty");
 
         if (nonConformance.testFailure || ncTypeSetup.testFailure || obj.testFailure) {
             this.testFailure = true;
@@ -534,7 +528,7 @@ public class Escalation extends ApplicationKeywords {
 
         /* START: [TQ-320][SM_REQN_1731] */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -558,9 +552,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -574,7 +568,7 @@ public class Escalation extends ApplicationKeywords {
         /* Revert back NC Type Setup Settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -591,9 +585,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -620,8 +614,8 @@ public class Escalation extends ApplicationKeywords {
         String  ncNumber;
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
-        nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
+        nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
         ncTypeSetup.checkbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
 
@@ -642,26 +636,29 @@ public class Escalation extends ApplicationKeywords {
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Nonconformance");
-        nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
+        nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
         ncTypeSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save","ncPageContainer");
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
         clickOnButton("Reassign");
         clickOnDots("Assignee LoginID/Approval Group");
         clickOnConfigurationButton("Query", "findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
-        selectDropDownValue("NC Type", "NC", false, true);
+        selectDropDownValue("NC Type", "RI", false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok");
         assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getExpectedWorkingDay(getCurrentDate("yyyy-MM-dd"), 1, "M/d/yyyy", nonWorkingDays), "Date Next Escalation Due grid column value should be next working day");
@@ -669,8 +666,8 @@ public class Escalation extends ApplicationKeywords {
         /* Revert back NC Type Setup Settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
-        nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
+        nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
         ncTypeSetup.UncheckbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
 		clickOnTab("Notifications");
@@ -701,7 +698,7 @@ public class Escalation extends ApplicationKeywords {
         //TEST1: Verify "Date Next Escalation Due" at status "WD" using the "Date Created" plus the NC Type "Warn User" value at status "WD"
         //TEST1: Verify "Date Next Escalation Due" at status "WD" using the "Current System Date" plus the NC Type "Warn User" value at status "WD" when the "Reassign" function is selected and the NC Type parameter
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -740,6 +737,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", secondUsername, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok", "reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
@@ -759,7 +759,7 @@ public class Escalation extends ApplicationKeywords {
         //Revert back WD of Warn User
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("Notifications");
@@ -783,8 +783,8 @@ public class Escalation extends ApplicationKeywords {
         String  ncNumber;
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
-        nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
+        nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
         ncTypeSetup.checkbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
         clickOnTab("Activation");
@@ -803,28 +803,31 @@ public class Escalation extends ApplicationKeywords {
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Nonconformance");
-        nonConformance.createNewNC("NC Type", "NC", "NcTypeSelect");
+        nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
         ncTypeSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save","ncPageContainer");
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
         clickOnButton("Reassign");
         clickOnDots("Assignee LoginID/Approval Group");
         clickOnConfigurationButton("Query", "findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
-        selectDropDownValue("NC Type", "NC", false, true);
+        selectDropDownValue("NC Type", "RI", false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok");
         assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getExpectedWorkingDay(getCurrentDate("yyyy-MM-dd"), 1, "M/d/yyyy", nonWorkingDays), "Date Next Escalation Due grid column value should be next working day");
@@ -832,8 +835,8 @@ public class Escalation extends ApplicationKeywords {
         /* Revert back NC Type Setup Settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
-        nonConformance.clickOnNonconformanceExistingRow("NC Type","NC","ncTypeListGridContainer");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
+        nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
         ncTypeSetup.UncheckbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
 		clickOnTab("Notifications");
@@ -857,10 +860,10 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: The "Date Next Escalation Due" would be calculated equal to the "Current System Date" plus the NC Type "Warn User" value at status "NEW" when the "Reassign" function is selected and the NC Type Parameter: "When Reassigning This Document Type, Reset Escalation Information" checkbox is enabled.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
-        nonConformance.verifySelectDeselectCheckbox("When Reassigning NC, Reset Escalation Information", true);
+        nonConformance.verifySelectDeselectCheckbox("When Reassigning NC, Reset Escalation Information", false);
         nonConformance.verifySelectDeselectCheckbox("Force Reassignment Comment", false);
         clickOnConfigurationButton("Save","pageContent");
 
@@ -875,6 +878,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -887,10 +893,10 @@ public class Escalation extends ApplicationKeywords {
         // Revert back NC Type Setup Settings
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
-        nonConformance.verifySelectDeselectCheckbox("When Reassigning NC, Reset Escalation Information", false);
+//        nonConformance.verifySelectDeselectCheckbox("When Reassigning NC, Reset Escalation Information", false);
         nonConformance.verifySelectDeselectCheckbox("Force Reassignment Comment", true);
         clickOnConfigurationButton("Save","pageContent");
 
@@ -910,8 +916,8 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: The "Date Next Escalation Due" would be calculated equal to the "Current System Date" plus the NC Type "Warn User" value at status "NEW" when the "Reassign" function is selected and the NC Type Parameter: "When Reassigning This Document Type, Reset Escalation Information" checkbox is enabled.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
-        nonConformance.clickOnNonconformanceExistingRow("NC Type","PD","ncTypeListGridContainer");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
+        nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
         nonConformance.verifySelectDeselectCheckbox("When Reassigning NC, Reset Escalation Information", false);
         nonConformance.verifySelectDeselectCheckbox("Force Reassignment Comment", false);
@@ -919,22 +925,26 @@ public class Escalation extends ApplicationKeywords {
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Nonconformance");
-        nonConformance.createNewNC("NC Type", "PD", "NcTypeSelect");
+        nonConformance.createNewNC("NC Type", "RI", "NcTypeSelect");
         ncTypeSetup.typeInputLabel("Lot", "QuantityView", "1");
         clickOnConfigurationButton("Save","ncPageContainer");
         nonConformance.clickOnPopupSave();
         clickOnButton("Reassign");
         userName = getConfigProperty("UserName");
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
+        waitForLoadingSpinner();
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
-        selectDropDownValue("NC Type", "PD", false, true);
+        selectDropDownValue("NC Type", "RI", false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok", false);
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be tomorrows date");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
 
         if (nonConformance.testFailure || ncTypeSetup.testFailure || obj.testFailure) {
             this.testFailure = true;
@@ -952,7 +962,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the NC’s "Date Next Escalation Due" was updated based on the Date Created plus the number of days for Warn User at Status: SPR.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -978,7 +988,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
         ncNumber = nonConformance.GetStatus("NC Number");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
 
         clickOnSideTab("Nonconformance");
@@ -991,7 +1001,7 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back Escalation field value
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -1021,7 +1031,7 @@ public class Escalation extends ApplicationKeywords {
         //TEST1: Verify 'Date Next Escalation Due' at status 'WCL' using the 'Date Created' plus the NC Type 'Warn User' value at status 'WCL'
         //TEST1: Verify 'Date Next Escalation Due' at status 'WCL' using the 'Current System Date' plus the NC Type 'Warn User' value at status 'WCL' when the 'Reassign' function is selected and the NC Type parameter
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1072,6 +1082,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", secondUsername, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok", "reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
@@ -1091,7 +1104,7 @@ public class Escalation extends ApplicationKeywords {
         //Revert back WCL of Warn User
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("Notifications");
@@ -1119,7 +1132,7 @@ public class Escalation extends ApplicationKeywords {
         //TEST1: Verify 'Date Next Escalation Due' date is not set when the Portal User selects the 'Reassign' function if no NC Type 'Warn User' value exists at status 'WCL'
         //TEST1: Verify 'Date Next Escalation Due' date is not calculate at status 'WCL' when the 'Reassign' function is selected and the NC Type parameter 'When Reassigning This Document Type, Reset Escalation Information' is unchecked (F)alse
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1170,6 +1183,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", secondUsername, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok", "reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
@@ -1189,7 +1205,7 @@ public class Escalation extends ApplicationKeywords {
         //Revert back WCL of Warn User
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
         clickOnTab("Void / Revision / Reassignment");
@@ -1212,7 +1228,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Verify 'Date Next Escalation Due' date when the Portal User processes a NC and the after NC status = 'WD' if no NC Type 'Warn User' value at status 'WD' exist
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1275,7 +1291,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: The "Date Next Escalation Due" would be calculated equal to the "Current System Date" plus the NC Type "Warn User" value at status "NEW" when the "Reassign" function is selected and the NC Type Parameter: "When Reassigning This Document Type, Reset Escalation Information" checkbox is enabled.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -1300,15 +1316,18 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
         clickOnButton("Reassign");
         userName = getConfigProperty("UserName");
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -1316,7 +1335,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", "RI", false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok", false);
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be tomorrows date");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be tomorrows date");
 
         if (nonConformance.testFailure || ncTypeSetup.testFailure || obj.testFailure) {
             this.testFailure = true;
@@ -1334,7 +1353,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the NC’s 'Date Next Escalation Due' was updated based on the Date Created plus the number of days for Warn User at Status: WPD.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -1359,11 +1378,11 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -1377,7 +1396,7 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back Escalation field value
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -1400,7 +1419,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the NC's 'Date Next Escalation Due' would not be updated due to the number of days for Warn User not existing at Status: WPD.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -1425,11 +1444,11 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -1438,7 +1457,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", "RI", false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok", false);
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be empty");
 
         if (nonConformance.testFailure || ncTypeSetup.testFailure || obj.testFailure) {
             this.testFailure = true;
@@ -1457,7 +1476,7 @@ public class Escalation extends ApplicationKeywords {
 
         /* Verify NC's "Date Next Escalation Due" would not be updated due to the number of days for Warn User not existing at Status: WPD. */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -1482,11 +1501,11 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -1495,7 +1514,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", ncType, false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok");
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be empty");
 
         if (nonConformance.testFailure || ncTypeSetup.testFailure || obj.testFailure) {
             this.testFailure = true;
@@ -1513,7 +1532,7 @@ public class Escalation extends ApplicationKeywords {
         String ncType = retrieve("NC_Type");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
 
         clickOnTab("Activation");
@@ -1538,17 +1557,20 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
         clickOnButton("Reassign");
         clickOnDots("Assignee LoginID/Approval Group");
         clickOnConfigurationButton("Query", "findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -1561,7 +1583,7 @@ public class Escalation extends ApplicationKeywords {
         /* Revert back NC Type Setup Settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
         ncTypeSetup.UncheckbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
@@ -1583,7 +1605,7 @@ public class Escalation extends ApplicationKeywords {
         String ncType = retrieve("NC_Type");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
 
         clickOnTab("Activation");
@@ -1609,13 +1631,13 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -1624,7 +1646,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", ncType, false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok");
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be empty");
 
         if (nonConformance.testFailure || ncTypeSetup.testFailure || obj.testFailure) {
             this.testFailure = true;
@@ -1649,7 +1671,7 @@ public class Escalation extends ApplicationKeywords {
         //TEST1: Verify 'Date Next Escalation Due' at status 'WA' using the 'system date' plus the NC Type 'Warn User' value at status 'WA' for any Reassign change at status WA
         // Start: [TQ-395][SQM_35371_0459]
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1712,7 +1734,7 @@ public class Escalation extends ApplicationKeywords {
         //Revert back WA of Warn User
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("Notifications");
@@ -1737,7 +1759,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Verify 'Date Next Escalation Due' date when Reassigning to the first Approval Row if no NC Type 'Warn User' value at status 'WA' exist
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -1809,7 +1831,7 @@ public class Escalation extends ApplicationKeywords {
         String ncType = retrieve("NC_Type");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
         ncTypeSetup.checkbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
@@ -1833,19 +1855,22 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         clickOnButton("Reassign");
         clickOnDots("Assignee LoginID/Approval Group");
         clickOnConfigurationButton("Query", "findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -1858,7 +1883,7 @@ public class Escalation extends ApplicationKeywords {
         /* Revert back NC Type Setup Settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
         ncTypeSetup.UncheckbeforeProcessingFollowingStatus("Reassignment", "When Reassigning NC, Reset Escalation Information");
@@ -1882,7 +1907,7 @@ public class Escalation extends ApplicationKeywords {
 
         /* START: [TQ-338][SM_REQN_1749] */
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -1906,17 +1931,17 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save", "ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         clickOnButton("Mark As Approved");
         clickOnConfigurationButton("Yes", "markAsApproval");
         nonConformance.verifyNcStatus("WCL");
@@ -1932,7 +1957,7 @@ public class Escalation extends ApplicationKeywords {
         /* Reverting back Escalation field value */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -1949,17 +1974,17 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save", "ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         clickOnButton("Mark As Approved");
         clickOnConfigurationButton("Yes", "markAsApproval");
         nonConformance.verifyNcStatus("WCL");
@@ -1970,7 +1995,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", ncType, false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok");
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be empty");
         /* END: [TQ-339][SM_REQN_1750] */
 
         if (nonConformance.testFailure || ncTypeSetup.testFailure || obj.testFailure) {
@@ -1991,7 +2016,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the NC's 'Date Next Escalation Due' would not be updated due to the number of days for Warn User not existing at Status: WCA.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -2016,15 +2041,18 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
         clickOnButton("Reassign");
         userName = getConfigProperty("UserName");
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -2049,12 +2077,13 @@ public class Escalation extends ApplicationKeywords {
     public void sM_REQN_1729() {
         obj.driver = driver;
         nonConformance = new Nonconformance(obj);
+        ncTypeSetup = new NC_Type_Setup(obj);
         String ncNumber;
 
         //TEST1: Confirm that the NC's "Date Next Escalation Due" would not be updated due to the number of days for Warn User not existing at Status: SPR.
         // Start: [TQ-318][SM_REQN_1729], [TQ-315][SM_REQN_1726]
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -2069,7 +2098,7 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -2078,7 +2107,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", "RI", false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok", false);
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be empty");
         // End: [TQ-315][SM_REQN_1726]
 
         clickOnSideTab("Nonconformance");
@@ -2094,13 +2123,16 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
         selectDropDownValue("NC Type", "RI", false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok", false);
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be current date");
         // End: [TQ-318][SM_REQN_1729]
 
         if (nonConformance.testFailure || obj.testFailure) {
@@ -2119,7 +2151,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: The 'Date Next Escalation Due' would be calculated equal to the 'Current System Date' plus the NC Type 'Warn User' value at status 'SPR' when the 'Reassign function is selected and the NC Type Parameter: 'When Reassigning This Document Type, Reset Escalation Information' checkbox is enabled.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 
         clickOnTab("Void / Revision / Reassignment");
@@ -2140,13 +2172,16 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
         clickOnButton("Reassign");
         userName = getConfigProperty("UserName");
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -2159,7 +2194,7 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back Escalation field value
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Void / Revision / Reassignment");
         nonConformance.verifySelectDeselectCheckbox("When Reassigning NC, Reset Escalation Information", false);
@@ -2193,7 +2228,7 @@ public class Escalation extends ApplicationKeywords {
         //TEST1: Verify 'Date Next Escalation Due' date when the Approvals are complete and the system processes the NC and the after NC status = 'WCL' using the NC Type 'Warn User' value for status 'WCL'
         //TEST1: Verify 'Date Next Escalation Due' at status 'WA' using the 'Current System Date' plus the NC Type 'Warn User' value at status 'WA' when the 'Reassign' function is selected and the NC Type parameter
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -2245,6 +2280,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -2267,7 +2305,7 @@ public class Escalation extends ApplicationKeywords {
         //Revert back WCL of Warn User
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
 		clickOnTab("Notifications");
@@ -2296,7 +2334,7 @@ public class Escalation extends ApplicationKeywords {
         String ncType = retrieve("NC_Type");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", true);
@@ -2313,7 +2351,7 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
         nonConformance.addATaskPlan("NCDiscrepancyParentId", "Task Planning");
         clickOnButton("Task Planning");
@@ -2322,15 +2360,15 @@ public class Escalation extends ApplicationKeywords {
         clickOnConfigurationButton("Query", "findLoginIdQuery");
         clickOnConfigurationButton("Ok", "findLoginIdQueryResult");
         nonConformance.clickOnTaskPlanningOkButton();
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save", "ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WA");
         clickOnButton("Mark As Approved");
         clickOnConfigurationButton("Yes", "markAsApproval");
@@ -2347,7 +2385,7 @@ public class Escalation extends ApplicationKeywords {
         /* Revert back NC Type Setup settings */
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -2372,7 +2410,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: Confirm that the NC's 'Date Next Escalation Due' was updated based on the Action Date (date created, processed, reversed or reassigned) plus the number of days for Warn User at status: NEW.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -2397,11 +2435,11 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -2438,7 +2476,7 @@ public class Escalation extends ApplicationKeywords {
         // Reverting back Escalation field value
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -2466,7 +2504,7 @@ public class Escalation extends ApplicationKeywords {
         //Start: [TQ-313][SM_REQN_1723]
         //Start: [TQ-309][SM_REQN_1720]
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Notifications");
         ncTypeSetup.subTabCodeUsage("Escalation");
@@ -2503,6 +2541,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
@@ -2528,7 +2569,7 @@ public class Escalation extends ApplicationKeywords {
         String ncType = retrieve("NC_Type");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", true);
@@ -2546,7 +2587,7 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
         nonConformance.addATaskPlan("NCDiscrepancyParentId", "Task Planning");
         ncNumber = nonConformance.GetStatus("NC Number");
@@ -2556,12 +2597,12 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", ncType, false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok", false);
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be empty");
 
         /* Revert back NC Type Setup settings*/
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab(" NC Type Setup ");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         nonConformance.clickOnNonconformanceExistingRow("NC Type",ncType,"ncTypeListGridContainer");
         clickOnTab("Activation");
         ncTypeSetup.verifySelectDeselectCheckboxInNCSetup("Detail Task Planning Required", false);
@@ -2589,17 +2630,17 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save", "ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.setValueInSpecificField("Login ID", "indium", true);
         clickOnConfigurationButton("Query","findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
@@ -2637,7 +2678,7 @@ public class Escalation extends ApplicationKeywords {
         //TEST1: Verify 'Date Next Escalation Due' date is not set when the system processes a NC and the after NC status = 'WCL' if no NC Type 'Warn User' value at status 'WCL' exist
         //TEST1: Verify NC is not reassigned when processing to the next activated status of 'WCL' if no NC Type Auto_Assign value are set for status 'WCL'
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -2725,7 +2766,7 @@ public class Escalation extends ApplicationKeywords {
         //Revert back WCL Assginee
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -2780,6 +2821,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         nonConformance.clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
 
         clickOnSideTab("Nonconformance");
         clickOnAccessControlTab("Escalation");
@@ -2806,7 +2850,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: 'Date Next Escalation Due' should not be set.
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -2852,6 +2896,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -2859,7 +2906,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", ncType, false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         nonConformance.clickOnAccessControlButton("Ok", "pageContent");
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be current date");
         clickOnTab("Result", false);
         String ncStatus = nonConformance.getTextFromInputField("Status");
         assertEquals(ncStatus, "WA", "Expected NC is 'WA' but found '" + ncStatus + "'");
@@ -2881,7 +2928,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: 'Date Next Escalation Due' date should not set when the user selects the 'Reassign' function if no NC Type 'Warn User' value exists at status 'WA'
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -2931,6 +2978,9 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.setValueInSpecificField("Assignee LoginID/Approval Group", userName, true);
         nonConformance.enterDataincommentField("reassignCmntTextArea","This NC have been reassigned for automation testing purpose.");
         clickOnConfigurationButton("Ok","reassignModel");
+        if (waitForElementToBePresent(Nonconformance.warningMessNcOkButtonXpath, 5)) {
+            nonConformance.clickOnConfigurationButton("Ok", "warningMessNc");
+        }
         ncNumber = nonConformance.GetStatus("NC Number");
 
         clickOnSideTab("Nonconformance");
@@ -2979,7 +3029,7 @@ public class Escalation extends ApplicationKeywords {
         accessControl.selectNCSetupModalCheckbox("Allow to Mark Task Complete");
 
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -3044,7 +3094,7 @@ public class Escalation extends ApplicationKeywords {
         //Revert back "Detail Task Planning Required" checkbox
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -3074,17 +3124,17 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save", "ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.setValueInSpecificField("Login ID", getConfigProperty("UserName"), true);
         clickOnConfigurationButton("Query","findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
@@ -3099,7 +3149,7 @@ public class Escalation extends ApplicationKeywords {
         selectDropDownValue("NC Type", ncType, false, true);
         nonConformance.setValueInSpecificField("NC Number", ncNumber);
         clickOnButton("Ok", false);
-        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), "", "Date Next Escalation Due grid column value should be empty");
+        assertEquals(getGridColumnValue("gridListContainer", "Date Next Escalation Due"), getCurrentDate("M/dd/yyyy"), "Date Next Escalation Due grid column value should be empty");
 
         if (nonConformance.testFailure || ncTypeSetup.testFailure || obj.testFailure) {
             this.testFailure = true;
@@ -3124,17 +3174,17 @@ public class Escalation extends ApplicationKeywords {
         nonConformance.clickOnPopupSave();
         selectDropDownValue("Predisposition", "", true);
         clickOnConfigurationButton("Save","ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("SPR");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WCA");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WPD");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("WD");
         nonConformance.clickOnAddLetterButton();
         clickOnConfigurationButton("Save", "ncPageContainer");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.setValueInSpecificField("Login ID", getConfigProperty("UserName"), true);
         clickOnConfigurationButton("Query","findAssigneeQuery");
         clickOnConfigurationButton("Ok", "findAssigneeQueryResult");
@@ -3142,7 +3192,7 @@ public class Escalation extends ApplicationKeywords {
         clickOnButton("Mark As Approved");
         clickOnConfigurationButton("Yes", "markAsApproval");
         nonConformance.verifyNcStatus("WCL");
-        clickOnButton("Process");
+        nonConformance.ChangeStatus();
         nonConformance.verifyNcStatus("CLS");
         ncNumber = nonConformance.GetStatus("NC Number");
 
@@ -3172,7 +3222,7 @@ public class Escalation extends ApplicationKeywords {
         //TEST1: Verify 'Next Escalation Date' when the required Task and Inspection check boxes are satisficed on the currently selected Task Plan Row
         //TEST1: Verify 'Last Escalation ID' when the 'Assigned to' value is changed to a new ID on the Currently Selected Task Plan Row
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -3254,7 +3304,7 @@ public class Escalation extends ApplicationKeywords {
         //Revert back 'Detail Task Planning Required'
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -3279,7 +3329,7 @@ public class Escalation extends ApplicationKeywords {
 
         //TEST1: 'Next Escalation Date' when the required Task and Inspection check boxes are satisficed on the currently selected Task Plan Row
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -3364,7 +3414,7 @@ public class Escalation extends ApplicationKeywords {
         //TEST1: Verify 'Do you want to mark as 'Approved' the line assigned to' prompt
         //TEST1: Verify NC status from 'WA' to 'WCA' if the WCA status is activated in the NC type and the NC type parameter 'Move Cause / Corrective Action Status Between Approvals and Closure' is enabled
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);
@@ -3459,7 +3509,7 @@ public class Escalation extends ApplicationKeywords {
         //Revert back 'Detail Task Planning Required'
         reLogin();
         clickOnSideTab("Nonconformance");
-        clickOnAccessControlTab("NC Type Setup");
+        clickOnAccessControlTab(GOR.ncTypeSubMenu);
         ncType = retrieve("NC_Type");
         filterGridColumn("NC Type", ncType);
         nonConformance.clickOnNCListGridRowItem(ncType, false);

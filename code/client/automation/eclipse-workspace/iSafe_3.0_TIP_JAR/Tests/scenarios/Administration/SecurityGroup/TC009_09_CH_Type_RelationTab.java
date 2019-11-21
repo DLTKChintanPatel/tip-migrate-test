@@ -4,22 +4,18 @@ import baseClass.BaseClass;
 import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Administration;
-import pages.Login_Logout;
 
 public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 
 	BaseClass obj;
 	AccessControl accessControl;
-	Login_Logout login_logout;
 	Administration administration;
 
 	public TC009_09_CH_Type_RelationTab(BaseClass obj) 
 	{
 		super(obj);
 		this.obj=obj;
-
 	}
-
 
 	public void chTypeRelationTab()
 	{
@@ -27,25 +23,16 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 
 		accessControl = new AccessControl(obj);
 		administration = new Administration(obj);
-		String loginIdFieldName = retrieve("LoginIdFieldName");
-		String loginId = retrieve("LoginId");
 		String dropdownOptions = retrieve("DropdownOptions");
-		String securityGroup = retrieve("SecurityGroup");
-		String securityGroupDescription = retrieve("Description");
 		String chType = retrieve("CH_Type");
 		String chType2 = retrieve("CH_Type2");
 		String chDescription = retrieve("CH_Description");
 		String inactiveCHType = retrieve("InactiveCHType");
+
 		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Login ID");	
-		accessControl.enterQueryDetails(loginIdFieldName, loginId);
+		clickOnAccessControlTab("Security Group");
 		clickOnButton("Ok");
-		clickOnSideTab("Access Control");
-		clickOnAccessControlTab("Security Group");	
-		//administration.enterDatainInputBox("Security Group",securityGroup);
-		//administration.enterDatainInputBox("Description",securityGroupDescription);
-		clickOnButton("Ok");
-		waitTime(2);
+		clickOnGridRow(accessControl.divIDacSecurityGroupGridContainer, "", true);
 		clickOnTab("CH Type Relation");
 
 		//To delete all existing Rows	
@@ -89,7 +76,9 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 		administration.clickonDropdownIcon("CH Type");
 		administration.clickonDropdownOption("CH Type", chType);
 		clickOnConfigurationButton("Save","tab_secGrpToChType");
-		verifyRecordIsInserted("CH Type", chType, "tab_secGrpToChType");
+		clickOnTab("CH Type Relation", false);
+		assertEquals(chType, getGridColumnValue("gridListContainer", "CH Type"),"'"+chType+"' is not selected in the grid");
+//		verifyRecordIsInserted("CH Type", chType, "tab_secGrpToChType");
 
 		//WR-V-35484-0170.13
 		testStepInfo("WR-V-35484-0170.13");
@@ -191,39 +180,5 @@ public class TC009_09_CH_Type_RelationTab extends ApplicationKeywords{
 		if(accessControl.testFailure || administration.testFailure) {
 			this.testFailure = true;
 		}
-
-
-
 	}
-
-	public void login() {
-
-
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.Login(getConfigProperty("UserName"), getConfigProperty("Password"));
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Login functionality failed.ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
-	public void logout() {
-		try {
-			login_logout = new Login_Logout(obj);
-			login_logout.logout();
-			if(login_logout.testFailure) {
-				this.testFailure = true;
-			}
-		} catch (Exception e) {
-			testStepFailed("Logout functionality failed. ERROR :" + e.getMessage());
-			e.printStackTrace();
-		}
-
-	}
-
 }

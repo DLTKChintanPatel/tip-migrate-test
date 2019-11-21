@@ -9,6 +9,7 @@ import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.*;
 import pages.SupplierManagementModule.GeneralTabPage;
 import pages.Administration;
+import iSAFE.GOR;
 
 public class SM_REQN_1664 extends ApplicationKeywords {
 
@@ -36,7 +37,7 @@ public class SM_REQN_1664 extends ApplicationKeywords {
 		administration = new Administration(obj);
 		
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Validation");
 		selectDropDownValue("Require Discrepancy Description", "P", false);
@@ -70,16 +71,16 @@ public class SM_REQN_1664 extends ApplicationKeywords {
 		
 		nonConformance.clickOnAddLetterButton();
 		
-		nonConformance.enterDatainTextFields("dispDescription", "Enosis Testing Text");
-		generalTab.uploadAttachment("Insert File", "Ok", "Yes", "Automation Test.txt");        
-		administration.verifyFileMayInsert("Automation Test.txt");
+		nonConformance.setValueInNonconformanceDiscrepancyDescription("Enosis Testing Text");
+		generalTab.uploadAttachment("Insert File", "Ok", "Yes", "Automation_Test.txt");        
+		administration.verifyFileMayInsert("Automation_Test.txt");
 		
 		clickOnConfigurationButton("Save","ncPageContainer");
 
 		//Revert back Require Discrepancy Description to N Value
 		reLogin();
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab("NC Type Setup");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		nonConformance.clickOnNonconformanceExistingRow("NC Type","RI","ncTypeListGridContainer");
 		clickOnTab("Validation");
 		selectDropDownValue("Require Discrepancy Description", "N", false);

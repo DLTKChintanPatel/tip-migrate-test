@@ -5,6 +5,7 @@ import iSAFE.ApplicationKeywords;
 import pages.AccessControl;
 import pages.Login_Logout;
 import pages.NonconformanceModule.Nonconformance.Nonconformance;
+import iSAFE.GOR;
 
 public class SM_REQN_2101 extends ApplicationKeywords{
  
@@ -29,7 +30,7 @@ public class SM_REQN_2101 extends ApplicationKeywords{
 		accessControl.enterQueryDetails(loginIdFieldName, loginId);
 		clickOnButton("Ok");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" NC Type Setup ");
+		clickOnAccessControlTab(GOR.ncTypeSubMenu);
 		String tabname=retrieve("TabTitle");
 		String tabname2=retrieve("TabTitle1");
 		nonconformance.NC_clickonTabs(tabname);
@@ -38,7 +39,7 @@ public class SM_REQN_2101 extends ApplicationKeywords{
 		logout();
 		login("presup1", "presup1");
 		clickOnSideTab("Nonconformance");
-		clickOnAccessControlTab(" Nonconformance ");
+		clickOnAccessControlTab("Nonconformance");
 		nonconformance.NC_clickonTabs(tabname2);
 		nonconformance.CreateNewNC();
 		nonconformance.SelectPONumber();
