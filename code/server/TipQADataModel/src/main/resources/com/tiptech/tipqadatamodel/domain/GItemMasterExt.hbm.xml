@@ -9,7 +9,7 @@
             <key-property name="businessUnit" type="string" column="BUSINESS_UNIT" length="3"/>
         </composite-id>
         <property name="gItemMasterPk" type="long">
-            <column name="G_ITEM_MASTER_PK" precision="10" scale="0"/>
+            <column name="G_ITEM_MASTER_PK" precision="10" scale="0" not-null="true"/>
         </property>
         <property name="shelfLifeWarningDays" type="java.lang.Long">
             <column name="SHELF_LIFE_WARNING_DAYS" precision="10" scale="0"/>

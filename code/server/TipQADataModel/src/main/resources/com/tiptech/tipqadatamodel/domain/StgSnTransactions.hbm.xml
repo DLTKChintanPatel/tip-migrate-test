@@ -79,7 +79,7 @@
             <column name="LOT_NUMBER" length="80"/>
         </property>
         <property name="transactionQuantity" type="big_decimal">
-            <column name="TRANSACTION_QUANTITY" precision="22" scale="12"/>
+            <column name="TRANSACTION_QUANTITY" precision="22" scale="10"/>
         </property>
         <property name="planningGroup" type="string">
             <column name="PLANNING_GROUP" length="30"/>
@@ -93,7 +93,7 @@
         <property name="errorCode" type="java.lang.Integer">
             <column name="ERROR_CODE" precision="1" scale="0"/>
         </property>
-        <property name="errorMsg" type="string">
+        <property name="errorMsgClob" type="clob">
             <column name="ERROR_MSG" />
         </property>
         <property name="hostMrpType" type="string">

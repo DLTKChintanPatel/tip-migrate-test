@@ -1,4 +1,4 @@
-// LINT_TAG 7133B57BA9C49B0A8C1496A6113A7202E3F509E7DB8C46C08ABD9CCF54A86844
+// LINT_TAG FCEF0532CE67C0CF30F6631A460CF96FB6D19D59468D2767D7C9B43698931330
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -6,6 +6,7 @@
  */
 package com.tiptech.tipqadatamodel.domain;
 import java.math.BigDecimal;
+import java.sql.SQLException;
 import java.util.Date;
 /**
  *
@@ -32,7 +33,7 @@ public class StgRepairOrder extends StgMasterBase {
     private BigDecimal quantityShipped;
     private BigDecimal quantityInWip;
     
-    public StgRepairOrder(String repairNumber, String workOrder, String partNumber, String partRevision, String serialNumber, String problemDescription, String customerNumber, String serviceRequestNumber, String requestType, Date dateCreated, Date dateClosed, Date resolveByDate, Date promiseDate, BigDecimal quantity, String unitOfMeasure, BigDecimal quantityRcvd, BigDecimal quantityShipped, BigDecimal quantityInWip, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) {
+    public StgRepairOrder(String repairNumber, String workOrder, String partNumber, String partRevision, String serialNumber, String problemDescription, String customerNumber, String serviceRequestNumber, String requestType, Date dateCreated, Date dateClosed, Date resolveByDate, Date promiseDate, BigDecimal quantity, String unitOfMeasure, BigDecimal quantityRcvd, BigDecimal quantityShipped, BigDecimal quantityInWip, String businessUnit, String transType, String rStatus, int errorCode, String errorMsg, String hostOrganization, Date hostLastImportDate, String hostMrpType, Date hostLastModifiedDate) throws SQLException {
         this.repairNumber = repairNumber;
         this.workOrder = workOrder;
         this.partNumber = partNumber;

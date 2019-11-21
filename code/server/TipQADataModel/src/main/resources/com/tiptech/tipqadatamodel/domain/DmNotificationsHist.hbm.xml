@@ -56,7 +56,7 @@
             <column length="1" name="DOC_VIEWED"/>
         </property>
         <property name="dmNotificationsPk" type="long">
-      <column name="DM_NOTIFICATIONS_PK" precision="10" scale="0"/>
-    </property>
+            <column name="DM_NOTIFICATIONS_PK" precision="10" scale="0" not-null="true"/>
+        </property>
   </class>
 </hibernate-mapping>

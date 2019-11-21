@@ -1,4 +1,4 @@
-// LINT_TAG 816258AE1312AC0150E7CA820F5382162C07F07ABA0F92BC168838B878299BD2
+// LINT_TAG CBBB2F2F4106E8D9B7356241741F4F0DB327D3F1BF949D6859788B3CE1EF023B
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -1375,6 +1375,9 @@ public class InterfaceService {
         List<String> removableWorkOrderFields = getIgnoredColumnsForAgentMaintenance(tableType);
         List <String> nonEditableWorkOrderFields = getNonEditableColumnForAgentMaintenance(tableType);
         for(Field field : finalFieldsSet) {
+            if ("errorMsgClob".equals(field.getName())) {
+                continue;
+            }
             AgnetMaintenanceGridDynamicColumnDTO column = new AgnetMaintenanceGridDynamicColumnDTO();
             //todo remove
             logger.debug("add(\"" + field.getName() + "\");");

@@ -11,7 +11,7 @@
         </id>
         <one-to-one name="snBomLower" class="com.tiptech.tipqadatamodel.domain.SnBomLower" constrained="true"/>
         <property name="traceByInventoryItemNumber" type="string">
-            <column length="1" name="TRACE_BY_INVENTORY_ITEM_NUMBER" not-null="true" default="F"/>
+            <column length="1" name="TRACE_BY_INVENTORY_ITEM_NUMBER" not-null="true" default="'F'"/>
         </property>
     </class>
 </hibernate-mapping>

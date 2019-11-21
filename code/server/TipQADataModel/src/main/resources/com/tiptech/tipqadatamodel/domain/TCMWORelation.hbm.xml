@@ -28,7 +28,7 @@
             <column length="240" name="DESCRIPTION"/>
         </property>
         <property name="quantity" type="long" not-null="true">
-            <column name="QTY" not-null="true">
+            <column name="QTY" precision="22" scale="0" not-null="true">
             </column>
         </property>
         <property name="scheduledDate" type="timestamp">

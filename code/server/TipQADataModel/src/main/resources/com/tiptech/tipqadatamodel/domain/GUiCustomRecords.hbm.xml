@@ -32,7 +32,7 @@
             <column name="MODULE_REV" precision="10" scale="0" not-null="true" />
         </property>
         <property name="enableCustomDataCapture" type="string">
-            <column length="1" name="ENABLE_CUSTOM_DATA_CAPTURE" not-null="true" default="F"/>
+            <column length="1" name="ENABLE_CUSTOM_DATA_CAPTURE" not-null="true" default="'F'"/>
         </property>
     </class>
 </hibernate-mapping>

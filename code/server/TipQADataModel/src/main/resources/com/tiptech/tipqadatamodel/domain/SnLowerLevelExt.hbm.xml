@@ -17,7 +17,7 @@
             <column length="60" name="INVENTORY_ITEM_NUMBER"/>
         </property>
         <property name="traceByInventoryItemNumber" type="string">
-            <column length="1" name="TRACE_BY_INVENTORY_ITEM_NUMBER" not-null="true" default="F"/>
+            <column length="1" name="TRACE_BY_INVENTORY_ITEM_NUMBER" not-null="true" default="'F'"/>
         </property>
         <property name="shelfLifeExpiration" type="timestamp">
             <column length="7" name="SHELF_LIFE_EXPIRATION" />

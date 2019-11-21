@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE hibernate-mapping PUBLIC "-//Hibernate/Hibernate Mapping DTD 3.0//EN" "http://www.hibernate.org/dtd/hibernate-mapping-3.0.dtd">
+<hibernate-mapping>
+    <class mutable="true" name="com.tiptech.tipqadatamodel.domain.QTypeQuickfield" optimistic-lock="version" table="Q_TYPE_QUICKFIELD">
+        <composite-id>
+            <key-property name="qType" type="string">
+                <column length="20" name="Q_TYPE" not-null="true" />
+            </key-property>
+            <key-property name="qFieldId" type="long">
+                <column precision="10" scale="0" name="Q_FIELD_ID" not-null="true" />
+            </key-property>
+        </composite-id>
+        <property name="qOpGroupName" type="string">
+            <column length="20" name="Q_OP_GROUP_NAME">
+                <comment>This will control which operations are accessible</comment>
+            </column>
+        </property>
+        <property name="qOrder" type="integer">
+            <column name="Q_ORDER" precision="3" scale="0"/>
+        </property>
+        <property name="mruName" type="string">
+            <column length="30" name="MRU_NAME">
+                <comment>This will control which operations are accessible</comment>
+            </column>
+        </property>
+        <property name="modalName" type="string">
+            <column length="120" name="MODAL_NAME">
+                <comment>This will control which operations are accessible</comment>
+            </column>
+        </property>
+    </class>
+</hibernate-mapping>
+
