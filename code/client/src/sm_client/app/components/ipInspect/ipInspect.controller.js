@@ -1,4 +1,4 @@
-// LINT_TAG BA1313509D8F5568E52AB60EAB53F4A53049C0FA59CB96FFCC1A03D273EA9692
+// LINT_TAG 7C42E1CE5A12968B5585BBC6C8E388B958FB172AAC33D77C23488DC73BC50483
 'use strict';
 import $log from 'hlog';
 import ComponentController from '../components.controller';
@@ -3643,7 +3643,7 @@ class IpInspectController extends ComponentController {
                 if (fields[3].toLowerCase() === "tipqaweb" ) {
                     test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/TipQAWeb/views/offlineIpInspectFallback.html";
                 } else {
-                    test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/app/components/ipInspect/offlineipInspect/offlineipInspectFallback.html";
+                    test = "[InternetShortcut] \n URL=" + fields[0] + "//" + fields[1] + fields[2] + "/app/components/ipInspect/offlineIpInspect/offlineIpInspectFallback.html";
                 }
                 var hiddenElement = document.createElement('a');
 
