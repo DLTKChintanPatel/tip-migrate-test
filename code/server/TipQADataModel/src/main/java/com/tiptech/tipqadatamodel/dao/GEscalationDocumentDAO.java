@@ -1,4 +1,4 @@
-// LINT_TAG FF28300A84D55267DD0780ADC5EB9F29022FA93EB7F2213801225AD321903A4A
+// LINT_TAG 1046CE990A68C27314B3AD7F1947237DE663878C6F47FF3733B9E48FD77789D9
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -10,8 +10,8 @@ import com.tiptech.tipqadatamodel.domain.DmAging;
 import com.tiptech.tipqadatamodel.domain.DmAppr;
 import com.tiptech.tipqadatamodel.domain.DmChildDocs;
 import com.tiptech.tipqadatamodel.domain.DmDocument;
+import com.tiptech.tipqadatamodel.domain.DmDocumentHist;
 import com.tiptech.tipqadatamodel.domain.DmPwadmin;
-import com.tiptech.tipqadatamodel.domain.GEscalationDocumentHist;
 import com.tiptech.tipqadatamodel.domain.ZNextId;
 import com.tiptech.tipqadatamodel.dto.DMLowerLevelDocumentResponseDTO;
 import com.tiptech.tipqadatamodel.dto.GEscalationDocumentQueryRequestDTO;
@@ -175,7 +175,7 @@ public class GEscalationDocumentDAO extends BaseDAO {
             doc.setDmsn( getNextDmsn( doc.getBusinessUnit() ) );
         }
         
-        GEscalationDocumentHist docHist = new GEscalationDocumentHist();
+        DmDocumentHist docHist = new DmDocumentHist();
         org.apache.commons.beanutils.BeanUtils.copyProperties( docHist, doc );
 
         session.saveOrUpdate( doc );
