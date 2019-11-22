@@ -1,4 +1,4 @@
-// LINT_TAG 4E9513DEC6F4E4DD118BA985C62DDC653E630E66A10BA0F7504C95EE586B64FE
+// LINT_TAG 47460A510719B010B5878216522ADFFDD001BF8841CF0C90A6679BB189901F5B
 
 package com.tiptech.tipqadatamodel.dto;
 
@@ -23,6 +23,7 @@ public class GtToolUsageDTO {
     private long revision;
     private String reasonModified;
     private long gtResultToolUsagePk;
+    private boolean isDeleting;
 
     public long getUsageSn() {
         return usageSn;
@@ -126,6 +127,14 @@ public class GtToolUsageDTO {
 
     public void setGtResultToolUsagePk(long gtResultToolUsagePk) {
         this.gtResultToolUsagePk = gtResultToolUsagePk;
+    }
+
+    public boolean isIsDeleting() {
+        return isDeleting;
+    }
+
+    public void setIsDeleting(boolean isDeleting) {
+        this.isDeleting = isDeleting;
     }
     
     public boolean validate() throws Exception {

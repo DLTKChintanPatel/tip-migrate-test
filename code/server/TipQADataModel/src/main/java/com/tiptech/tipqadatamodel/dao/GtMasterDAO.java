@@ -1,4 +1,4 @@
-// LINT_TAG ED9B8B0CA6C7DC3E76036DD3E484834B17FE7F0D7F2C39CEA3993CF9C8BAFC10
+// LINT_TAG 88807FFD4599C05A9EA7DA9AC716A666795366E69CED98D4C1655BE19AA7F403
 /*
  * To change this license header, choose License Headers in Project Properties.
  * To change this template file, choose Tools | Templates
@@ -411,7 +411,7 @@ public class GtMasterDAO extends BaseDAO {
     
     public void saveOrUpdateGtMasterUsage(GtMasterUsage gtMasterUsage) {
         Transaction tx = null;
-        Session session = sessionFactory.getCurrentSession();
+        Session session = sessionFactory.openSession();
         ZNextId zNextId = null;
         if(gtMasterUsage.getGtUsageSn() == 0){
             zNextId = getNext("GT_MASTER_USAGE", gtMasterUsage.getBusinessUnit(), "GT_USAGE_SN");
