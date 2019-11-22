@@ -34,6 +34,7 @@
                 <button class="btn btn-default" title="Last Supplier" ng-disabled="vm.domain.dataEdited || !vm.hasNextSup()" ng-click="vm.moveToLastSupplier()"><i class="glyphicon glyphicon-step-forward noMargin"></i></button>
                 <button class="btn btn-primary" type="button" name="button" ng-hide="!vm.viewReactivateButton()"  ng-click="vm.reactivateSupplier()">{{vm.vari[0].REACTIVATE}}</button>
                 <button class="btn btn-default" title="Create" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || vm.domain.dataEdited" ng-click="vm.createSupplier()"><span class="glyphicon glyphicon-plus"></span></button>
+                <button class="btn btn-default" title="Delete" ng-disabled="vm.domain.dataEdited || vm.domain.currentSupplier == null || vm.domain.viewOnly || vm.domain.currentSupplier.businessUnit != vm.userData.businessUnit" ng-hide="vm.domain.currentSupplier.RStatus == 'I'" ng-click="vm.triggerDelete()"><i class="glyphicon glyphicon-minus noMargin"></i></button>
                 <button class="btn btn-default" title="Save" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.saveChanges()"><i class="glyphicon glyphicon-ok noMargin"></i></button>
                 <button class="btn btn-default" title="Cancel" ng-disabled="vm.domain.accessMap.tsGeneralInfo7 != 'E' || !vm.domain.dataEdited" ng-click="vm.cancelChanges()"><i class="glyphicon glyphicon-remove noMargin"></i></button>
             </span>
@@ -217,6 +218,21 @@
             <div class="modal-footer">
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[0].YES}}" ng-click="vm.reactivateSupplier(true)"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].YES}}</div></button>            
                 <button type="button" class="btn btn-primary" data-dismiss="modal" ng-attr-title="{{vm.vari[1].NO}}"><div class="fixed-length" style="width: 30px;">{{vm.vari[0].NO}}</div></button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Delete Warning -->
+<div class="modal" id="smWarningDelete" tabindex="-1" role="dialog" data-backdrop="static">
+    <div class="modal-dialog" role="document" style="margin-top: 160px; margin-bottom: 5px">
+        <div class="modal-content">
+            <div class="modal-body">
+                {{vm.warningMessage}}
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal">{{vm.vari[0].NO}}</button>
+                <button type="button" class="btn-sm btn-primary" data-dismiss="modal" ng-click="vm.deleteSegment()">{{vm.vari[0].YES}}</button>
             </div>
         </div>
     </div>
