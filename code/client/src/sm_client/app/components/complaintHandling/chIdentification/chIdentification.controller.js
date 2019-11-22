@@ -1028,7 +1028,7 @@ class ChIdentificationController extends ComplaintHandlingController {
             if (this.chSerialProductList && this.chSerialProductList.length > 0 && this.traceBySerialGridSelectedDataByTransSn && this.traceBySerialGridSelectedDataByTransSn.length > 0) {
                 for ( let k = 0; k < this.chSerialProductList.length; k++ ) {
                     if ( this.traceBySerialGridSelectedDataByTransSn.includes(this.chSerialProductList[k].sn)) {
-                        this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL;
+                        this.warningMessage = this.vari[0].TRACEABILITY_ALLOCATED_TO_SERIAL_CH;
                         angular.element('#warningMessChIdent').modal('show');
                         return;
                     }
