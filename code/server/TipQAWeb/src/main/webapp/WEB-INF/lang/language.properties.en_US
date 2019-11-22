@@ -9400,3 +9400,4 @@ SERIAL_NUMS_LESS_THAN_COMPLAINT = The Number of Serial Numbers entered is less t
 SERIAL_NUMS_CANNOT_BE_GREATER_THAN_COMPLAINT_QTY= Serial Numbers cannot be more than Complaint Quantity
 COMPLAINT_QTY = Complaint Qty
 ADD_SERIAL_NUMBERS_CH=Add Serial Numbers to a Complaint Handling
+TRACEABILITY_ALLOCATED_TO_SERIAL_CH=One or more selected Serial Number is assigned to CH letters and cannot be modified.
